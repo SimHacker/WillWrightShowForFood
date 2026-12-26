@@ -1,0 +1,164 @@
+\begin{slide}{}
+  \begin{center}
+    {\Huge\bf  Project Organisation}
+  \end{center}
+\end{slide}
+
+\begin{slide}{}
+  \head{Current status}
+
+  \begin{itemize}
+    \item Review process starting.
+    \item Courses in Mofif (and C++) planned.
+    \item New machines in February.
+    \item Software support tools (Frame, C, C++, Libraries, Tools...)
+    \item Procedures and standards under development.
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Goals}
+  
+  \begin{itemize}
+  \item Support for multiple related products.
+  \item Support multiple versions of each product.
+  \item Support on multiple platforms.
+  \item Multiple people working on one project.
+  \end{itemize}
+  
+\end{slide}
+
+\begin{slide}{}
+  \head{Top level structure}
+\small\begin{verbatim}
+release/
+	product-version/
+		README
+		INSTALL
+		COPYING
+    		MANIFEST
+		CODES
+		bin/
+			sparc/
+			rs6000/
+			.../
+		man/
+    			man1/
+			.../
+		doc/
+		data/
+		demo/
+		.../
+	follower-2.3/
+		.../
+library/
+work/
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Libraries}
+
+\begin{verbatim}
+library/
+	library-version/
+		lib/
+			sparc/		
+			rs6000/
+			.../
+		include/
+    		man/
+			man2/
+			.../
+		doc/
+	.../
+\end{verbatim}
+
+\end{slide}
+
+\begin{slide}{}
+  \head{The working directories}
+
+\begin{verbatim}
+work/
+	bin/
+		sparc/
+		rs6000/
+		...
+	templates/
+    	library-version/
+		.../
+	product-version/
+    		.../
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Product working directories}
+
+\begin{verbatim}
+work/
+	product-version/
+    		Makefile
+		Makefile.param	
+		bin/		
+			sparc/
+			rs6000/
+			.../
+		include/	
+		src/		
+			sparc/	
+				Makefile
+			rs6000/
+			.../
+			X-Windows/
+			MS-Windows/
+			product/
+		doc/
+		man/
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Maintenance}
+
+  \begin{enumerate}
+  \item Sources are under RCS
+  \item Users operate under their own login name
+  \item Only the administrator can edit libraries and releases
+  \item Files are checked in only after testing.
+  \item Working directories are used for editing and testing.
+  \end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+  \head{Versions}
+
+
+\begin{enumerate}
+\item\verb$version 1.0b  $ -- beta release
+\item\verb$version 1.0   $ -- first release
+\item\verb$version 1.0.1 $ -- new feature added
+\item\verb$version 1.0.2 $ -- bug fix
+\item\verb$version 1.1   $ -- new release to customers
+\item\verb$version 1.1.1 $ -- bug fix
+\item\verb$version 1.1.2 $ -- bug fix
+\item\verb$version 2.0   $ -- major change, new release to customers
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+  \head{Makefiles}
+
+Standard targets:
+\begin{description}
+\item [all] Build all binaries and/or libraries.
+\item [install] Install in the project/library directory.
+\item [clean] Remove objects and temporaries.
+\item [depend] Generate dependencies.
+\item [build] Create working directory for making a private copy.
+\item [unbuild] Remove the temporary directory, after checking in files.
+\end{description}
+
+\end{slide}
+

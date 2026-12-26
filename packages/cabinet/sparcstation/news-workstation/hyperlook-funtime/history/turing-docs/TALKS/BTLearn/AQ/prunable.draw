@@ -1,0 +1,25 @@
+BeginDrawing
+MX 0 0 214.2838 221.5999 false BL false WH 1 DR [
+MX 0.0 128.0 31.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (Furry) ] TE
+MX 80.0 197.5999 -56.0 -112.0 true BL true WH 1 0 LI
+MX 80.0 197.5999 56.0 -112.0 true BL true WH 1 0 LI
+MX 56.0 200.0 47.8091 21.5999 true BL false WH 1 /Times-Roman /Left [ (Has fur?)
+] TE
+MX 128.0 128.0 52.4855 21.5999 true BL false WH 1 /Times-Roman /Left [ (Not\
+ furry) ] TE
+MX 8.0 56.0 26.4459 21.5999 true BL false WH 1 /Times-Roman /Left [ (Lion) ] TE
+MX 168.0 0.0 46.2838 21.5999 true BL false WH 1 /Times-Roman /Left [ (Not lion) ]
+TE
+MX 80.0 29.5999 126.1078 64.0 true BL false WH 1 DR [
+MX 64.0 48.0 -48.0 -48.0 true BL true WH 1 0 LI
+MX 64.0 48.0 40.0 -48.0 true BL true WH 1 0 LI
+MX 40.0 42.4001 23.3236 21.5999 true BL false WH 1 /Times-Roman /Left [ (Age) ] 
+TE
+MX 0.0 18.4001 20.9998 21.5999 true BL false WH 1 /Times-Roman /Left [ (Old) ] TE
+MX 88.0 18.4001 38.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (Young) ]
+TE
+] ME
+MX 80.0000 5.59998 26.4459 21.5999 true BL false WH 1 /Times-Roman /Left [ (Lion)
+] TE
+] ME
+EndDrawing

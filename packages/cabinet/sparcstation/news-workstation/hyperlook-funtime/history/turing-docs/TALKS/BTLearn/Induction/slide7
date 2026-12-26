@@ -1,0 +1,41 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+
+.LP
+.ce
+\fBTree Pruning techniques\fR
+.LP
+One technique for reducing the problems caused by noise is to \fIprune the
+tree\fR.
+
+.LP
+In the original tree pruning algorithm, the \fBstopping criterion\fR
+specifying when to stop expanding leaves is "stop if all the examples
+at a leaf are of the same class".
+
+.LP
+\fBHowever :\fR in noisy domains this makes the tree large, with few 
+training examples at each leaf (thus giving poor statistical justification
+to assigning a class to a leaf).
+
+.LP
+A better principle is to halt growth earlier, for example 
+when the numbers of examples at leaves fall below a certain number. 
+In practice, statistical techniques are used to assess when to stop.
+
+.LP
+The effect of these techniques are :
+.IP \(bu
+The tree is smaller & easier to understand
+.IP \(bu
+The classificational accuracy on the \fItraining\fR examples is worse (a
+leaf classifying 90% only correctly, say, may not be expanded further).
+.IP \(bu
+The \fIpredictive\fR accuracy on new test examples is not affected if
+reliable new stopping criteria are used.
+
+
+
+

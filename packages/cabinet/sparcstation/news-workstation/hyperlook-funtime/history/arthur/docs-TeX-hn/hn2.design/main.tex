@@ -1,0 +1,61 @@
+\documentstyle[twoside,hn,12pt]{report}
+\include{psfonts}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+
+%
+%	Please use these macros for the following programs!
+%
+\def\var#1{{\sf #1}}		% For variables in PS etc
+\def\HN{{Hyper\-NeWS}}		% HyperNeWS
+\def\TNT{{TNT}}			% tNt
+\def\OL{{OPEN LOOK}}		% Open Look
+\def\NEWS{{NeWS}}		% NeWS
+\def\DG{{\tt DevGuide}}		% DevGuide
+\def\PDB{{PdB}} 		% PdB
+\def\PS{{PostScript}}		% PostScript
+\def\OW{{Open Windows}}		% OpenWindows
+\def\X{{X}}			% X
+\def\UNIX{{\sc Unix}}
+
+\newenvironment{note}{\small \sf Note:}{}
+\newenvironment{comment}{\relax\par\small \it Comment:}{\par}
+
+\input{picdef}
+
+%\includeonly{summary,goals}
+
+\title{The design of HyperNeWS2.0}
+\author{Arthur van Hoff \\ Tim Niblett \\ Cathy Waite \\ Jim Rudolf}
+\date{November 1990}
+\begin{document}
+\maketitle
+
+\pagestyle{myfooter}
+\def\myrighthead{
+\hfill\sf HyperNeWS2.0 Design}
+\def\mylefthead{
+\sf HyperNeWS2.0 Design \hfill}
+\markboth{}{}
+\def\pp{\thispagestyle{myfooter}}
+\def\cchapter#1{%
+\cleardoublepage\chapter{#1}\pp}
+
+\cleardoublepage
+\begin{figure}
+\hndrawscale{1}{commandwindow.draw}
+\end{figure}
+\cleardoublepage
+\include{summary}
+\cleardoublepage
+\tableofcontents
+\listoffigures
+
+\include{goals}
+\include{kernel}
+\include{client}
+\include{draw}
+\include{ui}
+\end{document}
+

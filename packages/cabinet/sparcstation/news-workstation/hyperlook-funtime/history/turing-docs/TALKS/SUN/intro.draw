@@ -1,0 +1,267 @@
+BeginDrawing
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 1 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 386 129.998 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [(Introduction)] TE
+MX 28 388 129.998 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(Introduction)] TE
+] ME
+MX 90 104 531 256 false BL false WH 1 (newsdev)(HyperNeWS drawing)(--)[0 0 531 256][0 0 531 256]{gsave
+gsave
+(Times-Italic) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 11 moveto
+0 240 rlineto
+526 0 rlineto
+0 -240 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 234.9998 moveto
+0 0 rmoveto
+gsave
+(Welcome to HyperNeWS 1.3,) show
+grestore
+0 0 0 setrgbcolor
+4 214.9998 moveto
+0 0 rmoveto
+gsave
+() show
+grestore
+0 0 0 setrgbcolor
+4 194.9998 moveto
+0 0 rmoveto
+gsave
+(This software is the copyright of the Turing Institute. It may be freely ) show
+grestore
+0 0 0 setrgbcolor
+4 174.9998 moveto
+0 0 rmoveto
+gsave
+(used and modified for research and development purposes. We require ) show
+grestore
+0 0 0 setrgbcolor
+4 154.9998 moveto
+0 0 rmoveto
+gsave
+(a brief acknowledgement in any research paper or other publication ) show
+grestore
+0 0 0 setrgbcolor
+4 134.9998 moveto
+0 0 rmoveto
+gsave
+(where this software has made a significant contribution. If you wish to ) show
+grestore
+0 0 0 setrgbcolor
+4 114.9998 moveto
+0 0 rmoveto
+gsave
+(use it for commercial gain you must contact the Turing Institute for ) show
+grestore
+0 0 0 setrgbcolor
+4 94.9998 moveto
+0 0 rmoveto
+gsave
+(conditions of use.) show
+grestore
+0 0 0 setrgbcolor
+4 74.9998 moveto
+0 0 rmoveto
+gsave
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 410 14 216 111 false BL false WH 1 (newsdev)(HyperNeWS drawing)(--)[0 0 216 111][0 0 216 111]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[14 0 0 14 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 10 moveto
+0 96 rlineto
+211 0 rlineto
+0 -96 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 92.9999 moveto
+0 0 rmoveto
+gsave
+(The Turing Institute) show
+grestore
+0 0 0 setrgbcolor
+4 76.9999 moveto
+0 0 rmoveto
+gsave
+(George House) show
+grestore
+0 0 0 setrgbcolor
+4 60.9999 moveto
+0 0 rmoveto
+gsave
+(36 North Hannover Street) show
+grestore
+0 0 0 setrgbcolor
+4 44.9999 moveto
+0 0 rmoveto
+gsave
+(Glasgow G12AD) show
+grestore
+0 0 0 setrgbcolor
+4 28.9999 moveto
+0 0 rmoveto
+gsave
+(Tel: \(44\) 41 552 6400) show
+grestore
+0 0 0 setrgbcolor
+4 12.9999 moveto
+0 0 rmoveto
+gsave
+(E-mail: postmaster@turing.ac.uk) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 26 59 131 26 false BL false WH 1 (newsdev)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave
+gsave
+gsave
+1 0.72 0.65 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+129 0 129 24 0 arcto
+pop
+pop
+pop
+pop
+129 24 0 24 0 arcto
+pop
+pop
+pop
+pop
+0 24 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 129 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+65 7.4998 moveto
+-18.0089 0 rmoveto
+(Intro) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 26 24 131 26 false BL false WH 1 (newsdev)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave
+gsave
+gsave
+1 0.72 0.65 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+129 0 129 24 0 arcto
+pop
+pop
+pop
+pop
+129 24 0 24 0 arcto
+pop
+pop
+pop
+pop
+0 24 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 129 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+65 7.4998 moveto
+-21.5099 0 rmoveto
+(Done) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 410 139 226 31 false BL false WH 1 (newsdev)(HyperNeWS drawing)(--)[0 0 226 31][0 0 226 31]{gsave
+gsave
+(Times-Italic) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 6 moveto
+0 20 rlineto
+221 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 9.9998 moveto
+0 0 rmoveto
+gsave
+(The General Manager,) show
+grestore
+grestore
+grestore
+}
+ EPS
+] ME
+EndDrawing

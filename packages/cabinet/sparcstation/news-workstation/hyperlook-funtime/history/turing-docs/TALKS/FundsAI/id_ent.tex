@@ -1,0 +1,57 @@
+\documentstyle[a4,12pt]{article}
+\begin{document}
+\section*{The ID3 evaluation function}
+
+The evaluation function of ID3 is used to decide which attribute to
+split on next.
+We can illustrate its calculation with a simple example.
+Assume we have an attribute $A$, which has two class values $A_1$ and $A_2$.
+Let there be 2 classes $C_1$ and $C_2$ and $N$ examples.
+We can draw up the following table
+\begin{center}
+\begin{tabular}{l | l l}
+$A$  &  $C_1$  &  $C_2$ \\ \hline
+$V_1$  & $n_{11}$ & $n_{12}$ \\
+$V_2$  & $n_{21}$ & $n_{22}$
+\end{tabular}
+\end{center}
+where $\sum_{ij} n_{ij} = N$.
+\newline
+For notational convenience we write $n_{i\cdot}$ for $\sum_j n_{ij}$
+and $n_{\cdot j}$ for $\sum_i n_{ij}$.
+\newline
+Recall that the entropy of a probability distribution $(p_1, \ldots, p_n)$
+is $-\sum_i p_i \log p_i$ where the base of the logarithms is 2.
+From this we can calculate
+the ``entropy'' of the distribution of examples before splitting as:
+$$
+C_E \equiv -N ( \frac{n_{\cdot 1}}{N} \log \frac{n_{\cdot 1}}{N} + 
+                                    \frac{n_{\cdot 2}}{N} \log \frac{n_{\cdot 2}}{N} )
+$$
+Notice that we have multiplied the entropy of the distribution by $N$,
+since we want the total entropy rather than the average entropy of each example.\newline
+The improvement in entropy after splitting by attribute $A$ is the
+expected entropy after the split:
+$$
+V_E \equiv
+- n_{1\cdot} \cdot \frac{n_{1\cdot}}{N}
+ ( \frac{n_{11}}{n_{1\cdot}} \log \frac{n_{11}}{n_{1\cdot}} + 
+                                    \frac{n_{12}}{n_{1\cdot}} \log \frac{n_{12}}{n_{1\cdot}} )
+- n_{2\cdot} \cdot \frac{n_{2\cdot}}{N}
+ ( \frac{n_{21}}{n_{2\cdot}}\log \frac{n_{21}}{n_{2\cdot}} + 
+                                    \frac{n_{22}}{n_{2\cdot}} \log \frac{n_{22}}{n_{2\cdot}} )
+$$
+Both this and the previous formula can be simplified.
+The difference in entropy is $D_E \equiv V_E - C_E$ (always positive).
+We choose to split on that attribute which maximises $D_E$.
+Notice, that since $C_E$ is a constant for each attribute we need only
+maximise $V_E$.
+\newline
+In the general case (after simplifications) we get the following formula
+for $V_E$.
+$$
+V_E \equiv
+ - \sum_i \frac{n_{i\cdot}}{N}\sum_j n_{ij} \log \frac{n_{ij}}{\sum_j n_{ij}}
+$$
+\end{document}
+

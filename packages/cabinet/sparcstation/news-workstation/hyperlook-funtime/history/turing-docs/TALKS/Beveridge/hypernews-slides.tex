@@ -1,0 +1,79 @@
+\begin{slide}{}
+\head{What is HyperNeWS?}
+
+An object-oriented interface prototyping and delivery system
+implemented in PostScript and developed under SUN's NeWS windowing
+system
+
+\begin{itemize}
+\item {}
+  Direct manipulation interface with integrated graphics.
+\item {}
+  Communication with multiple external clients.
+\item {}
+  Persistence --- objects can be saved and shared.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+
+\head{Development history}
+
+\begin{enumerate}
+\item{} The development of in-house tools for interface prototyping.
+  {\em Internal funding\/}
+\item{} Direct funding for further development, and the incorporation of
+  research ideas. {\em Internal and external funding\/}
+\item{} Widespread distribution and use, both within TI and by outside
+  partners. {\em External funding\/}
+\item{} Commercial licencing and development.
+\end{enumerate}
+
+\end{slide}
+
+
+\begin{slide}{}
+
+\head{Commercialisation}
+
+\begin{itemize}
+\item{} More robust and memory efficient
+\item{} Generalized structure to accommodate Open Look
+\item{} Integration with the TNT toolkit
+\item{} TNT compliant version of the scripting language compiler
+  (PdB). 
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+
+\head{An example of PdB}
+
+\small\begin{verbatim}
+void starpath(int ang)
+{
+  int i;
+  
+  newpath();
+  moveto(100,100);
+  for (i = 1 ; i <= (int)(360 / ang) ; i++) {
+    rotate(180 + ang);
+    rlineto(100,0);
+  }
+  setgray(0);
+  stroke();
+}
+\end{verbatim}\normalsize
+Compiles to:
+\small\begin{verbatim}
+/starpath {
+    % int --
+    newpath 100 100 moveto 1 360 2 index div 
+    cvi exch sub 1 add 0 max
+    {
+      dup 180 add rotate 100 0 rlineto
+    } repeat
+    pop 0 setgray stroke
+} def
+\end{verbatim}\normalsize
+\end{slide}

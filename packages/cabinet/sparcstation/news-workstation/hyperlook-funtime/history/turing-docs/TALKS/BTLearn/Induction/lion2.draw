@@ -1,0 +1,23 @@
+BeginDrawing
+MX 0 0 512.5392 205.5999 false BL false WH 1 DR [
+MX 240.0 181.5999 -136.0 -72.0 true BL true WH 1 0 LI
+MX 240.0 181.5999 136.0 -72.0 true BL true WH 1 0 LI
+MX 240.0 181.5999 0.0 -152.0 true BL true WH 1 0 LI
+MX 224.0 184.0 30.3234 21.5999 true BL false WH 1 /Times-Roman /Left [ (Size?) ]
+TE
+MX 128.0 136.0 32.6758 21.5999 true BL false WH 1 /Times-Roman /Left [ (Small) ]
+TE
+MX 184.0 120.0 47.4457 21.5999 true BL false WH 1 /Times-Roman /Left [ (Medium) ]
+TE
+MX 280.0 128.0 32.6474 21.5999 true BL false WH 1 /Times-Roman /Left [ (Large) ]
+TE
+MX 0.0 26.0 178.8914 75.5999 true BL false WH 1 /Times-Roman /Left [ (furry,     \
+ old,     small, not lion) (furry,      young, small, not lion) (not furry,\
+ young, small, not lion) () ] TE
+MX 160.0 0.0 151.6615 21.5999 true BL false WH 1 /Times-Roman /Left [ (furry,\
+ young, medium, lion) ] TE
+MX 336.0 8.0 176.5392 93.5999 true BL false WH 1 /Times-Roman /Left [ (furry,    \
+  old,     large,  lion) (not furry, young, large, not lion) (furry,     \
+ young, large, lion) (not furry, old,     large, not lion) () ] TE
+] ME
+EndDrawing

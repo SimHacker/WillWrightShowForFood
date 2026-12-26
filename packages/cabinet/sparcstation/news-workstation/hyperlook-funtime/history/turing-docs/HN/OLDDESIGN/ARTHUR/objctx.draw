@@ -1,0 +1,28 @@
+BeginDrawing
+MX 0 0 267.3791 265.5999 false BL false WH 1 DR [
+MX 0.0 229.5999 112.0 -32.0 true BL true WH 1 RE
+MX 0.0 197.5999 112.0 -32.0 true BL true WH 1 RE
+MX 0.0 165.5999 112.0 -32.0 true BL true WH 1 RE
+MX 0.0 133.5999 112.0 -32.0 true BL true WH 1 RE
+MX 0.0 33.5999 112.0 -32.0 true BL true WH 1 RE
+MX 32.0 200.0 46.6472 21.5999 true BL false WH 1 /Times-Roman /Left [ (Instance)
+] TE
+MX 132.0 0.0 135.3791 21.5999 true BL false WH 1 /Helvetica-BoldOblique /Left [ 
+(The dictionary stack) ] TE
+MX 24.0 168.0 69.5928 21.5999 true BL false WH 1 /Times-Roman /Left [ (Shared\
+ class) ] TE
+MX 24.0 136.0 67.2834 21.5999 true BL false WH 1 /Times-Roman /Left [ (Plugin\
+ class) ] TE
+MX 24.0 104.0 71.9453 21.5999 true BL false WH 1 /Times-Roman /Left [ (Plugin\
+ class') ] TE
+MX 24.0 8.0 59.8914 21.5999 true BL false WH 1 /Times-Roman /Left [ (systemdict)
+] TE
+MX 0.0 101.5999 0.0 -28.0 true BL true WH 1 0 LI
+MX 0.0 257.5999 0.0 -28.0 true BL true WH 1 0 LI
+MX 112.0 101.5999 0.0 -24.0 true BL true WH 1 0 LI
+MX 112.0 257.5999 0.0 -28.0 true BL true WH 1 0 LI
+MX 56.0 241.5999 0.0 24.0 true BL true WH 1 2 LI
+MX 112.0 53.5999 0.0 -20.0 true BL true WH 1 0 LI
+MX 0.0 33.5999 0.0 12.0 true BL true WH 1 0 LI
+] ME
+EndDrawing

@@ -1,0 +1,108 @@
+Hi folks,
+
+Here is some stuff about placement (TNT's layout). I have thought
+long and hard about this and came up with the following. What I have
+tried to do is to combine the Position method of HN1.4 and the
+layout algorithms used in TNT. This must all be done so that you can
+still edit objects.
+
+Below is a description of the methods added to the class drawable.
+The idea is that a scrollbar can POSITION itself on the right hand side
+of a group, while buttons are PLACED in a group by the group itself.
+
+In edit mode the following happens:
+When a group (the edit context) has defined a placement method it is not
+possible to drag the members around anymore. If you are allowed to drag object
+around this may affect the positioning paramters (seen below).
+
+I know that this does not make much sense yet but I will send you a
+new version of the kernel soon with these features build in.
+
+Have fun,
+
+Validation
+----------
+An object becomes invalid when its width/height are changed. When the
+object is validate it has the change to arrange its member object in
+the new dimensions or to arrange its internal data.
+
+boolean invalid;
+	A boolean indication when an object is invalid (default is false).
+
+void invalidate();
+	Make an object invalid. Is automatically called when an object
+	is reshaped or moved.
+
+void validate();
+	Validate an object. Apply a placement algorithm to its members and/or
+	allow the object to validate its data (see Validate). validate is
+	automatically called when an object becomes visible.
+
+void Validate();
+	Called when the internal data of an object may need validation.
+
+Placement
+---------
+Placement is the manner in which a container places its member objects. Placement
+is computed when an object has become invalid. Note that a placement algorithm
+should move the object around but it should not change their size (although
+this is possible).
+
+name placemode;
+	The name of the placement algorithm which is applied when an object has
+	become invalid. Values can be:
+		/left2right		-- left to right, top to bottom
+		/top2bottom		-- top to bottom, left to right
+		/none			-- No placement algorithm
+		null			-- Position objects.
+
+name justification;
+float place_h;
+float place_v;
+	Parameters used by the placement algorithms. Usually the gap width
+	between objects or the cell width. Justification is scoped.
+
+void placement();
+	Apply the placement algorithm indicated by placemode to the members.
+	If the placement algorithm is not known (none of the above) it will
+	call Placement(placemode);
+
+void Placement(name mode);
+	Called by placement() when it does not understand the algorithm
+	specified by placemode.
+
+void setplacement(name mode);
+	Change the placement of an object.
+
+void setjustification(name justify);
+	Change the justification /Left, /Right, /Centered.
+	
+
+Position
+--------
+Positioning is the process of positioning a single object in the space defined
+by its parent. position() is invoked by placement() when it is up to the
+member object to decide where they want to go.
+
+float posN;
+float posS;
+float posE;
+float posW;
+	Positioning paramters. For example posN is the requested distance
+	between the north edge of the object and the north edge of its parent.
+	It the indicated distance is greater than 10000 it is ignored.
+
+void setposition(any W, any S, any E, any N);
+	Set the positioning variables (see above).  Arguments are null or float.
+	For example: setposition(null,0,10,0); Means position the object so that
+	it fits the vertical dimensions of its parent (S,N) and is positioned
+	10 points from the East border of the parent.
+
+void Position(float X, float Y, float W, float H);
+	Position the object to the new location indicated by X,Y,W,H. The default
+	action is to call reshape().
+
+void position(float W, float H);
+	Position an object given the W,H dimensions and the positioning parameters
+	posN, posS, posW, posE. Automatically called by placement() when no
+	placement algorithm is given.

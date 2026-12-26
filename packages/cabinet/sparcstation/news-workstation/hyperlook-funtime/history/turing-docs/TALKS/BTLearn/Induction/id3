@@ -1,0 +1,212 @@
+.EQ
+delim $$
+gsize 12
+.EN
+.nr PS 11
+.nr VS 15
+.nr PD 12
+.nr PO 1.2i
+.ds CH -%-
+.LP
+.DS C
+.sp 3
+\s+5\fBMachine Learning\fR\s-5
+.sp
+.DE
+.NH
+The ID3 Induction System
+.PP
+To recap :
+.IP \(bu
+By comparing examples, generalizations can be drawn based on the
+similarities and differences of their attributes.
+.IP \(bu
+These generalizations form part of the `world model' of the system -
+they can be used for prediction (eg. predict whether you can win or
+not from a given board position), and thus help in choice-making.
+.PP
+ID3 is a system which learns in this way from examples. It is used
+for the task of \fIclassification\fR. Samuel's evaluation function
+was used to classify a board position into `good' and `bad' - similarly
+ID3 will help to classify examples of known attributes but unknown final
+classification.
+.PP
+ID3 is first presented with a set of training examples, namely a
+set of examples whose attributes and final classification are known.
+ID3 produces its generalizations using this training set in the form
+of a \fIdecision tree\fR. For example, given the training examples in table 1,
+we may produce the tree of figure 3 :
+.KF
+.LP
+\fITable 1\fR: Training examples for ID3 algorithm
+.TS
+center box tab(/);
+c s s | c
+c c c | c.
+Attributes/Class
+Has fur?/Age?/Size?/
+_
+furry/old/large/lion
+not furry/young/large/not lion
+furry/young/medium/lion
+furry/old/small/not lion
+furry/young/small/not lion
+furry/young/large/lion
+not furry/young/small/not lion
+not furry/old/large/not lion
+.TE
+.KE
+.KF
+.LP
+\fIFigure 3:\fR Final decision tree
+.sp 15
+.KE
+.PP
+Each node in the tree represents a test of one of the example's attributes.
+To classify an object, start at the root node of the decision tree,
+and make the test represented by the node. Then, follow the branch
+out from the node representing the result of this test. At the
+next node encountered, do the test represented there, and continue
+in the same way until a leaf node is reached. The class at this node
+is the tree's prediction of the class of the example you are testing.
+.PP
+Note that by producing a decision tree, ID3 has generalized. It is
+now able to classify new examples which it hasn't seen before.
+.NH 2
+Generating Decision Trees
+.PP
+A decision tree is generated or `grown' in stages. The tree starts
+as a single node, containing all the training examples. ID3 looks to
+see if all these examples are of the same class. If they are not,
+it needs to grow branches from that node which will test an attribute
+of the examples, and sort them into two groups (hopefully one group
+containing all members of one class and the other group containing
+all the members of the other class).
+.PP
+The problem is \fIwhich\fR attribute to use as a test at the node. ID3 works
+as follows. It considers each attribute in turn, and hypothesises
+what the new part of the tree would look like if it was chosen. An evaluation
+function is used to assess how good this new part of the tree 
+is - the function returns 
+a number representing how well the examples have been sorted by the
+attribute test. The function is called entropy; the lower it is,
+the better sorted the examples will be if it is used as a test at that
+node. The function takes as its arguments the number of examples of
+each class which go down each branch.
+The best new tree
+is thus found, and the attribute which generated it is taken as the
+test to use.
+.PP
+Each of the leaf nodes in the new tree is examined.
+If all the examples at a leaf node are found to be of the same class,
+then this leaf node is finished, and this class assigned to that node.
+If there are examples of more than one class, then ID3 must grow
+the tree further at this node to sort them apart. So the same procedure
+is used (consider all attribute tests - choose the best, and expand
+the node by adding branches representing results of this test).
+.PP
+When there are no nodes left to expand, the procedure is finished.
+.NH 3
+Example
+.PP
+For example, the decision tree of figure 3 is grown as follows. Firstly,
+consider all one level decision trees. (There are three, one using
+attribute `has fur?' as a test, one `age' and one `size').
+The entropy values may be, say, 0.971, 0.312 and 0.121 respectively.
+Thus `size' is best (lowest entropy is best), and the tree grown
+(See figure 4).
+.KF
+.LP
+\fIFigure 4.\fR Growth of root node of decision tree.
+.sp 15
+.KE
+.PP
+Now each leaf node is inspected. The third one has examples of more than
+one class in, so it must be expanded further. The entropy test favours
+`furry' as a test, so this is chosen (See figure 5).
+.KF
+.LP
+\fIFigure 5.\fR Growth of leaf node of decision tree.
+.sp 15
+.KE
+.PP
+Now all the leaf nodes contain examples of only one class, and these
+classes are thus assigned as the predictions of the tree (see figure 3
+earlier).
+.NH 3
+.PP
+Entropy is defined
+.nf
+.EQ
+E = sum from i {w sub i} {E sub i}
+.EN
+where
+$w sub i$ = the weight of the i'th branch (= no. of exs. in branch i/Total
+		number exs at root)
+$E sub i$ = entropy of the i'th branch
+	  = $- sum from j {p sub j} {log sub 2} {p sub j}$
+		where $p sub j$ = probability of j'th class in this branch.
+.PP
+For example :
+.KS
+.sp 15
+.KE
+.NH 3
+Summary
+.IP \(bu
+A decision tree is produced in stages, each stage being by adding an
+attribute test and branches to a leaf node in the tree.
+.IP \(bu
+The system must decide which attribute test to use.
+.IP \(bu
+To choose this, consider what the new tree would look like for each possible
+attribute, and choose the best.
+.IP \(bu
+`Best' is decided by applying an evaluation function to each of the
+possible expansions of the node - this function returns a number which
+is a measure of how well the attribute test has sorted the examples at
+the node.				
+.IP \(bu
+The evaluation function used is an information-theoretic measure called
+\fBentropy\fR. The lower the value, the \fIbetter\fR the sorting.
+.IP \(bu
+If all the examples at a leaf node are of the same class, this node
+doesn't need to be expanded further. If more than one class, it must
+be expanded further.
+.IP \(bu
+The procedure continues expanding the unfinished nodes until no more
+need expanding.
+.NH 2
+Some comments on decision trees
+.PP
+ID3 has been used in many real-world problems; it is particularly applicable
+to cases where there is a large amount of data available, 
+which is too much for a person to sift through to find correlations.
+For example, a factory may have a system for recording conditions of
+a machine using sensors (temperature, load, etc.) and want to predict
+when the machine is in danger of failing. By collecting examples (the
+attribute values are sensor readings and the class is `danger' or `no danger'
+as found at a later time), and applying ID3, a decision tree
+can be generated which will then monitor the machine to predict when
+there is a danger of subsequent failures.
+.PP
+ID3 suffers from some drawbacks :
+.IP \(bu
+Decision trees are often difficult to understand
+.IP \(bu
+Require \fIall\fR the examples to be presented before induction can take
+place. Should further training examples appear later, the tree cannot
+be modified but has to be built again from scratch.
+.IP \(bu
+Susceptible to noise (ie. errors), especially at leaves
+.IP \(bu
+Is only applicable to domains where there are a fairly small and
+fixed number of attributes ( < 30, say) to describe the domain.
+.IP \(bu
+During tree generation, ID3 cannot backtrack - an apparently good choice
+of attribute earlier on which later turns out to be poor cannot be undone.
+.IP \(bu
+The system cannot introduce new attributes which are combinations or
+computations based on old ones. eg. if the sum of two attributes was
+potentially useful as a test, the system is unable to spot and use this 
+`new' attribute.

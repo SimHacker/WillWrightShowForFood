@@ -1,0 +1,13 @@
+
+The extended abstract is in eabstract.tex.  I use Tims new macros, do
+you have these yet ?
+
+The slides are in slides.tex (the header file), and talk-slides.tex,
+the actual file.  Use slitex on slides.tex.
+
+The handout comprised of the abstract, and the slides 4-to-a-page
+using Tims  "-M" option.
+
+Not all the drawings are used ... bu they may be useful for the paper.
+Some of them you will recognises.
+

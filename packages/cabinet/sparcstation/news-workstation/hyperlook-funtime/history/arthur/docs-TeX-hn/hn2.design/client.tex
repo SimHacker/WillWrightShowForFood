@@ -1,0 +1,68 @@
+\cchapter{The client model}
+\label{chap:client}
+\begin{figure}
+\hndrawscale{0.5}{connection.draw}
+\caption{Improved connectivity of \HN{}.\label{fig:connect}}
+\end{figure}
+
+The client process model has proven to be a very powerful method for
+user interface implementation. 
+Here are some ways in which it will be improved:
+
+\begin{itemize}
+\item
+\HN{} will support connection to \PS{} processes and client processes 
+in the same server as well as across the network: 
+see Figure~\ref{fig:connect}.
+\item
+Every object can have a client (either \PS{} or {\sc unix}),
+see Figure~\ref{fig:message}.
+\item
+There will be a distinction between an {\it implementor} and a 
+{\it client} process.
+Every object can have a client, 
+and also an implementor.
+\end{itemize}
+
+\begin{figure}
+\hndrawscale{0.5}{message.draw}
+\caption{Message passing with multiple clients.\label{fig:message}}
+\end{figure}
+
+The communication between \HN{} and clients will be better 
+formalized so that it is
+general and symmetric (the same data is sent to and from \HN{}). 
+There are also some changes which will occur on the C-side. 
+In the current implementation
+one file descriptor is allocated per client,
+while clients may connect to many objects (stacks).
+The messages coming in are multiplexed by their sender field.
+To guarantee a more general approach it will be necessary to 
+use a single file-descriptor per connection. 
+The connection (file descriptor) now defines the context of the sender.
+In addition, 
+each connection will have a parent, 
+and unhandled messages will be
+passed back to \HN{} and 
+sent to the parent of the connection (see Figure~\ref{fig:message}). 
+The client has become part of the container hierarchy.
+
+\begin{figure}
+\hndrawscale{0.5}{implementor.draw}
+\caption{An object with an implementor and a client.\label{fig:implementor}}
+\end{figure}
+
+The second type of communication is between objects and their implementors. 
+In Figure~\ref{fig:implementor} you can see how an object can explicitly
+communicate with an implementor while all unhandled messages still get passed on
+to the object's parent (which might be a client).
+This distinction is
+made because every object must be allowed to have a client, 
+and some objects will require
+a C-process for their implementation (like Jot editor objects).
+In this way
+\HN{} becomes a universal glue for applications.
+
+We will support the wire service, and allow users to communicate with
+\HN{} using cps in the normal manner,
+as well as providing a message-oriented interface as at present.

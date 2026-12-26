@@ -1,0 +1,138 @@
+TITLE:		HyperLook as a Rapid Application Development environment
+DATE:		August 1992
+AUTHORS:	Arthur van Hoff and Tim Niblett, The Turing Institute Limited
+KEYWORDS:	User Interfaces, Application Development, Graphics, OpenWindows,
+                PostScript
+
+
+Introduction
+------------
+
+HyperLook is an object oriented rapid application development
+environment for OpenWindows. It provides similar capabilities to
+HyperCard, MetaCard and Gain Momentum with increased flexibility.  
+It gives the user/developer the freedom to create and modify user
+interfaces to complex applications using direct manipulation.
+
+HyperLook uses PostScript for its graphics model and its scripting
+language.  This opens the way for powerful interactive and colorful
+graphical environments.  User interface components are persistent and
+they are organized using the familiar stack/background/card model.
+
+The application and the user interface are cleanly separated using a
+simple message passing protocol. This gives HyperLook the advantage
+that it is easy to change, modify or even replace the interface
+without rewriting the underlying application code.
+
+Object model
+------------
+
+HyperLook's object model is novel and specialised for interface
+objects. Objects are organized in a run-time hierarchy which allows
+for efficient communication using message passing.  Each object is
+persistent and can be saved to a file in the context of its stack
+(window), separate from the application code.
+
+The persistence of objects makes them upwardly mobile. Not only can
+they be saved to a file, they can also be copied, cloned and pasted to
+become part of other applications.  All properties of objects are
+persistent, including dynamic behaviour.
+
+Objects can be programmed using PostScript as a scripting language.
+Because of HyperLook's object oriented nature it is possible to
+quickly modify appearance, presentation, interaction and response of
+objects in a clean and efficient way without having to recompile any
+code.
+
+Objects (and applications) can send messages to other objects.
+Messages are treated like requests. The receiver of a message may not
+be able to perform the required operation. In this case the message is
+discarded and execution continues. The result of this failsafe but
+unreliable protocol is that objects can easily be transported between
+interfaces without the need for complete consistency within the
+interface at any time. This makes the building of interface much less
+frustrating.
+
+Each object presents a set of messages to the outside world which can
+be used by other objects and applications to interact with it.
+A spreadsheet object for example may be able to deal with
+message like DeleteRow and InsertColumn. The low granularity of
+objects and their simple API's allow for simple application interfaces,
+which take very little time to construct.
+
+Layering for interface designers
+--------------------------------
+
+Interface design in HyperLook is layered to cater for every level of
+interface designer. At the highest level you are able to create, move
+and resize objects interactively using the mouse.  At next level you
+can edit, via property sheets, attributes of objects such as value,
+color, fonts, size, position, graphical sub-components, etc.  The
+graphical sub-components of objects are created using an integrated
+object oriented PostScript graphics editor.
+
+At the next level you can program objects using PostScript as a
+scripting language. Action methods and new behaviours are easily
+added to existing objects. Links between objects can be created and
+interactions can be defined. It is also possible to define behaviours
+at this level in C, via the client interface.
+
+If an object type is used frequently throughout a system, it is
+possible to encapsulate its properties and behaviours into a new
+HyperLook class. This class can then be used to create many instances
+of the object which can again be modified to form the next generation
+of objects.
+
+Once a user interface is created it is readily connected to any UNIX
+application using a small C library. There are only 4 main functions
+in this library which let the application receive and send
+messages to components of its user interface.
+
+Using the classing it possible to create new warehouses of objects
+which have application in a particular domain. Warehouses for multi
+media, process control, financial applications etc, can be created
+this way.
+
+SimCity
+-------
+
+The UNIX version of the popular simulation game SimCity has been build
+with HyperLook.  It is a powerful demonstration of HyperLook's
+capabilities in user interface design and multi media.
+
+A runtime copy of HyperLook and demonstration copy of SimCity can be
+obtain via anonymous ftp from:
+-- turing.com, pub/HyperLook1.5-runtime.tar.Z and pub/SimCity.tar.Z
+-- ftp.uu.net, vendor/dux/HyperLook-runtime.tar.Z and vendor/dux/SimCity.tar.Z
+
+Summary
+-------
+
+HyperLook features:
+
+- It provides an efficient, interpreted direct manipulation
+  environment that separates the interface from the application, and
+  provides several flexible communication modes between application and
+  interface,
+- It provides a specialised object model for interface
+    components, and
+  - is completely extensible, yet
+  - integrates with a wide variety of programming systems from C
+    to Lisp.
+- It is layered for easy use and learning and provides for group
+    working and specialised interface development.
+- It is fully integrated with OpenWindows to provide the power and
+  flexibility to develop the most advanced applications.
+
+For more information contact:
+
+The Turing Institute Limited
+36 North Hanover Street
+Glasgow G1 2AD, Scotland
+Tel: +44 41 552 6400 or +44 41 552 8858 (24 hrs)
+Email: hyperlook@turing.com
+
+
+
+
+

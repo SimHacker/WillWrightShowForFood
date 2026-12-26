@@ -1,0 +1,114 @@
+Alan,
+
+Here are my suggestions for the `two pager'. Feel free to hack, snip,
+modify, mollify or whatever. Can I please get to look at the edit.......
+
+
+			REAL-TIME 3D MODELLING
+
+		A RESEARCH PROPOSAL BY THE TURING INSTITUTE LTD.
+
+SUMMARY
+
+The goal of this project will be to demonstrate a system which
+captures color stereo pictures of a human subject, generates a 3D
+volumetric model and then renders the model from a new, user-specified
+viewpoint.  The intention is that image capture, model construction
+and viewpoint reprojection will all take place in real-time; i.e.
+several frames per second.
+
+TECHNICAL DETAILS
+
+The Turing Institute has considerable investment in technology for the
+generation of 3D data from passive camera systems. This work spans a
+five year period and currently involves four full-time members of
+staff.
+
+The core of the system is the Multiple Scale Signal Matching
+algorithm, which elastically warps images together; i.e. showing how
+each point in each image maps onto the `best-corresponding' point in
+the other image (also called a disparity).  If the two images are
+taken from a pair of stereo cameras, then the degree of horizontal
+disparity corresponds to a non-linear measure of real distance.  This
+means that we can capture a pair of images and, fully automatically,
+produce a 3D volumetric model of the visible surfaces.
+
+Currently we can demonstrate a software version of the proposed
+technology at Turing. A pair of cameras capture a pair of 128x128
+monochrome stereo images which are matched and the resulting 3d model
+is rendered. The frame rate is currently about 1 frame per second.
+The software version of the matching algorithm is now capable of
+matching a 512x512 image in approximately 60 seconds on a SPARC 2.
+Work is already underway to find more efficient software solutions.
+The algorithm requires a large number of convolution operations and
+should be easily adaptable for hardware implementations.  In a more
+controlled environment (such as video conferencing) it may be possible
+to make some assumptions about the image data which can greatly
+simplify the complexity of the algorithm.
+
+UTILIZATION
+
+The technology components described above, when integrated, could be
+used to do the following:
+
+(a) Correct for eye-gaze and head position during video conferencing.
+(b) Synthesize a round-table `vitual' meeting room from front-views of
+    people.
+
+BENEFITS
+
+Alan.....to fill in
+
+
+NEXT STEPS
+
+The Turing Institute has also done work on fast motion cuing. This
+work demonstrates how the vision system could automatically orientate
+the 3D model to look at something that moves in the environment. This
+low-level reflex closes the behavioral control-loop and suggests a
+framework for further development.
+
+We are reminded of the old addage of being in a room where the
+painting was so `lifelike' the eyes appeared to follow you as you
+moved. The follow-on proposal is that we get the entire head to swing
+round to follow the viewer.
+
+EQUIPMENT
+
+To meet the requirements of the project, new hardware will be
+required.  A fast machine is required to demonstrate that real-time 3D
+from stereo is possible (120+ MIPS). A SPARCstation 10 running Solaris
+2 with 4 processors and 64+ Mb fits this description.
+
+The image capture hardware must be able to capture images
+simultaneously from two color cameras mounted on the workstation. The
+proposed Intel DVI technology video boards is ideal if it provides
+this facility. The onboard video processor will allow us to implement
+most of the convolutions in hardware.
+
+A fast graphics accelerator is required to render the 3D models in
+real time. The GX/GS/GT accelerator could be appropriate or otherwise
+the Freedom accelerator board. To render a person's head, a render
+speed of at least 200,000 texture mapped polygons is required to
+achieve realistic real-time results. We also need access to the
+appropriate rendering software.
+
+TIMESCALE
+
+We will complete the project within 6 calendar months of contract commencement.
+
+COSTS
+
+30,000 US Dollars + equipment. Part payment will be as an up-front sum.
+
+
+-- 
+
+	Pete Mowforth		
+			
+	E-mail:	boffin@turing.com		Tel: +44-(0)41-552-6400
+	Postal:	The Turing Institute   		Fax: +44-(0)41-552-2985
+		36 North Hanover Street
+		Glasgow G1 2AD
+		Scotland
+

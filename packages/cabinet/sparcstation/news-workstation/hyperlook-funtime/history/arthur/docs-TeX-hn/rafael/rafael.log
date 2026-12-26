@@ -1,0 +1,52 @@
+This is TeX, C Version 3.0 (format=lplain3 90.8.9)  31 JAN 1992 17:57
+**rafael
+(rafael.tex
+LaTeX Version 2.09 <7 Dec 1989>
+(/users/arthur/TeX/TeXinputs/article.sty
+Document Style 'article'. Released 23 September 1985
+(/usr/local/lib/tex/inputs/art12.sty)
+\c@part=\count78
+\c@section=\count79
+\c@subsection=\count80
+\c@subsubsection=\count81
+\c@paragraph=\count82
+\c@subparagraph=\count83
+\c@figure=\count84
+\c@table=\count85
+)
+(/users/arthur/TeX/TeXinputs/palatino.sty
+(/usr/local/lib/tex/inputs/psfonts.sty
+\@cmrfam=\fam11
+\@cmrscale=\count86
+)) (/users/arthur/TeX/TeXinputs/a4.sty
+\afr@margin=\dimen99
+\afr@aftm=\dimen100
+)
+\@input{pssfonts.aux}
+(/users/arthur/TeX/TeXinputs/pssfonts.tex) (rafael.aux)
+Overfull \hbox (1.80505pt too wide) in paragraph at lines 70--70
+[]\\ptt12 12                      % index into colormap (might not be 12)[] 
+
+\hbox(8.27399+3.084)x451.79475
+.\hbox(0.0+0.0)x0.0
+.\\ptt12 1
+.\\ptt12 2
+.\penalty 10000
+.\glue 7.2
+.etc.
+
+[1
+
+
+
+] [2] (rafael.aux) ) 
+Here is how much of TeX's memory you used:
+ 258 strings out of 4430
+ 2289 string characters out of 63031
+ 28776 words of memory out of 262141
+ 2175 multiletter control sequences out of 9500
+ 40282 words of font info for 122 fonts, out of 72000 for 255
+ 14 hyphenation exceptions out of 607
+ 12i,4n,17p,159b,156s stack positions out of 300i,40n,60p,3000b,4000s
+
+Output written on rafael.dvi (2 pages, 3136 bytes).

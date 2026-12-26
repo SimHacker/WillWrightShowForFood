@@ -1,0 +1,34 @@
+From rudolf@uk.ac.turing Sun Aug  4 14:47:57 1991
+Received: from arkaig.ai by turing.ac.uk; Sun, 4 Aug 91 14:47:53 BST
+Subject: RE: GetAnimatedPlease
+To: arthur@uk.ac.turing (ARTHUR van Hoff)
+Date: Sun, 4 Aug 91 14:47:52 BST
+Cc: cathy@uk.ac.turing (CATHY Waite), tim@uk.ac.turing (TIM Niblett)
+X-Mailer: ELM [version 2.3 PL11]
+Status: OR
+
+Hi Arthur:
+
+Thanks for the comments.  May I comment on your comments?
+
+> - DragX and DragY should be defined as:
+> 	/DragX {trackx} def
+> 	/DragY {tracky} def
+
+In theory I agree, but for consistency I disagree.  If you try it in
+HN1.4 you'll find that DragX and DragY never change.  They are always
+equal to DragX0 and DragY0, respectively.  I am guessing that most
+people rely on the current mouse coords being on top of the op stack.
+ 
+> - The expressinterest is executed in the parent process. I think you
+>   want to execute it in the child.
+
+I think both our examples work the same.  I pass the child's process as
+an argument to 'expressinterest' which is supposed to be the same as
+literally expressing it in the child.
+ 
+> - The process name should not be assigned by trackfork since it
+>   may be used in other situations as well.
+
+Right.  I moved it into GetAnimated.
+

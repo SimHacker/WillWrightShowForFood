@@ -1,0 +1,77 @@
+From tim%turing.ac.uk@venachar Sat Mar 21 09:20:00 1992
+Received: from venachar.UUCP by coulin.turing.ac.uk; Sat, 21 Mar 92 09:19:58 GMT
+From: Tim Niblett <tim@uk.ac.turing>
+Message-Id: <7501.9203210745@turing.ac.uk>
+Subject: HyperNeWS marketing
+To: arthur@uk.ac.turing (Arthur van Hoff)
+Date: Sat, 21 Mar 92 7:45:53 GMT
+Cc: hopkins@uk.ac.turing (Don Hopkins), boffin@uk.ac.turing (Pete Mowforth),
+        bjameson@uk.ac.turing (Brian Jameson)
+X-Mailer: ELM [version 2.2 PL0]
+Status: OR
+
+
+Arthur,
+
+Here are some ideas to bounce of Denis Ohryn.  He could be
+very helpful.  These are things we've talked about or I've
+discussed with other people.
+
+- US distributors. The ideas to data have been DUX, Unipress,
+  and BSD. If we give MetaLook away free and get lots of
+  publicity these people will (initially) solve the 8-hour
+  problem.  It is my opinion that if we sell 1-200 copies of
+  MetaLook, we should seriously consider self-distribution to
+  exploit the existing user-base and maximise income.  Distributors
+  and maintainers should only be considered if we get a large demand.
+  
+  Other possibilities are (not in order): 
+
+	Ready-to-Run software,
+	0101 508 448 3959
+
+	They distribute free software and maintain it.  Ian
+	has ordered their brochure to see how professional
+	they are.
+
+	Programmer's Odyssey
+	0101 508 393 5560
+
+	They are a professional distribution organisation.
+	Ian should get the catalogue if we'e interested.
+
+	UniDirect
+	0101 714 707 3095
+
+	Yet another.  No catalogue.
+
+
+- Focused distribution.  For example AI international and Quintus
+  are really the people who should distribute the Quintus interface,
+  as they can target ALL users.  We should talk to other Prolog
+  distributers, like BIM as well.  I'm uncomfortable about doing
+  this for Lisp...
+
+- Bundling.  Sparc clone vendors, like Tadpole (the notebook), Solbourne
+  etc might bundle MetaLook to show the machine off.  This would give
+  us one-off licences AND could be started now.
+
+- Sun salespeople.  They're hurting in the field, so SMCC might 
+  consider commissioning a mediapack-based application to give to
+  all their salespeople.  Again this could be tried on now.
+
+PS It would also be helpful to know for sure whether RAD
+are still in the CD business (Don).  And to what extent
+we could use zwm in MetaLook.
+
+-- 
+
+	Tim Niblett
+
+	E-mail:	tim@turing.ac.uk	Tel: +44 41 552 6400
+	Postal:	The Turing Institute	Fax: +44 41 552 2985
+		George House
+		36 N. Hanover Street
+		Glasgow G1 2AD
+		Scotland UK.
+

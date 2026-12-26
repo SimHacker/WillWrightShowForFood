@@ -1,0 +1,300 @@
+
+\begin{slide}{}
+\begin{center}
+\LARGE\bf
+HyperNeWS \\
+The C Interface
+\end{center}
+\begin{center}
+Tim Niblett \\
+The Turing Institute \\
+36 North Hanover St \\
+Glasgow G1 2AD \\
+tim@turing.ac.uk
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf What does the Interface do?}
+
+The C interface lets users hook up C
+processes (clients) to HyperNeWS.
+Each C client can interface to 1 or more stacks.
+Each stack can talk to only 1 client.
+\vspace{0.3in}
+\hnspecial{400pt}{340pt}{0.7}{Cintf-overview.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf From PostScript to C}
+
+Each stack can have a client.
+Messages are sent as follows:
+\begin{enumerate}
+\item
+An object receives a message.
+  \begin{enumerate}
+  \item
+  If the object can handle the message
+  it can use \verb#ClientSend#.
+  \item
+  If it can't handle the message it goes
+  to its parent.
+  \item
+  If there is no parent the message goes
+  to the client.
+  \end{enumerate}
+\item
+The client is referenced by a {\em
+file descriptor} connected to the client process.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf From C to PostScript}
+
+\begin{enumerate}
+\item
+The C process writes a message
+to a file descriptor.
+\item
+A PostScript process listens to the
+message.  It executes it.
+\end{enumerate}
+
+Note that the PostScript listener,
+can execute at the same time as other
+HyperNeWS processes, so care must be taken.
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The C data structures (1)}
+
+The C interface uses a single data structure
+to store all the information sent from PostScript.
+
+When PostScript writes to C, the data stream is
+parsed into this structure.
+
+When C writes to PostScript this structure is converted
+back into PostScript and executed by the lightweight
+process attached to the socket.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The C Data Structures (2)}
+
+The basic PostScript object types can be
+represented (apart from the dictionary).
+This is done with an enumeration type:
+
+\begin{verbatim}
+typedef enum {
+        hn_number_type,
+        hn_boolean_type,
+        hn_string_type,
+        hn_name_type,
+        hn_array_type,
+        hn_null_type,
+        hn_message_type,
+        hn_object_type
+} hn_any_type;
+\end{verbatim}
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The C Data Structures (3)}
+
+Although dictionaries are not represented,
+the HyperNeWS object types, which are dictionaries
+can be represented: by another enumeration type.
+
+\begin{verbatim}
+typedef enum {
+        hn_Stack = 1,
+        hn_BackGround,
+        hn_Card,
+        hn_Button,
+        hn_EditText,
+        hn_Slider,
+        hn_PullDown,
+        hn_ColorSelect,
+        hn_Canvas
+} hn_type;
+\end{verbatim}
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The C Data Structures (4)}
+
+{\small\begin{verbatim}
+typedef struct hn_any {
+        hn_any_type    type;
+        int            refcount;
+        union        {
+                double                number;
+                int                   boolean;
+                char                  *string;        
+                char                  *name;                
+                struct {
+                        struct hn_any *target;        
+                        char          *name;                
+                        struct hn_any *args;                
+                } message;
+                struct {
+                        int           argc;
+                        struct hn_any **argv;                
+                } array;
+                struct {
+                        char          *stack;                
+                        hn_type       type;                
+                        char          *name;                
+                } object;
+        } u;
+} hn_any;
+\end{verbatim}}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The Message Queue}
+
+The C process and HyperNeWS run asynchronously.
+The C interface maintains a queue of messages
+from HyperNeWS, which are distributed to procedures
+specified by the programmer. 
+
+The message queue and distribution mechanism are
+started with \verb#hn_listen#.  The registering
+of procedures is done with \verb#hn_register#.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Message Synchronisation}
+
+Sometimes, for instance when an object's value
+is required, messages must be synchronised.
+
+\begin{itemize}
+\item
+A message asking for a synchnized reply is sent to
+HyperNeWS.
+\item
+NeWS processes the message under a monitor,
+and sends back a {\em synchronization token} and
+a reply.  The are guaranteed to be back-to-back.
+\item
+The C client scans the message list for the
+synchronization token. If there is none it queues
+messages until one arrives.
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Programming the Interface}
+
+To interface with HyperNeWS a C client must:
+\begin{enumerate}
+\item
+Define the HyperNeWS objects with which it will
+communicate.
+\item
+Define the name and nature of the messages (from 
+HyperNeWS objects) it will deal with, and associate
+C routines with these messages.
+\item
+Establish a connection with the stack containing the
+defined messages.
+\end{enumerate}
+\end{slide}
+
+
+\begin{slide}{}
+{\large\bf An example Program}
+
+{\small\begin{verbatim}
+#include <stdio.h>
+#include <hypernews.h>
+
+hn_any *CEx, *next, *prev;
+
+main(argc, argv)
+int argc;
+char *argv[];
+{
+  int go_next(), go_prev();
+
+  if (!hn_start(argv[0]))
+          exit(1);
+
+  CEx = hn_new_object((char *)NULL, hn_Stack, "CExample");
+  next = hn_new_object("CExample", hn_Button, "next");
+  prev = hn_new_object("CExample", hn_Button, "prev");
+
+  hn_register(go_next, hn_new_message(
+                  next, "Action", hn_new_array_body(1)));        
+  hn_register(go_prev, hn_new_message(
+                  prev, "Action", hn_new_array_body(1)));        
+
+  hn_connect(CEx);
+  hn_listen(10000);
+
+  hn_stop();
+  exit(0);
+}
+
+int go_next(arg, argc, argv)
+hn_any *arg;
+int argc;
+hn_any *argv[];
+{
+  hn_send(CEx, "GoNextCard", hn_new_array_body(0));
+}
+
+int go_prev(arg, argc, argv)
+hn_any *arg;
+int argc;
+hn_any *argv[];
+{
+  hn_send(CEx, "GoPreviousCard", hn_new_array_body(0));
+}
+
+\end{verbatim}}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Adding New Routines}
+
+Sometimes you may want to add a new routine.
+Here is an example:
+
+{\small\begin{verbatim}
+void hn_setup_get_exec()
+{
+        hn_ps("/GetExec { 1 index begin get dup xcheck\ 
+		 {exec} if end } def\n");
+}
+hn_any *hn_get_exec(object, param)
+hn_any *object;
+char *param;
+{
+        hn_any *any;
+        if (!hn_ok())
+                return(NULL);
+        if (!hn_valid_object(object)) {
+                hn_error("hn_get: invalid object");
+                return(NULL);
+        }       
+                hn_write(object);
+                hn_flush_input();
+                hnps_name(param);
+                hn_ps("GetExec\n");
+                hn_ps("PrintClient\n");
+                return(hn_read_sync(hn_forever));
+} 
+\end{verbatim}}
+\end{slide}

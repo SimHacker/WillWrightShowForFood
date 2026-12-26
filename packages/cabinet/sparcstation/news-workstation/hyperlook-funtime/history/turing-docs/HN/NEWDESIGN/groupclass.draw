@@ -1,0 +1,51 @@
+BeginDrawing
+MX 0 0 554.0 592.0 false BL false WH 1 DR [
+MX 512.0 306.4001 42.0 -64.4 true BL true WH 1 2 LI
+MX 480.0 306.4001 -32.0 -66.4 true BL true WH 1 2 LI
+MX 328.0 450.4001 -120.0 -106.4001 true BL true WH 1 2 LI
+MX 360.0 448.0 128.0 -101.5999 true BL true WH 1 2 LI
+MX 352.0 98.4001 56.0 -56.0 true BL true WH 1 2 LI
+MX 328.0 98.4001 -56.0 -56.0 true BL true WH 1 2 LI
+MX 112.0 202.4001 -8.0 -64.0 true BL true WH 1 2 LI
+MX 296.0 488.0 104.0 -40.0 true BL true WH 1 RE
+MX 296.0 560.0 104.0 -40.0 true BL true WH 1 RE
+MX 152.0 344.0 104.0 -40.0 true BL true WH 1 RE
+MX 440.0 344.0 104.0 -40.0 true BL true WH 1 RE
+MX 168.0 136.0 104.0 -40.0 true BL true WH 1 RE
+MX 40.0 136.0 104.0 -40.0 true BL true WH 1 RE
+MX 288.0 136.0 104.0 -40.0 true BL true WH 1 RE
+MX 232.0 40.0 104.0 -40.0 true BL true WH 1 RE
+MX 320.0 458.4001 56.7972 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(drawable) ] TE
+MX 312.0 530.4001 65.3654 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(root object) ] TE
+MX 176.0 314.4001 57.5815 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(container) ] TE
+MX 464.0 314.4001 42.0135 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(control) ] TE
+MX 200.0 106.4001 37.3516 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(layout) ] TE
+MX 56.0 106.4001 69.2429 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(OL window) ] TE
+MX 320.0 106.4001 35.7977 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(group) ] TE
+MX 264.0 0.4002 42.0134 39.5998 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(control) (area) ] TE
+MX 200.0 304.0 -64.0 -64.0 true BL true WH 1 2 LI
+MX 208.0 304.0 64.0 -64.0 true BL true WH 1 2 LI
+MX 344.0 488.0 0.0 32.0 true BL true WH 1 1 LI
+MX 344.0 560.0 0.0 32.0 true BL true WH 1 1 LI
+MX 400.0 240.0 104.0 -40.0 true BL true WH 1 RE
+MX 432.0 210.4 38.92 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(button) ] TE
+MX 264.0 202.4001 -48.0 -64.0 true BL true WH 1 2 LI
+MX 96.0 202.4001 -96.0 -64.0 true BL true WH 1 2 LI
+MX 296.0 202.4001 48.0 -64.0 true BL true WH 1 2 LI
+MX 72.0 240.0 104.0 -40.0 true BL true WH 1 RE
+MX 80.0 210.4001 80.9191 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(base window) ] TE
+MX 232.0 240.0 104.0 -40.0 true BL true WH 1 RE
+MX 248.0 200.4001 69.2576 39.5999 true BL false WH 1 /Helvetica-Oblique /Center [
+(component) (container) ] TE
+] ME
+EndDrawing

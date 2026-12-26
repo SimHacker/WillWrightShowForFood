@@ -1,0 +1,166 @@
+\documentstyle[11pt,palatino,a4]{article}
+\input{pssfonts}
+\begin{document}
+\section*{Dear HyperNeWS developer,}
+
+We are glad that you have volunteered to be a beta tester for
+HyperNeWS 1.5.
+HyperNeWS version 1.5 is a major step forward in the development of HyperNeWS.
+Here is a quick summary of the changes we have made:
+\begin{itemize}
+\item HyperNeWS is faster;
+\item it uses {\em much} less memory;
+\item it is integrated with the SUN desktop;
+\item the user interface is improved;
+\item and it is Extensible
+\end{itemize}
+
+The manual is not yet ready. We are working hard on this.
+Also due to be released is the {\it HyperNeWS+pack}. 
+This will be a package which contains a comprehensive set of
+tools aimed at HyperNeWS developers.
+
+Please let us known if you have any problems 
+when running HyperNeWS
+{\it We need your feedback to make sure that the final release is
+to your liking}. 
+Also any questions about new HyperNeWS features, 
+the drawing tool, installation, etc. are welcome!
+\vspace{1em}
+\noindent Have fun,
+
+\vspace{1.3cm}
+Arthur van Hoff
+
+\vspace{1cm}
+The Turing Institute
+
+36 North Hanover Street
+
+Glasgow G1 2AD
+
+United Kingdom
+
+Telephone: +44 41 552 6400
+
+Email: hypernews@turing.ac.uk
+
+\vspace{1cm}
+\section*{Copyright Notice}
+Copyright (C) The Turing Institute 1989-1992, All rights reserved.
+This software is distributed under the terms of the
+GNU General Public Licence (Version 2). 
+If you wish to vary these terms you must contact The Turing Institute.
+\newpage
+\section*{Installing HyperNeWS}
+
+
+HyperNeWS requires OpenWindows version 2.0 with TNT version 2.0, or
+OpenWindows version 3.0 with TNT version 3.0. 
+If you are running OpenWindows version 2.0 and you don't have
+TNT version 2.0 then you will have to get it from
+SUN or contact the Turing Institute for more information.
+
+\begin{itemize}
+\item Extract the release files from the floppy disk using:
+\begin{verbatim}
+tar xvf /dev/fd0
+\end{verbatim}
+This will produce the following compressed tar files:
+\begin{verbatim}
+HyperNeWS1.5.beta.tar.Z
+compat.1.4.beta.tar.Z
+demo.tar.Z
+\end{verbatim}
+\item Uncompress the tar files using:
+\begin{verbatim}
+uncompress *.Z
+\end{verbatim}
+\item Extract from the tar files using:
+\begin{verbatim}
+tar xvf HyperNeWS1.5.beta.tar
+tar xvf compat.1.4.beta.tar
+tar xvf demo.tar
+\end{verbatim}
+\item You can now remove the tar files using:
+\begin{verbatim}
+rm HyperNeWS1.5.beta.tar compat.1.4.beta.tar demo.tar
+\end{verbatim}
+\item If you want to use the demo stacks you must move the
+\verb$demo$ directory into the HyperNeWS stacks directory:
+\begin{verbatim}
+mv demo HyperNeWS1.5/stacks
+\end{verbatim}
+\item If you want to use HyperNeWS1.4 stacks you must include the
+compatibility package. This is made effective by moving the
+\verb$compat1.4$ directory into the HyperNeWS stacks directory:
+\begin{verbatim}
+mv compat1.4 HyperNeWS1.5/stacks
+\end{verbatim}
+\end{itemize}
+After creating the release directory \verb$HyperNeWS1.5$ using the
+above instructions you can move it and install it anywhere in the
+file system\footnote{
+You can install HyperNeWS on read-only file systems 
+(if you have the permission to do so).
+}. 
+The recommended default directory is \verb$/usr/src/hypernews$.
+
+\newpage
+\section*{Starting HyperNeWS}
+
+After you have finished the installation you can start HyperNeWS
+by typing the following (assuming HyperNeWS is installed in 
+\verb$/usr/src/hypernews$):
+\begin{verbatim}
+/usr/src/hypernews/bin/hypernews
+\end{verbatim}
+This will start HyperNeWS under OpenWindows version 2.0 or version 3.0.
+It can also be used when OpenWindows has not been started (yet), in this
+case it will be started for you (this is the preferred option).
+The \verb$hypernews$ command will accept the following flags:
+\begin{itemize}
+\item \verb$-c$ Quick startup, no introduction.
+\item \verb$-ow "options"$ Options which are to be passed to OpenWindows.
+\item \verb$-fix$ Restart HyperNeWS and attempt to fix things (experts only).
+\end{itemize}
+HyperNeWS recognizes the following environment variables which you may
+want to initialize in your \verb$.login$ file (not required):
+\begin{itemize}
+\item \$\verb$HNHOME$ The directory where HyperNeWS is installed. When this
+variable is set you will not be asked to enter it when starting HyperNeWS.
+\item \$\verb$HNPATH$ A colon separated list of resource directories which 
+HyperNeWS should use when searching for resources and stacks.
+\item \$\verb$OPENWINHOME$ The directory where OpenWindows is installed.
+\item \$\verb$OPENWINOPTIONS$ Options passed to OpenWindows when starting up.
+\end{itemize}
+You also may want to add \$\verb$HNHOME/bin$ to your search path.
+
+\newpage
+
+\section*{Notes}
+
+\begin{itemize}
+\item {\it HyperDraw} The HyperDraw drawing tool has been enhanced with
+many new features. Also, a \verb$hyperdraw$ shell script is provided which
+opens a drawing for you from the command line.
+\item {\it filemgr} When starting HyperNeWS it will install
+itself in the SUN desktop file manager database. This means that you
+can open stacks and drawings from the file manager.
+\item {\it hnpsh} The \verb$hnpsh$ program (when executed from the command line
+with a \verb$-i$ flag) gives you direct access to the PostScript
+functionality of HyperNeWS in a similar fashion as the \verb$psh$ command.
+\item {\it Resource Manager} The resource manager is used by opening the
+stack called \verb$ResourceMgr$. It is used to find stacks and other resources
+such as classes, images, sounds etc.
+\item {\it Stack Manager} The stack manager is used by opening the
+stack called \verb$StackMgr$. It is used to browse stacks which are
+currently loaded or which are in the trash.
+\item {\it Demos} The demo package contains a number of HyperNeWS stacks.
+The demos (when installed) can be executed from the \verb$Demos$ stacks.
+\item {\it Client programming} 
+The demos directory also contains some examples of how to program the
+client interface.
+\end{itemize}
+
+\end{document}

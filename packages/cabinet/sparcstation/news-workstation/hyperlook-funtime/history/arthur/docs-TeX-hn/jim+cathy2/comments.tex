@@ -1,0 +1,23 @@
+% Tim's additions so that he can make comments
+\newcounter{commentcount}
+\def\havecomments{
+\long\def\comment##1{%
+\stepcounter{commentcount}
+\par\noindent%
+{\bf (\thecommentcount) }%
+{\sf##1}\par}
+\long\def\change##1{
+\begingroup
+\setbox0=\hbox{\begin{minipage}{\textwidth}\strut##1\strut\end{minipage}}
+\vskip\lineskip\par\noindent\hskip -2pt
+\vrule height \ht0 width 1pt \hskip 1pt
+\box0\par\vskip\lineskip
+\endgroup}
+\def\u##1{\underline{##1}}
+}
+% Default if you want to ignore the comments
+\def\donthavecomments{
+\long\def\comment##1{\relax}
+\long\def\change##1{##1}
+\def\u##1{##1}
+}

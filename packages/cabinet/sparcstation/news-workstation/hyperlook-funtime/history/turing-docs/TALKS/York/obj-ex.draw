@@ -1,0 +1,122 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: tim
+BeginDrawing
+MX 0 0 838 384 false Bl false Wh 1 DR [
+MX 0 0 384 384 false Bl false Wh 1 DR [
+MX 0 0 384 384 true Bl true Wh 1 RE
+MX 0 288 384 96 false Bl false Wh 1 DR [
+MX 0 0 336 48 false Bl false Wh 1 DR [
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+MX 48 48 336 48 false Bl false Wh 1 DR [
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+]ME
+MX 0 192 384 96 false Bl false Wh 1 DR [
+MX 0 0 336 48 false Bl false Wh 1 DR [
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+MX 48 48 336 48 false Bl false Wh 1 DR [
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+]ME
+MX 0 96 384 96 false Bl false Wh 1 DR [
+MX 0 0 336 48 false Bl false Wh 1 DR [
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+MX 48 48 336 48 false Bl false Wh 1 DR [
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+]ME
+MX 0 0 384 96 false Bl false Wh 1 DR [
+MX 0 0 336 48 false Bl false Wh 1 DR [
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+MX 48 48 336 48 false Bl false Wh 1 DR [
+MX 192 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 96 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 288 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+MX 0 0 48 48 false Bl true 0.73 0.73 0.73 1 RE
+]ME
+]ME
+MX 0 0 384 384 true Bl false Wh 1 RE
+0.1942 0 0 0.2408 52 100 206 166.125 false Bl false Wh 1 DR [
+MX -1 -1.875 208 168 true Bl true Wh 1 [8 24 72 16 80 48 64 112 88 160 88 168 96 168 96 160 104 152 112 160 112 168 120 168 120 160 144 112 128 48 136 16 200 24 208 0 192 8 112 8 104 16 96 8 24 8 16 8 0 0] SP
+MX 103 150.123 0 0 true Bl true Wh 1 0 LI
+MX 70 13.123 67 8 true Bl true Wh 1 OV
+MX 103 50.123 25 -9 true Bl false Wh 1 0 AR
+MX 102 50.123 -24 -6 true Bl false Wh 1 0 AR
+MX 76 33.123 5 4 true Bl true Wh 1 [0 0 5 1 1 4] PO
+MX 95 30.123 16 8 true Bl true Wh 1 [8 0 16 4 8 8 0 4] PO
+MX 125 31.123 6 5 true Bl true Wh 1 [6 0 0 3 5 5] PO
+MX 104 48.123 22 103 true Bl true Wh 1 [7 92 17 61 19 27 21 0 22 27 20 62 10 92 0 103 0 103] SP
+]ME
+0.2941 0 0 0.2778 4 196 136 144 false Bl false Wh 1 DR [
+MX 0 0 136 144 false Bl false Wh 1 DR [
+MX 0 0 136 144 false Bl false Wh 1 DR [
+MX 24 112 20 24 true Wh true Bl 1 [0 24 20 8 16 8 16 0 4 0 0 8] PO
+MX 0 0 136 128 true Wh true Bl 1 [32 16 52 36 56 56 44 56 24 40 8 40 0 48 0 64 8 72 24 112 40 128 48 128 72 124 96 108 112 88 128 56 136 24 136 0 32 0] PO
+MX 32 116 24 28 true Wh true Bl 1 [0 28 8 20 24 8 16 4 8 0 0 12] PO
+MX 32 80 16 8 true Wh true Wh 1 [0 4 4 0 8 4 16 4 4 8] PO
+MX 8 52 8 4 true Wh true Wh 1 [4 0 0 0 4 4 8 4] PO
+MX 16 40 8 4 true Wh true Wh 1 [4 0 0 0 4 4 8 4] PO
+MX 60 56 -24 4 true Wh false Wh 1 0 AR
+MX 40 112 16 12 false Bl true Bl 1 RE
+MX 72 12 56 100 true Wh true Wh 1 [0 96 8 92 28 72 44 40 52 12 52 0 56 0 56 12 48 40 32 72 16 92 0 100] PO
+]ME
+]ME
+]ME
+]ME
+MX 454 0 384 384 false Bl false Wh 1 DR [
+MX 0 0 384 384 true Bl true Wh 1 RE
+MX 0 288 384 96 false Bl false Wh 1 DR [
+4 #g
+9 #g
+]ME
+MX 0 192 384 96 false Bl false Wh 1 DR [
+15 #g
+20 #g
+]ME
+MX 0 96 384 96 false Bl false Wh 1 DR [
+26 #g
+31 #g
+]ME
+MX 0 0 384 96 false Bl false Wh 1 DR [
+37 #g
+42 #g
+]ME
+MX 0 0 384 384 true Bl false Wh 1 RE
+0.29 0 0 0.28 4 196 136 144 false Bl false Wh 1 DR [
+59 #g
+]ME
+0.45 0 0 0.39 52 100 88 103 false Bl false Wh 1 DR [
+MX 0 0 88 103 false Bl false Wh 1 DR [
+MX -4 0 96 80 true Bl true Wh 1 [8 8 36 12 28 32 40 64 8 64 16 72 40 80 44 80 48 80 56 80 80 72 88 64 56 64 68 32 60 12 88 8 96 0 8 0 0 0] SP
+MX 31.311 79 24 24 true Bl true Wh 1 OV
+MX 39.3105 75 8 11 false Bl true Wh 1 RE
+]ME
+]ME
+]ME
+]-64 288 ME
+EndDrawing

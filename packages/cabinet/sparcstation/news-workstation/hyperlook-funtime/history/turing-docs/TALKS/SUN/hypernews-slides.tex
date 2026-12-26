@@ -1,0 +1,197 @@
+\begin{slide}{}
+\begin{center}
+\LARGE\bf HyperNeWS
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+\hnspecial{672pt}{432pt}{0.60}{intro.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf What is HyperNeWS?}
+
+\begin{itemize}
+\item
+An object-oriented system implemented in PostScript.
+\item
+Easy to use -- direct manipulation interface.
+\item
+A stand-alone programming environment.
+\item 
+Communication with multiple external clients.
+\item
+Persistence-- objects can be shared and saved.
+\item
+Simple -- core has $< 9000$ lines of code.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf History}
+
+\begin{itemize}
+\item
+GoodNeWS {\em Summer '87}
+\item
+HyperNeWS1.2 {\em Spring '88}
+\item
+Intensive use {\em Summer '88 -- Spring '89}
+\item
+Complete rewrite  {\em August '89}
+\item
+Port to OpenWindows2.0 {\em Fall '90}
+\item
+$\ldots$??
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The role of PostScript}
+
+\begin{itemize}
+\item
+Scripting is in PostScript.
+\item
+HyperDraw is the HyperNeWS graphics editor.
+\item
+All HyperNeWS graphics are in HyperDraw format.
+\item
+HyperDraw can import EPSF files.
+\item
+All objects are saved as PostScript data.
+\item
+All objects can be saved as a HyperDraw EPSF.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\hnspecial{619pt}{536pt}{0.60}{puma1.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The structure of HyperNeWS}
+
+\begin{itemize}
+\item
+Fixed class hierarchy.
+\item
+Stack, Card, Background, Object hierarchy.
+\item
+Unreliable message passing along object hierarchy.
+\item
+Single control thread.
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+\hnspecial{487pt}{396pt}{0.80}{events.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Object types}
+
+\begin{enumerate}
+\item
+{\bf Text} -- editable, scrollable, boxed etc.
+\item
+{\bf Button} -- pushbutton, checkbox, drawing or invisible.
+\item
+{\bf Slider} -- vertical, boxed, or can be displayed in a scrollbar form.
+\item
+{\bf PullDown} -- menu selection.
+\item
+{\bf ColorSelect} -- selects a color from a menu, or color pallet.
+\item
+{\bf Canvas} -- area for foreign application use.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+Programming HyperNeWS
+\begin{enumerate}
+\item
+New object types can be created by modifying existing object types.
+\item
+Scripts modify display and behaviour of objects.
+\item
+Scripts define interaction between objects and between objects and clients.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf External Interfaces}
+
+External interfaces exist to the following languages:
+\begin{description}
+\item[{\bf 'C'\/\/}]
+A set of high
+level functions send and receive data between a 'C' client
+and HyperNeWS.
+\item[{\bf Prolog}] A Prolog interface is available, built on the 
+'C' interface.
+\end{description}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Scripting and PdB}
+\begin{itemize}
+\item
+PostScript is a barrier to casual users.
+\item
+PdB translates from a ``C-like'' language to PS.
+\item
+There are debugging hooks,
+\item
+and an optimizer.
+\item
+Other languages can implemented.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\bf PdB}
+\begin{verbatim}
+int sum2n(int n)
+{
+        int sum = 0, i;
+
+        for (i = 1 ; i <= n ; i++)
+                sum += i;
+
+        return sum;
+}
+\end{verbatim}
+{\bf Optimized PostScript}
+\begin{verbatim}
+/sum2n {
+    % int -- int
+    0 1 1 4 -1 roll {add} for
+} def
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Issues for discussion}
+\begin{itemize}
+\item
+Environmental issues.
+\item
+Cohabitation with TNT.
+\item
+Cohabitation with X.
+\item
+Thin wire.
+\end{itemize}
+\end{slide}
+

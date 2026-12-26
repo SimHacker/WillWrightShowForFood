@@ -1,0 +1,198 @@
+BeginDrawing
+MX 0 0 593.0 886.0 false BL false WH 1 DR [
+MX 164.0 477.0 278.0 -470.0 false BL true 0.87 0.87 0.87 1 1 RE
+MX 168.0 100.0 267.0 -28.0 true BL true WH 1 RE
+MX 186.0 251.0 240.0 -27.0 true BL true WH 1 RE
+MX 180.0 696.0 240.0 -27.0 true BL true WH 1 RE
+MX 459.0 647.0 103.0 -64.0 true BL true WH 1 RE
+MX 260.0 886.0 66.0 -26.0 true BL true WH 3 RE
+MX 294.0 859.0 0.0 -20.0 true BL true WH 1 2 LI
+MX 180.0 745.0 240.0 47.0 true BL false WH 1 DR [
+MX 0.0 47.0 240.0 -27.0 true BL true WH 1 RE
+MX 115.0 20.0 0.0 -20.0 true BL true WH 1 2 LI
+] ME
+MX 299.0 635.4 82.8088 21.5999 true BL false WH 1 /Times-Roman /Left [ (New\
+ argument) ] TE
+MX 295.0 669.0 0.0 -49.0 true BL true WH 1 2 LI
+MX 180.0 697.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 179.0 792.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 180.0 572.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 181.0 572.0 240.0 -27.0 true BL true WH 1 RE
+MX 296.0 545.0 0.0 -75.0 true BL true WH 1 2 LI
+MX 180.0 424.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 179.0 44.0 240.0 -27.0 true BL true WH 1 RE
+MX 304.0 47.4 21.7695 21.5999 true BL false WH 1 /Times-Roman /Left [ (Yes) ] TE
+MX 295.0 73.0 0.0 -29.0 true BL true WH 1 2 LI
+MX 180.0 252.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 181.0 300.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 275.0 861.4001 33.4459 21.5999 true BL false WH 1 /Times-Roman /Left [ (Login)
+] TE
+MX 245.0 766.4001 101.4841 21.5999 true BL false WH 1 /Times-Roman /Left [ (Data\
+ entry/editing) ] TE
+MX 195.0 594.4001 208.8071 21.5999 true BL false WH 1 /Times-Roman /Center [ (Ask\
+ user to select a model of opinion) ] TE
+MX 221.0 546.4001 146.9983 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Construct initial argument) ] TE
+MX 219.0 388.4001 6 21.5999 true BL false WH 1 /Times-Roman /Center [ () ] TE
+MX 239.0 446.4001 99.9309 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Display argument) ] TE
+MX 211.0 323.4001 170.308 21.5999 true BL false WH 1 /Times-Roman /Center [ (Ask\
+ which warrant is disputed) ] TE
+MX 190.0 275.4001 216.9272 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Search for and cite support for warrant) ] TE
+MX 191.0 76.4001 225.901 21.5999 true BL false WH 1 /Times-Roman /Center [ (User\
+ wants to update the model as well?) ] TE
+MX 221.0 20.0 160.1861 21.5999 true BL false WH 1 /Times-Roman /Center [ (Update\
+ the warrant in model) ] TE
+MX 101.0 402.4001 6 21.5999 true BL false WH 1 /Times-Roman /Center [ () ] TE
+MX 201.0 718.4001 209.1847 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Display known arguments about case) ] TE
+MX 222.0 630.4001 6 21.5999 true BL false WH 1 /Times-Roman /Center [ () ] TE
+MX 255.0 671.4001 82.0389 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(User's option?) ] TE
+MX 227.0 813.4001 136.4549 21.5999 true BL false WH 1 /Times-Roman /Center [ (Ask\
+ user to select a case) ] TE
+MX 469.0 587.4002 88.2543 57.5998 true BL false WH 1 /Times-Roman /Center [ (Ask\
+ user to) (select argument) (and model) ] TE
+MX 469.0 662.4001 99.945 39.5999 true BL false WH 1 /Times-Roman /Right [ 
+(view/edit existing) (argument) ] TE
+MX 295.0 224.0 0.0 -29.0 true BL true WH 1 2 LI
+MX 249.0 226.4001 112.7541 21.5999 true BL false WH 1 DR [
+MX 0.0 0.0 112.7541 21.5999 true BL false WH 1 /Times-Roman /Center [ (User still\
+ disagrees?) ] TE
+] ME
+MX 180.0 100.0 240.0 95.0 true BL false WH 1 DR [
+MX 0.0 0.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 31.0 21.4001 178.0638 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Update the warrant in argument) ] TE
+MX 0.0 48.0 240.0 47.0 true BL false WH 1 DR [
+9 #g 10 #g ] ME
+MX 17.0 71.4001 206.4558 21.5999 true BL false WH 1 DR [
+MX 0.0 0.0 206.4558 21.5999 true BL false WH 1 /Times-Roman /Center [ (Ask for\
+ revised strength and backing) ] TE
+] ME
+] ME
+MX 304.0 198.4001 21.7695 21.5999 true BL false WH 1 /Times-Roman /Left [ (Yes) ]
+TE
+MX 295.0 396.0 0.0 -49.0 true BL true WH 1 2 LI
+MX 299.0 362.4 49.7549 21.5999 true BL false WH 1 /Times-Roman /Left [ (Disagree)
+] TE
+MX 23.0 388.0 131.0 43.0 true BL false WH 1 DR [
+MX 0.0 43.0 131.0 -43.0 true BL true WH 1 RE
+MX 8.0 0.4 113.9166 39.5999 true BL false WH 1 /Times-Roman /Center [ (Search for\
+ and cite) (conflicting evidence) ] TE
+] ME
+MX 2.0 632.0 66.0 26.0 true BL false WH 1 DR [
+MX 0.0 26.0 66.0 -26.0 true BL true WH 3 RE
+MX 18.0 2.4 35.0139 21.5999 true BL false WH 1 /Times-Roman /Center [ (Finish) ]
+TE
+] ME
+MX 205.0 643.4001 24.8918 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Quit) ] TE
+MX 178.0 826.0 -38.0 0.0 true BL true WH 1 1 LI
+MX 140.0 826.0 0.0 -144.0 true BL true WH 1 0 LI
+MX 236.0 645.0 -168.0 0.0 true BL true WH 1 2 LI
+MX 476.0 389.0 77.0 43.0 true BL false WH 1 DR [
+MX 0.0 43.0 77.0 -43.0 true BL true WH 1 RE
+MX 11.0 2.4001 52.8773 39.5998 true BL false WH 1 /Times-Roman /Center [ (Store)
+(argument) ] TE
+] ME
+MX 179.0 451.0 -93.0 0.0 true BL true WH 1 1 LI
+MX 179.0 463.0 -179.0 0.0 true BL true WH 1 1 LI
+MX 86.0 451.0 0.0 -20.0 true BL true WH 1 0 LI
+MX 1.0 463.0 0.0 -407.0 true BL true WH 1 0 LI
+MX 1.0 0.0 0.0 58.0 true BL true WH 1 2 LI
+MX 294.0 17.0 0.0 -17.0 true BL true WH 1 0 LI
+MX 294.0 0.0 -294.0 0.0 true BL true WH 1 0 LI
+MX 513.0 684.0 0.0 -37.0 true BL true WH 1 2 LI
+MX 461.0 558.0 103.0 -30.0 true BL true WH 1 RE
+MX 468.0 532.0 85.1468 21.5999 true BL false WH 1 /Times-Roman /Center [ (Load\
+ argument) ] TE
+MX 515.0 583.0 0.0 -25.0 true BL true WH 1 2 LI
+MX 420.0 457.0 94.0 0.0 true BL true WH 1 1 LI
+MX 514.0 528.0 0.0 -71.0 true BL true WH 1 0 LI
+MX 553.0 410.0 40.0 0.0 true BL true WH 1 0 LI
+MX 593.0 410.0 0.0 320.0 true BL true WH 1 0 LI
+MX 593.0 730.0 -173.0 0.0 true BL true WH 1 2 LI
+MX 154.0 661.0 99.0 42.0 false BL false WH 1 DR [
+MX 0.0 42.0 98.0 -42.0 false BL true WH 1 RE
+MX 77.0 20.0 21.0 15.0 true BL true WH 1 0 LI
+MX 99.0 8.0 -22.0 12.0 true BL true WH 1 0 LI
+] ME
+MX 140.0 681.0 91.0 0.0 true BL true WH 1 0 LI
+MX 122.0 662.4001 54.0246 21.5999 true BL false WH 1 /Times-Roman /Center [ (New\
+ case) ] TE
+MX 252.0 669.0 -16.0 -23.0 true BL true WH 1 0 LI
+-1.0 0.0 0.0 -1.0 434.0 704.0 99.0 42.0 false BL false WH 1 DR [
+83 #g 84 #g 85 #g ] ME
+MX 357.0 684.0 155.0 0.0 true BL true WH 1 0 LI
+-1.0 0.0 0.0 -1.0 438.0 213.0 74.0 -45.0 false BL true 0.87 0.87 0.87 1 1 RE
+MX 364.0 224.0 14.0 27.0 false BL true WH 1 DR [
+MX 0.0 0.0 0.0 27.0 true BL true WH 1 0 LI
+MX 0.0 27.0 14.0 -13.0 true BL true WH 1 0 LI
+0.0 -1.0 -1.0 0.0 14.0 14.0 14.0 14.0 true BL true WH 1 0 LI
+] ME
+MX 364.0 224.0 14.0 14.0 true BL true WH 1 0 LI
+MX 364.0 251.0 14.0 -13.0 true BL true WH 1 0 LI
+MX 180.0 423.0 240.0 -27.0 true BL true WH 1 RE
+MX 244.0 398.4001 95.2402 21.5999 true BL false WH 1 DR [
+MX 0.0 0.0 95.2402 21.5999 true BL false WH 1 /Times-Roman /Center [ (User's\
+ response?) ] TE
+] ME
+MX 173.0 431.0 70.0 -42.0 false BL true 0.87 0.87 0.87 1 1 RE
+-1.0 0.0 0.0 -1.0 243.0 423.0 14.0 27.0 false BL true WH 1 DR [
+93 #g 94 #g 95 #g ] ME
+-1.0 0.0 0.0 -1.0 243.0 423.0 14.0 14.0 true BL true WH 1 0 LI
+-1.0 0.0 0.0 -1.0 243.0 396.0 14.0 -13.0 true BL true WH 1 0 LI
+MX 175.0 389.4001 52.8775 39.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Check) (argument) ] TE
+MX 228.0 409.0 -74.0 0.0 true BL true WH 1 2 LI
+MX 343.0 388.0 98.0 42.0 true BL false WH 1 DR [
+-1.0 0.0 0.0 -1.0 98.0 0.0 98.0 -42.0 false BL true 0.87 0.87 0.87 1 1 RE
+MX 0.0 8.0 14.0 27.0 false BL true WH 1 DR [
+93 #g 94 #g 95 #g ] ME
+MX 0.0 8.0 14.0 14.0 true BL true WH 1 0 LI
+MX 0.0 35.0 14.0 -13.0 true BL true WH 1 0 LI
+] ME
+MX 358.0 410.0 119.0 0.0 true BL true WH 1 2 LI
+MX 386.0 410.4001 34.2013 21.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Agree) ] TE
+MX 184.0 218.0 65.0 41.0 true BL false WH 1 DR [
+MX 0.0 41.0 65.0 -41.0 false BL true 0.87 0.87 0.87 1 1 RE
+-1.0 0.0 0.0 -1.0 65.0 33.0 14.0 27.0 false BL true WH 1 DR [
+93 #g 94 #g 95 #g ] ME
+-1.0 0.0 0.0 -1.0 65.0 33.0 14.0 14.0 true BL true WH 1 0 LI
+-1.0 0.0 0.0 -1.0 65.0 6.0 14.0 -13.0 true BL true WH 1 0 LI
+] ME
+MX 235.0 237.0 -234.0 0.0 true BL true WH 1 2 LI
+MX 202.0 217.4001 17.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (No) ]
+TE
+MX 164.0 108.0 28.0 -43.0 false BL true 0.87 0.87 0.87 1 1 RE
+-1.0 0.0 0.0 -1.0 192.0 100.0 14.0 27.0 false BL true WH 1 DR [
+93 #g 94 #g 95 #g ] ME
+-1.0 0.0 0.0 -1.0 192.0 100.0 14.0 14.0 true BL true WH 1 0 LI
+-1.0 0.0 0.0 -1.0 192.0 73.0 14.0 -13.0 true BL true WH 1 0 LI
+MX 177.0 86.0 -176.0 0.0 true BL true WH 1 2 LI
+MX 166.0 67.0 17.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (No) ] TE
+MX 461.0 172.6001 117.9886 70.3999 true BL false WH 1 /Times-Bold /Center [ 
+(Main) (Argumentation) (Loop) ] TE
+MX 261.0 756.6001 6 26.3999 true BL false WH 1 /Times-Roman /Center [ () ] TE
+MX 411.0 769.0 7.0 21.5999 true BL false WH 1 /Times-Roman /Right [ (1) ] TE
+MX 411.0 601.0 7.0 21.5999 true BL false WH 1 /Times-Roman /Right [ (3) ] TE
+MX 412.0 452.0 7.0 21.5999 true BL false WH 1 /Times-Roman /Right [ (4) ] TE
+MX 412.0 176.0 7.0 21.5998 true BL false WH 1 /Times-Roman /Right [ (5) ] TE
+-1.0 0.0 0.0 -1.0 441.0 65.0 17.0 -42.0 false BL true 0.87 0.87 0.87 1 1 RE
+MX 424.0 73.0 14.0 27.0 false BL true WH 1 DR [
+93 #g 94 #g 95 #g ] ME
+MX 424.0 73.0 14.0 14.0 true BL true WH 1 0 LI
+MX 424.0 100.0 14.0 -13.0 true BL true WH 1 0 LI
+MX 413.0 726.0 7.0 21.5999 true BL false WH 1 /Times-Roman /Right [ (2) ] TE
+] ME
+EndDrawing

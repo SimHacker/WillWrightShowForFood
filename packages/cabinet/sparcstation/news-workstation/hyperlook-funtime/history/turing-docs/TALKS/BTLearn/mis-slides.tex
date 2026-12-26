@@ -1,0 +1,249 @@
+% The Model Inference System
+
+\begin{slide}{}
+\head{Background}
+
+The Model Inference System (MIS)
+was developed by E.\ Shapiro (1981),
+drawing from theoretical studies by (among others)
+Gold (1965, 1967),
+Blum and Blum (1975) and Plotkin (1971).
+
+Gold described the notion of identification in the limit
+and proved sime limits on the capability of learning
+algorithms.
+
+The Blums extended this work to consider the complexity
+of various learning systems.
+
+Plotkin studied the basis of generalization mechanisms
+within first ordwe logic and characterized the notion of
+generalization as subsumption.
+\end{slide}
+
+\begin{slide}{}
+\head{Inductive inference}
+\begin{enumerate}
+\item
+\underline{The Rule Class:} 
+Horn clause logic.
+\item 
+\underline{The Hypothesis Space:}
+All Horn clause programs.
+\item 
+\underline{The Set of Examples and Presentation:}
+Positive and negative ground literals.
+\item 
+\underline{The Class of Inference Methods}
+Top-down refinement graph search
+\item 
+\underline{Criteria for Success}
+Identification in the limit (wrt h-easy functions).
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+\head{Inferring Arithmetic}
+
+\small\begin{tabbing}
+\bf Example facts xx \= $X \leq Y$ \= \kill
+\bf The domain \> integers\\ \\
+\bf The Language \> $0$ \\
+\> $X'$ (successor) \\
+\> $X \leq Y$\\
+\> $\hbox{plus}(X, Y, Z)$\\
+\> $\hbox{times}(X, Y, Z)$\\ \\
+
+\bf Example facts \> $\langle 0 \leq 0, t\rangle$\\
+\> $\langle\hbox{plus}(0, 0', 0), f\rangle$\\
+\> $\langle\hbox{times}(0'', 0'', 0''''), t\rangle$\\ \\
+
+\bf Theory \> $X \leq X$\\
+\> $X \leq Y \leftarrow X \leq Y$ \\ \\
+\> $\hbox{plus}(X, 0, X)$\\
+\> $\hbox{plus}(X, Y', Z') \leftarrow$ \\
+\> \> $\hbox{plus}(X, Y, Z)$\\ \\
+\> $\hbox{times}(X, 0, 0)$\\
+\> $\hbox{times}(X, Y', Z) \leftarrow$\\
+\> \> $\hbox{times}(X, Y, W) \land$\\
+\> \>	$\hbox{plus}(W, X, Z)$
+\end{tabbing}
+\end{slide}
+
+\begin{slide}{}
+\head{The model inference problem}
+
+\small
+The language $\cal L$ is Horn clause logic.
+The sentences of $\cal L$ are of the form
+$$
+p \leftarrow q_1 \land\ldots\land q_n (n  \geq 0)
+$$
+where the $p$s and $q$s are atoms.
+
+Two subsets of $\cal L$ are distinguished.
+${\cal L}_o$ the observational language,
+and ${\cal L}_h$ the hypothesis language.
+We assume ${\cal L}_o \subset {\cal L}_h \subseteq L$.
+Both sublanguages are decidable.
+
+The domain of enquiry is a model $M$ of $\cal L$
+and we assume an oracle for $M$
+which given $\alpha \in {\cal L}_o$ returns
+true iff $\alpha$ is true in $M$.
+The set of observational sentences true in $M$ is
+${\cal L}_o^M$.
+We assume a complete derivation procedure
+and write $\Sigma \vdash p$ to show that $p$ is
+derivable from $\Sigma$.
+
+A set of sentences $\Sigma \subset {\cal L}_h$ is an ${\cal L}_o$
+complete axiomatization for $M$ iff $\Sigma$ is true in $M$
+and $\Sigma \vdash {\cal L}_o^M$
+
+The Model Inference problem is to find
+an ${\cal L}_o$ complete axiomatization for $M$.
+\end{slide}
+
+\begin{slide}{}
+\head{Admissibility requirements}
+
+${\cal L}_o$ should contain enough information to
+refute any false theory.
+
+$({\cal L}_o, {\cal L}_h)$
+is admissible if for every model $M$ of $\cal L$
+and every $\Sigma \subset {\cal L}_h$
+the set $\{\alpha \in {\cal L}_o \mid \Sigma \vdash \alpha\} = 
+{\cal L}_o^M$ implies that $\Sigma$ is true in $M$.
+\end{slide}
+
+
+\begin{slide}{}
+\head{The enumerative algorithm}
+
+\small\begin{tabbing}
+00 \= 00 \= \kill
+Let $h$ be a total recursive function\\
+set $S_f$ to $\emptyset$, $S_t$ to $\emptyset$
+and $k$ to 0.\\
+{\bf repeat}\\
+\> read the next fact $F_n = \langle \alpha, v\rangle$ ($v \in \{t, f\}$)\\
+\> add $\alpha$ to $S_v$\\
+\> {\bf while} there is an $\alpha \in S_f$ such that $\Sigma_k 
+	\vdash_n \alpha$ or\\
+\>\> there is an $\alpha_i \in S_t$ such that $\lnot(\Sigma_k 
+	\vdash_{h(i)} \alpha_i)$ {\bf do}\\
+\>\> output $\Sigma_k$\\
+{\bf forever}\\
+\end{tabbing}
+where $\Sigma \vdash_n \tau$ if there is an $n$-step
+proof of $\tau$ from $\Sigma$.
+We assume a standard enumeration
+$\alpha_1,\ldots,\alpha_n,\ldots$ of ${\cal L}_o$
+and $\Sigma_1,\ldots,\Sigma_n,\ldots$ of finite sets of sentences
+of ${\cal L}_h$.
+
+The algorithm succeeds if there is a $k > 0$ where
+$\Sigma_k$ is an ${\cal L}_o$ complete axiomatization
+of $M$ and $\min\{n\mid \Sigma_k \vdash_n \alpha_i\} < h(i)$
+for almost every $i > 0$
+where $\Sigma_k \vdash \alpha_i$.
+In this case we say that $M$ is an $h$-easy
+model of ${\cal L}$.
+Success means identification in the limit.
+\end{slide}
+
+\begin{slide}{}
+\head{An incremental algorithm}
+
+\begin{itemize}
+\item
+Refinement graphs
+
+\item
+Contradiction backtracing
+
+\item
+Failure detection
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{What are refinement graphs?}
+
+If there is an edge from $A$ to $B$ then
+$A$ subsumes $B$ and a size function is defined 
+so that size($A$) $<$ size($B$).
+
+The graph is generated by an operator.
+The set of refinements of a sentence of size
+less than $n$ must be computable.
+
+There is a most general refinement operator for clausal logic.
+A restricted operator can be used for specific sublanguages.
+
+\end{slide}
+
+\begin{slide}{}
+\head{Facts about refinement graphs}
+
+\small
+The partial order induced by refinement $\rho$
+is $<_\rho$
+
+A refinement graph is {\em complete} for ${\cal L}$
+if every sentence in $\cal L$
+occurs in the graph.
+
+A {\em consistent marking}
+of a graph $G$ is a set of sentences in the graph
+marked false where if $q$ is marked
+and $p <_\rho q$ then $p$ is marked.
+
+A sentence $p$ is a {\em source sentence} of a marking $m$
+is $p$ is not marked and every sentence $q$ s.t. $q <_\rho p$
+is marked.  The set of source sentences of $m$ is
+${\cal L}_p^m$. Those of size $\leq k$ are ${\cal L}_p^m(k)$.
+
+A source sentence of a model $M$ wrt $\rho$ is true in $M$ 
+and every $q <_\rho p$ is false.
+If ${\cal L}_h(k)$ contains a finite ${\cal L}_o$ complete
+axiomatization of $M$ then 
+${\cal L}_\rho^M(k)$
+is also such an axiomatization.
+
+The incremental model inference algorithm
+converges pointwise on
+${\cal L}_\rho^M(k)$
+\end{slide}
+
+\begin{slide}{}
+\head{The incremental algorithm}
+
+\small\begin{tabbing}
+0 \= 00 \= 00 \= \kill
+Set $k$ to $0$,
+set $S_f$ to $\{\Box\}$, $S_t$ to $\emptyset$
+and mark $\Box$ false.\\
+{\bf repeat}\\
+\> read the next fact $F_n = \langle \alpha, v\rangle$ ($v \in \{t, f\}$)\\
+\> add $\alpha$ to $S_v$\\
+\> {\bf repeat}\\
+\> \> {\bf while} ${\cal L}_\rho^m(k) \vdash_n \alpha$ (some $\alpha \in S_f$)
+	{\bf do}\\
+	
+\>\>\> Apply the contradiction backtracing algorithm\\
+\>\>\>	and mark the refuted hypothesis false.\\
+
+\> \> {\bf while} $\lnot{\cal L}_\rho^m(k) \vdash_{h(i)} \alpha_i$ 
+	(some $\alpha_i \in S_t$) {\bf do}\\
+\>\>\> increase $k$ by 1 (search heuristics here).\\
+	
+\> {\bf until} neither loop is entered\\
+\> Output  ${\cal L}_\rho^m(k)$\\
+{\bf forever}
+\end{tabbing}
+
+\end{slide}

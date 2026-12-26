@@ -1,0 +1,183 @@
+
+Aims of the User Interface group
+================================
+
+Many projects spend considerable time and effort on the design
+and implementation of interfaces for their applications. The 
+integration of color, graphics, images, animation, multi media etc. 
+into software is becoming more and more important. Current development 
+system don't provide sufficient support for this multitude of 
+possiblitities to convey information to the user.
+
+The aim of the User Interface group is primarilly to provide support to
+and to develop tools for developers of user interfaces both inside and 
+outside the Institute.
+To achieve this the group has build tools which facilitate the development of
+systems with advanced user interfaces. These tools are used widely 
+in research and commercial projects all over the world.
+In order to be able to provide the highest quality user interfaces,
+the group is continually involved
+in further research into user interface development,
+This allows the group to provide support of 
+those who require the user interface of the future.
+
+Biography for Arthur van Hoff
+=============================
+
+Born in Holland in 1963, Arthur van Hoff graduated with a degree in 
+Computer Science in 1984 from the HIO, Enschede, Holland.
+After that he work for 1 year under supervision of Prof. Donald Michie
+at ITL, Glasgow, where he developed a system for rule induction called
+SuperExpert. Later he developed MacExpert for the Apple Macintosh.
+
+He joined the Turing Institute in 1986.
+He has worked on various projects at the Turing Institute,
+including user interface development tools such as PanelTools,
+GoodNeWS and HyperNeWS, as well as document preparation tools and language
+design (PdB).
+
+While working at the Turing Institute he has gained an MPhil
+from Strathclyde University, Glasgow, on a system for gel
+electrophoresis developed using PanelTools and later HyperNeWS.
+He is currently registered as a Phd student at Strathclyde University,
+concentrating on multi-media and user interfaces.
+His current function within the Turing Institute is head of the user 
+interface group and he is in charge of 4 people and several major contracts.
+
+Biography for Douglas A. Scoular
+================================
+
+Born in England in 1964 and educated in Scotland. Obtained a
+Higher Certificate and Higher Diploma in Computer Studies at
+Napier College, Edinburgh.
+
+He worked with Elcomatic during his placement and developed and
+documented an editor for LED moving display signs.  On completion
+of his course of study at Napier he took up employment with Intelligent
+Terminals Limited, under the direction of Professor Donald Michie, as
+a Software Engineer.  During his time with ITL he was responsible for
+Macintosh development.  He then moved on to work with the Turing
+Institute as Systems Administrator/Software Engineer.
+
+As Systems Administrator he has sole responsibility for the Institute's
+computing environment.  The computing environment is connected to the
+some of the world's biggest networks.  As a member of the User Interface
+Group he is responsible for distribution and maintenance. In this function
+he is also involved in the development of user interfaces for internal
+and external projects.
+
+Biography for Don Hopkins
+=========================
+
+Born in San Diego California in 1966. He graduated in 1990 from the
+University of Maryland at College Park, receiving a BS in Computer
+Science.
+
+Before entering college, he worked for Computer Challenges, implementing
+a Forth programming and graphics system for the Apple ][, for Selfware,
+porting an intelligent typewriter program written in Forth to the Apple
+][, and for KL Ginter and Associates, porting a Videotex interface to
+the Apple ][.
+
+Before graduating college, he worked for Sun Microsystems as a summer
+intern implementing a user interface and extension language for a
+schematic CAD system; for UniPress Software implementing a NeWS based
+user interface to the Emacs text editor; for Wedge Computer implementing
+a VT100 emulator in PostScript; for Grasshopper Group implementing a
+visual PostScript programming and debugging environment for NeWS; for
+the University of Maryland Heterogeneous Systems lab, researching user
+interfaces and implementing pie menus; for the University of Maryland
+Human Computer Interaction lab, researching user interfaces and
+implementing a hypertext browsing and authoring system.
+
+After graduating, he worked for Sun Microsystems implementing an Open
+Look toolkit in object oriented PostScript, and for DUX software,
+porting SimCity to the Sun.
+
+He has published papers about pie menus in the Usenix Association
+Newsletter, the CHI'88 Conference proceedings, and Dr. Dobb's Journal, a
+paper about the visual PostScript debugger in the Usenix Graphics
+Conference proceedings, and a paper about hypertext user interface
+techniques in Hypermedia. He published a video demonstraion of pie menu
+and hypertext user interface techniques in Brad Myers' "All The Widgets"
+video tape in the SIGGRAPH Video Review. He has given many talks,
+demonstrations, and performances of user interface technology at Usenix
+and Uniforum conferences, Usenix Graphics conferences, Sun Users Group
+conferences, and CHI conferences.
+
+Biography for Marcel van Vuure
+==============================
+
+Born in Genemuiden, The Netherlands 1969. He attended school at Johannes 
+Calvijn Lyceum in Kampen.  After succesful completion of his final exams he
+went on to college at the Hogere Informatika Opleiding (HIO) in Enschede.
+
+At the moment, he is undertaking a six month practical training course at
+the Turing Institute with particular emphasis on User Interface Design.
+
+
+Areas of interest
+=================
+
+The user interface group has been involved in the development of
+research and commercial projects in many areas. 
+The techniques used to develop user interfaces are called Quick Prototyping
+and Rapid Application Development. These techniques allow the developer
+to design advanced user interfaces in easy to learn and highly interactive 
+manner. It can even be said to for the development of some types of interfaces,
+programming experienve is no longer required. This means that systems such
+as help-systems and question and answers systems can be prototyped and
+designed without requiring the undivided attention of the project's 
+software engineers. 
+
+The User Interface group is continously involved research in the field of
+user interface design, multi media and human computer interfaces. 
+The ongoing research is required so that the group is able to
+provide the latest technology in user interface design today.
+
+User Interface development systems
+==================================
+
+The user interface group initially developed a system called PanelTools
+which was succesfully used in several projects inside the Turing Institute.
+The experience gained from this was used to build a highly flexible
+system called HyperNeWS which is now commerciall exploited by the user
+interface group. HyperNeWS allows Quick Prototyping of user interfaces
+using direct manipulation. It provides access to the PostScript graphics
+language and runs under the OpenWindows windowing system.
+
+Knowledge based and Expert systems
+==================================
+
+The involvement of the group in this area has been a result of the
+Turing insitutes focus on Artificial intelligence in the past.
+In cooperation with Unilever a system was developed for the
+comparison of 2-dimensional electrophoretic gels. Also user interfaces
+to systems for Fault diagnosis, and risk assesment in the Oil industry
+have been completed succesfully.
+
+Hyper Text
+==========
+
+In order to process large amounts of textual information in a standarized
+form the User Interface group has been working on projects for the
+Office of Naval research in California, on a hyper text system which
+combines the power of hypertext with the structured text facilities
+of the SGML documentation standard. 
+
+Process control
+===============
+
+The User interface group has been involved in several projects in
+the process control industry. One example is the KB-Musica project which
+was complete in cooperation with ICI. The resulting system is an
+athmosphere sensor monitor system for the use of gas monitoring in
+large chemical plants.
+
+Geographical Information systems
+================================
+
+This is an area in which the group is particulary interested. The development
+in this area has been enourmous in the past years and this group is
+currently involved in the development of commercial a real-time 2 dimensional 
+GIS simulator.

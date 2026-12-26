@@ -1,0 +1,435 @@
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\begin{center}
+{\huge \HN{}\VERSION{}}
+
+Arthur van Hoff\\
+The Turing Institute\\
+\DATE{}
+\end{center}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Design considerations}
+
+\HN{}1.4 essential features.
+
+\begin{itemize}
+\item Interactive UI design
+\item Scripts
+\item Simple client interface
+\item Graphics editor
+\item \PS{} Capture
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\HN{}\VERSION{} desired features.
+
+\begin{itemize}
+\item \TNT{} integration
+\item \PDB{} implementation
+\item Extendable
+\item Memory efficient
+\item \OL{} compatible
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Classing mechanism}
+
+Requirements.
+
+\begin{itemize}
+\item Support for \PDB{}
+\item Programming through scripts
+\item Easilly extended with new classes
+\item Memory efficient
+\item Persistence management
+\item \TNT{} compatible
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Plug-in classes}
+
+Dynamic loading and unloading of classes.
+
+Because \OL{} has many component types
+there will be many classes. 
+
+Only load those classes which are in use.
+
+\begin{itemize}
+\item Loading on demand means that each class must be in a single file.
+\item Automatic unloading when the class is obsolete.
+\item Allow addition of new classes to \HN{} (plug-in).
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Class manager}
+
+\begin{itemize}
+\item Binds class names to file names
+\item Loads plug-in classes
+\item Manages a pool of classes
+\item Unloads classes
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{classmgr.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Method compilation}
+
+\TNT{} requires method compilation in order to:
+
+\begin{itemize}
+\item optimize {\tt self send}
+\item compile {\tt super send}
+\end{itemize}
+
+{\tt self send} is the same as calling the method
+directly. If an alternative for {\tt super send}
+can be found then there is no more need
+for method compilation.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+An alternative for {\tt super send}.
+
+\begin{verbatim}
+10 20 /move super send
+\end{verbatim}
+
+If the super class is on the dictionary stack then you can write:
+
+\begin{verbatim}
+10 20 //move exec
+\end{verbatim}
+
+This is easilly generated using \PDB{}.
+
+Mix-in classes are no longer possible.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\LARGE Use of {\tt Send}}
+
+Properties of {\tt Send} (big send).
+
+\begin{itemize}
+\item Error free
+\item Message can get lost
+\item Messages are logged
+\item No return value
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Use of {\tt Send}}
+
+\begin{itemize}
+\item High level communication
+\item Client communication
+\item Address by symbolic name
+\item Avoid failure caused by reciever
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Shared classes}
+
+A shared class is an anonymous plug-in class defined 
+by a script rather than a file.
+
+It is called a {\em shared} class since
+it can be shared by many instances. This remains
+so when an instance is cloned.
+
+A script consists of 2 parts:
+\begin{enumerate}
+\item The \PDB{} source text.
+\item The \PS{} text.
+\end{enumerate}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{oldshare.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{dontshare.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{share.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{dictstack.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Saving and loading of shared classes}
+
+A shared class is saved once in every data file
+in which it is used.
+
+When a shared class is loaded, or when
+a new shared class is created the class manager must
+check whether the shared class already exists.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Promoting variables}
+
+\begin{itemize}
+\item A class variable can be promoted to an instance variable.
+\item An instance variable can be unpromoted to an class variable.
+\item A new instance contains 1 key, {\tt ParentDictArray}.
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Persistent variables}
+
+Any variable can be marked as {\em persistent}.
+
+When an instance is saved
+only variables which are {\em persistent} and {\em promoted} are saved.
+
+When an instance is copied
+only variables which are {\em persistent} and {\em promoted} are copied.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{storage.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{states.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE \HN{} Classes overview}
+
+\begin{itemize}
+\item Compatible with \TNT{}
+\item Implicit auto load and unload
+\item Well defined persistence
+\item No need for method compilation
+\item No facility for mixin classes
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\begin{small}
+\begin{verbatim}
+typedef struct root root;
+typedef struct plugin_class plugin_class;
+typedef struct shared_class shared_class;
+
+struct root : dicttype {
+    root            *ParentDictArray;
+    plugin_class    superclass;
+    plugin_class    *superclasses;
+    name            classname;
+};
+
+struct plugin_class : root {
+    char            *classfile;
+    dicttype        shared;
+    shared_class    new(char *pdb_script,
+                         char *ps_script);
+};
+
+struct shared_class : root {
+    char            *ps_script;
+    char            *pdb_script;
+    root            new();
+};
+
+extern struct class_mgr : root {
+    char            **class_paths;
+    plugin_class    find_class(name classnm);
+} class_mgr;
+\end{verbatim}
+\end{small}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\begin{small}
+\begin{verbatim}
+extern plugin_class p;
+extern shared_class s;
+extern root b;
+
+/* load the plug-in class */
+p = class_mgr.find_class(/button);
+
+/* create the shared class */
+s = p.new("","/Action {beep} def");
+
+/* create instance */
+b = s.new();
+
+\end{verbatim}
+\end{small}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\LARGE Parent scope}
+
+A way in which variable values are inherited along the
+container hierarchy.
+
+The {\tt ParentDictArray} is extended with the
+instance dictionaries of all parents of an instance.
+
+The {\tt ParentDictArray} can no longer be shared
+among instances.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{parentdictstack.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{scope1.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{scope2.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large Why parent scope?}
+
+\begin{itemize}
+\item Less duplication of data
+\item Instances are much smaller
+\item Defaults are easilly managed
+\item More intuitive than class variables
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large How to make parent scope work}
+
+\begin{itemize}
+\item A scoped variable must always be defined in at least one of the parents
+\item Changing a scoped variable may have implications for member objects
+\item Scoped variables may change when an object is placed in a new context
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large The bottom line}
+
+The system provides a fixed set of scoped variables.
+
+The system provides ways of manipulating the provided scoped variables.
+
+The user is protected against possible errors caused by the accidental use
+of scoped variables.
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large Server based implementation}
+
+\begin{small}
+\begin{verbatim}
+/recursive-begin { % magic-instance --
+    dup null eq {pop} {
+        dup /Parent get recursive-begin begin
+    } ifelse
+} def
+
+/magic-context-begin { % magic-instance --
+    dup /Parent get recursive-begin
+    dup /Class get recursive-begin
+    begin
+} def
+\end{verbatim}
+\end{small}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\LARGE \HN{} memory usage}
+
+\HN{} requires about 320Kb depending on which
+classes are loaded. All memory is freed when
+\HN{} is killed.
+
+The \HN{} version of the
+{\tt ClassButtons} demo requires
+3.7Kb when the window is umapped and
+15.5K when it is mapped.
+
+The \TNT{} version of the
+{\tt ClassButtons} demo requires 6.2Kb.
+
+\end{slide}

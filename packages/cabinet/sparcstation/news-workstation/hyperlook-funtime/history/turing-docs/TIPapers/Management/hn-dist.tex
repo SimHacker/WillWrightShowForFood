@@ -1,0 +1,353 @@
+\documentstyle[12pt,a4]{article}
+\pagestyle{myheadings}
+\markright{{\sf Management Committee \hfil Briefing note}}
+\title{HyperNeWS --- distribution tactics}
+\author{Tim Niblett}
+\date{November 1989}
+\begin{document}
+\maketitle
+At the board meeting on Friday I was asked to
+make clear the immediate plans for HyperNeWS.
+I shall attempt to do so here.
+
+\section{$\beta$-testing}
+
+We received OpenWindows~1.0 on Friday the 24th November.  
+Arthur is coming over for two weeks from the 11th
+December, during which time we hope to port HyperNeWS to OpenWindows~1.0,
+put the finishing touches to the manuals, tidy up the
+look and feel, and create a $\beta$-distribution.
+It is proposed to send this distribution to the following
+sites.
+\begin{itemize}
+\item
+The members of the MLT consortium (10 sites).
+We have a contractual obligation to supply them
+with HyperNeWS.
+\item
+The NRC Canada.  They hosted Arthur during the
+initial development, and have been using HyperNeWS 
+for 2 years.
+\item
+Philips, who have 2 sites in Germany and the US.
+They wish to licence HyperNeWS.
+\item
+Hugh Daniels of Xanadu/Grasshopper.
+Hugh is one of our fans, and Xanadu are considering
+using HyperNeWS as the interface to their
+hypertext system.
+\item
+Sun, Mountain View.  They have expressed considerable
+interest over the past six months, and have not seen
+the new version.
+\end{itemize}
+We have produced documentation using SGML and Tolk,
+so that it is available both on-line and in paper form.
+Both forms will be sent to the $\beta$-sites.
+
+The $\beta$ testing will take approximately 2 months,
+until the end of February 1990.
+During the $\beta$-evaluation participating sites will send
+comments by E-mail.  We expect these comments to fall into 
+4 main groups.
+\begin{enumerate}
+\item
+{\em Bugs}.
+We have been using the new version for 3 months,
+with relatively few problems.  HyperNeWS is essentially
+very simple.  We anticipate that bugs will be minor.
+Some bugs will not be fixable --- they are Sun's.
+In these cases we will document them, and report the
+problem to Sun.
+\item
+{\em Inconsistencies and awkwardnesses in the
+user interface}.
+We know of some of these.  It would be better to eliminate
+these, but it is not essential.  The extent to which we
+can act depends on the severity of the problem,
+and the manpower available.
+\item
+{\em Failings in the manual}.
+These will be fixed.
+\item
+{\em Suggestions for augmented functionality}.
+These will be, in the main, ignored.
+\end{enumerate}
+We have limited manpower to deal with these any problems
+and suggested improvements.
+At present the staff who are capable of fixing problems are:
+myself, Arthur, Danny and to a lesser extent Sunil.
+We are in the process of hiring a full-time HyperNeWS
+programmer to work on the KB-Musica project.
+We are unlikely to have anyone in place,
+and competent to start work before March 1990 at the earliest.
+
+When the $\beta$-test results are in we shall have
+to decide whether to go ahead with distribution.
+This decision should be made on technical grounds.
+If we feel that HyperNeWS will not bring credit to the
+Institute we shall not distribute it.
+
+\section{Distribution}
+
+I have always wished for a very wide distribution of
+HyperNeWS to Academic and Research groups.
+The simplest way to achieve this is via network
+distribution.
+If we are to consider alternatives the criteria
+that must be met are:
+\begin{itemize}
+\item
+The system must be widely available.
+\item
+We must not incur obligations for support
+and maintenance.
+\end{itemize}
+The simplest alternative to network distribution
+is network advertising, with distribution from TI.
+The problem with this is that if we send items by
+post it will cost us, which means we have to charge.
+This will reduce uptake, and the amount charged will
+hardly cover direct costs, let alone all the other problems.
+
+The network approach seems best.  I have taken
+on board Jim's worries about theft,
+and think that the best approach is to provide a
+cut-down version for the net.
+This will be missing the following features:
+\begin{itemize}
+\item
+The hard-copy manuals.
+\item
+The Prolog interface.
+\item
+Some extensions to the C interface.
+\item
+Some demonstration C-interfaces.
+\item
+(In future). No SGML editing facilities.
+\item
+No guarantee that updates will be distributed
+over the network.
+\end{itemize}
+
+We have agreed that a commercial version should be available.
+A single licence will cost \pounds 1000,
+with multiple licences costing up to \pounds 3000.
+An update/maintenancs service will be offered at
+25\% of inital costs.
+It is very difficult to predict the uptake of this
+product.  It could be small, it could be large.
+My suspicion is that we will get more interest from
+manufcturers of software, who want interfaces to
+their products (as with Philips).
+These can be dealt with on a case-by-case basis,
+although general principles will have to be developed.
+
+The following minimal organisation will have to be in
+place for commercial distribution.
+\begin{enumerate}
+\item
+A package for the software, with manuals and
+floppy/tape must be produced.
+\item
+Each client will have a named contact, and
+a backup.  Their names, phone number and E-mail
+address will have to recorded on a database (BRS?).
+\item
+Contact via E-mail will be encouraged,
+most people will still 'phone!
+Records must be kept of contacts, and the
+reason for them.  A bug-fixing/help service
+will need to be provided.
+\item
+A full-time person must be employed, whose
+responsibility it is to respond to contacts
+and fix bugs/resolve problems.
+In the initial stages a part-time worker
+will probably be adequate, with backup
+from myself, Arthur, Sunil or Danny.
+\end{enumerate}
+It must be absolutely clear that problems
+encountered by net users will be resolved over
+the net, NOT by telephone contact.
+For customers in the UK it may be appropriate to offer
+a certain amount of consultancy in the use of HyperNeWS.
+This should be at a reduced rate, perhaps \pounds 350
+per day.
+We have to develop a HyperneWS course for the MLT consortium.
+It should be possible to offer this course to buyers of
+HyperNeWS at the normal rates.
+
+Initially it should be possible to operate these procedures
+with the KB-MUSICA staff member.
+From conversation with Pete Mowforth it seems that
+2 days a week will be free for this purpose.
+A certain amount of effort will also be required on the
+administrative side to set up the database and provide
+first-line telephone contact.
+
+\section{Further development}
+
+These ideas are a sketch of future developments.
+To a large extent we shall have to play by ear.
+On the plus side we don't have to plan for failure.
+Little is lost if the whole thing flops.
+On the other hand success could be dangerous unless we are
+prepared.  We could lose an enormous amount of goodwill
+if we are not ready to distribute HyperNeWS when 
+people want it.
+We must also have ideas in place about further developments
+on the technical side. 
+
+I shall first deal with extensions to the functionality
+of HyperNeWS.
+This is essential to the continued viability of the product,
+as well as ensuring that we have something extra to offer
+commercial customers.
+Extra tools should come from in-house development.
+We are committed to producing these both for MLT
+and KB-MUSICA.
+We shall have to put a mechanism in place whereby
+such tools are developed to a point where they are
+suitable for outside consumption.
+
+The extensions to HyperNeWS mentioned above are important
+for our internal capability to deliver knowledge-based systems
+to clients,
+but can be considered as largely ``bread and butter'' work
+from the software sales perspective.
+In the longer term we should be looking to use HyperNeWS
+as the base interface tool for SGML-based products.
+I see three broad phases in this work.
+\begin{enumerate}
+\item \label{phase-one}
+Develop ideas on ``pure'' research contracts,
+\item \label{phase-two}
+Intensive development and use in-house.
+Income from development-oriented research contracts.
+\item \label{phase-three}
+The development of commercial tools, based on
+our experience.
+\end{enumerate}
+At the moment we are in Phase~\ref{phase-two} with
+{\sc Tolk}, Phase~\ref{phase-one} with {\sc WiT}
+and Phase~\ref{phase-three} with HyperNeWS.
+
+These ideas are an elaboration of Jim Alty's
+gravy-train model.
+It is important that we go through all three phases,
+as it reduces the risk of developing a product
+(Phase~\ref{phase-three})
+for which there is no real use.
+It is also important to keep Phases~\ref{phase-two} and~\ref{phase-three}
+in mind when starting in Phase~\ref{phase-one}.
+
+{\sc WiT} is being developed, and will be intensively used
+over the next 3--4 months on the ONR contract.
+In March--April next year we should have a tool that can
+be used in-house for project work.
+At this stage it would be helpful to have in place a research
+contract, to replace the ONR contract,
+which could be used to develop the ideas further,
+and go to Phase~\ref{phase-two}.
+
+{\sc Tolk} has been used in-house, and by SWIFT,
+for the past few months.  It could be used for contract
+work at present.
+To go to Phase~\ref{phase-three}
+we will need to develop a validated SGML parser as its front-end.
+If sufficient income is earned from software sales/licences etc.
+it may be possible to use Arthur for this.  It would take
+up to 3 months.
+He will be free from April 1990.
+
+\section{Advertising}
+
+The net-wide release of HyperNeWS will provide a marvellous
+opportunity to advertise the Institute.
+At present we have a general stack advertising the Institute.
+I would suggest the following be added:
+\begin{enumerate}
+\item \label{boffin} {\bf Pete Mowforth}.
+A stack advertising HIPS --- with a button
+which will print out an order form to be
+send out via E-mail.
+\item \label{ian} {\bf Ian Watson}
+A stack advertising the Library and Information
+services.  Again some mechanism for people to get more
+information should be provided.
+\item \label{jon} {\bf Jon Ritchie}.
+A stack advertising the TI Press.
+\item \label{jim} {\bf Jim Alty}.
+A stack advertising our work in Knowledge-based
+systems.  At the least this should include
+the Enterprise work, satellite diagnosis,
+and the SWIFT manual.
+\item \label{tim} {\bf Tim Niblett}.
+A stack explaining how we produced the help system
+using SGML, and advertising similar services for
+commercial clients.
+\item \label{phil} {\bf Phil McKell}.
+A stack advertising TIES.
+\end{enumerate}
+Responsibility for the stack production should rest
+with the named person.
+Individuals from each of the groups involved will
+have to be organised to produce these materials.
+They should be completed by the end of January.
+This will not be wasted effort, since we will need
+new advertising materials (paper) in the near future,
+so the copy will anyway be required later.
+
+\section{Timescales}
+
+\begin{description}
+\item [December '89]\ 
+
+$\beta$-test release of HyperNeWS.
+
+\item [January '90]\ 
+
+Preparation of advertisement stacks.
+
+\item [February '90]\ 
+
+Preparation of commercial packaging and
+set-up of maintenance procedures.
+Assessment of the legal position and
+possible liabilities.
+Decision on full-scale release.
+
+\item [March '90]\ 
+
+Commercial and net release of HyperNeWS.
+
+\end{description}
+
+\section{Summary}
+
+Getting involved with software sales is a large step.
+It has serious organisational consequences.
+For the past year I have been planning the release of
+HyperNeWS, and am confident that with HyperNeWS we
+have a quality product from the technical point of view.
+Within the constraints of zero expenditure risks have
+been minimised by spreading knowledge of how it works
+as widely as possible within the Institute.
+I hope that more members of technical staff will become familiar
+with it over the next few months.
+
+A certain expenditure will be necessary over the next
+three months to package the product.
+This will involve both cash in terms of packaging,
+and the expenditure of staff time,
+in terms of setting up procedures,
+writing advertising materials etc.
+I expect that the total cash outlay will be in the region
+of \pounds 2,000.  I am asking the management committee
+to sanction both the plans described above,
+and the necessary expenditure.
+
+
+\end{document}

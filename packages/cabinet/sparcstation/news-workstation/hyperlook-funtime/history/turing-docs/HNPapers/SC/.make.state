@@ -1,0 +1,78 @@
+.MAKE_VERSION:	VERSION-1.0
+lex.yy.c:
+	flex -I -L lex.l
+hn_qlalloc.o:	/usr/include/stdio.h qlalloc.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hn_qlalloc.c
+intf/qlalloc.o:	/usr/include/stdio.h intf/qlalloc.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/qlalloc.c
+tags:
+	etags blocks.c cell.c decompile.c edit.c eval.c expr.c funcs.c hash.c io.c main.c quickfit.c values.c date.c cdisp.c graphics.c blocks.h cell.h decompile.h edit.h eval.h expr.h funcs.h hash.h io.h quickfit.h spread.h values.h ../PS/cdisp.h lex.l parse.y
+intf/util.o:	/usr/include/stdio.h /usr/local/lib/gcc-include/varargs.h intf/hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h /home/tim/hn/include/hypernews.h intf/qlalloc.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/util.c
+tdisp.o:	/usr/include/stdio.h /home/tim/hn/include/hypernews.h cdisp.h 
+	cc -g -I/usr/local/openwin/include -I/home/tim/hn/include -c tdisp.c
+blocks.o:	/usr/include/stdio.h /usr/include/ctype.h /usr/include/strings.h /usr/include/malloc.h spread.h assert.h quickfit.h hash.h blocks.h expr.h cell.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c blocks.c
+quickfit.o:	/usr/include/stdio.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c quickfit.c
+io.o:	/usr/include/stdio.h spread.h assert.h quickfit.h hash.h decompile.h expr.h blocks.h cell.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c io.c
+values.o:	/usr/include/stdio.h spread.h assert.h quickfit.h hash.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c values.c
+graphics.o:	/usr/include/stdio.h /home/tim/hn/include/hypernews.h ../PS/cdisp.h spread.h assert.h quickfit.h hash.h blocks.h values.h cell.h decompile.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c graphics.c
+print:
+	tgrind -f -d /home/tim/.TeXinputs/vgrindefs blocks.c cell.c decompile.c edit.c eval.c expr.c funcs.c hash.c io.c main.c quickfit.c values.c blocks.h cell.h decompile.h edit.h eval.h expr.h funcs.h hash.h io.h quickfit.h spread.h values.h lex.l parse.y > source.tex
+	tex source
+	dvips -f < source.dvi | pageview -
+intf/intf.o:	/usr/include/stdio.h intf/hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h intf/token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/intf.c
+funcs.o:	/usr/include/stdio.h /usr/include/malloc.h /usr/include/math.h /usr/include/floatingpoint.h /usr/include/sys/ieeefp.h spread.h assert.h quickfit.h hash.h funcs.h cell.h blocks.h eval.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c funcs.c
+clean:
+	/bin/rm -f blocks.o cell.o decompile.o edit.o eval.o expr.o funcs.o hash.o io.o main.o quickfit.o values.o date.o cdisp.o graphics.o parse.tab.o lex.yy.c parse.tab.c
+	/bin/rm -f blocks.o cell.o decompile.o edit.o eval.o expr.o funcs.o hash.o io.o main.o quickfit.o values.o date.o cdisp.o graphics.o parse.tab.o 
+intf/main.o:	/usr/include/stdio.h intf/hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h intf/token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/main.c
+spread:
+	gcc -o spread blocks.o cell.o decompile.o edit.o eval.o expr.o funcs.o hash.o io.o main.o quickfit.o values.o date.o cdisp.o graphics.o parse.tab.o -L/home/tim/hn/lib  -ll -lm -lhn
+hn_io.o:	/usr/include/stdio.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/stdtypes.h /usr/include/errno.h /usr/include/sys/errno.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hn_io.c
+tst:	/usr/local/openwin/lib/libcps.a /home/tim/hn/lib/libhn.a /lib/libl.a /lib/libm.a /usr/lib/crt0.o 
+	cc -o tst cdisp.o tdisp.o hash.o -L/usr/local/openwin/lib -L/home/tim/hn/lib -lcps -lhn -ll -lm
+intf/io.o:	/usr/include/stdio.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/stdtypes.h /usr/include/errno.h /usr/include/sys/errno.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h intf/hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h intf/token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/io.c
+hn_util.o:	/usr/include/stdio.h /usr/local/lib/gcc-include/varargs.h hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h /home/tim/hn/include/hypernews.h qlalloc.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hn_util.c
+hn_mmain.o:	/usr/include/stdio.h hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hn_mmain.c
+intf/mmain.o:	/usr/include/stdio.h intf/hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h intf/token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -DGRAPHICS -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c intf/mmain.c
+expr.o:	/usr/include/stdio.h /usr/include/malloc.h spread.h assert.h quickfit.h hash.h funcs.h values.h blocks.h decompile.h cell.h edit.h expr.h eval.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c expr.c
+decompile.o:	/usr/include/stdio.h /usr/include/strings.h spread.h assert.h quickfit.h hash.h funcs.h values.h blocks.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c decompile.c
+cdisp.o:	/usr/include/stdio.h /usr/include/malloc.h /home/tim/hn/include/hypernews.h hash.h ../PS/cdisp.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c cdisp.c
+eval.o:	/usr/include/stdio.h /usr/include/strings.h /usr/include/malloc.h spread.h assert.h quickfit.h hash.h funcs.h expr.h values.h blocks.h cell.h decompile.h eval.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c eval.c
+main.o:	/usr/include/stdio.h /usr/include/string.h /usr/include/sys/stdtypes.h /home/tim/hn/include/hypernews.h ../PS/cdisp.h spread.h assert.h quickfit.h hash.h funcs.h values.h cell.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c main.c
+parse.tab.o:	/usr/include/stdio.h /usr/include/malloc.h /home/tim/hn/include/hypernews.h spread.h assert.h quickfit.h hash.h funcs.h values.h blocks.h expr.h decompile.h io.h edit.h ../PS/cdisp.h /usr/include/alloca.h lex.yy.c 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c parse.tab.c
+hash.o:	/usr/include/stdio.h /usr/include/string.h /usr/include/sys/stdtypes.h /usr/include/malloc.h assert.h hash.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hash.c
+parse.tab.c:
+	bison -l -t parse.y
+edit.o:	/usr/include/stdio.h /usr/include/malloc.h spread.h assert.h quickfit.h hash.h blocks.h expr.h values.h eval.h cell.h decompile.h funcs.h edit.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c edit.c
+hn_intf.o:	/usr/include/stdio.h hnps.h /usr/local/openwin/include/NeWS/psmacros.h /usr/local/openwin/include/NeWS/psio.h token.h /home/tim/hn/include/hypernews.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c hn_intf.c
+sccscreate:
+	sccs create blocks.c cell.c decompile.c edit.c eval.c expr.c funcs.c hash.c io.c main.c quickfit.c values.c date.c blocks.h cell.h decompile.h edit.h eval.h expr.h funcs.h hash.h io.h quickfit.h spread.h values.h lex.l parse.y
+date.o:	/usr/include/stdio.h /usr/include/string.h /usr/include/sys/stdtypes.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c date.c
+cell.o:	/usr/include/stdio.h /usr/include/malloc.h spread.h assert.h quickfit.h hash.h cell.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c cell.c
+../PS/cdisp.o:	/usr/include/stdio.h /usr/include/malloc.h /home/tim/hn/include/hypernews.h ../PS/hash.h ../PS/cdisp.h 
+	gcc -g -I../PS -I/home/tim/hn/include -I/usr/local/openwin/include -c ../PS/cdisp.c

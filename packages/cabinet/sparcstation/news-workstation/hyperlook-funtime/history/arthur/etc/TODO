@@ -1,0 +1,173 @@
+**** BUGS IN THE RELEASE ****
+- Clipboard in combination with FrameMaker acts wierd.
+- Shake a window of the screen.
+- Check the help of the HyperLook logo.
+- Use of 'framebuffer' by help stack.
+- Work out why the help stack prints wrong
+- Change the order in which help is provided OBJ-CARD-BACKGROUND-STACK
+
+**** FIX NEEDED BEFORE RELEASE ****
+- Finish DocBrowser, and adding doc strings
+- Why does text reformat on move?
+
+**** IF I HAVE TIME ****
+- Make intro telephone numbers the same style
+- open look demo window
+- HyperNeWS gives a 'jobtimeout' message.  increasing the timeout value.
+- Check memory usage using objectwatcher
+- repeated "xnews input queue lock broken!" messages
+- use TNT window as window frame
+- newXcanvas
+- Recursive FindStacks cause stack loading problem
+- It will be possible to specify object property stacks which are not
+  derived from the object class name!
+- Black and White UI
+- Check file system full when saving
+- Copy as drawing for canvases does not work
+- preview boolean for sliders?
+- Help text, Help mechanism/implement help text
+- Fix find string...
+- Clever MakeDraw for Buttons....
+- No outline stack has update problem
+- MetaWordAction, CtrlWordAction, ShiftWordAction, AltWordAction
+- Image loading diagnostics.  If file exists and filter does not then explain
+- Deactivate buttons
+- Ugly SetValue Entry/warning
+- Specify icons?
+- String clipboard data
+- Some more cursors?
+- Scroll should use current cursor location
+- checkboxes/radio buttons
+- Stack cursor select.
+- Properties button in ScriptProps
+- Shift-Drag drags window and content!
+
+**** Drawing tool ****
+- Align to Grid options
++ rounded corner scaling
++ div by zero error when editing 0 rounded corner
++ check out SetParam after ungrouping etc.
++ div error in Constraint in drawingtool
++ Arrow buttons must be moved from View to edit menu
++ Check loading of HN1.3 drawings
++ Double click in poly tool should extend polygon
++ Better poly point editing
++ The constraint-edit in HyperDraw should proportionally scale groups.
++ Align objects
++ Selecting a single object in HyperDraw should set the current choices.
++ scale to 300% 200% 50% 33.333%
++ Rotate to zero
++ There should be a way to 'flip' objects (horz, vert, diag) in HyperDraw.
+
+**** CHECK ****
+- correct man pages
+- Unmap DrawTool transparent canvas
+- Does hn_stop disconnect all stacks?
+- Sticky hour glass 
+- for RunTime? system, throw away documentation strings
+- filter for loading of EPS into frame maker
+- showstack hangs on OW2
+- Time error runs late?
+- Port Prolog Interface
+- The HyperDraw pulldown menu items for lines and arrows have very wierd colors.
+- Check that StartClient is used everywhere
+- Debug statements
+- Make sure the text width is OK!
+- Unfix text size adjustment
+- Make sure that binaries are always found using ExtendFileName
+- Cleanup
+- Check memory usage, The 2 misterious dictionaries?
+- Check that copy as drawing works for stacks.
+- Check that copy as drawing works for all objects.
+- Check that drawspecial works in LateX
+- Unfix color stuff while loading
+
+**** DONE ****
+- Move help stack problem
+- Make sure copy as drawing works for the help stack.
+- Copy as drawing of Hyperlook logo
+- Check out SetValue of draw tool
+- Help text
+- The turing logo should always produce Introduction stack
+- new card and save button on Notepad stack.
+- Paste text should produce not-editable transparent text.
+- SaveParam called from ColorPallet
+- Show documentation method from error stack does not work
+- Remove Updated? flag for stacks
+- man pages for client interface, binaries, shell scripts
+- Error stack properties/script buttons
+- Make the default font LucidaSans
+- Make icons appear closer to the bottom of the screen.
+- Has the recursive loading problem been fixed?
+- Change the StackProps stack to take any partner stack
+- Make sure iconize button actually iconizes
+- Frame text problem
+- Make sure that Editor Info works
+- extra card in the DocBrowser
+- Robins and Dugs focus problem.
+- Make the PgUp, PgDown, Home and End buttons work in editmode
+- Do something about the font scaling
+- Save as EPS use correct file name
+- Drawing tool dragging
+- Fix ToFront and ToBack for stack Objects
+- name extension in OpenStack
+- Let the user create new stacks from any stack.
+- make non-functional editor
+- hl_get bug
+- client synchronization
+- client handshake
+- Help stack
+- mouse motion handler in editor under 2.0
+- runtime system should have OpenStack w/out New button
+  /OnOpen hides or shows /New button depending on availability of
+  RunTime? flag
+- take out drawps debugging
+- SystemProps is moveable
+- Setting the script of the stack while in edit mode confuses the editor
+- add interface to put things on the "New" menu
+- update ButtonIdeas Clocks Warehouse (and stack editor of course)
+- remove unnecessary menus from menu.ps
+- autoscrolling in text w/out scrollbar paints garbage elevator on left
+- File name completion in OpenFile
+- speed up text formatting (fixed font) and newline typing
+- Drawing tool problem with arrow heads.
+- funny \( in EPSF output
+- SystemStatus messages
+- Logo design/Name change
+- recursive loading of stack causes load stack to fail
+- The system properties stack has an empty card. It will be erased.
+- adapt for PdB (ForeignScript)
+- problem with opening /dev/console
+- Need a StackColor function so editor knows background color for xor
+- fix persistent instance variables
+- sort out HNHOME and HNPATH
+- change file names w/ hypernews in them
+- make HLHome be /HLHome { (HLHOME) getenv } def
+- do (HLHOME) putenv instead of assigning
+- same for HLPATH
+- Delete card causes stack to die most of the time
+- empty list in List should not allow selection
+- UnGroup MUST redraw all it's objects (may undo clipping)
+- tabwidth 0 in text cause div error
+- copy images
+- ResourcePath should be remembered if no HNPATH is specified!
+- Use /etc/ifconfig -a to determine if the machine is standalone (-noauth)
+- let the user specify a header in drawps "PS-Adobe-3.0 EPSF-3.0" or "PS-Adobe-2.0 EPSF-1.2"
+- redirecting stderr at startup causes the log to be redirected to the
+  error file. It should go to the console!
+- Use class compiler in scripts?
+- The ResourceMgr should be accessible from the system stack.
+- HyperNeWS should look for a color framebuffers when starting up.
+- HyperNeWS will use color screen by default
+- recursive editing of properties causes stackoverflow
+- The file dialogs remember wrong direcories
+- The ^K and ^E characters do not work correctly on the last line of text
+- the 'visible' check box in the ObjectProps stacks has no effect
+  after the stack is saved.
+- the color pallet sliders are wrong.
+- The DrawToolProps dialog contains duplicate fields for fill and stroke color!
+- Eliminate QuickSend, SendAll
+- deleting an object when its ScriptProps stack is visible
+  needs to remove the ScriptProps.
+- click in drawintool unused area.
+- check RecentDirs for existence at startup

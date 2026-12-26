@@ -1,0 +1,43 @@
+BeginDrawing
+MX 0 0 682 300.5999 false BL false WH 1 DR [
+0 1 -1 0 88 92.6 208 88 true BL false WH 1 DR [
+0 -1 1 0 208 88 88 -208 true BL true WH 1 RE
+MX 48 34.4001 105.6285 21.5999 true BL false WH 1 /Times-Roman /Left [(Solar Panels Array)] TE
+] ME
+0 1 -1 0 552 108.6 184 136 true BL false WH 1 DR [
+0 -1 1 0 184 136 136 -184 true BL true WH 1 RE
+MX 24 58.4001 146.7035 21.5999 true BL false WH 1 /Times-Roman /Left [(Electrical Integration Unit)] TE
+] ME
+MX 312 204.5999 104 0 true BL true WH 1 2 LI
+MX 88 204.5999 104 0 true BL true WH 1 2 LI
+MX 219 102.5999 72 32 true BL false WH 1 DR [
+MX 8 10.4001 6 21.5999 true BL false WH 1 /Times-Roman /Left [()] TE
+MX 0 32 72 -32 true BL true WH 1 RE
+MX 13 4.4001 49.671 21.5999 true BL false WH 1 /Times-Roman /Left [(Batteries)] TE
+] ME
+0 1 -1 0 682 160.6 94 48 true BL false WH 1 DR [
+0 -1 1 0 94 48 48 -94 true BL true WH 1 RE
+MX 24 13.4001 45.0657 21.5999 true BL false WH 1 /Times-Roman /Left [(Payload)] TE
+] ME
+MX 412 0 6 21.5999 true BL false WH 1 /Times-Roman /Left [()] TE
+MX 184 172.5999 128 80 true BL false WH 1 DR [
+MX 8 64 120 -64 true BL true WH 1 RE
+MX 0 58.4001 6 21.5999 true BL false WH 1 /Times-Roman /Left [()] TE
+MX 24 12.4001 92.8327 39.5999 true BL false WH 1 /Times-Roman /Left [(Array Switching) (   Regulator)] TE
+] ME
+MX 192 10.5999 120 64 true BL false WH 1 DR [
+MX 0 64 120 -64 true BL true WH 1 RE
+MX 3 21.4001 115.7504 21.5999 true BL false WH 1 /Times-Roman /Left [(Battery Control Unit)] TE
+] ME
+MX 487 107.5999 0 -64 true BL true WH 1 0 LI
+MX 312 44.5999 176 0 true BL true WH 1 1 LI
+MX 256 100.5999 0 -24 true BL true WH 1 1 LI
+MX 256 172.5999 0 -40 true BL true WH 1 1 LI
+MX 578 193 33.4316 21.5999 true BL false WH 1 /Times-Roman /Left [(Buses)] TE
+MX 408 15 85.0348 21.5999 true BL false WH 1 /Times-Roman /Left [(Battery Charge)] TE
+MX 264 143 101.3304 21.5999 true BL false WH 1 /Times-Roman /Left [(Battery Discharge)] TE
+MX 96 223 77.279 21.5999 true BL false WH 1 /Times-Roman /Left [(Solar Voltage)] TE
+MX 552 220.5999 80 0 true BL true WH 1 0 LI
+MX 552 188.5999 80 0 true BL true WH 1 0 LI
+] ME
+EndDrawing

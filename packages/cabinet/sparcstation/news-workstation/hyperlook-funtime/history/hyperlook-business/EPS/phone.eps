@@ -1,0 +1,722 @@
+%!PS-Adobe-2.0 EPSF-1.2
+%%Creator:tim
+%%Title:HyperLook drawing.
+%%DocumentFonts: (atend)
+%%BoundingBox:0 -1 160.962 269.53
+%%EndComments
+%%EndComments
+%%BeginProcSet: HyperLook_drawlib_ps
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix 1 index type /arraytype eq 
+     {exch concat}{3 1 roll translate}ifelse} def
+/SM {setmatrix} def
+/BO {gsave newpath dup type /arraytype eq {concat} {translate} ifelse} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+/AR {	%  c s a x y -- 'x 'y
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 2 index 3 mul 10 add -20 20 arc 0 0 lineto
+	2 mul 10 add 0 moveto setmatrix currentpoint 3 -1 roll FL
+} def
+/DA {	% x1 y1 x2 y2 --
+	matrix currentmatrix 5 1 roll
+	exch 3 index sub exch 2 index sub 4 2 roll translate scale
+	0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	#Matrisk# setmatrix 0 setgray 1 setlinewidth
+} def
+/showpage {} def
+/SC {setrgbcolor} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	500 dict begin
+} def
+/EEPS {
+	end grestore end restore
+	{currentdict /EEPS known {exit} if end}loop
+} def
+%%EndProcSet
+%%EndProlog
+%%Page 1 1
+save /psnewssav exch def
+gsave
+1.000 1.000 scale
+0 0 BO
+%EPS: tim, HyperLook drawing., 
+159.962 268.53 DR
+gsave
+grestore clip newpath
+-0 1 1 1 BEPS
+%prolog
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix 1 index type /arraytype eq 
+     {exch concat}{3 1 roll translate}ifelse} def
+/SM {setmatrix} def
+/BO {gsave newpath dup type /arraytype eq {concat} {translate} ifelse} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+/AR {	%  c s a x y -- 'x 'y
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 2 index 3 mul 10 add -20 20 arc 0 0 lineto
+	2 mul 10 add 0 moveto setmatrix currentpoint 3 -1 roll FL
+} def
+/DA {	% x1 y1 x2 y2 --
+	matrix currentmatrix 5 1 roll
+	exch 3 index sub exch 2 index sub 4 2 roll translate scale
+	0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	#Matrisk# setmatrix 0 setgray 1 setlinewidth
+} def
+/showpage {} def
+/SC {setrgbcolor} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	500 dict begin
+} def
+/EEPS {
+	end grestore end restore
+	{currentdict /EEPS known {exit} if end}loop
+} def
+
+%body
+save /psnewssav exch def
+gsave
+1.000 1.000 scale
+0 0 BO
+[0.470 -0.171 0.171 0.470 0 25.992 ]BO
+96 432 PT
+8 432 LT
+0 424 LT
+0 344 LT
+8 336 LT
+8 96 LT
+0 88 LT
+0 8 LT
+8 0 LT
+144 0 LT
+152 8 LT
+152 88 LT
+144 96 LT
+144 336 LT
+152 344 LT
+152 424 LT
+144 432 LT
+128 432 LT
+128 448 LT
+120 448 LT
+120 512 LT
+104 512 LT
+104 448 LT
+96 448 LT
+CP
+1 0 0.74902 FS
+EO
+[0.470 -0.171 0.171 0.470 118.970 212.532 ]BO
+0 0 BO
+32 16 DR
+%0.447059 FL
+EO
+8 16 BO
+16 64 DR
+0.54902 FL
+EO
+EO
+[0.470 -0.171 0.171 0.470 61.210 182.472 ]BO
+8 80 BO
+120 -72 24 RR
+0.647059 FL
+EO
+16 0 BO
+0 0 -16 16 DA 1 0 ST
+EO
+120 0 BO
+0 0 16 16 DA 1 0 ST
+EO
+16 88 BO
+0 0 -16 -16 DA 1 0 ST
+EO
+120 88 BO
+0 0 16 -16 DA 1 0 ST
+EO
+40 32 BO
+0 24 BO
+8 -24 DR
+0.4 FL
+EO
+16 24 BO
+8 -24 DR
+0.4 FL
+EO
+32 24 BO
+8 -24 DR
+0.4 FL
+EO
+48 24 BO
+8 -24 DR
+0.4 FL
+EO
+EO
+EO
+[0.470 -0.171 0.171 0.470 5.130 28.382 ]BO
+8 80 BO
+120 -72 24 RR
+0.647059 FL
+EO
+48 48 BO
+40 -8 DR
+0.4 FL
+EO
+120 88 BO
+0 0 16 -16 DA 1 0 ST
+EO
+16 88 BO
+0 0 -16 -16 DA 1 0 ST
+EO
+16 0 BO
+0 0 -16 16 DA 1 0 ST
+EO
+120 0 BO
+0 0 16 16 DA 1 0 ST
+EO
+EO
+[0.470 -0.171 0.171 0.470 49.880 126.482 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body 
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745
+0.8745 0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1
+translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto
+29 0 lineto closepath setmatrix gsave 
+fill 
+grestore 0 0 0 setrgbcolor
+gsave stroke grestore clip newpath /Helvetica-Bold findfont 18
+scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto (1)show grestore
+grestore %trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 66.320 120.502 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body 
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745
+0.8745 0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1
+translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto
+29 0 lineto closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor
+gsave stroke grestore clip newpath /Helvetica-Bold findfont 18
+scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto (2)show grestore
+grestore %trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 83.700 114.172 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body 
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745
+0.8745 0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1
+translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto
+29 0 lineto closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor
+gsave stroke grestore clip newpath /Helvetica-Bold findfont 18
+scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto (3)show grestore
+grestore %trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 43.890 110.042 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (4)show grestore grestore
+
+ %trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 60.340 104.052 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (5)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 77.720 97.732 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (6)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 37.910 93.592 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (7)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 54.350 87.612 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (8)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 71.730 81.282 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (9)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 48.370 71.172 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745
+0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0
+moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15
+10.9999 moveto -5.004 0 rmoveto (0)show grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 31.920 77.152 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745 0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15 10.9999 moveto -3.5009 0 rmoveto (*)show
+grestore grestore 
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 65.750 64.842 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+31 31 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+initmatrix gsave clippath newpath grestore gsave gsave 0.8745 0.8745 0.8745 setrgbcolor initmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto (#)show
+grestore grestore 
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 64.110 161.202 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+116 36 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto
+0 34 rlineto 114 0 rlineto 0 -34 rlineto closepath clip newpath 0 2
+translate clippath 0.749 0.749 0.749 setrgbcolor 
+fill 
+gsave newpath
+matrix currentmatrix gsave clippath clippath grestore newpath matrix
+currentmatrix gsave clippath clippath grestore newpath matrix
+currentmatrix 0 28 translate matrix currentmatrix 14 0 moveto 52 0 52
+-28 14 arcto pop pop pop pop 52 -28 0 -28 14 arcto pop pop pop pop 0
+-28 0 0 14 arcto pop pop pop pop 0 0 52 0 14 arcto pop pop pop pop
+closepath setmatrix gsave 0.8745 0.8745 0.8745 setrgbcolor fill
+grestore gsave 1 setlinewidth 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix 8 2.4 translate gsave clippath
+clippath grestore gsave 0 0 0 setrgbcolor /Helvetica findfont 12
+scalefont setfont 1.1667 1 scale 0 5.2 moveto (TALK)show 0 5.2 moveto
+0 -14.0 rmoveto grestore setmatrix newpath matrix currentmatrix 92 24
+translate matrix currentmatrix 20 -20 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 1 setlinewidth 0 0 0 setrgbcolor
+stroke grestore setmatrix setmatrix setmatrix grestore grestore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 58.430 149.972 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+101 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+
+initmatrix gsave clippath newpath grestore /Courier-Bold findfont 14 scalefont setfont /Courier findfont 12 scalefont setfont gsave newpath 0 0 moveto 0 20 rlineto 100 0 rlineto 0 -20 rlineto closepath 0.749 0.749 0.749 setrgbcolor fill
+newpath 4 1 moveto 0 15 rlineto 92 0 rlineto 0 -15 rlineto closepath clip newpath /Courier-Bold findfont 14 scalefont setfont 0 0 0 setrgbcolor 4 3.9999 moveto matrix currentmatrix 4 3.9999 translate ()show
+setmatrix grestore 
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+[0.470 -0.171 0.171 0.470 55.860 142.922 ]BO
+%EPS: arthur, HyperLook capture, Fri 22 May 1992
+101 11 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+initmatrix gsave clippath newpath grestore gsave newpath gsave 0 0 moveto 0 10 rlineto 100 0 rlineto 0 -10 rlineto closepath gsave 0 0 0 setrgbcolor stroke
+grestore clip newpath 1 0 moveto 0 9 rlineto 57.4292 0 rlineto 0 -9 rlineto closepath 0.698 0.698 0.698 setrgbcolor fill
+57.4292 0 moveto 0 9 rlineto 43.5708 0 rlineto 0 -9 rlineto closepath 0.8118 0.8118 0.8118 setrgbcolor fill
+grestore grestore 
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+grestore psnewssav restore
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+grestore psnewssav restore
+%%Trailer
+%%DocumentFonts: Helvetica-Bold
+%%+ Helvetica
+%%+ Courier-Bold
+%%+ Courier

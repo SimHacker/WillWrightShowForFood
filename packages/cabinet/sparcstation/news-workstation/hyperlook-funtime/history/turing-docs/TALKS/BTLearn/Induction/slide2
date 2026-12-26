@@ -1,0 +1,18 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+
+.DS C
+\fB\s+2The ID3 Induction System\fR\s-2
+.DE
+
+.PP
+ID3 is a system for learning from examples. The user supplies the system
+with examples and counter-examples of a concept, and the system searches
+for a general statement describing examples of the concept.
+
+.PP
+This statement is in the form of a decision tree. 
+
+

@@ -1,0 +1,1523 @@
+\documentstyle[palatino,fullpage]{article}
+\def\PDB{P\kern
+-.2emd\kern-.1emB}
+\def\PS{PostScript}
+\def\HN{{Hyper\-NeWS}}		% HyperNeWS
+\def\NEWS{NeWS}
+\def\TNT{TNT}
+\begin{document}
+\title{\PDB (1.01)\\ A high level language interface to \PS.}
+\author{Arthur A. van Hoff \\ The Turing Institute}
+\date{\today}
+\maketitle
+\clearpage
+\tableofcontents
+\clearpage
+\section{Introduction}
+\PS was designed as an assembly language for printers,
+but with the introduction of NeWS it has been used as the implementation
+language of systems such as HyperNeWS.
+Once you are familiar with \PS{} it becomes a powerful and efficient
+language which is fun to program. 
+However, your programs will always
+remain a mystery to other programmers.
+
+\PDB{} is a compiler which compiles C
+(and in the future possibly other languages)
+to \PS. The reasons for writing \PDB{} are to:
+\begin{itemize}
+\item
+Provide a better programming environment for \PS{} based systems.
+\item
+Provide a high level scripting language for HyperNeWS.
+\item
+A simpler CPS-like environment.
+\end{itemize}
+We have found from the HyperNeWS courses we have given
+that the need to learn \PS{} for scripting is
+demanding even for experienced programmers since it requires
+a training period of several weeks (or even longer).
+Ever since the first implementations of HyperNeWS we have
+discussed the possibility of a scripting language
+to make HyperNeWS more accessible to
+a larger group of users. 
+
+In this paper I will restrict the discussion to an
+Ansi-C based scripting language. However the same principles should apply to
+other languages as well. \PDB{} is set up so that other languages can
+be easily implemented.
+
+{\small\em This version of the \PDB{} manual contains the changes
+that have been made since Version 1.0.
+The suggestions for further extensions and improvements on page~\pageref{yy}
+may be of particular interest.}
+
+\subsection{Implementation considerations}
+
+\begin{itemize}
+\item
+The subset of C which is used must be as close to `real' C as possible.
+This will avoid confusion among experienced C programmers.
+\item
+The quality of the \PS{} which is generated must be high enough
+to convince even experienced \PS{} programmers that it is worth
+using \PDB.
+\item
+\PDB{} programs must be able to make full use of all the \PS{} features.
+\item
+To avoid having to write a large manual, \PDB{} should support the full set of
+standard \PS{} and NeWS operators. This means that the user can
+refer to the \PS{} and NeWS manuals to find information on
+the available operators.
+\item
+It must be possible to generate information which can be used by a
+run-time debugger or error-handler which relates the generated \PS{} back
+to the original \PDB{} source code.
+\item
+To produce robust code during development it must be possible
+to generate run-time error-checking information.
+\end{itemize}
+
+\newpage
+\section{Programmers manual}
+
+\PDB{} supports a subset of Ansi-C. Some features have been added or changed
+to reflect the underlying \PS{} structure. 
+
+\subsection{Pre-processor}
+\label{sec:cpp}
+
+\PDB{} supports a simple pre-processor (like cpp) which recognizes
+the following commands:
+
+\begin{itemize}
+\item
+\verb$#define$, define a macro (with or without arguments).
+\item
+\verb$#undef$, undefine a macro.
+\item
+\verb$##$, concatenate two parts of a macro definition.
+\item
+\verb$#include$, include a file.
+\item
+\verb$#ifdef$, conditional compilation.
+\item
+\verb$#ifndef$, conditional compilation.
+\item
+\verb$#else$, else branch of conditional compilation.
+\item
+\verb$#endif$, end of conditional compilation.
+\item
+\verb$#postscript$, start of \PS{} data.
+\item
+\verb$#end$, end of \PS{} data.
+\end{itemize}
+
+The command \verb$#postscript$ marks the beginning of
+a \PS{} data section. All input upto the first \verb$#end$ is not passed
+to the compiler but is output directly as \PS{} data. The \PS{} data is
+not pre-processed.
+This feature allows you to mix hand-written and compiled \PS{} in the same
+source file.
+
+The pre-processor does not support recursive macros.
+
+\subsection{Basic constructs}
+\PDB{} supports most of the basic constructs which are defined in C.
+Here is a list of the tokens accepted by \PDB:
+\begin{itemize}
+\item
+Numbers can be in decimal notation (eg: \verb$123$), hexadecimal
+(eg: \verb$0x10$), octal notation (eg: \verb$010$) or floating point
+notation (eg: \verb$0.3$, \verb$3.4e-3$).
+\item
+Identifiers must start with a letter and may contain letters, digits,
+underscore characters (\verb$_$) or
+question mark characters (\verb$?$).
+Some examples of identifiers: \verb$main$, \verb$DrawButton_0$, \verb$update?$.
+\item
+String constants are delimited by double quotes (\verb$"$).
+Note that escape characters such as \verb$\n$, \verb$\040$ and \verb$\"$ can
+be used inside strings.
+\item
+Character constants are delimited by single quotes (\verb$'$).
+Character constants are converted to small integers at compile time.
+\item
+Literal names are preceded (as in \PS) by a \verb$/$ character and may contain
+letters, digits, 
+underscore characters (\verb$_$), full stop characters (\verb$.$) or
+question mark characters (\verb$?$).
+Literal names must be at least one character long.
+Some examples of literal names: \verb$/integertype$, \verb$/12a3$, 
+\verb$/?path_empty$.
+\item
+The constant \verb$null$.
+\item
+The constants \verb$true$ and \verb$false$.
+\item
+The following keywords are defined in \PDB:
+\verb$any$,
+\verb$boolean$,
+\verb$break$,
+\verb$case$,
+\verb$char$,
+\verb$default$,
+\verb$do$,
+\verb$else$,
+\verb$extern$,
+\verb$float$,
+\verb$for$,
+\verb$forall$,
+\verb$if$,
+\verb$int$,
+\verb$name$,
+\verb$on$,
+\verb$operator$,
+\verb$protected$,
+\verb$return$,
+\verb$send$,
+\verb$struct$,
+\verb$switch$,
+\verb$to$,
+\verb$typedef$,
+\verb$void$,
+\verb$while$.
+\item
+Comments are delimited by \verb$/*$ and \verb$*/$.
+\end{itemize}
+
+\subsection{\PDB{} supported types}
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{|p{1.5in}|p{1.5in}|p{1.5in}|}	\hline
+\PDB{} & C & \PS{} \\ \hline
+\verb$int$ & \verb$int$ & \verb$integertype$	\\
+\verb$float$ & \verb$float$ & \verb$realtype$	\\
+\verb$name$ & {\it none} & \verb$nametype$	\\
+\verb$boolean$ & {\it none} & \verb$booleantype$	\\
+\verb$char$ & \verb$char$ & \verb$integertype$	\\
+\verb$char *$ & \verb$char *$ & \verb$stringtype$	\\
+\verb$<type> *$ & \verb$<type> *$ & \verb$arraytype$	\\
+\verb$struct <name>$ & \verb$struct <name>$ & \verb$dicttype$	\\
+\verb$void$ & \verb$void$ & {\it not an explicit type}	\\
+\verb$any$ & {\it any of the above} & {\it any of the above}	\\ \hline
+\end{tabular}
+\end{center}
+\caption{\label{fig:types}
+Types supported by \PDB{} and their equivalents in C and \PS.}
+\end{figure}
+
+As you can see in Figure~\ref{fig:types} \PDB{} supports all of the basic
+\PS{} types. The types \verb$name$ and \verb$boolean$ are not supported by
+standard C but are supported by \PDB{} to provide \PS{} compatibility.
+In \PDB{} arrays are declared using the \verb$*$ operator. Note that
+the use of \verb$[]$ is not allowed. Here are some examples:
+\begin{verbatim}
+float  *matrix;        /* array of float */
+int    **m;            /* array of arrays of int */
+char   *s;             /* string, NOT an array */
+char   **text;         /* array of strings */
+int    *strcv(char *); /* function returning integer array*/
+\end{verbatim}
+The \verb$char *$ type in the example above declares a string 
+(\verb$stringtype$ in \PS) and not
+an array of char (\verb$arraytype$ in \PS).  
+It is however possible to use the type \verb$char$ by itself. It is then
+equivalent to \verb$int$. 
+The \verb$char$ type is defined in \PDB{} to distinguish an array of int
+from a string. In all other uses the \verb$char$ type is equivalent to the
+\verb$int$ type.
+
+The type \verb$void$ can only be used as the result type of a function
+(indicating that the function returns no value). 
+
+\PDB{} also supports the anonymous type \verb$any$.
+A variable, function or argument of this type
+represents a value of unknown type.
+Using the type \verb$any$ it is possible to declare
+an array which holds values of mixed types:
+\begin{verbatim}
+any     *a;             /* an array of any type */
+\end{verbatim}
+The above declaration does not allocate the
+array. It only defines a variable \verb$a$ which
+may contain an array.
+It is not possible to define pointers to functions.
+
+\subsubsection{Defining structures}
+\label{sec:struct}
+
+In \PDB{} a structure is equivalent to a dictionary.
+The structure fields define a set of possible keys in the dictionary.
+For example:
+\begin{verbatim}
+struct element {
+        name    key;
+        any     value;
+        struct element next;
+};
+\end{verbatim}
+The above structure definition defines a type of dictionary
+called \verb$element$ of which may contain
+3 fields of which the types are known (\verb$key$, \verb$value$ and
+\verb$next$). 
+These fields can be accessed using the dot (\verb$.$) notation.
+In the following example, are \verb$p$ and \verb$q$ of the type \verb$struct element$:
+\begin{verbatim}
+p.key = /Turing;
+p.val = "Glasgow";
+p.next = q.next;
+\end{verbatim}
+The overlap between C structures and \PDB{} structures (which are
+in fact \PS{} dictionaries) is large but there are some major differences:
+\begin{itemize}
+\item
+The order in which the fields of a \PDB{} structure are defined is irrelevant.
+\item
+A \PDB{} structure can hold more fields than those defined in the
+structure definition. However the types of those fields
+are not known at compile time.
+\item
+A \PDB{} structure may not even contain all the fields defined in the
+structure definition. Actually, when a new \PDB{} structure is allocated
+(using the \PS{} operator \verb$dict$) it contains no fields at all.
+Accessing any of the fields would cause a run-time error. 
+A defined field becomes accessible only after
+some value has been assigned to it.
+\end{itemize}
+
+To confuse matters even more, \PDB{} introduces the concept of a 
+{\it parent} structure. 
+A \PDB{} structure can have a parent,
+meaning that the fields defined in the parent structure are also
+defined in the structure itself.
+\begin{verbatim}
+struct point {
+        float x;
+        float y;
+};
+struct rect : point { /* rect is a child of point */
+        float width;
+        float height;
+};
+\end{verbatim}
+In the example above, \verb$struct rect$ contains four fields 
+(\verb$x$, \verb$y$, \verb$width$ and
+\verb$height$). 
+It is possible for a child to redefine fields which were defined
+by the parent structure. A structure can have any number of ancestors,
+although it can have at most one parent.
+
+\subsubsection{Defining new types}
+
+\PDB{} supports the definition of new types using \verb$typedef$.
+Here are some examples:
+\begin{verbatim}
+typedef float           real;
+typedef real            double;
+typedef int             short;
+typedef int             long;
+typedef char            uchar;
+typedef char            *stringtype;
+typedef any             filetype;
+typedef float           *matrixtype;
+typedef struct event    eventtype;
+\end{verbatim}
+
+\subsubsection{Type checking and implicit type casting}
+
+\PDB{} supports strong type checking,
+but since it supports a different set of types than C does, and since different
+implicit conversions are allowed between types, new rules for type conversion
+are needed. These rules have been chosen so that
+strong type checking is still possible and the code still resembles C.
+For example, in C there is no difference between numbers and booleans,
+for this reason numbers can be converted to booleans (and vice versa),
+without explicit type casting.
+
+\PDB{} use the following rules for conversion from one type to the other:
+\begin{enumerate}
+\item
+No conversion is needed if the two types are the same.
+\item
+No conversion is needed when converting to type \verb$any$.
+However, an explicit cast is needed when converting to a type which is
+a \verb$typedef$ of type \verb$any$.
+\item
+An explicit cast is needed when converting a value of type \verb$any$
+to another type (not \verb$any$).
+\item
+A value of type \verb$int$ never needs conversion to \verb$float$. This is due
+to the fact that \PS{} operators which accept arguments of type
+\verb$float$ can always accept arguments of type \verb$int$ as well.
+\item
+A value of type \verb$float$ can be converted to an integer 
+(using the \verb$cvi$ operator).
+\item
+An number can be converted to \verb$boolean$. This results in \verb$true$ if
+the integer is not equal to 0 and results in \verb$false$ otherwise.
+\item
+A boolean can be converted to an number. This results in \verb$1$ if the
+boolean is \verb$true$ and results in \verb$0$ otherwise.
+\item
+The constant \verb$null$ can be assigned to names, strings, arrays and structs.
+\item
+A name, string, array or struct can be converted to a \verb$boolean$. This
+results in \verb$false$ if the value is \verb$null$ and results in \verb$true$
+otherwise.
+\item
+A value of type \verb$struct x$ can be assigned to a \verb$struct y$
+if \verb$struct y$ is a parent of \verb$struct x$, otherwise an
+explicit cast is needed.
+\end{enumerate}
+
+Implicit type conversions are inserted automatically where allowed. Explicit
+type casts are required in all other cases. Not all explicit casts are
+allowed (eg: there is no rule for converting an array into a dictionary).
+
+\PS{} has more types than the types defined in \PDB. Take for example
+the type \verb$filetype$. This type can be defined as follows:
+\begin{verbatim}
+typedef any    filetype;
+\end{verbatim}
+Although \verb$filetype$ is really of type \verb$any$ it is not possible
+to assign anything else to it except for values of type \verb$filetype$
+(see rule 1 above).
+
+Another example of how the type checking rules are used is the \NEWS type
+\verb$eventtype$. This type is really a structure but it should not
+be allowed to assign any other type (or structure)
+to something of type \verb$eventtype$.
+The definition of \verb$eventtype$ is as follows:
+\begin{verbatim}
+/* from postscript.h */
+typedef struct {}        dicttype;
+
+/* from news.h */
+typedef struct eventtype eventtype;
+struct eventtype {
+        any      Action;
+        float    TimeStamp;
+        /* more fields here */
+};
+\end{verbatim}
+Since \verb$struct eventtype$ has no parent it is not possible to
+assign a structure of another type which is not derived from
+\verb$struct eventttype$ to it (see rule 10 above).
+Usually structures should be defined as having \verb$dicttype$ as
+a parent since this allows them to be passed to the \PS{} operators
+which accept arguments of type \verb$dicttype$.
+Note that explicit conversion between structures of any type is
+always allowed.
+
+\subsection{Syntax structure}
+
+\subsubsection{Defining functions}
+The syntax of a function in \PDB{} is as follows:
+\begin{verbatim}
+<resulttype> <identifier> ( <arguments> )
+{
+        <local variable declarations>
+        <statements>
+}
+\end{verbatim}
+Local variable declarations are allowed only in the header of the function.
+An initial value specification is optional. A value is returned from a
+function using a \verb$return$ statement.
+The following function computes the sum of three integers:
+\begin{verbatim}
+int sum3(int a, int b, int c)
+{
+        int sum = a + b + c;
+        return sum;
+}
+\end{verbatim}
+
+\subsubsection{Expressions}
+\PDB{} supports the following C-operators:
+\begin{itemize}
+\item
+unary:
+\verb$-$, \verb$++$, \verb$--$, \verb$!$, \verb$ $.
+\item
+binary:
+\verb$+$, \verb$-$, \verb$*$, \verb$/$, \verb$%$,
+\verb$>>$, \verb$>>$, 
+\verb$<$, \verb$>$, \verb$<=$, \verb$>=$,
+\verb$==$, \verb$!=$, 
+\verb$&$, \verb$^$, \verb$|$, \verb$&&$,
+\verb$||$ and the comma operator (\verb$,$).
+\item
+conditional expressions:
+\verb$?:$.
+\item
+assignment:
+\verb$=$, \verb$+=$ and \verb$-=$.
+\end{itemize}
+
+The above operators have the same meaning as in C. The order of
+evaluation in expressions is always left-to-right.
+For example:
+\begin{verbatim}
+int i = 1, j = 0;    
+/* i = 1, j = 0 */
+i += ++j;
+/* i = 2, j = 1 */
+i = j++;
+/* i = 1, j = 2 */
+\end{verbatim}
+The \verb$&&$ and \verb$||$ operators need some attention since (like in C)
+they do not evaluate their second argument if the first argument determines
+the result of the operator. For example:
+\begin{verbatim}
+if (p != null && p.value != 0) {
+       /* ... */
+}
+\end{verbatim}
+In the example \verb$(p.value != 0)$ is not evaluated if
+\verb$(p != null)$ results in false.
+
+\subsubsection*{Function calls}
+
+Arguments to functions and operators are always passed by value. 
+This is true in C, however in C it is possible to pass a pointer to
+a value. This is not possible in \PDB{} since \PS{} does not support pointers.
+However when an array, string or structure is passed as an argument to a function
+its content can be changed by the function.
+
+Functions can return a result or not. Sometimes it is required that
+a function return two or more results (for example an x,y location).
+The solution to this problem is to return an array of results.
+
+An example of a function call (using the function \verb$sum3$ from the previous
+section):
+\begin{verbatim}
+x = sum3(3,4,sum3(5,6,7));
+\end{verbatim}
+The \PS{} operators can be called as if they were functions. An operator
+which has no arguments may also be called without an argument list
+(just a notational convenience). See Section~\ref{sec:op} for more
+information on how to use the \PS{} operators.
+
+\begin{verbatim}
+moveto(75,100);       /* 75 100 moveto */
+x = countdictstack();
+x = countdictstack;   /* argument list omitted */
+\end{verbatim}
+
+
+\subsubsection{Use of arrays}
+
+An array can be created using square brackets (\verb$[$ and \verb$]$).
+The type of the array is derived from the type of its values.
+If no type can be established the array will be of the type \verb$any *$.
+For Example:
+\begin{verbatim}
+[0, 1, 4, 3]         /* type is: int * */
+[0, 1.3, 2.4]        /* type is: float * */
+[/a, /b, /c]         /* type is: name * */
+[1, /a, (kees), i]   /* type is: any * */
+\end{verbatim}
+An array value can be accessed using the \verb$[]$ operator (like in C).
+An array index must be between 0 and the length of the array minus 1.
+For example:
+\begin{verbatim}
+int *a = [3, 2, 1, 4];
+
+a[0]                /* 3 */
+a[length(a)-1]      /* 4 */
+a[0] = a[1];        /* 2 */
+a[++a[1]]           /* 4 */
+\end{verbatim}
+
+\subsubsection{Use of structures}
+
+Structure fields are usually accessed using the dot (\verb$.$) operator
+(see also Section~\ref{sec:struct}). Alternatively the \verb$[]$ operator
+may be used to access fields which are not defined in the structure
+definition. If the \verb$[]$ operator is used the type of the result will
+be \verb$any$.  For example:
+\begin{verbatim}
+struct point {
+        float x;
+        float y;
+};
+
+struct point pt;
+name         nm;
+
+pt.x = 12;                /* assign int to float */
+pt[/y] = pt.x;            /* assign float to any */
+pt[/Turing] = /Institute; /* assign name to any */
+nm = (name)pt[/Turing];   /* assign any to name (cast) */
+\end{verbatim}
+
+\subsubsection{Statements}
+
+\PDB{} supports most of the C statements. Only \verb$goto$ and \verb$continue$
+statements are not supported. Note that the \verb$forall$ statement is new.
+
+\begin{itemize}
+\item compound statement
+\begin{verbatim}
+{
+        <statement> ....
+}
+\end{verbatim}
+\item empty statement
+\begin{verbatim}
+;
+\end{verbatim}
+\item expression statement
+\begin{verbatim}
+<expression> ;
+\end{verbatim}
+\item if statement
+\begin{verbatim}
+if ( <expression> )
+        <statement>
+\end{verbatim}
+or
+\begin{verbatim}
+if ( <expression> )
+        <statement>
+else
+        <statement>
+\end{verbatim}
+\item while statement
+\begin{verbatim}
+while ( <expression> )
+        <statement>
+\end{verbatim}
+\item do while statement
+\begin{verbatim}
+do 
+        <statement>
+while ( <expression> );
+\end{verbatim}
+\item for statement
+\begin{verbatim}
+for ( <expression> ; <expression> ; <expression> )
+        <statement>
+\end{verbatim}
+\item switch statement
+\begin{verbatim}
+switch ( <expression> ) {
+case <constant> :
+        <statement>
+....
+default:
+        <statement>
+}
+\end{verbatim}
+\item break statement
+\begin{verbatim}
+break;
+\end{verbatim}
+\item return statement
+\begin{verbatim}
+return <expression>;
+\end{verbatim}
+or
+\begin{verbatim}
+return;
+\end{verbatim}
+\item forall statement
+\begin{verbatim}
+forall ( <identifier> ; <identifier> ; <expression> )
+        <statement>
+\end{verbatim}
+\end{itemize}
+
+\subsubsection{The forall statement}
+\label{sec:forall}
+
+The forall statement was added to the \PDB{} syntax
+to allow the use of the postscript \verb$forall$ operator.
+This operator enumerates the values of a string, array or dictionary.
+The forall statement takes three arguments:
+\begin{enumerate}
+\item
+key identifier
+\item
+value identifier
+\item
+string, array or dictionary expression.
+\end{enumerate}
+
+When the third argument is of type \verb$struct$ the body of the
+forall loop is executed for every key value pair in the dictionary.
+The following program prints all values in the system dictionary:
+\begin{verbatim}
+forall(key ; val ; systemdict) {
+        myprint(key);
+        myprint(val);
+}
+\end{verbatim}
+When the third argument of
+a forall statement is a string or array every value of the string or
+array is enumerated in the value identifier, while the index is enumerated
+in the key identifier. Example:
+\begin{verbatim}
+forall(key; val; Turing") {
+        myprint(key);
+        myprint(val);
+}
+\end{verbatim}
+Both the key identifier and value identifier must be defined
+as local variables of the appropriate types, they are both optional.
+
+\newpage
+\section{Interaction between \PDB{} and \PS}
+
+Functions and variables generated by \PDB{} and
+functions and variables written in \PS{} can be interchanged
+easily. A \PDB{} function acts just like an ordinary \PS{} function.
+It expects its arguments on the stack with its last argument on the
+top of the stack.
+For example calling the function:
+\begin{verbatim}
+int sum3(int a, int b, int c) {...}
+\end{verbatim}
+from \PS{} (with {\tt a = 3, b = 4, c = 5} is done as follows:
+\begin{verbatim}
+3 4 5 sum3 ==
+\end{verbatim}
+Calling a \PS{} function or operator from \PDB{} requires an
+external function declaration. For example the use of the
+NeWS function \verb$rectpath$ requires the following external definition:
+
+\begin{verbatim}
+extern void rectpath(float,float,float,float);
+\end{verbatim}
+
+\subsection{Defining operators}
+\label{sec:op}
+
+Not all \PS{} operators can be defined using external declarations.
+This is due to the fact that some operators are polymorphic or
+return more than one result.
+It is therefore possible to define an operator using the \verb$operator$
+keyword. The definition of the \verb$add$ operator for example should be:
+
+\begin{verbatim}
+operator float add(float,float);
+operator int add(int,int);
+\end{verbatim}
+It is allowed to define more than one type for each operator
+(see the example above).
+At compile time the arguments types of the operator are used to decide which
+definition is required. The matching of the argument types
+is done starting with the last operator definition and terminates
+as soon as an appropriate match is found.
+
+In case the operator returns more than one result action must be
+taken to combine the results into one. This is done using an
+operator macro. Take for example the operator \verb$where$
+it returns either a dictionary and true or it returns false.
+An appropriate definition for the \verb$where$ operator would be:
+\begin{verbatim}
+operator dicttype where(any)	= "where not {null} if";
+\end{verbatim}
+Instead of calling the where operator directly when it is used, \PDB{} inserts
+the string {\tt where not \{null\} if} into the \PS{} code.
+The \verb$where$ operator now returns either a dictionary or \verb$null$.
+Note that this construct can be misused and should be
+used only by experienced \PS{} programmers.
+
+\subsection{Protected names}
+
+Some names are very dangerous when used inside a \PDB{} program. Some
+examples are \verb$clear$, \verb$copy$ etc. 
+These names should not be allowed inside a \PDB{} program. It is
+therefore possible to protect these names using the \verb$protected$ keyword.
+
+\begin{verbatim}
+protected clear, copy, pop, dup;
+\end{verbatim}
+An error is produced whenever the indicated names occur inside a program.
+
+\subsection{Mixing \PS{} and \PDB}
+
+As explained in Section \ref{sec:cpp} it is possible
+to mix \PS{} and \PDB{} code in the same source file using
+the \verb$#postscript$ and \verb$#end$ pre-processor commands.
+If the \verb$#postscript$ command occurs inside a function, the
+enclosed \PS{} code will appear before the function definition (not inside it).
+For example:
+
+\begin{verbatim}
+#postscript
+/max3 { % int int int -- int
+        max max
+} def
+#end
+
+extern int max3(int,int,int)
+
+myprint(max3(6,3,8));   /* result is 8 */
+\end{verbatim}
+
+\newpage
+\section{HyperNeWS support in PdB}
+
+In order to allow the implementation of \HN{} in \PDB{} 
+it was
+necessary to deal with the added complexity of classes.
+
+\section{Defining classes as structures}
+
+\PDB{} has some simple constructs for defining classes
+(see Section \ref{sec:struct}). 
+A class in \PDB{}
+is declared as a \verb$struct$ declaration. 
+
+\begin{verbatim}
+typedef struct object object;
+struct object {
+       name    nm;
+       object  parent;
+};
+\end{verbatim}
+Fields in these struct declarations can be accessed using the 
+\verb$'.'$ notation
+the same way as in the C-language. For example:
+
+\begin{verbatim}
+extern object x;
+x.nm = /foo;
+x.parent.nm = /foodoo;
+\end{verbatim}
+Inheritance between structures is allowed using the \verb$':'$ notation in the
+struct declaration. This is a way to add new fields to a structure but also to
+override fields defined in the parent structure. This concept is borrowed from
+the C++ language.
+
+\begin{verbatim}
+typedef struct drawable drawable;
+struct drawable : object {
+       drawable  parent;    /* override definition in object */
+       float     w;
+       float     h;
+};
+\end{verbatim}
+A structure of type \verb$drawable$ now contains not only the fields
+defined by \verb$struct drawable$ but also those defined by \verb$struct object$.
+The access to these fields in unrestricted.
+
+\begin{verbatim}
+extern object x;
+extern drawable y;
+y.w = y.h = 14.5;
+y.nm = /foodootoo;
+x = y.parent;
+\end{verbatim}
+Note that the last assignment of a value of type \verb$drawable$ to
+a variable of type \verb$object$ is allowed. The reverse is not.
+
+\section{The use of {\tt send} in \PDB{}.}
+
+To allow the use of \verb$send$ to execute methods of objects 
+special support is required inside \PDB{}.
+In a way similar to the declaration of
+structure fields it is possible to add function fields to a
+structure declaration. 
+
+\begin{verbatim}
+typedef struct object object;
+struct object {
+       name    nm;
+       object  parent;
+       void    rename(name newnm);
+};
+
+typedef struct drawable drawable;
+struct drawable {
+       drawable parent;
+       float    w;
+       float    h;
+       void     resize(float W, float H);
+       float    area();
+};
+\end{verbatim}
+The methods described this way can be called using the \verb$'.'$ notation.
+Again this construct is borrowed from the C++ language.
+
+\begin{verbatim}
+extern object x;
+extern drawable y;
+x.rename(/foo);
+x.parent.rename(/foodoo);
+y.resize(14.5,14.5);
+y.rename(/foodootoo);
+if (y.area() > x.area()) x.resize(y.w,y.h);
+\end{verbatim}
+The call of a method is translated to \PS{} using the \verb$send$ primitive.
+For example the following \PDB{} code fragment:
+\begin{verbatim}
+extern object x;
+x.rename(/foo);
+\end{verbatim}
+is translated to the \PS{} code fragment:
+\begin{verbatim}
+/foo /rename x send
+\end{verbatim}
+In addition to calling methods declared as functions
+it is also possible to call normal struct fields.
+The struct field is then interpreted as a function with no arguments returning
+the declared type. 
+This is often useful when accessing instance variables which
+may or may not have been promoted\footnote{
+In the \HN{} sense -- see the \HN{} design document.}. 
+For example:
+\begin{verbatim}
+extern drawable y;
+y.w = y.h();
+\end{verbatim}
+This would be translated into:
+\begin{verbatim}
+y /w /h y send put
+\end{verbatim}
+In a \verb$send$ statement the order of evaluation of the target object 
+and the arguments is reversed. This means a statement like:
+\begin{verbatim}
+members[i].hello(i++);
+\end{verbatim}
+will call \verb$hello$ with an undetermined value for \verb$i$. 
+This sort
+of construct should be avoided.
+
+\subsection{{\tt self send} and {\tt super send}}
+
+There are two special forms of \verb$send$. The first is the {\tt self send}
+construct. A send to the special object \verb$self$ is translated as a normal
+function call. For example:
+\begin{verbatim}
+self.move(10,10);
+\end{verbatim}
+is translated into
+\begin{verbatim}
+10 10 move
+\end{verbatim}
+This means that although this use of \verb$self$ is allowed it is ignored in the
+translation process. You are advised not to use this construct.
+
+The second special form of \verb$send$ is {\tt super send}. This is a
+very important construct in most classing systems. 
+It is implemented 
+efficiently in \PDB{}. 
+A send to the special variable \verb$super$:
+\begin{verbatim}
+super.reshape(0,0,10,10);
+\end{verbatim}
+is translated as
+\begin{verbatim}
+0 0 10 10 //reshape exec
+\end{verbatim}
+Due to the way in which classes are loaded 
+(explained in the \HN{} design document) 
+\verb$//reshape$ represents the value of \verb$reshape$ as defined in
+the super class of the current class. 
+A super send of a method which
+is already defined in the current class is not allowed since this would
+lead to the execution of the wrong code. 
+The compiler will give an error in
+this case.
+
+\section{The use of {\tt Send} in \PDB}
+
+In the previous section we have seen how \verb$send$ can be used to
+send messages to objects. This form of sending messages requires that
+the objects class is known and that the message which is send to the object
+is declared in the struct definition of the objects class.
+The \verb$Send$ statement allows you to send any message to any object.
+
+Here are some examples of \verb$Send$ statements:
+\begin{verbatim}
+Send Action();                    /* send to self */
+Send move(100,100) to x;
+Send reshape(10,10,200,100) to /@window;
+Send ascii(64) to [/@window,/@focus];
+\end{verbatim}
+The first send with the missing target field is a send to \verb$self$.
+The target field can be either an object, the name of an object or an
+array (path) of object names.  The statements above are translated into 
+\PS{} as follows:
+
+\begin{verbatim}
+[] /Action self Send
+[100 100] /move x Send
+[10 10 200 100] /reshape /@window Send
+[64] /ascii [/@window /@focus] Send
+\end{verbatim}
+Note that \verb$Send$ does not allow a return value and that any message can
+be sent to any object. There is no type checking of arguments at either
+compile-time or at run-time. 
+If the indicated object does not exist, the 
+message is lost.
+
+\section{Compiling classes}
+
+In the previous sections it was explained how \PDB{} has been extended
+to deal with some syntax and type requirements of \HN{}.
+The last thing that is needed is an extension to the compiler which
+makes it possible to take a set of these constructs and compile them into
+an actual class.
+The plugin classes used in \HN{} have the property that they each occupy a
+separate file. 
+A file name (with the \verb$.PS$ extension) indicates
+which plugin class is in the file. 
+This means that the class name can be deduced from the
+class name. 
+\PDB{} makes use of this when compiling classes.
+
+When a \PDB{} source file is compiled with the \verb$-class$ flag \label{xx}
+(see Section \ref{sec:invoke}), 
+the
+compiler assumes that the indicated file is a \HN{} plugin class.
+The compiler compiles the file as follows:
+\begin{enumerate}
+\item
+Load the file \verb$classname.h$.
+\item
+Take the structure declaration as defined in \verb$classname.h$ and
+declare the structure fields (including the inherited fields) as
+if they were declared as \verb$extern$.
+\item
+Declare the special variable \verb$self$ of the type
+{\tt struct classname}.
+\item
+If the class has a super class, that means if the \verb$struct$ declaration
+has a parent declared using the \verb$':'$ notation, then declare
+a variable \verb$super$ of that type.
+\item
+If the class has a super class the compiler will generate the following 
+additional code at the beginning of the \PS{} output.
+\begin{verbatim}
+/superclassname superclass
+\end{verbatim}
+This code fragment allows \HN{} to load the superclass before loading the
+class itself.
+\item
+Compile the source file (\verb$classname.pdb$) containing the source
+for the class.
+\end{enumerate}
+In simple terms this means that each class consists of a
+source file called \verb$classname.pdb$ and a declaration file
+called \verb$classname.h$. The declaration file may use \verb$#include$ to
+include the class definition of its super class. Note that the
+class definition files should contain only declarations and no 
+definitions (code).
+
+The root class should declared as a structure with no parent or as a
+structure with a structure called \verb$root$ as a parent. In both cases
+\PDB{} will not generate superclass references.
+
+The following example explains the structure of the files involved in
+implementing the class \verb$button$ which is a sub class of \verb$component$.
+\begin{enumerate}
+\item
+The file \verb$button.h$ contains the declaration of \verb$struct button$ and
+includes the \verb$component.h$ file.
+\begin{verbatim}
+#include "component.h"
+
+typedef struct button button;
+struct button : component {
+       char   *label;
+       void   setlabel(char *str);
+       ...more variables and methods...
+};
+\end{verbatim}
+\item
+The file \verb$button.pdb$ contains the definition of the routines which were
+declared in the header file. Note that it should not include the header file
+explicitly, this is done automatically by the compiler.
+\begin{verbatim}
+char *label = "default label";
+
+void setlabel(char *str)
+{
+	...
+}
+
+...more variables and methods...
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Promoting instance variables}
+
+In order allow proper variable management it is important that
+the assignment to variables is done using the \verb$promote$
+construct. This means that when compiling a class file \PDB{} will
+use \verb$promote$ where it normally uses \verb$store$ or \verb$def$.
+The following \PDB{} code fragment from a class:
+\begin{verbatim}
+w = w + 10;
+\end{verbatim}
+is translated as follows when \verb$w$ is an instance variable.
+\begin{verbatim}
+/w w 10 add promote
+\end{verbatim}
+\newpage
+\section{Invoking \PDB}
+\label{sec:invoke}
+
+The \PDB{} compiler is invoked using the command \verb$pdb$.
+By default it compiles the \PDB{} program from stdin,
+produces the compiled version on stdout while writing error
+messages to stderr. The \verb$pdb$ program takes one optional
+argument, the input file, and any of the following flags:
+
+\begin{itemize}
+\item \verb$-o filename$	\\
+Output to the indicated file.
+\item \verb$-e$	\\
+Output errors to the current output file.
+\item \verb$-O$	\\
+Produce optimized \PS.
+\item \verb$-g$	\\
+Insert run time error checks into the compiled code.
+\item \verb$-G$	\\
+Insert run time error checks into the compiled code.
+Fewer checks are generated than when \verb$-g$ is used.
+\item \verb$-p$	\\
+Generate position information relating the
+\PS{} code to the \PDB{} code which can be used by a debugger.
+This feature is automatically invoked when \verb$-g$ or \verb$-G$ is
+specified.
+\item \verb$-ps$	\\
+Disable \PS{} peephole optimization.
+\item \verb$-stat$	\\
+Disable optimization of statement structure.
+\item \verb$-expr$	\\
+Disable optimization of expressions.
+\item \verb$-Idirname$	\\
+Add the indicated directory to the list of directories which are
+searched when opening an include file.
+\item \verb$-Ldirname$	\\
+Same as the \verb$-I$ flag.
+\item \verb$-Dname[=value]$	\\
+Define the indicated pre-processor macro.
+\item \verb$-llibraryfile$ \\
+Load the pre-compiled library file.
+\item \verb$-class$ \\
+Compile the input file as a \HN{} plug-in class (See page \pageref{xx})
+\end{itemize}
+
+\newpage
+\section{Improvements to \PDB{}}\label{yy}
+
+The current version of \PDB{} 
+has been used extensively to develop \HN{}2.0,
+and has proven to be a robust implementation language
+for a complex \PS-based environment.
+The code is, in our opinion,
+simpler and easier to understand than the equivalent
+code would have been in \PS{}.
+There is no significant performance penalty to the use
+of \PDB{}.
+Our experience with \PDB{} indicates that there
+is room for improvement in several areas:
+\begin{description}
+\item
+[The structure of the compiler]\ 
+
+We would like to determine which features of the compiler
+are used, so that unnecessary ones can be removed,
+thereby simplifying maintenance.
+The features which we believe, from our current experience
+to be unnecessary are:
+  \begin{itemize}
+  \item
+  The non-optimized code generator is never used.
+  \item
+  The saving and loading of library files has proved
+  unnecessary as the loading of files is acceptably fast.
+  \item
+  The use of protected names has not proven
+  to be very useful.
+  \end{itemize}
+
+Another change is the separation of the peephole optimizer
+from the compiler.  The compiler would then consist of two
+programs which can be supported individually.
+This will lead to a minor performance hit, but improve
+maintainability.
+
+\item
+[Generalization of the code generator]\ 
+
+The code generated has several modes at present,
+such as \HN{}, \PS{}, \TNT{} etc.
+To eliminate these modes it should be possible to make
+use of inline operators for constructs such as 
+assignment to global and local variables,
+switch statement selection, etc.
+This will make the code generator more configurable.
+
+\item
+[Better code generation]\ 
+
+This can be achieved by making use of the \PS{} \verb$//$
+construct for code continuations and switch statements.
+This will greatly reduce the amount of code duplication which
+occurs.
+
+\item
+[Better loop generation]\ 
+
+Better loops can be constructed using the {\tt for}, {\tt repeat}
+and {\tt loop} operators of \PS{}.
+
+\item
+[Multiple return values]\ 
+
+\PS{} allows programmers to use multiple return values,
+and  built-in operators such as {\tt currentpoint}
+return multiple values.
+The \TNT{} system makes systematic use  of multiple returns.
+
+It is possible to allow this feature in \PDB{}
+by allowing users to manipulate tuples of values,
+pass them to functions, return them etc.
+Some of the constructs that we anticipate allowing
+include:
+\begin{verbatim}
+operator (float : float) currentpoint();
+operator void rectpath(float, float, float, float);
+
+(x : y) = currentpoint() + (2 : 3);
+
+rectpath(currentpoint(),100,50);
+
+\end{verbatim}
+Although, strictly speaking, this feature
+is not required for \PDB{} programming,
+it provides a simpler mapping of \PDB{} operators
+to \PS{} operators.
+\item
+[Consistent use of pointers]\ 
+
+At present a struct declaration creates a pointer
+to the struct rather than allocating space for it.
+This is somewhat inconsistent with the C language
+and causes some confusion.
+We propose to bring \PDB{} more in line with C in the
+following ways:
+\begin{itemize}
+\item
+The existing use of the ``\verb$.$'' operator should
+be replaced by a ``\verb$->$'' operator.
+\item
+A declaration such as {\tt int a[3]}
+should produce the following \PS{} code: {\tt /a 3 array def}.
+\item
+It should make sense to use the unary ``\verb$*$'' operator
+in expressions.
+\end{itemize}
+\end{description}
+
+\newpage
+\section{Bugs}
+
+Currently there are a few bug/problems in \PDB{} which should be noted.
+\begin{itemize}
+\item
+An optional return from forall loop may cause stack problems. This is due to
+an error in the data flow routines.
+\item
+A switch statement with no default branch may also cause stack problems.
+Again this is due to some error in the data flow routines.
+\item
+Nested if statements which contain return statements may cause
+extravagant code duplication.
+\item
+The current implementation of switch statements is not very elegant. This
+can be fixed using double slash names (\verb$//switch$).
+\end{itemize}
+
+
+\newpage
+\appendix
+\section{Examples}
+
+In this section some examples of \PDB{} programs are given together with
+their compiled \PS{} version. The first \PS{} version is the non-optimized
+one which uses local dictionaries to store the local variables of
+functions. The second \PS{} version is the optimized version of the \PDB{} code
+which keeps the local variables on the operand stack.
+
+\subsection{Fibonacci}
+The \PDB{} program:
+\begin{verbatim}
+int fib(int n)
+{
+        if (n <= 1)
+                return 1;
+        else
+                return fib(n-1) + fib(n-2);
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/fib {
+    % int -- int
+    1 dict begin
+    /fib$n exch def
+    fib$n 1 le 1 {
+        fib$n 1 sub fib fib$n 2 sub fib add
+    } ifelse
+    end
+} def
+\end{verbatim}
+The optimized \PS{} program:
+\begin{verbatim}
+/fib {
+    % int -- int
+    dup 1 le {
+        pop 1
+    } {
+        dup 1 sub fib exch 2 sub fib add
+    } ifelse
+} def
+\end{verbatim}
+\newpage
+\subsection{Array sum}
+The \PDB{} program:
+\begin{verbatim}
+float array_sum(float *a)
+{
+        float sum = 0, val;
+
+        forall(; val ; a)
+                sum += val;
+        return sum;
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/array_sum {
+    % float * -- float
+    3 dict begin
+    /array_sum$a exch def
+    /array_sum$sum 0 def
+    /array_sum$val null def
+    /array_sum$a load {
+        /array_sum$val exch store
+        /array_sum$sum array_sum$sum
+        array_sum$val add store
+    } forall array_sum$sum end
+} def
+\end{verbatim}
+The optimized \PS{} program:
+\begin{verbatim}
+/array_sum {
+    % float * -- float
+    0 exch {add} forall
+} def
+\end{verbatim}
+\newpage
+\subsection{rectpath}
+The \PDB{} program:
+\begin{verbatim}
+#include "postscript.h"
+#include "graphics.h"
+
+void rectpath(float x, float y, float w, float h)
+{
+        moveto(x,y);
+        rlineto(w,0);
+        rlineto(0,h);
+        rlineto(-w,0);
+        closepath();
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/rectpath {
+    % float float float float --
+    4 dict begin
+    /rectpath$h exch def
+    /rectpath$w exch def
+    /rectpath$y exch def
+    /rectpath$x exch def
+    rectpath$x rectpath$y moveto
+    rectpath$w 0 rlineto 0 rectpath$h
+    rlineto rectpath$w neg 0 rlineto
+    closepath end
+} def
+\end{verbatim}
+The optimized \PS{} program:
+\begin{verbatim}
+/rectpath {
+    % float float float float --
+    4 -2 roll moveto 1 index 0 rlineto 0 exch
+    rlineto neg 0 rlineto closepath
+} def
+\end{verbatim}
+\newpage
+\subsection{starpath}
+The \PDB{} program:
+\begin{verbatim}
+#include "postscript.h"
+#include "graphics.h"
+ 
+void starpath(int ang)
+{
+        int i;
+
+        newpath();
+        moveto(100,100);
+        for (i = 1 ; i <= (int)(360 / ang) ; i++) {
+                rotate(180 + ang);
+                rlineto(100,0);
+        }
+        setgray(0);
+        stroke();
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/starpath {
+    % int --
+    2 dict begin
+    /starpath$ang exch def
+    /starpath$i null def
+    newpath 100 100 moveto 1 /starpath$i 1
+    store
+    1 360 starpath$ang idiv {
+        /starpath$i exch store
+        starpath$ang 180 add rotate 100 0
+        rlineto
+    } for 0 setgray stroke end
+} def
+\end{verbatim}
+The optimized \PS{} program:
+\begin{verbatim}
+/starpath {
+    % int --
+    newpath 100 100 moveto 1 1 360 3 index idiv
+    {
+        pop dup 180 add rotate 100 0 rlineto
+    } for pop 0 setgray stroke
+} def
+\end{verbatim}
+\newpage
+\subsection{Simple thing}
+The \PDB{} program:
+\begin{verbatim}
+#include "postscript.h"
+
+boolean simple_thing(any thing)
+{
+        switch(type(thing)) {
+        case /arraytype:
+        case /stringtype:
+        case /dicttype:
+                return false;
+        }
+        return true;
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/simple_thing {
+    % any -- boolean
+    1 dict begin
+    /simple_thing$thing exch def
+    /simple_thing$thing load type
+    simple_thing$SwiTch0 exch 2 copy known not {
+        pop /$deFaUlT
+    } if
+    get exec end
+} def
+
+/simple_thing$SwiTch0 4 dict dup begin
+/$deFaUlT {true} def
+/dicttype {false} def
+/stringtype currentdict /dicttype get def
+/arraytype currentdict /stringtype get def
+end
+def
+\end{verbatim}
+\newpage
+The optimized \PS{} program:
+\begin{verbatim}
+/simple_thing {
+    % any -- boolean
+    type simple_thing$SwiTch0 exch 2 copy known not {
+        pop /$deFaUlT
+    } if
+    get exec
+} def
+
+/simple_thing$SwiTch0 4 dict dup begin
+/$deFaUlT {true} def
+/dicttype {false} def
+/stringtype currentdict /dicttype get def
+/arraytype currentdict /stringtype get def
+end
+def
+\end{verbatim}
+\newpage
+\subsection{Finding a member of a linked list of dictionaries.}
+The \PDB{} program:
+\begin{verbatim}
+#include "postscript.h"
+
+typedef struct item item;
+
+struct item {
+        int     val;
+        item    next;
+};
+
+boolean member(item list, int val)
+{
+        item p;
+
+        for (p = list ; p ; p = p.next)
+                if (p.val == val)
+                        return true;
+        return false;
+}
+\end{verbatim}
+The \PS{} program:
+\begin{verbatim}
+/member {
+    % item int -- boolean
+    3 dict begin
+    /member$val exch def
+    /member$list exch def
+    /member$p member$list def
+    {
+        member$p null eq {
+            false exit
+        } if
+        member$p /val get member$val eq {
+            true exit
+        } if
+        /member$p member$p /next get store
+    } loop
+    end
+} def
+\end{verbatim}
+\newpage
+The optimized \PS{} program:
+\begin{verbatim}
+/member {
+    % item int -- boolean
+    exch {
+        dup null eq {
+            pop pop false exit
+        } if
+        dup /val get 2 index eq {
+            pop pop true exit
+        } if
+        /next get
+    } loop
+} def
+\end{verbatim}
+\end{document}

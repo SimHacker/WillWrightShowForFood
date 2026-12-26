@@ -1,0 +1,173 @@
+\documentstyle[11pt,a41]{article}
+\begin{document}
+
+\subsection{The Canvas}
+
+Canvases are of 4 types
+\begin{enumerate}
+\item
+{\bf Transparent}
+These are regions of the screen which are not visible
+but have shape and location.
+\item
+{\bf Text}
+These are for the display and editing of text.
+\item
+{\bf Paint}
+These are for the display of images. Editing is limited
+to the built-in Postscript operations,
+namely 2D transformations and grey-scale deformation.
+\item
+{\bf Draw}
+These are for the display of images and objects rendered
+using the Postscript primitive draw routines and other Postscript
+style operators or tools derived from them.
+\end{enumerate}
+
+\subsubsection{Canvas Properties}
+
+Canvases have various built-in properties and characteristics.
+There is a canvas hierarchy.
+The root is the full screen (or screens for Macs and SUNs).
+A canvas is completely contained physically within its parent
+unless it is transparent in which case it can be any area.
+A canvas of visible type that has not been filled is transparent in that
+canvases underneath are visible.
+
+Canvasses can be {\em scrollable} either horizontally or vertically.
+Scrollable canvases may be larger than the size displayed on the 
+screen.
+Only rectangular canvases can be scrollable.
+A canvas can be of an arbitrary (virtual) size.
+The size of a canvas can also be increased or decreased
+(usually on a non-scrolling canvas by adjusting the stretch box.
+A canvas contains its own  reference frame for rendering.
+This can be altered wrt its parent canvas (ie magnify in the
+draw tool).
+Other attributes a canvas can have include:
+titlebars, kill boxes and stretch boxes.
+These appear outside the area of the canvas (Claude not me).
+Implementationally these attributes can be created in terms
+of a larger canvas paned with these various features.
+
+Text canvases have primitive editing facilities which include
+\begin{itemize}
+\item
+cut and paste with selection
+\item
+wrapping
+\item
+font selection
+for the whole window or selected portions of text.
+\end{itemize}
+In particular text windows can contain object escapes.
+These allow for canvases (containing objects such as buttons)
+to be subcanvases that move with buttons.
+On resize canvases (without scrolling) fit text.
+If the text won't fit they should either do not further
+or introduce scrollbars.
+Text in text canvases is addressable by line, word
+and character.
+Text canvases allow input (by setting an attribute).
+A fixed caret is displayable.
+Button excapes are of course be interactively editable.
+
+\subsubsection{Paint canvas properties}
+
+Paint canvases contain images. No edit operations are possible
+except for the built-in PostScript operations on images.
+They can have scrollbars. titlebars etc.
+
+\subsubsection{Draw canvas Properties}
+
+Draw canvases, as other canvases, can take any shape.
+Typically draw canvases containing primitive draw objects will
+have a shape corresponding to the outline of the object.
+Note that some attributes such as scrolling, titlebars etc
+typically only apply to rectangular canvases.
+
+\subsection{Other objects}
+
+Each canvas contains a single object or a group.
+Text in text canvases is considered to be a single text object.
+An image is a single object.
+
+\subsubsection{Primitive draw objects}
+
+Draw objects consist of the following primitives
+\begin{itemize}
+\item
+Lines
+\item
+Curves
+\item
+Rectangles
+\item
+Ellipses and elliptical arcs
+\end{itemize}
+Note that color is not an object but an attribute of objects.
+These primitive draw objects have attributes and ``methods''.
+
+\subsubsection{Groups}
+
+As we said a canvas only contains a single object or a group.
+A group can contain multiple objects. 
+Groups can be formed by combining canvases.
+By default the canvas of a group will be the bounding box of the 
+canvases in the group.
+By default when a group receives a message (see below) instructing it
+to perform some method it will pass the method to the subobjects to be
+executed.
+The user can override this default behaviour.
+
+\subsubsection{Classes}
+
+All the primitive types form classes.
+New classes can be formed by combining old classes through the
+group mechanism.
+The user merely has to name the group and specify instance generation.
+
+\subsubsection{Menus}
+
+Menu is a class with items built from canvases.
+Peel off menus should be implemented.
+A default behaviour style (as at present) should be implemented.
+Menus are children of the root canvas.
+Requests for menus are routed to it.
+
+\subsubsection{The clipboard stack}
+
+Some global variables (in the root canvas object) are used.
+One of these is the clipboard stack.
+A tool should be provided to manipulate the clipboard stack.
+
+\subsubsection{Other Global objects and attributes}
+
+Other global variables will be needed (for colours from the colour
+palette for example).
+
+\subsection{Message handling}
+
+There are 2 classes of message which are useful to distinguish.
+\begin{itemize}
+\item
+Messages (events) generated by input devices such as mice and
+keyboards.
+\item
+Messages generated by objects (ie canvases)
+\end{itemize}
+
+Input events from keyboard or mouse go first to the topmost canvas
+which is under the mouse.
+One attribute of a canvas determines whether to pass events further to 
+canvases underneath. By default this is not done.
+If a canvas does not match the event it is passed to its parent in the 
+canvas hierarchy.
+If the root canvas cannot handle the message an error is generated.
+Objects/canvases can generate messages.
+These are either directed or undirected.
+Undirected messages (which are the default and should be encouraged
+travel through the canvas hierarchy.
+A message always contains information that allows the sender to be identified
+(ie a return address).
+\end{document}

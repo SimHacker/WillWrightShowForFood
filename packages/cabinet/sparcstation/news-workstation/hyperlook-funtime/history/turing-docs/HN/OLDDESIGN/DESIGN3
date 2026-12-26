@@ -1,0 +1,25 @@
+Here is a list of the changes to the kernel between version 0.02 and 0.03.
+The file doc/DESIGN2 contains some documentation (with very few changes
+since version 0.02).
+
+-- It is now possible for object to have slave objects.
+-- A class plugin called 'menu' has been added to the system. This is still
+   a bit flacky since it relies on the implementation of the TNT menu class.
+   No guarantee is given that the menus won't change.
+-- The class olbasewindow has been added to implement a proper OpenLook window.
+-- Some changes were made to edit mode. Specially the management of the
+   edit context is now done on a per layout basis.
+-- the oltextfield has been improved.
+-- the class olcheckbox has been added
+-- multiple layouts per window are now supported. The edit menu has a
+   sub menu which allows the user to flip between layouts.
+-- Some operators which are needed to implement text objects are added to the
+   kernel.
+	search, stringwidthonly, interval, stringpos
+
+Also a few program for debugging are now available:
+
+	bin/logon	% turn logging on
+	bin/logoff	% turn logging off
+	bin/tree	% print the container tree
+

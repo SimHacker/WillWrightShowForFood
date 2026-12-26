@@ -1,0 +1,51 @@
+BeginDrawing
+MX 0 0 640.0 304.0 false BL false WH 1 DR [
+MX 200.0 304.0 104.0 -32.0 true BL false WH 1 RE
+MX 200.0 240.0 104.0 -32.0 true BL false WH 1 RE
+MX 48.0 136.0 104.0 -32.0 true BL false WH 1 RE
+MX 0.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 128.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 272.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 368.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 464.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 560.0 32.0 80.0 -32.0 true BL false WH 1 RE
+MX 504.0 136.0 104.0 -32.0 true BL false WH 1 RE
+MX 200.0 136.0 104.0 -32.0 true BL false WH 1 RE
+MX 352.0 136.0 104.0 -32.0 true BL false WH 1 RE
+MX 232.0 278.4001 34.2156 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(object) ] TE
+MX 228.0 214.4001 51.3091 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(drawable) ] TE
+MX 84.0 110.4001 32.6474 21.5999 true BL false WH 1 /Times-Roman /Left [ (frame)
+] TE
+MX 28.0 6.4001 24.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (icon) ] 
+TE
+MX 148.0 6.4001 45.1076 21.5999 true BL false WH 1 /Times-Roman /Left [ (window)
+] TE
+MX 296.0 6.4001 35.784 21.5999 true BL false WH 1 /Times-Roman /Left [ (button) ]
+TE
+MX 396.0 6.4001 20.9998 21.5999 true BL false WH 1 /Times-Roman /Left [ (text) ]
+TE
+MX 540.0 110.4001 31.1078 21.5999 true BL false WH 1 /Times-Roman /Left [ (menu)
+] TE
+MX 488.0 6.4001 32.6619 21.5999 true BL false WH 1 /Times-Roman /Left [ (group) ]
+TE
+MX 580.0 6.4001 42.7836 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(settings) ] TE
+MX 236.0 110.4001 34.9998 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(layout) ] TE
+MX 376.0 110.4001 62.2156 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(component) ] TE
+MX 252.0 272.0 0.0 -32.0 true BL false WH 1 0 LI
+MX 252.0 208.0 0.0 -72.0 true BL false WH 1 0 LI
+MX 104.0 104.0 64.0 -72.0 true BL false WH 1 0 LI
+MX 104.0 104.0 -64.0 -72.0 true BL false WH 1 0 LI
+MX 400.0 104.0 -88.0 -72.0 true BL false WH 1 0 LI
+MX 420.0 104.0 84.0 -72.0 true BL false WH 1 0 LI
+MX 432.0 104.0 168.0 -72.0 true BL false WH 1 0 LI
+MX 408.0 104.0 -4.0 -72.0 true BL false WH 1 0 LI
+MX 244.0 208.0 -144.0 -72.0 true BL false WH 1 0 LI
+MX 408.0 136.0 -148.0 72.0 true BL false WH 1 0 LI
+MX 556.0 136.0 -280.0 72.0 true BL false WH 1 0 LI
+] ME
+EndDrawing

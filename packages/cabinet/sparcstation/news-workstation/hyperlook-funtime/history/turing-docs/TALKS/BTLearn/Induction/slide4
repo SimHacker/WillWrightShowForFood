@@ -1,0 +1,19 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+
+.LP
+\fBNOTE:\fR There are often many different
+decision trees possible which will explain
+the training data. ID3 searches for the \fIsimplest\fR (ie. the smallest)
+tree.
+
+.PP
+The tree is ID3's model of the concept represented by the 
+positive examples. Having learnt this concept, this model can be
+used as a \fIpredictor\fR of the classification of other examples.
+
+.PP
+ID3 is useful as experts often have difficulty deriving such classification
+rules by hand.

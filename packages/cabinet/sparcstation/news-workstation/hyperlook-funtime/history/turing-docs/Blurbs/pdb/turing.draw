@@ -1,0 +1,18 @@
+BeginDrawing
+MX 0 0 125.3761 71.1 false BL false WH 1 DR [
+MX 0.0 0.0 125.3761 71.1 true BL false WH 2 DR [
+MX 0.0 18.1 125.3761 53.0 true BL false WH 1 DR [
+1.0171 0 0 1.0545 30.3761 0.0 93.4037 50.2591 true 0.6129 0.6129 0.6129 0.6129
+false WH 1 /Courier-Bold /Left [ (uring) ] TE
+0.2266 0 0 0.2154 0.0 11.471 150 130 false BL false WH 1 DR [
+MX 47 0 60 17 true BL true 0.9677 0.9677 0.9677 0.9677 1 RE
+MX 90 113 60 17 true BL true 0.9355 0.9355 0.9355 0.9355 1 RE
+MX 0 113 60 17 true BL true 0.8387 0.8387 0.8387 0.8387 1 RE
+0 -1 1 0 68 94 60 17 true BL true 0.6774 0.6774 0.6774 0.6774 1 RE
+] ME
+] ME
+MX 1.0 0.0 124.0 22.5999 true BL false WH 1 /Times-Roman /Left [ 
+(The Turing Institute) ] TE
+] ME
+] ME
+EndDrawing

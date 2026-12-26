@@ -1,0 +1,42 @@
+BeginDrawing
+MX 0 0 465.0 353.0 false BL false WH 2 DR [
+MX 228.0 353.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 228.0 289.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 96.0 217.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 0.0 145.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 148.0 145.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 212.0 73.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 80.0 73.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 260.0 323.4001 46.6758 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(System) ] TE
+MX 260.0 259.4001 49.7834 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Window) ] TE
+MX 128.0 187.4001 49.812 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Layout1) ] TE
+MX 32.0 115.4001 48.2579 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Button1) ] TE
+MX 180.0 115.4001 38.9059 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Group) ] TE
+MX 244.0 43.4001 55.2292 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Scrollbar) ] TE
+MX 108.0 43.4001 57.5674 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(TextField) ] TE
+MX 284.0 317.0 0.0 -28.0 true 0 0 0 1 false WH 1 0 LI
+MX 248.0 253.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 132.0 181.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 188.0 109.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 328.0 253.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 164.0 181.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 224.0 109.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 313.0 0.0 0.0 36.0 true 0 0 0 1 false WH 2 2 LI
+MX 313.0 72.0 -56.0 36.0 true 0 0 0 1 false WH 2 2 LI
+MX 265.0 132.0 116.0 0.0 true 0 0 0 1 false WH 2 2 LI
+MX 377.0 152.0 -160.0 0.0 true 0 0 0 1 false WH 2 0 LI
+MX 217.0 152.0 -16.0 32.0 true 0 0 0 1 false WH 2 2 AR
+MX 377.0 168.0 88.0 -48.0 true 0 0 0 1 false WH 1 OV
+MX 405.0 134.4001 32.6756 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(client) ] TE
+MX 213.0 212.0 56.0 40.0 true 0 0 0 1 false WH 2 2 LI
+MX 301.0 288.0 0.0 28.0 true 0 0 0 1 false WH 2 2 LI
+] ME
+EndDrawing

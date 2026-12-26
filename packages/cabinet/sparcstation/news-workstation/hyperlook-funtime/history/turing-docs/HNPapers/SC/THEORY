@@ -1,0 +1,30 @@
+
+
+The following are the commands that can be used
+that define the current state:
+
+sheet ::= 
+	let cell expression
+	define name expression
+
+Some operations just extend this list,
+others, like insert, clear and delete edit it.
+
+The following is the history list
+that can be used for infinite undos
+Each command has its undo implicit.
+
+assign cellref new-exp old-exp;
+	(reverse args)
+createtable name; 
+	(deletetable name)
+deletetable name;
+	(can't undo)
+visit new-table old-table;
+alias id new-table new-ref old-table old-ref;
+display cellref;
+	(none)
+copy new-cellref old-cellref old-exp;
+delete cellref exp;
+insert cellref exp;
+

@@ -1,0 +1,71 @@
+\documentstyle[palatino,twoside,hn,inman,fullpage]{report}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+%\advance\textwidth by 2cm
+%\advance\evensidemargin by -2cm
+%
+%	Please use these macros for the following programs!
+%
+\def\VERSION{2.01}
+\def\DATE{February 1991}
+\def\var#1{{\em #1}}		% For variables in PS etc
+\def\proc#1{{\sf #1}}		% For procedures in PS etc
+\def\HN{{Hyper\-NeWS}}		% HyperNeWS
+\def\TNT{{\sc tnt}}		% tNt
+\def\OL{{\sc open look}}	% Open Look
+\def\NEWS{{NeWS}}		% NeWS
+\def\DG{{\tt DevGuide}}		% DevGuide
+\def\PDB{{PdB}} 		% PdB
+\def\PS{{Post\-Script}}		% PostScript
+\def\OW{{Open Windows}}		% OpenWindows
+\def\X{{X}}			% X
+\def\UNIX{{\sc Unix}}
+
+\newenvironment{note}{\small \sf Note:}{}
+\newenvironment{comment}{\relax\par\small \it Comment:}{\par}
+
+\input{picdef}
+
+%\includeonly{api}
+
+\title{The design of HyperNeWS\VERSION}
+\author{Arthur van Hoff \\ Tim Niblett \\ Cathy Waite \\ Jim Rudolf}
+\date{February 1991}
+\begin{document}
+\maketitle
+
+\pagestyle{myfooter}
+\def\myrighthead{
+\sf \DATE\hfill HyperNeWS\VERSION{} Design}
+\def\mylefthead{
+\sf HyperNeWS\VERSION{} Design \hfill \DATE}
+\markboth{}{}
+\def\pp{\thispagestyle{myfooter}}
+\def\cchapter#1{%
+\cleardoublepage\chapter{#1}\pp}
+
+\cleardoublepage
+\begin{figure}
+\hndrawscale{1}{commandwindow.draw}
+\end{figure}
+\cleardoublepage
+\include{summary}
+\cleardoublepage
+\tableofcontents
+\listoffigures
+
+\include{goals}
+\include{kernel}
+\include{struct}
+\include{client}
+\include{draw}
+%\include{ol}
+\include{ui}
+\include{gloss}
+\appendix
+\include{class}
+\include{api2}
+\include{oldrawapi}
+\end{document}
+

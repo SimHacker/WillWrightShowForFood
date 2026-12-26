@@ -1,0 +1,313 @@
+\documentstyle[titlepage,12pt,a4]{article}
+
+\begin{document}
+\title{Proposal for the Integration of TNT and HyperNeWS}
+\author{Tim Niblett \\ The Turing Institute}
+\date{September 1990}
+\maketitle
+\section*{Executive Summary}
+
+HyperNeWS is an integrated environment for user-interface development. 
+It is superior to other interface development tools currently available.
+HyperNeWS is written almost entirely in PostScript,
+and runs under the X/NeWS server. 
+Its power and flexibility is obtained by fully exploiting the
+capability of NeWS.
+HyperNeWS has been developed and used extensively by the Turing
+Institute over the past 3 years.
+
+We propose to port HyperNeWS to TNT 2.0, running under OpenWindows 3.0,
+with a planned release date in or before November 1991.
+This work involves replacement of the low-level support software
+of HyperNeWS with Sun's code, and a redesign of the high-level
+mechanisms to provide compatibility with TNT.
+The result will be an OpenLook-compatible development environment
+merged seamlessly with TNT. 
+We anticipate that the core system will consist of 10--15,000 lines
+of PostScript code.
+
+The Turing Institute will co-ordinate closely with the TNT group,
+to ensure that integration is as seamless as possible,
+and to ensure the technology transfer necessary for Sun's technical staff
+to understand and ``own'' the product.
+Our work plan has been designed to ensure that this happens.
+
+With a planned start date of November '90, at which time
+an agreed technical plan will exist, a version of the
+system under TNT 2.0/OpenWindows 2.0 will be available in March 1991.
+In co-operation with Sun staff, this version will be ported to TNT 3.0
+under OpenWindows 3.0 by April 1991.  
+
+The Turing Institute will assign the copyright of HyperNeWS,
+and of the associated C to PostScript translator (PdB) to Sun.
+We anticipate that the Institute will expend not more than
+2 and 1/2 man years effort up to September 1991.
+The cost to Sun will be \$1.05 million.
+\newpage
+\section{Structure of Proposal}
+
+In Section~\ref{hn} we describe the main features of HyperNeWS,
+the nature and role of PdB, and the changes necessary to HyperNeWS
+to integrate it with TNT.
+Section~\ref{time} proposes a schedule of work,
+and describes the interactions which are necessary between 
+Sun and the Turing Institute.
+In Section~\ref{conditions} we enumerate conditions,
+which should be met in any agreement between Sun and the Institute.
+Finally, in Section~\ref{turing} we explain the qualifications of the
+Institute, and provide s brief description of its work.
+
+\newpage
+\section{HyperNeWS and TNT\label{hn}}
+
+HyperNeWS is a server-resident application which has been
+designed to exploit as fully as possible the benefits offered
+by NeWS.
+It provides what is probably the easiest to use and most flexible
+system for designing user interfaces available as a general purpose
+platform.
+It is a generation ahead of systems such as {\tt NextStep} or 
+{\tt /dev/guide} by being fully interactive,
+and providing a run-time interpreted environment by virtue
+of the PostScript interpreter in the underlying NeWS server.
+
+The greatest difficulty in using NeWS is the freedom it 
+provides in terms of software design.  
+There is a great temptation to emulate or imitate existing
+systems, which is simple because of NeWS' flexibility
+but does not fully exploit the native advantages of NeWS.
+We believe that the main contribution of HyperNeWS is to
+demonstrate a software architecture which exploits NeWS in
+a natural manner. 
+This is shown by the compactness of the core HyperNeWS system,
+which consists of less than 10,000 lines of PostScript code.
+
+The main principles we have established are:
+\begin{enumerate}
+\item
+An object-oriented system based on unreliable message
+passing.  HyperNeWS is stand-alone in that it is possible
+to create complete applications which are purely server-resident.
+The unreliability is essential to make the system bullet-proof,
+and immune to the destructive sorties of naive users.
+\item
+The provision of automatic means of creating of PostScript
+(EPSF) from any object, and for the import of PostScript from third
+parties.
+\item
+A client-server interface based on message passing,
+which is symmetrical between client and server.
+The stand-alone nature of HyperNeWS allows a highly satisfactory
+separation of interface from application.
+\item
+Object persistence, built on a PostScript-based file format.
+This also lets users create new object classes by the modification
+and cloning of individual objects.  This has turned out to
+be an invaluable feature of HyperNeWS, as it provides users with
+a novel and concrete way of organising their programs/interfaces.
+\item
+A non-PostScript scripting language for modifying object behaviours
+is essential for casual users.  We have developed PdB,
+which is a C-like language which compiles to PostScript,
+as efficient as that which can be written by hand.
+\end{enumerate}
+
+\subsection{Porting to TNT}
+
+The current version of HyperNeWS consists of two layers:
+a lower level which provides basic event and canvas management,
+and the core HyperNeWS system itself.
+The port to TNT involves two (conceptually) separate steps:
+\begin{enumerate}
+\item
+The replacement of the low-level services of HyperNeWS
+by those provided inside TNT.
+\item
+The integration of HyperNeWS classes and message-passing services
+with analogous classes and services of TNT.
+\end{enumerate}
+
+The result of the merge with TNT should preserve the above-mentioned
+properties of HyperNeWS, while inheriting the following characteristics
+from TNT.
+\begin{enumerate}
+\item
+The OpenLook look and feel.
+\item
+A basic set of OpenLook objects.
+\item
+The TNT classing mechanism.
+\end{enumerate}
+
+The Turing Institute is currently engaged in a full specification
+of the merge with TNT, based on the version of TNT to be available in 
+early October '90. This specification will be ready in November 1990.
+
+\subsection{Technical co-operation}
+
+A degree of technical co-operation is essential if we are to
+meet our goals.
+There are three main areas where co-ordination and agreement are
+necessary.
+\begin{enumerate}
+\item
+We intend to implement the port using PdB,
+so that the source code will be C-like.
+This will inevitably entail changes to PdB and bug fixes.
+As Sun intend to use PdB for other purposes,
+close co-operation will be essential to ensure that the
+language does not slide into dialect.
+\item
+To ensure the cleanest possible integration of HyperNeWS
+changes to TNT will (almost certainly) be required.  It is
+understood that any such changes must not break the existing API,
+to which Sun are committed.  We shall endeavour to specify all
+changes, in consultation with Sun, before the November '90 specification.
+Some mechanism for additional changes to be requested
+and implemented will also be required.
+\item
+Some features of HyperNeWS; PostScript capture, writing of PostScript
+to files/strings, bounding shapes etc. are best implemented inside
+the server, for efficiency reasons. Although an implementation
+can be produced without such support a firm policy decision on such
+server support should be made.
+\end{enumerate}
+
+\newpage
+\section{Proposed timescale\label{time}}
+
+Both parties consider it essential that the software be available
+at the earliest possible date. 
+The following timetable has been drawn up with this in mind.
+\begin{description}
+\item [November '90]\ 
+
+{\em Agreed specification for the port.}
+This will be a written document, backed up by software
+experiments where appropriate.
+
+\item [January '91]\ 
+
+{\em Review of progress, and meeting.}
+We would hope to have a prototype available at this stage,
+to be used in-house for demonstration, and as a basis
+for constructive criticism.
+\item [March '91]\ 
+
+{\em Completion of port to TNT 2.0 ($\alpha2$) under OpenWindows 2.0.}
+All the features of the final system will be present,
+with the exception of those provided by TNT 3.0, such as {\sf drag and drop}.
+
+\item [April '91]\ 
+
+{\em Completion of port to TNT 3.0 under OpenWindows 3.0.}
+This will involve Turing staff spending a month or so in Mountain View.
+
+\item [May '91]\ 
+
+{\em Delivery of sample applications.}
+At least one of these will be a full-scale version of the spreadsheet
+object, demonstrated in September '90.
+\end{description}
+
+\newpage
+\section{Terms of agreement\label{conditions}}
+
+Preliminary discussions have indicated several concerns
+which should be met by any contract between Sun and Turing.
+These are listed below.
+\begin{description}
+\item [Copyright]\ 
+
+The Turing Institute owns the copyright to HyperNeWS,
+and is prepared to cede any necessary copyright in the existing program,
+together with copyright to PdB, and any other software developed under
+this contract to Sun.
+Certain components of the software,
+such as the scanner and parser generators used in PdB,
+contain information proprietary to the Institute, and are used
+in other software owned by the Institute.  
+If copyright to such software components is granted to Sun,
+the Institute will require an unrestricted licence to modify,
+distribute, incorporate and sell software which may contain these components.
+
+\item [Payment]\ 
+
+The Institute is prepared to consider any proposal which relates
+its income from the sale of HyperNeWS to the commercial success
+of the product, and provides equitable rewards to both parties.
+
+In lieu of any agreement along these lines, there will be a charge
+to Sun of US Dollars 1.05 million, to cover the following:
+\begin{itemize}
+\item
+A non-exclusive non-transferable licence to use, modify,
+and distribute for commercial purposes the existing
+version of HyperNeWS (1.4).
+\item
+The assignment of the copyright to PdB.
+\item
+The copyright to the software produced under the contract;
+to include the ported version of HyperNeWS, any applications
+developed under the contract, and any changes to PdB undertaken
+by the Turing Institute.
+\item
+All work undertaken by the Turing Institute in the course of contract,
+including personnel, computing equipment,
+out of pocket expenses for travel, accommodation etc.
+\end{itemize}
+The agreement would commence before the end of 1990 and any 
+work undertaken by the Institute under the agreement would
+terminate on or before the 30th September 1991.
+We suggest that payment be staged in three phases:
+one third at commencement of the contract;
+one third during the contract to cover expenses incurred by
+the Institute; and one third at the end of the contract,
+upon acceptance of the software delivered.
+
+Acceptance should be based on the agreed specification delivered
+by the Institute in November '90, with any changes and alterations
+mutually agreed at the January '91 review.
+
+\item [Arbitration]\ 
+
+The standard arbitration procedure employed by Sun,
+and discussed at meetings in September '90,
+is acceptable to the Institute.  We are prepared to accept
+a mutually agreed  and suitably qualified arbitrator from the US.
+Any dispute about the acceptability of software delivered by the Institute
+should be based on a mutually agreed specification as discussed above.
+
+\item [Publication]\ 
+
+The Turing Institute would like the agreed opportunity to
+publish a user-guide to HyperNeWS (under a new name),
+once the software is published.
+
+\item [Right to use]\ 
+
+The Institute will require the right to use 
+and licence any software developed to meet existing commitments
+to clients and partners for the use of HyperNeWS.
+With the exception of Philips,
+with whom Sun are in communication,
+such commitments do not permit any third party to sell or otherwise
+licence HyperNeWS or PdB, apart from in-house use,
+or as part of a complete software package not concerned with interface
+development.
+
+
+\end{description}
+
+
+\newpage
+\section{Qualifications of the Turing Institute\label{turing}}
+
+{\sf Rafael --- I will fill this in for the next draft.  It will
+explain what Turing does, 
+who we have to work on the contract,
+the other people from Turing who will be involved,
+and why we will be able to fulfil our side
+of the contract.}
+
+\end{document}

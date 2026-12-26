@@ -1,0 +1,61 @@
+.nr PS 10
+.nr VS 12
+.nr PD 12
+.nr PO 1.2i
+.PP
+Why is generalization important in a learning system? Briefly state what is 
+meant by (i) similarity-based generalization (ii) explanation-based 
+generalization.
+.PP
+A vision system is to learn from examples to identify faulty solar panels
+on a conveyor belt. The following training examples are supplied to
+the system :
+.TS
+center box;
+c | c s s s s | c
+c | c c c c c | c.
+	attributes	resultant
+panel no.	colour	length	shape	width	cracked	classification
+_
+panel1	silver	long	round	long	no	working
+panel2	white	long	square	long	yes	working
+panel3	silver	long	square	long	no	working
+.sp
+panel4	black	long	round	long	no	not working
+panel5	white	short	square	long	yes	not working
+panel6	silver	long	round	short	no	not working
+.sp
+panel7	silver	long	round	long	yes	???
+.TE
+.PP
+\fB(a)\fR 
+The examples could be used to create a decision tree. Sketch a decision
+tree (not necessarily the same as ID3 would produce)
+which is consistent with the above data (ignore panel7).
+How does the automatic decision tree generator
+ID3 decide on which attribute test to put at a node in the tree?
+.PP
+\fB(b)\fR An explanation-based algorithm could alternatively be used to produce
+a classification rule. Given the domain theory below, and using the FIRST 
+example above of a working solar panel (panel1):
+.IP "(i)"
+show the proof that the example is a working panel
+.IP "(ii)"
+show the generalized proof, and use it to produce a general rule for
+identifying working panels.
+.DS B
+.B1
+\fBDOMAIN THEORY :\fR
+     \fBIF\fR colour(X,silver) \fBTHEN\fR light_absorbing(X).
+     \fBIF\fR colour(X,white) \fBTHEN\fR light_absorbing(X).
+     \fBIF\fR width(X,long) \fBAND\fR length(X,long) \fBTHEN\fR area(X,large).
+     \fBIF\fR light_absorbing(X) \fBAND\fR  area(X,large) \fBTHEN\fR output_voltage(X,high).
+     \fBIF\fR output_voltage(X,high) \fBTHEN\fR working(X).
+.B2
+.DE
+.LP
+How do your answers to (a) and (b) classify panel7 above?
+.br
+What are the respective drawbacks of using similarity-based (using ID3) and
+explanation-based methods for learning from examples?
+

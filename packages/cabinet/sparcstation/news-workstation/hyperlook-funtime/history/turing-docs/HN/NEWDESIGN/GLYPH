@@ -1,0 +1,83 @@
+\subtitle {OLGlyph Font problems}
+
+We have used the API described above successfully,
+but there are several problems with \OL{} drawing
+which should be addressed.
+
+\begin{enumerate}
+\item
+The OLGlyph font is not scalable to any size.
+
+\item
+The OLGlyph font cannot (easilly) be printed.
+
+\item
+The sizes specified in the \OL{} specification do not apply to
+   the OLGlyph font. 
+   For example the 10pt 12pt pushpins
+   are the same size in the OLGlyph font. 
+   In the spec there is a 20\% difference.
+
+\item
+There are some differences between the different point sizes. For example
+   the SW reshape corner at 14 point has got a slightly different edge than
+   any of the other reshape corners at the same or other point sizes.
+
+\item
+An OLGlyph character which is drawn at a position which does not
+   exactly match device coordinates may vary in width and height.
+
+\item
+The dimensions, descent and ascent of characters should be chosen sensibly.
+   For example. The window menu button box is painted by drawing
+   3 glyph characters at the same position. The down arrow button has to be
+   drawn at a different position some 4 pixels to the right and down. Why
+   are the glyph characters for the down arrow button not designed so that
+   no offset is needed?
+   One of the problems is that a moveto is scalable while
+   the font isn't. This causes the down arrow to move outside the closebox
+   as the scaling changes.
+
+\item
+It is possible for bitmapped fonts to have 0 sized characters so that
+   a whole string of characters can be drawn at the same position without
+   doing movetos. This would greatly simplify the drawing routines.
+\item
+There are no characters in the glyph font to draw the vertical slider
+  and gauge bars. 
+  The characters to draw the horizontal bars are there although
+  they are not used in TNT.
+
+\item
+There are no characters to draw the elevator cable (horizontal or vertical).
+
+\item
+There is not a  `more arrow' character (see page 428 of the OL GUI spec).
+
+\item
+There is no character to draw the \ldots's in abbreviated buttons.
+
+\item
+There is no character to draw the .'s in hierarchical scrolling lists.
+
+\item
+There is no way to draw the help magnifying glass (and its contents).
+
+\item
+The Stipple character should be part of the font.
+
+\item
+The Busy pattern for buttons should be a set of characters.
+
+\item
+There is no character to fill the elevator or the abbreviated elevator.
+
+\item
+Some characters to erase objects would be very handy.
+
+\item
+It would be better if the 2D and 3D characters are in different fonts.
+
+\item
+It would be nice if characters were to draw NorthWest of the currentpoint.
+\end{enumerate}

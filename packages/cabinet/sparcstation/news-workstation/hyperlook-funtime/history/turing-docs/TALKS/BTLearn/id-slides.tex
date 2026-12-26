@@ -1,0 +1,248 @@
+% ID slides
+
+\begin{slide}{}
+\head{The learning problem for ID}
+
+{\bf Given examples:}
+
+\begin{center}
+\begin{tabular}{c l l l c}
+\bf Object & $A_1$ & \ldots & $A_n$ & Class \\ \hline
+1 & $v_{11}$ & $\ldots$ & $v_{1n}$ & $c_1$\\
+$\vdots$ & $\vdots$ & $\ddots$ & $\vdots$\\
+n & $v_{n1}$ & $\cdots$ & $v_{nm}$ & $c_n$
+\end{tabular}
+\end{center}
+
+{\bf Find:} A decision rule (tree) which explains
+the examples.
+\end{slide}
+
+\begin{slide}{}
+\head{An example of data input to ID}
+\begin{center}
+\begin{tabular}{|c|c|c||c|} \hline
+\multicolumn{3}{|c||}{Attributes} & \multicolumn{1}{|c|}{Class} \\
+\cline{1-3}
+Furry? & Age? & Size? &  \\ \hline
+furry & old & large & lion \\
+not-furry & young & large & not-lion \\
+furry & young & medium & lion \\
+furry & old & small & not-lion \\
+furry & young & small & not-lion \\
+furry & young & large & lion \\
+not-furry & young & small & not-lion \\
+not-furry & old & large & not-lion \\ \hline
+\end{tabular}
+\end{center}
+
+Input consists of a set of {\em examples}.
+Each example consists of an {\em attribute} vector,
+together with a class.
+\end{slide}
+
+\begin{slide}{}
+\head{The core algorithm}
+\small
+\begin{quote}
+{\bf Input:} A set of examples $E$, a set of attributes $a_i$, a class $c$,
+a termination criterion $\TE(C)$ where $C$
+is a set of examples and an evaluation function $\IDM(a, C)$
+where $a$ is an attribute and $C$ a set of examples.
+The termination criterion is usually that all the examples in $C$
+have the same
+class value.
+\newline
+{\bf Output:} a decision tree.
+\end{quote}
+\begin{enumerate}
+\item
+Set the current examples $C$ to $E$.
+\item
+If $C$ satisfies the termination condition ($\TE(C)$) {\bf halt}.
+\item
+For each attribute $a_i$ determine the value of the function
+$\IDM(a_i, C)$.  With the attribute $a_j$ that has the largest value
+of this function divide the set $C$ into subsets by attribute values.
+For each such subset of examples $E_k$ recursively re-enter at
+step (1) with $E$ set to $E_k$.  Set the subtrees of the current node
+to be the subtrees thus produced.
+\end{enumerate}
+
+\end{slide}
+
+\begin{slide}{}
+\head{The induced tree}
+\vspace*{1in}
+\hndrawscale{1.5}{fig3.draw}
+\end{slide}
+
+
+\begin{slide}{}
+  \head{Advantages of ID3}
+
+  \begin{itemize}
+  \item{} Efficient.  Linear in examples and attributes
+  \item{} Good multivariate performance
+  \item{} Extensible mechanism
+  \end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{}
+\head{Drawbacks of ID3}
+
+\begin{itemize}
+\item Decision trees can be difficult to understand
+\item Non-incremental. (Need all the examples at once)
+\item Susceptible to noise
+\item Null leaves can form, which fail to classify new examples
+\item Poor handling of disjunctive concepts
+\item Can't construct new attributes
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{Extensions to ID (1)}
+
+\begin{itemize}
+\item{} {\em Binary splitting}
+\item{} Don't care values
+\item{} Exception-based programming
+\item{} Structured induction
+\item{} Linked decision trees
+\item{} Explanation and commenting
+\item{} Ordering of tests
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{Extensions to ID (2)}
+\begin{itemize}
+\item{} Unknown values
+\item{} Real-valued attributes
+\item{} Pruning
+\item{} Regression trees
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+\head{The CN algorithm}
+
+\small\begin{tabbing}
+xxx \= \kill
+{\bf let} {\tt E} = set of all training examples. \\
+{\bf let} {\tt RULE LIST} = the empty list []. \\
+{\bf repeat} \\
+ \> find the best complex {\tt C} covering examples {\tt E} \\
+ \> {\bf if} {\tt C} is not nil \\
+ \> {\bf then} \= Remove from {\tt E} the examples ${\tt E'}$ 
+                  covered by {\tt C}\\
+ \>  \> Add the rule `{\bf if} {\tt C} {\bf then} class={\tt X}' 
+                to the end of {\tt RULE LIST} where {\tt X} is \\
+ \>  \> the most common class of examples in ${\tt E'}$.\\
+{\bf until} {\tt C} is nil or {\tt E} is empty.\\
+{\bf return} {\tt RULE LIST}. 
+\end{tabbing}
+\end{slide}
+
+\begin{slide}{}
+\head{Finding the best complex}
+\tiny
+\newcommand{\bt}{~\mbox{${\bullet}$~}}
+\begin{tabbing}
+xxx \= xxx \= xxx \= xxx \= thenm \kill
+{\bf while} {\tt STAR} is not empty \\
+ \> 1. \> 
+      {\bf let} {\tt NEWSTAR} be the `intersection' of the sets {\tt STAR} and\\
+         \> \> {\tt SELECTORS}. Here the `intersection' of sets {\tt A} and {\tt B}\\
+         \> \>  is defined as the set ${\tt \{ x \wedge y | x \in A, y \in B\} }$ \\
+ \> 2. \> Remove all complexes in {\tt NEWSTAR} which are also in {\tt STAR}.\\
+ \> Thus, {\tt NEWSTAR} is a set of specializations of complexes 
+                                                        in {\tt STAR} \\
+ \> 3. \> {\bf for} \= every complex ${\tt C_{i}}$ in {\tt NEWSTAR}: \\
+ \>    \> \bt       \> {\bf if~~~~} \= ${\tt C_{i}}$ is statistically 
+                                       significant when tested on {\tt E} \\
+ \>    \>           \> {\bf and   } \> better than {\tt BEST COMPLEX} 
+                                       according to user-defined\\
+ \>    \>           \>              \> criteria when tested on {\tt E} \\
+ \>    \>           \> {\bf then }  \> replace the current value of 
+                                       {\tt BEST COMPLEX} by ${\tt C_{i}}$. \\
+ \>   \> \bt       \> {\bf if~~~~} \> ${\tt C_{i}}$ is {\it not} statistically 
+                                       significant {\bf nor} able\\
+ \>    \>           \>              \> to become statistically significant through \\
+ \>\>\>\>                              further specialization \\
+ \>    \>           \> {\bf then }  \> remove ${\tt C_{i}}$ 
+                                                from {\tt NEWSTAR} \\
+ \>    \> {\bf endfor} \\
+ \> 4. \> remove worst complexes from {\tt NEWSTAR} until size of {\tt NEWSTAR}
+    $\leq$ \\
+ \>    \> user-defined maximum. \\
+ \> 5. \> {\bf let} {\tt STAR} now become {\tt NEWSTAR}. \\
+{\bf endwhile} \\
+{\bf return} {\tt BEST COMPLEX}.
+\end{tabbing}
+\end{slide}
+
+
+\begin{slide}{}
+\head{Questions about applying ML}
+
+\begin{itemize}
+\item{} Do you want a system or a mechanism?
+\item{} A mechanism can change the economics of system architectures.
+\item{} Learning requires ``clean'' knowledge
+\item{} Data acquisition is expensive
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{Exploiting learning}
+
+\begin{itemize}
+\item{} Learning by example
+\item{} Knowledge acquisition from large data sets
+\item{} {\em Mixed approach\/}
+\end{itemize}
+\end{slide}
+
+
+\begin{slide}{}
+\head{Using induction interactively}
+
+\begin{description}
+\item[Problem formulation] Set up the appropriate language for
+  describing examples
+\item[Background knowledge] Obtain and use subjective information in
+  the form of partial rules, preferences, re-cycled rules etc.
+\item[Interactive rule building] The expert/user guides rule builing
+  and validates key generated examples and rules
+\item[Rule presentation] Presenting results in a manner aiding
+  comprehension and validation
+\item[Final Validation] Validation after induction by test set or
+  perusal by expert
+\item[Rule refinement] Facilities and suggestions for the post editing
+  of rules
+\item[Validation of data] Assist expert (for example) by flagging
+  outliers. 
+\end{description}
+
+\end{slide}
+
+\begin{slide}{}
+\head{Case study: credit assessment}
+
+A decision tree is more precise than a score card. This is a largely
+statistical application. 
+\end{slide}
+
+
+\begin{slide}{}
+\head{Case study: circuit board diagnosis}
+ 
+Where faults are stereotypes learning can improve diagnostic accuracy.
+It is important to be able to create subproblems, and to generate code
+for external applications.
+\end{slide}

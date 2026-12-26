@@ -1,0 +1,88 @@
+HYPERLOOK DESCRIPTION
+=====================
+
+
+HyperLook is an interactive application design system, that lets you
+develop advanced multimedia systems, via simple direct manipulation,
+property editors, and object oriented programming.
+
+You design interfaces by taking fully functional components from an
+object warehouse. You lay them out in your own window, configure them
+with menus and property editors, define their appearance in colorful
+PostScript fonts and graphics, and write scripts to customize their
+behavior.
+
+You can write applications in C or other languages, that communicate
+with HyperLook by sending high level messages across the network. You
+need not worry about details like layout, look and feel, or fonts and
+colors. You can edit HyperLook applications while they're running, or
+package them into a runtime form.
+
+HyperLook is totally extensible and open ended. It comes with a
+toolkit of user interface classes, and warehouses of pre-configured
+components with useful behavior.
+
+HyperLook provides more functionality, with greater ease of use than
+any other OpenWindows tool. Earlier versions of the program have been
+in use at more than 300 sites worldwide. Its value is proven.
+
+
+HYPERLOOK PRODUCT
+=================
+
+Requirements
+------------
+
+- SunOS 4.1.1 or higher
+- OpenWindows version 2.0 with TNT version 2.0 or OpenWindows version 3.0
+- Color screen
+
+Source code
+-----------
+
+All PostScript source files are byte-encoded, some stacks are
+byte-encoded. No C-sources except for some demo programs for the C
+interface will be provided.  For the C-interface only the header files
+and the library file is provided.
+
+Functionality
+-------------
+
+- Graphics editing
+- Stack editing
+- Scripting in PostScript
+- Programming from C clients
+
+Tools/stacks
+------------
+
+- system
+- Property stacks
+- HyperLook graphics editor
+- Clipboard
+- Color pallet
+- Stack manager
+- Resource manager
+- Error handler
+- SystemStatus
+- Object Warehouse
+- Class browser
+- Utility stacks such as file dialogs.
+
+Demos
+-----
+
+- Clocks
+- Notepad
+- ButtonIdeas
+- ClientExamples
+- lpq
+
+Promotional stacks
+------------------
+
+- Introduction
+- Turing information
+- HyperLook information
+- User stack
+

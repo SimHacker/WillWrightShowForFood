@@ -1,0 +1,76 @@
+\documentstyle[11pt,a4]{article}
+\def\hn{HyperNeWS}
+\def\var#1{{\tt #1}}
+\title{TNT and HyperNeWS}
+\author{Tim Niblett}
+\date{\today}
+\begin{document}
+\maketitle
+
+Ive been looking at what Don Hopkins did last September with \hn{}1.4,
+to get a simple description of it, and more importantly the reasons
+behind the changes.  Firstly, the problem
+
+\section{Races, tracking and keyboard}
+
+The way HN1.4 works it is possible for race conditions between HN and
+TNT to develop.  Why? I guess because other interests may have been
+expressed over which we have no control, and which may grab events
+from under our feet.  Anyway there are lots of interoperability issues
+which are likely to kill us if we don't follow the rules, which we can
+best do by using the conventions of TNT (whichare unfortunately
+complex because of the interoperaability issues).
+
+Another problem which has dogged us from the start is the issue of
+keyboard management and translation.  We either have to do things from
+the ground up --- which is {\em very\/} complex and will involve {\em
+lots\/} of maintenance, or we have to use a nice stable layer inside
+TNT.
+
+The problem then becomes one of effort.  We have to learn about TNT,
+and about the existing structure of \hn{}.
+
+\section{Don's solution}
+
+Don Hopkins looked into \hn{} and sent us a (partial) solution to the
+tracking and keyboard problems. As far as I understand it it goes like
+this.  First there is class \var{HNTrackInterest}
+\begin{itemize}
+\item{} Class \var{HNTrackInterest} is created.  This has the role
+  (when an instance is created) of putting an interest for a canvas in
+  mousedowns into the global event manager (\var{GEM}) process.
+\item{} When the interest is triggered it sends an HNTrackStart
+  message to the canvas, activates the fullscreen interest (??). Sets
+  the name of the TrackStop dependent to the name of the incoming
+  event, and activates the dependent interests which are
+  \begin{itemize}
+  \item{} \var{TrackStop}
+  \item{}\var{TrackMotion}
+  \end{itemize}
+\item{} The deppendents used to run in the \var{GEM}, although I think
+  they now run in the \var{LEM} which could simplify things greatly.
+\item{} The \var{TrackMotion} dependent sends a \var{HNTrackMotion}
+  command to the canvas (in the \var{LEM}?), and the \var{TrackStop}
+  dependent sends an untrigger to the notify interest therby clearing.
+  the dependent interests.
+\end{itemize}
+All this stuff parallels the \var{ClassTrackInterest} stuff in TNT,
+and is consistent with TNT as faras I can tell.  Whether it will
+always be is a good question\ldots.
+
+Next there is class \var{HNCanvas}.  This intersects with the
+\var{HNTrackInterest} class in the \var{HNTrackStart, HNTrackStop} and
+\var{HNTrackMotion} methods.  These all create events with names that
+{\em only\/} \hn{} is ever meant to use (so they won't match anywhere
+else and race).  The reason for these events is presumably to ensure
+that they are handled in the \var{LEM}, but I think that in the new
+version of TNT they are anyway, so this bit is redundant (??).
+
+Finally class \var{HNPaanel} keeps a list of canvases and creates new
+canvases etc.
+
+There are some other changes which I haven't looked at yet.  In
+particular he has made some changes to \var{GetAnimated}.  We need to
+think about whether these will work.
+
+\end{document}

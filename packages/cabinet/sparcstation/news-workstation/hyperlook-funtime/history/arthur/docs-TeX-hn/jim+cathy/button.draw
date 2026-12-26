@@ -1,0 +1,11 @@
+BeginDrawing
+MX 0 0 268.0 60.0 false BL false WH 1 DR [
+MX 164.000 4.00000 104.0 56.0 true BL true 0.87 0.87 0.87 1 1 [ [ 0.0 0.0 ] [
+104.0 0.0 ] [ 52.0 56.0 ] ] PO
+MX 194.000 0.00000 49.0139 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(Button) ] TE
+MX 0.00000 42.0000 100.0 -22.0 true BL true 0.87 0.87 0.87 1 1 8.0 RR
+MX 28.0000 17.6000 49.0139 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(Button) ] TE
+] ME
+EndDrawing

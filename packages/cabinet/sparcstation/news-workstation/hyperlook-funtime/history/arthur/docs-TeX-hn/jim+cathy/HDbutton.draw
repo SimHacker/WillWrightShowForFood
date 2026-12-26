@@ -1,0 +1,111 @@
+BeginDrawing
+MX 0 0 489.0938 316.0 false BL false WH 1 DR [
+MX 120.0 0.0 112.0 112.0 false BL false WH 1 (share/images/pete1.img) IM
+MX 248.0 0.0 112.0 112.0 false BL false WH 1 (share/images/pete2.img) IM
+MX 376.0 0.0 112.0 112.0 false BL false WH 1 (share/images/pete3.img) IM
+MX 8.0 36.0001 71.5352 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Sequence) (of Images:) ] TE
+MX 280.000 264.000 40 40 false BL false WH 1 DR [
+MX 4 0 32 20 true BL true WH 1 RE
+MX 0 20 40 20 true BL true 0.742 0.742 0.742 0.742 1 [ [ 0 0 ] [ 40 0 ] [ 28 20
+] [ 12 20 ] ] PO
+MX 8 0 4 12 true BL true BL 1 RE
+MX 20 8 12 4 true BL true 0.613 0.613 0.613 0.613 1 RE
+] ME
+MX 232.000 272.000 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 416.580 160.000 72.5138 46.873 false BL false WH 1 DR [
+0.358 -0.427 0.41 0.344 34.7872 24.849 32 64 true BL true 0.949 0.619 0 1 1 RE
+0.558 0 0 0.535 0 0 128 56 true BL true 0.949 0.899 0.519 1 1 DR [
+MX 0 0 128 0 true BL true 0.949 0.899 0.519 1 1 0 LI
+MX 128 0 0 24 true BL true 0.949 0.899 0.519 1 1 0 LI
+0 1 -1 0 128 24 32 64 true BL false WH 1 0 AR
+MX 64 56 -63.998 -32 true BL false WH 1 0 AR
+MX 0 24 0 -24 true BL true 0.949 0.899 0.519 1 1 0 LI
+] ME
+0.558 0 0 0.535 4.464 8.566 23.103 23.999 true BL false WH 1 /Times-Roman /Left [
+(ON) ] TE
+0.558 0 0 0.535 49.1075 8.566 29.343 23.999 true BL false WH 1 /Times-Roman /Left
+[ (OFF) ] TE
+] ME
+.560000 0.00000 0.00000 .530000 328.000 160.000 129.0294 89.6544 false BL false
+WH 1 DR [
+0.642 0.766 -0.766 0.642 49.0294 24 32 64 true BL true 0.949 0.619 0 1 1 RE
+MX 1.026 0 128 56 true BL true 0.949 0.899 0.519 1 1 DR [
+19 #g 20 #g 21 #g 22 #g 23 #g ] ME
+MX 9.026 16 23.103 23.999 true BL false WH 1 /Times-Roman /Left [ (ON) ] TE
+MX 89.0294 16 29.343 23.999 true BL false WH 1 /Times-Roman /Left [ (OFF) ] TE
+] ME
+MX 208.000 160.000 80 48 false BL false WH 1 DR [
+MX 16 44 48 -24 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 0 0 80 20 false BL false WH 1 DR [
+MX 0 0 80 12 true BL true 0.82 0.72 1 1 1 RE
+MX 4 16 72 -4 true BL true 0.67 0.87 1 1 1 RE
+MX 4 20 72 -4 true BL true 0.51 0.61 0.78 0.7 1 RE
+] ME
+MX 24 20 34.8 28 true BL false WH 1 /Courier /Left [ (OFF) ] TE
+] ME
+MX 120.000 160.000 80 28 false BL false WH 1 DR [
+MX 16 28 48 -8 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 0 0 80 20 false BL false WH 1 DR [
+34 #g 35 #g 36 #g ] ME
+] ME
+0.00000 -1.00000 1.00000 0.00000 348.000 316.000 52 138 false BL false WH 1 DR\
+ [
+MX 0 66 28 40 true BL true 0.758 0.758 0.758 0.788 1 6 RR
+MX 20 82 4 20 true BL true BL 1 1.5 RR
+MX 4 82 4 20 true BL true WH 1 1.5 RR
+MX 12 82 4 20 true BL true WH 1 1.5 RR
+MX 8 106 12 4 true BL true 0.878 0.878 0.878 0.888 1 RE
+MX 28 122 -14 -12 true BL false WH 1 0 AR
+MX 28 122 12 16 true BL false WH 1 0 AR
+0 0.262 -0.247 0 52 0 272 192 false BL false WH 1 DR [
+MX 0 8 40 104 true BL true BL 1 RE
+MX 40 0 232 192 true BL true 1 0.697 0.647 1 1 DR [
+MX 88 128 128 0 true BL true WH 1 1 LI
+MX 216 128 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 232 112 -16 16 true BL false WH 1 1 AR
+MX 216 96 -63.998 0 true BL true WH 1 1 LI
+MX 152 96 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 168 80 -16 16 true BL false WH 1 1 AR
+MX 152 64 -12 0 true BL true 0.947 0.5 0.597 1 1 1 LI
+MX 144 64 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 160 48 -16 16 true BL false WH 1 1 AR
+MX 144 32 -12 0 true BL true 0.947 0.5 0.597 1 1 1 LI
+MX 132 32 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 148 16 -16 16 true BL false WH 1 1 AR
+MX 132 0 -75.998 0 true BL true WH 1 1 LI
+MX 72 0 -71.998 16 true BL false WH 1 1 AR
+MX 0 16 0 88 true BL false WH 1 1 LI
+MX 0 104 24 16 true BL false WH 1 1 LI
+MX 24 120 88 72 true BL false WH 1 [ [ 0 0 ] [ 32 24 ] [ 56 40 ] [ 80 72 ] [ 88
+72 ] ] SP
+MX 112 192 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 128 176 -47.998 40 true BL false WH 1 1 AR
+] ME
+MX 239.998 99.998 31.997 23.997 true BL true 0.947 0.5 0.597 1 1 DR [
+0.569 0 0 0.597 22.855 23.997 16 -24 true BL false WH 1 1 AR
+0 0.569 -0.597 0 31.997 9.597 -16 16 true BL false WH 1 1 AR
+0.569 0 0 0.597 22.855 0 -39.998 16 true BL false WH 1 1 AR
+0 0.569 -0.597 0 0 9.597 24 -39.998 true BL false WH 1 1 AR
+] ME
+MX 180 64 -32 0 true BL true 1 0.697 0.647 1 1 0 LI
+MX 192 96 -43.998 0 true BL true 1 0.697 0.647 1 1 0 LI
+MX 172 32 -24 0 true BL true 1 0.697 0.647 1 1 0 LI
+] ME
+] ME
+MX 128.000 272.000 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16
+8 ] [ 8 8 ] [ 8 0 ] [ 0 0 ] ] PO
+MX 168.000 272.000 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16
+0 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO
+MX 8.0 268.0 71.103 23.9999 true BL false WH 1 /Times-Bold /Center [ (Drawings:)
+] TE
+MX 0.00000 152.000 88.4309 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Sequence) (of Drawings:) ] TE
+] ME
+EndDrawing

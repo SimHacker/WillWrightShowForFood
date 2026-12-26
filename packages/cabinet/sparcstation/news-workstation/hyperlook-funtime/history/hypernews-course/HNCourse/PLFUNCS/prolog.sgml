@@ -1,0 +1,495 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd"
+[ 
+  <!ENTITY LaTeX "LaTeX" --  -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY amp "&" -- To avoid entities -->
+  <!ENTITY version "1.3" -- To be updated frequently -->
+  <!ENTITY newobj PUBLIC "NewObjects" "newobjects.sgml" SUBDOC>
+]>
+<SECTION ID="sec:prolog" STATUS="SHOWN"><TI>The Prolog Interface</TI>
+<SUBSEC ID="subsec:prologintro" STATUS="SHOWN"><TI>Introduction</TI>
+<P>This section describes the interface between Quintus Prolog  and
+HyperNeWS. Predicates exist to send PostScript code to HyperNeWS
+and interpret messages received.  An event loop and message handler
+are provided to allow the programmer a template for interpreting
+messages.  A simple example program is given in <REF ID="subsec:exprog"
+TYPE="SECTION"> .  This interface is based on the C-interface described in
+<REF ID="sec:hn-c-intf" TYPE="SECTION"> .</P></SUBSEC>
+<SUBSEC ID="subsec:startprolog" STATUS="SHOWN"><TI>Getting Prolog started</TI>
+<P>The necessary interface routines are loaded into Prolog as follows:
+<VERBATIM>:- ensure_loaded('<$HNHOME>/intf/prolog/interface.pl').</VERBATIM>
+where <IT>$HNHOME</IT>  is the  environment variable for the HyperNeWS home
+directory on your system. It should be expanded to an absolute path name
+for use with the <BF>ensure_loaded</BF>  predicate. These routines already exist
+in a compiled form as a saved Prolog state,  which can be started with the
+command:
+<VERBATIM>hnprolog</VERBATIM>
+The following routines are used to start, stop and run the HyperNeWS
+interface:
+<FUNCS><PLFUN ID="hn_start/0" FUNCTOR="hn_start" ARITY="0"><ARGS></ARGS>
+<DCR><P>This command starts the HyperNeWS interface.  If HyperNeWS is already
+running, Prolog connects to it.  Otherwise it will start HyperNeWS.  Do not
+attempt to make a saved state of your Prolog program after having called
+this routine.  This routine gives the client program the default name
+<BF>prolog</BF>.</P></DCR>
+<ERRS><P>Fails if the communication cannot be made successfully with
+HyperNeWS.</P></ERRS>
+<SEE><REF ID="hn_start/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_start/1" FUNCTOR="hn_start" ARITY="1"><ARGS>(+Name)</ARGS>
+<DCR><P>Performs the same function as <REF ID="hn_start/0" TYPE="FUNC">  except
+that
+the name of the client program is supplied as the atom <IT>Name</IT>.</P></DCR>
+<ERRS><P>Fails if the communication cannot be made successfully with
+HyperNeWS.</P></ERRS>
+<SEE><REF ID="hn_start/0" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_stop/0" FUNCTOR="hn_stop" ARITY="0"><ARGS></ARGS>
+<DCR><P>This routine disconnects Prolog from HyperNeWS.  However, it does not
+kill HyperNeWS.  It is safe to make a saved state of your Prolog program
+after calling this routine.</P></DCR></PLFUN>
+<PLFUN ID="hn_run/0" FUNCTOR="hn_run" ARITY="0"><ARGS></ARGS>
+<DCR><P>This routine receives messages from HyperNeWS within an event loop.
+It
+calls the routine <REF ID="hn_read/1" TYPE="FUNC">  to wait for user input then
+
+<REF ID="hn_message/3" TYPE="FUNC">  to process the message received.</P></DCR>
+<SEE><REF ID="hn_run/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_run/1" FUNCTOR="hn_run" ARITY="1"><ARGS>(+TimeOut)</ARGS>
+<DCR><P>This routine receives messages from HyperNeWS within an event loop.
+It
+calls the routine <REF ID="hn_read/2" TYPE="FUNC">  supplying an integer
+timeout value (in micro seconds).  If no user input has occured within the
+specified period,  the atom <BF>timeout</BF>  is returned.  Otherwise a message
+from a HyperNeWS object will be present.  It then calls <REF ID="hn_message/3"
+TYPE="FUNC">  to process the message received.</P></DCR>
+<SEE><REF ID="hn_run/0" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_message/3" FUNCTOR="hn_message" ARITY="3"><ARGS>(+Object, +Message,
++Args)</ARGS>
+<DCR><P>You should supply clauses for this routine if you use the standard control
+loop <REF ID="hn_run/0" TYPE="FUNC"> . It is called by the control loop after
+data
+has been read from HyperNeWS. The arguments (see
+<REF ID="subsec:responding" TYPE="SECTION"> ) are returned from HyperNeWS
+through <REF ID="hn_read/1" TYPE="FUNC"> .  Your clauses should allow
+messages to be handled by matching on object, message name or
+argument values.</P></DCR>
+<SEE><REF ID="hn_run/0" TYPE="FUNC"><REF ID="hn_run/1" TYPE="FUNC"></SEE></PLFUN></FUNCS></P>
+<P>After establishing low-level communication using <REF ID="hn_start/0"
+TYPE="FUNC">  or <REF ID="hn_start/1" TYPE="FUNC">  the program must be
+connected to a HyperNeWS stack before any communication can occur. 
+This can be performed explicitly through the <REF ID="hn_connect/1" TYPE="FUNC">
+ predicate, or implicitly when a stack is opened using the <REF ID="hn_show/1"
+TYPE="FUNC">  predicate.  This allows communication to occur regardless
+of whether a stack is visible or not.</P></SUBSEC>
+<SUBSEC ID="subsec:typeconversion" STATUS="SHOWN"><TI>Data type conversion</TI>
+<P>To allow effective communication between a Prolog client and the
+PostScript HyperNeWS program, data must be converted into a suitable
+representation on each side. <REF ID="table:typeconversion" TYPE="TABLE">
+shows how data types are equated between the two processes.
+<TTABLE NCOLS="|c|c|c|" ID="table:typeconversion"><CAPTION>Prolog data type
+conversion</CAPTION>
+<TABCONT><HEADROW><ROWEL >HyperNeWS type</ROWEL>
+<ROWEL NCOLS="2" FORMAT="|c|">Prolog equivalent</ROWEL></HEADROW>
+<ROW><ROWEL >booleantype</ROWEL>
+<ROWEL >atom</ROWEL>
+<ROWEL >true/false</ROWEL></ROW>
+<ROW><ROWEL >nulltype</ROWEL>
+<ROWEL >atom</ROWEL>
+<ROWEL >null</ROWEL></ROW>
+<ROW><ROWEL >integertype</ROWEL>
+<ROWEL >integer</ROWEL>
+<ROWEL >value</ROWEL></ROW>
+<ROW><ROWEL >floattype</ROWEL>
+<ROWEL >float</ROWEL>
+<ROWEL >value</ROWEL></ROW>
+<ROW><ROWEL >nametype</ROWEL>
+<ROWEL >atom</ROWEL>
+<ROWEL >name</ROWEL></ROW>
+<ROW><ROWEL >stringtype</ROWEL>
+<ROWEL >term</ROWEL>
+<ROWEL >string('Text')</ROWEL></ROW>
+<ROW><ROWEL >arraytype</ROWEL>
+<ROWEL >list</ROWEL>
+<ROWEL >[...]</ROWEL></ROW>
+<ROW><HLINE></ROW>
+<ROW><ROWEL >message</ROWEL>
+<ROWEL >term</ROWEL>
+<ROWEL >message(Object,Message,Args)</ROWEL></ROW>
+<ROW><ROWEL >Object (dicttype)</ROWEL>
+<ROWEL >term</ROWEL>
+<ROWEL >stack('StackName')</ROWEL></ROW>
+<ROW><ROWEL >Object (dicttype)</ROWEL>
+<ROWEL >term</ROWEL>
+<ROWEL >'StackName':&lt;objtype>('ObjName')</ROWEL></ROW>
+<ROW><ROWEL >Message (nametype)</ROWEL>
+<ROWEL >atom</ROWEL>
+<ROWEL >messagename</ROWEL></ROW>
+<ROW><ROWEL >Args (arraytype)</ROWEL>
+<ROWEL >list</ROWEL>
+<ROWEL >[ args ]</ROWEL></ROW></TABCONT></TTABLE>
+Note that the functor name &lt;objtype> can take one of the following
+atomic forms: background, card, button, edittext, slider, pulldown,
+colorselect or canvas.</P></SUBSEC>
+<SUBSEC ID="subsec:responding" STATUS="SHOWN"><TI>Responding to messages</TI>
+<SSUBSEC ID="ssubsec:message3" STATUS="SHOWN"><TI>HyperNeWS data format</TI>
+<P>The predicates <REF ID="hn_run/0" TYPE="FUNC">  and <REF ID="hn_run/1" TYPE="FUNC">
+ are two examples of control loops both of which call <REF ID="hn_read/1"
+TYPE="FUNC">  to wait indefinitely for an event, before returning the data
+from HyperNeWS.   Data is returned in the form of a prolog term
+(message/3) with three arguments as shown:
+<VERBATIM>message(Object,Message,Args)</VERBATIM>
+The user defined predicate <REF ID="hn_message/3" TYPE="FUNC">  is then called
+(if it exists) to process the arguments of the term.  If you use one of these
+control loops, you must supply clauses for <REF ID="hn_message/3" TYPE="FUNC">
+ that allow matching of the HyperNeWS messages with appropriate
+actions.  The format of the three arguments is given below:
+<DESC><DLABEL>Object</DLABEL>
+<ITEM >Can take two different forms; if the message has come directly from a
+stack, then the object will be <VERB>stack(StackName)</VERB>  where <IT>StackName</IT>  is
+the name of the HyperNeWS stack.  Otherwise the object has a two part
+name: <VERB>StackName:hntype(Object)</VERB>  where <IT>Object</IT>  is the name of a
+HyperNeWS object, and <IT>hntype</IT>  may be one of the following atoms:
+<BF>background, card, edittext, button, slider, pulldown,
+colorselect</BF>  or <BF>canvas</BF>.</ITEM>
+<DLABEL>Message</DLABEL>
+<ITEM >The name of the message, which must be an atom.</ITEM>
+<DLABEL>Args</DLABEL>
+<ITEM >Message arguments are returned as elements in a Prolog list.  See
+<REF ID="subsec:typeconversion" TYPE="SECTION">  for details of how HyperNeWS
+data objects are represented in Prolog.</ITEM></DESC></P></SSUBSEC>
+<SSUBSEC ID="ssubsec:dataexamples" STATUS="SHOWN"><TI>Examples</TI>
+<P>This section illustrates some examples of HyperNeWS messages, and
+what the corresponding  Prolog format of the message would look like:
+<ENUM><ITEM >The stack <VERB>Ex</VERB>  issues the following message directly
+to the client:
+<VERBATIM>[(hi there client) 2 3] /Foo ClientSend</VERBATIM>
+The resulting Prolog data would take the form:
+<VERBATIM>message(stack('Ex'),'Foo',[string('hi there client'),2,3])</VERBATIM></ITEM>
+<ITEM >The push button <VERB>push1</VERB>  within the stack <VERB>New</VERB>
+ is clicked, causing an 
+<BF>Action</BF>  message to be routed through the HyperNeWS hierarchy and on
+to the client. Prolog would see this data in the form:
+<VERBATIM>message('New':button(push1),'Action',[0])</VERBATIM></ITEM>
+<ITEM >From the same stack, double clicking on the word "Danny" in the EditText
+object <VERB>p25</VERB>  sends a /WordAction message.  This would be seen from
+Prolog as:
+<VERBATIM>message('New':edittext(p25),'WordAction',[string('Danny')])</VERBATIM></ITEM></ENUM></P></SSUBSEC></SUBSEC>
+<SUBSEC ID="subsec:control" STATUS="SHOWN"><TI>Control Routines</TI>
+<P>The following routines are used for general control:
+<FUNCS><PLFUN ID="hn_flush_input/0" FUNCTOR="hn_flush_input" ARITY="0"><ARGS></ARGS>
+<DCR><P>Flush pending input from HyperNeWS.</P></DCR>
+<ERRS><P>Fails if the connection between Prolog and HyperNeWS is broken.</P></ERRS>
+<SEE><REF ID="hn_flush/0" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_flush/0" FUNCTOR="hn_flush" ARITY="0"><ARGS></ARGS>
+<DCR><P>Flush pending output to HyperNeWS.</P></DCR>
+<ERRS><P>Fails if the connection between Prolog and HyperNeWS is broken.</P></ERRS>
+<SEE><REF ID="hn_flush_input/0" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_ok/0" FUNCTOR="hn_ok" ARITY="0"><ARGS></ARGS>
+<DCR><P>Checks the status of the connection between Prolog and HyperNeWS.  It
+returns <BF>true</BF>  if HyperNeWS is still running and the connection is good.</P></DCR></PLFUN>
+<PLFUN ID="hn_verbose/1" FUNCTOR="hn_verbose" ARITY="1"><ARGS>(+Flag)</ARGS>
+<DCR><P>Turns on or off verbose message information. Call with the argument
+<BF>on</BF> 
+to turn on, or <BF>off</BF>  to turn off.  Verbose is initially turned off.</P></DCR></PLFUN>
+<PLFUN ID="hn_clear/0" FUNCTOR="hn_clear" ARITY="0"><ARGS></ARGS>
+<DCR><P>The prolog routines use a stack structure to communicate their arguments
+and results from and to HyperNeWS. This predicate clears the
+communication stack. </P></DCR></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:highlevelIO" STATUS="SHOWN"><TI>High level I/O</TI>
+<P>The following routines define the high-level I/O facilities available from
+Prolog.
+<FUNCS><PLFUN ID="hn_read/1" FUNCTOR="hn_read" ARITY="1"><ARGS>(-Data)</ARGS>
+<DCR><P>Reads data from HyperNeWS.  If no data is present, the routine waits
+until
+input is available. Data is returned as the Prolog term
+<VERB>message(Object,Message,Args)</VERB>. <IT>Object, Message</IT>  and <IT>Args</IT>  are
+defined in <REF ID="subsec:responding" TYPE="SECTION">  </P></DCR>
+<SEE><REF ID="hn_read/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_read/2" FUNCTOR="hn_read" ARITY="2"><ARGS>(-Data,+Delay)</ARGS>
+<DCR><P>Reads data from HyperNeWS.  If no data is present, the routine waits
+for
+<IT>Delay</IT>  micro seconds.  If no input is received within this time period, the
+atom <BF>timeout</BF>  is returned. Otherwise data is returned  as the Prolog term
+<VERB>message(Object,Message,Args)</VERB>. <IT>Object, Message</IT>  and <IT>Args</IT>  are
+defined in <REF ID="subsec:responding" TYPE="SECTION"> .</P></DCR>
+<ERRS><P>Fails if  the argument <IT>Delay</IT>  is not an integer.</P></ERRS>
+<SEE><REF ID="hn_read/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_send/3" FUNCTOR="hn_send" ARITY="3"><ARGS>(+Object,+Message,+Args)</ARGS>
+<DCR><P>Sends the message <IT>Message</IT>  to the HyperNeWS object <IT>Object</IT>
+ with the
+list of arguments given in <IT>Args</IT>. Details of the format of the arguments are
+given in <REF ID="subsec:responding" TYPE="SECTION"> .</P></DCR>
+<ERRS><P>Arguments must be correctly typed otherwise the predicate fails.</P></ERRS>
+<SEE><REF ID="hn_read/1" TYPE="FUNC"><REF ID="hn_read/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_ps/1" FUNCTOR="hn_ps" ARITY="1"><ARGS>(+PostScript)</ARGS>
+<DCR><P>Sends the given PostScript code to the NeWS server.</P></DCR></PLFUN>
+<PLFUN ID="hn_write/1" FUNCTOR="hn_write" ARITY="1"><ARGS>(+Data)</ARGS>
+<DCR><P>Determines the type of the data, before writing it to HyperNeWS in a
+suitable format. See <REF ID="subsec:typeconversion" TYPE="SECTION">  for details
+of data type conversion between Prolog and HyperNeWS.</P></DCR></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:prologedit" STATUS="SHOWN"><TI>Editing objects</TI>
+<P>The routines <REF ID="hn_get/3" TYPE="FUNC">  and <REF ID="hn_put/3" TYPE="FUNC">
+
+allow object instance variables to be set and retrieved from HyperNeWS. 
+See <REF ID="subsec:sysobjinstances" TYPE="SECTION">  for a complete list of
+available object variables organised by object class.  The list details for
+each variable its name, type and default value. Note that using the class
+hierarchy (shown in <REF ID="fig:classes" TYPE="FIGURE"> ), an object inherits
+the
+instance variables from its parent classes.
+<FUNCS><PLFUN ID="hn_get/3" FUNCTOR="hn_get" ARITY="3"><ARGS>(+Object,+Var,-Value)</ARGS>
+<DCR><P>Returns in <VERB>Value,</VERB>  the current value of the instance variable
+<VERB>Var</VERB>  from the
+HyperNeWS object <VERB>Object</VERB> .  See <REF ID="subsec:sysobjinstances"
+TYPE="SECTION">  for details of which variables are appropriate for each
+object class.</P></DCR>
+<ERRS><P>Fails if the object does not exist, or the variable is not an instance
+variable
+within the object's class.</P></ERRS>
+<SEE><REF ID="hn_put/3" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_put/3" FUNCTOR="hn_put" ARITY="3"><ARGS>(+Object,+Var,+Value)</ARGS>
+<DCR><P>Sets the instance variable <VERB>Var</VERB>  within the HyperNeWS object
+<VERB>Object</VERB>  to
+<VERB>Value</VERB>. The instance variable must be capable of being set. See
+<REF ID="subsec:sysobjinstances" TYPE="SECTION">  for details of which variables
+are appropriate for each object class.</P></DCR>
+<ERRS><P>Fails if the object does not exist, if the variable is not an instance
+variable
+within the object's class or if the value given is not of the correct type.</P></ERRS>
+<SEE><REF ID="hn_get/3" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_set_text/2" FUNCTOR="hn_set_text" ARITY="2"><ARGS>(+Stack:edittext(Object),+Text)</ARGS>
+<DCR><P>Sets the edittext object on the given stack to the value of the text
+by
+sending a <BF>Setvalue</BF>  message. The <VERB>Text</VERB>  argument should take one of
+the following forms:
+<ENUM><ITEM >An <VERB>atom</VERB>. Useful for setting the object to a single
+line of text.</ITEM>
+<ITEM >A list of <VERB>string(TextLine)</VERB>  terms.  Each <VERB>TextLine</VERB>
+ argument holds a
+single line of  text as an atom.</ITEM>
+<ITEM >The term <VERB>text(TextList)</VERB>. where <VERB>TextList</VERB>  is
+a list of atoms, one per
+line of text.</ITEM></ENUM></P></DCR>
+<ERRS><P>Fails if the object does not exist, or if the text is not in the format
+described
+above.</P></ERRS>
+<SEE><REF ID="hn_get_text/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_get_text/2" FUNCTOR="hn_get_text" ARITY="2"><ARGS>(+Stack:edittext(Object),-Text)</ARGS>
+<DCR><P>Returns the current value of the edittext object on the given stack.
+<VERB>Text</VERB>  is
+returned as a list of <VERB>string(TextLine)</VERB>  terms.</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS>
+<SEE><REF ID="hn_set_text/2" TYPE="FUNC"></SEE></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:genprolog" STATUS="SHOWN"><TI>General operations on objects</TI>
+<P><FUNCS><PLFUN ID="hn_show/1" FUNCTOR="hn_show" ARITY="1"><ARGS>(+Object)</ARGS>
+<DCR><P>Show the given object.  If the object is a stack, the client is first
+connected. 
+No action is taken if the object is already visible.</P></DCR>
+<ERRS><P>Fails if the given object does not exist.</P></ERRS>
+<SEE><REF ID="hn_hide/1" TYPE="FUNC"><REF ID="hn_connect/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_hide/1" FUNCTOR="hn_hide" ARITY="1"><ARGS>(+Object)</ARGS>
+<DCR><P>Hide the given object.  Connection is not broken if the object is a
+stack. 
+No action is taken if the object is already hidden.</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS>
+<SEE><REF ID="hn_show/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_connect/1" FUNCTOR="hn_connect" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Connect the client program to the given stack.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_show/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_exists/1" FUNCTOR="hn_exists" ARITY="1"><ARGS>(+Object)</ARGS>
+<DCR><P>Returns true if the given object exists.</P></DCR></PLFUN>
+<PLFUN ID="hn_update/1" FUNCTOR="hn_update" ARITY="1"><ARGS>(+Object)</ARGS>
+<DCR><P>Updates the object (the object will be redrawn).</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS></PLFUN>
+<PLFUN ID="hn_lock_update/1" FUNCTOR="hn_lock_update" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Lock all updates for the given stack.  Updates will be performed when
+the
+stack is unlocked.  No action is taken if the stack is already locked.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_unlock_update/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_unlock_update/1" FUNCTOR="hn_unlock_update" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Unlock all updates for the given stack.  Any changes to the stack since
+it
+was locked will be performed.  No action is taken if the stack is already
+unlocked.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_lock_update/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_stack_copy/2" FUNCTOR="hn_stack_copy" ARITY="2"><ARGS>(+stack(Stack),-stack(NewStack)</ARGS>
+<DCR><P>Create a new copy of the given stack, returning its (unique) name as
+the
+<VERB>NewStack</VERB>  argument.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS></PLFUN>
+<PLFUN ID="hn_save/1" FUNCTOR="hn_save" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Save the stack using its current name.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS></PLFUN>
+<PLFUN ID="hn_save_as/2" FUNCTOR="hn_save_as" ARITY="2"><ARGS>(+stack(Stack),Name)</ARGS>
+<DCR><P>Give the stack a new name and save it.</P></DCR>
+<ERRS><P>Fails if the stack does not exist, or if the name is not atomic.</P></ERRS></PLFUN>
+<PLFUN ID="hn_rename/3" FUNCTOR="hn_rename" ARITY="3"><ARGS>(+Stack:Object,+Name,-Stack:NewObject)</ARGS>
+<DCR><P>Rename the object to the atom <VERB>NewStack</VERB>. Stacks cannot be
+renamed
+using this predicate.  To rename a stack use the <REF ID="hn_save/1"
+TYPE="FUNC">  or <REF ID="hn_save_as/2" TYPE="FUNC">  routine.</P></DCR>
+<ERRS><P>Fails if the stack or object does not exist, or if the name is not
+atomic.</P></ERRS></PLFUN>
+<PLFUN ID="hn_new_object/2" FUNCTOR="hn_new_object" ARITY="2"><ARGS>(+stack(Stack),+Name)</ARGS>
+<DCR><P>Add a new object to the stack taken from the template <IT>NewObjects</IT>
+ stack. 
+The supplied name must be the name of an existing object on that stack. 
+This routine calls <REF ID="hn_menu/3" TYPE="FUNC">  to select the object from
+the <BF>New</BF>  menu (see <REF ID="fig:newmenu" TYPE="FIGURE"> ).</P></DCR>
+<ERRS><P>Fails if the stack does not exist, or if the name is not atomic.</P></ERRS></PLFUN>
+<PLFUN ID="hn_start_edit/1" FUNCTOR="hn_start_edit" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Puts the stack into edit mode.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_stop_edit/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_stop_edit/1" FUNCTOR="hn_stop_edit" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Puts the stack into browse mode.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_start_edit/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_select/1" FUNCTOR="hn_select" ARITY="1"><ARGS>(+Stack:CardObject)</ARGS>
+<DCR><P>Selects the given card object.</P></DCR>
+<ERRS><P>Fails if the object does not exist, or if the object is not a card
+object.</P></ERRS>
+<SEE><REF ID="hn_start_edit/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_show_error/1" FUNCTOR="hn_show_error" ARITY="1"><ARGS>(+Text)</ARGS>
+<DCR><P>Shows the error stack with text taken from the argument.</P></DCR></PLFUN>
+<PLFUN ID="hn_confirm/2" FUNCTOR="hn_confirm" ARITY="2"><ARGS>(+Text,-Answer)</ARGS>
+<DCR><P>Opens the <IT>Confirm</IT>  stack, displaying the text message.  It
+waits for user
+input before returning the answer <VERB>yes</VERB>  or <VERB>no</VERB>.</P></DCR></PLFUN>
+<PLFUN ID="hn_set_drawing/2" FUNCTOR="hn_set_drawing" ARITY="2"><ARGS>(+Stack:button(Name),+File)</ARGS>
+<DCR><P>Copies a drawing from the file into the button.</P></DCR></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:cardroutines" STATUS="SHOWN"><TI>Card routines</TI>
+<P><FUNCS><PLFUN ID="hn_home_card/1" FUNCTOR="hn_home_card" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Goto the home card of the given stack</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_next_card/1" TYPE="FUNC"><REF ID="hn_previous_card/1"
+TYPE="FUNC"><REF ID="hn_last_card/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_next_card/1" FUNCTOR="hn_next_card" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Goto the next card of the given stack</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_home_card/1" TYPE="FUNC"><REF ID="hn_previous_card/1"
+TYPE="FUNC"><REF ID="hn_last_card/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_previous_card/1" FUNCTOR="hn_previous_card" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Goto the previous card of the given stack</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_home_card/1" TYPE="FUNC"><REF ID="hn_next_card/1"
+TYPE="FUNC"><REF ID="hn_last_card/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_last_card/1" FUNCTOR="hn_last_card" ARITY="1"><ARGS>(+stack(Stack))</ARGS>
+<DCR><P>Goto the last card of the given stack</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS>
+<SEE><REF ID="hn_home_card/1" TYPE="FUNC"><REF ID="hn_next_card/1"
+TYPE="FUNC"><REF ID="hn_previous_card/1" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_goto_card/1" FUNCTOR="hn_goto_card" ARITY="1"><ARGS>(+Stack:card(CardName))</ARGS>
+<DCR><P>Goto the named card on the given stack</P></DCR>
+<ERRS><P>Fails if the stack or card does not exist.</P></ERRS>
+<SEE><REF ID="hn_goto_card/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_goto_card/2" FUNCTOR="hn_goto_card" ARITY="2"><ARGS>(+Stack,+Card)</ARGS>
+<DCR><P>Goto the named card on the given stack.  The argument <VERB>Card</VERB>
+ may either
+be an integer card number, or atomic card name.</P></DCR>
+<ERRS><P>Fails if the stack or card does not exist.</P></ERRS>
+<SEE><REF ID="hn_goto_card/1" TYPE="FUNC"></SEE></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:prologmove" STATUS="SHOWN"><TI>Resize and move operations</TI>
+<P><FUNCS><PLFUN ID="hn_move/2" FUNCTOR="hn_move" ARITY="2"><ARGS>(+Object,+[X,Y])</ARGS>
+<DCR><P>Move the object to coordinate location <VERB>[X,Y]</VERB>. Coordinates
+are given in
+screen pixels.  If the object is a stack, the coordinates are screen based.
+Card object coordinates are relative to their stack position.   Card and
+background objects cannot be moved.</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS>
+<SEE><REF ID="hn_size/2" TYPE="FUNC"><REF ID="hn_reshape/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_size/2" FUNCTOR="hn_size" ARITY="2"><ARGS>(+Object,+[W,H])</ARGS>
+<DCR><P>Resize the object to new width <VERB>W</VERB>  and height <VERB>H</VERB>.
+Sizes are given in screen
+pixels.</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS>
+<SEE><REF ID="hn_move/2" TYPE="FUNC"><REF ID="hn_reshape/2" TYPE="FUNC"></SEE></PLFUN>
+<PLFUN ID="hn_reshape/2" FUNCTOR="hn_reshape" ARITY="2"><ARGS>(+Object,+[X,Y,W,H])</ARGS>
+<DCR><P>Resize the object to new width <VERB>W</VERB>  and height <VERB>H</VERB>
+ and also move the object
+to position <VERB>[X,Y]</VERB>. Sizes are given in screen pixels.</P></DCR>
+<ERRS><P>Fails if the object does not exist.</P></ERRS>
+<SEE><REF ID="hn_move/2" TYPE="FUNC"><REF ID="hn_size/2" TYPE="FUNC"></SEE></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:prologmenu" STATUS="SHOWN"><TI>Menu-based operations</TI>
+<P>These routines send messages to objects as if they had come from a
+HyperNeWS menu selection.  They are useful as you do not need to know
+the name of an object before sending a message.
+<FUNCS><PLFUN ID="hn_menu/3" FUNCTOR="hn_menu" ARITY="3"><ARGS>(+stack(Stack),+Message,+Args)</ARGS>
+<DCR><P>Sends the message to the selected object or to the current card.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS></PLFUN>
+<PLFUN ID="hn_focus_menu/3" FUNCTOR="hn_focus_menu" ARITY="3"><ARGS>(+stack(Stack),+Message,+Args)</ARGS>
+<DCR><P>Sends the message to the current focus.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS></PLFUN>
+<PLFUN ID="hn_stack_menu/3" FUNCTOR="hn_stack_menu" ARITY="3"><ARGS>(+stack(Stack),+Message,+Args)</ARGS>
+<DCR><P>Sends the message to the stack.</P></DCR>
+<ERRS><P>Fails if the stack does not exist.</P></ERRS></PLFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="subsec:exprog" STATUS="SHOWN"><TI>An example program</TI>
+<P>This program starts communication with HyperNeWS, opens the
+ExampleObjects stack, then waits for a message, and displays the name
+of the object, message and arguments.  Although simple, it follows a basic
+structure that is a useful template for most applications; that of recognising
+messages from HyperNeWS and taking some action.
+<VERBATIM>go :-
+      hn_start,
+      hn_show(stack('ExampleObjects')),
+      hn_run.
+
+hn_message(stack(Stack),Message,Args) :-
+      write('Stack: '),
+      write(Stack),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+hn_message(Stack:Object,Message,Args) :-
+      write('Stack: '),
+      write(Stack),
+      write(' Object: '),
+      write(Object),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+% catch anything else
+hn_message(_,_,_).</VERBATIM>
+</P>
+<P>Example output from running the program, clicking on various
+HyperNeWS objects, looks like this:
+<VERBATIM>yes
+| ?- go.
+Stack: ExampleObjects
+Message: Connected
+Args: []
+
+Stack: ExampleObjects Object: button(pushbutton)
+Message: Action
+Args: [0]
+
+Stack: ExampleObjects Object: button(Checkbox)
+Message: Action
+Args: [1]
+
+Stack: ExampleObjects Object: edittext(textbox)
+Message: WordAction
+Args: [string(scrollable)]
+
+Stack: ExampleObjects Object: slider(#10)
+Message: Action
+Args: [36]
+
+Stack: ExampleObjects Object: colorselect(#9)
+Message: Action
+Args: [[0.54,0.54,0.54,0.54]]
+
+Stack: ExampleObjects Object: canvas(#11)
+Message: OnEnter
+Args: []
+
+</VERBATIM></P></SUBSEC></SECTION>
+
+

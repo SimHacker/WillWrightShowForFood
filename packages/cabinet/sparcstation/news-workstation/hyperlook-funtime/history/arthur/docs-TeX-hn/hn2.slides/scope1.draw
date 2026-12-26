@@ -1,0 +1,47 @@
+BeginDrawing
+MX 0 0 556.0 316.0 false BL false WH 1 DR [
+MX 228.0 316.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 228.0 252.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 96.0 180.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 0.0 108.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 304.0 108.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 440.0 108.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 148.0 108.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 212.0 36.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 80.0 36.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 364.0 180.0 116.0 -36.0 true 0 0 0 1 false WH 1 RE
+MX 260.0 286.4001 46.6758 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(System) ] TE
+MX 260.0 222.4001 49.7834 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Window) ] TE
+MX 128.0 150.4001 49.812 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Layout1) ] TE
+MX 32.0 78.4001 48.2579 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Button1) ] TE
+MX 336.0 78.4001 48.2579 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Button2) ] TE
+MX 460.0 78.4001 75.4878 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(MenuButton) ] TE
+MX 180.0 78.4001 38.9059 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Group) ] TE
+MX 244.0 6.4001 55.2292 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Scrollbar) ] TE
+MX 108.0 6.4001 57.5674 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(TextField) ] TE
+MX 396.0 150.4001 49.812 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Layout2) ] TE
+MX 284.0 280.0 0.0 -28.0 true 0 0 0 1 false WH 1 0 LI
+MX 248.0 216.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 132.0 144.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 188.0 72.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 412.0 144.0 -52.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 328.0 216.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 164.0 144.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 224.0 72.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 440.0 144.0 48.0 -36.0 true 0 0 0 1 false WH 1 0 LI
+MX 348.000 280.000 55.6355 21.5999 true 0 0 0 1 false WH 1 /Helvetica-Oblique
+/Left [ (BG=gray) ] TE
+MX 216.000 144.000 54.0813 21.5998 true 0 0 0 1 false WH 1 /Helvetica-Oblique
+/Left [ (BG=pink) ] TE
+] ME
+EndDrawing

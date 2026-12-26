@@ -1,0 +1,34 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+.LP
+.DS C
+\fBID3 Algorithm\fR
+.DE
+
+.LP
+The ID3 algorithm is as follows :
+
+.IP \(bu
+A decision tree initially starts as a single node (the `root node') 
+representing all the training examples.
+.IP \(bu
+A decision tree is `grown' in stages, each stage being to add an attribute
+test and some leaves to a node.
+.IP \(bu
+If all the examples at a leaf node are of the same class, this node
+doesn't need to be expanded further. If more than one class, it must
+be expanded further.
+.IP \(bu
+To expand a node, the system must choose which attribute test to put at
+this node.
+.IP \(bu
+To choose this, consider how well the examples at that node will be sorted
+by each attribute test in turn.
+.IP \(bu
+Choose the one which sorts the examples best (use the \fBentropy\fR evaluation
+function to define best).
+.IP \(bu
+The procedure continues expanding the unfinished nodes until no more
+need expanding.

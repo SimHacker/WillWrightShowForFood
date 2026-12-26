@@ -1,0 +1,312 @@
+BeginDrawing
+MX 0 0 284 460 false BL false WH 4 DR [
+MX 0.00000 0.00000 284.0 460.0 true 0 0 1 0.75 false WH 4 DR [
+MX 0.00000 0.00000 282.0 460.0 false BL false WH 1 DR [
+MX 0.0 0.0 282.0 460.0 false BL true 0.9 0.9 0.9 0.9 1 RE
+] ME
+MX 52.0000 364.000 191.0 84.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 191.0 84.0] [0 0 191.0 84.0] EPSS
+{ gsave gsave 0 0 translate newpath 0 0 moveto 0 83.0 rlineto 190.0 0 rlineto 0
+-83.0 rlineto closepath 0.9 0.9 0.9 setrgbcolor fill 0 0 moveto 0 83.0 rlineto
+190.0 0 rlineto 0 -83.0 rlineto closepath 2 2 moveto 0 79.0 rlineto 186.0 0
+rlineto 0 -79.0 rlineto closepath 0.5 0.5 0.5 setrgbcolor eofill newpath 4 4
+moveto -4 -4 rlineto -2 -2 rlineto 0 87.0 rlineto 194.0 0 rlineto -2 -2 rlineto
+-4 -4 rlineto closepath clip newpath 0 0 moveto 0 83.0 rlineto 190.0 0 rlineto
+0 -83.0 rlineto closepath 2 2 moveto 0 79.0 rlineto 186.0 0 rlineto 0 -79.0
+rlineto closepath 1 1 1 setrgbcolor eofill grestore gsave 0 0 0 setrgbcolor 
+(Times-Italic) cvn findfont [ 32.0 0.0 0.0 32.0 0.0 0.0 ] makefont setfont
+15.9133 34.5 moveto (HyperNeWS) show grestore grestore }
+EPS
+MX 2.00000 328.000 282.0 132.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 282.0 132.0] [0 0 282.0 132.0] EPSS
+{ gsave gsave 0 1 moveto 0 130.0 rlineto 280.0 0 rlineto 0 -130.0 rlineto
+closepath clip newpath matrix currentmatrix [ 1 0 0 1 0.0 0.0 ] concat 0 0
+moveto 0 119.0 rlineto 273.82 0 rlineto 0 -119.0 rlineto closepath setmatrix
+newpath 0.0 2.0 translate gsave newpath matrix currentmatrix [ 1 0 0 1 0.0 0.0
+] concat newpath matrix currentmatrix [ 1 0 0 1 127.0 0.0 ] concat 0 0 moveto 0
+31.0 lineto 136.0 31.0 lineto 136.0 0 lineto closepath setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 127.0 0.0 ] concat 0 0 moveto 0 31.0 lineto 136.0 31.0
+lineto 136.0 0 lineto closepath setmatrix newpath matrix currentmatrix [ 1 0 0
+1 127.0 0.0 ] concat 0 0 moveto 0 31.0 lineto 136.0 31.0 lineto 136.0 0 lineto
+closepath setmatrix newpath matrix currentmatrix [ 1.0 0.0 0.0 1.0 51.0 35.0 ]
+concat 0 0 moveto 0 84.0 lineto 191.0 84.0 lineto 191.0 0 lineto closepath
+setmatrix newpath matrix currentmatrix [ 1.0 0.0 0.0 1.0 0.0 51.0 ] concat
+newpath matrix currentmatrix [ 0.67 0.0 0.0 0.5 0.0 0.0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 2.0 6.0 ] concat 0 0 moveto 0 -4.0 lineto 14.0 -4.0
+lineto 14.0 0 lineto closepath gsave 0.9 0.9 0.9 setrgbcolor fill grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 0.0 6.0 ] concat 2.0 0.0
+moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath
+gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ -1.0 0.0 0.0 -1.0 18.0 2.0 ] concat 2.0 0.0 moveto 0.0 2.0
+lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath gsave 0.5 0.5
+0.5 setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto
+0.0 6.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 2.0 8.0 ] concat 0.0 6.0
+moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath
+gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix setmatrix newpath matrix
+currentmatrix [ 1.0 0.0 0.0 1.0 16.0 0.0 ] concat newpath matrix currentmatrix
+[ 0.6667 0.0 0.0 0.5 0.0 0.0 ] concat newpath matrix currentmatrix [ 1 0 0 1
+2.0 6.0 ] concat 0 0 moveto 0 -4.0 lineto 14.0 -4.0 lineto 14.0 0 lineto
+closepath gsave 0.9 0.9 0.9 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0.0 6.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0
+lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 18.0
+2.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0
+0.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0
+lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath gsave 0.5 0.5 0.5
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0
+-1.0 2.0 8.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0
+lineto 0.0 6.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore
+setmatrix setmatrix newpath matrix currentmatrix [ 0.67 0.0 0.0 0.5 16.0 0.0 ]
+concat newpath matrix currentmatrix [ 1 0 0 1 2.0 6.0 ] concat 0 0 moveto 0
+-4.0 lineto 14.0 -4.0 lineto 14.0 0 lineto closepath gsave 0.9 0.9 0.9
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0.0
+6.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0
+0.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 18.0 2.0 ] concat 2.0 0.0
+moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath
+gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0
+lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 2.0
+8.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0
+6.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix
+setmatrix newpath matrix currentmatrix [ 0.67 0.0 0.0 0.5 32.0 0.0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 2.0 6.0 ] concat 0 0 moveto 0 -4.0
+lineto 14.0 -4.0 lineto 14.0 0 lineto closepath gsave 0.9 0.9 0.9 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0.0 6.0 ] concat
+2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto
+closepath gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ -1.0 0.0 0.0 -1.0 18.0 2.0 ] concat 2.0 0.0 moveto 0.0 2.0
+lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath gsave 0.5 0.5
+0.5 setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto
+0.0 6.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 2.0 8.0 ] concat 0.0 6.0
+moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath
+gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix setmatrix newpath matrix
+currentmatrix [ 0.67 0.0 0.0 0.5 48.0 0.0 ] concat newpath matrix currentmatrix
+[ 1 0 0 1 2.0 6.0 ] concat 0 0 moveto 0 -4.0 lineto 14.0 -4.0 lineto 14.0 0
+lineto closepath gsave 0.9 0.9 0.9 setrgbcolor fill grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 0.0 6.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto
+18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath gsave 0.01 1 0.01
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0
+-1.0 18.0 2.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0
+lineto 2.0 0.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor fill grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 16.0 0.0 ] concat 0.0 6.0
+moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath
+gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ -1.0 0.0 0.0 -1.0 2.0 8.0 ] concat 0.0 6.0 moveto 0.0 2.0
+lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath gsave 0.01 1 0.01
+setrgbcolor fill grestore setmatrix setmatrix newpath matrix currentmatrix [
+0.67 0.0 0.0 0.5 64.0 0.0 ] concat newpath matrix currentmatrix [ 1 0 0 1 2.0
+6.0 ] concat 0 0 moveto 0 -4.0 lineto 14.0 -4.0 lineto 14.0 0 lineto closepath
+gsave 0.9 0.9 0.9 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0.0 6.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0
+lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 18.0
+2.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0
+0.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0
+lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath gsave 0.5 0.5 0.5
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0
+-1.0 2.0 8.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0
+lineto 0.0 6.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore
+setmatrix setmatrix newpath matrix currentmatrix [ 0.67 0.0 0.0 0.5 80.0 0.0 ]
+concat newpath matrix currentmatrix [ 1 0 0 1 2.0 6.0 ] concat 0 0 moveto 0
+-4.0 lineto 14.0 -4.0 lineto 14.0 0 lineto closepath gsave 0.9 0.9 0.9
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0.0
+6.0 ] concat 2.0 0.0 moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0
+0.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 18.0 2.0 ] concat 2.0 0.0
+moveto 0.0 2.0 lineto 18.0 2.0 lineto 16.0 0.0 lineto 2.0 0.0 lineto closepath
+gsave 0.5 0.5 0.5 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 16.0 0.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0
+lineto 2.0 8.0 lineto 0.0 6.0 lineto closepath gsave 0.5 0.5 0.5 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ -1.0 0.0 0.0 -1.0 2.0
+8.0 ] concat 0.0 6.0 moveto 0.0 2.0 lineto 2.0 0.0 lineto 2.0 8.0 lineto 0.0
+6.0 lineto closepath gsave 0.01 1 0.01 setrgbcolor fill grestore setmatrix
+setmatrix setmatrix setmatrix newpath matrix currentmatrix [ 1.0 0.0 0.0 1.0
+141.0 36.0 ] concat newpath matrix currentmatrix [ 1.0 0.0 0.0 1.0 0.0 0.0 ]
+concat newpath matrix currentmatrix [ 0.707 0.707 -0.707 0.707 0.0 16.9677 ]
+concat matrix currentmatrix 24 -24 scale 0 1 1 -90 0 arc setmatrix gsave 0.5
+0.5 0.5 setrgbcolor 4 setlinewidth stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 32.9447 1.0 ] concat newpath matrix
+currentmatrix [ -0.707 -0.707 0.707 -0.707 33.9353 16.9677 ] concat matrix
+currentmatrix 24 -24 scale 0 1 1 -90 0 arc setmatrix gsave 0.5 0.5 0.5
+setrgbcolor 4 setlinewidth stroke newpath grestore setmatrix setmatrix
+setmatrix newpath matrix currentmatrix [ 1.0 0.0 0.0 1.0 65.94 0.03 ] concat
+newpath matrix currentmatrix [ 0.707 0.707 -0.707 0.707 0.0 16.9677 ] concat
+matrix currentmatrix 24 -24 scale 0 1 1 -90 0 arc setmatrix gsave 0.5 0.5 0.5
+setrgbcolor 4 setlinewidth stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 32.9447 1.0 ] concat newpath matrix currentmatrix [
+-0.707 -0.707 0.707 -0.707 33.9353 16.9677 ] concat matrix currentmatrix 24 -24
+scale 0 1 1 -90 0 arc setmatrix gsave 0.5 0.5 0.5 setrgbcolor 4 setlinewidth
+stroke newpath grestore setmatrix setmatrix setmatrix setmatrix setmatrix
+grestore grestore grestore }
+EPS
+MX 52.0000 307.000 191.0 38.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 191.0 38.0] [0 0 191.0 38.0] EPSS
+{ gsave gsave 0 0 translate newpath matrix currentmatrix 0 0 translate 18.5 0
+moveto 190.0 0 190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5
+arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5
+arcto pop pop pop pop closepath setmatrix 0.9 0.9 0.9 setrgbcolor fill matrix
+currentmatrix 0 0 translate 18.5 0 moveto 190.0 0 190.0 37.0 18.5 arcto pop pop
+pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop
+pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop pop closepath setmatrix matrix
+currentmatrix 2 2 translate 16.5 0 moveto 186.0 0 186.0 33.0 16.5 arcto pop pop
+pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop pop pop 0 33.0 0 0 16.5 arcto pop
+pop pop pop 0 0 186.0 0 16.5 arcto pop pop pop pop closepath setmatrix 0.5 0.5
+0.5 setrgbcolor eofill newpath 18.5 18.5 moveto -18.5 -18.5 rlineto -2 -2
+rlineto 0 41.0 rlineto 194.0 0 rlineto -2 -2 rlineto -18.5 -18.5 rlineto
+closepath clip newpath matrix currentmatrix 0 0 translate 18.5 0 moveto 190.0 0
+190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop
+pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop
+pop closepath setmatrix matrix currentmatrix 2 2 translate 16.5 0 moveto 186.0
+0 186.0 33.0 16.5 arcto pop pop pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop
+pop pop 0 33.0 0 0 16.5 arcto pop pop pop pop 0 0 186.0 0 16.5 arcto pop pop
+pop pop closepath setmatrix 1 1 1 setrgbcolor eofill grestore gsave 0 0 0
+setrgbcolor (Helvetica-Bold) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 18.5 14.4999 moveto (Window) show gsave 159.5 12.5 translate
+12 12 scale 1 1 translate 90 rotate -1 1 scale gsave 0 0 translate 1 1 scale
+newpath 0.2 0.85 moveto 0.85 0.85 lineto 0.5 0.2 lineto closepath 0.8 0.8 0.8
+setrgbcolor fill 0 1 moveto 1 1 lineto 1 0.9 lineto 0.55 0 lineto 0.45 0 lineto
+0 0.9 lineto closepath 0.2 0.85 moveto 0.85 0.85 lineto 0.5 0.2 lineto
+closepath 0.5 0.5 0.5 setrgbcolor eofill 0.55 0 moveto 0.45 0 lineto 0.45 0.1
+lineto 0.85 0.85 lineto 1 0.85 lineto closepath 1 1 1 setrgbcolor fill grestore
+grestore grestore grestore }
+EPS
+MX 52.0000 242.000 191.0 38.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 191.0 38.0] [0 0 191.0 38.0] EPSS
+{ gsave gsave 0 0 translate newpath matrix currentmatrix 0 0 translate 18.5 0
+moveto 190.0 0 190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5
+arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5
+arcto pop pop pop pop closepath setmatrix 0.9 0.9 0.9 setrgbcolor fill matrix
+currentmatrix 0 0 translate 18.5 0 moveto 190.0 0 190.0 37.0 18.5 arcto pop pop
+pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop
+pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop pop closepath setmatrix matrix
+currentmatrix 2 2 translate 16.5 0 moveto 186.0 0 186.0 33.0 16.5 arcto pop pop
+pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop pop pop 0 33.0 0 0 16.5 arcto pop
+pop pop pop 0 0 186.0 0 16.5 arcto pop pop pop pop closepath setmatrix 0.5 0.5
+0.5 setrgbcolor eofill newpath 18.5 18.5 moveto -18.5 -18.5 rlineto -2 -2
+rlineto 0 41.0 rlineto 194.0 0 rlineto -2 -2 rlineto -18.5 -18.5 rlineto
+closepath clip newpath matrix currentmatrix 0 0 translate 18.5 0 moveto 190.0 0
+190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop
+pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop
+pop closepath setmatrix matrix currentmatrix 2 2 translate 16.5 0 moveto 186.0
+0 186.0 33.0 16.5 arcto pop pop pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop
+pop pop 0 33.0 0 0 16.5 arcto pop pop pop pop 0 0 186.0 0 16.5 arcto pop pop
+pop pop closepath setmatrix 1 1 1 setrgbcolor eofill grestore gsave 0 0 0
+setrgbcolor (Helvetica-Bold) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 18.5 14.4999 moveto (Draw...) show grestore grestore }
+EPS
+MX 53.0000 177.000 191.0 38.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 191.0 38.0] [0 0 191.0 38.0] EPSS
+{ gsave gsave 0 0 translate newpath matrix currentmatrix 0 0 translate 18.5 0
+moveto 190.0 0 190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5
+arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5
+arcto pop pop pop pop closepath setmatrix 0.9 0.9 0.9 setrgbcolor fill matrix
+currentmatrix 0 0 translate 18.5 0 moveto 190.0 0 190.0 37.0 18.5 arcto pop pop
+pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop
+pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop pop closepath setmatrix matrix
+currentmatrix 2 2 translate 16.5 0 moveto 186.0 0 186.0 33.0 16.5 arcto pop pop
+pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop pop pop 0 33.0 0 0 16.5 arcto pop
+pop pop pop 0 0 186.0 0 16.5 arcto pop pop pop pop closepath setmatrix 0.5 0.5
+0.5 setrgbcolor eofill newpath 18.5 18.5 moveto -18.5 -18.5 rlineto -2 -2
+rlineto 0 41.0 rlineto 194.0 0 rlineto -2 -2 rlineto -18.5 -18.5 rlineto
+closepath clip newpath matrix currentmatrix 0 0 translate 18.5 0 moveto 190.0 0
+190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop
+pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop
+pop closepath setmatrix matrix currentmatrix 2 2 translate 16.5 0 moveto 186.0
+0 186.0 33.0 16.5 arcto pop pop pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop
+pop pop 0 33.0 0 0 16.5 arcto pop pop pop pop 0 0 186.0 0 16.5 arcto pop pop
+pop pop closepath setmatrix 1 1 1 setrgbcolor eofill grestore gsave 0 0 0
+setrgbcolor (Helvetica-Bold) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 18.5 14.4999 moveto (Warehouse...) show grestore grestore }
+EPS
+MX 53.0000 116.000 191.0 38.0 false BL false WH 1 (tim) (HyperNeWS drawing) 
+(--) [0 0 191.0 38.0] [0 0 191.0 38.0] EPSS
+{ gsave gsave 0 0 translate newpath matrix currentmatrix 0 0 translate 18.5 0
+moveto 190.0 0 190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5
+arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5
+arcto pop pop pop pop closepath setmatrix 0.9 0.9 0.9 setrgbcolor fill matrix
+currentmatrix 0 0 translate 18.5 0 moveto 190.0 0 190.0 37.0 18.5 arcto pop pop
+pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop pop 0 37.0 0 0 18.5 arcto pop
+pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop pop closepath setmatrix matrix
+currentmatrix 2 2 translate 16.5 0 moveto 186.0 0 186.0 33.0 16.5 arcto pop pop
+pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop pop pop 0 33.0 0 0 16.5 arcto pop
+pop pop pop 0 0 186.0 0 16.5 arcto pop pop pop pop closepath setmatrix 0.5 0.5
+0.5 setrgbcolor eofill newpath 18.5 18.5 moveto -18.5 -18.5 rlineto -2 -2
+rlineto 0 41.0 rlineto 194.0 0 rlineto -2 -2 rlineto -18.5 -18.5 rlineto
+closepath clip newpath matrix currentmatrix 0 0 translate 18.5 0 moveto 190.0 0
+190.0 37.0 18.5 arcto pop pop pop pop 190.0 37.0 0 37.0 18.5 arcto pop pop pop
+pop 0 37.0 0 0 18.5 arcto pop pop pop pop 0 0 190.0 0 18.5 arcto pop pop pop
+pop closepath setmatrix matrix currentmatrix 2 2 translate 16.5 0 moveto 186.0
+0 186.0 33.0 16.5 arcto pop pop pop pop 186.0 33.0 0 33.0 16.5 arcto pop pop
+pop pop 0 33.0 0 0 16.5 arcto pop pop pop pop 0 0 186.0 0 16.5 arcto pop pop
+pop pop closepath setmatrix 1 1 1 setrgbcolor eofill grestore gsave 0 0 0
+setrgbcolor (Helvetica-Bold) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 18.5 14.4999 moveto (Exit) show grestore grestore }
+EPS
+MX 54.0000 20.0000 188.06 72.0 false BL false WH 1 DR [
+MX 3.0 10.0 42.0 39.0 false BL false WH 1 DR [
+MX 0.0 31.0 18.0 8.0 false BL false WH 1 DR [
+MX 2.0 6.0 14.0 -4.0 false BL true 0.9 0.9 0.9 0.9 1 RE
+MX 0.0 6.0 18.0 2.0 false BL true 0.01 1 0.01 0.0 1 [ [ 2.0 0.0 ] [ 0.0 2.0 ] [
+18.0 2.0 ] [ 16.0 0.0 ] ] PO
+-1.0 0.0 0.0 -1.0 18.0 2.0 18.0 2.0 false BL true 0.5 0.5 0.5 0.5 1 [ [ 2.0 0.0
+] [ 0.0 2.0 ] [ 18.0 2.0 ] [ 16.0 0.0 ] ] PO
+MX 16.0 0.0 2.0 8.0 false BL true 0.5 0.5 0.5 0.5 1 [ [ 0.0 6.0 ] [ 0.0 2.0 ] [
+2.0 0.0 ] [ 2.0 8.0 ] ] PO
+-1.0 0.0 0.0 -1.0 2.0 8.0 2.0 8.0 false BL true 0.01 1 0.01 0.0 1 [ [ 0.0 6.0 ]
+[ 0.0 2.0 ] [ 2.0 0.0 ] [ 2.0 8.0 ] ] PO
+] ME
+MX 24.0 31.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+MX 12.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+MX 17.0 11.0 8.0 18.0 false BL false WH 1 DR [
+0.0 1.0 -1.0 0.0 2.0 2.0 14.0 -4.0 false BL true 0.9 0.9 0.9 0.9 1 RE
+0.0 1.0 -1.0 0.0 2.0 0.0 18.0 2.0 false BL true 0.01 1 0.01 0.0 1 [ [ 2.0 0.0 ]
+[ 0.0 2.0 ] [ 18.0 2.0 ] [ 16.0 0.0 ] ] PO
+0.0 -1.0 1.0 0.0 6.0 18.0 18.0 2.0 false BL true 0.5 0.5 0.5 0.5 1 [ [ 2.0 0.0
+] [ 0.0 2.0 ] [ 18.0 2.0 ] [ 16.0 0.0 ] ] PO
+0.0 1.0 -1.0 0.0 8.0 16.0 2.0 8.0 false BL true 0.01 1 0.01 0.0 1 [ [ 0.0 6.0 ]
+[ 0.0 2.0 ] [ 2.0 0.0 ] [ 2.0 8.0 ] ] PO
+0.0 -1.0 1.0 0.0 0.0 2.0 2.0 8.0 false BL true 0.5 0.5 0.5 0.5 1 [ [ 0.0 6.0 ]
+[ 0.0 2.0 ] [ 2.0 0.0 ] [ 2.0 8.0 ] ] PO
+] ME
+] ME
+MX 35.0 0.0 151.0 51.0 false BL false WH 1 (tim) (HyperNeWS drawing) (--)
+[0 0 151.0 51.0] [0 0 151.0 51.0] EPSS
+{ gsave gsave (Courier-Bold) cvn findfont [ 48.0 0.0 0.0 48.0 0.0 0.0 ]
+makefont setfont newpath 0 0 moveto 0 50.0 rlineto 150.0 0 rlineto 0 -50.0
+rlineto closepath clip newpath 0.8 0.8 0.8 setrgbcolor 4 -4.0 moveto 0 50
+rlineto 146.0 0 rlineto 0 -50 rlineto closepath clip newpath 0.8 0.8 0.8
+setrgbcolor 4 11.0 moveto 0 0 rmoveto gsave (uring) show grestore grestore
+grestore }
+EPS
+MX 0.0 68.0 188.06 4.0 false BL false WH 1 DR [
+MX 0.0 0.0 92.06 4.0 false BL false WH 1 DR [
+0.6667 0.0 0.0 0.5 0.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+0.67 0.0 0.0 0.5 16.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+0.67 0.0 0.0 0.5 32.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+0.67 0.0 0.0 0.5 48.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+0.67 0.0 0.0 0.5 64.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+0.67 0.0 0.0 0.5 80.0 0.0 18.0 8.0 false BL false WH 1 DR [
+13 #g 14 #g 15 #g 16 #g 17 #g ] ME
+] ME
+MX 96.0 0.0 92.06 4.0 false BL false WH 1 DR [
+29 #g 30 #g 31 #g 32 #g 33 #g 34 #g ] ME
+] ME
+] ME
+] ME
+] ME
+EndDrawing

@@ -1,0 +1,36 @@
+This is TeX, C Version 3.0 (format=lplain3 90.8.9)  21 FEB 1992 16:08
+**hn.tex
+(hn.tex
+LaTeX Version 2.09 <7 Dec 1989>
+(/users/tim/.TeXinputs/article.sty
+Document Style 'article'. Released 23 September 1985
+(/usr/local/lib/tex/inputs/art11.sty)
+\c@part=\count78
+\c@section=\count79
+\c@subsection=\count80
+\c@subsubsection=\count81
+\c@paragraph=\count82
+\c@subparagraph=\count83
+\c@figure=\count84
+\c@table=\count85
+) (/users/tim/.TeXinputs/palatino.sty
+(/usr/local/lib/tex/inputs/psfonts.sty
+\@cmrfam=\fam11
+\@cmrscale=\count86
+)) (/users/tim/.TeXinputs/a4.sty
+\afr@margin=\dimen99
+\afr@aftm=\dimen100
+)
+(/users/tim/.TeXinputs/pssfonts.tex) (hn.aux) [1
+
+] [2] [3] [4] [5] (hn.aux) ) 
+Here is how much of TeX's memory you used:
+ 268 strings out of 4430
+ 2287 string characters out of 63031
+ 31945 words of memory out of 262141
+ 2184 multiletter control sequences out of 9500
+ 43307 words of font info for 127 fonts, out of 72000 for 255
+ 14 hyphenation exceptions out of 607
+ 12i,6n,24p,159b,213s stack positions out of 300i,40n,60p,3000b,4000s
+
+Output written on hn.dvi (5 pages, 11904 bytes).

@@ -1,0 +1,149 @@
+\cchapter{Drawing tool}
+\label{chap:draw}
+
+\section{Introduction}
+\label{sec:DrawIntro}
+
+Graphics in \HN\VERSION will undergo a fairly radical change in a number
+of ways.  Why is this necessary, if the drawing format and HyperDraw
+have been effective up until now?
+\begin{description}
+  \item [Space]
+  Some applications are concerned with the space used by drawings.
+  The new drawing format will do a better job of sharing objects
+  when possible.
+  \item [Speed]
+  The drawing of objects is done often enough that it
+  is worth trying to make the drawing operation more efficient.
+  \item [Extensibility]
+  The drawing tool will be redesigned so that user-defined
+  drawing objects can be incorporated.
+  \item [Portability]
+  With the new drawing tool extensibility comes the likelihood
+  that a site may receive a drawing with unknown user-defined
+  drawing objects.  This problem will be averted by using a
+  reduced set of drawing objects.  This way, all applications
+  should know about the minimal set, and more complex objects
+  will be drawable, if not editable.
+  \item [Generality]
+  While the drawing tool will not support all PostScript features,
+  it will try to make inclusion of additional features (like setting
+  line caps) possible for third parties, without resorting to EPSF files.
+\end{description}
+
+\section{The drawing format}
+\label{sec:DrawFormat}
+
+% arrays vs. dicts
+The current drawing format relies heavily on dictionaries, which
+are less space-efficient than arrays.  But up until
+now, using arrays would cause readability and maintenance problems
+because elements are referenced by an integer index.  By writing
+the drawing tool using \PDB, it will be much easier to use arrays in
+a way that is easy to read and maintain, while still generating
+very efficient drawing code.
+
+% basic types
+The drawing format will consist of a reduced
+type set (RTS), in terms of types of object supported.
+This will mean that the drawing tool and any drawing utilities
+will understand only a small set of object types.
+These basic object types will include
+``\PS{} objects'' (such as lines and curves), text, images,
+EPSF files, and groups, which are grouped combinations of the
+minimal set.  This set should be enough to allow the expression
+of almost anything in \PS.
+
+% annotation types
+Other more complex objects that are not one of the basic types will be
+called {\em annotated objects}.  These are basic objects that also
+have {\em annotation data} that defines added functionality
+above and beyond any of the basic types.
+If the annotation is recognised by the drawing tool, it will use
+the annotation data to define the behaviour
+of the object during user interaction.
+
+% drawing record format
+The definition of a RTS drawing object will include at least its matrix,
+width, height, and an executable array.  Based on the RTS type, an
+object may also have booleans for filling and stroking (along with
+their associated colours, if applicable).  If a basic object
+has been annotated, the annotation data will contain a
+keyword defining the type of annotation, and any additional
+information necessary for the particular annotation.
+
+% exec array
+The executable procedure will contain the commands needed to render
+the object using only \PS{} primitives.  In this way, any utility
+or drawing tool will be able to at least display the drawing,
+even if they don't know about a particular annotation defined in
+the drawing.
+
+% example
+For example, a rectangle will be defined as a \PS{} object containing
+an executable array with the {\sf lineto}s necessary to create the path
+of the rectangle.  The annotation data will consist of a keyword that
+identifies the object as a rectangle.  If instead we were representing
+a rectangle with rounded corners, the annotation data would also include
+the radius of the corner arcs, and the path would contain arcs.
+
+Including images in drawings has been identified as an area needing
+some thought.  Currently, images are all by ``soft reference'', which
+causes portability problems.  In contrast, drawings are included by
+``hard reference''.  This is acceptable because drawings are
+typically smaller than images, but this technique can mean modifying
+each copy of a drawing if the user wants all versions to change.
+The new drawing format will attempt to remedy the problem with images,
+and we will look at modifying the drawing process to share drawings, such
+that multiple copies of a drawing share the same RAM.
+
+While the new drawing format can represent most
+\PS\ drawings, a few features like line cap and line join
+will not be supported.  However, with our eyes on the
+future, we will design the drawing format with the hooks such that
+unimplemented features like these can be added by other parties.
+
+\section{The drawing tool}
+\label{sec:DrawTool}
+
+Besides undergoing an \OL\ facelift, HyperDraw's internal structure
+will also change.
+It will make extensive use of annotations
+to intelligently handle the behaviour of annotated drawing objects.
+An object's annotation will define how the individual parts of the
+object should react to user actions like scaling or reshaping.  For
+example, if HyperDraw finds a drawing object with a rectangle
+annotation, the HyperDraw routines associated with the
+rectangle annotation, called the rectangle's
+{\em annotation definition}, will define a
+relationship between line segments so that resizing or moving the
+rectangle is carried out properly.
+By default, HyperDraw will provide at least the same annotation
+definitions (or object types) that exist in the current version.
+
+The new drawing tool will have the
+capability of introducing new objects to HyperDraw using
+annotation definitions.  If a
+user has a certain complex object type that he uses often, he can
+configure the set of annotation definitions that are loaded by
+HyperDraw.
+If drawings are loaded with annotations unknown to HyperDraw,
+it will be able to render the object (based upon the minimal
+object type set), but will provide no editing capabilities.
+
+\section{Utilities}
+\label{sec:DrawUtils}
+
+Utilities will benefit greatly from the new drawing format.  
+For example, the {\sf drawps} utility which converts HyperNeWS
+drawings into PostScript will be more independent of HyperDraw.
+The only shared knowledge will be the small instruction set
+defined in Section~\ref{sec:DrawFormat}.
+
+% OLglyph
+One problem we'll need to address is using the OLglyph font.  This
+font must be used to accurately render \OL\ objects in order to meet
+the specification.  Since the font is currently bit-mapped, we will
+need to be able to download it to any utility that displays \OL\
+objects.
+

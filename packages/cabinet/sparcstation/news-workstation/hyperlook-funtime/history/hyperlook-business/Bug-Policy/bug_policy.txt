@@ -1,0 +1,80 @@
+QC, Support and Bug Fix Policies for HyperLook
+==============================================
+
+Quality Control statement
+--------------------------
+
+HyperLook has been developed to the highest standards. It has been
+thoroughly tested and is as free from errors as we know how to make
+it.  We have also made HyperLook as easy to install and use as
+possible.
+
+First level support
+-------------------
+
+First level support for HyperLook is provided by resellers, and
+consists of:
+
+- Support on installation and media problems to customers.
+- Front line bug support, where the problem can be resolved by
+  reading of the manual.
+- Informing the customer of a work-around to bugs which have
+  been notified by Turing to the reseller.
+- Passing on bug notifications (on new bugs) from customers to
+  Turing. Customers will specify the severity of bugs.
+
+
+Second line support
+-------------------
+
+The Turing Institute provides second-line bug fix support.  Our goal
+is to provide the highest quality of support for bugs.  This will be
+helped by the fact that, based on the historical bug rate for
+HyperLook, there will not be many bugs.
+
+Bug statuses and triggers
+-------------------------
+
+Bugs will be given the following status:
+
+[Reported] A bug is entered into the database when reported by a
+  reseller. Resellers will be provided with forms detailing the
+  information we require. A check is made to ensure that this is not a
+  previously reported bug.
+[Acknowledged] An acknowledgement is sent to the customer within
+  24 hours of the bug being reported. Acknowledgement is by
+  Email and Fax. If a bug is not acknowledged within this period
+  action must be taken.  If a bug has not been fixed with 96
+  hours an explanation should be sent to the customer.
+[Active] The bug is being worked on. A bug may be active
+  before it is acknowledged. If a bug is active 72 hours after
+  receipt action must be taken.  If it will be active for longer than
+  96 hours an explanation should be sent to the customer.
+[Fixed] Once a bug has been solved it must be recorded in the
+  bug database, together with the fix. Fixes include:
+
+  - Corrections to the manual.
+  - Additions to the manual.
+  - A patch to the software.
+
+[Answered] The fix has been sent to the user.  If this does not
+  happen within 24 hours of the bug being fixed, an alert is
+  raised.
+[Distributed] The fix has been distributed to resellers.
+\end{description
+
+Bug severity
+------------
+
+Bugs are classified by severity.  There are four classes.
+
+[Fatal] The software is unusable because of this bug.
+  For example, stacks are always corrupted on save.
+[Serious] A significant portion of the functionality of
+  the software is unusable. For example, slider objects can't be
+  saved. 
+[Annoying] Errors occur that the user can cope with but
+  are annoying. For example, a stack may need to be explicitly
+  redrawn.
+[Minor] Minor errors, which should be fixed, but that
+  don't inconvenience the user.

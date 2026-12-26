@@ -1,0 +1,153 @@
+\documentstyle[11pt,palatino,a4]{article}
+\def\hn{HyperNeWS}
+\def\var#1{{\tt #1}}
+\title{TNT and HyperNeWS}
+\author{Tim Niblett}
+\date{\today}
+\begin{document}
+\maketitle
+
+Ive been looking at what Don Hopkins did last September with \hn{}1.4,
+to get a simple description of it, and more importantly the reasons
+behind the changes.  Firstly, the problem
+
+\section{Races, tracking and keyboard}
+
+The way HN1.4 works it is possible for race conditions between HN and
+TNT to develop.  Why? I guess because other interests may have been
+expressed over which we have no control, and which may grab events
+from under our feet.  Anyway there are lots of interoperability issues
+which are likely to kill us if we don't follow the rules, which we can
+best do by using the conventions of TNT (which are unfortunately
+complex because of the interoperability issues).
+
+Another problem which has dogged us from the start is the issue of
+keyboard management and translation.  We either have to do things from
+the ground up --- which is {\em very\/} complex and will involve {\em
+lots\/} of maintenance, or we have to use a nice stable layer inside
+TNT. 
+
+The problem then becomes one of effort.  We have to learn about TNT,
+and about the existing structure of \hn{}.
+
+\section{Don's solution}
+
+Don Hopkins looked into \hn{} and sent us a (partial) solution to the
+tracking and keyboard problems. As far as I understand it it goes like
+this.  First there is class \var{HNTrackInterest}
+\begin{itemize}
+\item{} Class \var{HNTrackInterest} is created.  This has the role
+  (when an instance is created) of putting an interest for a canvas in
+  mousedowns into the global event manager (\var{GEM}) process.
+\item{} When the interest is triggered it sends an HNTrackStart
+  message to the canvas, activates the fullscreen interest (??). Sets
+  the name of the TrackStop dependent to the name of the incoming
+  event, and activates the dependent interests which are
+  \begin{itemize}
+  \item{} \var{TrackStop}, which sets the \var{Action} field to
+    \var{UpTransition}.
+  \item{}\var{TrackMotion}, which sets the \var{Name} field to
+    \var{MouseDragged}.
+  \end{itemize}
+  Note that the dependents are global interests, in that they don't
+  have the canvas field set.  This must be why fullscreen is used(?).
+\item{} The dependents used to run in the \var{GEM}, although I think
+  they now run in the \var{LEM} which could simplify things greatly.
+  No dependents are created for crossing events which I find a bit
+  strange. They are created in the \var{ClassTrackInterest}.
+\item{} The \var{TrackMotion} dependent sends a \var{HNTrackMotion}
+  command to the canvas (in the \var{LEM}?), and the \var{TrackStop}
+  dependent sends an untrigger to the notify interest therby clearing.
+  the dependent interests.
+\end{itemize}
+All this stuff parallels the \var{ClassTrackInterest} stuff in TNT,
+and is consistent with TNT as far as I can tell.  Whether it will
+always be is a good question\ldots.  Basically, there is a commitment
+to maintaining the \var{ClassTrackInterest} interface (outside the TNT
+API with this approach.
+
+Next there is class \var{HNCanvas}.  This intersects with the
+\var{HNTrackInterest} class in the \var{HNTrackStart, HNTrackStop} and
+\var{HNTrackMotion} methods.  These all create events with names that
+{\em only\/} \hn{} is ever meant to use (so they won't match anywhere
+else and race). The events created are as follows:
+\begin{description}
+\item[HNTrackStart] Creates an event with action \var{DownTransition}
+  and Name in the set \var{PointButton, AdjustButton, MenuButton}
+  directed at the canvas.  Note that these names are {\em not\/} used
+  by TNT anywhere, so they can only be expected by an \hn{} canvas.
+  This means no racing.
+\item[HNTrackMotion] Similar, except the name is \var{DragButton},
+  agin unique to \hn{}.
+\item[HNTrackStop] The Name field is the same as for
+  \var{HNTrackStart}, and the action is \var{UpTransition}.
+\end{description}
+
+The \var{CanvasEventNames} dictionary contains name keys for the event
+names that are likely to be received by the canvas.  They all use the
+same code so lets look at \var{EnterEvent} as an example
+\begin{verbatim}
+/EnterEvent { % ev
+      dup /Interest get /Canvas get exch % cv ev
+      [ exch /HandleEvent 3 index ] % cv [ev /HandleEvent cv]
+        /sendmanager /eventmgr 4 -1 roll send send
+} def
+\end{verbatim}
+What happens here is that \var{HandleEvent} with the particular event
+will be called {\em in the context of the canvases LEM\/}.  This calls
+trickles, via some Hopkins debugging to \var{HandleCanvasEvent} which
+is standard \hn{}.
+
+The interests for the canvas are expressed in a slightly tricky way as
+follows.  The code is in the definition of \var{HNInterests}.
+\begin{itemize}
+\item{} An interest is created in the names of
+  \var{CanvasEventNames} directed at this canvas. 
+\item{} An instance of \var{HNTrackInterest} is created.
+\item{} An interest in \var{ExitHyperNeWS} (which kills the event
+  manager) is created.
+\item{} All these interests are expressed in the local eventmanager in
+  teh cavnas activation procedure (\var{activate}).  This happens when
+  a \var{NewCanvas} is executed I think.
+\end{itemize}
+Finally class \var{HNPanel} keeps a list of canvases and creates new
+canvases etc.
+
+There are some other changes which I haven't looked at yet.  In
+particular he has made some changes to \var{GetAnimated}.  We need to
+think about whether these will work. Otherwise I believe that
+everything works like the original \hn{} which Jim is documenting.
+
+\section{Problem(?)}
+
+When trying my graph editor I found that it doesn't wotk with Don's
+stuff. I haven't looked in detail yet, but basically Don didn't fix
+this file.  I will try and get around to it as an exercise.
+
+\section{To be done}
+
+Please look this over and post any corrections.  I haven't said
+anything about keyboard handling or menu handling.  The keyboard
+handling is pretty straightforward as far as I can see, using the
+\var{KeyService} of TNT. We haven't got a document describing the
+existing (\hn{} 1.4) approach, nor do we have a proposal about how to
+do this without creating a notifier class.
+
+\section{Agreed actions}
+
+Since we are being a bit more formal now let me summarise some items
+which I think we have agreed.
+\begin{itemize}
+\item{} Tim will write down what Don's code does.  After some feedback
+  I'll finish this off with the keying and menuing.  I'll also get the
+  canvas (object) stuff working properly!
+\item{} Jim is going to write down what the existing ``gncanvas.ps''
+  file does.  This sort of dovetails with the description of Don's.
+\item{} Jim and Cathy are going to look at using the HN2 approach. I
+  hope that a written description will appear.
+\item{} When we do decide how to proceed the interface between HN and
+  TNT will be documented so that future maintenance will be as simple
+  as possible.
+\end{itemize}
+\end{document}
+

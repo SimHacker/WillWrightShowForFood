@@ -1,0 +1,136 @@
+\input{picdef}
+
+\begin{slide}{}
+  \begin{center}
+    {\Huge\bf  Learning in Structural Domains}
+  \end{center}
+  \begin{center}
+    Tim Niblett \\
+    The Turing Institute \\
+    December 1992
+  \end{center}
+\end{slide}
+
+\begin{slide}{}
+\head{Two structural domains}
+
+The U-tube
+\begin{center}
+\ \hndrawscale{0.8}{u_tube.draw}
+\end{center}
+
+Chess
+\begin{center}
+\ \hndrawscale{0.8}{chess-example.draw}
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+  \head{Goals}
+
+  \begin{itemize}
+  \item Characterisation of concepts for heuristic performance in
+    structural domains.
+  \item Computational analysis of learning mechanisms.
+  \item Integration with performance systems.
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Propositional representation}
+
+  \begin{itemize}
+  \item Representation is space-inefficient.
+  \item Algorithms are example-inefficient.
+  \item Example: White-to-move illegal.
+    \begin{center}
+      \ \hndrawscale{0.5}{fig1.draw}
+    \end{center}
+  \end{itemize}
+\end{slide}
+
+
+\begin{slide}{}
+  \head{Relational representation}
+
+  \begin{itemize}
+  \item Horn clause logic is representationally adequate.
+  \item Efficient algorithms are available only for limited subsets
+    of full Horn clause logic.
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{Least general generalisation}
+
+\begin{tabbing}
+m\= cuddly\_pet(morris) \= \kill
+\> cuddly\_pet(fido) \> $\leftarrow$ \= small(fido), \\
+\> \> \> fluffy(fido), \\
+\> \> \> dog(fido). \\
+\> cuddly\_pet(morris) \> $\leftarrow$ fluffy(morris), \\
+\> \> \> cat(morris). \\
+\\
+\bf A generalisation: \\ 
+\> cuddly-pet(X) \> $\leftarrow$ fluffy(X). \\
+\\
+\bf Background Knowledge: \\ 
+\> pet(X) \> $\leftarrow$ cat(X). \\
+\> pet(X) \> $\leftarrow$ dog(X). \\
+\> small(X) \> $\leftarrow$ cat(X). \\
+\\
+\bf Generalisation with background knowledge: \\ 
+\> cuddly-pet(X) \> $\leftarrow$ small(X), \\
+\> \> \> fluffy(X), \\
+\> \> \> pet(X).
+\end{tabbing}
+\end{slide}
+
+\begin{slide}{}
+  \head{Learning efficiently}
+  \begin{itemize}
+  \item Relevance criterion restricts background knowledge saturation.
+  \item Object identity restricts complexity of lgg.
+  \end{itemize}
+{\bf Allows:}
+\begin{description}
+  \item[$\rightarrow$] Background knowledge to be scaled.
+  \item[$\rightarrow$] Non-determinate clauses to be learned.
+\end{description}
+\end{slide}{}
+
+\begin{slide}{}
+\head{Object identity}
+
+\begin{center}
+\ \hndrawscale{0.55}{obj-ex.draw}
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+  \head{Learning the U-tube}
+
+\begin{center}
+\ \hndrawscale{0.8}{u_tube.draw}
+\end{center}
+
+{\bf Goal:}
+\begin{center}
+QSIM-Theory $\wedge$ Qual-Model $\vdash$ Example-Behaviours
+\end{center}
+
+{\bf Learned  model:}
+\small\begin{tabbing}
+12\= \kill
+\> legal\=state(la:A/B,lb:C/D,fab:E/B,S) :-- \\
+\> \> qvar(lb:C/D,S), \\
+\> \> qvar(la:A/B,S), \\
+\> \> qvar(fab:E/B,S), \\
+\> \> deriv(lb:C/D,fab:E/B,S), \\
+\> \> m\_minus(la:A/B,lb:C/D,S), \\
+\> \> m\_minus(lb:C/D,fab:E/B,S), \\
+\> \> m\_plus(la:A/B,fab:E/B,S), \\
+\> \> add(fab:E/B,lb:C/D,la:A/B,S).
+\end{tabbing}
+
+\end{slide}

@@ -1,0 +1,228 @@
+
+Thanks for your enquiry about HyperLook!
+
+This message describes the HyperLook product. If you want
+information about how to order HyperLook please telephone
+The Turing Institute Ltd. and ask for HyperLook Orders,
+or send an email to us containing the words 'HyperLook Order'
+in the subject line. You can obtain a hard copy HyperLook brochure by
+telephoning and asking for one or by sending an email containing the words
+'HyperLook Brochure' in the subject line.
+
+The address and telephone number are at the end of the message.
+
+Now read on and find out about HyperLook...
+
+HYPERLOOK DESCRIPTION
+=====================
+
+"Open windows with HyperLook"
+
+HyperLook is an interactive application design system, that lets you
+develop advanced multimedia systems, via simple direct manipulation,
+property editors, and object oriented programming. It releases the
+full power of OpenWindows to the whole spectrum of users, ranging from
+casual users who want a configurable desktop and handy presentation
+tools, to professional programmers who want to push the limits in
+interactive multimedia.
+
+You design interfaces by taking fully functional components from an
+object warehouse. You lay them out in your own window, configure them
+with menus and property editors, define their appearance in colorful
+PostScript fonts and graphics, and write scripts to customize their
+behavior.
+
+You can write applications in C or other languages, that communicate
+with HyperLook by sending high level messages across the network. You
+need not worry about details like layout, look and feel, or fonts and
+colors. You can edit HyperLook applications while they're running, or
+package them into a runtime form.
+
+HyperLook is totally extensible and open ended. It comes with a
+toolkit of user interface classes, and warehouses of pre-configured
+components with useful behavior.
+
+HyperLook provides more functionality, with greater ease of use than
+any other OpenWindows tool. Earlier versions of the program have been
+in use at more than 300 sites worldwide. Its value is proven.
+
+
+HYPERLOOK PRODUCT
+=================
+
+Requirements
+------------
+
+- SunOS 4.1.1 or higher
+- OpenWindows version 2.0 with TNT version 2.0 or OpenWindows version 3.0
+- Color screen
+
+Functionality
+-------------
+
+- Graphics editing
+
+Editing is fully integrated with the system. With the editor it is
+possible to import almost any PostScript graphic, edit and print it.
+The editor lets you edit graphics, and most importantly is totally
+integrated in to HyperLook.
+
+- Stack editing
+
+You can create stacks, incorporate text and graphics, design
+interfaces etc. 
+
+- Scripting in PostScript
+
+With scripting it is possible to add behavior to objects, and to create
+new classes of object with enhanced functionality.
+
+- Programming from C clients
+
+Header files and client library are provided, enabling HyperLook to be
+used as the front end for sophisticated applications.  
+
+- Integrated on-line help
+
+Help for any interface or application can be created on-line, without
+programming. Graphics can be incorporated using the integrated editor.
+
+- Manuals
+
+A full manual, with over 300 illustrations, covering every aspect of
+HyperLook is provided.
+
+Tools/stacks
+------------
+- The system stack
+
+Provides instant access to the facilities of the HyperLook desktop.
+Like all other aspects of HyperLook the user can configure and edit
+this stack to provide a customized set of utilities.
+
+- Property stacks
+
+Each object class in the system has an associated property stack, with
+which most of an object's display properties can be edited.  These
+stacks can also serve as the basis for property sheets for new objects.
+
+- HyperLook graphics editor
+
+A fully featured PostScript graphics editor, which can import and
+export files in EPSF format.
+
+- Clipboard
+
+A 16 page clipboard for storing text and graphics.
+
+- Color pallet
+
+Select the color of your choice.  The pallet is user configurable.
+
+- Stack manager
+
+See which stacks you have loaded and what their current status is.
+
+- Resource manager
+
+Specify where in your system resources are stored.  Allows HyperLook
+to be configured so that users don't need to know about the Unix file
+system. 
+
+- Error handler
+
+Comprehensive error reporting and debugging of user scripts.
+
+- SystemStatus
+
+A handy way of seeing what HyperLook is doing at any time.
+
+- Object Warehouse
+
+A customizable stack containing prototype objects to be included in
+your applications. The objects in the warehouse can be installed on
+the menu used to place new objects on stacks.
+
+- Class browser
+
+Interactively browse the HyperLook class hierarchy (including
+user-defined classes). Find the documentation for all methods on-line!
+
+- Utility stacks such as file dialogs.
+
+Demos
+-----
+
+- Clocks
+
+A bunch of different clocks, scripted in HyperLook.
+
+- Notepad
+
+A scratch pad for ideas, on your desktop.
+
+- ButtonIdeas
+
+A whole range of interesting buttons, many with embedded
+functionality.
+
+- ClientExamples
+
+Examples of applications with a client program.
+
+- lpq
+
+A line printer queue viewer.  Shows how simple it is to create
+graphical, desktop applications with HyperLook.
+
+Promotional stacks
+------------------
+
+The promotional stacks demonstrate how simple, effective presentations
+can be created, without programming, using HyperLook.
+
+- Introduction
+
+The startup stack.
+
+- HyperLook information
+
+Information about HyperLook, and what you can do with it as a casual
+user.
+
+- Turing information
+
+Information about the Turing Institute and the work it does. Some
+interactive graphics and sound to show more of the presentational
+abilities of HyperLook.
+
+
+FINDING OUT MORE
+================
+
+If you want to know more about HyperLook, get in touch!
+
+The Turing Institute Ltd. is located in Glasgow, UK. You can
+write to us at:
+
+The Turing Institute Ltd.
+George House
+North Hanover Street
+Glasgow G1 2AD
+UK
+
+Our telephone number is 041 552 6400 from the UK, or +44 41 552 6400 
+from elsewhere in the world. If your enquiry is about HyperLook,
+say so.
+
+Our fax number is 041 552 2985 from the UK, or +44 41 552 2985 for
+people outside the UK.
+
+You can reach the HyperLook team by emailing hyperlook@turing.com.
+If you email with the subject lines 'HyperLook Order' or
+'HyperLook Brochure' we will send you an order form or an information
+pack. We can fax or surface mail order forms, please indicate your
+preference and give us a fax number or address.
+If you want an information pack we will surface mail it to the
+address you provide.
+

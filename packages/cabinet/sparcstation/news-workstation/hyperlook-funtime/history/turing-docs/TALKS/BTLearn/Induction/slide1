@@ -1,0 +1,38 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+.LP
+.DS C
+\fBDeduction and Induction\fR
+.DE
+
+.LP
+\fBDeduction :\fR
+.br
+Deductive inferences produce specific facts from general statements.
+For example :
+
+.DS B
+"\fBIF\fR Fred is an elephant, and all elephants are grey 
+ \fBTHEN\fR Fred is grey."
+.DE
+
+\fBInduction: \fR
+.br
+Induction is the opposite process, namely going from the specific to the
+general. For example :
+
+.DS B
+"\fBIF\fR Fred is an elephant, and Fred is grey
+  \fBTHEN\fR all elephants are grey."
+.DE
+
+.PP
+Deduced statements are always true if the axioms which produced them are true.
+The truth of induced statements, however, is not guaranteed.
+.PP
+Induction is necessary to overcome the problems of incompleteness in
+a world model.
+
+

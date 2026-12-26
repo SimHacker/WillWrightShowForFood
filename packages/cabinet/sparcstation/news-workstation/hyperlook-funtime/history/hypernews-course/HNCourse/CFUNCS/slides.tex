@@ -1,0 +1,537 @@
+\begin{slide}{}
+{ int {\bf hn\_start}({\small char *programname})}
+
+{DESCRIPTION}
+
+{\small
+Connect the client to HyperNeWS.  The
+{\tt programname} 
+variable
+is used
+within HyperNeWS to provide a name for the client.  Various initialisation
+are performed and a connection is established with PostScript.  If the
+connection cannot be established 0 is returned, otherwise 1.
+
+
+}{ERRORS}
+
+{\small 
+Returns 0 if the connection cannot be established
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_stop}({\small })}
+
+{DESCRIPTION}
+
+{\small
+Disconnect the client from HyperNeWS.  The value 1 is always returned.
+
+
+}{ERRORS}
+
+{\small 
+Returns 0 if the connection cannot be established
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_listen}({\small int delay})}
+
+{DESCRIPTION}
+
+{\small
+Listen for input from HyperNeWS.  When input is received a list of
+registered handlers is checked, and the appropriate handler(s) called.  If
+the delay (in milliseconds) is exceeding without anything being received
+from HyperNeWS an 
+{\tt hn\_timeout} 
+value is send to the handling
+mechanism.  By default this is the
+{\tt hn\_any} 
+object representing the
+PostScript name
+{\tt timeout}. The normal return is 1.
+
+
+}{ERRORS}
+
+{\small 
+If there is no message queue on startup, 0 is returned.  If there is
+an I/O
+error,
+{\tt EOF} 
+is returned.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ void {\bf hn\_register}({\small int (*)() handler, hn\_any *match})}
+
+{DESCRIPTION}
+
+{\small
+Register a procedure.  The procedure will be called by  when the input from HyperNeWS matches the
+{\tt match} 
+argument.   Any part of the
+{\tt match} 
+data structure can be set to
+{\tt ANY} 
+which
+will match with anything.  If the handler returns 0 other handlers will be
+considered.  If it returns 1 no other handlers will be considered.  The first
+argument to a handler is the object sent from PostScript.  If this object is a
+message, the second and third arguments of the handler  are the number
+of arguments to the message 
+({\tt int}), and a vector of arguments 
+({\tt hn\_any *[]}).
+
+
+
+}{ERRORS}
+
+{\small 
+If there is no message queue on startup, 0 is returned.  If there is
+an I/O
+error,
+{\tt EOF} 
+is returned.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ void {\bf hn\_error}({\small char *str})}
+
+{DESCRIPTION}
+
+{\small
+Print the string
+{\tt str} 
+on the standard error channel.
+
+
+}{ERRORS}
+
+{\small 
+If there is no message queue on startup, 0 is returned.  If there is
+an I/O
+error,
+{\tt EOF} 
+is returned.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_get}({\small hn\_any *object, char *param})}
+
+{DESCRIPTION}
+
+{\small
+Get a parameter of an object.  This procedure uses the synchronisation
+mechanism described in .  If a slider
+called
+{\tt slide} 
+object has been created within the C interface then the
+following call could be used to get the (integer) value of the object.
+\begin{verbatim}
+hn_get(slide, "Value")
+\end{verbatim}The return value 
+({\tt value}) could be stored in an integer variable 
+({\tt i}) as
+follows:
+\begin{verbatim}
+i = value.u.number
+\end{verbatim}
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_put}({\small hn\_any *object, char *param, hn\_any *value})}
+
+{DESCRIPTION}
+
+{\small
+Set the parameter of an object.  If a slider called
+{\tt slide} 
+has been created
+within the C interface then its value could be set to
+{\tt 10} 
+by the following
+calls.
+\begin{verbatim}
+ivalue = hn_new_number((double)10);
+hn_put(slide, "Value", ivalue);
+\end{verbatim}
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_exists}({\small hn\_any *object})}
+
+{DESCRIPTION}
+
+{\small
+Returns 1 if the object exists, 0 otherwise.
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_send}({\small hn\_any *target, char *message, hn\_any *args})}
+
+{DESCRIPTION}
+
+{\small
+Sends the message, with the given arguments to the object.  Returns
+1 if
+successful, 0 otherwise.
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_show}({\small hn\_any *object})}
+
+{DESCRIPTION}
+
+{\small
+Show the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_hide}({\small hn\_any *object})}
+
+{DESCRIPTION}
+
+{\small
+Hide the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_connect}({\small hn\_any *stack})}
+
+{DESCRIPTION}
+
+{\small
+Connect to stack
+{\tt stack}.  All the unhandled events from
+this stack will
+subsequently be sent to this client, as well as those originating from
+{\tt ClientSend} commands from HyperNeWS.  Returns 1 if successful, 0
+otherwise.
+
+
+}{ERRORS}
+
+{\small 
+{\tt NULL} 
+is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_set\_drawing}({\small hn\_any *object, char *file})}
+
+{DESCRIPTION}
+
+{\small
+Set the drawing of  button
+{\tt object} 
+to be the drawing contained
+in file
+{\tt file}.    Returns 1 if successful, 0 otherwise.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_rename}({\small hn\_any *object, char *name})}
+
+{DESCRIPTION}
+
+{\small
+Rename the object.  Stacks cannot be renamed.  The object is returned.
+This is necessary, because previous references to this object will now be
+invalid.  This procedure uses the synchronisation mechanism of
+.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_stack\_copy}({\small hn\_any *stack})}
+
+{DESCRIPTION}
+
+{\small
+Make a copy of stack
+{\tt stack}.  The new stack object is returned.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ int {\bf hn\_show\_error}({\small hn\_any *text})}
+
+{DESCRIPTION}
+
+{\small
+Show an error message in the HyperNeWS ErrorMessage stack.  The
+{\tt text} 
+argument should be an array of HyperNeWS strings.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_number}({\small double n})}
+
+{DESCRIPTION}
+
+{\small
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_string}({\small char *string})}
+
+{DESCRIPTION}
+
+{\small
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_name}({\small char *string})}
+
+{DESCRIPTION}
+
+{\small
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_object}({\small char *stack, hn\_type type, char *name})}
+
+{DESCRIPTION}
+
+{\small
+Create a new object on stack with the given type and name.  This object
+is
+is created only on the C side of the interface.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_array\_body}({\small int length})}
+
+{DESCRIPTION}
+
+{\small
+Create a new array body with the specified number of arguments.  The
+elements of the array are initialised to
+{\tt NULL}.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_array}({\small hn\_any *obj1,  ...,*objn, NULL)})}
+
+{DESCRIPTION}
+
+{\small
+Create an array with instantiated arguments.  The list of arguments
+is
+terminated with the null object.
+
+
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{ hn\_any * {\bf hn\_new\_message}({\small hn\_any *target, char *name, hn\_any *args})}
+
+{DESCRIPTION}
+
+{\small
+}{ERRORS}
+
+{\small 
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+}
+
+\end{slide}
+

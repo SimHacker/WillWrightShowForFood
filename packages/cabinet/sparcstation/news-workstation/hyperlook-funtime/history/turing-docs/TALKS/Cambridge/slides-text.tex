@@ -1,0 +1,171 @@
+\begin{slide}{}
+\begin{center}
+\large\bf Cooperative expert systems in risk assessment
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+  \head{Structure of the talk}
+  \begin{itemize}
+  \item{} The limits of the standard expert system model
+  \item{} The value of argumentation
+  \item{} An application to oil prospecting
+  \item{} Summary
+  \end{itemize}
+\end{slide}
+
+% Importatnt to note that this is a model of knowledge
+% There are much more sophisticated systems using this
+% technology.  A bit of a straw man
+\begin{slide}{}
+  \head{The standard model}
+
+  \begin{itemize}
+  \item{} Heuristic models of expertise
+  \item{} Approximate pattern matching
+  \item{} Rule based implementation
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+\head{Limits of the standard model}
+\begin{itemize}
+\item{} The problem must be bounded
+\item{} There should be general agreement about the knowledge
+\item{} The problem should be relatively easy
+\item{} Users cannot update knowledge
+\end{itemize}
+$\Rightarrow$ the Institutional focus is narrow
+\end{slide}
+
+% The expert system is an idiot savant type of colleague
+% It has a brilliant memory and can scan vast amounts of data
+% What it must be is predictable
+\begin{slide}{}
+  \head{The expert system as colleague}
+  
+  \begin{enumerate}
+  \item{} Decisions made by the system can be {\em justified}
+  \item{} An expert can identify the causes of disagreement with the
+    system.
+  \item{} The system can identify causes of disagreement with an
+    expert.
+  \item{} Expert can use specialised knowledge to improve the
+    system's solution.
+  \item{} The system and/or experts can compare, contrast and
+    discuss the relationships between different cases.
+  \end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+  \head{The advantages}
+  
+  \begin{itemize}
+  \item{} Disagreement is fundamental
+  \item{} Incompleteness can be contained
+  \item{} Knowledge acquisition is incremental and user-driven
+  \end{itemize}
+\end{slide}
+
+
+\begin{slide}{}
+  \head{The consequences}
+
+  \begin{itemize}
+  \item{} Arguments as data structures
+  \item{} Semi-formal structures
+  \item{} Focus on comparison operations
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{A model for arguments}
+
+  \vspace{1in}
+
+  \hndrawscale{0.65}{arg.draw}
+
+  \begin{quotation}
+    \noindent Grounds, therefore qualified claim, unless rebuttal, since
+    warrant, on account of backing.
+  \end{quotation}
+  
+\end{slide}
+
+\begin{slide}{}
+  \head{An Eristic algorithm}
+
+  \small
+  \def\S{{\em [System]}}
+  \def\U{{\em [User]}}
+    \noindent{\bf repeat}
+    \begin{enumerate}
+    \item \U{} Select a claim to be justified
+    \item \S{} Generate an argument for the claim
+    \item \S{} Display argument
+    \item \S{} Ask user to judge the argument
+    \item {\bf if} 
+      \begin{enumerate}
+      \item \U{} {\bf if}  the user agrees {\bf then goto 1}
+      \item \U{} {\bf if} the user disagrees {\bf then}
+        \begin{enumerate}
+        \item \S{} Ask for a warrant with which the user disagrees.
+        \item \S{} Allow the user to change the warrant's
+          qualification	 \& record a backing.
+        \item \S{} Update the model with the new warrant.
+                
+        \item {\bf goto 2} 
+        \end{enumerate}
+      \end{enumerate}
+    \end{enumerate}
+    {\bf until} there are no more unargued claims
+    \begin{itemize}
+    \item store argument as new case or overwrite old case
+    \item store model as new model or overwrite old model
+    \end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+  \head{Inter-argument functions}
+
+  \begin{itemize}
+  \item{} Consistency
+  \item{} Inter-model comparisons
+  \item{} Detection of similarity
+  \item{} Post-mortem analysis
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Optimist -- Prospect Appraisal}
+
+  \begin{itemize}
+  \item{} Impractical with the standard model
+  \item{} Skeleton rules $+$ certainty sets
+  \item{} Domain-specific similarity measures
+  \item{} Knowledge acquisition by domain experts
+  \item{} Full reporting functionality
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Summary}
+  \begin{itemize}
+  \item{} Cases are well represented as arguments
+  \item{} In complex domains qualitative factors can predominate
+  \item{} It is interesting to look at the interplay with underlying
+    Bayesian rather than heuristic-rule-based models.
+  \end{itemize}
+\end{slide}
+
+% Maximum number of slides for I hour talk!

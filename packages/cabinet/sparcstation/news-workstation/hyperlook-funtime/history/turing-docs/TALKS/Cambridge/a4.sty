@@ -1,0 +1,23 @@
+% set up LaTeX parameters for British A4 paper.
+
+\makeatletter
+\newdimen\afr@margin\afr@margin=3cm
+%
+\newdimen\afr@aftm\afr@aftm=-2.54cm \advance\afr@aftm by\afr@margin
+\oddsidemargin \afr@aftm \evensidemargin \afr@aftm 
+%
+\afr@aftm=-1.7in\advance\afr@aftm-\headsep\advance\afr@aftm-\headheight%
+\advance\afr@aftm by1.207\afr@margin
+\topmargin \afr@aftm
+%
+\afr@aftm=29.7cm
+\advance\afr@aftm by-1.207\afr@margin \advance\afr@aftm by-1.207\afr@margin
+\advance\afr@aftm by\footskip
+\textheight \afr@aftm 
+%
+\afr@aftm=21cm
+\advance\afr@aftm by-\afr@margin \advance\afr@aftm by-0.70707\afr@margin
+\advance\afr@aftm by -0.5in
+\textwidth\afr@aftm
+%
+\makeatother

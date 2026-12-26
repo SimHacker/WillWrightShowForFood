@@ -1,0 +1,25 @@
+A class should contain or be able to 
+access the following information
+\begin{itemize}
+\item
+Its superclass.
+\item
+Its superobject (in the object hierarchy).
+\item
+A display procedure.
+\item
+A save procedure (ie display to stream).
+\item
+A set of display attributes.
+When one of these is altered an instance will redisplay itself.
+\item
+Other attributes (ie local variables).
+\item
+The ability to set and get attribute values.
+I dont know about typing constraints.
+Bad typing could perhaps be coped with in the error handler.
+\item
+The ability to handle and dispatch standard event types.
+\item
+The ability to handle messages sent to it.
+\end{itemize}

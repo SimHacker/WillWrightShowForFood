@@ -1,0 +1,123 @@
+\begin{slide}{}
+\begin{center}
+ \Large Pruning Data
+\end{center}
+\begin{tabular}{|ll|l|} \hline
+\multicolumn{2}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+Has fur? & Age? &   \\ \hline 
+furry & old &   lion \\ 
+furry & young & lion \\ 
+not furry & old & not lion \\ 
+not furry & young & not lion  \\ \hline
+\end{tabular}
+\end{slide}
+
+
+\begin{slide}{}
+\begin{tabular}{|l|llll|c|} \hline
+\multicolumn{5}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+(Object) & Ink? & Thin? & Lead?  & Colour & Writing?\\ \hline 
+red pen & yes & yes & no & red & yes \\
+blue biro & yes & yes & no & blue & yes \\
+pencil &no & yes & yes & red & yes \\
+red felt & yes & yes & no & red & yes \\ \hline
+ink bottle & yes & no & no & blue & no \\
+rubber & no & no & no & blue & no \\
+penknife & no & yes & no & red & no  \\ \hline
+\end{tabular}
+\end{slide}
+
+\begin{slide}{}
+\begin{center}
+ \large An Un-Ordered rule-list
+\end{center}
+\small
+\begin{verbatim}
+IF    milk = yes
+THEN  class = mammal  [4 0 0 0 0]
+
+IF    breathing = gills
+THEN  class = fish  [0 1 0 0 0]
+
+IF    skin_covering = scales
+  AND breathing = lungs
+THEN  class = reptile  [0 0 2 0 0]
+
+IF    skin_covering = feathers
+THEN  class = bird  [0 0 0 2 0]
+
+IF    skin_covering = none
+  AND reproduction = oviparous
+THEN  class = amphibian  [0 0 0 0 1]
+
+(DEFAULT) class = mammal  [4 1 2 2 1]
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+\begin{center}
+ \Large An Ordered rule-list
+\end{center}
+\begin{verbatim}
+
+IF    milk = yes
+THEN  class = mammal  [4 0 0 0 0]
+ELSE
+IF    skin_covering = feathers
+THEN  class = bird  [0 0 0 2 0]
+ELSE
+IF    skin_covering = scales
+  AND breathing = lungs
+THEN  class = reptile  [0 0 2 0 0]
+ELSE
+IF    skin_covering = none
+THEN  class = amphibian  [0 0 0 0 1]
+ELSE
+(DEFAULT) class = fish  [0 1 0 0 0]
+\end{verbatim}
+
+\end{slide}
+
+
+\begin{slide}{}
+\begin{center}
+\Large Weaknesses of trees
+\end{center}
+
+\begin{itemize}
+\item Decision trees are usually regarded as harder to understand
+
+\item Poor handling of disjunctive concepts.
+
+\item Susceptible to noise. (though the problem can be reduced by pruning).
+
+\item Null leaves can form, which fail to classify new examples.
+\end{itemize}
+\end{slide}
+
+
+
+
+\begin{slide}{}
+\begin{center}
+ \Large Comparison of rule sets and rule lists:
+\end{center}
+
+\begin{itemize}
+ \item Rule sets are easier to understand (because each rule can be
+     considered in isolation).  
+
+ \item Rule lists avoid the problem of multiple rule firing at
+       execution time.
+\end{itemize}
+
+{\bf Efficiency of execution} 
+
+\begin{enumerate}
+ \item Decision trees
+ \item Rule lists
+ \item Rule sets
+\end{enumerate}
+\end{slide}

@@ -1,0 +1,120 @@
+
+Topics not covered:
+-- Classing
+
+********** INTRODUCTION
+
+Why write a compiler?
+	PS is hard to program.
+		postfix
+		stack based
+	Page descri lang not general purp lang
+	NeWS means lots of programming
+	Lack of programming support
+		structure, 
+		syntax check, 
+		type check 
+		few programming tools
+	Postscript as assembler.
+
+Which source language?
+	Any well known high level language
+	relativelly simple syntax.
+	lack of goto's makes BASIC hard
+	PASCAL, C
+	C is very similar
+		lack of nested lexical scope
+		syntax very close to PS
+	ANSI-C for type checking
+
+
+Why extensions to ANSIC?
+	Must please existing PS programmers
+	PS has dynamic types
+	All features must be accessible
+	Better to add simple NEW constructs than change existing ones
+
+Set out goals
+	Match Syntax/Semantcis of ANSIC close as possible -- avoid confusion
+	Generate good PS -- convince PS programmers
+	Use all of PS -- If I can't do everything then stuff it
+	Simple mapping of PS operators to C functions -- No need for documentation
+
+
+
+This paper is intresting because it dicusses a compiler which compiles
+a high level language to a stack based language.
+
+Focus will be on how a single program in one context is translated. 
+
+Other translators of intrest are: C2PS, LispScript,
+	Scheme2C, Pascal2C, Fortrans2C, CC.
+
+********** EVALUTATION
+
+How much static type checking can be done for a dynamically typed language.
+	implicit casting
+
+	new basic types: booleantype etc.
+	executable flag
+
+	no unsigned
+	integertype one class of integer
+	realtype is super type of integertype
+	booleantype implicit casting
+
+	char is integer
+	stringtype is char *
+
+	arraytype is int *
+
+	struct * == dictionaries
+	struct == stack
+
+	any type
+		explain assignment to and from
+		argument passing
+		generate run time checks
+
+	adding more ps types using typedef
+		fonttype
+	
+	rules for implicit type casting
+
+Why is type checking needed?
+
+How do we cope with the changing context.
+
+Modes of access. (local variables in local dict versus local variables on stack).
+
+The differences with translation to Assembler are:
+	-- no addressing --> no free form program flow 
+	-- large instruction set
+	-- complex instructions 
+	-- dynamic type
+
+New constructs which need to be introduced.
+
+********** IMPLEMENTATION
+
+How are C-structs mapped to dictionaries. What are the difference
+
+Data flow and variable use.
+
+
+********** EVALUTATION
+
+Efficiency, how good is the code
+	1) size of the code
+	2) execution speed of the code
+How do different optimization processes effect the efficiency of the code.
+
+Which commenly used programming contructs can NOT be created using the
+compiler and what are the alternatives.
+
+Compare PdB with c2ps and perhaps the lisp-script compiler
+
+********** APPENDIX
+examples
+
+

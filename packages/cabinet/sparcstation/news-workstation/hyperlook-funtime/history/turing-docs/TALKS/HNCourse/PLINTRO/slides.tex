@@ -1,0 +1,69 @@
+\begin{slide}{}
+{\large\bf The Prolog Interface}
+
+The Prolog Interface is based on the
+C interface, except that data structures
+can be written down directly and,
+the language is interpreted. Examples
+use the following stack:
+
+\vspace{1in}
+
+\hnspecial{524pt}{340pt}{0.8}{example.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Getting Messages}
+
+This example shows how to get messages
+from HyperNeWS to Prolog.
+
+{\small\begin{verbatim}
+go :-
+      hn_start,
+      hn_show(stack('ExampleObjects')),
+      hn_run.
+
+hn_message(stack(Stack),Message,Args) :-
+      write('Stack: '),   write(Stack),nl,
+      write('Message: '), write(Message),nl,
+      write('Args: '),    write(Args),nl,nl.
+
+hn_message(Stack:Object,Message,Args) :-
+      write('Stack: '),   write(Stack),
+      write(' Object: '), write(Object),nl,
+      write('Message: '), write(Message),nl,
+      write('Args: '),    write(Args),nl,nl.
+
+% catch anything else
+hn_message(_, _, _).
+
+\end{verbatim}}
+\end{slide}
+
+
+\begin{slide}{}
+{\large\bf Setting Values}
+
+Here are some ways to set values of Objects.
+
+{\small\begin{verbatim}
+change :-
+    hn_set_text('ExampleObjects':edittext(textbox), 
+        text([one, two,three])),
+    hn_send('ExampleObjects':slider(slider),
+        'SetValue', 
+        [10]),
+    hn_send('ExampleObjects':pulldown(menu),
+        'SetValue', 
+        [    [string('one'),
+              string('two'),
+              string(-),
+              string('three')]
+        ]),
+    hn_send('ExampleObjects':colorselect(color),
+        'SetValue', 
+        [[0,0,0,0]]).
+
+\end{verbatim}}
+\end{slide}

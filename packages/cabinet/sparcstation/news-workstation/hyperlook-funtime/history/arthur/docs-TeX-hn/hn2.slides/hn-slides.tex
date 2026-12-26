@@ -1,0 +1,211 @@
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{tree.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE graphics state}
+
+Every visible object has a graphics state. 
+Graphics states are deallocated when an object
+becomes invisible. 
+
+A graphics state is:
+\begin{itemize}
+\item canvas
+\item clipping shape
+\item coordinate matrix
+\item graphics parameters
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large graphics state implementations}
+
+A graphics state can be implemented as:
+\begin{itemize}
+\item an object of type {\tt graphicsstatetype}
+\item a transparent canvas
+\item computed when required
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{gstates.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE slave windows}
+
+Each object can have slaves. A slave can be
+anything. For example:
+\begin{itemize}
+\item Pinned menu
+\item Property window
+\item Command window
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{slave.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Owner notification}
+
+A slave is notified when the owner is:
+\begin{enumerate}
+\item destroyed
+\item opened
+\item closed
+\end{enumerate}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\LARGE Validation}
+
+When an object is moved, its parent is
+invalidated.
+
+When an object is reshaped, the object
+itself and its parent are invalidated.
+
+An object is validated when it becomes
+visible.
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Placement}
+
+Each container has a placement method.
+
+\begin{itemize}
+\item Position the members
+\item Place them left2right
+\item Place them top2bottom
+\item user defined
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{placement.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Positioning}
+
+\begin{itemize}
+\item use current position
+\item position relative to parent edges
+\item user defined
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{position.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Drawing tool}
+
+\begin{itemize}
+\item better performance
+\item less memory
+\item fewer dependencies
+\item extendable editor
+\item portable graphics
+\item drawing tool component
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Drawing data types}
+
+\begin{itemize}
+\item PostScript line drawing
+\item Image data
+\item text
+\item EPSF
+\item groups
+\end{itemize}
+
+Each drawing object can be annotated so that the
+drawingtool can load the appropriate editing
+software (if available).
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE client interface}
+
+Requirements:
+
+\begin{itemize}
+\item Every object can have a client
+\item Communication must be symetrical
+\item Message delivery must be transparent
+\item Message delivery must be efficient
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{client.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+Messages are delivered as follows:
+
+\begin{small}
+\begin{verbatim}
+dicttype interested = dict(0);
+
+void deliver_parent(name message)
+{
+    if (known(interested,message))
+	deliver_client(message);
+    else
+        @parent.deliver(message);
+}
+
+void deliver(name message)
+{
+    if (where(message))
+        deliver_self(message);
+    else
+	deliver_parent(message);
+}
+\end{verbatim}
+\end{small}
+
+\end{slide}

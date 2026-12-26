@@ -1,0 +1,187 @@
+% File:		picdef.tex
+% Author:	Tim Niblett
+% Version:	2.0beta
+% Date:		January 1991
+%
+% Functions:
+%
+% \hnspecial{width}{height}{scale}{filename}
+% 	\hnspec{width}{height}{scale}{filename}{where}
+% \hndrawscale{scale}{filename}
+% 	\hnscale{scale}{filename}{where}
+% \hndrawsize{size}{filename}
+%	\hnsize{size}{filename}{where}
+% where "where" is either \hnleft, \hncenter, or \hnright
+%
+% \hndrawscale
+% ============
+%
+% This macro draws the file <filename> centered, with a little
+% space around it, and scaled to <scale>.
+%
+% \hnscale
+% ========
+%
+% This macro is a little more general than \hndrawscale and
+% the third parameter centers, adjusts left or adjusts right
+% according to whether it is \hnleft, \hncenter or \hnright.
+%
+% \hndrawsize
+% ===========
+%
+% This draws <filename> with an X size of <size>. The
+% size is more a hint than anything else, because the
+% hypernews drawing is usually rather vague about its size.
+%
+% \hnsize
+% =======
+%
+% As \hndrawsize but with a third parameter for adjusting 
+% horizontally
+%
+% The \hndrawscale/size macros are flakey, in that they will get an
+% error if the drawing file is not in the correct format.
+% The first line of the drawing file MUST be "BeginDrawing".
+% If it isn't load the file into HyperNeWS1.4 and save it.
+%
+% Remember you can adjust vertically with \vspace* in LaTeX
+\makeatletter%
+\special{! /@scaleunit 1 def}
+
+\def\hnspecial#1#2#3#4{
+	\newdimen\hplus 
+	\hplus=#2 \advance\hplus by 0.5in
+	\hnspec{#1}{\hplus}{#3}{#4}{\hncenter}
+}
+
+%	New version of hnspecial --- old one kept for history
+
+\newcount\hnleft\hnleft=1
+\newcount\hncenter\hncenter=2
+\newcount\hnright\hnright=3
+
+\def\hnspec#1#2#3#4#5{
+	\dimen1=#1
+	\dimen2=#2
+	\dimen1=#3\dimen1
+	\dimen2=#3\dimen2
+%
+	\vbox to \dimen2{
+  		\vfill
+  		\ifcase #5\or 
+    			\dimen0=0pt
+  		\or
+    			\dimen0=\textwidth
+    			\advance\dimen0 by -\dimen1
+    			\divide\dimen0 by 2
+  		\or 
+    			\dimen0=\textwidth
+    			\advance\dimen0 by -\dimen1
+  		\else \dimen0=0pt\fi
+%	
+  		\hbox to \textwidth{
+    			\rule{\dimen0}{0pt}
+    			\special{newsfile=#4,hscale=#3,vscale=#3}\hfill
+		}
+	}
+}
+
+% Definitions for automatic centring && scaling of a drawing
+\newdimen\hn@pspoint
+\hn@pspoint=1truebp
+\newread\hn@file
+
+\def\hndrawscale#1#2{
+	\hnscale{#1}{#2}{\hncenter}
+}
+
+\def\hnscale#1#2#3{
+	\def\hn@@special##1 ##2 ##3 ##4 ##5 ##6[{
+		\hnspec{##4\hn@pspoint}{##5\hn@pspoint}{#1}{#2}{#3}
+	}
+	\openin\hn@file=#2
+	\ifeof\hn@file
+		\errmessage{I\space couldn't\space open\space #2}
+	\else
+		\read\hn@file to \myline % First line is BeginDrawing
+		\read\hn@file to \myline
+		\par\expandafter\hn@@special\myline
+	\fi
+	\closein\hn@file
+}
+
+\def\hndrawsize#1#2{
+	\vbox{%
+		\vspace*{0.25in}
+		\vbox{\hnsize{#1}{#2}{\hncenter}}
+		\vspace*{0.25in}}
+}
+
+% This is a version of Rockicki's EPSF macros for HyperNeWS
+\def\hnsize#1#2#3{%
+	\epsfxsize=#1
+	\def\hn@@special##1 ##2 ##3 ##4 ##5 ##6[{
+	      \global\def\epsfllx{##2}%
+	      \global\def\epsflly{##3}%
+	      \global\def\epsfurx{##4}%
+	      \global\def\epsfury{##5}
+	}
+	\openin\hn@file=#2
+	\ifeof\hn@file
+		\errmessage{I couldn't open #2}
+	\else
+		\read\hn@file to \myline % First line is BeginDrawing
+		\read\hn@file to \myline
+		\par\expandafter\hn@@special\myline
+	\fi
+	\closein\hn@file
+%
+%   Now we have to calculate the scale and offset values to use.
+%   First we compute the natural sizes.
+%
+   \epsfrsize=\epsfury\pspoints
+   \advance\epsfrsize by-\epsflly\pspoints
+   \epsftsize=\epsfurx\pspoints
+   \advance\epsftsize by-\epsfllx\pspoints
+%
+%   If `epsfxsize' is 0, we default to the natural size of the picture.
+%   Otherwise we scale the graph to be \epsfxsize wide.
+%
+   \ifnum\epsfxsize=0 \epsfxsize=\epsftsize \epsfysize=\epsfrsize
+%
+%   We have a sticky problem here:  TeX doesn't do floating point arithmetic!
+%   Our goal is to compute y = rx/t. The following loop does this reasonably
+%   fast, with an error of at most about 16 sp (about 1/4000 pt).
+%   
+   \else\epsftmp=\epsfrsize \divide\epsftmp\epsftsize
+     \epsfysize=\epsfxsize \multiply\epsfysize\epsftmp   
+     \multiply\epsftmp\epsftsize \advance\epsfrsize-\epsftmp
+     \epsftmp=\epsfxsize
+     \loop \advance\epsfrsize\epsfrsize \divide\epsftmp 2
+     \ifnum\epsftmp>0
+        \ifnum\epsfrsize<\epsftsize\else
+           \advance\epsfrsize-\epsftsize \advance\epsfysize\epsftmp \fi
+     \repeat     
+   \fi
+%
+%  Finally, we make the vbox and stick in a \special that dvips can parse.
+%
+   \ifepsfverbose\message{#2: width=\the\epsfxsize, height=\the\epsfysize}\fi
+   \epsftmp=10\epsfxsize \divide\epsftmp\pspoints
+	\ifcase #3\or 
+		\dimen0=0pt
+	\or
+		\dimen0=\textwidth
+		\advance\dimen0 by -\epsfxsize
+		\divide\dimen0 by 2
+	\or 
+		\dimen0=\textwidth
+		\advance\dimen0 by -\epsfxsize
+	\else \dimen0=0pt\fi
+   \vbox to\epsfysize{\vfil\hbox to\textwidth{%
+      \rule{\dimen0}{0pt}%
+      \special{newsfile=#2, llx=\epsfllx\space lly=\epsflly\space
+          urx=\epsfurx\space ury=\epsfury\space rwi=\number\epsftmp}%
+      \hfil}}%
+}
+\makeatother

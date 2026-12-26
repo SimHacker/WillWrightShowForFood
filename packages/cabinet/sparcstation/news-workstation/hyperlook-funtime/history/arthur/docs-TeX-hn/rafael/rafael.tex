@@ -1,0 +1,98 @@
+\documentstyle[12pt,palatino,a4]{article}
+\include{pssfonts}
+\begin{document}
+
+\begin{center}
+\Large {\bf Fax memo}
+\end{center}
+
+\vspace{0.5cm}
+
+{\bf Date:} 28th October 1989
+
+\vspace{.2cm}
+
+{\bf From:} Arthur van Hoff, The Turing Institute, Fax: +41-552-4245
+
+\vspace{.2cm}
+
+{\bf To:} Rafael Bracho
+
+\vspace{.2cm}
+
+{\bf Subject:} Color problem with OpenWindows version 3.0
+
+\vspace{.2cm}
+
+{\bf Pages:} 1 page following this one
+
+\vspace{1cm}
+
+
+Dear Rafael, 
+
+\vspace{0.5cm}
+
+Just before the beta release of HyperNeWS 1.5 we have hit upon a
+rather big problem with OpenWindows3.0. There seems to be a bug
+in the dynamic color lookup when you use setrgbcolor (it works
+fine under OpenWindows2.0). 
+One
+of the most frequently used colors in HyperNeWS1.5 is
+beige (\verb$1 0.87 0.75$). The problem is that it gets mapped to
+light yellow (\verb$1 1 0.75$).  Please look at the following
+session using OpenWindows version 3 with dynamic visual
+(the actual color map index may not be 12):
+
+\begin{verbatim}
+psh -i
+Welcome to X11/NeWS Version3
+ClassCanvas clear       % allocates lots of colors
+
+framebuffer /Colormap get 1 0.87 0.75 rgbcolor alloccolor 
+stack clear
+12                      % index into colormap (might not be 12)
+
+1 0.87 0.75 setrgbcolor 
+currentcolor colorrgb stack clear
+1.0 0.870588 0.74902    % CORRECT (beige)
+
+currentpixel =
+249                     % WRONG (should be 12)
+
+currentpixel setpixel	% should be a noop
+currentcolor colorrgb stack clear
+1.0 1.0 0.74902         % WRONG AGAIN
+
+12 setpixel             % might not be 12
+currentcolor colorrgb stack clear
+1.0 0.870588 0.74902    % CORRECT
+\end{verbatim}
+
+The problem seems to be that the \verb$1 0.87 0.75$ get incorrectly
+mapped to pixel 249 while the correct color is allocated in
+pixel 12. The first time it actually tells you that the
+currentcolor is \verb$1 0.87 0.75$ but the currentpixel is
+\verb$249$ which is wrong. After executing \verb$currentpixel setpixel$
+it finally reveals the true color, which is light yellow.
+
+The effect of all this is quite extreem. HyperNeWS1.5 looks awful under
+OpenWindows3.0 in dynamic visual. I feel that we need to solve this problem
+before we can issue our beta release. I am leaving today for a weeks skiing
+holiday so the release has to wait at least a week. 
+
+Is this a known bug? Can you please let me know whether this is something
+we are going to have to live with in future releases.
+
+\vspace{1cm}
+
+Thanks at lot.
+
+\vspace{1cm}
+
+Arthur van Hoff
+
+The Turing Institute
+
+\end{document}
+

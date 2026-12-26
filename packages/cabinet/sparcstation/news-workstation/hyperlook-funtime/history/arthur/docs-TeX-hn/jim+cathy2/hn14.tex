@@ -1,0 +1,305 @@
+\documentstyle[palatino,a4]{article}
+\input{comments}
+\havecomments
+\input{picdef}
+\input{jbr}
+\hyphenation{post-script hyper-news open-win-dows}
+
+\title{Supporting GUI Diversity with HyperNeWS}
+
+\author{Jim Rudolf \\
+Cathy Waite \\
+\\
+The Turing Institute \\
+36 North Hanover Street \\
+Glasgow  G1 2AD, United Kingdom \\
+e-mail: \{rudolf,cathy\}@turing.ac.uk}
+
+\begin{document}
+
+% Use for double-spacing
+%\baselineskip = 20pt
+
+\bibliographystyle{unsrt}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\comment{
+You should have an abstract and keywords
+}
+\section*{Introduction}
+
+\comment{
+I don't like the intro.  It is unfocused.  It should leave the
+reader with some claims about the system and be pithier. You
+don't claim the properties you mention for interfaces for HyperNeWS.
+I'd try and say what sort of needs HN meets.  I don't think
+anyone has developed a better interface using HN than Excel on
+the Mac (for example).
+}
+As computers become more prevalent, users are becoming more
+knowledgeable about them and their use.  With this knowledge comes
+a more demanding appreciation of what is possible and what is
+desirable.  This is especially true of user interfaces.  Increasingly,
+people are using computers equipped with a high-resolution graphical
+display and input devices,
+and they expect the system software to have Graphical User Interfaces (GUIs)
+that exploit these facilities.
+Environments which allow such interfaces to be easily designed and
+implemented are becoming widespread, with the result that new applications
+typically do have a graphical interface.  However, there are many
+existing, useful
+applications which still have command line interfaces,
+perhaps because the technology for graphical interfaces was not
+available at the time the application was developed.  Since the interface
+is the only point of contact a user will have with the application,
+those applications with out-of-date interfaces will be passed over for
+newer systems with modern interfaces, regardless of the
+relative merits of the underlying software.  
+\comment{
+Perhaps you should focus this by saying that HN is powerful
+enough to add interfaces to existing command-line applications.
+}
+\change{
+While a poorly designed application probably cannot be saved by a
+well-designed interface, the converse is possible.  
+}\comment{
+Its not the converse.  Just say that it is possible for a
+good application to be ruined by a bad interface.
+}
+A well-designed
+application, which supplies all the functionality required by the user,
+can appear to be awkward and ill-defined if it has a poorly designed,
+hostile interface.
+
+The use of graphics and modern interaction techniques does not, however,
+guarantee a high
+quality user interface;
+having the correct components is not sufficient.
+To be successful, an interface should have
+characteristics of \u{{\em fluidity} of movement; }
+\comment{What is this fluidity of movement?}
+it should have a {\em natural}
+feel and should not spring surprises on the user.
+\change{
+Consider, as an analogy, the windshield of a car:
+If the 
+windshield is working properly (i.e. it is clear) its most important 
+characteristic
+is that the driver is unaware of it.  However, as soon as the driver is
+forced to be aware of the windshield, it may be dirty or cracked for
+example, then it becomes more dangerous than useful.
+The fact that the windshield 
+is present does not automatically imply it will be beneficial. 
+This analogy can be directly applied to user interfaces. A good user
+interface should not impinge on the user's thoughts; the user should only
+have to worry about carrying out the task at hand.  The interface should
+not act like some intermediate agent the user must pacify and appease
+before being allowed to communicate with the application.  It should be
+{\em transparent} to the user.
+}\comment{
+I don't really agree with the analogy.  There is no obvious natural
+representation of an application, an interface provides an
+interpretation.
+}
+
+These attributes (fluidity, naturalness, and transparency) are
+concerned with the {\em look and feel} of an interface, and may be assessed 
+only by subjective evaluation.  The design of an interface is a creative, 
+empirical process and there is not yet enough known about this process to 
+be able to confidently state {\em a priori} requirements.  There are many 
+guidelines for user interface design
+(e.g. Smith and Mosier \cite{smith:guide}),
+but following these
+guidelines is not enough.
+
+An analogy can be made with an artist painting a
+picture.  The basic techniques for painting have for
+hundreds of years been passed on from master to student.  However, only if 
+the student has creative talent will it be possible for him to create a 
+masterpiece.
+Furthermore, it is not until the work is complete that it can be decided
+whether or not the work is a masterpiece.  It is impossible to state in 
+advance that ``this piece of work will be a masterpiece'' (that is,
+not without a large element of optimism and wishful thinking).
+
+Good interfaces have the same \u{vague} qualities as works of art. To 
+create an effective user interface it is necessary to be able to iterate 
+towards the final design using a design cycle driven by empirical evaluation.
+It should therefore be possible to prototype the interface separately  from the
+application, perhaps using stubs to simulate the application.  When the
+design is complete it should be possible to link the interface easily to the
+application, and just as important, be able to separate the two again so work
+can continue on each independently.
+\comment{
+If you're arguing that it heps to be able to design interactively
+you could be more direct.  The problem is that all the evidence
+shows that many great artists just got with it and did the painting.
+
+From here on in the intro is much more punchy.
+}
+Systems which support the development and execution of user interfaces are
+often called User Interface Management Systems (UIMS).  The term UIMS can be
+used to describe a range of functionality, from only the run-time support
+of an interface, to the support for the specification, design,
+implementation, execution and evaluation of the interface.  Hix \cite{hix:uims}
+classifies UIMS in terms of generations depending on the aspects of the
+development cycle they support.  
+
+This paper will discuss \hn, an environment which supports the
+rapid prototyping of high quality graphical interfaces.  
+\hn\ can be seen as a third generation UIMS, in that it supports design 
+activities of interface development, as well as run-time support.  In 
+addition it can be used to generate GUIs which make use of 
+windows, mice, and graphics, and employs
+direct manipulation \cite{norman:user}
+in the specification of the interface.
+While a surprising number of interfaces can be designed and
+implemented with little or no programming,
+more elaborate interfaces can be created by using
+a mixture of direct manipulation and programming.
+
+\hn\ was influenced by HyperCard%
+\footnote{HyperCard is a trademark of Apple Computer, Inc.}
+from Apple Computer.
+\comment{
+Could you say that the model is the same as HC, but that
+it is intended to interface Unix applications, and to be
+more flexible in terms of presentation and object types?
+I'd like to see a somewhat stronger contrast with HC.
+}
+The approach adopted, of structuring applications in terms of stacks and cards,
+helped to create an environment with an easier learning curve
+than existed in previous software.
+The \hn\ system is built on top of the NeWS%
+\footnote{NeWS is a registered trademark of Sun Microsystems, Inc.}
+windowing system from Sun Microsystems.
+NeWS is a network-based windowing system based on the
+\ps%
+\footnote{\ps\ is a trademark of Adobe Systems, Inc.}
+page description language,
+from which it inherits the powerful graphics model, facilitating extensive 
+graphics at the interface.
+\hn\ also incorporates a flexible interface--application linkage model.
+It is possible to use \hn\ to implement both the interface and the
+application.  At the other extreme, \hn\ can be used to define a
+new interface for an existing \unix\ application. Thus, using the same
+environment, it is possible to generate interfaces for new applications,
+giving them a chance in the current competitive market, and for old
+applications, affording them a new lease on life by making them
+attractive to the new breed of discerning user.  
+
+This paper will discuss how \hn\ is used to rapidly construct GUIs, using
+a mixture of direct manipulation and (if required) programming techniques.
+This is followed by a discussion of how the resulting interfaces can be 
+linked to a variety of applications, with examples given to illustrate the 
+range of application linkages possible.
+
+% "Designing the Interface"
+\input{int.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% "Defining the Application"
+\input{app.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Conclusion}
+
+\change{
+\hn\ in its current form is the result of three years of development and
+refinement at the Turing Institute.
+It is being widely used both within the Institute and externally as well.
+\hn 1.4 is available (at no cost) via anonymous FTP for academic and research
+purposes.  Contact the authors for details.
+}\comment{
+Put at the end (w/out 1st sentence) and re-iterate that it runs
+only under X/NeWS.  Otherwise everyone will ask for it for X
+}
+
+The \hn\ system has accomplished the primary goal of its development,
+which was to take some of the effort out of creating user interfaces.
+As GUI designers increasingly have backgrounds in graphic design or
+cognitive psychology instead of programming experience,
+a powerful UIMS is one in which a large part of interface
+development can be built without writing programs.
+\hn\ uses the copy and paste technique to provide an intuitive way
+to construct a user interface.
+This technique offers the flexibility to model a new interface after an
+existing one, or to customize objects to create a new look and behavior.
+
+Using the different direct manipulation levels a variety of
+specialized objects and interfaces can be produced without
+resorting to conventional programming.
+More complex interfaces can be developed with the scripting language
+by further modifying the appearance and behavior of objects.
+Scripts can also be used to extend the system by
+creating new object attributes that can be manipulated by graphic
+designers using direct manipulation.
+
+In addition to the ease with which graphical interfaces can be generated
+using \hn, the flexible application linkage model seems to have been
+\u{influential in its popularity. }\comment{
+What does this mean?
+}%
+Not only is it possible to generate and
+experiment with different interfaces to new applications, but within the
+same environment it is also possible to generate GUIs for
+existing applications.  
+\comment{Here, and in the Application section you should 
+explain why this can't be done with other UIMS or toolkits
+so easily.
+}
+Thus,
+applications need not be discarded if they do not have fashionable
+interfaces.  Through use of environments like \hn, it is possible to
+add contemporary interfaces to existing applications.  It is therefore
+possible to take advantage of the growing knowledge of user interface
+design and the requirements of end users, and in the process
+produce a system that they will find easier to use,
+and more relevant to their task regardless of the fact that
+the underlying application has not changed.
+
+Looking to the future, \hn\ should still be useful
+when continuing research and development provide
+innovative new forms of interaction.  As long as systems like \hn\ are
+updated accordingly, it should always be possible to re-fit
+applications with interfaces which take advantage of emerging trends.
+\comment{
+Some discussion of the relation with Open Look and Motif
+might be appropriate --- what would be invlolved in making
+HN OL compliant for example.
+
+There should probably be a section comparing HN with other
+UIMS and toolkits so that readers can judge where HN stands.
+The only mention is of HyperCard.
+}
+\comment{
+It seems to me that the top level points you have
+made include:
+\begin{itemize}
+\item
+HyperNeWS can provide quick prototyping w/o programming
+\item
+It is easy to change the look of an interface.
+\item
+It can be used to create applications (as well as prototype)
+\item
+The application model is flexible
+\end{itemize}
+so really you should mention these in the introduction.
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Acknowledgements}
+
+The principle architects of \hn 1.4 and its earlier versions were
+Arthur van Hoff and Tim Niblett.  \hn\ was implemented by
+Arthur van Hoff.
+
+\bibliography{hn14}
+
+\end{document}

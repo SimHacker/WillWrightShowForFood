@@ -1,0 +1,27 @@
+BeginDrawing
+MX 0 0 238.399 252.0 false BL false WH 1 DR [
+MX 96.0 92.0 112.0 -40.0 true BL true WH 1 OV
+MX 100.0 190.4001 27.2297 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(map) ] TE
+MX 184.0 90.4001 42.7976 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(unmap) ] TE
+MX 8.0 70.4001 88.7033 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(reshape,move) ] TE
+MX 136.0 62.4001 38.8914 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(visible) ] TE
+MX 64.0 150.4001 58.7989 21.5999 true BL false WH 1 /Courier-Bold /Left [ 
+(/gstart) ] TE
+MX 188.0 150.4001 50.399 21.5999 true BL false WH 1 /Courier-Bold /Left [ 
+(/gstop) ] TE
+MX 0.0 22.4001 58.7988 21.5999 true BL false WH 1 /Courier-Bold /Left [ (/greset)
+] TE
+MX 128.0 216.0 0.0 -124.0 true BL true WH 1 2 LI
+MX 180.0 92.0 0.0 124.0 true BL true WH 1 2 LI
+MX 96.0 72.0 -36.0 -36.0 true 0 0 0 1 false WH 1 0 AR
+MX 104.0 0.0 48.0 52.0 true 0 0 0 1 false WH 1 2 AR
+MX 104.0 0.0 -44.0 36.0 true 0 0 0 1 false WH 1 0 AR
+MX 96.0 252.0 112.0 -40.0 true BL true WH 1 OV
+MX 128.0 222.4001 49.7831 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(invisible) ] TE
+] ME
+EndDrawing

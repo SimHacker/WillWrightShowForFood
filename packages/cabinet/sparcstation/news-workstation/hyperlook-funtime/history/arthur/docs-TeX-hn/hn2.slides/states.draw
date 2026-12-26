@@ -1,0 +1,48 @@
+BeginDrawing
+MX 0 0 376.0 356.0 false BL false WH 1 DR [
+MX 240.0 180.0 64.0 64.0 true BL true WH 1 0 AR
+MX 240.0 20.0 64.0 56.0 true BL true WH 1 0 AR
+MX 128.0 40.0 112.0 -40.0 true BL true WH 1 OV
+MX 72.0 298.4001 38.9059 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(create) ] TE
+MX 92.0 334.4001 26.4598 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(load) ] TE
+MX 212.0 334.4001 34.244 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(paste) ] TE
+MX 252.0 2.4001 29.5679 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(copy) ] TE
+MX 132.0 138.4001 27.2297 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(map) ] TE
+MX 216.0 38.4001 42.7976 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(unmap) ] TE
+MX 248.0 162.4001 29.5679 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(copy) ] TE
+MX 168.0 10.4001 38.8914 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(visible) ] TE
+MX 8.0 252.8 66.0233 19.2 true BL false WH 1 /Helvetica /Left [ (twilight zone) ]
+TE
+MX 128.0 200.0 112.0 -40.0 true BL true WH 1 OV
+MX 244.0 356.0 112.0 -40.0 true BL true WH 1 OV
+MX 160.0 170.4001 49.7831 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(invisible) ] TE
+MX 272.0 326.4001 56.7975 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(clipboard) ] TE
+MX 96.0 98.4001 58.7989 21.5999 true BL false WH 1 /Courier-Bold /Left [ 
+(/OnOpen) ] TE
+MX 124.0 214.4001 58.7989 21.5999 true BL false WH 1 /Courier-Bold /Left [ 
+(/OnInit) ] TE
+MX 220.0 98.4001 67.1987 21.5999 true BL false WH 1 /Courier-Bold /Left [ 
+(/OnClose) ] TE
+MX 184.0 204.0 0.0 52.0 true BL true WH 1 1 LI
+MX 112.0 308.0 72.0 -60.0 true BL true WH 1 0 AR
+MX 124.0 344.0 60.0 -92.0 true BL true WH 1 0 AR
+MX 244.0 336.0 -60.0 -88.0 true BL true WH 1 0 AR
+MX 304.0 244.0 0.0 72.0 true BL true WH 1 2 LI
+MX 160.0 164.0 0.0 -124.0 true BL true WH 1 2 LI
+MX 212.0 40.0 0.0 124.0 true BL true WH 1 2 LI
+MX 304.0 76.0 0.0 164.0 true BL true WH 1 0 LI
+MX 0.0 244.0 168.0 0.0 true BL true WH 1 0 LI
+MX 200.0 244.0 88.0 0.0 true BL true WH 1 0 LI
+MX 316.0 244.0 60.0 0.0 true BL true WH 1 0 LI
+] ME
+EndDrawing

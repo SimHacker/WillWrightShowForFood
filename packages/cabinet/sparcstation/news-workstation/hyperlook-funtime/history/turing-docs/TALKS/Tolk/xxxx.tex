@@ -1,0 +1,190 @@
+\begin{slide}{}
+\begin{center}
+\LARGE\bf Programming with SGML
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Structured information}
+
+\sbox{{\em Structure can encode knowledge}}
+\begin{itemize}
+\item
+Structure and content can be separated.
+\item
+Structure can be processed by computer, {\bf IF}
+it is consistent.
+\item
+It is impossible to specify a single standard structure
+or set of structures.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf What is SGML?}
+
+An international standard (ISO 8879) for document interchange. 
+An SGML document consists of text marked up with tags that describe its
+logical content.
+\begin{itemize}
+\item
+Markup is logical, and has no procedural content.
+\item
+A Document Type Definition (DTD) specifies a precise grammar for
+documents.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf An example of SGML}
+
+\begin{verbatim}
+<ARTICLE><HEAD>
+<TITLE>Document Preparation Facilities at 
+the Turing Institute</TITLE>
+<AUTHOR>Danny Pearce</AUTHOR>
+<DATE>21st December 1989</DATE>
+</HEAD>
+<BODY>
+<SECTION ID="sec:intro">
+<TI>Introduction</TI>
+<P>This is the manual for Tolk.
+Tolk is a program
+which translates documents 
+marked up in SGML into 
+other formats such as %TeX;, Guide,
+HyperCard, Nroff etc.
+....</P> ...
+</BODY></ARTICLE>
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf A Document Type Definition}
+
+\mbox{DTDs define allowable sequences of markup.}
+\begin{verbatim}
+<!-- toplevel definition -->
+<!ELEMENT     article   (head,body) > 
+<!ELEMENT     head      (title,author+,
+                         date, abstract?) > 
+<!ELEMENT     body      (section+)        > 
+...
+\end{verbatim}
+A number of public DTDs exist.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Advantages of using SGML}
+
+\begin{itemize}
+\item
+Clear separation of structure, layout and content.
+\item
+Guaranteed structure and presentation, even 
+with multiple authors.
+\item
+Multiple outputs from one source document.
+\item
+SGML documents can be transmitted over
+E-mail networks.
+\end{itemize}
+\end{slide}
+
+
+\begin{slide}{}
+{\large\bf SGML at the Turing Institute}
+
+\begin{itemize}
+\item
+A fully featured SGML parser.
+\item
+A back-end {\em Tolk} to convert from SGML to other formats.
+\item
+A WYSIWYG editor; {\em WiT}.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Tolk (2.2)}
+
+\begin{itemize}
+\item
+SGML and WiT translator.
+\item
+Based on a conforming and fully featured SGML parser.
+\item
+Simple pattern-based (interpreted) translation rules.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Translation Rules}
+
+There are four types of rules which can be specified:
+\begin{enumerate}
+\item {\bf Special character rules}. 
+\item {\bf Tag replacement rules}.
+\item {\bf Tag execution rules}.
+\item {\bf Special functions}
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf String manipulation functions}
+
+The language provides a number of string manipulation functions, including:
+\begin{itemize}
+\item Cross reference file handling.
+\item Formatting of text strings.
+\item String buffer handling.
+\item Tag manipulation.
+\item Program statistics.
+\item User-defined functions.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf WiT (0.1)}
+
+\begin{itemize}
+\item
+A structured editor running under HyperNeWS.
+\item
+WYSIWYG features. Supports plain text editing.
+\item
+Simple file format.
+\item
+Supports basic hypertext facilities.
+\item
+I/O to and from SGML.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Applications}
+
+\begin{itemize}
+\item
+Report generator/editor for Prospect appraisal system.
+\item
+Front end to qualitative model for fault diagnosis.
+\item
+On-line and hard-copy documentation for network
+support.
+\item
+Documentation for Epans (ONR).
+\item
+HyperNeWS manuals.
+\end{itemize}
+
+\end{slide}

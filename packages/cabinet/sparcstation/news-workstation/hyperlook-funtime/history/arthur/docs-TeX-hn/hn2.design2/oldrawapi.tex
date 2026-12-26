@@ -1,0 +1,355 @@
+\cchapter{A provisional API for OPEN LOOK drawing \label{chap:oldrawapi}}
+
+\begin{manpage}
+
+\subtitle{Introduction}
+The individual UI components of \OL{}
+are specified very precisely and give \OL{} its distinctive
+look.
+Our aim is to share the drawing routines between both \TNT{} and \HN{} and
+to eliminate the direct use of the OLGlyph font outside of this well defined
+set of routines.
+This will provide a secure basis for drawing UI objects independent
+of any changes to the OLGlyph font.
+The fact that these routines are pure \PS{},
+independent of any \NEWS{}-specific constructs except for the
+OLGlyph fonts means that they can be used for \PS{} capture
+and printing on hard copy.
+
+\subtitle{Black and White and Scaling}
+
+The current version only supports drawing
+on color framebuffers using the 12 point OLGlyph font.
+This is a deficiency which should be addressed in future.
+In particular issues of scaling are important to mean
+Level 2 compliance.
+
+\subtitle{Drawing interface}
+
+A drawing routine may change the \var{currentpoint}, \var{currentcolor}
+and the \var{currentpath}. 
+No assumptions can be made as to how any routine affects
+these aspects of the graphics state. 
+All other aspects of the graphics state
+are unaffected. 
+The drawing routines are not guaranteed to work in a
+scaled or rotated coordinate system. 
+No drawing routine returns a value.
+
+\subtitle{Global variables}
+
+A drawing routine may require that the following variables 
+of type \var{colortype} are defined
+globally: \var{/BG0, /BG, /BG2, /BG3, /FG}.
+
+\subtitle{Button Cacheing}
+
+The routines to draw buttons are more memory efficient than the current \TNT{}
+routines. 
+The strings needed to draw buttons are cached. \TNT{} also remembers
+the strings but it keeps a copy of the strings in every button instance.
+In this implementation the strings can be shared by many buttons of the same
+size.
+
+\subtitle{Loading}
+
+Currently the file \verb$OL.ps$ when loaded by \PS{} will leave a
+dictionary on the stack containing the constants and
+routines described below. 
+
+
+\subtitle{The OpenLook Drawing routines}
+
+\subsubtitle{constants}
+
+\begin{description}
+\item [\em OLButH]		
+-- The height of an abbreviated button
+\item [\em OLButW]
+-- The width of an abbreviated button
+\item [\em OLButtonH]
+-- The height of a button
+\item [\em OLButtonCapW]	
+-- The width of a left button caption
+\item [\em OLButtonCapW2]
+-- The width of a left button caption and a right button caption
+\item [\em OLMenuButtonCapW2]
+-- The width of a left button caption and a right menu button caption
+\item [\em OLCheckBoxH]
+-- The height of a check box (including the check mark)
+\item [\em OLCheckBoxW]
+-- The width of a check box (including the check mark)
+\item [\em OLSettingH]
+-- The height of a setting button
+\item [\em OLScrollButW]
+-- The width of a scroll button
+\item [\em OLScrollButH]
+-- The height of a scroll button
+\item [\em OLScrollW]
+-- The width of a vertical scrollbar
+\item [\em OLAnchorH]
+-- The height of an anchor of a vertical scrollbar
+\item [\em OLElevH]
+-- The height of an abbreviated elevator of a vertical scrollbar
+\item [\em OLElevatorH]
+-- The height of an elevator of a vertical scrollbar
+\item [\em OLCableGap]
+-- The size of the gap between an anchor and the cable
+\item [\em OLCableW]
+-- The width of a cable of a vertical scrollbar
+\item [\em OLCableOff]
+-- The offset of an elevator cable from the left of a vertical scrollbar
+\end{description}
+
+
+\subsubtitle{Normal drawing}
+
+\ps{/OLRect}{down? x y w h}{}
+Draw a solid rectangle just inside the specified coordinates.
+
+\ps{/OLBox}{ down? x y w h }{}
+Draw a hollow rectangle just inside the specified coordinates.
+Should always be drawn down.
+
+\ps{/OLHLine}{ down? x y len }{}
+Draw a horizontal line just above and below the specified coordinates.
+Should always be drawn up.
+
+\ps{/OLVLine}{ down? x y len }{}
+Draw a horizontal line just left and right of the specified coordinates.
+Should always be drawn up.
+
+
+\subsubtitle{Buttons}
+
+The buttons are drawn NorthEast of 0,0.
+
+\ps*{/OLBut}{ down? }{}
+An abbreviated button.
+
+\ps{/OLMenuBut}{ menudown? down? }{}
+An abbreviated button with a down arrow if menudown is true or a
+right arrow if menudown is false.
+
+\ps{/OLCheckBox}{ check? down? }{}
+The check mark is drawn if \var{check?} is true and \var{down?} is false. 
+Note that the check mark may fall outside the abbreviated button.
+
+\ps{/OLButton}{ down? width }{}
+Draw a button of the specified width. The width include the roundings.
+
+\ps{/OLMenuButton}{ menudown? down? width }{}
+Draw a menubutton button with a down arrow if \var{menudown?} is true or a
+left arrow otherwise.
+
+\ps{/OLButtonDefault}{ width }{}
+Draw the default ring for a button of the specified width.
+
+\ps{/OLSetting}{ down? width }{}
+Draw a setting (a square button).
+
+\ps{/OLSettingDefault}{ width }{}
+Draw the default ring for a setting of the specified width.
+
+\ps*{/OLScrollButUp}{ down? x y }{}
+\ps*{/OLScrollButRight}{ down? x y }{}
+\ps*{/OLScrollButLeft}{ down? x y }{}
+\ps{/OLScrollButDown}{ down? x y }{}
+Scroll buttons.
+
+\subsubtitle{Scrollbars}
+
+Scrollbar elements are drawn NorthEast of the \var{currentpoint}
+when the scrollbar is vertical, 
+they are drawn NorthWest of the \var{currentpoint}
+when the scrollbar is horizontal. This is done to make the
+drawing of horizontal and vertical scrollbars easier.
+
+\ps{/OLElevator}{ upactive? downactive? abbreviated? vertical? }{}
+Draw an elevator. 
+The up and down buttons are drawn inactive when upactive and downactive
+are false. The Elevator is drawn abbreviated if \var{abbreviated} is true.
+
+\ps{/OLElevatorHilite}{ state abbreviated? vertical? }{}
+Hilite a component of the elevator. The state can be \var{/ElevatorDown}
+\var{/ElevatorUp}, \var{/ElevatorDrag} or \var{null}.
+
+\ps{/OLAnchor}{ down? vertical? }{}
+Draw a scrollbar anchor.
+
+\ps{/OLElevatorWhere}{ x y abbreviated? vertical?}{state}
+Check where the \var{x,y} location lies in the elevator (at the current point).
+The result can be \var{/PageUp}, \var{/ElevatorUp}, 
+\var{/ElevatorDrag}, \var{/ElevatorDown},
+\var{/PageDown} or \var{null}.
+
+
+\subsubtitle{Stipple}
+
+
+\ps{/OLStipple}{}{}
+Stipples the \var{currentpath} with the \var{currentcolor}. 
+Used to deactivate text,
+scrollbars and buttons etc.
+
+
+\subsubtitle{Text}
+
+\ps{/OLCaret}{ active? }{}
+The caret is drawn at the \var{currentpoint} (on the base line of the text).
+
+\ps{/OLMoreArrow}{ }{}
+Drawn at the currentpoint as if it is a character.
+
+\ps{/OLShow}{ displayitem x y w h }{}
+Draw a display item left adjusted in a rectangle and draw an \var{OLMoreArrow}
+at the right hand side if needed. See also page~\pageref{zz}.
+
+
+\subsubtitle{Pins}
+
+
+\ps*{/OLPin}{ pinned? x y }{}
+Draw a push pin NorthEast of the specified coordinates. 
+
+\subsubtitle{Reshape corners}
+
+Draw a reshape corner. Note that the reshape corners are drawn so that
+if the specified coordinates represent the corner coordinates of a
+rectangle they would fall inside the rectangle.
+
+\ps{/OLReshapeNE}{ down? x y }{}
+Drawn SW of the specified coordinates.
+
+\ps{/OLReshapeNW}{ down? x y }{}
+Drawn SE of the specified coordinates.
+
+\ps{/OLReshapeSW}{ down? x y }{}
+Drawn NE of the specified coordinates.
+
+\ps{/OLReshapeSE}{ down? x y }{}
+Drawn NW of the specified coordinates.
+
+\subtitle {Display items}
+
+A display item is a string or graphics item. See the \TNT{} manual
+for a description of the internal structure of displayitems.
+The display item routines are provided in the file \verb$DI.ps$ similar
+to the \verb$OL.ps$ file described above.
+None of the routines described here will affect graphics state.
+
+\ps{/DIPaint}{ displayitem }{}
+Paint a dispay item north east of the currenpoint 
+using the currenfont and currentcolor.
+
+\ps{/DIPaintCentered}{ displayitem x y w h}{}
+Paint a dispay item centered in the indicated rectangle
+using the currenfont and currentcolor.
+
+\ps{/DIPaintLeft}{ displayitem x y w h }{}
+Paint a dispay item centered in the indicated rectangle
+using the currenfont and currentcolor.
+
+\ps{/DIPaintRight}{ displayitem x y w h }{}
+Paint a dispay item right adjusted in the indicated rectangle
+using the currenfont and currentcolor.
+
+\ps{/DISize}{ displayitem }{width height}
+Return the width and height of a displayitem.
+
+\ps{/DIString}{ displayitem }{string|null}
+Return the string of the displayitem. If the displayitem contains no
+string return null.
+
+\subtitle {OLGlyph Font problems}
+
+We have used the API described above successfully,
+but there are several problems with \OL{} drawing
+which should be addressed.
+
+\begin{enumerate}
+\item
+The OLGlyph font is not scalable to any size.
+
+\item
+The OLGlyph font cannot (easily) be printed.
+
+\item
+The sizes specified in the \OL{} specification do not apply to
+   the OLGlyph font. 
+   For example the 10pt 12pt pushpins
+   are the same size in the OLGlyph font. 
+   In the spec there is a 20\% difference.
+
+\item
+There are some differences between the different point sizes. For example
+   the SW reshape corner at 14 point has got a slightly different edge than
+   any of the other reshape corners at the same or other point sizes.
+
+\item
+An OLGlyph character which is drawn at a position which does not
+   exactly match device coordinates may vary in width and height.
+
+\item
+The dimensions, descent and ascent of characters should be chosen sensibly.
+   For example. The window menu button box is painted by drawing
+   3 glyph characters at the same position. The down arrow button has to be
+   drawn at a different position some 4 pixels to the right and down. Why
+   are the glyph characters for the down arrow button not designed so that
+   no offset is needed?
+   One of the problems is that a moveto is scalable while
+   the font isn't. This causes the down arrow to move outside the closebox
+   as the scaling changes.
+
+\item
+It is possible for bitmapped fonts to have 0 sized characters so that
+   a whole string of characters can be drawn at the same position without
+   doing movetos. This would greatly simplify the drawing routines.
+
+\item
+There are no characters in the glyph font to draw the vertical slider
+  and gauge bars. 
+  The characters to draw the horizontal bars are there although
+  they are not used in TNT.
+
+\item
+There are no characters to draw the elevator cable (horizontal or vertical).
+
+\item
+There is not a  `more arrow' character (see page 428 of the OL GUI spec).
+
+\item
+There is no character to draw the \ldots's in abbreviated buttons.
+
+\item
+There is no character to draw the .'s in hierarchical scrolling lists.
+
+\item
+There is no way to draw the help magnifying glass (and its contents).
+
+\item
+The Stipple character should be part of the font.
+
+\item
+The Busy pattern for buttons should be a set of characters.
+
+\item
+There is no character to fill the elevator or the abbreviated elevator.
+
+\item
+Some characters to erase objects would be very handy. These would be
+the completely filled outlines of objects.
+
+\item
+Characters to draw inactive scroll buttons in the scrolbar elevatora are missing.
+Using the stipple approach is too expensive.
+
+\item
+It would be better if the 2D and 3D characters are in different fonts.
+
+\item
+It would be nice if characters were to draw NorthEast of the currentpoint.
+\end{enumerate}
+\end{manpage}
+
+

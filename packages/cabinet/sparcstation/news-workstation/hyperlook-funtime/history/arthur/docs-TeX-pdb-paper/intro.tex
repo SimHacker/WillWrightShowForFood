@@ -1,0 +1,66 @@
+\section{Introduction}
+
+\PS{} is hard to program. Its postfix notation was designed to please
+input scanner and not the programmer. 
+Only few languages (such as \FORTH{}) support this notation and it is therefore
+unfamiliar for most programmers.
+A second drawback of \PS{} is its stack based model.
+Most programming errors are result of inaccurate stack balancing,
+either too many objects are left on the stack or too many are taken off.
+This type of programming error is particulary nasty because it often does 
+not immediatly cause an error and the cause can therefore be hard to locate.
+
+\PS{} is designed as a page description language. 
+It has the features of a general purpose programming language 
+in order to describe complex graphics.
+Since the introduction of systems such as \NEWS{} and \HN{} however,
+it is being used as an implementation language for interactive graphics 
+software by many programmers. 
+
+\PS{} lacks most of the features which would make it successful
+as a programming language for complex systems.
+It has very little structure, it has no syntax checking, no compile type
+type checking and there are very few programming tools.
+\PS{} was intended to be generated, not as a language to program in. 
+\PDB{} is a compiler which compiles a high-level language into
+\PS{} code. 
+
+Most high level programming languages such as \C{}, \PASCAL{} and \FORTRAN{}
+could be used as the source language for \PDB{}. 
+Some languages are better suited than others.
+\BASIC{} for example is not very well suited
+because of its use of the \verb$goto$ statement which is
+alien to \PS{} language.
+This makes it a bad choice as a source language since
+the generated \PS{} code would have to be very complex in order to
+represent the same control flow as the \BASIC{} program.
+The \PS{} programming constructs such as the
+\verb$ifelse$ and \verb$loop$ operators make languages like
+\PASCAL{} and \C{} a more natural choice.
+Specially \C{} is suitable because it has like \PS{} a very simple lexical scope.
+It is therefore that \ANSIC{} was chosen as the source language for \PDB{}.
+Not only are its syntax and semantics easilly mapped to \PS{} but it
+also provides type checking which will be needed.
+
+Some extensions to \ANSIC{} will be needed since, in order to please
+\PS{} programmers, all \PS{}'s features must be supported.
+\PS{} has dynamic types which means that extentions are needed to
+the type checking mechanisms of \ANSIC{}.
+It is better to add new features to a language than to change 
+the syntax or semantics of existing ones since this would only confuse the
+programmer.
+
+\begin{enumerate}
+\item 
+{\em The syntax and semantics must be as close the \ANSIC{} as possible.}
+Otherwise existing programmers would be confused. 
+It also means that very little language documentation will be needed.
+\item
+{\em The generated \PS{} code must be very good.}
+If the quality of the generated code is not good enough there will be
+no \PS{} programmer which will use \PDB{}.
+\item
+{\em All the features of \PS{} must be accessible.}
+Even if it means that the syntax of \ANSIC{} needs to be extended.
+\end{enumerate}
+

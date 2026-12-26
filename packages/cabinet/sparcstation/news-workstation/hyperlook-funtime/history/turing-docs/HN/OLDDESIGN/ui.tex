@@ -1,0 +1,528 @@
+\cchapter{The User Interface}
+\label{chap:ui}
+
+The user interface will not be part of the kernel in \HN{} 2.0. The only
+structuring that will be provided by the kernel will be arbitrarily nested
+groups, and windows.  This is very general and very powerful.  However, there
+will be a level above the kernel which provides an example user interface
+that can be used to produce applications compliant with the \OL{} GUI, but
+which also supports a variation of the \HN{} stack/card model.
+
+One other goal of the new interface structure is to provide a layered 
+interface so that it can be learned and used in stages.  Each layer will
+be progressively more powerful and general, but will be correspondingly more
+complex, requiring more programming and a deeper knowledge of the 
+system.  
+This follows the principle of making the simple things easy,
+and the complex ones possible.
+
+\begin{enumerate}
+\item
+Direct manipulation
+\item
+Copying of standard behaviours.
+\item
+Message passing to define interaction between objects.
+\item
+Use of the client interface to write
+applications.
+\item
+Creating new object types by modifying the behaviour
+of existing objects.
+\end{enumerate}
+
+\section{Basic user interface objects}
+The user interface structure is built on basic objects provided by the kernel.
+These objects are described below (see also \ref{fig:groupclass}).
+\begin{description}
+\item [Containers]
+are objects that can contain other objects.  
+They 
+are used to structure the interface, by grouping objects together to
+form composite objects, or to provide a looser association between
+objects. As containers can contain other objects, including other
+containers, a container hierarchy is formed.  Every container hierarchy
+is singly rooted
+with controls and empty groups as the leaves.  
+See Chapter~\ref{sec:hier} for a discussion.
+The objects contained within a container 
+are the {\em members} of that container.
+Containers are an abstract class of object. 
+In general concrete 
+container classes will be used. 
+Predefined containers are discussed below.
+
+
+\item [Windows]
+are top level containers. Windows are the level at which objects are saved and loaded
+in \HN{}.  Every object which is not a window, must be associated with one
+(i.e.\ it must be a descendent of a window in the container hierarchy).
+Windows have an associated canvas,
+and are similar logical units to stacks in \HN{} 1.4.
+
+\item [Layouts]
+are containers that have no physical representation.  They are
+used to set up logical associations between objects, 
+and impose some
+centralized control over them. Layouts are used
+by windows in the same way as cards are used on stacks.  The windows impose an
+ordering on their layouts, starting at zero. All windows have at
+ least two layouts (numbered 0 and 1). These are the {\bf Window Layout} and the {\bf First Layout}. 
+
+\item [Window Layout]
+is the background layout (layout zero) of the window. The 
+window layout is always displayed, and will generally be used to place window controls (such as 
+resize boxes, menu buttons) on the window, as well as any background graphics
+which are always visible.
+
+\item [First Layout]
+is the equivalent to the HomeCard in a stack.  A window
+must always have a First Layout.  When applications do not require the 
+cards metaphor, all application objects will be placed on the First Layout.
+All other layouts are optional, and exclusive.  The window will always
+display the Window Layout, and one other layout, the {\em Current Layout}.
+The Layouts are ordered, and the window can respond to commands such as 
+next, previous and first by displaying the required layout.
+
+\item [Groups]
+are visible containers.  There will be groups to form a loose association
+between components which will allow all members to be manipulated
+as one, but also groups used  to
+form composite controls, which prevent all access to individual members.
+
+\item [Controls]
+are user interface components.  They are the leaf nodes 
+of the window hierarchy, and are the main interaction points for the user.
+The controls will be a mixture of \OL{} controls and \HN{} card objects.
+
+\item [Component]
+is the general term used to refer to a group or a control.
+\end{description}
+
+\subsection{Object attributes}
+
+\begin{description}
+\item [Layout Policies]
+Each group or layout can have a layout policy.
+The layout policy will determine how the members of the group or layout
+are displayed.  This policy will be used to maintain the components'
+positions as the group or layout is edited or resized.  The appropriate
+layout policies will be provided to support the \OL{} GUI.  This is a 
+significant extension of \HN{} 1.4.
+Using layout policies gives control over position
+of objects to the objects' parents.  This change is necessary in order
+to comply with the \OL{} specification.
+
+\item [Properties]
+Each object in \HN{} will have attributes.  
+These are the properties of the object, 
+and can be edited via the {\em Property
+Window} for the object.
+They will reflect the API of \TNT{} objects
+and will be a superset of the properties which can
+be set within \DG.
+Figure~\ref{fig:properties} shows a property
+window for a button.
+\begin{figure}
+\hndrawscale{0.5}{properties.draw}
+\caption{A button properties window\label{fig:properties}}
+\end{figure}
+
+\item [Scripts]
+Each object will have a script, which is a program used to
+specialize the behaviour of an object.  Each script can be edited via
+the {\em Script Window} of the object.
+
+Note that the provision of a property and script window for each object
+is new in \HN{} 2.0.  This feature is part of a general decision to
+allow multiple copies of windows, 
+again required to satisfy the \OL{}
+specification.
+
+\end{description}
+
+\section{\OL{} GUI objects}
+
+Although the user interface structure is sufficiently general to provide all 
+\OL{} GUI objects, initially \HN{} 2.0 will provide an
+example subset of the required \OL{} objects.  These
+will be sufficient to show how the remaining objects can be constructed,
+and how they are used.
+%
+\begin{description}
+
+\item [Base Windows]
+will be provided as specialised windows that conform to
+the \OL{} specification for windows.  The required window controls will be 
+supplied in the Window Layout, as will the required window menu.
+
+\item [Pop-up Windows]
+will be provided.  They
+will have push-pins, and will be associated with a base window.  When the base
+window is iconified or closed, the pop-up windows will also be removed from
+the screen. There will be several types of window provided to cover the 
+\OL{} GUI requirements  (such as command windows, help windows, 
+notices and property windows).
+
+\item [\OL{} Controls]
+The equivalent of each \OL{} control will (potentially) be provided, together
+with the \HN{} card objects. 
+\end{description}
+
+\section{Using \HN{}}
+Rather than describe the full \HN{} 2.0 user interface, the significant 
+differences between the new interface and the existing one will be discussed.
+
+% Starting \HN{} ...
+\subsection{Starting \HN{}}
+
+When the \OL{}\ specification is adopted, 
+and \HN{} is fully integrated with \TNT{}, 
+\HN{} will not be able to take over the 
+framebuffer as the system stack did in version 1.4.  
+Not only did the system stack serve to provide a 
+cohesiveness for all \HN{} stacks, but it provided a useful place to put
+system commands.  
+The problem of where to situate these commands needs to be addressed. 
+Although the system stack as it was will not be part of \HN{} 2.0, 
+it should be present in some form.
+
+
+To this end there will be a command window that contains the \HN{} system
+commands, called the {\em \HN{} Command Window}.   This will also provide 
+access to the \HN{} tool set (discussed below).  Any parameters or attributes
+global to \HN{} will be the properties of the \HN{} command window.  However,
+an attempt has been made to move current global attributes (such as logging or
+error reporting) to be container attributes to give the user better
+control.
+
+
+The system commands (such as OpenStack, NewStack, and system
+applications) will also be provided in the form of \UNIX{} commands.  
+These commands can be used from any terminal, 
+and thus are available even
+if the \HN{} command window has been obscured or removed. 
+This idea can be extended to include other \HN{} messages as \UNIX{}
+commands, such as Send, FindWindow etc.\ allowing \HN{} 
+applications to be constructed from shell scripts.
+
+The system commands may be integrated with the host
+window manager menu.  
+A default behaviour will be to install the command {\em hypernews} in the
+host window manager's menu.  This command will start up \HN{} and 
+replace the {\em hypernews} command in the menu with a 
+pull right menu containing the system commands.  When \HN{} is exited, the
+command on the menu will revert to {\em hypernews}.
+See Figure~\ref{fig:workmenu} for an illustration.
+\begin{figure}
+\hndrawscale{0.5}{hypernews-menu.draw}
+\caption{The workspace menu\label{fig:workmenu}}
+\end{figure}
+
+
+\subsection {Browse mode} 
+
+Browse Mode is the environment in which end-users use those applications
+designed within \HN{}.  The changes in browse mode between the existing
+ and proposed versions of \HN{} fall into two categories, those due to 
+compliance with \OL{}, and those due to the new support for system commands.
+
+The mouse mappings and selection strategy will be
+changed from \HN{} 1.4 to correspond to that defined by 
+the \OL{} specification.
+This means that the accelerator for moving into edit mode will
+be changed, as {\em Control-SELECT} (or Control-Left Click)
+has a pre-defined meaning in the \OL{} GUI.
+
+As the system stack is being replaced by the \HN{} command window,
+system commands can be invoked by selecting them from  the \HN{} command
+window.  But as has been previously discussed, 
+these commands will be available
+ in a variety of other forms, removing the dependence on the \HN{} command
+window.
+
+These changes will result in a conceptual difference 
+when using \HN{} applications. 
+Being able to start \HN{} applications from shell scripts, 
+and the demise of the
+system stack will give more of a feel of \HN{} as a 
+server providing user interface functionality, 
+than as an environment in which the user must work.
+Other changes noticeable from browse mode will be the types of interface
+that can now be created -- specifically interfaces with an \OL{} look and feel.
+
+
+\subsection{Edit mode}
+
+Due to the new general, and correspondingly, more complex interface structure,
+edit mode will change quite substantially, especially with respect to selection
+of components.  
+
+\HN{} 2.0 will support multiple selections in edit mode, where more than
+one object (within a given editing context) can be selected.
+The selected objects can be dragged, resized, cut, copied etc. as one.
+ The multiple selection will last until
+another selection is made.
+The most substantial change to edit mode is the selection of objects.  
+Once an object
+has been selected the same set of commands as in version 1.4 (with some added,
+such as group/ungroup) may be applied to the selected object.  Selection has 
+changed due to the new hierarchical group structure.  The structure has
+introduced at least three problems:
+
+\begin{enumerate}
+
+\item If a component is a member of a container, it is feasible that the 
+container may wish to prohibit the component being individually selectable.
+
+\item There must be a way of preventing multiple selection of components 
+across groups.
+
+\item There must be a way of preventing both a group and one or more of
+its members being simultaneously selected.
+\end{enumerate}
+
+The concept of {\em Edit Contexts} has been developed to address these problems.
+Every selection will consist of an edit context, which must be a container,
+and a set of selected members of that context.  Within an edit context, the
+container members can be directly selected (and multiply selected).  If a 
+member is itself a container, it can then be selected as the new edit context,
+and its members will be available for direct selection.
+Figure~\ref{fig:editcontext} shows an edit context in the \HN{}
+command window.
+\begin{figure}
+\hndrawscale{0.5}{editcontext2.draw}
+\caption{An edit context\label{fig:editcontext}}
+\end{figure}
+
+For those layouts or groups with layout policies, different feedback will be
+given when their members are selected, depending on the control they impose
+over their members.  If a layout controls the position of a member, then the
+member will not have drag handles when selected.  
+Similarly, those members whose
+size is controlled by the layouts will not have resize handles.
+
+When first entering edit mode, the default edit context will be the current
+layout for the window.  Contexts will be remembered on a per-layout basis,
+so when circling through the layouts for a window, each one may have a preset
+context from previous edit sessions.
+
+Navigating the container hierarchy will be controlled via {\bf Change
+Context} commands, with options to change the context to the parent of the
+current context (moving up the hierarchy) or to the current selection in the
+context (moving down the hierarchy).  When there is more than one member of a
+container selected (i.e.\ a multiple selection), the option to change context
+to the currently selected component will be disabled.
+
+Special provision will need to be made for selecting the window layout, as
+it will not be made available through the normal cycling of layouts.  There will
+be a menu command to make the window layout the current edit context. In this
+state, the window layout will be the only layout displayed (i.e.\ it will
+also be the current layout) which will allow window components to be edited
+without having other layout components obscuring them.
+
+It is possible to control access to containers' members by setting their lock.
+This will prevent that container becoming an edit context, so it will not
+be possible to access its members individually.
+
+When an object is selected, the menu will be updated to show the set of
+commands that can be used to edit that object.  These include the standard
+set of Cut, Copy, Clear, Paste, Properties, Script etc.  
+
+\subsection{Global versus local control}
+
+In \HN{} 1.4, many attributes were defined at a global level e.g.\
+search paths, error reporting, logging of messages.  
+In the new version options such at
+these will be available at lower levels of granularity, providing better
+control over individual applications.  The option of logging all messages will
+be provided at the container level, 
+thereby rendering this feature much more useful
+as typically there is only one window, 
+or set of components, being developed at
+a time.  
+Such local control minimises the amount of information the user has
+to sift through to find the relevant details.  Similarly, whether or not
+PostScript errors are reported will be a container attribute, rather than
+a global option.
+
+
+\subsection{Window duplication}
+
+Although copies can be made of a window, only one window from each file can be
+edited.  If an attempt is made to edit a window which is a copy of an 
+original, the user will be warned that saving these changes will create a
+new window, and they will be prompted to give a new name for the window.  
+If the user wishes to change all versions of the window he can edit the
+original which will result in all further copies being affected.
+
+
+\section{The \HN{} tool set}
+
+Although not strictly part of the low level user interface, several tools have
+been identified as necessary in order to use \HN{} 2.0.  These are briefly
+described below.
+
+\subsection{Structure editor}
+
+As the kernel of HyperNeWS becomes more general, allowing arbitrarily nested
+groups, so does the structure of windows become more complicated.  
+It will
+be necessary to have a structure editor that can display the container
+and group hierarchy (the window being the root), thereby providing information
+not directly available from the window in edit mode.
+
+This editor will allow the user to browse and edit the hierarchy.  Browsing
+will involve folding and unfolding of parts of the hierarchy as the user
+requires.  
+By default, only the window will be displayed initially.  The user can
+then unfold each container to see its components, 
+and fold them again when required.
+
+This structure will also be editable, allowing cut and paste of nodes of the structure. The editing facilities
+available will be similar to that of the edit mode for the window.
+ This view of the window will be useful for allowing cutting and pasting, between windows, of useful groups. Each different type of object will have a different representation in the structure editor. As the user defines new groups, they will be able to define its representation in the structure editor.
+
+
+The structure editor will also incorporate a means for sending messages to any
+node in the structure.  
+This will be useful for testing and debugging scripts.  
+It will also be possible to access the script or properties 
+of any object directly.
+One other feature that will be incorporated  will be a way of 
+displaying a list of the methods
+that each object can respond to, 
+split into those it has implemented itself,
+and those it has inherited from its parent group. 
+The client(s) and implementors
+of each object will also be visible in the structure editor.
+
+\subsection{DevGuide filter}
+
+This is the most important application with respect to \HN{} compliance with
+the \OL{} specification.  The aim is to be able to produce a filter similar to 
+GNT which takes the GIL file format and produces the equivalent HyperNeWS
+window(s).  There will also be a filter that can take 
+(standard)
+HyperNeWS windows
+and produce a  file  in the GIL format which could be used by \DG{}.  
+Not only will such
+an application provide a path  for converting X based (and tNt) 
+applications designed
+using \DG{} to HyperNeWS, (and vice-versa), 
+but it will serve as the test bed for the
+compliance of \HN{} with the \OL{} standard.  
+Any interfaces constructed using
+\DG{},  should also be possible using \HN{}.
+
+
+%StackHandler etc.
+\subsection{Window handler}
+
+The window handler will provide centralized control over all windows.
+It will allow access to all known windows on disk, and provide operations
+to manipulate those windows currently loaded.  This will include
+opening windows, providing information on all windows (those which are currently open, those that have been updated and those with clients) and the means by which to revert, save, hide, show, zap any one or group of windows.
+Filters will be provided which can be applied to the display so that only
+those windows that have clients, or have been updated etc.\ are displayed.
+It will be possible to select all windows displayed and apply commands to all
+of them at once.
+
+The call to display the window handler will be parameterised, 
+so that the window
+handler can automatically select all windows with changes, 
+or all windows with clients
+etc.\  Such a feature is useful in a case like displaying the window handler 
+ automatically if the user tries to quit HyperNeWS, allowing the user to quickly
+save those windows required.
+
+ The window
+handler will include options to make backups of windows when saving them,
+and to incorporate SCCS into HyperNeWS.  Another option for
+speeding up saving and loading of
+windows will be ability to byte encode windows.  However, if this option is 
+chosen the user will not be able to use the SCCS option.
+
+%Object Warehouse ...
+\subsection{Object warehouse}
+
+The object warehouse is a window which contains a copy of 
+each HyperNeWS object, 
+and objects created by the user.  
+It will probably take the form of a window
+ with several cards, one for each type of 
+ object (i.e. windows, layouts, controls). 
+ The user can create a new instance of any object by copying it and
+pasting it into the required container. 
+The user will be able to insert their own object templates.
+\begin{figure}
+\hndrawscale{0.5}{objectwarehouse2.draw}
+\caption{The object warehouse}
+\end{figure}
+
+This will be used to supplement the current New Object menu. It will be 
+useful as users will be quicker to recognise an example of what they
+want, rather than identify it from a name like {\em Default Slider}.	   
+	  
+\subsection{On-line help}
+
+It is hoped to link in the \HN{} on-line help (in the form of an
+on-line manual and user guide) with the \TNT{} help service, 
+to provide
+context sensitive help. 
+It would also be useful to be able to provide \OL{}
+ guidelines in an on-line format to aid in design decisions when using \HN{}.
+
+Help windows will be provided both in the format required by the \OL{} GUI, 
+and also
+in a HyperText format, using the extra capabilities available in \HN{}.
+
+\subsection{Debugging}
+
+\HN{} 2.0 will provide an error handler for PostScript errors. The use can
+ state for each container whether or not errors are to be reported, 
+or are to be ignored.  The PostScript error
+handler will provide context information about the error which can be used 
+in debugging.
+
+There are plans to provide, at some point, a debugger at the message
+level which will be closely integrated with the structure editor, allowing
+the user to step though message sends, and place break points at any place in
+the object hierarchy.
+
+\section{Known problems}
+%Known problem of click and drag over objects ...
+
+Although it has been decided to follow the \OL{} conventions as 
+far as possible, 
+there is one known issue which will not be incorporated into \HN{} 2.0.  
+In the OpenWindows deskset, and \TNT{}, 
+a control can be selected by pressing the
+SELECT mouse button outside of the control, holding it down, and dragging the 
+pointer over the control then releasing SELECT.  
+Also, any control the pointer
+is dragged over, whilst the SELECT is pressed, is highlighted.  In \HN{}
+such highlighting and selection is object oriented, and is not implemented
+across objects.  Thus SELECT must be pressed whilst over the control before
+it is highlighted, and released whilst over the control for selection to 
+occur.
+
+Although this behaviour is different from the desk set and \TNT{}, 
+it is believed
+that it is consistent with the \OL{} specification.
+
+\section{Summary of changes}
+
+The major changes to the interface of \HN{} 2.0 are summarised below.
+\begin{enumerate}
+\item Stacks replaced by Windows.
+\item Cards replaced by Layouts.
+\item Backgrounds have been replaced by the Window Layout, and to a
+certain extent by the containers.  There can only be one Window Layout.
+\item Controls can be grouped into a single logical unit.
+\item Selection in edit mode has changed to allow for groups.
+\item \HN{} is now a user interface server, with system commands and 
+applications available via \UNIX{} commands.
+\item There can be multiple copies of windows, with associated pop-ups.
+\end{enumerate}
+

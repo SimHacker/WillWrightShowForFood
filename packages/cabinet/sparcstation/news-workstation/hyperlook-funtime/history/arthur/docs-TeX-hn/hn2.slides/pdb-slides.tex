@@ -1,0 +1,404 @@
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE \PDB{} experience}
+
+\begin{itemize}
+\item Full implementation of \HN{} in \PDB{} is possible.
+\item Much easier to use and maintain then \PS{} code.
+\item Allows for more complicated programs.
+\item As efficient as \PS{} programs.
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Structure declaration}
+
+\PDB{} supports classes using structures.
+
+\begin{verbatim}
+typedef struct object object;
+struct object {
+    name  nm;
+    object parent;
+};
+
+extern object x;
+x.nm = /foo;
+x.parent.nm = /foodoo;
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Defining a sub structure}
+
+\begin{verbatim}
+typedef struct drawable drawable;
+struct drawable : object {
+    drawable parent;
+    float    w;
+    float    h;
+};
+
+extern object x;
+extern drawable y;
+y.w = y.h = 14.5;
+y.nm = /foodootoo;
+x = y.parent;
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large Using class methods}
+
+\begin{verbatim}
+struct drawable : object {
+    name nm;
+    object parent;
+    void   rename(name newnm);
+};
+
+extern object x;
+x.rename(/foo);
+\end{verbatim}
+
+Code generated:
+\begin{verbatim}
+/foo /rename x send
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large {\tt self send} and {\tt super send}}
+
+There are two special uses of {\tt send}.
+
+\begin{verbatim}
+self.move(10,10);
+super.move(20,20);
+\end{verbatim}
+
+Generated the following code:
+
+\begin{verbatim}
+10 10 move
+20 20 //move exec
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Promoting instance variables}
+
+\PDB{} will use \verb$promote$ instead
+of \verb$store$ when assigning a value
+to a global variable.
+
+\begin{verbatim}
+label = "quit";
+\end{verbatim}
+
+Will produce the following code:
+
+\begin{verbatim}
+/label (quit) promote
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE \PDB{} support for classes}
+
+Class compilation.
+
+\begin{enumerate}
+\item Load class declaration from \verb$classname.h$
+\item Declare all class fields as \verb$extern$
+\item Declare the variables super and self
+\item Compile the class definition from \verb$classname.pdb$
+\end{enumerate}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\LARGE Label item example}
+
+The file \verb$label.h$:
+
+\begin{small}
+\begin{verbatim}
+#include <component.h>
+
+typedef struct label label;
+struct label : component {
+    displayitem str;
+    void        setlabel(displayitem s);
+};
+\end{verbatim}
+\end{small}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+The file \verb$label.pdb$:
+
+\begin{small}
+\begin{verbatim}
+displayitem str = ""; persist(str);
+
+void Paint()
+{
+    switch (justification) {
+    case /Right:
+            DIPaintRight(str,0,0,w,h);
+            break;
+    case /Centered:
+            DIPaintCentered(str,0,0,w,h);
+            break;
+    default:
+            DIPaintLeft(str,0,0,w,h);
+            break;
+    }
+}
+
+void setlabel(displayitem s)
+{
+    str = s;
+    gexec(/Paint);
+}
+\end{verbatim}
+\end{small}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\LARGE Proposed improvements}
+
+\begin{enumerate}
+\item Improved compiler structure
+\item Remove unused features
+\item Multiple return values
+\item Improved type checking
+\item Better code generation
+\item Debugging features
+\item \PDB{}-\CPS{} interface
+\end{enumerate}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Compiler structure}
+
+Compilation steps.
+
+\begin{enumerate}
+\item pre-processor
+\item compilation
+\item peep-hole optimization
+\end{enumerate}
+
+Proposed structure.
+
+\begin{itemize}
+\item {\tt pdb-cpp} -- native pre-processor
+\item {\tt pdb-comp} -- stripped \PDB{} compiler
+\item {\tt pdb-opt} -- peep-hole optimizer
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+\drawing{0.6}{pdb.draw}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large More source improvements.}
+
+\begin{itemize}
+\item Stripping of unused features
+	\begin{itemize}
+	\item non-optimized code
+	\item library files
+	\item protected names
+	\item run time debugging and type checking
+	\end{itemize}
+\item {\tt yacc} should be used instead of {\tt genscan}
+\item Source documentation
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large \PS{} sections}
+
+The pre-processor won't allow \verb$#postscript$
+as a keyword. A new syntax for \PS{} sections is
+required.
+
+\begin{verbatim}
+extern "PostScript" {
+     ....
+};
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large Better type checking}
+
+Stricter type checking of structure fields
+Important in a classing environment.
+This can avoid type errors like:
+
+\begin{verbatim}
+struct object {
+    name  nm;
+    void rename(char *str);
+};
+
+struct button : object {
+    void rename(int nr);
+};
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large Multiple return values.}
+
+C allows multiple return values by returning a
+value structure. 
+
+\begin{verbatim}
+struct point {
+    float x;
+    float y;
+};
+
+struct point currentpoint();
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+Changes required to \PDB{}.
+
+\begin{itemize}
+\item declare dictionaries as pointer to struct
+\item change the \verb$'.'$ notation in \verb$'->'$.
+\item allow value structures as local variables, arguments and return values
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+{\large Code duplication}
+
+The absense of a return statement in \PS{}
+can cause code duplication.
+
+\begin{verbatim}
+if (x) {
+    if (y)
+        return 1;
+}
+return x + y;
+\end{verbatim}
+
+Code rewrite:
+
+\begin{verbatim}
+if (x) {
+    if (y)
+        return 1;
+    else
+        return x + y;
+} else
+    return x + y;
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+An alternative is to copy code by 
+reference.
+
+\begin{verbatim}
+$1 = {return x + y};
+if (x) {
+    if (y)
+        return 1;
+    else
+        continue $1;
+} else
+    continue $1;
+\end{verbatim}
+
+\PS{} code generated:
+
+\begin{verbatim}
+/$1 {x y add} def
+/example {
+    x { y {1} //$1 ifelse } //$1 ifelse
+} def
+currentdict /$1 undef
+\end{verbatim}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large More code improvements}
+\begin{itemize}
+\item Stack optimization
+\item Use of \PS{} {\tt for} and {\tt repeat} loops
+\item Evaluation of conditional expressions
+\end{itemize}
+
+\end{slide}
+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+\begin{slide}{}
+
+{\large debugging}
+
+Link \PS{} code with \PDB{} source text.
+Allow step execution and monitoring
+of stack-based variables.
+
+\begin{verbatim}
+/example {      % x y -- n
+    (example.pdb:22:x,y) DB
+    2 copy gt {
+        pop
+        (example.pdb:22:x) DB
+        1 add
+    } {
+        exch pop
+        (example.pdb:22:y) DB
+        2 add
+    } ifelse
+} def
+\end{verbatim}
+
+\end{slide}

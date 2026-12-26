@@ -1,0 +1,78 @@
+BeginDrawing
+MX 0 0 664.24 644.002 false BL false WH 1 DR [
+MX 64.0000 212.002 384.0 -200.0 true BL true WH 1 OV
+MX 128.0 124.002 200.0 -16.0 true BL true 0.87 0.87 0.87 1 1 OV
+MX 64.0 444.002 384.0 200.0 true BL false WH 1 DR [
+MX 0.00000 200.000 384.0 -200.0 true BL true WH 1 OV
+MX 8.00000 196.000 352.0 -192.0 true BL true 0.87 0.87 0.87 1 1 OV
+MX 128.000 56.0000 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 176.000 104.000 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 160.000 112.000 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 200.000 48.0000 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 136.000 152.000 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 112.000 56.0000 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 80.0000 136.000 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 216.000 112.000 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 248.000 64.0000 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+] ME
+MX 56.0000 424.002 384.0 -200.0 true BL true WH 1 OV
+.707108 -.707110 .707110 .707108 114.750 277.252 64.0 208.0 true BL true 0.87
+0.87 0.87 1 1 OV
+.866028 .500000 -.500000 .866028 147.500 399.062 56.0 -216.0 true BL true 0.87
+0.87 0.87 1 1 OV
+MX 120.000 360.002 216.0 -56.0 true BL true 0.87 0.87 0.87 1 1 OV
+MX 304.000 280.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 272.000 328.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 136.000 352.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 168.000 272.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 192.000 368.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 256.000 264.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 216.000 328.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 232.000 320.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 184.000 272.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+.707108 -.707110 .707110 .707108 122.750 65.2520 64.0 208.0 true BL true 0.87
+0.87 0.87 1 1 OV
+.866028 .500000 -.500000 .866028 155.500 187.062 56.0 -216.0 true BL true 0.87
+0.87 0.87 1 1 OV
+MX 128.0 144.002 144.0 -48.0 true BL true 0.87 0.87 0.87 1 1 OV
+MX 312.000 68.0020 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 280.000 116.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 144.000 140.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 176.000 60.0020 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 200.000 156.002 6 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (-) ] TE
+MX 264.000 52.0020 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 224.000 116.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 240.000 108.002 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 192.000 60.0020 9.344 23.9999 true BL false WH 1 /Helvetica-Bold /Left [ (+) ]
+TE
+MX 292.0 616.002 -48.0 -52.0 true BL true 0.87 0.87 0.87 1 1 2 AR
+MX 300.0 606.4021 27.2156 21.5999 true BL false WH 1 /Times-Roman /Left [ (Seed)
+] TE
+MX 476.0 436.002 -84.0 52.0 true BL true 0.87 0.87 0.87 1 1 2 AR
+MX 492.0 418.4021 172.24 21.5999 true BL false WH 1 /Times-Roman /Left [ (Initial\
+ Star \(covers everything\)) ] TE
+MX 0.0 388.4021 131.0385 39.5999 true BL false WH 1 /Times-Roman /Left [ (First\
+ negative example ) (considered) ] TE
+MX 132.0 364.002 -96.0 24.0 true BL true 0.87 0.87 0.87 1 1 1 AR
+MX 360.0 146.4021 143.0783 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(Second negative example) ] TE
+MX 352.0 152.002 -64.0 -20.0 true BL true 0 0 0 1 1 2 AR
+MX 392.0 290.4021 218.6492 21.5999 true BL false WH 1 /Times-Roman /Left [ (One\
+ complex \(e.g. "small AND furry"\)) ] TE
+MX 340.0 336.002 64.0 -20.0 true BL true 0 0 0 1 1 1 AR
+] ME
+EndDrawing

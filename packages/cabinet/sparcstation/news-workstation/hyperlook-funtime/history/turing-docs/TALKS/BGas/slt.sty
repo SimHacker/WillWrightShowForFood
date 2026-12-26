@@ -1,0 +1,120 @@
+\def\HEADER{\special{! userdict begin
+/tilogo { % size
+    10 dict begin 
+	gsave currentpoint translate
+	/h exch def /w h ratio mul def
+	/mid {ratio 2 mul sepratio add h mul 2 div} def
+	/r { % color w h x y --
+		gsave
+		4 2 roll
+		1 setlinewidth 0 setgray
+		4 copy 0.25 5 1 roll rectframe eofill
+		0.25 5 1 roll insetrect rectpath setgray fill
+		grestore
+	} def
+	colors 0 get w h mid ratio h mul 2 div sub 0 r
+	colors 1 get h w mid h 0.5 mul sub sepratio 1 add h mul r
+	colors 2 get w h ratio sepratio add h mul 
+		ratio 1 add sepratio dup add add h mul r
+	colors 3 get w h 0 ratio 1 add sepratio dup add add h mul r
+	grestore
+    end
+} def
+/ratio 3.2 def		% The ration between the log sides
+/sepratio 1.5 def	% The distance between the logo bars
+/len 4 def		% The length of a side of the logo (points)
+/lheight  2 ratio add sepratio 2 mul add def
+/lwidth   ratio 2 mul sepratio add def
+/colors [		% The colors of the bars (no 1 is central)
+	0.9 0.7 0.5 0.4] 
+def
+% Defs from NeWS (stolen by TN)
+/rect {
+    dup 0 exch rlineto
+    exch 0 rlineto
+    neg 0 exch rlineto
+    closepath
+} def
+/rectpath { % x y w h  =>  -
+    4 2 roll moveto rect
+} def
+/insetrect { % delta x y w h => x' y' w' h' 
+    3 index 5 index add         % delta x y w h x'
+    3 index 6 index add         % delta x y w h x' y'
+    3 index 7 index 2 mul sub   % delta x y w h x' y' w'
+    3 index 8 index 2 mul sub   % delta x y w h x' y' w' h'
+    mark 10 5 roll cleartomark
+} def
+/rectframe { % thickness x y w h => -   
+    4 copy rectpath
+    insetrect rectpath
+} def
+% print a string squished in X by scale
+/cc { % string scale --
+gsave   pop show grestore
+} def
+/ccc { % string scale --
+gsave 1 scale show grestore
+} def
+/gostring { % target actual --
+	dup show
+	stringwidth pop exch stringwidth pop % actx targetx
+	exch sub 0 rmoveto
+} def
+/rrectpath { %	r x y w h  =>  -    ; make a round rect path
+    2 index add 4 index sub exch	% r x y Y2 w
+    3 index add 4 index sub		% r x y Y2 X2
+    5 2 roll				% Y2 X2 r x y
+    %
+    % setcurrent point
+    2 copy 4 index add moveto
+    %
+    2 index add exch			% Y2 X2 r Y1 x
+    2 index add				% Y2 X2 r Y1 X1
+    5 2 roll exch			% Y1 X1 Y2 r X2
+    3 copy				% Y1 X1 Y2 r X2 Y2 r X2
+    8 -1 roll				% X1 Y2 r X2 Y2 r X2 Y1
+    2 index				% X1 Y2 r X2 Y2 r X2 Y1 r
+    8 index				% X1 Y2 r X2 Y2 r X2 Y1 r X1
+    2 index				% X1 Y2 r X2 Y2 r X2 Y1 r X1 Y1
+    2 index				% X1 Y2 r X2 Y2 r X2 Y1 r X1 Y1 r
+    %
+    180 270 arc
+    270   0 arc
+      0  90 arc
+     90 180 arc
+    closepath
+} def
+/bop-hook {
+	5 dict begin
+	/skip 10.5 def
+	/cm {28.346 mul} def
+	/in {72 mul} def
+	/border 1.5 cm def
+	gsave 
+		1 cm border border 21 cm border 2 mul sub 29.7 cm
+                border 2 mul sub rrectpath
+		0 setgray 2 setlinewidth stroke
+	grestore
+	border 1 cm add border moveto
+	/Courier-Bold findfont 48 scalefont setfont
+	0 lheight len mul 2 div neg rmoveto
+	gsave 23 -20 rmoveto currentpoint (EDAAS) stringwidth pop 40 sub
+                50 rectpath 1 setgray fill grestore
+	% gsave len tilogo grestore 
+	gsave 23 3 rmoveto 
+		colors 1 get 0.1 sub 0 max setgray
+		0.8 1 scale
+		{-4 0 rmoveto} (EDAAS) kshow 
+	grestore
+	end
+} def
+/dn { 0.8 ccc 0 ps neg rmoveto} def
+%
+%	The page footer
+%
+end
+}}
+% The hbox must have the right value 
+\HEADER
+\pagestyle{plain}

@@ -1,0 +1,28 @@
+BeginDrawing
+MX 0 0 424.0 224.0 false BL false WH 1 DR [
+MX 16.0 153.6001 68.04 26.3999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Instance) ] TE
+MX 40.0 202.4001 37.3518 21.5999 true 0 0 0 1 false WH 1 /Helvetica-Oblique /Left
+[ (object) ] TE
+MX 144.0 202.4001 82.4737 21.5999 true 0 0 0 1 false WH 1 /Helvetica-Oblique
+/Left [ (storage class) ] TE
+MX 132.0 144.4001 244.3267 39.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(All promoted and persistent instance) (variables are saved with each\
+ instance.) ] TE
+MX 132.0 76.4001 273.1245 39.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Saved in once in every file in which ) (it occurs to guarantee the automicity\
+ of files.) ] TE
+MX 132.0 8.4001 204.6507 39.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Never saved. It is in a file which) (is the responsibility of the author.) ] 
+TE
+MX 4.0 81.6001 104.0394 26.3999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(Shared class) ] TE
+MX 8.0 13.6001 96.029 26.3999 true 0 0 0 1 false WH 1 /Helvetica /Left [ (Plugin\
+ class) ] TE
+MX 0.0 132.0 424.0 0.0 true 0 0 0 1 false WH 1 0 LI
+MX 0.0 196.0 424.0 0.0 true 0 0 0 1 false WH 1 0 LI
+MX 0.0 200.0 424.0 0.0 true 0 0 0 1 false WH 1 0 LI
+MX 0.0 68.0 424.0 0.0 true 0 0 0 1 false WH 1 0 LI
+MX 120.0 224.0 0.0 -224.0 true 0 0 0 1 false WH 1 0 LI
+] ME
+EndDrawing

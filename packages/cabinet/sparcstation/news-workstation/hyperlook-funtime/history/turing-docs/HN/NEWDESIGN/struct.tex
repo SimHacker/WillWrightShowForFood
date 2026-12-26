@@ -1,0 +1,128 @@
+
+\cchapter{The structure of \HN{} classes\label{chap:struct}}
+
+\begin{figure}
+\hndrawscale{0.5}{structure.draw}
+\caption{The \HN{} class hierarchy.\label{fig:classstruct}}
+\end{figure}
+In this chapter we discuss the structure and functionality of the classes
+defined by the kernel.
+These classes are distinct from the UI components and form the
+backbone of \HN{}.
+The actual UI components such as the actual \OL{} UI components
+are implemented by subclassing the classes discussed in this chapter.
+
+We describe the role and function of each class briefly.
+The class hierarchy is shown in Figure~\ref{fig:classstruct}.
+A provisional ``core'' API for some of these classes
+is provided in Appendix~\ref{chap:api}.
+It should be noted that the functionality of different classes is
+inherited as shown in Figure~\ref{fig:classstruct}.
+\begin{description}
+\item[object]
+Defines the core functionality of all objects. 
+This includes: parent scope, containment, storage management,
+message handling, 
+instance variable management, and naming of objects.
+\item[drawable]
+A drawable object is an object which has a graphical representation,
+and can have slave objects. 
+It defines
+inheritence of graphics state validation, positioning, placement,
+event and focus handling etc.
+It also implements interactive editing of itself and its member objects.
+\item[frame]
+A drawable object with a canvas. Implements the interactive moving and
+reshaping of itself.
+This is the basis for all window-like objects in the
+system.
+\item[window]
+An editable window which contains layouts.
+\item[icon]
+Contains no layouts.
+\item[layout]
+A member of a window which contains components.
+\item[component]
+A user interface component.
+\item[button]
+Defines mouse tracking ofr button objects.
+\item[text]
+An object interested in the character focus.
+\item[group]
+A group of components.
+\item[settings]
+A group of settings. A setting is a subclass of button.
+\item[menu]
+A menu object.
+The \TNT{} menus are used.
+\end{description}
+
+\section{Slave objects}
+
+A construct is needed for inheritance other than through
+the container hierarchy.
+For example,
+a property window
+cannot be seen as a member because it is an
+independent window.
+However it is owned by the object.
+An object of this type is called a {\em slave}.
+A slave is told when its owner (its parent)
+is either opened, closed or destroyed.
+This allows the slave to sychronize its visibility with
+its owner.
+This concept is very useful in several
+situation such as:
+notice windows,
+popup windows,
+property windows,
+and pinned menus.
+The equivalent of slaves in \TNT{}
+is the subwindow.
+This is not general enough since in \HN{}
+{\em each} object,
+even UI components,
+must be able to have slaves.
+
+\section{Placement and Positioning}
+
+The arrangement of objects in windows
+is more important to \HN\VERSION{}
+than to \HN1.4 because of the demands imposed by \OL{}.
+
+There are (at least) two ways of arranging
+objects inside containers.
+In \TNT{} objects are positioned by their container,
+whereas in \HN1.4 they posotion themselves within their
+container.
+Both methods have advantages and disadvantages.
+\HN{} has more stringent requirements that \TNT{}
+in that interactive positioning under user control is
+required.
+
+In \HN\VERSION{} we have attempted to combine
+both approaches.
+\begin{itemize}
+\item
+{\bf Placement}
+takes place when a container arranges its members.
+It takes priority over positioning.
+Several \TNT{} compatible algorithms are provided,
+or users can develop their own.
+\item
+{\bf Positioning}
+takes place when placement is not imposed by
+the parent.
+The default positioning is similar
+to that of \HN1.4, which is relative to the
+edges of the parent.
+\end{itemize}
+With placement and positioning formalized
+it is possible to provide the user with visual
+feedback on the ways in which objects can be manipulated.
+The ability of the user to reshape an object is
+also determined by whether the height and width of
+the object is fixed.
+In the current implementation
+of \OL{} buttons they have a fixed height.
+

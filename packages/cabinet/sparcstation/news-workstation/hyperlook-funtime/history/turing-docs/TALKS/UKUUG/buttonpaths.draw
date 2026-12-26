@@ -1,0 +1,48 @@
+BeginDrawing
+MX 0 0 489.3389 539.5987 false BL false WH 1 DR [
+MX 13.0 507.5988 101.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 101.0 26.0] [0 0 101.0 26.0] EPSS
+{ gsave gsave gsave 0.81 0.81 0.81 setrgbcolor matrix currentmatrix 0 1
+translate 10 0 moveto 99.0 0 99.0 24.0 10 arcto pop pop pop pop 99.0 24.0 0
+24.0 10 arcto pop pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 99.0 0 10
+arcto pop pop pop pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor
+gsave stroke grestore clip newpath (Times-Roman) cvn findfont [ 18.0 0.0 0.0
+18.0 0.0 0.0 ] makefont setfont 50.0 7.4998 moveto -24.5069 0.0 rmoveto 
+(Button) show grestore grestore grestore }
+EPS
+MX 0.0 385.5988 136.0 41.0 false BL false WH 1 (cathy) (HyperNeWS drawing) (--)
+[0 0 136.0 41.0] [0 0 136.0 41.0] EPSS
+{ gsave gsave gsave 0.81 0.81 0.81 setrgbcolor 0 0 moveto 135.0 0 lineto 67.5
+40.0 lineto closepath gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath (Times-Roman) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 67.5 14.9998 moveto -24.5069 0.0 rmoveto (Button) show
+grestore grestore grestore }
+EPS
+MX 17.0 225.5988 101.0 61.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 101.0 61.0] [0 0 101.0 61.0] EPSS
+{ gsave gsave gsave 0.81 0.81 0.81 setrgbcolor matrix currentmatrix newpath
+100.0 60.0 scale 0.5 0.5 translate 40 rotate 0.2 0.2 0.2 -10 100 arc 40 rotate
+0.2 0.2 0.2 -10 100 arc 40 rotate 0.2 0.2 0.2 -10 100 arc 40 rotate 0.2 0.2 0.2
+-10 100 arc 40 rotate 0.2 0.2 0.2 -10 100 arc 40 rotate 0.2 0.2 0.2 -10 100 arc
+40 rotate 0.2 0.2 0.2 -10 100 arc 40 rotate 0.2 0.2 0.2 -10 100 arc 40 rotate
+0.2 0.2 0.2 -10 100 arc closepath setmatrix gsave fill grestore 0 0 0
+setrgbcolor gsave stroke grestore clip newpath (Times-Roman) cvn findfont [
+18.0 0.0 0.0 18.0 0.0 0.0 ] makefont setfont 50.0 24.9998 moveto -24.5069 0.0
+rmoveto (Button) show grestore grestore grestore }
+EPS
+MX 177.0 298.9991 160.6063 129.5996 true 0 0 0 1 false WH 1 /Times-Roman /Left [
+(void Path\(\)) ({) (        moveto\(0,0\);) (        lineto\(Width,0\);) (    \
+    lineto\(Width/2,Height\);) (        closepath;) (}) ] TE
+MX 174.0 0.0 200.6315 291.5987 true 0 0 0 1 false WH 1 /Times-Roman /Left [ (void\
+ Path\(\)) ({) (        int angle = 40;) (        int iterate = 360;) (       \
+ gsave\(\);) (                scale\(Width,Height\);) (               \
+ translate\(0.5,0.5\);) (                while\(iterate > 0\)) (               \
+ {) (                       iterate--;) (                      \
+ rotate\(angle\);) (                       arc\(.2,.2,.2,-10,-100\);) (        \
+        }) (                closepath\(\);) (        grestore\(\);) (}) ] TE
+MX 175.0 427.9991 314.3389 111.5996 true 0 0 0 1 false WH 1 /Times-Roman /Left [
+(void Path\(\)) ({) (         int rounding =\
+ min\(Round,min\(Height,Width\)/2\)\);) (        \
+ rrectpath\(rounding,0,1,Width-1,Height-1\)) (}) () ] TE
+] ME
+EndDrawing

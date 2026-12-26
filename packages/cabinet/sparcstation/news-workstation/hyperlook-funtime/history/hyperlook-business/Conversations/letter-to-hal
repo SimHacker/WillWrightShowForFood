@@ -1,0 +1,96 @@
+Hyper Groupies,
+
+Below is a draft letter to go to Hal Tozer, who is in charge of
+marketing multimedia products for Sun. 
+
+This week I think we should get as much information as possible from
+the people we know in Sun; Hal, Rafael, Owen; about
+
+(A) The sort of cooperation we can get from Sun in pushing HyperLook.
+(B) A deal for Sun to licence the software from us.
+(C) Ways of getting some sort of development contract (may link to B
+    as with SimCity.  The sort of thing may be an extended drawing
+    tool, as per the suggestion made by Rafael a few weeks ago.
+
+The goal is to set up appointments and/or demonstrations to the
+relevant decision makers in Sun the week of the 8th June. The
+relationship with the guys mentioned is such that we can let it all
+hang out (apart from the financial situation) on the technical front.
+They would love for HyperLook to succeed in a big way.  We need to
+decide how to play it though, and how to relate it to what Bob Adams
+is doing.  He is talking to people inside Sun about HyperLook along
+similar lines. We don't know what he's saying, or what people are
+saying to him.
+
+Is this sensible? How do we coordinate it?
+
+==================
+
+Hal,
+
+Here is some information on HyperLook for you.  I'm asking Dug Scoular
+to put you on the mailing list so that you'll get stuff in future.
+
+We will be ready to ship at the end of June. You get a 300 page
+manual and two floppies (one with TNT).  Both floppies have the
+PostScript code byte-encoded.
+
+There is a run-time system, which allows non-editable applications to
+be built. This was done by splitting out the editor functionality and
+creating an editor object which can be embedded in stacks.
+
+The editable system, which is what you buy, is now of industrial
+strength now. We have desktop compatibility, integration with
+filemanager, cut and paste etc. The C interface is much cleaner. The
+user interface has been completely redesigned. There is a fully
+modifiable built-in help system for each object. The graphics editor
+is much flashier (this is part of the runtime system).  We have
+multimedia capability in terms of sound and video (videopix). The
+audio tool has multiple virtual channels, each with its own volume
+pitch and synchronisation, all under user control from the stack.
+There is also networked sound, allowing real-time chats with other
+users.
+
+A run-time system, with demos, the drawing tool, and goodies like the
+audio tool (uneditable) will go out over the net and be generally
+available. (Present intention, not finalized, date uncertain).
+
+Some time after the initial release will come the developers pack.
+This has Open Look (used for SimCity), based on wrapped TNT objects;
+programming tools; langauge interfaces; run-time generator etc. The
+big win is Open Look I guess.
+
+We have distribution under control for Europe and the Far East, and
+are talking to Bob Adams about distribution in the US. Oddly enough
+its our biggest problem!
+
+Since you're in the multimedia marketing game I'd like to ask you some
+questions, if you don't mind?
+
+Q: What do you think we should pitch the price at in the US? We have a
+UK price of 495, which gives 895, with a discount structure. This is
+per seat (no copy protection, but each copy is fingerprinted).  Is
+this right?  What are the issues we should look at?
+
+Q: What do we say about NeWS? We are not mentioning it at all.
+
+Q: Are we likely to get any support from Sun? If so how should we go
+about talking to people?  We have had a lot of support from you,
+Rafael and others in the past year, which has been invaluable, as has
+Don, but there must be a more official way of proceeding!
+
+Q: What sort of volume do you think we'll get? Can you give me an
+estimated range, based on different marketing spends?
+
+I don't know if you have seen any recent versions.  We put a beta out
+in February, but what we have now is very very different.  I'm the
+proud possessor of the first copy to leave Turing!  I'd love for you
+and Rafael to have copies, but we need to do it in a formal manner as
+all copies are fingerprinted and tied to individuals, although the
+run-time and demos can be freely distributed.  Would you object to
+signing some form of licence agreement to get a pre-release copy?
+
+I am hoping that Mick Buckley from Turing, who is in charge of the
+overall programme will be in San Francisco the week of the 8th June to
+get things sorted out.  I'd like to arrange for him to talk to as many
+people as possible so he can get a feel for where we should go. 

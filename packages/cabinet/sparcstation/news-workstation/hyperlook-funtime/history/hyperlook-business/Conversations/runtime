@@ -1,0 +1,61 @@
+The runtime system
+------------------
+
+HyperLook lets you build applications.  The runtime system lets you
+run applications.  
+
+While, with the runtime system you can view and run applications built
+by third parties, you can in no way modify them.
+
+Because the runtime system is a full system (just without editing) it
+functions as an excellent demonstrator.
+
+Technically, The HyperLook runtime system is HyperLook WITHOUT editing
+capabilities.  Normally, every stack can be put in edit mode. This
+works by having an editor object in every stack.
+
+The drawing tool
+----------------
+
+One of the basic HyperLook objects is the drawing object. Many copies
+can be included on stacks. The drawing *tool* is a drawing object on a
+stack.
+
+The drawing tool, compared to other tools on the market, is only
+useful as part of the full HyperLook system.  As a standalone tool it
+doesn't compete with professional tools.  To do this it would need to
+be enhanced.  One of the possibilities under consideration is to
+produce a *wonderful*, upwardly compatible tool which would only be
+part of the full release, or could even be a separate product.
+
+The plan in releasing the drawing tool with the runtime system was to
+entice people with something useful, but where there is an obvious
+invcentive to buy the system to generate presentations, applications
+etc.
+
+Implications for SimCity
+------------------------
+
+We see the issue as being whether or not the runtime system is free.
+IF it is not then the DUX deal for SimCity will have to be reworked.
+SimCity includes a runtime, as does the demo version.
+
+Changing the spec
+-----------------
+
+If we don't go with the free runtime we will have to change the
+product spec and resolve the SimCity issue.  Its hard to give time
+estimates, but optimistically we could be back to alpha stage (2 weeks
+ago) in a few weeks.
+
+Reputation/vaporware
+--------------------
+
+Two weeks ago we Emailed 400 people that the free runtime would be
+available, and that we would be faxing them order forms for the full
+system. There is some concern about the damage to our reputation of
+such severe changes at such a late stage.
+
+
+
+

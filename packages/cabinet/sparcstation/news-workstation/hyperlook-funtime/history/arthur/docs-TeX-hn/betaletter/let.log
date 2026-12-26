@@ -1,0 +1,57 @@
+This is TeX, C Version 3.0 (format=lplain3 90.8.9)  17 FEB 1992 12:29
+**let
+(let.tex
+LaTeX Version 2.09 <7 Dec 1989>
+(/users/arthur/TeX/TeXinputs/article.sty
+Document Style 'article'. Released 23 September 1985
+(/usr/local/lib/tex/inputs/art11.sty)
+\c@part=\count78
+\c@section=\count79
+\c@subsection=\count80
+\c@subsubsection=\count81
+\c@paragraph=\count82
+\c@subparagraph=\count83
+\c@figure=\count84
+\c@table=\count85
+)
+(/users/arthur/TeX/TeXinputs/palatino.sty
+(/usr/local/lib/tex/inputs/psfonts.sty
+\@cmrfam=\fam11
+\@cmrscale=\count86
+)) (/users/arthur/TeX/TeXinputs/a4.sty
+\afr@margin=\dimen99
+\afr@aftm=\dimen100
+)
+(/users/arthur/TeX/TeXinputs/pssfonts.tex) (let.aux) [1
+
+] [2] [3]
+Overfull \hbox (5.20708pt too wide) in paragraph at lines 153--156
+[] []\\pit11 Resource Man-ager \\prm11 The re-source man-ager is used by open-i
+ng the stack called []\\ptt11 ResourceMgr\\prm11 .
+
+\hbox(7.90349+3.11299)x424.4197, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\glue 0.0
+.\hbox(4.86667+0.0)x0.0
+..\glue 0.0
+..\glue -21.90005
+..\glue -5.475
+..\hbox(4.86667+0.0)x21.90005, glue set 21.90005fil
+...\glue 0.0 plus 1.0fil minus 1.0fil
+...\hbox(4.86667+0.0)x0.0, glue set - 5.475fil []
+..\glue 5.475
+.\penalty 0
+.\\pit11 R
+.etc.
+
+[4] (let.aux) ) 
+Here is how much of TeX's memory you used:
+ 262 strings out of 4430
+ 2275 string characters out of 63031
+ 29664 words of memory out of 262141
+ 2180 multiletter control sequences out of 9500
+ 42453 words of font info for 126 fonts, out of 72000 for 255
+ 14 hyphenation exceptions out of 607
+ 12i,5n,21p,156b,219s stack positions out of 300i,40n,60p,3000b,4000s
+
+Output written on let.dvi (4 pages, 7456 bytes).

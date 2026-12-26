@@ -1,0 +1,760 @@
+%!PS-Adobe-2.0 EPSF-1.2
+%%Creator:tim
+%%Title:HyperLook drawing.
+%%DocumentFonts: (atend)
+%%BoundingBox:0 -1 314 282
+%%EndComments
+%%EndComments
+%%BeginProcSet: HyperLook_drawlib_ps
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix 1 index type /arraytype eq 
+     {exch concat}{3 1 roll translate}ifelse} def
+/SM {setmatrix} def
+/BO {gsave newpath dup type /arraytype eq {concat} {translate} ifelse} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+/AR {	%  c s a x y -- 'x 'y
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 2 index 3 mul 10 add -20 20 arc 0 0 lineto
+	2 mul 10 add 0 moveto setmatrix currentpoint 3 -1 roll FL
+} def
+/DA {	% x1 y1 x2 y2 --
+	matrix currentmatrix 5 1 roll
+	exch 3 index sub exch 2 index sub 4 2 roll translate scale
+	0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	#Matrisk# setmatrix 0 setgray 1 setlinewidth
+} def
+/showpage {} def
+/SC {setrgbcolor} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	500 dict begin
+} def
+/EEPS {
+	end grestore end restore
+	{currentdict /EEPS known {exit} if end}loop
+} def
+%%EndProcSet
+%%EndProlog
+%%Page 1 1
+save /psnewssav exch def
+gsave
+1.000 1.000 scale
+[0.500 0 0 0.500 0 0 ]BO
+0 2 BO
+0 0 BO
+621 557 DR
+1 0 [1 0.866667 0.74902] FS
+EO
+EO
+605 541 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+21 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 16 moveto 16 16 lineto 16 0 lineto 8 0 lineto 8 8 lineto 0 8 lineto closepath gsave 1 0.75 0.5 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+0 541 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+21 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 16 moveto 16 16 lineto 16 8 lineto 8 8 lineto 8 0 lineto 0 0 lineto closepath gsave 1 0.75 0.5 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+0 0 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+21 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 16 lineto 8 16 lineto 8 8 lineto 16 8 lineto 16 0 lineto closepath gsave 1 0.75 0.5 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+605 0 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+21 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 16 0 lineto 16 16 lineto 8 16 lineto 8 8 lineto 0 8 lineto closepath gsave 1 0.75 0.5 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+25 529 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+96 26 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 24 rlineto 94 0 rlineto 0 -24 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore gsave 1 0.75 0.75 SC /Times-Italic findfont 18.0 scalefont setfont 0 6.39993 moveto (HyperDraw)show
+0 6.39992 moveto 0 -20.0 rmoveto grestore setmatrix newpath matrix currentmatrix 2 1.2 translate gsave clippath clippath grestore gsave 1 0 0 SC /Times-Italic findfont 18.0 scalefont setfont 0 6.39993 moveto (HyperDraw)show
+0 6.39992 moveto 0 -20.0 rmoveto grestore setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+574 534 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+21 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 1 0.87 0.75 SC fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+15 20 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+592 510 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave newpath MX setmatrix 48 19 moveto 0 490 rlineto 524 0 rlineto 0 -490 rlineto closepath 0 0 0 SC stroke
+MX setmatrix 49 19 translate newpath 0 0 moveto 0 489 rlineto 523 0 rlineto 0 -489 rlineto closepath clip newpath -95 -203.5 translate 0.81 0.81 0.81 SC newpath 95 203.5 moveto 0 489 rlineto 523 0 rlineto 0 -489 rlineto closepath 0 0 moveto 0 960 rlineto 710 0 rlineto 0 -960 rlineto closepath eofill
+0 0 moveto 0 960 rlineto 710 0 rlineto 0 -960 rlineto closepath 1 1 1 SC fill
+grestore gsave newpath 0 509 moveto 0 -169 rlineto 48 0 rlineto 0 169 rlineto closepath clip newpath gsave newpath 0 485 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0 0 0 SC gsave fill
+grestore 0 0 0 SC stroke
+0.94 0.94 0.94 SC 7 4 moveto 4 7 lineto 13 17 lineto 9 19 lineto 20 20 lineto 19 8 lineto 16 14 lineto closepath fill
+grestore gsave newpath 24 485 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+/Times-Roman findfont 14 scalefont setfont 8 6 moveto (T)show
+grestore gsave newpath 0 461 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+4 4 15 0 90 arc stroke
+grestore gsave newpath 24 461 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+5 20 moveto 20 5 lineto stroke
+grestore gsave newpath 0 437 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+matrix currentmatrix 3 3 translate 18 17 scale 0.5 0.5 translate 0 0 0.5 0 360 arc closepath setmatrix stroke
+grestore gsave newpath 24 437 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+4 4 moveto 0 16 rlineto 16 0 rlineto 0 -16 rlineto closepath stroke
+grestore gsave newpath 0 413 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+12 12 moveto 13 12 7.5 95 0 arc closepath stroke
+grestore gsave newpath 24 413 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+matrix currentmatrix 4 4 translate 5 0 moveto 16 0 16 16 5 arcto pop pop pop pop 16 16 0 16 5 arcto pop pop pop pop 0 16 0 0 5 arcto pop pop pop pop 0 0 16 0 5 arcto pop pop pop pop closepath setmatrix stroke
+grestore gsave newpath 0 389 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+4 4 moveto 15 10 lineto 1 8 rlineto -4 2 rlineto -4 -2 rlineto 0 -4 rlineto 4 -2 rlineto 4 0 rlineto 4 4 rlineto 0 4 rlineto stroke
+grestore gsave newpath 24 389 translate 0 0 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath 0.94 0.94 0.94 SC gsave fill
+grestore 0 0 0 SC stroke
+5 5 moveto 0 15 rlineto 15 0 rlineto -7 -7 rlineto 0 -8 rlineto stroke
+grestore gsave newpath 0 365 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore 0 0 0 SC stroke
+gsave 4 368 translate 0 0 moveto 0 17 rlineto 17 0 rlineto 0 -17 rlineto closepath 3 3 moveto 0 11 rlineto 11 0 rlineto 0 -11 rlineto closepath 0 0 0 SC eofill
+grestore 24 365 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore 0 0 0 SC stroke
+gsave 28 368 translate 0 0 moveto 0 17 rlineto 17 0 rlineto 0 -17 rlineto closepath clip newpath -24 0 moveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 24 24 rlineto -20 -24 rmoveto 0 0 0 SC stroke
+grestore grestore gsave newpath 0 341 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore 0 0 0 SC stroke
+gsave 3 353 moveto 18 0 rlineto 4 setlinewidth stroke
+grestore 24 341 moveto 0 24 rlineto 24 0 rlineto 0 -24 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore 0 0 0 SC stroke
+gsave 26 353 moveto 8 4 rlineto 0 -8 rlineto closepath 0.8 0.8 0.8 SC fill
+26 353 moveto 21 0 rmoveto -8 4 rlineto 0 -8 rlineto closepath 0.8 0.8 0.8 SC fill
+0 0 0 SC 26 353 moveto 20 0 rlineto stroke
+grestore grestore grestore gsave 48 0 translate newpath 1 1 moveto 0 17 rlineto 17 0 rlineto 0 -17 rlineto closepath 507 1 moveto 0 17 rlineto -17 0 rlineto 0 -17 rlineto closepath 0.94 0.94 0.94 SC fill
+19 1 moveto 0 17 rlineto 470 0 rlineto 0 -17 rlineto closepath 0.8 0.8 0.8 SC fill
+18 1 moveto 0 17 rlineto 489 1 moveto 0 17 rlineto 4 9.5 moveto 6 6 rlineto 0 -3 rlineto 3 0 rlineto 0 -6 rlineto -3 0 rlineto 0 -3 rlineto -6 6 rlineto 503 9.5 moveto -6 6 rlineto 0 -3 rlineto -3 0 rlineto 0 -6 rlineto 3 0 rlineto 0 -3 rlineto 6 6 rlineto 0 1 moveto 0 18 rlineto 507 0 rlineto 0 -18 rlineto closepath 0 0 0 SC stroke
+247 2 moveto 0 16 rlineto 16 0 rlineto 0 -16 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore stroke
+grestore gsave newpath 572 18 translate 1 1 moveto 0 17 rlineto 17 0 rlineto 0 -17 rlineto closepath 1 490 moveto 0 -17 rlineto 17 0 rlineto 0 17 rlineto closepath 0.94 0.94 0.94 SC fill
+1 19 moveto 0 453 rlineto 17 0 rlineto 0 -453 rlineto closepath 0.8 0.8 0.8 SC fill
+1 19 moveto 17 0 rlineto 1 473 moveto 17 0 rlineto 9.5 5 moveto 6 6 rlineto -3 0 rlineto 0 3 rlineto -6 0 rlineto 0 -3 rlineto -3 0 rlineto 6 -6 rlineto 9.5 487 moveto 6 -6 rlineto -3 0 rlineto 0 -3 rlineto -6 0 rlineto 0 3 rlineto -3 0 rlineto 6 6 rlineto 0 1 moveto 0 490 rlineto 18 0 rlineto 0 -490 rlineto closepath 0 0 0 SC stroke
+1 213 moveto 0 16 rlineto 16 0 rlineto 0 -16 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore stroke
+grestore gsave MX setmatrix 556 0 translate -1 1 moveto 0 18 rlineto 35 0 rlineto 0 -18 rlineto closepath gsave 0.94 0.94 0.94 SC fill
+grestore 0 0 0 SC stroke
+/Times-Roman findfont 12 scalefont setfont 17.5 6 moveto -13.998 0 rmoveto (100%)show
+grestore gsave MX setmatrix 49 19 translate newpath 0 0 moveto 0 489 rlineto 523 0 rlineto 0 -489 rlineto closepath clip newpath -95 -203.5 translate 0.94 0.94 0.94 SC 0 0 moveto 0 960 rlineto 710 0 rlineto 0 -960 rlineto closepath clip newpath clippath newpath newpath 0 200 moveto 710 0 rlineto 0 208 moveto 710 0 rlineto 0 216 moveto 710 0 rlineto 0 224 moveto 710 0 rlineto 0 232 moveto 710 0 rlineto 0 240 moveto 710 0 rlineto 0 248 moveto 710 0 rlineto 0 256 moveto 710 0 rlineto 0 264 moveto 710 0 rlineto 0 272 moveto 710 0 rlineto 0 280 moveto 710 0 rlineto 0 288 moveto 710 0 rlineto 0 296 moveto 710 0 rlineto 0 304 moveto 710 0 rlineto 0 312 moveto 710 0 rlineto 0 320 moveto 710 0 rlineto 0 328 moveto 710 0 rlineto 0 336 moveto 710 0 rlineto 0 344 moveto 710 0 rlineto 0 352 moveto 710 0 rlineto 0 360 moveto 710 0 rlineto 0 368 moveto 710 0 rlineto 0 376 moveto 710 0 rlineto 0 384 moveto 710 0 rlineto 0 392 moveto 710 0 rlineto 0 400 moveto 710 0 rlineto 0 408 moveto 710 0 rlineto 0 416 moveto 710 0 rlineto 0 424 moveto 710 0 rlineto 0 432 moveto 710 0 rlineto 0 440 moveto 710 0 rlineto 0 448 moveto 710 0 rlineto 0 456 moveto 710 0 rlineto 0 464 moveto 710 0 rlineto 0 472 moveto 710 0 rlineto 0 480 moveto 710 0 rlineto 0 488 moveto 710 0 rlineto 0 496 moveto 710 0 rlineto 0 504 moveto 710 0 rlineto 0 512 moveto 710 0 rlineto 0 520 moveto 710 0 rlineto 0 528 moveto 710 0 rlineto 0 536 moveto 710 0 rlineto 0 544 moveto 710 0 rlineto 0 552 moveto 710 0 rlineto 0 560 moveto 710 0 rlineto 0 568 moveto 710 0 rlineto 0 576 moveto 710 0 rlineto 0 584 moveto 710 0 rlineto 0 592 moveto 710 0 rlineto 0 600 moveto 710 0 rlineto 0 608 moveto 710 0 rlineto 0 616 moveto 710 0 rlineto 0 624 moveto 710 0 rlineto 0 632 moveto 710 0 rlineto 0 640 moveto 710 0 rlineto 0 648 moveto 710 0 rlineto 0 656 moveto 710 0 rlineto 0 664 moveto 710 0 rlineto 0 672 moveto 710 0 rlineto 0 680 moveto 710 0 rlineto 0 688 moveto 710 0 rlineto matrix currentmatrix MX setmatrix 49 19 translate stroke
+setmatrix 88 0 moveto 0 960 rlineto 96 0 moveto 0 960 rlineto 104 0 moveto 0 960 rlineto 112 0 moveto 0 960 rlineto 120 0 moveto 0 960 rlineto 128 0 moveto 0 960 rlineto 136 0 moveto 0 960 rlineto 144 0 moveto 0 960 rlineto 152 0 moveto 0 960 rlineto 160 0 moveto 0 960 rlineto 168 0 moveto 0 960 rlineto 176 0 moveto 0 960 rlineto 184 0 moveto 0 960 rlineto 192 0 moveto 0 960 rlineto 200 0 moveto 0 960 rlineto 208 0 moveto 0 960 rlineto 216 0 moveto 0 960 rlineto 224 0 moveto 0 960 rlineto 232 0 moveto 0 960 rlineto 240 0 moveto 0 960 rlineto 248 0 moveto 0 960 rlineto 256 0 moveto 0 960 rlineto 264 0 moveto 0 960 rlineto 272 0 moveto 0 960 rlineto 280 0 moveto 0 960 rlineto 288 0 moveto 0 960 rlineto 296 0 moveto 0 960 rlineto 304 0 moveto 0 960 rlineto 312 0 moveto 0 960 rlineto 320 0 moveto 0 960 rlineto 328 0 moveto 0 960 rlineto 336 0 moveto 0 960 rlineto 344 0 moveto 0 960 rlineto 352 0 moveto 0 960 rlineto 360 0 moveto 0 960 rlineto 368 0 moveto 0 960 rlineto 376 0 moveto 0 960 rlineto 384 0 moveto 0 960 rlineto 392 0 moveto 0 960 rlineto 400 0 moveto 0 960 rlineto 408 0 moveto 0 960 rlineto 416 0 moveto 0 960 rlineto 424 0 moveto 0 960 rlineto 432 0 moveto 0 960 rlineto 440 0 moveto 0 960 rlineto 448 0 moveto 0 960 rlineto 456 0 moveto 0 960 rlineto 464 0 moveto 0 960 rlineto 472 0 moveto 0 960 rlineto 480 0 moveto 0 960 rlineto 488 0 moveto 0 960 rlineto 496 0 moveto 0 960 rlineto 504 0 moveto 0 960 rlineto 512 0 moveto 0 960 rlineto 520 0 moveto 0 960 rlineto 528 0 moveto 0 960 rlineto 536 0 moveto 0 960 rlineto 544 0 moveto 0 960 rlineto 552 0 moveto 0 960 rlineto 560 0 moveto 0 960 rlineto 568 0 moveto 0 960 rlineto 576 0 moveto 0 960 rlineto 584 0 moveto 0 960 rlineto 592 0 moveto 0 960 rlineto 600 0 moveto 0 960 rlineto 608 0 moveto 0 960 rlineto 616 0 moveto 0 960 rlineto MX setmatrix 49 19 translate stroke
+grestore MX setmatrix 49 19 translate newpath 0 0 moveto 0 489 rlineto 523 0 rlineto 0 -489 rlineto closepath clip newpath -95 -203.5 translate newpath matrix currentmatrix 152 248 translate 0 0 moveto 0 384 lineto 384 384 lineto 384 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 176 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0.999752 1 scale 0 5.99962 moveto (a)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 224 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (b)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 272 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0.999752 1 scale 0 5.99962 moveto (c)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 320 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (d)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 368 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0.999752 1 scale 0 5.99962 moveto (e)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 416 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (f)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 464 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (g)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 512 224 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (h)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 264 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (1)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 312 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (2)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 360 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (3)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 408 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (4)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 456 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (5)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 504 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (6)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 552 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (7)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 136 600 translate gsave clippath clippath grestore gsave 0 0 0 SC /Times-Roman findfont 16 scalefont setfont 0 5.99962 moveto (8)show
+0 5.9996 moveto 0 -17.9984 rmoveto grestore setmatrix newpath matrix currentmatrix 152 536 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix newpath matrix currentmatrix 48 48 translate gsave clippath clippath grestore newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix 152 440 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix newpath matrix currentmatrix 48 48 translate gsave clippath clippath grestore newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix 152 344 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix newpath matrix currentmatrix 48 48 translate gsave clippath clippath grestore newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix 152 248 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix newpath matrix currentmatrix 48 48 translate gsave clippath clippath grestore newpath matrix currentmatrix 192 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 96 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 288 0 translate 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix newpath matrix currentmatrix 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.75 0.75 0.75 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix 152 248 translate 0 0 moveto 0 384 lineto 384 384 lineto 384 0 lineto closepath gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 492 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.38 0 0 0.44 492 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix [0.789 0 0 0.731 14.08 0 ]concat gsave clippath clippath grestore newpath matrix currentmatrix 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24 lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76 108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108 lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24 lineto 8 16 lineto 0 8 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 96 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 16 32 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix 0 1.919 translate 0 0 moveto 0 88 lineto 104 88 lineto 104 0 lineto closepath setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.29 0 0 0.28 444 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 24 112 translate 0 8 moveto 4 0 lineto 16 0 lineto 16 8 lineto 20 8 lineto 0 24 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 0 moveto 136 0 lineto 136 24 lineto 128 56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto 24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44 56 lineto 56 56 lineto 52 36 lineto 32 16 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 116 translate 0 12 moveto 8 0 lineto 16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 80 translate 4 8 moveto 16 4 lineto 8 4 lineto 4 0 lineto 0 4 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 8 52 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 40 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 60 56 translate gsave 0 0 0 SC newpath matrix currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 40 112 translate 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix newpath matrix currentmatrix 72 12 translate 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.19 0 0 0.24 396 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix -1 -1.875 translate 4 12 moveto 0 0 0 0 8 4 curveto 16 8 16 8 20 8 curveto 24 8 24 8 60 8 curveto 96 8 96 8 100 12 curveto 104 16 104 16 108 12 curveto 112 8 112 8 152 8 curveto 192 8 192 8 200 4 curveto 208 0 208 0 204 12 curveto 200 24 200 24 168 20 curveto 136 16 136 16 132 32 curveto 128 48 128 48 136 80 curveto 144 112 144 112 132 136 curveto 120 160 120 160 120 164 curveto 120 168 120 168 116 168 curveto 112 168 112 168 112 164 curveto 112 160 112 160 108 156 curveto 104 152 104 152 100 156 curveto 96 160 96 160 96 164 curveto 96 168 96 168 92 168 curveto 88 168 88 168 88 164 curveto 88 160 88 160 76 136 curveto 64 112 64 112 72 80 curveto 80 48 80 48 76 32 curveto 72 16 72 16 40 20 curveto 8 24 8 24 4 12 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103 150.123 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 70 13.123 translate matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103 50.123 translate gsave 0 0 0 SC newpath matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 102 50.123 translate gsave 0 0 0 SC newpath matrix currentmatrix -24 -6 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 76 33.123 translate 1 4 moveto 5 1 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 95 30.123 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 125 31.123 translate 5 5 moveto 0 3 lineto 6 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 104 48.123 translate 3.5 97.5 moveto 0 103 0 103 0 103 curveto 0 103 0 103 5 97.5 curveto 10 92 10 92 15 77 curveto 20 62 20 62 21 44.5 curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20 13.5 curveto 19 27 19 27 18 44 curveto 17 61 17 61 12 76.5 curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [0.4 0 0 0.41 300 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 2 28 translate 16 1 moveto 4 46 lineto 0 56 lineto 12 48 lineto 27 6 lineto 20 50 lineto 22 61 lineto 29 51 lineto 40 8 lineto 42 51 lineto 47 63 lineto 53 50 lineto 57 9 lineto 63 50 lineto 69 61 lineto 73 49 lineto 67 6 lineto 82 46 lineto 92 56 lineto 80 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 20 translate matrix currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 8 translate 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix newpath matrix currentmatrix 22 0 translate matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 28 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 82 28 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 42 20 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 19 15 translate 0 9 moveto 8 7 lineto 2 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 75 15 translate 0 7 moveto 6 9 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 0 77 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 19 83 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 44 86 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 66 85 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 89 78 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.42 0 0 0.42 348 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 32 64 translate 0 0 moveto 0 32 lineto 32 32 lineto 32 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 64 96 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -32 -32 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 32 96 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 32 -32 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix [-0.997 0 0 1 95.998 20 ]concat gsave clippath clippath grestore newpath matrix currentmatrix 36 0 moveto 24 0 24 0 12 12 curveto 0 24 0 24 0 36 curveto 0 48 0 48 10 54 curveto 20 60 20 60 28 56 curveto 36 52 36 52 42 38 curveto 48 24 48 24 48 12 curveto 48 0 48 0 48 0 curveto 48 0 48 0 36 0 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix 0 20 translate 36 0 moveto 24 0 24 0 12 12 curveto 0 24 0 24 0 36 curveto 0 48 0 48 10 54 curveto 20 60 20 60 28 56 curveto 36 52 36 52 42 38 curveto 48 24 48 24 48 12 curveto 48 0 48 0 48 0 curveto 48 0 48 0 36 0 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 20 translate matrix currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 8 translate 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix newpath matrix currentmatrix 20 0 translate matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 28 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 80 28 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 40 20 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 17 15 translate 0 9 moveto 8 7 lineto 2 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 73 15 translate 0 7 moveto 6 9 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 156 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.38 0 0 0.45 156 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 14 0 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix [0.789 0 0 0.731 0 0 ]concat 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24 lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76 108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108 lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24 lineto 8 16 lineto 0 8 lineto 0 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix [0.789 0 0 0.731 12.664 70.3965 ]concat gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix [0.789 0 0 0.731 12.664 23.464 ]concat gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 88 lineto 104 88 lineto 104 0 lineto closepath setmatrix setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.29 0 0 0.28 204 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 24 112 translate 0 8 moveto 4 0 lineto 16 0 lineto 16 8 lineto 20 8 lineto 0 24 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 0 moveto 136 0 lineto 136 24 lineto 128 56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto 24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44 56 lineto 56 56 lineto 52 36 lineto 32 16 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 116 translate 0 12 moveto 8 0 lineto 16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 80 translate 4 8 moveto 16 4 lineto 8 4 lineto 4 0 lineto 0 4 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 8 52 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 40 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 60 56 translate gsave 1 1 1 SC newpath matrix currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 40 112 translate 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix newpath matrix currentmatrix 72 12 translate 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.19 0 0 0.24 252 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix -1 -1.875 translate 4 12 moveto 0 0 0 0 8 4 curveto 16 8 16 8 20 8 curveto 24 8 24 8 60 8 curveto 96 8 96 8 100 12 curveto 104 16 104 16 108 12 curveto 112 8 112 8 152 8 curveto 192 8 192 8 200 4 curveto 208 0 208 0 204 12 curveto 200 24 200 24 168 20 curveto 136 16 136 16 132 32 curveto 128 48 128 48 136 80 curveto 144 112 144 112 132 136 curveto 120 160 120 160 120 164 curveto 120 168 120 168 116 168 curveto 112 168 112 168 112 164 curveto 112 160 112 160 108 156 curveto 104 152 104 152 100 156 curveto 96 160 96 160 96 164 curveto 96 168 96 168 92 168 curveto 88 168 88 168 88 164 curveto 88 160 88 160 76 136 curveto 64 112 64 112 72 80 curveto 80 48 80 48 76 32 curveto 72 16 72 16 40 20 curveto 8 24 8 24 4 12 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 102.998 150.123 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 69.998 13.122 translate matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 102.998 50.123 translate gsave 1 1 1 SC newpath matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 101.998 50.123 translate gsave 1 1 1 SC newpath matrix currentmatrix -24 -6 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 75.998 33.123 translate 1 4 moveto 5 1 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 94.998 30.122 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 124.998 31.122 translate 5 5 moveto 0 3 lineto 6 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103.998 48.123 translate 3.5 97.5 moveto 0 103 0 103 0 103 curveto 0 103 0 103 5 97.5 curveto 10 92 10 92 15 77 curveto 20 62 20 62 21 44.5 curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20 13.5 curveto 19 27 19 27 18 44 curveto 17 61 17 61 12 76.5 curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [0.4 0 0 0.41 300 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix 2 28 translate 16 1 moveto 4 46 lineto 0 56 lineto 12 48 lineto 27 6 lineto 20 50 lineto 22 61 lineto 29 51 lineto 40 8 lineto 42 51 lineto 47 63 lineto 53 50 lineto 57 9 lineto 63 50 lineto 69 61 lineto 73 49 lineto 67 6 lineto 82 46 lineto 92 56 lineto 80 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 20 translate matrix currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 8 translate 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix newpath matrix currentmatrix 22 0 translate matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 18 28 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 82 28 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 42 20 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 19 15 translate 0 9 moveto 8 7 lineto 2 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 75 15 translate 0 7 moveto 6 9 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 0 77 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 19 83 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 44 86 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 66 85 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 89 78 translate matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [0.42 0 0 0.42 348 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 32 64 translate 0 0 moveto 0 32 lineto 32 32 lineto 32 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 64 96 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -32 -32 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 32 96 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 32 -32 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix [-0.997 0 0 1 95.998 20 ]concat 36 0 moveto 24 0 24 0 12 12 curveto 0 24 0 24 0 36 curveto 0 48 0 48 10 54 curveto 20 60 20 60 28 56 curveto 36 52 36 52 42 38 curveto 48 24 48 24 48 12 curveto 48 0 48 0 48 0 curveto 48 0 48 0 36 0 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 0 20 translate 36 0 moveto 24 0 24 0 12 12 curveto 0 24 0 24 0 36 curveto 0 48 0 48 10 54 curveto 20 60 20 60 28 56 curveto 36 52 36 52 42 38 curveto 48 24 48 24 48 12 curveto 48 0 48 0 48 0 curveto 48 0 48 0 36 0 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 20 translate matrix currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 8 translate 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix newpath matrix currentmatrix 20 0 translate matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 28 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 80 28 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto -4 -20 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 40 20 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 17 15 translate 0 9 moveto 8 7 lineto 2 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 73 15 translate 0 7 moveto 6 9 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 444 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 396 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 348 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 300 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 252 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 204 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.45 0 0 0.39 156 300 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -4 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 31.311 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 39.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.19 0 0 0.24 252 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix -1 -1.875 translate 4 12 moveto 0 0 0 0 8 4 curveto 16 8 16 8 20 8 curveto 24 8 24 8 60 8 curveto 96 8 96 8 100 12 curveto 104 16 104 16 108 12 curveto 112 8 112 8 152 8 curveto 192 8 192 8 200 4 curveto 208 0 208 0 204 12 curveto 200 24 200 24 168 20 curveto 136 16 136 16 132 32 curveto 128 48 128 48 136 80 curveto 144 112 144 112 132 136 curveto 120 160 120 160 120 164 curveto 120 168 120 168 116 168 curveto 112 168 112 168 112 164 curveto 112 160 112 160 108 156 curveto 104 152 104 152 100 156 curveto 96 160 96 160 96 164 curveto 96 168 96 168 92 168 curveto 88 168 88 168 88 164 curveto 88 160 88 160 76 136 curveto 64 112 64 112 72 80 curveto 80 48 80 48 76 32 curveto 72 16 72 16 40 20 curveto 8 24 8 24 4 12 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103 150.123 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 70 13.123 translate matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103 50.123 translate gsave 0 0 0 SC newpath matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 102 50.123 translate gsave 0 0 0 SC newpath matrix currentmatrix -24 -6 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 76 33.123 translate 1 4 moveto 5 1 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 95 30.123 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 125 31.123 translate 5 5 moveto 0 3 lineto 6 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 104 48.123 translate 3.5 97.5 moveto 0 103 0 103 0 103 curveto 0 103 0 103 5 97.5 curveto 10 92 10 92 15 77 curveto 20 62 20 62 21 44.5 curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20 13.5 curveto 19 27 19 27 18 44 curveto 17 61 17 61 12 76.5 curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [0.29 0 0 0.28 204 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 24 112 translate 0 8 moveto 4 0 lineto 16 0 lineto 16 8 lineto 20 8 lineto 0 24 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 0 moveto 136 0 lineto 136 24 lineto 128 56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto 24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44 56 lineto 56 56 lineto 52 36 lineto 32 16 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 116 translate 0 12 moveto 8 0 lineto 16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 80 translate 4 8 moveto 16 4 lineto 8 4 lineto 4 0 lineto 0 4 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 8 52 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 40 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 60 56 translate gsave 0 0 0 SC newpath matrix currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 40 112 translate 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 1 1 1 SC fill
+grestore setmatrix newpath matrix currentmatrix 72 12 translate 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.38 0 0 0.44 156 252 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix [0.789 0 0 0.731 14.08 0 ]concat gsave clippath clippath grestore newpath matrix currentmatrix 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24 lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76 108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108 lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24 lineto 8 16 lineto 0 8 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 96 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 16 32 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix 0 1.919 translate 0 0 moveto 0 88 lineto 104 88 lineto 104 0 lineto closepath setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 204 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 252 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 300 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 348 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 396 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 444 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.43 0 0 0.39 492 540 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix -1 0 translate 4 4 moveto 0 0 0 0 4 0 curveto 8 0 8 0 52 0 curveto 96 0 96 0 92 4 curveto 88 8 88 8 74 10 curveto 60 12 60 12 64 22 curveto 68 32 68 32 62 48 curveto 56 64 56 64 72 64 curveto 88 64 88 64 84 68 curveto 80 72 80 72 68 76 curveto 56 80 56 80 52 80 curveto 48 80 48 80 46 80 curveto 44 80 44 80 42 80 curveto 40 80 40 80 28 76 curveto 16 72 16 72 12 68 curveto 8 64 8 64 24 64 curveto 40 64 40 64 34 48 curveto 28 32 28 32 32 22 curveto 36 12 36 12 22 10 curveto 8 8 8 8 4 4 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 34.3105 79 translate matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 42.3105 75 translate 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.19 0 0 0.24 396 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix -1 -1.875 translate 4 12 moveto 0 0 0 0 8 4 curveto 16 8 16 8 20 8 curveto 24 8 24 8 60 8 curveto 96 8 96 8 100 12 curveto 104 16 104 16 108 12 curveto 112 8 112 8 152 8 curveto 192 8 192 8 200 4 curveto 208 0 208 0 204 12 curveto 200 24 200 24 168 20 curveto 136 16 136 16 132 32 curveto 128 48 128 48 136 80 curveto 144 112 144 112 132 136 curveto 120 160 120 160 120 164 curveto 120 168 120 168 116 168 curveto 112 168 112 168 112 164 curveto 112 160 112 160 108 156 curveto 104 152 104 152 100 156 curveto 96 160 96 160 96 164 curveto 96 168 96 168 92 168 curveto 88 168 88 168 88 164 curveto 88 160 88 160 76 136 curveto 64 112 64 112 72 80 curveto 80 48 80 48 76 32 curveto 72 16 72 16 40 20 curveto 8 24 8 24 4 12 curveto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 102.998 150.123 translate gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 69.998 13.122 translate matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 102.998 50.123 translate gsave 1 1 1 SC newpath matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 101.998 50.123 translate gsave 1 1 1 SC newpath matrix currentmatrix -24 -6 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 75.998 33.123 translate 1 4 moveto 5 1 lineto 0 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 94.998 30.122 translate 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 124.998 31.122 translate 5 5 moveto 0 3 lineto 6 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 103.998 48.123 translate 3.5 97.5 moveto 0 103 0 103 0 103 curveto 0 103 0 103 5 97.5 curveto 10 92 10 92 15 77 curveto 20 62 20 62 21 44.5 curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20 13.5 curveto 19 27 19 27 18 44 curveto 17 61 17 61 12 76.5 curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [0.29 0 0 0.28 444 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 24 112 translate 0 8 moveto 4 0 lineto 16 0 lineto 16 8 lineto 20 8 lineto 0 24 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 0 moveto 136 0 lineto 136 24 lineto 128 56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto 24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44 56 lineto 56 56 lineto 52 36 lineto 32 16 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 116 translate 0 12 moveto 8 0 lineto 16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 32 80 translate 4 8 moveto 16 4 lineto 8 4 lineto 4 0 lineto 0 4 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 8 52 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 16 40 translate 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix 60 56 translate gsave 1 1 1 SC newpath matrix currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix 1 setlinewidth stroke
+grestore setmatrix newpath matrix currentmatrix 40 112 translate 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 0 0 0 SC fill
+grestore setmatrix newpath matrix currentmatrix 72 12 translate 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96 lineto closepath gsave 1 1 1 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix setmatrix setmatrix setmatrix newpath matrix currentmatrix [0.38 0 0 0.45 492 588 ]concat gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 14 0 translate gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix [0.789 0 0 0.731 0 0 ]concat 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24 lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76 108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108 lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24 lineto 8 16 lineto 0 8 lineto 0 0 lineto closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 1 1 1 SC stroke
+grestore setmatrix newpath matrix currentmatrix [0.789 0 0 0.731 12.664 70.3965 ]concat gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix [0.789 0 0 0.731 12.664 23.464 ]concat gsave 1 1 1 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 64 0 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 0 moveto 0 88 lineto 104 88 lineto 104 0 lineto closepath setmatrix setmatrix setmatrix setmatrix gsave newpath 0 0 0 SC 1 1 1 SC MX setmatrix 49 19 translate grestore grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+140 534 BO
+0 0 BO
+%EPS: tim, HyperLook capture, Wed 10 Jun 1992
+420 21 DR
+gsave
+grestore clip newpath
+-0 -0 1 1 BEPS
+%prolog
+
+%body
+10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave /LucidaSans-BoldItalic findfont 12 scalefont setfont newpath 1 1 moveto 0 18 rlineto 417 0 rlineto 0 -18 rlineto closepath clip newpath 1 1 moveto 0 18 rlineto 417 0 rlineto 0 -18 rlineto closepath 1 0.87 0.75 SC fill
+4 1 moveto 0 18 rlineto 411 0 rlineto 0 -18 rlineto closepath clip newpath 0 0 0 SC 209.5 3 moveto -203.482 0 rmoveto (/tmp_mnt/usr/ui/work/HyperLook/draw/chessboard.draw \(*\))show
+grestore MX setmatrix end
+
+%trailer
+
+EEPS
+gsave
+grestore
+EO
+EO
+EO
+grestore psnewssav restore
+%%Trailer
+%%DocumentFonts: Times-Italic
+%%+ Times-Roman
+%%+ LucidaSans-BoldItalic

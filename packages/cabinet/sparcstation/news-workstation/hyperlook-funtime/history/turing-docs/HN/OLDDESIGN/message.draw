@@ -1,0 +1,63 @@
+BeginDrawing
+MX 0 0 720.0 596.0 false BL false WH 1 DR [
+MX 0.0 596.0 472.0 -596.0 true BL false WH 1 32 RR
+MX 192.0 88.0 96.0 -36.0 true BL true WH 1 32 RR
+MX 52.0 192.0 96.0 -36.0 true BL true WH 1 32 RR
+MX 32.0 324.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 308.0 324.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 100.0 444.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 244.0 444.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 312.0 192.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 192.0 192.0 96.0 -36.0 true BL true WH 1 32 RR
+MX 192.0 324.0 96.0 -36.0 true BL true WH 1 32 RR
+MX 208.0 57.6001 64.0072 26.3999 true BL false WH 1 /Helvetica /Center [ (Window)
+] TE
+MX 68.0 161.6001 50.0219 26.3999 true BL false WH 1 /Helvetica /Center [ (Group)
+] TE
+MX 48.0 293.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 324.0 293.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 116.0 413.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 260.0 413.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 328.0 161.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 208.0 161.6001 50.0219 26.3999 true BL false WH 1 /Helvetica /Center [ (Group)
+] TE
+MX 208.0 293.6001 50.0219 26.3999 true BL false WH 1 /Helvetica /Center [ (Group)
+] TE
+MX 328.0 156.0 -76.0 -68.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 232.0 88.0 -116.0 68.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 240.0 88.0 0.0 68.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 240.0 192.0 0.0 96.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 228.0 192.0 -84.0 96.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 252.0 192.0 72.0 96.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 228.0 324.0 -32.0 84.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 248.0 324.0 24.0 84.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 240.0 52.0 0.0 -32.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 92.0 192.0 -36.0 36.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 100.0 192.0 -12.0 52.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 108.0 192.0 12.0 24.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 20.0 542.4001 123.958 33.5999 true BL false WH 2 /Times-Roman /Center [ 
+(HyperNeWS) ] TE
+MX 292.0 532.0 40.0 -84.0 true BL false WH 2 2 AR
+MX 372.0 432.0 168.0 0.0 true BL false WH 2 2 LI
+MX 548.0 400.0 -232.0 0.0 true BL false WH 2 0 LI
+MX 316.0 400.0 -56.0 -72.0 true BL false WH 2 2 AR
+MX 256.0 288.0 0.0 -80.0 true BL false WH 2 2 LI
+MX 256.0 156.0 0.0 -60.0 true BL false WH 2 2 LI
+MX 284.0 76.0 248.0 0.0 true BL false WH 2 2 LI
+MX 288.0 44.0 -36.0 -36.0 true BL false WH 2 2 AR
+MX 288.0 44.0 256.0 0.0 true BL false WH 2 0 LI
+MX 228.0 526.4001 59.1358 21.5999 true BL false WH 2 /Helvetica-BoldOblique
+/Center [ (Message) ] TE
+MX 544.0 444.0 176.0 -56.0 true BL true WH 1 RE
+MX 544.0 88.0 176.0 -56.0 true BL true WH 1 RE
+MX 576.0 401.6001 114.029 26.3999 true BL false WH 1 /Helvetica /Center [ (Client\
+ process) ] TE
+MX 576.0 45.6001 114.029 26.3999 true BL false WH 1 /Helvetica /Center [ (Client\
+ process) ] TE
+] ME
+EndDrawing

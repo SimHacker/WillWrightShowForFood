@@ -1,0 +1,44 @@
+
+Hi folks,
+
+Here is a discussion of the problem of pinnable menus.  
+Some facts..
+
+- I would like to use TNT menus because of political reasons and
+  because they are hard to implement.
+- Menus are BIG and should be shared when possible. Every window
+  has a window menu. They could be shared for example.
+- Once a menu has been pinned it should become a private
+  slave of the invoker.
+- We need some mechanism so that menus can be saved.
+
+One solution, the best solution is to reimplement menus and make them
+sub classes of class frame. This would make menus editable and saveable
+and it is then easy to make a slave out of a pinned menu.
+
+However, this turns out not to be feasible since it requires too much
+knowledge of the TNT internals. It is possible to make the tracking
+service follow the menu button but it is too hard to avoid other windows
+picking up some of the events for stayup menus. 
+
+More feasable solution:
+- To make the menus saveable (in the HN sense) we must put a
+  wrapper around the TNT data structure. This means that we
+  need to create a hn plug-in class which contains the menu
+  description (of the menu and its submenus). This means duplication of
+  data.
+- When the menu is shown the first time the TNT version of the
+  menu is created. Saves some space.
+- To share the menu it is declared as a scoped variable.
+
+When a menu is shown initially it is made a slave of the invoker
+(the object showing it) and the menu is show as usual. If the
+user pins the menu (or any of the sub menus) a new slave of class
+pinnedmenu is created (this slave then owns the TNT menu). The pinnedmenu 
+should remember from which original it came. This is required since the
+next time the original menu is shown in the same context we need to
+check whether there is already a pinned version. If that is the case the pinned
+version is used. The pinned menu should be destroy either when the orginal
+menu is changed in any way or when all its submenus are unpinned.
+
+

@@ -1,0 +1,23 @@
+BeginDrawing
+MX 0 0 279.9959 127.9996 false BL false WH 1 DR [
+0.8071 0 0 0.8122 0 0 346.9036 157.6001 true BL false WH 1 DR [
+MX 152 136 30.2677 21.6001 true BL false WH 1 /Times-Roman /Left [(Size?)] TE
+MX 64 96 32.6199 21.6001 true BL false WH 1 /Times-Roman /Left [(Small)] TE
+MX 144 88 47.4038 21.6001 true BL false WH 1 /Times-Roman /Left [(Medium)] TE
+MX 232 96 32.5917 21.6001 true BL false WH 1 /Times-Roman /Left [(Large)] TE
+MX 0 56 50.9036 21.6001 true BL false WH 1 /Times-Roman /Left [(Not Lion)] TE
+MX 296 0 50.9036 21.6001 true BL false WH 1 /Times-Roman /Left [(Not Lion)] TE
+MX 208 0 26.4178 21.6001 true BL false WH 1 /Times-Roman /Left [(Lion)] TE
+MX 152 40 26.4178 21.6001 true BL false WH 1 /Times-Roman /Left [(Lion)] TE
+MX 272 56 37.2816 21.6001 true BL false WH 1 /Times-Roman /Left [(Furry?)] TE
+MX 224 32 21.7557 21.6001 true BL false WH 1 /Times-Roman /Left [(Yes)] TE
+MX 320 32 17.108 21.6001 true BL false WH 1 /Times-Roman /Left [(No)] TE
+MX 152 133.6 -96 -56 true BL true WH 1 2 LI
+MX 176 133.6 96 -56 true BL true WH 1 2 LI
+MX 280 53.6 -48 -32 true BL true WH 1 2 LI
+MX 296 53.6 24 -32 true BL true WH 1 2 LI
+MX 168 85.6 0 -16 true BL true WH 1 2 LI
+MX 168 133.6 0 -24 true BL true WH 1 0 LI
+] ME
+] ME
+EndDrawing

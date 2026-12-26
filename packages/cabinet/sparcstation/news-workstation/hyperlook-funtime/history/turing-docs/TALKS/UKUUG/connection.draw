@@ -1,0 +1,62 @@
+BeginDrawing
+MX 0 0 600.0 520.0 false BL false WH 1 DR [
+MX 0.0 520.0 184.0 -480.0 true BL true WH 1 32 RR
+MX 416.0 520.0 184.0 -480.0 true BL true WH 1 32 RR
+MX 0.0 356.0 184.0 -316.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 416.0 356.0 184.0 -356.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 0.0 236.0 184.0 -236.0 true BL true 0.81 0.81 0.81 1 1 32 RR
+MX 192.0 156.0 64.0 64.0 true BL true WH 1 0 AR
+MX 192.0 112.0 100.0 100.0 true BL true WH 1 0 AR
+MX 192.0 284.0 64.0 -64.0 true BL true WH 1 0 AR
+MX 144.0 156.0 52.0 0.0 true BL true WH 1 1 LI
+MX 144.0 112.0 52.0 0.0 true BL true WH 1 1 LI
+MX 196.0 284.0 -52.0 0.0 true BL true WH 1 2 LI
+MX 24.0 321.6001 96.4602 26.3999 true BL false WH 1 /Times-Roman /Left [ (NeWS\
+ server) ] TE
+MX 440.0 321.6001 96.4602 26.3999 true BL false WH 1 /Times-Roman /Left [ (NeWS\
+ server) ] TE
+MX 24.0 485.6001 80.4768 26.3999 true BL false WH 1 /Times-Roman /Left [ (Machine\
+ A) ] TE
+MX 440.0 481.6001 79.4869 26.3999 true BL false WH 1 /Times-Roman /Left [ 
+(Machine B) ] TE
+MX 24.0 201.6001 92.9685 26.3999 true BL false WH 1 /Times-Roman /Left [ 
+(HyperNeWS) ] TE
+MX 48.0 172.0 88.0 -32.0 true BL true WH 1 OV
+MX 48.0 128.0 88.0 -32.0 true BL true WH 1 OV
+MX 48.0 84.0 88.0 -32.0 true BL true WH 1 OV
+MX 48.0 40.0 88.0 -32.0 true BL true WH 1 OV
+MX 40.0 316.0 104.0 -64.0 true BL true WH 1 OV
+MX 456.0 316.0 104.0 -64.0 true BL true WH 1 OV
+MX 40.0 460.0 104.0 -64.0 true BL true WH 1 OV
+MX 456.0 456.0 104.0 -64.0 true BL true WH 1 OV
+MX 56.0 146.4001 69.2579 21.5999 true BL false WH 1 /Helvetica /Center [ 
+(component) ] TE
+MX 56.0 102.4001 69.2579 21.5999 true BL false WH 1 /Helvetica /Center [ 
+(component) ] TE
+MX 56.0 58.4001 69.2579 21.5999 true BL false WH 1 /Helvetica /Center [ 
+(component) ] TE
+MX 56.0 14.4001 69.2579 21.5999 true BL false WH 1 /Helvetica /Center [ 
+(component) ] TE
+MX 60.0 260.4001 63.7975 39.5999 true BL false WH 1 /Helvetica /Center [ 
+(PostScript) (client) ] TE
+MX 476.0 260.4001 63.7975 39.5999 true BL false WH 1 /Helvetica /Center [ 
+(PostScript) (client) ] TE
+MX 76.0 408.4001 33.4455 39.5999 true BL false WH 1 /Helvetica /Center [ (UNIX) 
+(client) ] TE
+MX 492.0 404.4001 33.4455 39.5999 true BL false WH 1 /Helvetica /Center [ (UNIX)
+(client) ] TE
+MX 292.0 212.0 0.0 120.0 true BL true WH 1 0 LI
+MX 192.0 428.0 100.0 -100.0 true BL true WH 1 0 AR
+MX 196.0 428.0 -52.0 0.0 true BL true WH 1 2 LI
+MX 456.0 424.0 -64.0 0.0 true BL true WH 1 1 LI
+MX 456.0 284.0 -64.0 0.0 true BL true WH 1 1 LI
+MX 392.0 424.0 -64.0 -64.0 true BL true WH 1 0 AR
+MX 204.0 68.0 124.0 124.0 true BL true WH 1 0 AR
+MX 144.0 68.0 60.0 0.0 true BL true WH 1 1 LI
+MX 328.0 360.0 0.0 -172.0 true BL true WH 1 0 LI
+MX 392.0 284.0 -32.0 -32.0 true BL true WH 1 0 AR
+MX 360.0 252.0 0.0 -92.0 true BL true WH 1 0 LI
+MX 220.0 24.0 140.0 140.0 true BL true WH 1 0 AR
+MX 220.0 24.0 -76.0 0.0 true BL true WH 1 2 LI
+] ME
+EndDrawing

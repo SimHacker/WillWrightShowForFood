@@ -1,0 +1,111 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: boffin
+BeginDrawing
+MX 0 0 683.375 839 false Bl false Wh 9 DR [
+MX 34 683.2 474.749 43.1999 true Bl false Wh 4 /Helvetica-Bold /Left
+[(Open windows with HyperLook)
+] TE
+MX 682 32 -675 0 true Bl false Wh 1 0 LI
+MX 590 0.199997 93.3755 14.4 true Bl false Wh 1 /Helvetica /Left
+[(HyperLookP/F/US/28.5.92)
+] TE
+MX 7 5 61.1572 24 false Bl false Wh 1 DR [
+0.5 0 0 0.5 0 24 122 -48 false Bl false Wh 9 RE
+0.18 0 0 0.18 1.5 22.5 331.429 -120.188 true Bl true Wh 9 120 RR
+0.5 0 0 0.5 25.5 20 12 -12 true Bl true Bl 2 OV
+0.5 0 0 0.5 14.5 15.5 20 8 true Bl true Bl 1 [20 4 20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8] PO
+0.5 0 0 0.5 25.5 1.5 48 42 false Bl true Bl 9 [16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42] PO
+0.5 0 0 0.5 39.5 22.5 42 -42 false Bl true Bl 9 OV
+]ME
+MX 68 0.199997 81.7994 14.4 true Bl false Wh 1 /Helvetica /Left
+[(Registered Trade Mark)
+] TE
+MX 0 741 410.541 98 false Bl false Wh 9 (arthur) (HyperLook EPSF file) () [0 0 155 37] EPSS [(%newpath 1 setgray 0 0 155 37 rectpath fill
+)][[(systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+)] ][()][] EPS2
+MX 401 829 281.526 -3 true Bl true Bl 1 RE
+MX 315 0 128.495 14.4 true Bl false Wh 1 /Helvetica /Left
+[(This sheet prepared with HyperLook)
+] TE
+MX 445 6 8 10.4 true Bl false Wh 1 /Helvetica /Left
+[(TM)
+] TE
+MX 35 624 497.175 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(At last....HyperLook, the successor to HyperNeWS has arrived)
+] TE
+MX 34 588 498.202 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(Here are seven reasons why you should order HyperLook now)
+] TE
+MX 35 484.8 8 -8 true Bl true Bl 1 RE
+MX 55 469 149.075 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(Even easier to use)
+] TE
+MX 35 452.8 8 -8 true Bl true Bl 1 RE
+MX 55 437 586.275 26.3999 true Bl false Wh 4 /Helvetica /Right
+[(We'll give you 15% discount if we receive an order before 30th June 1992)
+] TE
+MX 478 578 73 9.52174 false Bl true Wh 9 (boffin) (HyperLook EPSF file) () [0 0 115 15] EPSS [()][[(systemdict /shareddict known {
+	.5 .62 1 .75 .75 .75
+} {
+	.3 .3 .3 .7 .7 .7
+} ifelse
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	8 -2 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+} dup 5 1 roll exec -2 1 translate exec
+)] ][()][] EPS2
+MX 47 112.8 586.942 61.5999 true Bl false Wh 4 /Helvetica /Center
+[(Complete the attached order form now to get your copy)
+(of HyperLook)
+] TE
+MX 383 819 11.5519 14.4 true Bl false Wh 1 /Helvetica /Center
+[(TM)
+] TE
+MX 275 547 8 -8 true Bl true Bl 1 RE
+MX 295 531.2 258.083 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(It's faster and uses less memory)
+] TE
+MX 275 514.8 8 -8 true Bl true Bl 1 RE
+MX 295 499 296.134 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(Full support of OpenWindows2 and 3)
+] TE
+MX 275 482.8 8 -8 true Bl true Bl 1 RE
+MX 295 466 366.172 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(HyperLook is fully supported and documented)
+] TE
+MX 35 548 8 -8 true Bl true Bl 1 RE
+MX 55 532.2 85.013 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(New Tools)
+] TE
+MX 35 516.8 8 -8 true Bl true Bl 1 RE
+MX 55 501 193.067 26.3999 true Bl false Wh 4 /Helvetica /Center
+[(Improved User Interface)
+] TE
+]-3 88 ME
+EndDrawing

@@ -1,0 +1,148 @@
+head	1.1;
+access;
+symbols;
+locks
+	tim:1.1; strict;
+comment	@% @;
+
+
+1.1
+date	92.06.08.13.20.22;	author tim;	state Exp;
+branches;
+next	;
+
+
+desc
+@HyperLook press release
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@% $Id$
+\documentstyle[11pt,a4]{article}
+\parindent 0pt
+\parskip 0.3em
+\def\hl{HyperLook}
+\begin{document}
+
+\begin{center}
+  \Large\bf The Turing Institute launches HyperLook, a next-generation
+  application design tool for OpenWindows.
+\end{center}
+
+\begin{center}
+{\Large\bf Open Windows with \hl{}}
+\end{center}
+In every struggle there is a moment when the skilful use of new
+technology tips the balance in favour of one side.  The Turing
+Institute's launch of \hl{} is such a moment in the window wars.  It
+establishes OpenWindows as the first choice of windowing environment
+for application developer sites world-wide.  In this time it has been
+used in large blue-chip multinationals, small and medium sized
+enterprises, research institutes and universities.  users.  It is
+tuned to the needs of a wide range of real users.
+
+\hl{} provides an unprecedented combination of power, flexibility and
+ease of use.  It saves time and money by simplifying the user
+interface design process and its power is proven.  It breaks new
+ground for Unix development environments in 3 areas: rapid application
+development; ease of use; and design and graphics
+
+\subsection*{Rapid Application Development}
+
+Previously it has been very hard to develop user-interfaces 
+to applications in Unix environments.
+\hl{} provides an interactive
+environment which allows interfaces to be drawn on the screen. 
+There
+is no prototyping stage --- all interfaces are of production quality.
+
+Applications can interface to \hl{} using a very simple protocol.
+A 'C' implementation of this protocol is provided, allowing any
+Unix programming language to interface to HyperLook.
+
+\hl{} contains an integrated help capability, which
+provides high quality on-line help for applications with
+no programming effort.
+
+The combination of features provided by \hl{} radically alters the
+economics of delivering high quality applications with state of the
+art interfaces under OpenWindows.  Reduction of user interface
+development time cuts costs in the software engineering cycle of
+OpenWindows applications and brings competitive advantage through
+reduced time to market.
+
+\subsection*{Ease of Use}
+
+\hl{} is an interactive environment, not a toolkit.  It is designed to
+be easy to learn by users of different levels of sophistication.  The
+system uses the well known stack/card model of screen design.  Most
+interfaces can literally be drawn using a combination of direct
+manipulation, cut and paste and the built-in drawing tool.
+
+HyperLook components can be programmed interactively.  Many examples
+are provided.  The scripting language used is PostScript, opening up
+the possibilities provided by its powerful graphics.  A C-like
+scripting language is also available.  It is not necessary to use
+interactive scripting, \hl{} can be programmed from any UNIX
+application using the language of your choice.
+
+\hl{} is simple, extensible and fully configurable.
+The combination of these features means that it is possible to develop
+interesting interfaces within a few hours of using the system for
+the first time.
+
+\subsection*{Design and Graphics}
+
+\hl{} uses the PostScript graphics.
+The system provides a fully featured PostScript graphics editor 
+which can be used to design objects and windows.
+You can change the appearance and behaviour of objects interactively.
+This goes far beyond the capability of conventional interface design systems.
+
+The architecture of HyperLook is such that interfaces created by a designer 
+can be easily connected to complex applications.
+
+\subsection*{Product Information}
+
+\hl{} requires OpenWindows version 2 or 3.  It runs on Sparc platforms
+under SunOS 4.1 or Solaris.  A colour or greyscale monitor is
+recommended.
+
+The \hl{} system includes:
+\begin{itemize}
+\item{} the \hl{} application design tool
+\item{} a fully integrated PostScript graphics editor
+\item{} a C language development kit
+\item{} User and Reference Manuals
+\item{} tutorial examples and demonstrations
+\item{} a licence to distribute run-time copies of \hl{} at no charge
+\end{itemize}
+
+Also available is the \hl{} developers pack with the following
+features:
+\begin{itemize}
+\item{} A complete set of OPEN LOOK objects for the development of
+  OPEN LOOK interfaces
+\item{} Programming tools.  Object Browser, Class browser and enhanced
+  editing facilties
+\item{} A C-like scripting language
+\item{} High level language interfaces
+\end{itemize}
+The developers pack is ideal for developers of production-quality
+applications.
+
+\subsection*{Price and Availability}
+
+{\large\bf Turing (deadline Friday 29th May)}
+
+\subsection*{Contacts}
+
+{\large\sf Good Relations (deadline Friday 29th May)}
+
+\end{document}
+@

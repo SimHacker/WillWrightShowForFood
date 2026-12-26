@@ -1,0 +1,940 @@
+%! nup.pre.ps -- Prelude for n-up printing. $Revision: 4.2 $
+/$Nup
+75
+dict
+def
+$Nup
+begin/spots
+@#@Pages@#@
+def/reverse?
+@#@Rev@#@
+def/startspot
+@#@Start@#@
+def
+gsave/transforms[/ind
+0
+def[2
+4
+8
+16]{spots
+eq{exit}if/ind
+ind
+1
+add
+def}forall/upright?[false
+true
+false
+true]ind
+get
+def/numwide[2
+2
+4
+4]ind
+get
+def/sfactor[0.5833
+0.4444
+0.2916
+0.2222]ind
+get
+def/pwidth
+sfactor
+612
+mul
+def/pheight
+sfactor
+792
+mul
+def
+upright?{/width
+544
+def/height
+704
+def}{/width
+714
+def/height
+462
+def}ifelse
+reverse?{spots
+1
+sub
+-1
+0}{0
+1
+spots
+1
+sub}ifelse{/p
+exch
+def
+initmatrix
+upright?{34
+44
+translate}{537
+39
+translate
+90
+rotate}ifelse
+p
+numwide
+mod
+pwidth
+mul
+height
+p
+numwide
+idiv
+1
+add
+pheight
+mul
+sub
+translate
+sfactor
+dup
+scale
+matrix
+currentmatrix}for]def
+grestore/spot
+startspot
+def/pods[/showpage/copypage/erasepage/initgraphics/initmatrix/initclip/defaultmatrix
+/currentmatrix/setmatrix/restore/gsave/grestore/grestoreall]def/+s
+128
+string
+dup
+0(+)putinterval
+def/-s
+128
+string
+dup
+0(-)putinterval
+def/namestr
+128
+string
+def
+pods{dup
+namestr
+cvs
+dup
+length/l
+exch
+def
+-s
+exch
+1
+exch
+putinterval
+systemdict
+exch
+get
+-s
+0
+l
+1
+add
+getinterval
+exch
+def}forall/psave{-gsave[/newpath
+load{/moveto
+load}{/lineto
+load}{/curveto
+load}{/closepath
+load}pathforall]-grestore}def/prestore{cvx
+exec}def
+gsave
+initgraphics
+clippath/page-clip
+psave
+def
+grestore/astr
+128
+string
+def/numstr
+10
+string
+def/$arrays
+50
+dict
+def/a2s{/l
+0
+def{100
+mul
+cvi
+numstr
+cvs
+astr
+exch
+l
+exch
+dup
+length
+l
+add/l
+exch
+def
+putinterval
+astr
+l(:)putinterval/l
+l
+1
+add
+def}forall
+astr
+0
+l
+1
+sub
+getinterval}def/arrdef{exch
+a2s
+exch
+$arrays
+3
+1
+roll
+put}def/arrload{a2s
+$arrays
+exch
+2
+copy
+known{get
+true}{false}ifelse}def/m
+matrix
+def/m2
+matrix
+def/m3
+matrix
+def/fix-gstate{psave
+clippath
+psave
+4
+2
+roll
+fix-trans
+-initclip
+prestore
+clip
+prestore}def/fix-trans{/newspot
+exch
+def/oldspot
+exch
+def
+m
+-currentmatrix
+transforms
+oldspot
+get
+m2
+invertmatrix
+m3
+concatmatrix
+transforms
+newspot
+get
+m
+concatmatrix
+-setmatrix}def/page-edges{-gsave
++initgraphics
+-initclip
+0.0
+setlinewidth
+newpath
+0
+0
+moveto
+0
+792
+lineto
+612
+792
+lineto
+612
+0
+lineto
+closepath
+stroke
+-grestore}def/+defaultmatrix{transforms
+spot
+get
+exch
+copy}def/+initmatrix{m
++defaultmatrix
+-setmatrix}def/+initgraphics{-initgraphics
++initmatrix
++initclip}def/+initclip{psave
+m
+-currentmatrix
+-initclip
++defaultmatrix
+page-clip
+prestore
+clip
+-setmatrix
+prestore}def/+showpage{+copypage
++erasepage
++initgraphics}def/+copypage{page-edges
+spot
+1
+add
+dup
+spots
+eq{-copypage
+-erasepage
+pop
+0}if/spot
+exch
+def}def/+erasepage{-gsave
++initgraphics
+page-clip
+prestore
+1
+setgray
+fill
+-grestore}def/+restore{spot
+exch
+-restore
+dup
+spot
+ne{dup
+spot
+exch
+fix-gstate/spot
+exch
+def}{pop}ifelse}def/+gsave{-gsave
+m
+-currentmatrix
+spot
+arrdef}def/+grestore{-grestore
+m
+-currentmatrix
+arrload{spot
+fix-gstate}if}def/+grestoreall{-grestoreall
+m
+-currentmatrix
+arrload{spot
+fix-gstate}if}def/+currentmatrix{-currentmatrix
+dup
+spot
+arrdef}def/+setmatrix{dup
+-setmatrix
+dup
+arrload{spot
+fix-trans
+pop}{(bad setmatrix: )print
+==}ifelse}def
+pods{/pod
+exch
+def
+userdict
+pod[$Nup/begin
+load
+pod
+namestr
+cvs
+dup
+length/l
+exch
+def
++s
+exch
+1
+exch
+putinterval
++s
+0
+l
+1
+add
+getinterval
+cvn
+cvx/end
+load]cvx
+put}forall
+end
+initgraphics
+%!PS-Adobe-2.0
+%%Creator: dvips, version 5.41 (C) 1986-90 Radical Eye Software
+%%Title: funds.dvi
+%%Pages: 12 1
+%%BoundingBox: 0 0 612 792
+%%DocumentFonts: Helvetica Helvetica-Bold Helvetica-Oblique
+%%EndComments
+%%BeginProcSet: tex.pro
+/TeXDict 200 dict def TeXDict begin /N /def load def /B{bind def}N /S /exch
+load def /X{S N}B /TR /translate load N /isls false N /vsize 10 N /@rigin{
+isls{[0 1 -1 0 0 0]concat}if 72 Resolution div 72 VResolution div neg scale
+Resolution VResolution vsize neg mul TR matrix currentmatrix dup dup 4 get
+round 4 exch put dup dup 5 get round 5 exch put setmatrix}B /@letter{/vsize 10
+N}B /@landscape{/isls true N /vsize -1 N}B /@a4{/vsize 10.6929133858 N}B /@a3{
+/vsize 15.5531 N}B /@ledger{/vsize 16 N}B /@legal{/vsize 13 N}B /@manualfeed{
+statusdict /manualfeed true put}B /@copies{/#copies X}B /FMat[1 0 0 -1 0 0]N
+/FBB[0 0 0 0]N /df{/sf 1 N /fntrx FMat N df-tail}B /dfs{div /sf X /fntrx[sf 0
+0 sf neg 0 0]N df-tail}B /df-tail{/nn 8 dict N nn begin /FontType 3 N
+/FontMatrix fntrx N /FontBBox FBB N string /base X array /BitMaps X /BuildChar
+{CharBuilder}N /Encoding IE N end dup{/foo setfont}2 array copy cvx N load 0
+nn put /ctr 0 N[}B /E{pop nn dup definefont setfont}B /ch-image{ch-data dup
+type /stringtype ne{ctr get /ctr ctr 1 add N}if}B /ch-width{ch-data dup length
+5 sub get}B /ch-height{ch-data dup length 4 sub get}B /ch-xoff{128 ch-data dup
+length 3 sub get sub}B /ch-yoff{ch-data dup length 2 sub get 127 sub}B /ch-dx{
+ch-data dup length 1 sub get}B /ctr 0 N /CharBuilder{save 3 1 roll S dup /base
+get 2 index get S /BitMaps get S get /ch-data X pop /ctr 0 N ch-dx 0 ch-xoff
+ch-yoff ch-height sub ch-xoff ch-width add ch-yoff setcachedevice ch-width
+ch-height true[1 0 0 -1 -.1 ch-xoff sub ch-yoff .1 add]{ch-image}imagemask
+restore}B /D{/cc X dup type /stringtype ne{]}if nn /base get cc ctr put nn
+/BitMaps get S ctr S sf 1 ne{dup dup length 1 sub dup 2 index S get sf div put
+}if put /ctr ctr 1 add N}B /I{cc 1 add D}B /bop{userdict /bop-hook known{
+bop-hook}if /SI save N @rigin 0 0 moveto}B /eop{clear SI restore showpage
+userdict /eop-hook known{eop-hook}if}B /@start{userdict /start-hook known{
+start-hook}if /VResolution X /Resolution X 1000 div /DVImag X /IE 256 array N
+0 1 255{IE S 1 string dup 0 3 index put cvn put}for}B /p /show load N /RMat[1
+0 0 -1 0 0]N /BDot 260 string N /v{/ruley X /rulex X V}B /V{gsave TR -.1 -.1
+TR 1 ruley scale rulex 1 false RMat{BDot}imagemask grestore}B /a{moveto}B
+/delta 0 N /tail{dup /delta X 0 rmoveto}B /M{S p delta add tail}B /b{S p tail}
+B /c{-4 M}B /d{-3 M}B /e{-2 M}B /f{-1 M}B /g{0 M}B /h{1 M}B /i{2 M}B /j{3 M}B
+/k{4 M}B /l{p -4 w}B /m{p -3 w}B /n{p -2 w}B /o{p -1 w}B /q{p 1 w}B /r{p 2 w}
+B /s{p 3 w}B /t{p 4 w}B /w{0 rmoveto}B /x{0 S rmoveto}B /y{3 2 roll p a}B /bos
+{/SS save N}B /eos{clear SS restore}B end
+%%EndProcSet
+%%BeginProcSet: texps.pro
+TeXDict begin /rf{655360 div mul Resolution mul 7227 div /PixPerEm X findfont
+dup length 1 add dict /nn X{1 index /FID ne{nn 3 1 roll put}{pop pop}ifelse}
+forall 256 dict begin nn /Encoding get 0 1 255{2 copy get 3 index 2 index get
+1000 mul PixPerEm div N pop}for pop pop nn /Metrics currentdict put end
+/fontname X /nn dup nn definefont[PixPerEm 0 0 PixPerEm neg 0 0]makefont N
+fontname{/foo setfont}2 array copy cvx N fontname load 0 nn put}B
+/ObliqueSlant{dup sin S cos div neg}B /SlantFont{/foo X[1 0 foo 1 0 0]
+TransFont}B /ExtendFont{/foo X 3 2 roll[S{foo div}forall]3 1 roll[foo 0 0 1 0
+0]TransFont}B /TransFont{S findfont S makefont dup length dict /nn X{1 index
+/FID ne{nn 3 1 roll put}{pop pop}ifelse}forall dup nn definefont pop}B end
+%%EndProcSet
+%%BeginProcSet: special.pro
+TeXDict begin /SDict 200 dict N SDict begin /@SpecialDefaults{/hs 612 N /vs
+792 N /ho 0 N /vo 0 N /hsc 1 N /vsc 1 N /ang 0 N /CLIP false N /BBcalc false N
+/p 3 def}B /@scaleunit 1 N /@hscale{@scaleunit div /hsc X}B /@vscale{
+@scaleunit div /vsc X}B /@hsize{/hs X /CLIP true N}B /@vsize{/vs X /CLIP true
+N}B /@hoffset{/ho X}B /@voffset{/vo X}B /@angle{/ang X}B /@rwi{10 div /rwi X}
+B /@llx{/llx X}B /@lly{/lly X}B /@urx{/urx X}B /@ury{/ury X /BBcalc true N}B
+/magscale true def end /@MacSetUp{userdict /md known{userdict /md get type
+/dicttype eq{md begin /letter{}N /note{}N /legal{}N /od{txpose 1 0 mtx
+defaultmatrix dtransform S atan/pa X newpath clippath mark{transform{
+itransform moveto}}{transform{itransform lineto}}{6 -2 roll transform 6 -2
+roll transform 6 -2 roll transform{itransform 6 2 roll itransform 6 2 roll
+itransform 6 2 roll curveto}}{{closepath}}pathforall newpath counttomark array
+astore /gc xdf pop ct 39 0 put 10 fz 0 fs 2 F/|______Courier fnt invertflag{
+PaintBlack}if}N /txpose{pxs pys scale ppr aload pop por{noflips{pop S neg S TR
+pop 1 -1 scale}if xflip yflip and{pop S neg S TR 180 rotate 1 -1 scale ppr 3
+get ppr 1 get neg sub neg ppr 2 get ppr 0 get neg sub neg TR}if xflip yflip
+not and{pop S neg S TR pop 180 rotate ppr 3 get ppr 1 get neg sub neg 0 TR}if
+yflip xflip not and{ppr 1 get neg ppr 0 get neg TR}if}{noflips{TR pop pop 270
+rotate 1 -1 scale}if xflip yflip and{TR pop pop 90 rotate 1 -1 scale ppr 3 get
+ppr 1 get neg sub neg ppr 2 get ppr 0 get neg sub neg TR}if xflip yflip not
+and{TR pop pop 90 rotate ppr 3 get ppr 1 get neg sub neg 0 TR}if yflip xflip
+not and{TR pop pop 270 rotate ppr 2 get ppr 0 get neg sub neg 0 S TR}if}
+ifelse scaleby96{ppr aload pop 4 -1 roll add 2 div 3 1 roll add 2 div 2 copy
+TR .96 dup scale neg S neg S TR}if}N /cp{pop pop showpage pm restore}N end}if}
+if}N /normalscale{Resolution 72 div VResolution 72 div neg scale magscale{
+DVImag dup scale}if}N /psfts{S 65536 div N}N /startTexFig{/psf$SavedState save
+N userdict maxlength dict begin /magscale false def normalscale currentpoint
+TR /psf$ury psfts /psf$urx psfts /psf$lly psfts /psf$llx psfts /psf$y psfts
+/psf$x psfts currentpoint /psf$cy X /psf$cx X /psf$sx psf$x psf$urx psf$llx
+sub div N /psf$sy psf$y psf$ury psf$lly sub div N psf$sx psf$sy scale psf$cx
+psf$sx div psf$llx sub psf$cy psf$sy div psf$ury sub TR /showpage{}N
+/erasepage{}N /copypage{}N @MacSetUp}N /doclip{psf$llx psf$lly psf$urx psf$ury
+currentpoint 6 2 roll newpath 4 copy 4 2 roll moveto 6 -1 roll S lineto S
+lineto S lineto closepath clip newpath moveto}N /endTexFig{end psf$SavedState
+restore}N /@beginspecial{SDict begin /SpecialSave save N gsave normalscale
+currentpoint TR @SpecialDefaults}B /@setspecial{CLIP{newpath 0 0 moveto hs 0
+rlineto 0 vs rlineto hs neg 0 rlineto closepath clip}{initclip}ifelse ho vo TR
+hsc vsc scale ang rotate BBcalc{rwi urx llx sub div dup scale llx neg lly neg
+TR}if /showpage{}N /erasepage{}N /copypage{}N newpath}B /@endspecial{grestore
+clear SpecialSave restore end}B /@defspecial{SDict begin}B /@fedspecial{end}B
+/li{lineto}B /rl{rlineto}B /rc{rcurveto}B /np{/SaveX currentpoint /SaveY X N 1
+setlinecap newpath}B /st{stroke SaveX SaveY moveto}B /fil{fill SaveX SaveY
+moveto}B /ellipse{/endangle X /startangle X /yrad X /xrad X /savematrix matrix
+currentmatrix N TR xrad yrad scale 0 0 1 startangle endangle arc savematrix
+setmatrix}B end
+%%EndProcSet
+TeXDict begin @defspecial
+ /@scaleunit 1 def 
+@fedspecial end TeXDict begin 1000
+300 300 @start /Fa [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 20 20 25 39 39 63 47 16 23 23 27
+41 20 23 20 20 39 39 39 39 39 39 39 39 39 39 20 20 41 41 41
+39 72 47 47 51 51 47 43 55 51 20 35 47 39 59 51 55 47 55 51
+47 43 51 47 67 47 47 43 20 20 20 33 39 16 39 39 35 39 39 20
+39 39 16 16 35 16 59 39 39 39 39 23 35 20 39 35 51 35 35 35
+24 18 24 41 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 23 39 39 12 39 39 39 39 13 23 39 23 23
+35 35 0 39 39 39 20 0 38 25 16 23 23 39 71 71 0 43 0 23 23
+23 23 23 23 23 23 0 23 23 0 23 23 23 71 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 71 0 26 0 0 0 0 39 55 71 26 0 0 0 0 0 63 0 0 0
+20 0 0 16 43 67 43 0 0 0 0 ] /Helvetica-Oblique 1000 1114112
+rf /Fb [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 20 23 33 39 39 63 51 20 23 23 27 41 20 23 20
+20 39 39 39 39 39 39 39 39 39 39 23 23 41 41 41 43 69 51 51
+51 51 47 43 55 51 20 39 51 43 59 51 55 47 55 51 47 43 51 47
+67 47 47 43 23 20 23 41 39 20 39 43 39 43 39 23 43 43 20 20
+39 20 63 43 43 43 43 27 39 23 43 39 55 39 39 35 27 20 27 41
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 23 39 39 12 39 39 39 39 17 35 39 23 23 43 43 0 39 39
+39 20 0 39 25 20 35 35 39 71 71 0 43 0 23 23 23 23 23 23 23
+23 0 23 23 0 23 23 23 71 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 71
+0 26 0 0 0 0 43 55 71 26 0 0 0 0 0 63 0 0 0 20 0 0 20 43 67
+43 0 0 0 0 ] /Helvetica-Bold 1000 1114112 rf /Fc 3 79 df<00000000002000000000
+00F00000000003F0000000000FF0000000003FE000000000FF8000000003FE000000000FF80000
+00003FE000000000FF8000000003FE000000000FF8000000003FE000000000FF8000000003FE00
+0000000FF8000000003FE000000000FF8000000003FE000000000FF8000000003FE0000000007F
+8000000000FE0000000000FE00000000007F80000000003FE0000000000FF80000000003FE0000
+000000FF80000000003FE0000000000FF80000000003FE0000000000FF80000000003FE0000000
+000FF80000000003FE0000000000FF80000000003FE0000000000FF80000000003FE0000000000
+FF80000000003FE0000000000FF00000000003F00000000000F00000000000602C2E7AA739>60
+D<400000000000F00000000000FC0000000000FF00000000007FC0000000001FF00000000007FC
+0000000001FF00000000007FC0000000001FF00000000007FC0000000001FF00000000007FC000
+0000001FF00000000007FC0000000001FF00000000007FC0000000001FF00000000007FC000000
+0001FF00000000007FC0000000001FE00000000007F00000000007F0000000001FE0000000007F
+C000000001FF0000000007FC000000001FF0000000007FC000000001FF0000000007FC00000000
+1FF0000000007FC000000001FF0000000007FC000000001FF0000000007FC000000001FF000000
+0007FC000000001FF0000000003FC000000000FF0000000000FC0000000000F000000000004000
+000000002C2E7AA739>62 D<001FFE00001FFFC0001FFF00001FFFC000007F000001FC0000007F
+800000F00000007F800000E0000000CFC00000C0000000CFC00000C0000000CFE00000C0000000
+C7E00000C000000187E000018000000183F000018000000183F000018000000181F80001800000
+0301F800030000000300FC00030000000300FC000300000003007E000300000006007E00060000
+0006003F000600000006003F000600000006003F80060000000C001F800C0000000C001F800C00
+00000C000FC00C0000000C000FC00C000000180007E018000000180007E018000000180003F018
+000000180003F018000000300001F830000000300001F830000000300000FC30000000300000FC
+30000000600000FE600000006000007E600000006000007E600000006000003F60000000C00000
+3FC0000000C000001FC0000000C000001FC0000000C000000FC00000018000000F800000018000
+000780000003C00000078000000FE0000003800000FFFE000003000000FFFE0000010000003A2F
+7CAE3A>78 D E /Fd [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 20 20 25 39 39 63 47 16 23 23 27 41
+20 23 20 20 39 39 39 39 39 39 39 39 39 39 20 20 41 41 41 39
+72 47 47 51 51 47 43 55 51 20 35 47 39 59 51 55 47 55 51 47
+43 51 47 67 47 47 43 20 20 20 33 39 16 39 39 35 39 39 20 39
+39 16 16 35 16 59 39 39 39 39 23 35 20 39 35 51 35 35 35 24
+18 24 41 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 23 39 39 12 39 39 39 39 13 23 39 23 23 35
+35 0 39 39 39 20 0 38 25 16 23 23 39 71 71 0 43 0 23 23 23
+23 23 23 23 23 0 23 23 0 23 23 23 71 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 71 0 26 0 0 0 0 39 55 71 26 0 0 0 0 0 63 0 0 0 20
+0 0 16 43 67 43 0 0 0 0 ] /Helvetica 1000 1114112 rf /Fe [
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 23 28 39 46 46 74 60 23 28 28 32 48 23 28 23 23 46 46 46
+46 46 46 46 46 46 46 28 28 48 48 48 51 81 60 60 60 60 55 51
+65 60 23 46 60 51 69 60 65 55 65 60 55 51 60 55 78 55 55 51
+28 23 28 48 46 23 46 51 46 51 46 28 51 51 23 23 46 23 74 51
+51 51 51 32 46 28 51 46 65 46 46 42 32 23 32 48 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28
+46 46 14 46 46 46 46 20 42 46 28 28 51 51 0 46 46 46 23 0 46
+29 23 42 42 46 83 83 0 51 0 28 28 28 28 28 28 28 28 0 28 28
+0 28 28 28 83 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 83 0 31 0 0 0
+0 51 65 83 30 0 0 0 0 0 74 0 0 0 23 0 0 23 51 78 51 0 0 0 0
+] /Helvetica-Bold 1000 1310720 rf /Ff 2 18 df<0007F00000003FFE000000FFFF800001
+FFFFC00003FFFFE00007FFFFF0000FFFFFF8001FFFFFFC003FFFFFFE003FFFFFFE007FFFFFFF00
+7FFFFFFF007FFFFFFF00FFFFFFFF80FFFFFFFF80FFFFFFFF80FFFFFFFF80FFFFFFFF80FFFFFFFF
+80FFFFFFFF80FFFFFFFF807FFFFFFF007FFFFFFF007FFFFFFF003FFFFFFE003FFFFFFE001FFFFF
+FC000FFFFFF80007FFFFF00003FFFFE00001FFFFC00000FFFF8000003FFE00000007F000002122
+7BA52C>15 D<7FFFFFFFFFFFFF00FFFFFFFFFFFFFF80FFFFFFFFFFFFFF807FFFFFFFFFFFFF0000
+000000000000000000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000007FFFFFFFFFFF
+FF00FFFFFFFFFFFFFF80FFFFFFFFFFFFFF807FFFFFFFFFFFFF0000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000007FFFFFFFFFFFFF00FFFFFFFFFFFFFF80FFFF
+FFFFFFFFFF807FFFFFFFFFFFFF0039287BA844>17 D E /Fg [ 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28
+33 47 55 55 89 72 28 33 33 39 58 28 33 28 28 55 55 55 55 55
+55 55 55 55 55 33 33 58 58 58 61 97 72 72 72 72 66 61 78 72
+28 55 72 61 83 72 78 66 78 72 66 61 72 66 94 66 66 61 33 28
+33 58 55 28 55 61 55 61 55 33 61 61 28 28 55 28 89 61 61 61
+61 39 55 33 61 55 78 55 55 50 39 28 39 58 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 33 55 55
+17 55 55 55 55 24 50 55 33 33 61 61 0 55 55 55 28 0 55 35 28
+50 50 55 100 100 0 61 0 33 33 33 33 33 33 33 33 0 33 33 0 33
+33 33 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 100 0 37 0 0 0 0
+61 78 100 36 0 0 0 0 0 89 0 0 0 28 0 0 28 61 94 61 0 0 0 0
+] /Helvetica-Bold 1000 1572864 rf /Fh [ 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 23 23 29 46 46
+74 55 18 28 28 32 48 23 28 23 23 46 46 46 46 46 46 46 46 46
+46 23 23 48 48 48 46 84 55 55 60 60 55 51 65 60 23 42 55 46
+69 60 65 55 65 60 55 51 60 55 78 55 55 51 23 23 23 39 46 18
+46 46 42 46 46 23 46 46 18 18 42 18 69 46 46 46 46 28 42 23
+46 42 60 42 42 42 28 22 28 48 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28 46 46 14 46 46 46
+46 16 28 46 28 28 42 42 0 46 46 46 23 0 45 29 18 28 28 46 83
+83 0 51 0 28 28 28 28 28 28 28 28 0 28 28 0 28 28 28 83 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 83 0 31 0 0 0 0 46 65 83 30 0 0
+0 0 0 74 0 0 0 23 0 0 18 51 78 51 0 0 0 0 ] /Helvetica 1000
+1310720 rf /Fi [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 28 28 35 55 55 89 66 22 33 33 39 58 28
+33 28 28 55 55 55 55 55 55 55 55 55 55 28 28 58 58 58 55 101
+66 66 72 72 66 61 78 72 28 50 66 55 83 72 78 66 78 72 66 61
+72 66 94 66 66 61 28 28 28 47 55 22 55 55 50 55 55 28 55 55
+22 22 50 22 83 55 55 55 55 33 50 28 55 50 72 50 50 50 33 26
+33 58 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 33 55 55 17 55 55 55 55 19 33 55 33 33 50 50
+0 55 55 55 28 0 53 35 22 33 33 55 100 100 0 61 0 33 33 33 33
+33 33 33 33 0 33 33 0 33 33 33 100 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 100 0 37 0 0 0 0 55 78 100 36 0 0 0 0 0 89 0 0 0 28
+0 0 22 61 94 61 0 0 0 0 ] /Helvetica 1000 1572864 rf /Fj [
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 39 47 67 78 78 125 102 39 47 47 55 82 39 47 39 39 78 78
+78 78 78 78 78 78 78 78 47 47 82 82 82 86 138 102 102 102 102
+94 86 110 102 39 78 102 86 118 102 110 94 110 102 94 86 102
+94 133 94 94 86 47 39 47 82 78 39 78 86 78 86 78 47 86 86 39
+39 78 39 125 86 86 86 86 55 78 47 86 78 110 78 78 71 55 40
+55 82 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 47 78 78 24 78 78 78 78 34 71 78 47 47 86 86
+0 78 78 78 39 0 78 49 39 71 71 78 141 141 0 86 0 47 47 47 47
+47 47 47 47 0 47 47 0 47 47 47 141 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 141 0 52 0 0 0 0 86 110 141 52 0 0 0 0 0 125 0 0 0
+39 0 0 39 86 133 86 0 0 0 0 ] /Helvetica-Bold 1000 2228224
+rf /Fk [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 16 16 21 32 32 52 39 13 19 19 23 34 16 19 16
+16 32 32 32 32 32 32 32 32 32 32 16 16 34 34 34 32 59 39 39
+42 42 39 36 45 42 16 29 39 32 48 42 45 39 45 42 39 36 42 39
+55 39 39 36 16 16 16 27 32 13 32 32 29 32 32 16 32 32 13 13
+29 13 48 32 32 32 32 19 29 16 32 29 42 29 29 29 19 15 19 34
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 19 32 32 10 32 32 32 32 11 19 32 19 19 29 29 0 32 32
+32 16 0 31 20 13 19 19 32 58 58 0 36 0 19 19 19 19 19 19 19
+19 0 19 19 0 19 19 19 58 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 58
+0 22 0 0 0 0 32 45 58 21 0 0 0 0 0 52 0 0 0 16 0 0 13 36 55
+36 0 0 0 0 ] /Helvetica 1000 917504 rf end
+%%EndProlog
+%%BeginSetup
+%%Feature: *Resolution 300
+TeXDict begin 
+%%EndSetup
+%%Page: 1 1
+bop 0 17 a Fk(+)1912 b(+)335 960 y Fj(Fundamental)q(s)42 b(of)e(AI)754
+1300 y Fi(T)l(im)28 b(Niblett)634 1549 y Fh(The)23 b(T)m(uring)g(Institute)
+600 1674 y(36)h(North)f(Hanover)f(St.)669 1798 y(Glasgow)h(G1)g(2AD)628
+1923 y(T)-9 b(el:)32 b(\(041\))23 b(552)h(6400)0 2823 y Fk(+)1772
+b(1)p eop
+%%Page: 2 2
+bop 0 17 a Fk(+)1912 b(+)0 602 y Fg(What)28 b(is)g(AI?)72 914
+y Ff(\017)42 b Fh(The)23 b(study)f(of)i(mind-like)g(processes)d(in)j
+(machines.)72 1225 y Ff(\017)42 b Fh(The)23 b(attempt)h(to)f(create)g(such)f
+(processes.)1019 1628 y Fg(or)72 1939 y Ff(\017)42 b Fh(The)23
+b(study)f(of)i(ideas)f(and)h(techniques)f(that)h(allow)158
+2064 y(computers)e(to)i(do)f(things)h(that)f(make)g(people)i(seem)158
+2188 y(intelligent.)0 2823 y Fk(+)1772 b(2)p eop
+%%Page: 3 3
+bop 0 17 a Fk(+)1912 b(+)0 399 y Fg(Who)27 b(does)i(AI?)261
+2224 y @beginspecial 1 @hscale 1 @vscale @setspecial%!PS-HyperNeWS drawing-
+%%Creator:tim
+%%Title:HyperNeWS drawing.
+%%BoundingBox:0 0 375.72 400.816
+%%TemplateBox:0 0 375.72 400.816
+%%EndComments
+
+% "@(#)drawlib.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {0 0 PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix exch concat} def
+/SM {setmatrix} def
+/BO {gsave newpath concat} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+
+/AR {	%  c s a x y --
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 3 -1 roll -20 20 arc 0 0 lineto
+	setmatrix FL
+} def
+/DA {	% x y --
+	matrix currentmatrix 3 1 roll
+	scale 0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IC {	% str w h --
+	scale LoadImage imagecanvas
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	systemdict /initgraphics get exec 
+	#Matrisk# setmatrix 
+} def
+/showpage {} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	systemdict /initgraphics get exec
+	#Matrisk# setmatrix
+	500 dict begin
+} def
+/EEPS {
+	end grestore end
+	restore
+} def
+gsave initclip
+1.010 1.066 scale
+[1 0 0 1 76 292 ] BO
+224 -224 DO
+1 0 ST
+EO
+[1 0 0 1 128 376 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 244 316 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 268 192 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 192 104 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 76 108 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 0 196 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 20 316 ] BO
+104 -104 DO
+1 0 ST
+EO
+[1 0 0 1 156 320.800 ] BO
+[(Philosophy)] 0 12 /Times-Roman SF 54.0119 1 TS 5.2 -14 TL
+EO
+[1 0 0 1 284 264.800 ] BO
+[(Philosophy)] 0 12 /Times-Roman SF 54.0119 1 TS 5.2 -14 TL
+EO
+[1 0 0 1 300 128.800 ] BO
+[(Sociology)] 0 12 /Times-Roman SF 48.6718 1 TS 5.2 -14 TL
+EO
+[1 0 0 1 220 32.800 ] BO
+[(Venture)(Capital)] 0 12 /Times-Roman SF 38.6514 1 TS 21.2 -14 TL
+EO
+[1 0 0 1 108 32.800 ] BO
+[(Time)(Magazine)] 0 12 /Times-Roman SF 47.3152 1 TS 21.2 -14 TL
+EO
+[1 0 0 1 28 128.800 ] BO
+[(Neuro)(Science)] 0 12 /Times-Roman SF 37.3193 1 TS 21.2 -14 TL
+EO
+[1 0 0 1 44 248.800 ] BO
+[(Cognitive)(Science)] 0 12 /Times-Roman SF 47.3397 1 TS 21.2 -14 TL
+EO
+grestore
+ @endspecial
+0 2823 a Fk(+)1772 b(3)p eop
+%%Page: 4 4
+bop 0 17 a Fk(+)1912 b(+)0 523 y Fg(The)28 b(origins)f(of)g(AI)0
+835 y Fe(5th)c(Century)f(BC)42 b Fh(Geometry)158 959 y(Aristotle)24
+b(and)f(the)h(formalization)g(of)g(logic)0 1271 y Fe(18th)f(century)41
+b Fh(Non-euclidean)24 b(geometry)g(and)f(the)158 1395 y(relativity)g(of)h
+(models)0 1707 y Fe(19th)f(century)41 b Fh(Modern)24 b(mathematical)g(logic)0
+2018 y Fe(20th)f(century)41 b Fh(Quantum)24 b(physics)e(and)h(limits)h(of)g
+(ideas)158 2142 y(G)9 b(\310)-37 b(odel)23 b(and)h(the)f(incompleteness)h(of)
+g(logic)158 2267 y(The)f(digital)i(computer)0 2823 y Fk(+)1772
+b(4)p eop
+%%Page: 5 5
+bop 0 17 a Fk(+)1912 b(+)0 399 y Fg(The)28 b(dogma)f(of)h(determinism)0
+648 y Fe(Laplace)0 835 y Fd(\252.)12 b(.)g(.)g(if)19 b(we)h(conceive)h(of)e
+(an)h(intelligence)g(which)g(at)f(a)h(given)g(instant)0 959
+y(comprehends)i(all)d(the)h(relation)g(of)g(all)f(the)g(entities)h(of)f(this)
+g(universe)j(it)0 1084 y(could)e(state)g(the)g(respective)h(positions,)e
+(motions)h(and)h(general)0 1208 y(ef)o(fects)e(of)h(all)f(these)h(entities)f
+(at)h(any)g(time)f(in)h(the)f(past)h(or)h(future')0 1457 y
+Fh(This)i(dogma)h(is)f(false.)72 1769 y Ff(\017)42 b Fh(Quantum)23
+b(phenomena.)72 2080 y Ff(\017)42 b Fh(Chaos.)72 2391 y Ff(\017)g
+Fh(Computability)-6 b(.)0 2823 y Fk(+)1772 b(5)p eop
+%%Page: 6 6
+bop 0 17 a Fk(+)1912 b(+)0 1177 y Fg(Chaos)0 1426 y Fh(In)23
+b(many)g(systems)f(an)h(arbitrarily)h(small)f(perturbation)i(in)0
+1551 y(initial)g(conditions)f(can)f(produce)g(very)f(large)i(dif)o(ferences)e
+(in)0 1675 y(behavior)-5 b(.)33 b(Most)23 b(physical)g(phenomena)i(are)e
+(chaotic.)0 2823 y Fk(+)1772 b(6)p eop
+%%Page: 7 7
+bop 0 17 a Fk(+)1912 b(+)0 490 y Fg(Cellular)27 b(automata)0
+739 y Fh(The)c(growth)g(of)h(simple)g(organisms)f(such)f(as)h(crystals)e(can)
+0 863 y(be)i(modeled)i(by)e(cellular)h(automata.)33 b(Perhaps)23
+b(the)h(most)0 988 y(famous)f(is)g(the)h(game)g(of)f(\252Life\272,)g(devised)
+g(by)g(JH)g(Conway)-6 b(.)0 1237 y Fe(Rules)0 1378 y Fd(Each)20
+b(cell)g(has)g(8)g(neighbors.)57 1550 y(1.)42 b(If)19 b(a)g(live)h(cell)f(is)
+h(surrounded)j(by)d Fc(<)g Fd(2)g(or)g Fc(>)g Fd(3)g(live)g(neighbors)h(at)
+158 1629 y(generation)g Fc(N)7 b Fd(,)19 b(it)g(is)h(dead)g(at)g(generation)h
+Fc(N)j Fd(+)16 b(1.)57 1801 y(2.)42 b(If)19 b(a)g(dead)i(cell)e(is)h
+(surrounded)j(by)d(exactly)g(3)g(live)f(neighbors)j(at)158
+1880 y(generation)f Fc(N)27 b Fd(it)19 b(is)g(live)h(at)f Fc(N)24
+b Fd(+)16 b(1.)57 2052 y(3.)42 b(Otherwise)20 b(the)g(cell)f(stays)h(as)h(it)
+e(was)0 2225 y Fb(Problem)0 2366 y Fd(Given)h(an)g(initial)e
+(con\256guration,)k(will)c(it)h(reach)i(steady)g(state?)0 2823
+y Fk(+)1772 b(7)p eop
+%%Page: 8 8
+bop 0 17 a Fk(+)1912 b(+)0 461 y Fg(Hard)28 b(and)f(easy)j(problems)72
+773 y Ff(\017)42 b Fh(Playing)24 b(Nim)72 1084 y Ff(\017)42
+b Fh(Extracting)23 b(cube)g(roots)72 1395 y Ff(\017)42 b Fh(Playing)24
+b(chess)72 1707 y Ff(\017)42 b Fh(Medical)24 b(diagnosis)72
+2018 y Ff(\017)42 b Fh(Drinking)23 b(a)h(cup)e(of)i(tea)72
+2329 y Ff(\017)42 b Fh(Recognizing)24 b(your)e(mother)0 2823
+y Fk(+)1772 b(8)p eop
+%%Page: 9 9
+bop 0 17 a Fk(+)1912 b(+)0 555 y Fg(Can)28 b(machines)g(think?)0
+741 y Fd(T)m(uring')o(s)21 b(approach)g(\(Mind)g(\(1950\))g(V)l(ol)f(59)g(No)
+g(236)g(pp)g(433)g(\261)g(460\))0 990 y Fh(Machine)k(=)f(Digital)i(Computer)f
+(\(universal)f(machine\))0 1240 y(Thinking)h(=)f(Playing)i(the)e(imitation)i
+(game)0 1426 y Fd(A)20 b(man)g(\(A\),)g(a)g(woman)g(\(B\))g(and)h(an)f
+(interrogator)h(\(C\).)g(The)0 1551 y(interrogator)g(is)f(in)g(a)f(dif)o
+(ferent)h(room)g(to)g(A)f(and)i(B.)e(The)h(object)g(is)g(for)g(C)0
+1675 y(to)f(determine)g(which)g(of)g(the)g(two)f(is)h(the)g(man.)27
+b(Communication)18 b(takes)0 1800 y(place)i(by)g(teletype.)0
+2049 y Fh(Will)25 b(a)e(computer)g(do)h(as)e(well)i(as)f(a)g(person)g(at)g
+(the)h(game?)0 2298 y(Is)f(this)g(a)g(good)h(test?)0 2823 y
+Fk(+)1772 b(9)p eop
+%%Page: 10 10
+bop 0 17 a Fk(+)1912 b(+)0 219 y Fe(Arguments)22 b(against)h(Machine)g
+(Intelligence)0 391 y Fb(The)d(Theological)g(objection)42 b
+Fd(Thinking)20 b(is)g(a)g(function)g(of)f(the)158 470 y(immortal)g(soul.)27
+b(Only)20 b(men)g(and)g(women)g(have)h(souls.)158 549 y(Therefore)g(machines)
+g(don't)e(think.)0 721 y Fb(The)h(\252Heads)h(in)e(the)i(sand\272)f
+(objection)42 b Fd(The)21 b(consequence)h(of)158 800 y(thinking)e(machines)g
+(is)g(too)f(dreadful.)28 b(Let')o(s)20 b(hope)g(they)g(can't.)0
+972 y Fb(The)g(mathematical)h(objection)42 b Fd(Mathematical)19
+b(logic)h(shows)g(that)158 1051 y(there)g(are)h(limitations)d(to)i(the)f
+(power)i(of)f(discrete-state)158 1130 y(machines.)28 b(Humans)20
+b(aren't)g(subject)g(to)g(these)g(limitations.)0 1302 y Fb(The)g(argument)h
+(from)g(consciousness)43 b Fd(\252Not)20 b(until)f(a)h(machine)g(can)158
+1381 y(write)e(a)h(sonnet)g(or)h(compose)g(a)e(concerto)j(because)f(of)e
+(thoughts)158 1460 y(and)i(emotions)g(felt,)e(and)j(not)e(by)i(the)e(chance)i
+(fall)e(of)h(symbols,)158 1539 y(could)g(we)g(agree)h(that)e(machine)i
+(equals)f(brain)h(\261)e(that)h(is,)f(not)158 1618 y(only)h(write)f(it)g(but)
+h(know)g(that)g(it)f(had)h(written)f(it.)27 b(No)19 b(mechanism)158
+1697 y(could)h(feel)f(\(and)i(not)f(merely)g(arti\256cially)g(signal,)g(an)g
+(easy)158 1775 y(contrivance\))i(pleasure)f(at)e(its)h(successes,)h(grief)f
+(when)g(its)158 1854 y(valves)g(fuse,)g(be)g(warmed)h(by)f(\257attery)-5
+b(,)20 b(be)g(made)g(miserable)g(by)158 1933 y(its)f(mistakes,)h(be)g
+(charmed)h(by)f(sex,)g(be)g(angry)h(or)g(depressed)158 2012
+y(when)f(it)f(cannot)h(get)g(what)g(it)f(wants\272)0 2184 y
+Fb(The)h(argument)h(from)g(disability)41 b Fd(A)20 b(machine)g(cannot)h(be)f
+(kind,)158 2263 y(resourceful,)h(friendly)-5 b(,)19 b(fall)g(in)h(love,)f
+(enjoy)i(strawberries.)14 b(.)e(.)0 2436 y Fb(Lady)20 b(Lovelace')m(s)h
+(objection)42 b Fd(\252The)21 b(Analytic)f(Engine)g(has)g(no)158
+2514 y(pretensions)h(to)f Fa(originate)g Fd(anything.)28 b(It)19
+b(can)h(do)g Fa(whatever)h(we)158 2593 y(know)f(how)g(to)g(order)h(it)e
+Fd(to)g(perform\272)0 2823 y Fk(+)1772 b(10)p eop
+%%Page: 11 11
+bop 0 17 a Fk(+)1912 b(+)0 957 y Fg(Arguments)28 b(against)p
+Fi(.)18 b(.)f(.)0 1129 y Fb(Argument)k(from)f(continuity)h(of)f(the)h
+(nervous)g(system)43 b Fd(The)158 1208 y(nervous)21 b(system)f(is)g(not)g(a)g
+(discrete-state)h(machine.)28 b(One)158 1287 y(cannot)20 b(expect)h(to)e
+(mimic)g(the)h(behavior)h(of)e(the)h(nervous)158 1366 y(system)g(with)f(a)h
+(discrete-state)h(machine.)0 1538 y Fb(The)f(argument)h(from)g(informality)42
+b Fd(It)19 b(isn't)g(possible)h(to)g(produce)h(a)158 1617 y(set)e(of)h(rules)
+h(purporting)g(to)e(describe)j(what)d(someone)i(should)158
+1696 y(do)f(in)f(every)j(conceivable)f(set)e(of)h(circumstances.)0
+1868 y Fb(The)g(argument)h(from)g(ESP)0 2823 y Fk(+)1772 b(11)p
+eop
+%%Page: 12 12
+bop 0 17 a Fk(+)1912 b(+)0 985 y Fg(T)-7 b(uring')l(s)26 b(arguments)i(for)f
+(thinking)f(machines)0 1234 y Fh(It)d(may)g(be)h(too)f(dif)o(\256cult)g(to)g
+(program)g(a)h(machine)g(for)e(mind.)0 1359 y(Can)h(it)h(learn?)0
+1608 y(Structure)f(of)g(child)h(machine)g Ff(\021)f Fh(Genetic)g(material)0
+1732 y(Changes)g(to)h(child)f(machine)29 b Ff(\021)23 b Fh(Mutations)0
+1857 y(Natural)h(selection)365 b Ff(\021)23 b Fh(Judgement)h(of)f
+(experimenter)0 2823 y Fk(+)1772 b(12)p eop
+%%Trailer
+end
+userdict /end-hook known{end-hook}if
+%%EOF
+%! nup.post.ps -- Postlude for n-up printing. $Revision: 4.2 $
+$Nup
+begin
+spot
+0
+ne{-showpage}if
+end

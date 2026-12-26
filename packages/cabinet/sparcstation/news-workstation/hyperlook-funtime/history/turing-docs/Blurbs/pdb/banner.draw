@@ -1,0 +1,9 @@
+BeginDrawing
+MX 0 0 510.0 87.7998 false BL false WH 1 DR [
+MX 118.0 68.0 392.0 -20.0 true 0.31 0.31 0.31 1 true 0.31 0.31 0.31 1 1 RE
+MX 0.0 31.8 80.6393 55.9999 true 0.37 0.37 0.37 1 false WH 1 /Helvetica /Left [
+(PdB) ] TE
+MX 3.0 0.0 287.0951 26.3997 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(A better way to work with PostScript) ] TE
+] ME
+EndDrawing

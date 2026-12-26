@@ -1,0 +1,769 @@
+\documentstyle[a4]{article}
+
+\input{picdef}
+% Tim's additions so that he can make comments
+\newcounter{commentcount}
+\def\havecomments{
+\long\def\comment##1{%
+\stepcounter{commentcount}
+\par\noindent%
+{\bf (\thecommentcount) }%
+{\sf##1}\par}
+\long\def\change##1{
+\begingroup
+\setbox0=\hbox{\begin{minipage}{\textwidth}\strut##1\strut\end{minipage}}
+\vskip\lineskip\par\noindent\hskip -2pt
+\vrule height \ht0 width 1pt \hskip 1pt
+\box0\par\vskip\lineskip
+\endgroup}
+\def\u##1{\underline{##1}}
+}
+% Default if you want to ignore the comments
+\def\donthavecomments{
+\long\def\comment##1{\relax}
+\long\def\change##1{##1}
+\def\u##1{##1}
+}
+\havecomments
+% Allow multiple dwgs on a page
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\setcounter{bottomnumber}{2}
+
+\newcommand{\ps}{PostScript}
+\newcommand{\hn}{HyperNeWS}
+
+\title{Building User Interfaces with HyperNeWS}
+\author{Jim Rudolf \\
+The Turing Institute \\
+36 North Hanover Street \\
+Glasgow  G1 2AD, United Kingdom \\
+e-mail: rudolf@turing.ac.uk}
+
+\begin{document}
+
+\bibliographystyle{unsrt}
+\maketitle
+
+\begin{abstract}
+
+The \hn{} system was developed to aid in the
+design and implementation of user interfaces.
+It attempts to merge the hypermedia model of HyperCard with the
+extensibility and graphics power of NeWS.
+Applications in \hn{} consist of a stack with a number of cards
+and control objects, of which
+a basic set is provided with the system.
+A combination of instantiation and prototyping is used to provide
+flexibility and portability in object creation.
+The system uses direct manipulation to reduce the amount of
+programming needed to build an interface.
+Applications can be developed entirely in the \u{scripting} language
+or in other languages that communicate with \u{stacks} via the
+high-level language interfaces.
+This paper will present the design and implementation of \hn,
+as well as a discussion of our experiences with it and plans
+for future work.
+\comment{
+Might be confusing.  The abstract is a little unfocussed.
+}
+\comment{
+You mention HyperCard in the abstract but don't follow the
+comparison through to any extent. An interesting paper might be
+to say that we started with the HN model, but that under Unix people
+used it very differently --- viz one card per stack.  This would
+involve a lot of work finding out what people actually do with HN and
+HC of course\ldots
+}
+\end{abstract}
+
+\section{Introduction}
+
+\change{
+As computers continue to pervade our lives, it gets
+harder and harder to do everyday things without coming in some
+sort of contact
+with the machines.  As a result, a whole new audience is being
+exposed to computers.  In the past, computers were used
+mostly in scientific and engineering domains, where the users
+tended to be computer-literate, and they were more tolerant of
+hard-to-use software.
+
+Today, developers cannot assume that users will have any computer
+experience.  Therefore, the software needs to be easier to learn,
+understand, and use.  It must be more tolerant, because, after
+all, users are human and humans do make mistakes \cite{norman:poet}.
+
+
+The process of making software (or at least the part of the software
+the user will interact with, the user interface) easier to use tends to
+make the software itself more complex.  Providing a computer-human
+dialog that the human is comfortable with requires a great deal of
+thought and experimentation.  This is especially true
+of graphical user interfaces (GUIs).
+}
+\comment{
+I'd omit this --- nothing to do with HN.
+}
+Most GUIs fall
+into two categories: the toolkit and the user interface development
+system (UIDS) \cite{myers:intro}.  Myers uses UIDS instead of the
+more common user interface management system (UIMS) terminology because
+the development system is more concerned with the design of
+the interface, whereas a management system is concerned with
+the design as well as the run-time environment.
+
+A user interface toolkit is typically made up of a library of routines
+that are called from a main program, written in a common language.
+Quite often they have a specialized layout syntax used to determine where
+objects are placed and how they will react to user input.  This style
+can be cumbersome when it comes to experimenting with different
+combinations of looks or behaviors.  You have to recompile and relink
+each time, using a trial \& error approach to get the interface you want.
+
+In contrast, a growing number of UIDSs use {\em direct manipulation}
+\cite{norman:user} to design the user interface.  By drawing, dragging,
+and sizing objects with the mouse and keyboard, the designer 
+can avoid learning layout specification languages, and different
+options can be tried in substantially less time than that required
+by the compile/link/execute sequence required with toolkits.
+
+\hn{} was developed at the Turing Institute to aid in the design
+and development of user interfaces.
+\comment{And presumably it is a UIDS}
+\change{
+Traditionally, the Institute has been a center for research
+and development in Artificial Intelligence.
+But while most applications produced are
+AI-related, most of them also share the need for a user interface,
+and increasingly a graphical user interface.
+}
+\comment{Omit}
+
+\change{
+Instead
+of making each researcher understand the intricacies of a window
+system, the Turing Institute developed a SunView-based
+system called PanelTools.
+This was a toolkit of graphical routines that could be invoked from
+Prolog, the prevalent language in the Institute.
+}\comment{omit}
+Not long after that, Sun Microsystems introduced NeWS
+and Apple Computer introduced HyperCard.
+These products each provided a unique new
+environment, and we saw great potential for a hybrid of the two systems.
+We hoped to combine the powerful \ps\ graphics
+model inherent in NeWS with the hypermedia stack and card model from
+HyperCard.
+\comment{
+I wouldn't like to present HN as a hybrid of NeWS and HyperCard.
+Since you started off talking about UIDSes perhaps you could say
+that NeWS is powerful, can be programmed inside the server, and
+so is an interesting environment for developing a powerful and
+portable UIDS?
+}
+\change{
+The product of our efforts was \hn.  The principal architects were
+Tim Niblett and Arthur van Hoff, and \hn{} was implemented by
+Arthur van Hoff.
+}\comment{
+I would say that hte principal architect was AAVH and that TN led
+the project.
+}
+\section{Design Goals}
+
+Taking into account our experiences with PanelTools and our understanding
+of NeWS and HyperCard, we defined a set of design goals that we hoped
+our new system would meet:
+\comment{
+We've written it so we should just talk about the goals
+thathave succeeded (features).  It might be a good idea to talk about
+the things we tried that failed (but I can't think of any!).
+}
+\begin{description}
+\item [Direct manipulation]
+  A large amount of interface development can be done using direct
+  manipulation, and we preferred this design approach to the
+  toolkit style used by SunView and Xtk.
+  \comment{But you already said that we're a UIDS\ldots}
+\item [High-level language interfaces]
+  The most sophisticated tool will not be used if one must access it via
+  an obscure language or interface.  We felt that the new system must be
+  accessible from high-level languages already in widespread use.
+  We wanted an abstract interface that didn't require the specification of
+  details such as object placement or low-level event handling.
+  \comment{
+  A critical point is to say that we wanted a UIDS that could be used by
+  any Unix user, just as the ext/line oriented tools can be. Cathy can
+  tell us if this is an unusual goal -- I don't know enough about MMI.
+  }
+\item [A stand-alone system]
+  While toolkits provide a set of library routines, complete
+  applications cannot be developed with them alone.  We wanted an
+  environment with a scripting
+  language powerful enough to write complete applications in case
+  external language support wasn't desired or available.
+  \comment{Doesn't this also follow from the UIDS decision?  It may
+  be worth saying something about the fact that it stands in the NeWS server}
+\item [Component reusability]
+  Each new designer shouldn't have to reinvent the wheel.  The system
+  should provide common control objects such as buttons and scrollbars,
+  that provide a default appearance and behavior to satisfy most people's needs.
+  It should also be possible to transfer previously-developed interfaces
+  and their components
+  between different applications and users in a transparent fashion.
+  \comment{This should be expanded --- its a major feature which has a
+  lot of consequences for the design}
+\item [Extensibility]
+  The system should provide the support that less sophisticated users need,
+  without tying the hands of more advanced users.
+  It is also desirable to allow existing applications to use the system
+  with a minimum of rewriting.
+  \comment{How is this accompished?}
+\item [Online documentation]
+  The user should be able to access information about the system without
+  resorting to a hardcopy manual.  Ideally, this information should be
+  organized in a hypermedia format so related
+  information can be accessed quickly.
+  \comment{
+  How essential a feature is this?  I think its peripheral.
+  }
+\end{description}
+
+\section{Choosing a Window System}
+
+\change{
+Based on our design goals and the existing window system technology,
+we decided to use the Network extensible Window System from Sun
+Microsystems \cite{arden:news}.
+NeWS is a superset of PostScript \cite{adobe:psref},
+with extensions for features not
+applicable in a printing environment: event handling,
+canvases, memory management, and multi-programming.
+}\comment{
+You're rewriting history a bit here.  Better to say that we were
+interested in the challenge of using NeWS to meet the above objectives.
+I would definitely say something about the way SUN recomment using NeWS
+(in the NeWS book) here, because Arthur took a diametrically opposite tack.
+}
+
+We gain many things by using NeWS as a window system, including
+features inherited from \ps:
+\comment{
+This should goi earlier I think --- in the discussion of the
+NeWS server as a home for the heart (sorry HN).
+}
+\begin{itemize}
+\item NeWS inherits the device-independent \ps\ graphics model.
+  It is based on a stencil \&
+  paint approach where a shape called a {\em path} is defined on a
+  virtual piece of paper.
+  The paint operation then either outlines or fills
+  the path to create an outlined or solid object, respectively.
+\item \ps\ utilizes an intelligent spline algorithm for storing
+  fonts, so that one representation can render all point sizes.
+  Anti-aliasing prevents jagged edges at all magnifications and angles.
+\item \ps\ has the ability to read its own code.  Therefore, we can save
+  objects in a \ps\ format, 
+  \comment{Not quite this simple.  You must explain how it gives
+  persistence}
+which gives us object persistence and simplifies
+  recreating the object when the file is read later.
+\item \ps\ is an interpreted and extensible language.  Procedures can be
+  defined and then
+  redefined temporarily.  They can be created dynamically,
+  and as with Smalltalk, executable blocks of code can be created with
+  execution deferred until a later point in time.
+  \comment{So\ldots}
+\item Because of its device-independence, \ps\ code can be sent to
+  devices with different resolutions or aspect ratios without modification.
+  This means
+  that the code used to draw an image on the screen can be redirected
+  to a printer with similar results.
+  \comment{This is v. important for PS capture, and you should say this.}
+\item The \ps\ dictionary type and the NeWS classing constructs
+  support object-oriented techniques \cite{densmore:oopnews}.
+  We used a slightly different implementation than Densmore, but the
+  general idea is the same.
+  \comment{This is a point that helps implement HN inside the server}
+\end{itemize}
+
+\change{
+While we believe NeWS is a superior window environment, that is not
+to say that it and \ps\ do not have their weaknesses:
+\begin{itemize}
+\item It has been said that \ps\ should never be written
+  by hand; it should only be generated by other programs.  We only 
+  slightly agree with this sentiment, and feel that this opinion
+  is based on its postfix syntax, not its semantics.
+\item In comparisons of window systems, comments have been made about
+  the execution speed of NeWS and its relative, Display \ps; both are
+  interpreted languages.  From our experiences, with reasonable hardware
+  configurations we find the performance perfectly acceptable.
+\item NeWS maintains its own address space, separate from Unix.  While it
+  is possible for Unix and NeWS processes to communicate, the communication
+  bandwidth tends to be a bottleneck.  Therefore, when designing
+  an application, the distribution of work should be thought out
+  carefully, trying to minimize the amount of data passed between the
+  two address spaces.  This can be accomplished with a little effort.
+\item NeWS (under the guise of OpenWindows) is only commercially available
+  on Suns at the moment, though
+  ports of older NeWS versions have been made to other platforms.
+\end{itemize}
+}\comment{
+I'd omit this, or talk about hte disadvantages of PS at the end.
+I don't think its necessary though.
+}
+
+For the remainder of this paper, we will refer to NeWS and \hn{}
+programming as \ps\ programming, as both are built on top of
+\ps\ and share similar syntax and semantics.
+
+\section{System Architecture}
+
+The \hn{} programming model is based on the stack model used by
+HyperCard and similar hypermedia systems.  Individual
+windows are called {\em stacks}.  Each stack can consist of one or
+more {\em cards}, of which only one can be visible at a time.  One or
+more cards can share a {\em background}, which will hold elements common
+to each of the cards.  Objects (or widgets) used for interaction
+are called \u{{\em control objects}}, and they can reside on either a card,
+background, or stack.
+\comment{
+I thought they were card objects.
+}
+
+\begin{figure}[b]
+%\hnspecial{395pt}{342pt}{0.4}{ClassHierarchy.draw}
+\hndrawscale{0.4}{ClassHierarchy.draw}
+
+\caption{\label{fig:ClassHierarchy} The class hierarchy.}
+\end{figure}
+
+\subsection{Objects in \hn}
+
+As with other UIDSs, the \hn{} class hierarchy
+(shown in Figure~\ref{fig:ClassHierarchy})
+defines relationships between graphical objects capable of user interaction.
+These are objects that are visual in nature and that may be used when
+creating a user interface.
+The \hn{} class hierarchy consists of 12 classes, with the
+abstract superclasses shown in white.
+
+Class RootObject is the root of the hierarchy.  GraphObject defines
+behavior for visual objects, meaning all \hn{} objects.
+The ability to hold control objects is defined in the BackGround class.
+This characteristic is inherited by the descendent classes of BackGround,
+Card and Stack.  Class Card defines operations for
+adding a background and for cut \& paste operations on control objects.
+The Stack class is the most complex.  It holds all information that is
+global to all objects on a stack.  It also controls stack creation and
+destruction, and event distribution.
+Class \u{ControlObject} is the abstract superclass for all widgets.  It
+defines operations for movement, resizing, and drawing.
+\comment{\ldots}
+\begin{figure}[b]
+\hnspecial{672pt}{432pt}{0.4}{NewObjects.draw}
+\caption{\label{fig:NewObjects} The NewObjects stack.}
+\end{figure}
+
+These descendent classes of ControlObject provide a set of predefined
+widgets that should satisfy the basic needs of interface developers.
+For example,
+class PullDown provides menus, and class Slider provides scrollbars and
+percent-done indicators.
+Class Canvas is a special case.  It's main purpose is to provide access
+to a region of the screen.  It can be used by existing applications
+that want a \hn{} interface.  A terminal emulator is an example of an
+application that uses a Canvas object.
+Sample control objects are shown in the NewObjects stack in
+Figure~\ref{fig:NewObjects}.
+All of these classes inherit methods from the ControlClass superclass, but many
+of them override methods like {\tt Draw}, used for object rendering.
+\comment{
+You {\em must} explain that the class hierarchy is fixed, so that
+we can use scripts here.
+}
+\subsection{Message Passing}
+\label{subsec:msg}
+
+Besides the class hierarchy, \hn{} objects belong to a message hierarchy.
+This determines how messages are passed in the system.
+If an object doesn't understand a message that is sent to it, the
+message gets passed to the parent in the message hierarchy.  This
+hierarchy follows a front-to-back order if you consider the stack to
+be in layers with the order being control object, card, background,
+stack, and (possibly) client.
+
+That is, if a button is sent
+a message that it does not understand, it will pass it on to the card.
+Likewise, the message will be passed on to the background, and the stack
+until a receiver for the message is
+found.  If none of the objects in the hierarchy can process the message,
+it falls into the ``message bucket''; it simply disappears.
+We call this {\em unreliable} message passing, because it is not an error
+to send a message that no object accepts.
+In other words, \hn{} cannot hang while it is waiting for a reply
+from a message send.
+\comment{
+What is the point of unreliable message passing?
+}
+\begin{figure}[b]
+\hnspecial{453pt}{396pt}{0.4}{MessageHierarchy.draw}
+\caption{\label{fig:MessageHierarchy} The message hierarchy.}
+\end{figure}
+
+The \hn{} message hierarchy is shown in Figure~\ref{fig:MessageHierarchy}.
+Note that an event always passes through the stack once, and maybe twice.
+Once NeWS
+receives a mouse click, for example, it is passed onto the stack
+which overlays the NeWS canvas that received the event.  The
+stack then goes through its list of control objects, cards, and
+backgrounds to see if the mouse click took place over one of them.
+
+There are a number of important messages that \hn{} objects respond
+to.  When an object receives an {\tt Info} message, it displays
+an {\em info stack}.  An object's info stack is used to perform basic
+customizations to its appearance.  Some of the attributes
+you can modify from an object's info stack are its name, color, and font
+size (if it contains text).
+The EditTextInfo stack in Figure~\ref{fig:EditTextInfo} shows the
+attributes that can be modified in EditText objects.
+\comment{
+This is too detailed.  Perhaps you could make a general comment
+about the system being bootstrapped.
+}
+\begin{figure}[b]
+\hnspecial{636pt}{348pt}{0.4}{EditTextInfo.draw}
+\caption{\label{fig:EditTextInfo} The EditTextInfo stack.}
+\end{figure}
+
+To modify an object's behavior, you write a {\em script}, which consists of
+\ps\ routines.  This is where you define methods and instance
+variables for the object, and where you can override methods defined
+in an ancestor's class.
+Once a script has been typed into the ScriptInfo stack, a \u{mini-\ps}
+interpreter checks it for validity before letting the user invoke it.
+\comment{
+The standard NeWS interpreter (in a lw process).  You are either
+going to have the bullet about NeWS and explain it or omit details
+about how scripts are interpreted.
+}
+
+\change{
+System messages are sent by \hn{} to control the active stacks.  When
+a stack is first loaded, it is sent an {\tt OnInit} message.  To display
+a stack, {\tt OnOpen} is sent to it.  The stack will then distribute
+the {\tt OnOpen} message to the current card, its background, and
+all control objects on it in order to draw them.  The same process
+is used with {\tt OnClose} to unmap a stack.
+}\comment{
+Too detailed.
+}
+
+\change{
+\hn{} intercepts interesting events from NeWS, and presents the
+information to stacks in the form of messages.
+When the mouse is clicked over a control object, \hn{} sends the
+{\tt Action} message to the object along with any related argument.
+For a check box, the integer 0 or 1 will be passed as the argument
+to {\tt Action}.  For PullDown objects, the argument will be the
+menu item selected.
+EditText objects will return the selected line of text with the
+{\tt Action} message.  If the mouse is double-clicked, the
+word selected is returned with the {\tt WordAction} message.
+}\comment{
+Too detailed
+}
+
+An application wanting more control over mouse events can instead
+listen for the {\tt OnLeft}, {\tt OnMiddle}, and {\tt OnRight} messages.
+Canvas objects receive these events by default, as well as {\tt OnEnter} and
+{\tt OnExit} messages because it is expected that developers will
+want to define their own behavior for canvases.
+
+\subsection{Object and Class Creation}
+\label{subsec:new}
+
+In an attempt to keep the system small and portable, \hn{} provides
+two ways to create new objects.  Creating new objects from the system
+classes is usually done by instantiation, similar to
+Smalltalk \cite{goldberg:st80}.
+Such an object will consist of only its instance variables, while
+its class variables and methods will be shared.
+
+It is also possible to create new objects via prototyping
+\cite{borning:proto}, which effectively means to copy \& paste an
+instance.  When objects are prototyped, a flat class hierarchy is
+created up to but not including any ancestor classes that are system classes.
+\comment{
+These aren't really two different ways are they?  Its just that
+in the first the script is null.
+}
+
+This is the process by which new classes are made from the system classes.
+An instance of a system class can be modified by changing its appearance
+or by adding methods to change its behavior.  This, in effect, has
+subclassed the system class.  The instance can now be prototyped to
+create new instances based upon the modified instance from the system
+class.  When an object with additional methods is prototyped, a complete
+copy is made of the methods.
+
+There are several reasons for designing the system this way.
+First, in a system that only uses instantiation, it is common
+to create a subclass for only a few instances.  This creates a
+complex and tangled class hierarchy for the benefit of only a
+few objects.  In \hn{}, users are encouraged to copy \& paste instead.
+
+Second, we wanted \u{a certain amount of} portability, so that stacks
+could be shared and sent to others electronically.  Unfortunately,
+if someone creates a
+stack that has many new classes defined using instantiation,
+he probably has to
+send all the classes (and ancestors of those classes) he uses
+to ensure that the recipient has the right environment.  This makes
+portability difficult to attain.
+But when prototyped, the entire object is copied
+so the entire object will be saved or mailed.  Any classes not included
+in the \hn{} system class hierarchy will be included
+in the file.  Therefore, we can guarantee that every site will have the
+base \hn{} classes, and we can ensure that anything else will be
+included in the file that is sent.
+\comment{
+Total portability was the goal}
+
+\subsection{Clients}
+\label{subsec:client}
+
+Stacks can be developed completely in \hn{} using only the scripting language,
+or by writing applications in other languages and connecting to the user
+interface via a stack.
+\hn{} currently has C, Prolog, and Lisp interfaces.
+\comment{
+To be consistent with the UIDS model you have to separate out \ps{}
+as the language for the UIDS, and C etc as the applicaiton languages.
+}
+
+We do this because \ps\ is not an appropriate language for every application.
+For software that relies on system calls or that accesses a knowledge
+base, languages like C or Prolog are more appropriate.
+In this way, we let the client language and \hn{} perform the respective tasks
+that each excels at, and we provide a reasonable method for the
+two to communicate.
+\comment{
+See previous comment.
+}
+
+In terms of the message hierarchy, a client is treated as the parent of
+the stack.  If a stack receives a message that it cannot handle, it
+passes the message on to the client, if one exists.  If no client
+exists or if the client cannot handle the message, it goes into the
+message bucket.
+
+\change{
+The client is treated just like any other object in
+the system.  
+}\comment{I don't believe it is --- can you pursue this idea,
+its very interesting though!
+}
+Communication between a client and \hn{} objects is
+done via message passing.
+A stack can only have one client, but a client can connect to multiple
+stacks.
+
+The structure of a C client is fairly straightforward.  After connecting
+to the \hn{} environment, the client creates a {\em handle} to each of
+the \hn{} objects it will be communicating with.  Handles can reference
+any type of object.  Next, C routines are {\em registered} with \hn,
+specifying a {\em callback routine} that will be invoked when a
+particular message is received by the client.
+Registration involves specifying the message
+name, the valid sender(s) of the message, the number of arguments that
+will accompany the message, and the callback routine to be invoked
+when the message is received by the client.
+Finally, the client enters an event loop with an optional timeout value.
+If the timeout interval occurs without receiving a
+message, \hn{} will send the client a timeout message.  This message is
+useful for callback routines that should be executed periodically.
+
+\subsection{Other Features}
+\label{subsec:other}
+
+Other features of the \hn{} system are worth mentioning:
+
+\begin{description}
+
+\item [Persistence]
+\hn{} provides a saving mechanism so that stacks can be saved as
+\ps\ files.  These files are in fact just ASCII representations of
+\ps\ objects.  This makes stacks extremely portable, thanks to the
+base set of system classes and the flat class hierarchy of
+prototyped objects.
+
+\item [HyperDraw]
+All graphics in the system are created with
+the \hn{} drawing tool, which is not unlike a Mac-based drawing tool.
+\hn{} drawings created with HyperDraw are also saved in \ps\ format.
+
+HyperDraw is the graphical link to the world outside \hn.  It can import
+digitized images, and it can import as well as export Encapsulated
+\ps\ files.  Therefore, drawings created in HyperDraw are portable across
+both software and hardware boundaries.
+The drawing tool is shown in Figure~\ref{fig:HyperDraw}, and it is an example
+of a stack written entirely in the scripting language (\ps).
+
+\begin{figure}[b]
+\hnspecial{808pt}{488pt}{0.4}{HyperDraw.draw}
+\caption{\label{fig:HyperDraw} The HyperDraw drawing tool.}
+\end{figure}
+
+\item [\ps\ capture]
+Every \hn{} object responds to the {\tt Draw} message.  This message
+renders the object on the screen.  Since the {\tt Draw} method generates
+\ps\ graphics commands, the same commands can be directed to
+any \ps\ device thanks to \ps's device-independence.  In our case,
+that means the workstation display, the laser printer, or a file to be
+printed or displayed later.
+
+\item [Online documentation]
+Documentation about the system classes is built into the \hn{} kernel.
+When \hn{} is started, the system classes are loaded, as is the
+documentation which is accessible by a class browser.
+
+\hn{} also has documentation that is written in SGML \cite{goldfarb:sgml}.
+At the Turing Institute, we have
+developed tools to convert SGML documents into \LaTeX\ and
+\hn{} online formats.
+In doing so, documentation can be created using
+SGML, graphics can be created using HyperDraw, and we can
+generate online or hardcopy documentation from the SGML and HyperDraw
+files.  The
+online documentation also takes advantage of SGML links, in that if
+you double-click on highlighted references such as
+{\em See Section 3.4}, you will be taken to that section of the online
+manual.
+
+\end{description}
+
+\section{Lessons Learned}
+\label{sec:learn}
+
+>From three years of \hn{} refinement and steady use, we have learned a few
+important lessons regarding \hn:
+
+\begin{itemize}
+\item Most people feel that \ps\ is a difficult language to learn and
+  program in.  However, since \ps\ is the scripting language in \hn,
+  it is not possible to do much without learning it.
+  As a result, we've come to look at \hn{} as a great interface building
+  system for programmers, but not as good for designers who don't
+  want to program.
+\item Using \hn{} can involve a daunting learning curve.  There are in effect
+  three layers to the system: \ps, NeWS, and \hn.  Someone who starts from
+  scratch will have to learn all three to make effective use of the system.
+\item The client interfaces have been crucial to the success of \hn.
+  We are convinced that \hn{} would have suffered if everything
+  had to be done in \ps.  Substantial work has been done with both
+  the C and Prolog language interfaces.
+\item One side-effect of unreliable message passing
+  is that it is not possible to get return
+  values from a message send.  If you want to ``get'' the value of an
+  object's instance variable, you must send a message (such as {\tt getFoo})
+  to the object.  You must then be prepared to receive a message from the
+  object (such as {\tt Foo}), with the instance variable as its argument.
+  It is up to the programmer to enforce this protocol between sending
+  and receiving objects.
+\item Some users were willing to sacrifice portability in order to define new
+  classes.  What they had to do was to create a \ps\ file
+  that is in effect part of the kernel, and load it when the system files
+  are loaded.  There were no hooks for dynamically or easily adding classes
+  to the set of system classes.
+\item The system is incredibly extensible.  While there are many possible
+  features that we chose not to implement ourselves, there are few instances
+  when users asked if something was possible in \hn{} and we had to tell
+  them no.
+\end{itemize}
+
+\section{Work in Progress}
+
+The Turing Institute is currently working on version 2.0 of
+\hn.  This version will be a complete re-write, influenced heavily
+by the lessons learned from the prior releases.  Based on how
+existing versions of \hn{} were used, we designed the new
+system to be more flexible and efficient when possible.
+
+The new version will be built on top of TNT2.0, Sun's NeWS toolkit.
+As a result, \hn 2.0 will be OPEN LOOK compliant.
+TNT will replace GoodNeWS, the old underpinnings
+of \hn, which was our interface layer to an ever-changing
+NeWS server before the introduction of OpenWindows.
+
+As we mentioned earlier,
+we found that while \ps\ and the NeWS extensions make for a powerful
+development language, many people are not willing to learn \ps,
+which is necessary to write scripts.  To solve this
+problem, we have developed a scripting language called PdB.  Its syntax
+is close to that of C, so scripts can be written in PdB and then
+translated into optimized \ps.
+
+This scripting langage is desirable for two reasons:
+a C-like language won't intimidate potential script writers the way \ps\
+does, and the compiler will have a knowledge of the \hn{} class
+hierarchy, thus it will be able to detect many errors at translation-time.
+PdB has the added benefit of generating extremely efficient \ps,
+removing many of the stack manipulations that cause havoc for those of
+us who write \ps\ by hand.
+
+Unlike version 1.4 where classes were defined in the \hn{} kernel,
+the new version will support {\em plug-in classes}, allowing users to
+develop their own classes and be able to integrate them dynamically
+into the system without changing any system code.
+
+Because of the flat class hierarchy for
+non-system classes, all subclass methods
+are duplicated when an object is created by prototyping.  This can be
+incredibly wasteful of memory.  The new version will introduce
+the {\em shared class},
+which cuts down on this duplication.  A class will not be loaded
+until an instance of that class is created or loaded.  When other
+objects are loaded, \hn{} will check the loaded shared classes to see if
+an instance of that class exists in order to share methods and
+class variables.  Finally, when all instances of a shared class
+are removed, the class itself will be removed from the active system.
+
+\section{Conclusion}
+
+This paper has described \hn{} version 1.4, which was
+developed on SPARC-stations running SunOS4.1 and OpenWindows2.0,
+the combined X11/NeWS server.
+
+The Turing Institute uses \hn{} extensively for many of its contracts.
+\hn{} also has an active following in Europe and the United States,
+although it is difficult to estimate how many people are actively using it.
+Three ESPRIT II projects (that we know of) are using \hn{} for their
+user interface:  KB-MUSICA, MLT, and ITSIE.
+
+\hn{} has been placed on a number of FTP and mail server sites around
+the world, and it is free for academic, personal, and research use.
+Interested parties should contact the Turing Institute.
+
+\hn{} is the product of over 3 years' work trying to ease the task
+of user interface development.
+While there is never only one ``right'' way to develop a software system,
+we feel strongly that the decisions made during the development of \hn{}
+resulted in a powerful system.
+Direct manipulation lets the designer ``feel'' the interface during
+development in a way a toolkit cannot.
+New object creation uses both instantiation and prototyping to provide a
+common base set of objects, along with portability when those classes are
+subclassed.
+Interfaces to high-level languages make \hn{} a viable answer for
+existing applications or those under development in common languages.
+In short, we feel that \hn{} is a unique and powerful system for user
+interface development, and one of the few applications
+that exploit the strengths of the NeWS window system.
+
+\bibliography{jbr}
+
+\end{document}
+

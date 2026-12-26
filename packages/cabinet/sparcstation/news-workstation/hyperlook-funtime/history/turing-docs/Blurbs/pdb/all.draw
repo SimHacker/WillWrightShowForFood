@@ -1,0 +1,20 @@
+BeginDrawing
+MX 0 0 805.0 706.0 false BL false WH 1 DR [
+MX 584.0 470.4001 194.0387 61.5999 true BL false WH 1 /Times-Bold /Left [ 
+(Write applications) (in C like Language) ] TE
+MX 536.0 402.4001 212.6616 61.5999 true BL false WH 1 /Times-Bold /Left [ 
+(Compile into ) (optimized PostScript) ] TE
+MX 0.0 340.0 517 366 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/gaugepdb.img) IM
+MX 12.0 240.0 348 191 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/list.img) IM
+MX 216.0 152.0 187 215 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/vgauge.img) IM
+MX 48.0 164.0 234 179 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/buttons2.img) IM
+MX 20.0 52.0 164 172 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/hscroll.img) IM
+MX 160.0 92.0 226 149 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/checkboxes.img) IM
+MX 152.0 36.0 210 96 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/hgauge.img) IM
+MX 32.0 0.0 326 73 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/numfield.img) IM
+MX 320.0 32.0 485 354 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/hgaugeps.img) IM
+MX 580.0 508.0 -160.0 0.0 true BL true WH 3 2 LI
+MX 652.0 404.0 -80.0 -80.0 true BL true WH 2 2 LI
+MX 320.0 536.0 367 140 false BL false WH 1 (~/Docs/TIPapers/Blurbs/pdb/colors.img) IM
+] ME
+EndDrawing

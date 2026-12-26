@@ -1,0 +1,5 @@
+cdisp.o-CPP: -I/usr/local/openwin/include -I/home/tim/hn/include
+tdisp.o-CPP: -I/usr/local/openwin/include -I/home/tim/hn/include
+hash.o-CPP: -I/usr/local/openwin/include -I/home/tim/hn/include
+tst-LD: /usr/local/openwin/lib/libcps.a /home/tim/hn/lib/libhn.a /lib/libl.a /lib/libm.a
+tst-COMP: /usr/lib/crt0.o

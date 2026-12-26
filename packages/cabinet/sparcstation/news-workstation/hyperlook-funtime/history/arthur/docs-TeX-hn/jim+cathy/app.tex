@@ -1,0 +1,439 @@
+% File: app.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section*{Adding Application Functionality}
+
+Once the user interface has been designed, the resulting stacks
+can be run in the \hn\ environment.   At run-time, \hn\ provides
+communication capabilities between all \hn\ objects, such as 
+control objects, cards, backgrounds, and stacks.
+It is also possible for each stack to communicate with a 
+{\em client} (an \unix\ application
+written in C, Prolog, or Lisp), via a  
+high-level language interface provided by \hn.
+Using this client interface it is possible to link \hn\ interfaces to
+applications developed totally within the \hn\ environment as well as
+existing applications which have no knowledge of \hn.
+It is also possible to link \hn\ interfaces to multiple applications. 
+An example of each of these linkage models will be discussed below.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{Communicating Between Objects}
+
+Objects in \hn\ communicate by passing messages to each other. When an
+object receives a message, it will try to execute a method with the same
+name as the message.
+As well as the standard methods available for each object, new methods
+can be defined for objects using scripts (as described above).
+Input events, such as keyboard presses or mouse clicks, are translated into
+messages by the \hn\ environment, and are passed on to the
+appropriate object.  For example, when  the mouse is clicked over a button,
+the {\tt Action} message is sent to that button.  If the button has a script
+defining an {\tt Action} method, it will be executed. 
+
+\begin{figure}[bt]
+\mydrawscale{.4}{MessageHierarchy.draw}
+\caption{\label{fig:Message}
+	The message hierarchy.}
+\end{figure}
+
+The route that messages take when they go unanswered is defined
+by the \hn\ {\em message hierarchy}, shown in Figure~\ref{fig:Message}.
+If an object doesn't understand a message that it receives, the
+message is passed to the object's parent, as defined by the message
+hierarchy.  This
+hierarchy can be thought to follow a front-to-back order, where control
+objects are towards the front, and the stack (or a client, if one
+exists) is the furthest object back.
+
+For example, if a button is sent
+a message that it does not understand, it will pass it on to the card.
+Likewise, the message will be passed on the background, the stack,
+and possibly a client, until a receiver for the message is
+found.  If none of the objects in the hierarchy can process the message,
+it is discarded.
+This process is called {\em unreliable message passing}, as 
+messages are not guaranteed to be handled by an object.
+A message that is not handled does not raise an error condition.
+This means that when developing stacks within \hn\ it is possible to
+include message sends to objects which do not exist (or a client yet to be
+implemented), without having to construct  test stubs.  When the new objects
+are added (or the client is attached), the messages will automatically be
+handled.
+
+\subsection*{Communicating with Clients}
+
+Although it is possible to develop an application completely within
+\hn\ (as will be discussed below),
+high-level programming language interfaces are also provided. This is useful 
+for those
+application domains which are not suited to \ps, for programmers not willing
+to learn \ps, or for communication with existing applications.
+The high-level programming language interfaces provide an effective
+way for the different parts of the application to communicate with the \hn\
+interface.
+
+Each \hn\ stack can have one client associated with it, while a client
+can be connected to multiple stacks.  A client is a unique \unix\
+process.
+While the client is connected to a stack, it can
+communicate with any object in the \hn\ address space by specifying the
+names of the object and the stack upon which it resides.  Other objects
+can communicate with another stack's client by sending the stack a message
+that it cannot process.
+Clients are typically activated when the associated stack is loaded.
+However, a client can load a stack and create a link to it at any time
+(assuming that the \hn\ environment is active at the time).
+
+After connecting to the \hn\ environment and a stack, a client
+will register interest in receiving certain messages from the stack.
+Registering interest means that an application function (or {\em callback}) 
+will be called whenever
+the registered message is received from the stack.  If a message is
+received which has not been registered, it will be ignored.
+While not responding to a message from \hn\,
+the client waits for events from the stacks to which it is connected, and 
+executes the associated callback when a message is received.
+It is possible to register more than one callback routine with each
+message, in which case the routines are executed in the order in which they
+were registered.
+
+Sending a message from a client to an object is
+similar, except that the message does not need to be pre-registered.
+The client specifies the \hn\ object (by specifying the stack name and the
+object on the stack), the message
+to be sent, and the arguments to be sent with it.
+
+\subsection*{Application Linkage Models}
+
+\begin{figure}[bt]
+\mydrawscale{0.5}{seeheim.draw}
+\caption{\label{fig:seeheim}
+	The Seeheim Model of a UIMS.}
+\end{figure}
+
+The Seeheim model \cite{hartson} defines the logical structure of the
+run-time component of a UIMS, and hence it models how that UIMS communicates
+with the application functionality (see Figure~\ref{fig:seeheim}).  
+The {\em Presentation} component deals with the external presentation of the 
+user interface, and generates the images that appear on the screen.  It also
+deals with the input devices, converting the raw input from the user into
+forms usable by the other interface components.  The {\em Dialogue Control}
+defines the structure of the dialogue between the user and the application.
+Depending on the input from the presentation or the application, the
+Dialogue Control defines the state of the interaction or {\em dialogue}
+between the user and the application.
+
+The third (and generally least developed) component of the Seeheim model is
+the {\em Application Interface Model} (AIM).
+This component mediates between the application functionality and the 
+dialogue control component. The AIM provides a means for explicitly
+specifying the communication protocol between the UIMS and the application%
+\footnote{
+	There is a fourth component in the Seeheim model, sometimes called the
+	{\em by-pass}, which allows for direct communication between the AIM
+	and the Presentation component.  The by-pass is only used under
+	exceptional circumstances, and is controversial in that not everyone
+	agrees that the Dialogue Control should be short-circuited in this
+	manner.  For this reason, the by-pass will not be discussed further
+	in this paper.}.
+The AIM need not, however, exist as an independent run-time component.  There
+is a range of AIM instantiations, which also defines the range of
+separability possible between the application and the interface \cite{wood:link}. 
+
+The AIM may only be a conceptual linkage between the application
+and the interface, or at the other extreme it may be a separate run-time
+process which mediates between the two.  
+The separability of the interface from the application is
+dependent upon the degree in which the AIM is concrete.
+A more concrete AIM will make it easier to develop the interface and application
+independently.  A physically intertwined application and interface will
+result from a less concrete AIM.
+
+Not all applications benefit from being separate from the interface.
+In some application domains, such as drawing tools, the application
+functionality {\em is} the interface.  It can be difficult and
+detrimental to the performance of the system to separate the two.  On the
+other hand, many advantages can be gained from maintaining a strict
+separation between the interface and the application.  It is becoming more
+common for different people (i.e. graphic designers, cognitive engineers) to
+design interfaces, while programmers design and implement the application.
+This is made easier if the two components are kept separate.  If the AIM is
+a concrete module, with a well defined communication protocol, it is
+possible to experiment with and develop several interfaces for the same
+application, freely interchanging them.
+
+\hn\ supports a range of AIMs. Four applications will be discussed below,
+each incorporating a different model within HyperNeWS.  The benefits and
+problems of each model will be discussed.
+
+\subsubsection*{Internal Applications}
+
+In the simplest case, the separation between the application and the
+interface is purely conceptual.  It is common for such applications to be
+implemented within \hn, in which \hn\ objects have the
+application functionality added using scripts.  The AIM model exists 
+conceptually only as the set of methods which define the functional core.  
+An example of such an application is \hd, the drawing tool discussed previously.
+Each object in \hd\ has scripts added to define its behavior.  Most of the
+functionality is in the central canvas object, which knows how to
+draw, manipulate, and save graphics.
+
+\begin{figure}
+\mydrawscale{0.5}{HyperDrawmodel.draw}
+\caption{\label{fig:hyperdraw}
+	HyperDraw: the Internal Application model.}
+\end{figure}
+
+This tight coupling of the application functionality and interface, shown
+in Figure~\ref{fig:hyperdraw}, has
+benefits for applications such as drawing tools.  This is a highly
+interactive tool, which requires a lot of instantaneous feedback for the
+user.  The performance of the system would degrade dramatically if the
+interface had to communicate with an external client while the user is 
+interactively resizing or moving a component.  One way to improve the
+performance would be to add more information to the Dialogue Control, so it 
+knows about the drawing
+objects and is able to resize or move them without communicating with the
+application.  However, in this particular case, adopting such an approach
+would mean moving virtually all application information into the interface,
+as the interactive aspects more or less constitute the whole application.
+The only aspect which would be left in the application would be saving the
+drawings to,
+and reading from, external files.  Obviously, for such applications it makes
+sense to be able to program them directly in \hn.
+Although this has the drawback that the interface cannot be physically
+separated from the application functionality, it is justified in this
+case, as the conceptual separation is also not possible.
+
+\subsubsection*{External Applications}
+
+In the previous example with the application internal to \hn, it was
+necessary for the application programmer to learn \ps\ and to work within
+the \hn\ environment.  This is not always possible, or desirable.  Using the
+client interface, it is possible to build interfaces without programming
+within \hn\ at all.  The Enterprise Oil project 
+has used \hn\ in this way to develop the Optimist system \cite{optimist}.
+
+Optimist is a cooperative expert system for assisting geologists in oil
+exploration, acting in the role of a colleague who can discuss and ``argue''
+about exploration judgements.
+These ``discussions'' are highly interactive,
+making a good user interface essential.
+The user and Optimist interact to assess the 
+probability of finding oil at a prospective site, the system arguing its 
+case on the basis of consistency with previous decisions and the user 
+supplying extra knowledge of which the system may be unaware.
+
+The interface for Optimist was constructed using only direct
+manipulation editing and attribute specification.
+No behavior was added to any objects, i.e. no scripting was done at all.
+The project made use of the fact that all messages sent within \hn\ will
+pass up the message hierarchy (shown in Figure~\ref{fig:Message}), and if not
+handled, will end up being passed to the client.  Thus even the {\tt Action}
+message, sent when a button is selected, would work its way up the
+hierarchy to the client.  In this case the client was a Prolog program that
+handled all messages, either by executing some application code, or by sending 
+messages to other \hn\ objects.
+
+\begin{figure}[bt]
+\mydrawscale{0.5}{mobalmodel.draw}
+\caption{\label{fig:mobal}
+	Optimist: the External Application model.}
+\end{figure}
+
+In such a situation, the AIM exists outside \hn\ and
+is bundled together with the application functionality.  In the same
+way that the AIM existed only conceptually in the \hd\ model as a set of
+methods, in this example the AIM exists conceptually as the mapping from
+\hn\ messages to application functions within the application process, as
+shown in Figure~\ref{fig:mobal}).
+
+This arrangement has an advantage in that the application
+programmer does not need to learn a new programming language or develop an
+in-depth knowledge of \hn.  It is sufficient to be able to construct the
+interfaces by direct manipulation, and to be aware of the messages sent when
+the user interacts with each object. Whereas with \hd\ there was a high degree
+of coupling, and thus a tight feedback loop from the interface to the
+application, the Optimist model has problems in that all interactions
+must be passed to the application and back in order to be processed (apart
+from some very basic default behavior, such as highlighting of buttons when
+selected).  In practice, this is not too much of a problem, and the results
+are certainly adequate for prototyping a design.
+
+\subsubsection*{Linking to Existing Applications}
+
+In the previous models of application communication, it was necessary for the
+application to have extensive knowledge of the interfaces, either because it was
+implemented within \hn\ (such as \hd), or because it implemented the
+behavior of each \hn\ object (as in the Optimist example).  In both
+cases this knowledge was necessary as the AIM existed only conceptually,
+rather than as a distinct concrete module.  
+By implementing the AIM separately, it is possible to have a lower degree of 
+coupling
+between the interface and the application.  So low, in fact, that it is
+possible to link an existing application with a command line interface to
+a new \hn\ interface without changing the application.
+Although this form of communication
+will not be as efficient as the communication between an interface and an
+application that were designed to converse with each other, this
+retro-fitting of interfaces to existing applications is feasible.
+
+As an example, consider the Berkeley \unix\ chess application.  This is an 
+application with a fairly primitive, command line interface.  The application 
+displays the chess board as:
+\begin{verbatim}
+                8  R N B Q K B N R
+                7  P P P P P P P P
+                6  - * - * - * - *
+                5  * - * - * - * -
+                4  - * - * - * - *
+                3  * - * - * - * -
+                2  p p p p p p p p
+                1  r n b q k b n r
+
+                  a b c d e f g h
+\end{verbatim}
+The user indicates moves in a strict
+format, such as {\tt a2a4}, which denotes moving the piece from square a2 to
+square a4.
+If the incorrect format is
+used (such as a2-a4), the application responds with {\tt eh?}. If a string is
+entered that 
+can be interpreted by the application as a move, but is an invalid move,
+then the application responds with {\tt Illegal move}.
+If a correct move is entered, the application accepts the input,
+echoes the move to confirm it, and prints out its own move:
+\begin{verbatim}
+               1. a2a4                 [User's move]
+               1. ... e7e5.            [System's move]
+\end{verbatim}
+The user can press {\tt Return} by itself at any time to see the new
+chess board if required:
+\begin{verbatim}
+                8  R N B Q K B N R
+                7  P P P P * P P P
+                6  - * - * - * - *
+                5  * - * - P - * -
+                4  p * - * - * - *
+                3  * - * - * - * -
+                2  - p p p p p p p
+                1  r n b q k b n r
+                
+                  a b c d e f g h
+\end{verbatim}
+This is a difficult interface to use, for a couple of reasons: it has a
+rigid input syntax and it uses a poor representation of the current board
+state.  The user has 
+problems mapping her intentions onto the input format required by the 
+system, and in evaluating the system's actions.
+It does not matter how good the chess application is in terms of the
+strategies it employs; a user is more likely to go
+for an application with a more intuitive interface.  With \hn\
+it is possible to fit a
+graphical interface onto this application without changing the application
+at all (the source code for this application is not available, so such an
+approach was not possible).
+
+\begin{figure}[bt]
+\mydrawscale{0.4}{chess2.draw}
+\caption{\label{fig:chessmove}
+	The \hn\ chess interface after two moves.}
+\end{figure}
+
+With the improved, graphical interface, the user
+makes a move by dragging the appropriate piece to a new location.  The
+interface responds by moving the outline of the piece to the location
+indicated by the user.  This is
+translated into the format expected by the chess application.  If the 
+application echoes the move, the interface moves the piece to the new
+location, otherwise the
+user will be told it was an invalid move. When the application makes a move,
+the interface updates the board accordingly.
+Figure~\ref{fig:chessmove} shows the \hn\ chess interface after two
+moves have been made.
+
+\begin{figure}[bt]
+\mydrawscale{0.5}{chessmodel.draw}
+\caption{\label{fig:chess}
+	Chess: the Existing Application model.}
+\end{figure}
+
+In this case the AIM is a separate \unix\ process which communicates with \hn\
+using the standard client interface.  The AIM communicates with the chess
+application, another separate \unix\ application, via a pipe.
+Figure~\ref{fig:chess} shows the relationships between the different
+pieces.  As far as the
+chess application is concerned, it is reading and writing from its standard
+input and output channels.  The AIM takes the character output from the
+chess application and converts it into messages that are sent to the
+\hn\ stack.  The stack then
+relays the messages to the appropriate \hn\ object, removing the need for
+the AIM to know of all the objects in the interface.  In turn,
+messages from \hn\ objects are sent to the stack, which converts them to the 
+appropriate character sequence as required by the chess application. 
+
+With the graphical interface, the application is easier to use.
+Making moves is more intuitive to the user,
+and the representation makes it is easier for the user to evaluate the 
+system's actions. It is also
+impossible to make {\em syntactic} errors (such as using the wrong format
+for the moves), which removes the need for the information-free {\tt eh?} response
+from the application.  It is still possible for the user to make {\em
+semantic} errors, such as moving a piece to an invalid square.  However the
+interface uses the application to verify the move, only moving the piece when 
+the application has confirmed it, and displaying a meaningful message otherwise.
+
+In this example the interface has no knowledge of the application in that
+it does not understand how to play chess. The only knowledge it has of
+chess (apart from the starting positions
+of all the pieces),
+is its own example representation of a chess game.  In addition, the application
+has no knowledge of the interface representation being used.  It is easy to 
+see how a different interface could easily be linked to the same application, 
+by changing the stack with which the AIM communicates.
+Alternatively, the stack could be used as the interface to a different
+application, by linking it
+to a different AIM/application pair.
+
+\subsubsection*{Linking to Multiple Applications}
+
+The previous example showed how it was possible to achieve a low
+degree of coupling using a well defined AIM which enables 
+experimentation with different interfaces to an application.  This example will
+show how \hn\ can be used to provide one interface to two applications.
+Although the Seeheim model links to only one
+application core, there is no restriction to the number of applications that 
+may be connected to a UIMS.  For each application core, there must be an
+associated AIM.  
+\hn\ has been used in this way in the IFME project
+\cite{ifme}.  IFME (Integrated Fault Management Environment) is an
+environment for building a qualitative model of an engineering system which
+has to be diagnosed.  There are
+two stages to the diagnosis: generating a model of the system, and executing
+the model to analyze it.
+
+\begin{figure}[bt]
+\mydrawscale{0.5}{ifmemodel.draw}
+\caption{\label{fig:ifme}
+	IFME: the Multiple Application model.}
+\end{figure}
+
+IFME, whose model is shown in Figure~\ref{fig:ifme}, is an
+example of a single interface being used to drive two separate application
+cores.  The interface is connected to an application written within \hn\
+which can be used to graphically construct the model.  This is then compiled
+into an external application, which can be accessed via the same interface
+to execute the model. From the user's point of view, interacting with the
+two different application cores is seen as two modes within the one 
+application.
+This has the obvious advantage that the user has only
+one set of interface concepts to learn.
+
+With this flexibility of communication between applications and
+interfaces, it is possible to use \hn\ to link to a range of
+applications.  It is this generality that differentiates \hn\
+and other UIMSs.

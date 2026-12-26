@@ -1,0 +1,25 @@
+**TREE FILE**
+@
+Time: [ Tue Apr  9 08:35:20 1991 ]
+Examples: foo
+Readable: YES
+@
+a 
+(=  yes:b 
+    (=  yes:{ ele} [ 5 0 ]
+     =  no:c 
+        (=  yes:d 
+            (=  yes:{ ele} [ 1 0 ]
+             =  no:{ not_ele} [ 0 1 ]
+            )
+         =  no:{ not_ele} [ 0 3 ]
+        )
+    )
+ =  no:c 
+    (=  yes:d 
+        (=  yes:{ ele} [ 2 0 ]
+         =  no:{ not_ele} [ 0 3 ]
+        )
+     =  no:{ not_ele} [ 0 9 ]
+    )
+)

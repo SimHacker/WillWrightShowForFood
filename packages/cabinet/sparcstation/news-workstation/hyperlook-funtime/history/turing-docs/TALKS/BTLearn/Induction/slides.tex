@@ -1,0 +1,170 @@
+
+\begin{slide}{}
+
+\begin{center}
+  \Large The ID3 Induction system
+\end{center}
+
+
+ID3 is a system for learning from examples. The user supplies the system
+with examples and counter-examples of a concept, and the system searches
+for a general statement describing examples of the concept.
+
+
+This statement is in the form of a decision tree. 
+\end{slide}
+
+\begin{slide}{}
+\begin{center}
+  \Large Form of training examples for ID3
+\end{center}
+
+\begin{tabular}{|lll|l|} \hline
+\multicolumn{3}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+Has fur? & Age? & Size? & \\ \hline 
+furry & old & large & lion \\ 
+not furry & young & large & not lion \\ 
+furry & young & medium & lion \\ 
+furry & old & small & not lion \\ 
+furry & young & small & not lion \\ 
+furry & young & large & lion \\ 
+not furry & young & small & not lion \\ 
+not furry & old & large & not lion \\  \hline
+\end{tabular}
+
+\end{slide}
+
+\begin{slide}{}
+
+\hndrawscale{0.8}{liontree.draw}
+\end{slide}
+
+
+\begin{slide}{}
+ \begin{center}
+   A binary tree
+ \end{center}
+
+\noindent
+\begin{verbatim}
+fur 
+(=  [furry]:size 
+    (=  [small]:{ not_lion} [ 0 2 ]
+     =  [medium large]:{ lion} [ 3 0 ]
+    )
+ =  [not_furry]:{ not_lion} [ 0 3 ]
+)
+\end{verbatim}
+
+\end{slide}
+
+
+\begin{slide}{}
+\head{The core algorithm}
+\small
+\begin{quote}
+{\bf Input:} A set of examples $E$, a set of attributes $a_i$, a class $c$,
+a termination criterion $\TE(C)$ where $C$
+is a set of examples and an evaluation function $\IDM(a, C)$
+where $a$ is an attribute and $C$ a set of examples.
+The termination criterion is usually that all the examples in $C$
+have the same
+class value.
+\newline
+{\bf Output:} a decision tree.
+\end{quote}
+\begin{enumerate}
+\item
+Set the current examples $C$ to $E$.
+\item
+If $C$ satisfies the termination condition ($\TE(C)$) {\bf halt}.
+\item
+For each attribute $a_i$ determine the value of the function
+$\IDM(a_i, C)$.  With the attribute $a_j$ that has the largest value
+of this function divide the set $C$ into subsets by attribute values.
+For each such subset of examples $E_k$ recursively re-enter at
+step (1) with $E$ set to $E_k$.  Set the subtrees of the current node
+to be the subtrees thus produced.
+\end{enumerate}
+\end{slide}
+
+
+\begin{slide}{}
+\begin{center}
+  \Large A disjunctive concept
+\end{center}
+
+\begin{quotation}
+IF long\_thin AND contains\_ink \\
+OR contains\_lead \\
+THEN writing\_implement
+\end{quotation}
+
+
+\begin{quotation}
+\begin{verbatim}
+long_thin 
+(=  yes:contains_ink 
+    (=  yes:{ yes} 
+     =  no:contains_lead 
+        (=  yes:{ yes} 
+         =  no:{ no}
+        )
+    )
+ =  no:{ no} 
+)
+\end{verbatim}
+\end{quotation}
+\end{slide}
+
+
+\begin{slide}{}
+\small
+\begin{verbatim}
+odor 
+(=  a:{ e} [ 0 400 ]
+ =  l:{ e} [ 0 400 ]
+ =  c:{ p} [ 192 0 ]
+ =  y:{ p} [ 576 0 ]
+ =  f:{ p} [ 2160 0 ]
+ =  m:{ p} [ 36 0 ]
+ =  n:spore-print-color 
+    (=  k:{ e} [ 0 1296 ]
+     =  n:{ e} [ 0 1344 ]
+     =  b:{ e} [ 0 48 ]
+     =  h:{ e} [ 0 48 ]
+     =  r:{ p} [ 72 0 ]
+     =  o:{ e} [ 0 48 ]
+     =  u:{ NULL } [ 0 0 ]
+     =  w:habitat 
+        (=  g:{ e} [ 0 288 ]
+         =  l:cap-color 
+            (=  n:{ e} [ 0 24 ]
+             =  b:{ NULL } [ 0 0 ]
+             =  c:{ e} [ 0 24 ]
+             =  g:{ NULL } [ 0 0 ]
+             =  r:{ NULL } [ 0 0 ]
+             =  p:{ NULL } [ 0 0 ]
+             =  u:{ NULL } [ 0 0 ]
+             =  e:{ NULL } [ 0 0 ]
+             =  w:{ p} [ 8 0 ]
+             =  y:{ p} [ 8 0 ]
+            )
+         =  m:{ NULL } [ 0 0 ]
+         =  p:{ e} [ 0 40 ]
+         =  u:{ NULL } [ 0 0 ]
+         =  w:{ e} [ 0 192 ]
+         =  d:gill-size 
+            (=  b:{ e} [ 0 8 ]
+             =  n:{ p} [ 32 0 ]
+            )
+        )
+     =  y:{ e} [ 0 48 ]
+    )
+ =  p:{ p} [ 256 0 ]
+ =  s:{ p} [ 576 0 ]
+)
+\end{verbatim}
+\end{slide}
+

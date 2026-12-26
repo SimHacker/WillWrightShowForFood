@@ -1,0 +1,354 @@
+\documentstyle[12pt,times,a4]{article}
+\input{picdef}
+\def\hn{HyperNeWS}
+\def\ps{PostScript}
+\def\ol{Open Look}
+\def\pdb{PdB}
+\title{The Object in HyperNeWS}
+\author{Tim Niblett (tim@uk.ac.turing)\thanks{%
+Address for correspondence:  The Turing Institute, 
+36 N. Hanover St., Glasgow G1 2AD, Tel (041) 552 6400}%
+\\ The Turing Institute and University of Strathclyde
+}
+\date{June 1991}
+%
+\begin{document}
+\maketitle
+\begin{abstract}
+\hn{} is an object-oriented User Interface Design Environment,
+which is designed to allow  anyone, from novice to seasoned professional,
+to develop a very wide range of user interfaces.  It uses a completely
+different model from the toolkit-based approaches of Xtk, Xview, Motif etc.
+ 
+Central to the fulfillment of the design goals is the notion of object
+used in \hn{}.  This notion is explained and justified in the context
+of the \hn{}2.0 system, which is under development.
+\end{abstract}
+
+\section{Introduction}
+
+Graphical User Interfaces (GUIs) can make life much easier for the
+users of computer systems.  Unfortunately they can make life more
+difficult for programmers. We consider three areas where difficulties
+can arise.
+\begin{itemize}
+\item{} Simple interfaces can require a large amount of code to
+  specify. 
+\item{} Toolkits are layered.  A large amount must be learnt to
+  progress between layers, and for all but the simplest tasks the
+  top-level layer is usually unsatisfactory.
+\item{} It is often difficult to make a clean separation between
+  application and interface.
+\end{itemize}
+\hn{} is an attempt to overcome these problems, by providing an
+integrated User Interface Development Environment with the following
+properties. 
+\begin{itemize}
+\item{} Interfaces can be constructed by direct manipulation, thereby
+  eliminating the need for explicit specification of large parts of an
+  interface.
+\item{} \hn{} provides a complete programming environment,
+  specifically designed to be progressive and easy to learn.
+\item{} \hn{} allows users to separate application code from
+  interface. Unlike systems such as Sun's Guide, no flexibility is
+  sacrificed in this separation.
+\end{itemize}
+\hn{} is an object-based system.  The model of object which it uses is
+central to the design and is the subject of this paper.  In
+Section~\ref{sec:persist} the requirements imposed by the direct
+manipulation model are discussed.  Section~\ref{sec:scope} discusses
+the object hierarchy.  Section~\ref{sec:classing} explains how a novel
+classing system provides the ability to modify the system in a natural
+manner which enhances the re-use of interface components.
+Section~\ref{sec:prog} contains a discussion of a novel way of
+creating objects by composition, and other ways in which \hn{} is
+programmed. Finally, in Section~\ref{sec:conclusion} the advantages of
+our design are summarised.
+
+\section{Direct manipulation and persistence \label{sec:persist}}
+
+\hn{} is a direct manipulation interface.  Users can perform the
+following functions by use of the mouse and keyboard, with no
+programming.
+\begin{itemize}
+\item{} Create a new instance of a class of object.
+\item{} Copy and paste both individual objects and object
+  hierarchies, and their behaviour.
+\item{} Position and size objects.
+\item{} Set object properties such as colors and name.
+\end{itemize}
+Objects are organised hierarchically at runtime to provide maximum
+flexibility in the design of interfaces.  Every object can contain
+others, and objects are edited in the context of their parents, as
+shown in Figure~\ref{fig:editcontext}. This provides a general-purpose
+mechanism for editing arbitrary hierarchies of objects in a natural
+way.
+\begin{figure}[tbp]
+  \hndrawscale{0.5}{editcontext2.draw}
+  \caption{Direct manipulation in context}
+  \label{fig:editcontext}
+\end{figure}
+
+\subsection{Persistence}
+
+\hn{} is fully programmable. Classes which are created and programmed
+by users have exactly the same status as classes provided with the
+system.  For direct manipulation to be usable it must be possible to
+save and restore objects, which implies some form of persistence.  The
+programmability of the system means that the file format cannot be
+fixed. If an interface can be modified without alteration of its
+associated application the interface must be saved separately from the
+application.
+
+
+The smallest unit that can be saved is the {\em window\/}, which
+typically contains many objects.  The grain of persistence is
+extremely important here.  Many systems save an image to disk; it is
+more difficult to find a finer grain. A window makes sense, since it
+is the smallest run-time component that can exist without a parent
+object. In many ways the unit of persistence is the individual object,
+since this can be copied and pasted, and so is independent of its
+context.  When objects are saved only enough information is saved to
+reconstruct the object: broadly speaking this is the subclass of the
+object, and {\em persistent\/} instance variables.  Two points must be
+made about the nature of persistence in \hn{}.
+\begin{enumerate}
+\item{} Objects saved under a given version of \hn{} can be restored
+  on another machine running the same version -- the file
+  contains enough information to reconstruct the object assuming that
+  the core of \hn{} is present.  The assumption about the common core
+  allows file sizes to be small enough (typically < 10k bytes) to be
+  mailed.
+\item{} The save and restore mechanism is general, it does not have to
+  be programmed by the user. If this were not the case then the
+  previous property couldn't hold!
+\end{enumerate}
+The implications of persistence are visible in many of the design
+decisions made about objects, and they will be mentioned in the
+following sections.
+
+\section{The object hierarchy \label{sec:scope}}
+
+The objects in \hn{} form a tree-structured hierarchy at runtime.  The
+issue of naming and object reference is always important in such a
+context.  All naming in \hn{} is done by paths, similar to the
+directory structure of {\sc Unix}. Names are lexically distinguished
+with an initial {\tt \@}.  This mechanism is made somewhat simpler by
+the use of {\em dynamic scope\/} throughout.  This means that {\em
+dynamic\/} variables defined in one object are automatically visible
+to descendants of that object, unless redefined further down the
+hierarchy.  The concept is similar to dynamic binding in {\sc Lisp}.
+The values of instance and class variables automatically override
+dynamically scoped variables.  Dynamic scope has three main uses.
+\begin{enumerate}
+\item{} It allows the values of some variables, which maintain the
+  dynamic object hierarchy, to be automatically inherited when objects
+  are copied and pasted.  For example \ol{} uses pseudo-3D coloring
+  for objects. To appear realistic any object pasted in to a window
+  must use these colours --- otherwise it looks ridiculous!
+  Dynamically scoped colour variables solve this problem, and many
+  others.
+\item{} Space is saved by their use, since a variable only occurs once
+  in an ancestor, rather than in each instance.  Files on disk are
+  more compact as well.
+\item{} Modularity is encouraged since generic names (used for
+  addressing) can be used.  For example the window in which an object
+  resides is always referred to as \verb#@window#, the current focus
+  is always \verb#@focus#, etc.
+\end{enumerate}
+
+\subsection{Communication between objects}
+
+\hn{} objects can communicate with two classes of entity: other \hn{}
+objects and external (client) processes which form the main
+computational backbone of applications.  These two classes of
+communication will be discussed separately.
+
+\subsection{Inter-Object communication}
+
+There are two ways in which objects can communicate with each other.
+The first is a standard object-oriented message sending which ensures
+that objects execute methods in the correct context, and return the
+results to the sending object.  The second is an unreliable message
+send ({\tt Send}), which is the basis of user-level programming and
+has the following properties:
+\begin{itemize}
+\item{} It never returns values as messages may cause errors, and {\tt
+  Send} must always return.
+\item{} If an object cannot handle a message it is passed to its
+  parent.
+\item{} A message which is not handled by any object in the hierarchy
+  is passed to an external client (if there is one).
+\end{itemize}
+
+\subsection{Communication between HyperNeWS and applications\label{sec:comm}}
+
+A \hn{} application typically consists of a client process, coded in a
+language such as C, Lisp or Prolog, and a set of \hn{} windows.
+Communication with external clients is of two kinds: low bandwidth
+high-level communication using {\tt Send}, and high-bandwidth
+low(er)-level communication using direct graphics programming.  The
+situation for an individual object is shown in Figure~\ref{fig:imp}.
+\begin{figure}[tbp]
+  \hndrawscale{0.5}{implementor.draw}
+  \caption{Message passing and implementors for an object}
+  \label{fig:imp}
+\end{figure}
+The {\em implementor\/} of an object is a C process.  There are two
+broad classes of implementor process.  The first is a server which
+provides basic implementation for a class of \hn{} objects.  Examples
+are a text-editor object (i.e.\ Emacs) or a video object, with a
+single server process which implements the behaviour of all objects of
+a certain class within \hn{}.  The \hn{} server is in charge of
+communication with implementors. The second class of implementor is an
+application itself which needs to implement graphical operations
+beyond the scope of \hn{} internally.  An example would be a {\sc
+wysiwyg} text editor where the client process needs absolute control
+of the text display area.
+
+This combination of implementors and message-based clients, allows a
+very wide range of applications to be processed.  For most simple
+applications the message-based approach is more than adequate, and the
+level of abstraction possibly allows interfaces to be developed extremely
+rapidly, and with a minimum of programming. 
+
+\section{Classes and scripting \label{sec:classing}}
+
+\hn{} is an object-based system.  Some of the default set of classes
+provided with the system are shown in Figure~\ref{fig:classes}.
+\begin{figure}[tbp]
+  \hndrawscale{0.5}{structure.draw}
+  \caption{The \hn{} class hierarchy}
+  \label{fig:classes}
+\end{figure}
+Classes are concrete objects, used as templates for the creation of
+new objects,more resembling Objective C than C++.  Subclassing is the
+main method of programming objects, although it differs in many
+respects from the details of more conventional languages because of
+the presence of persistence and the direct manipulation roots of
+\hn{}. Any object can have a script.  The object is then {\em
+subclassed\/} from its parent class, which is always a built-in class
+(called a plug-in class) by the script.  At run time an object has
+three components.
+\begin{enumerate}
+\item{} Its plug-in class.  This is shared between all objects of this
+  class.
+\item{} Its script.  This is shared by all objects in the system with
+  the same script.  When an object is copied, the copy shares the
+  script with the original.  If the copy's script is edited it forms a
+  new script.  One copy of each relevant script is saved to file with
+  windows. 
+\item{} Its instance variables. The use of dynamic scope (see
+  Section~\ref{sec:scope}) means that objects typically have very few
+  instance variables (typically only position and label(s)).  Any
+  instance variable can be labelled persistent.  The script and the
+  persistent variables are what is saved of objects.
+\end{enumerate}
+
+
+\section{Programming \label{sec:prog}}
+
+As discussed in Section~\ref{sec:classing} it is possible to script
+\hn{} objects.  It is perfectly possible to write complete
+applications without programming \hn{} outside direct manipulation.
+This involves using the message-passing mechanisms discussed in
+Section~\ref{sec:scope}. It is also possible to program \hn{}
+internally. We shall discuss various aspects of this programming here.
+
+\subsection{The scripting language}
+
+\hn{} uses a C-like scripting language called \pdb{}.  \hn{} is
+implemented in \ps{} inside the X-NeWS server and \pdb{} compiles
+directly into \ps{}.  The code produced is as efficient as that
+produced by hand and facilities are available for source-level
+debugging.  If users wish to do graphics programming it is still
+necessary to learn the \ps{} imaging model.  Initial experience with
+\pdb{} has shown it to be vastly preferable to programming in raw
+\ps{}.  It is especially important since most simple scripts are only a
+a handful of lines, and if users have to learn \ps{} for this the
+learning curve is perceived as being very steep.  The quality of
+\pdb{} code is illustrated by the following \pdb{} and \ps{} versions
+of a function for computing Fibonnacci numbers iteratively.  The \pdb{}
+code:
+\begin{verbatim}
+int fibi(int n)
+{
+  int f = 0, g = 1;
+
+  for (; n > 0 ; n--) {
+    int t = g;
+    g += f;
+    f = t;
+  }
+  return f;
+}
+\end{verbatim}
+The \ps{} code:
+\begin{verbatim}
+/fibi {
+  % int -- int
+  0 1 3 -1 roll 0 max {
+    dup 3 -1 roll add
+  } repeat
+  pop
+} def
+\end{verbatim}
+The most common use of scripts is to alter the run-time behaviour of
+objects. This is commonly done to create hypertext systems in the
+manner of Apple's hypercard.  The flexibility of \hn{} is such that
+other programming modes are also possible. We shall discuss two.
+
+\subsection{Rendering objects}
+
+Every \hn{} class has a drawing protocol defined.  It is possible to
+alter the visual appearance and behaviour of \hn{} objects by altering
+their \verb#Paint# procedures. It is also possible to use \ps{}
+drawings and images for the visual appearance of objects without
+programming. 
+
+\subsection{Combining objects}
+
+One of the guiding principles of \hn{} is that the objects created by
+one user should be re-usable by others.  This is possible because of
+persistence, and because most objects can be provided with a simple
+{\tt Send}-based interface. It is common for a set of components to
+be combined into single functional unit.  For example a set of
+check-boxes can be combined to provide an exclusive choice,
+scroll-bars can be attached to a graph browser, or a label can be
+associated with an object. The hierarchical structure of \hn{} allows
+sets of objects to be grouped, programmed and re-used in a very
+flexible manner.  The hierarchical naming scheme with dynamic scoping
+provides a convenient framework for this type of re-use. In much the
+same way as subclassing provides for re-use in the class hierarchy, so
+grouping provides for re-use in the dynamic hierarchy.
+
+
+\section{Conclusions and status\label{sec:conclusion}}
+
+Graphical user interfaces should be very much easier to develop than
+they are at present.  The interface is the at the cutting edge of
+much software development, and better interfaces can be developed if
+better tools are available.
+
+We believe that a significant improvement in interface development
+systems requires a radical analysis of the structure of such systems.
+The design of \hn{}2.0 has been undertaken in such a spirit, based on
+our experience over the past three years with systems which have been
+extensively used for research and delivery of software products.
+Central to \hn{} is the design of objects. The combination of
+hierarchy, naming, scope, persistence and programmability has provided
+a satisfying and unified model with which to develop user interfaces.
+
+We have shown the flexibility of our notion of object by demonstrating
+that we can provide a direct manipulation environment which can create
+\ol{} compatible interfaces. Although \hn{} provides a fully
+interactive prototyping environment performance is comparable in
+terms of speed and memory with toolkit-based systems, showing that you
+can build your interface and use it.
+
+
+\section*{Acknowledgements}
+
+The design and development of \hn{} has been supported by a
+collaborative research grant from Sun Microsystems.
+\end{document}

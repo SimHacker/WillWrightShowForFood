@@ -1,0 +1,266 @@
+
+\cchapter{Introduction and Goals}
+
+\section{Introduction}
+
+This document is a design specification for a new version of
+\HN{} (Version \VERSION).
+It is the fruit of the first four months of a cooperative
+research project with Sun Microsystems.
+Our goal is to provide a version of \HN{} running on top of
+the \TNT{} toolkit under OpenWindows.
+Considerable attention has been paid to issues of efficiency
+and usability.
+We hope that the new version of \HN{} will be suitable for
+production software engineering as well as providing
+a vehicle for rapid prototyping as at present.
+Our intention is to produce a first prototype by April
+1991, with a more complete implementation by September 1991.
+
+We had the luxury of 2 months to study the 
+design of \HN{} from the ground up.
+Furthermore, a lot of low level concerns
+which \HN{}1.4 has to deal with are handled by the
+\TNT{} toolkit, which provides us with an interface to
+global services, and which provides seamless integration with \X.
+This has allowed us to provide a very much cleaner system,
+which incorporates several very powerful and elegant concepts.
+The usefulness of the system has been enhanced by the decision
+to provide an \OL{} GUI-compliant interface,
+which will allow users to develop \OL{} compliant applications
+with very little effort.
+We believe that the final result is a very significant advance
+on the existing \HN{} system.
+
+We would like to thank Rafael Bracho, Owen Densmore and
+Don Hopkins for useful input to the design and information
+about \TNT{} and \OL{},
+and Wim Janssen for helpful design suggestions.
+
+\subsection{Progress since Version 2.0}
+
+Our efforts over the past 2 months have been directed
+towards an implementation of the \HN{} kernel,
+in order to prove the viability of the new concepts we have introduced.
+This has now been done.
+The major innovation is the idea of parent scope,
+discussed in Chapter~\ref{sec:pscope}.
+This has, we judge, been successful.
+Another major concern was whether the \HN{}
+model would transfer successfully to \OL{},
+which has stringent demands and cannot be
+fitted into the \HN1.4 model.
+We have shown, with the ideas of edit contexts
+and slave windows that it is possible to 
+provide an \OL{}-compatible software structure
+for an interactive environment such as \HN{}.
+Finally, we have demonstrated that \PDB{} can be
+used to implement a large fraction of hte \HN{} kernel,
+and can provide a seamless programming interface to \HN{}.
+The use of \PDB{} has improved the modularity,
+readability and maintainability of the code
+without any noticeable performance hit,
+and in some circumstances a noticeable performance gain.
+
+
+\section{Terminology}
+
+The existing version of \HN{} uses the terminology
+of stacks, backgrounds and cards.
+This terminology will change because of our transfer to
+\OL{} and because of structural changes within \HN{}.
+\begin{table}
+\begin{center}
+\begin{tabular}{l |l}
+\bf HyperNeWS1.4 & \bf HyperNeWS\VERSION \\ \hline
+Stack & Window \\
+Card & Layout \\
+Background & Window layout \\
+Card object & Control
+\end{tabular}
+\end{center}
+\caption{Partial table of terminology \label{table:intro-terminology}}
+\end{table}
+Table~\ref{table:intro-terminology}
+shows how the old terms have altered.
+Chapter~\ref{chap:gloss} (page~\pageref{page:gloss})
+contains a fuller description of the
+meaning of these terms,
+and this glossary contains a list of all the 
+user interface related terms used in this
+document.
+
+
+\section{Goals of the design}
+
+In this section we will discuss the general goals which we
+have set ourselves in producing \HN{}\VERSION.
+The potential design space is very large,
+so these goals have been important in providing
+guidance for our decisions.
+
+There are four main pillars to the design:
+\begin{enumerate}
+\item
+Provide a high degree of compliance with \OL{}.
+\item
+Produce a professional product which is suitable
+for production software engineering.
+\item \label{hn}
+Identify and maintain the essential features of the
+existing \HN{}.
+\item
+Make the system as simple to learn as possible,
+with a structure and programming interface that can
+be acquired in easy stages.  
+\end{enumerate}
+
+\subsection{Compliance with \OL{}}
+
+Our goal is to provide level 2 \OL{} compliance.
+We are going to rely on the \TNT{} toolkit to a great
+extend to provide the basic building blocks for
+compliance.
+
+To ensure \OL{} compliance we need to keep in mind
+the structure imposed on applications by the \OL{} standard.
+This will affect virtually every aspect of \HN{}.
+
+All the required \OL{} components, such as windows, buttons, dialogues, etc.\ 
+will be provided as part of the standard \HN{} system.
+In addition we will make it possible for a user to create a
+running application under \HN{} from a \DG{} input file.
+We will refer to this as \DG{} compatibility.
+As a result we will show that the basic \HN{} object classes
+are compatible with those used in SUN-provided toolkits.
+
+\subsection{Making \HN{} a professional product}
+
+This covers several areas:
+\begin{description}
+\item [Memory]
+The current version of \HN{} is very wasteful of memory.
+The new system has been designed from the ground up
+with memory efficiency in mind.
+
+\item [Speed]
+We believe that it will possible to improve the speed of \HN{}
+by using more efficient kernel structures,
+and a new and faster data structure for drawings.
+
+\item [API]
+A multi-layered API which is well documented and extensible will
+be provided.  Users will able to perform a variety of
+generic tasks (such as drawing objects) in a simple,
+consistent and well-documented environment.
+
+\item [Client Interface]
+The client interface will be much more general
+and have a lower communication bandwidth.
+Support for the wireservice and cps will be provided.
+
+\item [Maintenance]
+By better overall system structuring in terms of the source code
+and the system documentation we will be able to provide better
+maintenance to both users and programmers. 
+The use of PdB will greatly enhance the maintainability of source code.
+
+\item [Documentation]
+It is our intention to provide good structured
+documentation on all aspects of the system.  This will
+include on-line documentation and help.
+\end{description}
+
+\subsection{The essential features of \HN{}}
+
+Over 3 years and 3 versions of \HN{} we believe we have found a combination
+of features which combine to provide a unified whole
+which fully exploits the potential of NeWS.
+We wish to maintain the power while providing greater efficiency
+and accessibility.
+The core features of \HN{} are:
+\begin{itemize}
+\item
+The integration of graphics into the user interface,
+and the provision of an on-line graphical editor.
+\item
+Direct manipulation of user interface components.
+\item
+Separation of the user interface and client program.
+\item
+Persistence of user interface elements.
+\item
+A general way of capturing PostScript graphics which
+does not have to be programmed.
+\item
+The programmability of user interface
+components.  This combined with persistence of
+interface objects allows for the creation of new object classes.
+\end{itemize}
+
+\subsection{Ease of learning}
+
+We wish to make it easy for users to learn \HN{} in
+an incremental manner.
+This means that various skills must be possible to acquire without
+knowledge of the structure of the entire system.
+We anticipate the levels being something like:
+\begin{enumerate}
+\item
+Direct manipulation.
+\item
+Copying of standard behaviours.
+\item
+Message passing to define interaction between objects.
+\item
+Use of the client interface to write
+applications.
+\item
+Creating new object types by modifying the behaviour
+of existing objects.
+\end{enumerate}
+The user documentation should reflect these levels,
+and they should be honoured by the implementation.
+
+
+\section{System architecture}
+
+\PDB{}\footnote{
+See the \PDB{} manual for more information on \PDB.
+} is the main implementation language of \HN{}. 
+Using \PDB{} it is possible to write smaller, 
+faster and more error resistant code.
+The new \HN{} architecture consists of the following components:
+\begin{itemize}
+\item
+The \HN{} kernel. 
+Provides the basic functionality of the system, 
+such as the classing mechanism, 
+message passing, 
+event handling,  loading and saving of stacks, etc.
+The kernel also provides low level compatibility with \TNT{} and \OL. 
+The kernel has been kept as small as possible.
+It contains (as of \DATE) 1500 lines of \PS{} code
+and 3000 lines of \PDB{} code.
+\item
+The \HN{}/\OL{} interface component classes.
+These are implemented using \OL{} specific drawing routines
+discussed in Appendix~\ref{chap:oldrawapi}.
+\item
+The \HN{} user interface.
+Consists of all other system software which is (in theory) 
+modifiable by the user. 
+This will mainly consist of window software such as the Info windows etc,
+and will provide a consistent
+graphical user interface. 
+Most of the \OL{} specific user interface issues will be handled at
+this level.
+\item
+Other software and third party software.
+Examples of how \HN{} can be used to create both simple and 
+sophisticated applications. 
+This software is not considered part of \HN{} and is unsupported.
+We realise that this software will be critical for user acceptance of
+\HN{}, as it will provide an easy learning path for new users.
+\end{itemize}
+

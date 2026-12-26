@@ -1,0 +1,448 @@
+\documentstyle[a4,12pt]{article}
+\def\b{{\small ESCFE}}
+\def\today{July, 1991}
+\include{picdef}
+
+\begin{document}
+
+\begin{tabbing}
+BT \b\                                                    \` Tim Niblett \\
+ML Notes 1                                                     \` \today
+\end{tabbing}	
+
+\begin{center}		
+{ \Large
+ 	The ID3 induction system
+}
+\end{center}
+
+
+\section{The ID3 Induction System}
+
+To recap :
+
+By comparing examples, generalizations can be drawn based on the
+similarities and differences of their attributes.
+
+These generalizations form part of the `world model' of the system -
+they can be used for prediction (eg. predict whether you can win or
+not from a given board position), and thus help in choice-making.
+
+ID3 is a system which learns in this way from examples. It is used
+for the task of {\it classification}. Samuel's evaluation function
+was used to classify a board position into `good' and `bad' - similarly
+ID3 will help to classify examples of known attributes but unknown final
+classification.
+
+ID3 is first presented with a set of training examples, namely a
+set of examples whose attributes and final classification are known.
+ID3 produces its generalizations using this training set in the form
+of a {\it decision tree}. For example, given the training examples in 
+the table below, we may produce the tree of figure \ref{liontree}:
+
+\bigskip
+
+\begin{tabular}{|lll|l|} \hline
+\multicolumn{3}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+Has fur? & Age? & Size? & \\ \hline 
+furry & old & large & lion \\ 
+not furry & young & large & not lion \\ 
+furry & young & medium & lion \\ 
+furry & old & small & not lion \\ 
+furry & young & small & not lion \\ 
+furry & young & large & lion \\ 
+not furry & young & small & not lion \\ 
+not furry & old & large & not lion \\  \hline
+\end{tabular}
+
+\bigskip
+
+\begin{figure}[hb]
+\hndrawscale{0.7}{liontree.draw}
+\caption{Decision tree for lions}
+\label{liontree}
+\end{figure}
+
+Each node in the tree represents a test of one of the example's attributes.
+To classify an object, start at the root node of the decision tree,
+and make the test represented by the node. Then, follow the branch
+out from the node representing the result of this test. At the
+next node encountered, do the test represented there, and continue
+in the same way until a leaf node is reached. The class at this node
+is the tree's prediction of the class of the example you are testing.
+
+Note that by producing a decision tree, ID3 has generalized. It is
+now able to classify new examples which it hasn't seen before.
+
+\subsection{Generating Decision Trees}
+
+A decision tree is generated or `grown' in stages. The tree starts
+as a single node, containing all the training examples. ID3 looks to
+see if all these examples are of the same class. If they are not,
+it needs to grow branches from that node which will test an attribute
+of the examples, and sort them into two groups (hopefully one group
+containing all members of one class and the other group containing
+all the members of the other class).
+
+The problem is {\it which} attribute to use as a test at the node. ID3 works
+as follows. It considers each attribute in turn, and hypothesises
+what the new part of the tree would look like if it was chosen. An evaluation
+function is used to assess how good this new part of the tree 
+is - the function returns 
+a number representing how well the examples have been sorted by the
+attribute test. The function is called entropy; the lower it is,
+the better sorted the examples will be if it is used as a test at that
+node. The function takes as its arguments the number of examples of
+each class which go down each branch.
+The best new tree
+is thus found, and the attribute which generated it is taken as the
+test to use.
+
+Each of the leaf nodes in the new tree is examined.
+If all the examples at a leaf node are found to be of the same class,
+then this leaf node is finished, and this class assigned to that node.
+If there are examples of more than one class, then ID3 must grow
+the tree further at this node to sort them apart. So the same procedure
+is used (consider all attribute tests - choose the best, and expand
+the node by adding branches representing results of this test).
+
+When there are no nodes left to expand, the procedure is finished.
+
+\subsubsection{Example}
+
+For example, the decision tree of figure \ref{liontree} is grown as follows. Firstly,
+consider all one level decision trees. (There are three, one using
+attribute `has fur?' as a test, one `age' and one `size').
+The entropy values may be, say, 0.971, 0.312 and 0.121 respectively.
+Thus `size' is best (lowest entropy is best), and the tree grown
+(See figure \ref{lionstart}).
+
+\begin{figure}
+\hndrawscale{0.7}{lion2.draw}
+\caption{First step in growing the decision tree}
+\label{lionstart}
+\end{figure}
+
+Now each leaf node is inspected. The third one has examples of more than
+one class in, so it must be expanded further. The entropy test favours
+`furry' as a test, so this is chosen (See figure \ref{lionleaf}).
+
+
+\begin{figure}
+\hndrawscale{0.7}{lion3.draw}
+\caption{Second step}
+\label{lionleaf}
+\end{figure}
+
+
+Now all the leaf nodes contain examples of only one class, and these
+classes are thus assigned as the predictions of the tree (see figure 3
+earlier).
+
+\subsubsection{Entropy }
+N.B. This section need {\it not} be memorised for the examination.
+
+The ID3 evaluation function most commonly used in information
+theoretic.  The idea is to estimate the amount of work remaining to be
+done at a node (which we want to make as small as possible).
+
+The information provided by the class is:
+
+$$
+ev(C) = - \sum_{i}  p_i \log_2 p_i
+$$
+
+(where $p_i$ is the proportion of examples in class $i$).
+
+The information provided by the attribute is:
+
+$$
+ev(A) = - \sum_{j}  p_j \log_2 p_j
+$$
+
+The joint information is:
+
+$$
+ev(C \wedge A) = - \sum_{ij} p_{ij} \log_2 p_{ij}
+$$
+
+Then the {\bf evaluation function}, ``work remaining to be done'', is
+
+$$
+ev(C \wedge A) - ev(C) -ev(A)
+$$
+
+
+\subsubsection{Summary of Algorithm}
+\begin{itemize}
+\item A decision tree is produced in stages, each stage being by adding an
+attribute test and branches to a leaf node in the tree.
+
+\item The system must decide which attribute test to use.
+
+\item To choose this, consider what the new tree would look like for each possible
+attribute, and choose the best.
+
+\item `Best' is decided by applying an evaluation function to each of the
+possible expansions of the node - this function returns a number which
+is a measure of how well the attribute test has divided up the examples at
+the node.				
+
+\item The evaluation function used is an information-theoretic measure called
+   {\it entropy}. The lower the value, the {\it better} the partitioning.
+
+\item If all the examples at a leaf node are of the same class, this node
+doesn't need to be expanded further. If more than one class, it must
+be expanded further. 
+
+\item The procedure continues expanding the unfinished nodes until no more
+need expanding.
+\end{itemize}
+
+\subsubsection{Clashes}
+In the case of inaccurate data, or insufficient attributes, nodes
+may arise where the examples are {\it not} all of the same class, 
+but the are no attributes by which they may be distinguished. 
+In such cases, a leaf-node is formed, labelled by the majority 
+class of the examples there.
+
+\subsubsection{Binary splits}
+The entropy measure has a slight bias towards attributes with large
+numbers of values.  This may be overcome by the use of {\it binary
+splits}; that is, splits into two branches, where each branch may
+correspond to a {\it set} of values.  Binary splits may also lead
+to more comprehensible trees in some cases.
+
+If I make ID3 use binary splits when processing the ``lion'' data,
+the tree comes out as follows:
+
+\noindent
+\begin{verbatim}
+fur 
+(=  [furry]:size 
+    (=  [small]:{ not_lion} [ 0 2 ]
+     =  [medium large]:{ lion} [ 3 0 ]
+    )
+ =  [not_furry]:{ not_lion} [ 0 3 ]
+)
+\end{verbatim}
+
+
+\subsection{Summary of ID3}
+\begin{itemize}
+ \item ID3 takes as input a set of {\it examples}, and generates a
+    {\it decision tree}.
+
+  \item This tree may then be used to classify new examples.
+
+  \item ID3 performs both {\it generalisation}
+      and {\it data compression}.
+\end{itemize}
+
+\subsection{Some comments on decision trees}
+ID3 has been used in many real-world problems; it is particularly applicable
+to cases where there is a large amount of data available, 
+which is too much for a person to sift through to find correlations.
+For example, a factory may have a system for recording conditions of
+a machine using sensors (temperature, load, etc.) and want to predict
+when the machine is in danger of failing. By collecting examples (the
+attribute values are sensor readings and the class is `danger' or `no danger'
+as found at a later time), and applying ID3, a decision tree
+can be generated which will then monitor the machine to predict when
+there is a danger of subsequent failures.
+
+ID3 suffers from some drawbacks :
+
+\begin{itemize}
+\item Decision trees are often difficult to understand
+
+\item Require {\it all} the examples to be presented before induction can take
+place. Should further training examples appear later, the tree cannot
+be modified but has to be built again from scratch.
+
+\item Susceptible to noise (ie. errors), especially at leaves
+
+\item Is only applicable to domains where there are a fairly small and
+ fixed number of attributes ( $<\,30$, say) to describe the domain.
+
+\item During tree generation, ID3 cannot backtrack - an apparently good choice
+of attribute earlier on which later turns out to be poor cannot be undone.
+
+\item Null leaves can form, which fail to classify new examples.
+
+\item Poor handling of disjunctive concepts. (see below).
+
+\item The system cannot introduce new attributes which are combinations or
+computations based on old ones. eg. if the sum of two attributes was
+potentially useful as a test, the system is unable to spot and use this 
+`new' attribute.
+\end{itemize}
+
+\section{Example of poor handling of disjunctive concepts}
+Suppose a ``writing implement'' is defined by the following rule:
+
+\begin{quotation} \par \noindent
+IF long\_thin AND contains\_ink \\
+OR contains\_lead \\
+THEN writing\_implement
+\end{quotation}
+
+Then the only way ID3 can express this rule is as follows:
+
+\begin{quotation} \noindent
+\begin{verbatim}
+long_thin 
+(=  yes:contains_ink 
+    (=  yes:{ yes} 
+     =  no:contains_lead 
+        (=  yes:{ yes} 
+         =  no:{ no}
+        )
+    )
+ =  no:{ no} 
+)
+\end{verbatim}
+\end{quotation}
+which is rather less clear.
+
+
+\appendix
+\section{A botanic example}
+This is included to demonstrate what a slightly less trivial 
+application of ID3 looks like.
+
+Problem: To determine whether mushrooms are edible.
+
+Examples of edible/poisonous fungi are readily available from
+books---we would like to induce some simple rules based on
+easily-observable characteristics.
+
+\begin{tabbing} 
+foo foo foo foo foo foo foo foo \= \kill
+     1. cap-shape: \>                bell=b,conical=c,convex=x,flat=f, \\
+\>                                  knobbed=k,sunken=s \\
+     2. cap-surface: \>              fibrous=f,grooves=g,scaly=y,smooth=s \\
+     3. cap-color: \>                brown=n,buff=b,cinnamon=c,gray=g,green=r, \\
+\>                                  pink=p,purple=u,red=e,white=w,yellow=y \\
+     4. bruises?: \>                 bruises=t,no=f \\
+     5. odor: \>                     almond=a,anise=l,creosote=c,fishy=y,foul=f, \\
+\>                                  musty=m,none=n,pungent=p,spicy=s \\
+     6. gill-attachment: \>          attached=a,descending=d,free=f,notched=n \\
+     7. gill-spacing: \>             close=c,crowded=w,distant=d \\
+     8. gill-size: \>                broad=b,narrow=n \\
+     9. gill-color: \>               black=k,brown=n,buff=b,chocolate=h,gray=g, \\
+\>                                  green=r,orange=o,pink=p,purple=u,red=e, \\
+\>                                  white=w,yellow=y \\
+    10. stalk-shape: \>              enlarging=e,tapering=t \\
+    11. stalk-root: \>               bulbous=b,club=c,cup=u,equal=e, \\
+\>                                  rhizomorphs=z,rooted=r,missing=? \\
+    12. stalk-surface-above-ring: \> ibrous=f,scaly=y,silky=k,smooth=s \\
+    13. stalk-surface-below-ring: \> ibrous=f,scaly=y,silky=k,smooth=s \\
+    14. stalk-color-above-ring: \>   brown=n,buff=b,cinnamon=c,gray=g,orange=o, \\
+                                  pink=p,red=e,white=w,yellow=y \\
+    15. stalk-color-below-ring: \>   brown=n,buff=b,cinnamon=c,gray=g,orange=o, \\
+                                  pink=p,red=e,white=w,yellow=y \\
+    16. veil-type: \>                partial=p,universal=u \\
+    17. veil-color: \>               brown=n,orange=o,white=w,yellow=y \\
+    18. ring-number: \>              none=n,one=o,two=t \\
+    19. ring-type: \>                cobwebby=c,evanescent=e,flaring=f,large=l, \\
+\>                                  none=n,pendant=p,sheathing=s,zone=z \\
+    20. spore-print-color: \>        black=k,brown=n,buff=b,chocolate=h,green=r, \\
+\>                                  orange=o,purple=u,white=w,yellow=y \\
+    21. population: \>               abundant=a,clustered=c,numerous=n, \\
+\>                                  scattered=s,several=v,solitary=y \\
+    22. habitat: \>                  grasses=g,leaves=l,meadows=m,paths=p, \\
+                                  urban=u,waste=w,woods=d \\
+\end{tabbing} 
+
+\begin{verbatim}
+
+**ATTRIBUTE FILE** 
+cap-shape: b c x f k s;
+cap-surface: f g y s;
+cap-color: n b c g r p u e w y;
+bruises: t f;
+odor: a l c y f m n p s;
+gill-attachment: a d f n;
+gill-spacing: c w d;
+gill-size: b n;
+gill-color: k n b h g r o p u e w y;
+stalk-shape: e t;
+stalk-root: b c u e z r;
+stalk-surface-above-ring: f y k s;
+stalk-surface-below-ring: f y k s;
+stalk-color-above-ring: n b c g o p e w y;
+stalk-color-below-ring: n b c g o p e w y;
+veil-type: p u;
+veil-color: n o w y;
+ring-number: n o t;
+ring-type: c e f l n p s z;
+spore-print-color: k n b h r o u w y;
+population: a c n s v y;
+habitat: g l m p u w d;
+classes: p e;
+
+**EXAMPLE FILE** 
+ f s g f n f w b p t e f f w w p w o e k a g e;
+ f s w t p f c n n e e s s w w p w o p k v u p;
+ k y e f y f c n b t ? k k p p p w o e w v d p;
+ f y c f m a c b y e c k y c c p w n n w c d p;
+ x s n f n a c b y e ? s s o o p o o p o v l e;
+ k y n f s f c n b t ? s k p w p w o e w v l p;
+ k s e f y f c n b t ? k s p w p w o e w v d p;
+
+ (and so on....)
+
+**TREE FILE**
+@
+Time: [ Mon Apr 15 10:36:30 1991 ]
+Examples: mush.exs
+@
+odor 
+(=  a:{ e} [ 0 400 ]
+ =  l:{ e} [ 0 400 ]
+ =  c:{ p} [ 192 0 ]
+ =  y:{ p} [ 576 0 ]
+ =  f:{ p} [ 2160 0 ]
+ =  m:{ p} [ 36 0 ]
+ =  n:spore-print-color 
+    (=  k:{ e} [ 0 1296 ]
+     =  n:{ e} [ 0 1344 ]
+     =  b:{ e} [ 0 48 ]
+     =  h:{ e} [ 0 48 ]
+     =  r:{ p} [ 72 0 ]
+     =  o:{ e} [ 0 48 ]
+     =  u:{ NULL } [ 0 0 ]
+     =  w:habitat 
+        (=  g:{ e} [ 0 288 ]
+         =  l:cap-color 
+            (=  n:{ e} [ 0 24 ]
+             =  b:{ NULL } [ 0 0 ]
+             =  c:{ e} [ 0 24 ]
+             =  g:{ NULL } [ 0 0 ]
+             =  r:{ NULL } [ 0 0 ]
+             =  p:{ NULL } [ 0 0 ]
+             =  u:{ NULL } [ 0 0 ]
+             =  e:{ NULL } [ 0 0 ]
+             =  w:{ p} [ 8 0 ]
+             =  y:{ p} [ 8 0 ]
+            )
+         =  m:{ NULL } [ 0 0 ]
+         =  p:{ e} [ 0 40 ]
+         =  u:{ NULL } [ 0 0 ]
+         =  w:{ e} [ 0 192 ]
+         =  d:gill-size 
+            (=  b:{ e} [ 0 8 ]
+             =  n:{ p} [ 32 0 ]
+            )
+        )
+     =  y:{ e} [ 0 48 ]
+    )
+ =  p:{ p} [ 256 0 ]
+ =  s:{ p} [ 576 0 ]
+)
+\end{verbatim}
+
+\end{document}
+

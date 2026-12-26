@@ -1,0 +1,205 @@
+
+
+The file OL.ps will leave, when executed a dictionary on the stack
+which contains:
+
+1) Routines that draw OpenLook Design Elements.
+2) Constants defining Sizes/Offsets related to the OL Design Elements.
+
+The aim is to share the drawing routines between both TNT and HyperNeWS and
+to eliminate the direct use of the OLGlyph font outside of this well defined
+set of routines.
+
+Black and White and Scaling
+---------------------------
+The current implementation will only support drawing
+on Color Screens using the 12 point OLGlyph font.
+
+Drawing interface
+-----------------
+A drawing routine may change the currentpoint, currentcolor
+and the currentpath. No assumption can be made on how any routine affects
+these aspects of the graphics state. All other aspects of the graphics state
+are not affected. The drawing routines are not guaranteed to work in a
+scaled or rotated coordinate system. No drawing routine returns a value.
+
+Global variables
+----------------
+A drawing routine may require that the following variables are defined
+globally:
+
+/BG0		% -- colortype
+/BG		% -- colortype
+/BG2		% -- colortype
+/BG3		% -- colortype
+/FG		% -- colortype
+
+BUTTON CASHING
+------------------
+The Routines to draw buttons are more memory efficient than the current TNT
+routines. The strings needed to draw buttons are cashed. TNT also remembers
+the strings but it keeps a copy of the strings in every button instance.
+In this implementation the strings can be shared by many buttons of the same
+size.
+
+
+****************************************************************************
+The OpenLook Drawing routines
+****************************************************************************
+
+============================================================================
+constants
+============================================================================
+
+OLButH		-- The height of an abbreviated button
+OLButW		-- The width of an abbreviated button
+OLButtonH	-- The height of a button
+OLButtonCap1	-- The size of a left button caption.
+OLButtonCap2	-- The size of a left button caption an a right button caption.
+OLMenuButtonCap2-- The size of a left button caption an a right menu button caption.
+OLSettingH	-- The height of a setting button
+OLScrollButW	-- The width of a scroll button
+OLScrollButH	-- The height of a scroll button
+
+OLScrollW	-- The width of a vertical scrollbar
+OLAnchorH	-- The height of an anchor of a vertical scrollbar
+OLElevH		-- The height of an abbreviated elevator of a vertical scrollbar
+OLElevatorH	-- The height of an elevator of a vertical scrollbar
+OLCableGap	-- The size of the gap between an anchor and the cable
+OLCableW	-- The width of a cable of a vertical scrollbar
+OLCableOff	-- The offset from the left of a cable of a vertical scrollbar
+
+============================================================================
+Normal drawing
+============================================================================
+/OLRect		% down? x y w h --
+Draw a solid rectangle just inside the specified coordinates.
+
+/OLBox		% down? x y w h --
+Draw a hollow rectangle just inside the specified coordinates.
+Should always be drawn down.
+
+/OLHLine	% down? x y len --
+Draw a horizontal line just above and below the specified coordinates.
+Should always be drawn up.
+
+/OLVLine	% down? x y len --
+Draw a horizontal line just left and right of the specified coordinates.
+Should always be drawn up.
+
+============================================================================
+Buttons
+============================================================================
+
+Buttons are drawn NorthEast of 0,0.
+
+Abbreviated Buttons
+====================
+Draw abbreviated buttons.  The abbreviated buttons are drawn NorthEast 
+of the specified coordinates.
+
+/OLBut			% down? --
+
+/OLMenuBut		% menudown? down? --
+An abbreviated button with a down arrow if menudown is true or a
+right arrow if menudown is false.
+
+
+/OLCheckBox	% check? down? --
+The check mark is drawn if check? is true and down? is false. Note that 
+the checkmark may fall outiside the abbreviated button.
+
+/OLButton		% down? width --
+Draw a button of the specified width (including the roundings).
+
+/OLMenuButton		% menudown? down? width --
+Draw a menubutton button with a down arrow if menudown is true or a
+left arrow otherwise.
+
+/OLButtonDefault	% width --
+Draw the default ring for a button of the specified width.
+
+/OLSetting		% down? width --
+Draw a setting.
+
+/OLSettingDefault	% width --
+Draw the default ring for a setting of the specified width.
+
+Scroll buttons are drawn NorthEast of the specified location.
+/OLScrollButUp		% down? x y --
+/OLScrollButRight	% down? x y --
+/OLScrollButLeft	% down? x y --
+/OLScrollButDown	% down? x y --
+
+============================================================================
+Scrollbars
+============================================================================
+Scrollbar elements are drawn NorthEast of the currentpoint
+when the scrollbar is vertical, they are drawn NorthWest of the currentpoint
+when the scrollbar is horizontal. This is done to make the
+drawing of horizontal and vertical scrollbars easier.
+
+/OLElevator	% upactive? downactive? abbreviated? vertical? --
+Draw an elevator. The up/down buttons are drawn inactive when upactive/downactive
+are false. The Elevator is draw abbreviated if abbreviated is true.
+
+/OLElevatorHilite	% state abbreviated? vertical? --
+Hilite a component of the elevator. The state can be /ElevatorDown
+/ElevatorUp, /ElevatorDrag or null.
+
+/OLAnchor	% down? vertical? --
+Draw a scrollbar anchor.
+
+/OLElevatorWhere	% x y abbreviated? vertical? -- state
+Check where the x,y location lies in the elevator (at the current point).
+The result can be /PageUp, /ElevatorUp, /ElevatorDrag, /ElevatorDown,
+/PageDown or null.
+
+============================================================================
+Stipple
+============================================================================
+
+/OLStipple	% --
+Stipples the currentpath with the currentcolor. Used to deactivate text,
+scrollbars and buttons etc.
+
+============================================================================
+Text
+============================================================================
+/OLCaret	% active? --
+The caret is drawn at the currentpoint (on the base line of the text).
+
+/OLMoreArrow	% --
+Drawn at the currentpoint as if it is a character.
+
+/OLShow		% displayitem x y w h --
+Draw a display item left adjusted in a rectangle and draw an OLMoreArrow
+at the right hand side if needed.
+
+============================================================================
+Window elements
+============================================================================
+Pins
+====
+Draw a push pin NorthEast of the specified coordinates. 
+
+/OLPin		% pinned? x y --
+/OLBigPin	% pinned? x y --
+
+Reshape corners
+===============
+Draw a reshape corner. Note that the reshape corners are drawn so that
+if the specified coordinates represent the corner coordinates of a
+rectangle they would fall inside the rectangle.
+
+/OLReshapeNE	% down? x y --
+Drawn SW of the specified coordinates.
+
+/OLReshapeNW	% down? x y --
+Drawn SE of the specified coordinates.
+
+/OLReshapeSW	% down? x y --
+Drawn NE of the specified coordinates.
+
+/OLReshapeSE	% down? x y --
+Drawn NW of the specified coordinates.

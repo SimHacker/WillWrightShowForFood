@@ -1,0 +1,94 @@
+\begin{slide}{}
+\begin{center}
+\LARGE\bf Cigol for Fault Diagnosis
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+% \hnspecial{472pt}{461pt}{0.8}{/users/danny/pictures/Translation.draw}
+\begin{slide}{}
+{\large\bf The diagnostic domain}
+
+We have chosen the domain of fault-diagnosis
+in the power substsem of the Skynet satellite.
+
+The goal is to find diagnostic rules for faults
+in the power supply.
+
+\hnspecial{682pt}{300pt}{0.7}{components.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The Inputs to Cigol}
+
+\begin{enumerate}
+\item
+A qualitative model of the power subsystem, comprising
+	\begin{itemize}
+	\item Connections between components.
+	\item State transition relations for components.
+	\item Constraints on component states.
+	\end{itemize}
+\item
+A generated set of positive and negative examples,
+describing faulty and non-faulty operation.
+\end{enumerate}
+
+\end{slide}
+\begin{slide}{}
+{\large\bf The model predicates}
+\vspace*{1in}
+\hnspecial{602pt}{306pt}{0.8}{battery.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Results}
+
+The following rules were induced from 200 examples,
+roughly 100 +ve and 100-ve. Each example consists
+of 18 unit clauses, representing the observable parameters.
+
+{\small
+\begin{tabular}{l}
+bus\_voltage(0,A) :- mission(0,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \	 eoc(B,A), eod(B,A).\\
+bus\_voltage(0,A) :- mission(0,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ relay\_a007(B,A), eod(B,A).\\
+bus\_voltage(0,A)  :- asr\_switch\_1(B,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ relay\_a011(0,A),succeed(C,A),mission(B,C).\\
+bus\_voltage(0,A)  :- asr\_switch\_1(B,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \	 relay\_a007(0,A), succeed(C,A),bus\_voltage(B,C).\\
+bus\_voltage(0,A) :- asr\_switch\_1(B,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ eoc(C,A), eod(C,A), \\
+\ \ \ \ \ \ \ \ \ \ \ \ succeed(D,A), bus\_voltage(B,D)\\
+bus\_voltage(0,A)  :- asr\_switch\_1(B,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ eod(B,A), succeed(C,A), bus\_voltage(B,C).\\
+bus\_voltage(0,A)  :- mission(0,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ relay\_a038(0,A).\\
+bus\_voltage(0,A)  :- mission(0,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \ asr\_switch\_10(B,A), eod(B,A). \\ 
+\end{tabular} }
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Meaning of the rules}
+
+The first rule can be illustrated by the following
+diagram.
+\begin{center}
+\begin{tabular}{l}
+bus\_voltage(0,A) :- mission(0,A),\\
+\ \ \ \ \ \ \ \ \ \ \ \	 eoc(B,A), eod(B,A).
+\end{tabular}
+\end{center}
+\hnspecial{576pt}{284pt}{0.7}{rules1.draw}
+
+\end{slide}

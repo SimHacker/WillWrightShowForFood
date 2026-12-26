@@ -1,0 +1,942 @@
+BeginDrawing
+MX 0 0 415.9984 501.004 false BL false WH 1 DR [
+0.8141 0.0 0.0 1.0162 0.0 0.0 511.0 493.0 true 0.7 0.5 0.5 0.5 false WH 1 DR [
+MX 0.0 0.0 511.0 493.0 true BL true 1 0.89 0.76 1 1 RE
+] ME
+MX 379.000 472.000 31.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 31.0 26.0] [0 0 31.0 26.0] EPSS
+{ gsave gsave 0 1 moveto 0 24.0 rlineto 29.0 0 rlineto 0 -24.0 rlineto
+closepath clip newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0
+16 rlineto 16 0 rlineto 0 -16 rlineto closepath setmatrix newpath 0.0 2.0
+translate gsave newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath
+matrix currentmatrix [ 1 0 0 1 0 8 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 0 4 ] concat 0 0 moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke
+newpath grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 4 0 ] concat
+0 0 moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 8 0 ] concat 0 0 moveto 8 8
+lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 4 4 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix setmatrix grestore grestore
+grestore }
+EPS
+MX 10.0000 467.000 126.0 31.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 126.0 31.0] [0 0 126.0 31.0] EPSS
+{ gsave gsave (Times-BoldItalic) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont newpath 0 0 moveto 0 30.0 rlineto 125.0 0 rlineto 0 -30.0
+rlineto closepath clip newpath 0 0 0 setrgbcolor 4 6.0 moveto 0 20 rlineto
+121.0 0 rlineto 0 -20 rlineto closepath clip newpath 0 0 0 setrgbcolor 4 9.9998
+moveto 0 0 rmoveto gsave (HN Chess) show grestore grestore grestore }
+EPS
+MX 15.0000 22.0000 391.0 391.0 false BL false WH 1 (cathy) (HyperNeWS drawing)
+(--) [0 0 391.0 391.0] [0 0 391.0 391.0] EPSS
+{ gsave gsave 0 1 moveto 0 389.0 rlineto 389.0 0 rlineto 0 -389.0 rlineto
+closepath clip newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0
+384 rlineto 384 0 rlineto 0 -384 rlineto closepath setmatrix newpath 0.0 2.0
+translate gsave newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath
+matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 384 lineto 384 384
+lineto 384 0 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0
+288 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 288 0 ] concat 0 0 moveto 0 48 lineto 48
+48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 192 0 ] concat 0 0
+moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 96 0
+] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732
+0.732 0.732 setrgbcolor fill grestore setmatrix setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 48 48 ] concat newpath matrix currentmatrix [ 1 0 0 1
+192 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave
+0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 96 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 288 0 ] concat 0 0 moveto 0 48 lineto 48
+48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0
+moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix setmatrix setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 192 ] concat newpath matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 48
+lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 288 0 ] concat 0
+0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 192
+0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave
+0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 96 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 48 48 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 192 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 96 0 ] concat 0 0 moveto 0 48 lineto 48
+48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 288 0 ] concat 0 0
+moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732
+0.732 0.732 setrgbcolor fill grestore setmatrix setmatrix setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 0 96 ] concat newpath matrix currentmatrix [ 1 0
+0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto
+0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 288
+0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave
+0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 192 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 96 0 ] concat 0 0 moveto 0 48 lineto 48
+48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill
+grestore setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 48 48 ]
+concat newpath matrix currentmatrix [ 1 0 0 1 192 0 ] concat 0 0 moveto 0 48
+lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 96 0 ] concat 0
+0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 288
+0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave
+0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath
+matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0
+0 1 0 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath
+gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 288 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0
+lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 192 0 ] concat 0 0 moveto 0 48 lineto 48
+48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 96 0 ] concat 0 0
+moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix setmatrix newpath matrix currentmatrix [ 1
+0 0 1 48 48 ] concat newpath matrix currentmatrix [ 1 0 0 1 192 0 ] concat 0 0
+moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732 0.732 0.732
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 96 0
+] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto closepath gsave 0.732
+0.732 0.732 setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [
+1 0 0 1 288 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto 48 0 lineto
+closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 48 lineto 48 48 lineto
+48 0 lineto closepath gsave 0.732 0.732 0.732 setrgbcolor fill grestore
+setmatrix setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0 ]
+concat 0 0 moveto 0 384 lineto 384 384 lineto 384 0 lineto closepath gsave 0 0
+0 setrgbcolor stroke grestore setmatrix setmatrix grestore grestore gsave 4.0
+5.0 translate 0.3846 0.4448 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 0.789 0 0 0.731 14.08 0 ] concat newpath matrix currentmatrix [
+1 0 0 1 0 0 ] concat 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24
+lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76
+108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108
+lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24
+lineto 8 16 lineto 0 8 lineto 0 0 lineto 24 0 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16 96 ] concat 0 0 moveto 64 0 lineto
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 16 32 ] concat 0 0 moveto 64 0 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 1.919 ] concat 0 0 moveto 0 88 lineto 104 88 lineto
+104 0 lineto closepath setmatrix setmatrix setmatrix grestore gsave 52.0 5.0
+translate 0.2941 0.2778 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 24 112 ] concat 0 8 moveto 4 0 lineto 16 0 lineto 16 8
+lineto 20 8 lineto 0 24 lineto 0 8 lineto closepath gsave 1 1 1 setrgbcolor
+fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat 32 0 moveto 136 0 lineto 136 24 lineto 128
+56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto
+24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44
+56 lineto 56 56 lineto 52 36 lineto 32 16 lineto 32 0 lineto closepath gsave 1
+1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 32 116 ] concat 0 12 moveto 8 0 lineto
+16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto 0 12 lineto closepath gsave 1 1
+1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 32 80 ] concat 4 8 moveto 16 4 lineto 8
+4 lineto 4 0 lineto 0 4 lineto 4 8 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 8 52 ] concat 8 4 moveto 4 4 lineto 0 0 lineto 4 0
+lineto 8 4 lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 16
+40 ] concat 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto 8 4 lineto closepath
+gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 60 56 ] concat matrix
+currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix gsave 0 0 0 setrgbcolor
+stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 40 112
+] concat 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 72
+12 ] concat 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56
+0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96
+lineto 0 100 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix setmatrix setmatrix grestore gsave 100.0
+5.0 translate 0.1942 0.2408 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 -1 -1.875 ] concat 4.0 12.0 moveto 0 0 0
+0 8.0 4.0 curveto 16 8 16 8 20.0 8.0 curveto 24 8 24 8 60.0 8.0 curveto 96 8 96
+8 100.0 12.0 curveto 104 16 104 16 108.0 12.0 curveto 112 8 112 8 152.0 8.0
+curveto 192 8 192 8 200.0 4.0 curveto 208 0 208 0 204.0 12.0 curveto 200 24 200
+24 168.0 20.0 curveto 136 16 136 16 132.0 32.0 curveto 128 48 128 48 136.0 80.0
+curveto 144 112 144 112 132.0 136.0 curveto 120 160 120 160 120.0 164.0 curveto
+120 168 120 168 116.0 168.0 curveto 112 168 112 168 112.0 164.0 curveto 112 160
+112 160 108.0 156.0 curveto 104 152 104 152 100.0 156.0 curveto 96 160 96 160
+96.0 164.0 curveto 96 168 96 168 92.0 168.0 curveto 88 168 88 168 88.0 164.0
+curveto 88 160 88 160 76.0 136.0 curveto 64 112 64 112 72.0 80.0 curveto 80 48
+80 48 76.0 32.0 curveto 72 16 72 16 40.0 20.0 curveto 8 24 8 24 4.0 12.0
+curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 103 150.123 ]
+concat 0 0 moveto 0 0 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 70 13.123 ] concat matrix
+currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc
+setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+103 50.123 ] concat matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 102 50.123 ] concat matrix currentmatrix -24 -6 scale 0
+1 1 -90 0 arc setmatrix gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 76 33.123 ] concat 1 4 moveto
+5 1 lineto 0 0 lineto 1 4 lineto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 95 30.123 ] concat 0 4 moveto 8 8 lineto 16 4 lineto 8
+0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+125 31.123 ] concat 5 5 moveto 0 3 lineto 6 0 lineto 5 5 lineto closepath gsave
+1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 104 48.123 ] concat 3.5 97.5
+moveto 0 103 0 103 0.0 103.0 curveto 0 103 0 103 5.0 97.5 curveto 10 92 10 92
+15.0 77.0 curveto 20 62 20 62 21.0 44.5 curveto 22 27 22 27 21.5 13.5 curveto
+21 0 21 0 20.0 13.5 curveto 19 27 19 27 18.0 44.0 curveto 17 61 17 61 12.0 76.5
+curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix setmatrix grestore
+gsave 148.0 5.0 translate 0.404 0.4124 scale matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 2 28 ] concat 16 1 moveto 4 46 lineto 0 56 lineto 12 48
+lineto 27 6 lineto 20 50 lineto 22 61 lineto 29 51 lineto 40 8 lineto 42 51
+lineto 47 63 lineto 53 50 lineto 57 9 lineto 63 50 lineto 69 61 lineto 73 49
+lineto 67 6 lineto 82 46 lineto 92 56 lineto 80 0 lineto 16 1 lineto closepath
+gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 18 20 ] concat matrix
+currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc
+setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 18
+8 ] concat 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto 0 20 lineto
+closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 22 0 ] concat matrix currentmatrix 56 16 scale 1 0.5
+moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 18 28 ] concat 0 0 moveto 4 -20 lineto
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 82 28 ] concat 0 0 moveto -4 -20 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 42 20 ] concat 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto 0 4 lineto
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 19 15 ] concat 0 9
+moveto 8 7 lineto 2 0 lineto 0 9 lineto closepath gsave 0 0 0 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 75 15 ] concat 0 7 moveto 6 9 lineto 4 0 lineto 0 7
+lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 77 ] concat
+matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 19
+83 ] concat matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0
+0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0
+0 0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0
+1 44 86 ] concat matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 66 85 ] concat matrix currentmatrix 10 11 scale 1 0.5
+moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 89 78 ] concat matrix currentmatrix 10
+11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath
+gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix setmatrix setmatrix grestore gsave 196.0 5.0 translate 0.4167 0.4167
+scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix
+[ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 32 64 ] concat 0
+0 moveto 0 32 lineto 32 32 lineto 32 0 lineto closepath gsave 1 1 1 setrgbcolor
+fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 64 96 ] concat 0 0 moveto -32 -32 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 32 96 ] concat 0 0 moveto 32 -32 lineto gsave 0 0 0 setrgbcolor stroke
+newpath grestore setmatrix newpath matrix currentmatrix [ -0.997 0 0 1 95.997
+20 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 36.0 0.0 moveto
+24 0 24 0 12.0 12.0 curveto 0 24 0 24 0.0 36.0 curveto 0 48 0 48 10.0 54.0
+curveto 20 60 20 60 28.0 56.0 curveto 36 52 36 52 42.0 38.0 curveto 48 24 48 24
+48.0 12.0 curveto 48 0 48 0 48.0 0.0 curveto 48 0 48 0 36.0 0.0 curveto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 20 ]
+concat 36.0 0.0 moveto 24 0 24 0 12.0 12.0 curveto 0 24 0 24 0.0 36.0 curveto 0
+48 0 48 10.0 54.0 curveto 20 60 20 60 28.0 56.0 curveto 36 52 36 52 42.0 38.0
+curveto 48 24 48 24 48.0 12.0 curveto 48 0 48 0 48.0 0.0 curveto 48 0 48 0 36.0
+0.0 curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 16
+20 ] concat matrix currentmatrix 64 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0
+0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0
+0 0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0
+1 16 8 ] concat 0 20 moveto 4 0 lineto 60 0 lineto 64 20 lineto 0 20 lineto
+closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 20 0 ] concat matrix currentmatrix 56 16 scale 1 0.5
+moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16 28 ] concat 0 0 moveto 4 -20 lineto
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 80 28 ] concat 0 0 moveto -4 -20 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 40 20 ] concat 0 4 moveto 8 8 lineto 16 4 lineto 8 0 lineto 0 4 lineto
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 17 15 ] concat 0 9
+moveto 8 7 lineto 2 0 lineto 0 9 lineto closepath gsave 0 0 0 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 73 15 ] concat 0 7 moveto 6 9 lineto 4 0 lineto 0 7
+lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor
+stroke grestore setmatrix setmatrix setmatrix grestore gsave 244.0 5.0
+translate 0.1942 0.2408 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 -1 -1.875 ] concat 4.0 12.0 moveto 0 0 0
+0 8.0 4.0 curveto 16 8 16 8 20.0 8.0 curveto 24 8 24 8 60.0 8.0 curveto 96 8 96
+8 100.0 12.0 curveto 104 16 104 16 108.0 12.0 curveto 112 8 112 8 152.0 8.0
+curveto 192 8 192 8 200.0 4.0 curveto 208 0 208 0 204.0 12.0 curveto 200 24 200
+24 168.0 20.0 curveto 136 16 136 16 132.0 32.0 curveto 128 48 128 48 136.0 80.0
+curveto 144 112 144 112 132.0 136.0 curveto 120 160 120 160 120.0 164.0 curveto
+120 168 120 168 116.0 168.0 curveto 112 168 112 168 112.0 164.0 curveto 112 160
+112 160 108.0 156.0 curveto 104 152 104 152 100.0 156.0 curveto 96 160 96 160
+96.0 164.0 curveto 96 168 96 168 92.0 168.0 curveto 88 168 88 168 88.0 164.0
+curveto 88 160 88 160 76.0 136.0 curveto 64 112 64 112 72.0 80.0 curveto 80 48
+80 48 76.0 32.0 curveto 72 16 72 16 40.0 20.0 curveto 8 24 8 24 4.0 12.0
+curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 103 150.123 ]
+concat 0 0 moveto 0 0 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 70 13.123 ] concat matrix
+currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc
+setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+103 50.123 ] concat matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc setmatrix
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 102 50.123 ] concat matrix currentmatrix -24 -6 scale 0
+1 1 -90 0 arc setmatrix gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 76 33.123 ] concat 1 4 moveto
+5 1 lineto 0 0 lineto 1 4 lineto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 95 30.123 ] concat 0 4 moveto 8 8 lineto 16 4 lineto 8
+0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+125 31.123 ] concat 5 5 moveto 0 3 lineto 6 0 lineto 5 5 lineto closepath gsave
+1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 104 48.123 ] concat 3.5 97.5
+moveto 0 103 0 103 0.0 103.0 curveto 0 103 0 103 5.0 97.5 curveto 10 92 10 92
+15.0 77.0 curveto 20 62 20 62 21.0 44.5 curveto 22 27 22 27 21.5 13.5 curveto
+21 0 21 0 20.0 13.5 curveto 19 27 19 27 18.0 44.0 curveto 17 61 17 61 12.0 76.5
+curveto 7 92 7 92 3.5 97.5 curveto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix setmatrix grestore
+gsave 292.0 5.0 translate 0.2941 0.2778 scale matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 24 112 ] concat 0 8 moveto 4 0 lineto 16 0 lineto 16 8
+lineto 20 8 lineto 0 24 lineto 0 8 lineto closepath gsave 1 1 1 setrgbcolor
+fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat 32 0 moveto 136 0 lineto 136 24 lineto 128
+56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto
+24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44
+56 lineto 56 56 lineto 52 36 lineto 32 16 lineto 32 0 lineto closepath gsave 1
+1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 32 116 ] concat 0 12 moveto 8 0 lineto
+16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto 0 12 lineto closepath gsave 1 1
+1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 32 80 ] concat 4 8 moveto 16 4 lineto 8
+4 lineto 4 0 lineto 0 4 lineto 4 8 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 8 52 ] concat 8 4 moveto 4 4 lineto 0 0 lineto 4 0
+lineto 8 4 lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 16
+40 ] concat 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto 8 4 lineto closepath
+gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 60 56 ] concat matrix
+currentmatrix -24 4 scale 0 1 1 -90 0 arc setmatrix gsave 0 0 0 setrgbcolor
+stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 40 112
+] concat 0 0 moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 72
+12 ] concat 0 100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56
+0 lineto 52 0 lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96
+lineto 0 100 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix setmatrix setmatrix grestore gsave 340.0
+5.0 translate 0.3846 0.4448 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 0.789 0 0 0.731 14.08 0 ] concat newpath matrix currentmatrix [
+1 0 0 1 0 0 ] concat 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24
+lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76
+108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108
+lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24
+lineto 8 16 lineto 0 8 lineto 0 0 lineto 24 0 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16 96 ] concat 0 0 moveto 64 0 lineto
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 16 32 ] concat 0 0 moveto 64 0 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 0 1.919 ] concat 0 0 moveto 0 88 lineto 104 88 lineto
+104 0 lineto closepath setmatrix setmatrix setmatrix grestore gsave 340.0 293.0
+translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 52.0 53.0 translate
+0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 -4
+0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0
+96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto
+68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0
+68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80
+48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0
+curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64
+34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8
+8 8 8 4.0 4.0 curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0
+0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+31.311 79 ] concat matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8
+0 lineto closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix
+setmatrix grestore gsave 100.0 53.0 translate 0.4545 0.3883 scale matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 -4 0 ] concat 4.0 4.0 moveto 0
+0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8
+88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0
+curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72
+68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto
+44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0
+68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28
+32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 31.311 79 ] concat
+matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath
+gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix setmatrix grestore
+gsave 148.0 53.0 translate 0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -4 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 31.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 39.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 196.0 53.0 translate
+0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 -4
+0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0
+96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto
+68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0
+68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80
+48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0
+curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64
+34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8
+8 8 8 4.0 4.0 curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0
+0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+31.311 79 ] concat matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8
+0 lineto closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix
+setmatrix grestore gsave 244.0 53.0 translate 0.4545 0.3883 scale matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 -4 0 ] concat 4.0 4.0 moveto 0
+0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8
+88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0
+curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72
+68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto
+44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0
+68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28
+32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 31.311 79 ] concat
+matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath
+gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix setmatrix grestore
+gsave 292.0 53.0 translate 0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -4 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 31.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 39.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 1 1 1 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 340.0 53.0 translate
+0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 -4
+0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0
+96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto
+68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0
+68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80
+48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0
+curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64
+34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8
+8 8 8 4.0 4.0 curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0
+0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+31.311 79 ] concat matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8
+0 lineto closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix
+setmatrix grestore gsave 4.0 341.0 translate 0.3846 0.4545 scale matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 14 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 0.789 0 0
+0.731 0 0 ] concat 24 0 moveto 96 0 lineto 96 8 lineto 88 16 lineto 88 24
+lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120 lineto 76 120 lineto 76
+108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36 108 lineto 20 108
+lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto 16 32 lineto 8 24
+lineto 8 16 lineto 0 8 lineto 0 0 lineto 24 0 lineto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 0.789 0 0 0.731 12.664 70.396 ] concat 0 0
+moveto 64 0 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix
+newpath matrix currentmatrix [ 0.789 0 0 0.731 12.664 23.464 ] concat 0 0
+moveto 64 0 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix
+setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath
+matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 88 lineto 104 88
+lineto 104 0 lineto closepath setmatrix setmatrix setmatrix setmatrix grestore
+gsave 52.0 341.0 translate 0.2941 0.2778 scale matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 24
+112 ] concat 0 8 moveto 4 0 lineto 16 0 lineto 16 8 lineto 20 8 lineto 0 24
+lineto 0 8 lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0
+0 ] concat 32 0 moveto 136 0 lineto 136 24 lineto 128 56 lineto 112 88 lineto
+96 108 lineto 72 124 lineto 48 128 lineto 40 128 lineto 24 112 lineto 8 72
+lineto 0 64 lineto 0 48 lineto 8 40 lineto 24 40 lineto 44 56 lineto 56 56
+lineto 52 36 lineto 32 16 lineto 32 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 32 116 ] concat 0 12 moveto 8 0 lineto 16 4 lineto 24 8
+lineto 8 20 lineto 0 28 lineto 0 12 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 32 80 ] concat 4 8 moveto 16 4 lineto 8 4 lineto 4 0
+lineto 0 4 lineto 4 8 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 8 52 ] concat 8 4 moveto 4 4 lineto 0 0 lineto 4 0 lineto 8 4 lineto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 16 40 ] concat 8 4
+moveto 4 4 lineto 0 0 lineto 4 0 lineto 8 4 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 60 56 ] concat matrix currentmatrix -24
+4 scale 0 1 1 -90 0 arc setmatrix gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 40 112 ] concat 0 0
+moveto 0 12 lineto 16 12 lineto 16 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 72 12 ] concat 0
+100 moveto 16 92 lineto 32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0
+lineto 52 12 lineto 44 40 lineto 28 72 lineto 8 92 lineto 0 96 lineto 0 100
+lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor
+stroke grestore setmatrix setmatrix setmatrix setmatrix grestore gsave 100.0
+341.0 translate 0.1942 0.2408 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 -1 -1.875 ] concat 4.0 12.0 moveto 0 0 0
+0 8.0 4.0 curveto 16 8 16 8 20.0 8.0 curveto 24 8 24 8 60.0 8.0 curveto 96 8 96
+8 100.0 12.0 curveto 104 16 104 16 108.0 12.0 curveto 112 8 112 8 152.0 8.0
+curveto 192 8 192 8 200.0 4.0 curveto 208 0 208 0 204.0 12.0 curveto 200 24 200
+24 168.0 20.0 curveto 136 16 136 16 132.0 32.0 curveto 128 48 128 48 136.0 80.0
+curveto 144 112 144 112 132.0 136.0 curveto 120 160 120 160 120.0 164.0 curveto
+120 168 120 168 116.0 168.0 curveto 112 168 112 168 112.0 164.0 curveto 112 160
+112 160 108.0 156.0 curveto 104 152 104 152 100.0 156.0 curveto 96 160 96 160
+96.0 164.0 curveto 96 168 96 168 92.0 168.0 curveto 88 168 88 168 88.0 164.0
+curveto 88 160 88 160 76.0 136.0 curveto 64 112 64 112 72.0 80.0 curveto 80 48
+80 48 76.0 32.0 curveto 72 16 72 16 40.0 20.0 curveto 8 24 8 24 4.0 12.0
+curveto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 102.999
+150.122 ] concat 0 0 moveto 0 0 lineto gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 69.999 13.122 ]
+concat matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0
+360 arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+102.999 50.122 ] concat matrix currentmatrix 25 -9 scale 0 1 1 -90 0 arc
+setmatrix gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 101.999 50.122 ] concat matrix currentmatrix -24
+-6 scale 0 1 1 -90 0 arc setmatrix gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 75.999 33.122 ]
+concat 1 4 moveto 5 1 lineto 0 0 lineto 1 4 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 94.999 30.122 ] concat 0 4 moveto 8 8
+lineto 16 4 lineto 8 0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 124.999 31.122 ] concat 5 5 moveto 0 3 lineto 6 0
+lineto 5 5 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+103.999 48.122 ] concat 3.5 97.5 moveto 0 103 0 103 0.0 103.0 curveto 0 103 0
+103 5.0 97.5 curveto 10 92 10 92 15.0 77.0 curveto 20 62 20 62 21.0 44.5
+curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20.0 13.5 curveto 19 27 19 27
+18.0 44.0 curveto 17 61 17 61 12.0 76.5 curveto 7 92 7 92 3.5 97.5 curveto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke
+grestore setmatrix setmatrix grestore gsave 148.0 341.0 translate 0.404 0.4124
+scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix
+[ 1 0 0 1 2 28 ] concat 16 1 moveto 4 46 lineto 0 56 lineto 12 48 lineto 27 6
+lineto 20 50 lineto 22 61 lineto 29 51 lineto 40 8 lineto 42 51 lineto 47 63
+lineto 53 50 lineto 57 9 lineto 63 50 lineto 69 61 lineto 73 49 lineto 67 6
+lineto 82 46 lineto 92 56 lineto 80 0 lineto 16 1 lineto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 18 20 ] concat matrix currentmatrix 64
+16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath
+gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 18 8 ] concat 0 20 moveto 4 0
+lineto 60 0 lineto 64 20 lineto 0 20 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 22 0 ] concat
+matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 18
+28 ] concat 0 0 moveto 4 -20 lineto gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 82 28 ] concat 0 0
+moveto -4 -20 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 42 20 ] concat 0 4 moveto 8 8 lineto 16
+4 lineto 8 0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 19 15 ] concat 0 9 moveto 8 7 lineto 2 0 lineto 0 9 lineto closepath
+gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 75 15 ] concat 0 7 moveto 6 9
+lineto 4 0 lineto 0 7 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 0 77 ] concat matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 setrgbcolor fill
+grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 19 83 ] concat matrix currentmatrix 10 11 scale 1 0.5
+moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 44 86 ] concat matrix currentmatrix 10
+11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath
+gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 66 85 ] concat matrix
+currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc
+setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 89
+78 ] concat matrix currentmatrix 10 11 scale 1 0.5 moveto 0.5 0.5 translate 0 0
+0.5 0 360 arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1
+1 1 setrgbcolor stroke grestore setmatrix setmatrix grestore gsave 196.0 341.0
+translate 0.4167 0.4167 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 32 64 ] concat 0 0 moveto 0 32 lineto 32 32 lineto 32 0
+lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 64 96 ] concat
+0 0 moveto -32 -32 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 32 96 ] concat 0 0 moveto 32
+-32 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ -0.997 0 0 1 95.997 20 ] concat 36.0 0.0 moveto 24 0 24
+0 12.0 12.0 curveto 0 24 0 24 0.0 36.0 curveto 0 48 0 48 10.0 54.0 curveto 20
+60 20 60 28.0 56.0 curveto 36 52 36 52 42.0 38.0 curveto 48 24 48 24 48.0 12.0
+curveto 48 0 48 0 48.0 0.0 curveto 48 0 48 0 36.0 0.0 curveto closepath gsave 0
+0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 0 20 ] concat 36.0 0.0 moveto 24 0 24 0
+12.0 12.0 curveto 0 24 0 24 0.0 36.0 curveto 0 48 0 48 10.0 54.0 curveto 20 60
+20 60 28.0 56.0 curveto 36 52 36 52 42.0 38.0 curveto 48 24 48 24 48.0 12.0
+curveto 48 0 48 0 48.0 0.0 curveto 48 0 48 0 36.0 0.0 curveto closepath gsave 0
+0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16 20 ] concat matrix currentmatrix 64
+16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath
+gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 16 8 ] concat 0 20 moveto 4 0
+lineto 60 0 lineto 64 20 lineto 0 20 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 20 0 ] concat
+matrix currentmatrix 56 16 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 16
+28 ] concat 0 0 moveto 4 -20 lineto gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 80 28 ] concat 0 0
+moveto -4 -20 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 40 20 ] concat 0 4 moveto 8 8 lineto 16
+4 lineto 8 0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 17 15 ] concat 0 9 moveto 8 7 lineto 2 0 lineto 0 9 lineto closepath
+gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 73 15 ] concat 0 7 moveto 6 9
+lineto 4 0 lineto 0 7 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 0 0 0 setrgbcolor stroke grestore setmatrix setmatrix setmatrix grestore
+gsave 244.0 341.0 translate 0.1942 0.2408 scale matrix currentmatrix [ 1 0 0 1
+0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 -1 -1.875 ] concat 4.0 12.0
+moveto 0 0 0 0 8.0 4.0 curveto 16 8 16 8 20.0 8.0 curveto 24 8 24 8 60.0 8.0
+curveto 96 8 96 8 100.0 12.0 curveto 104 16 104 16 108.0 12.0 curveto 112 8 112
+8 152.0 8.0 curveto 192 8 192 8 200.0 4.0 curveto 208 0 208 0 204.0 12.0
+curveto 200 24 200 24 168.0 20.0 curveto 136 16 136 16 132.0 32.0 curveto 128
+48 128 48 136.0 80.0 curveto 144 112 144 112 132.0 136.0 curveto 120 160 120
+160 120.0 164.0 curveto 120 168 120 168 116.0 168.0 curveto 112 168 112 168
+112.0 164.0 curveto 112 160 112 160 108.0 156.0 curveto 104 152 104 152 100.0
+156.0 curveto 96 160 96 160 96.0 164.0 curveto 96 168 96 168 92.0 168.0 curveto
+88 168 88 168 88.0 164.0 curveto 88 160 88 160 76.0 136.0 curveto 64 112 64 112
+72.0 80.0 curveto 80 48 80 48 76.0 32.0 curveto 72 16 72 16 40.0 20.0 curveto 8
+24 8 24 4.0 12.0 curveto closepath gsave 0 0 0 setrgbcolor fill grestore gsave
+0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0
+0 1 102.999 150.122 ] concat 0 0 moveto 0 0 lineto gsave 1 1 1 setrgbcolor
+stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 69.999
+13.122 ] concat matrix currentmatrix 67 8 scale 1 0.5 moveto 0.5 0.5 translate
+0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore
+gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 102.999 50.122 ] concat matrix currentmatrix 25 -9 scale 0 1 1 -90 0
+arc setmatrix gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 101.999 50.122 ] concat matrix currentmatrix -24
+-6 scale 0 1 1 -90 0 arc setmatrix gsave 1 1 1 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 75.999 33.122 ]
+concat 1 4 moveto 5 1 lineto 0 0 lineto 1 4 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 94.999 30.122 ] concat 0 4 moveto 8 8
+lineto 16 4 lineto 8 0 lineto 0 4 lineto closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 124.999 31.122 ] concat 5 5 moveto 0 3 lineto 6 0
+lineto 5 5 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+103.999 48.122 ] concat 3.5 97.5 moveto 0 103 0 103 0.0 103.0 curveto 0 103 0
+103 5.0 97.5 curveto 10 92 10 92 15.0 77.0 curveto 20 62 20 62 21.0 44.5
+curveto 22 27 22 27 21.5 13.5 curveto 21 0 21 0 20.0 13.5 curveto 19 27 19 27
+18.0 44.0 curveto 17 61 17 61 12.0 76.5 curveto 7 92 7 92 3.5 97.5 curveto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke
+grestore setmatrix setmatrix grestore gsave 292.0 341.0 translate 0.2941 0.2778
+scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix
+[ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 24 112 ] concat 0 8 moveto 4 0 lineto 16
+0 lineto 16 8 lineto 20 8 lineto 0 24 lineto 0 8 lineto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 32 0 moveto 136 0 lineto
+136 24 lineto 128 56 lineto 112 88 lineto 96 108 lineto 72 124 lineto 48 128
+lineto 40 128 lineto 24 112 lineto 8 72 lineto 0 64 lineto 0 48 lineto 8 40
+lineto 24 40 lineto 44 56 lineto 56 56 lineto 52 36 lineto 32 16 lineto 32 0
+lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor
+stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 32 116 ]
+concat 0 12 moveto 8 0 lineto 16 4 lineto 24 8 lineto 8 20 lineto 0 28 lineto 0
+12 lineto closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 32
+80 ] concat 4 8 moveto 16 4 lineto 8 4 lineto 4 0 lineto 0 4 lineto 4 8 lineto
+closepath gsave 1 1 1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 8 52 ] concat 8 4
+moveto 4 4 lineto 0 0 lineto 4 0 lineto 8 4 lineto closepath gsave 1 1 1
+setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 16 40 ] concat 8 4 moveto 4 4 lineto 0 0
+lineto 4 0 lineto 8 4 lineto closepath gsave 1 1 1 setrgbcolor fill grestore
+gsave 1 1 1 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix
+[ 1 0 0 1 60 56 ] concat matrix currentmatrix -24 4 scale 0 1 1 -90 0 arc
+setmatrix gsave 1 1 1 setrgbcolor stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 40 112 ] concat 0 0 moveto 0 12 lineto 16 12
+lineto 16 0 lineto closepath gsave 0 0 0 setrgbcolor fill grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 72 12 ] concat 0 100 moveto 16 92 lineto
+32 72 lineto 48 40 lineto 56 12 lineto 56 0 lineto 52 0 lineto 52 12 lineto 44
+40 lineto 28 72 lineto 8 92 lineto 0 96 lineto 0 100 lineto closepath gsave 1 1
+1 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke grestore setmatrix
+setmatrix setmatrix setmatrix grestore gsave 340.0 341.0 translate 0.3846
+0.4545 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 14
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 0.789 0 0 0.731 0 0 ] concat 24 0 moveto 96 0 lineto 96 8
+lineto 88 16 lineto 88 24 lineto 80 32 lineto 80 96 lineto 88 104 lineto 88 120
+lineto 76 120 lineto 76 108 lineto 60 108 lineto 60 120 lineto 36 120 lineto 36
+108 lineto 20 108 lineto 20 120 lineto 8 120 lineto 8 104 lineto 16 96 lineto
+16 32 lineto 8 24 lineto 8 16 lineto 0 8 lineto 0 0 lineto 24 0 lineto
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 1 1 1 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 0.789 0 0 0.731 12.664 70.396
+] concat 0 0 moveto 64 0 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 0.789 0 0 0.731 12.664 23.464 ] concat
+0 0 moveto 64 0 lineto gsave 1 1 1 setrgbcolor stroke newpath grestore
+setmatrix setmatrix setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 0 ]
+concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 88
+lineto 104 88 lineto 104 0 lineto closepath setmatrix setmatrix setmatrix
+setmatrix grestore gsave 4.0 293.0 translate 0.4318 0.3883 scale matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0
+0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8
+88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0
+curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72
+68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto
+44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0
+68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28
+32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat
+matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+42.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath
+gsave 0 0 0 setrgbcolor fill grestore setmatrix setmatrix setmatrix grestore
+gsave 52.0 293.0 translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1 0
+0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 100.0 293.0
+translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 148.0 293.0
+translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 4.0 149.0 translate
+0.4545 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 -4
+0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0
+96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto
+68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0
+68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80
+48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0
+curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64
+34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8
+8 8 8 4.0 4.0 curveto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0
+0 setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+31.311 79 ] concat matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5
+translate 0 0 0.5 0 360 arc setmatrix closepath gsave 1 1 1 setrgbcolor fill
+grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 39.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8
+0 lineto closepath gsave 1 1 1 setrgbcolor fill grestore setmatrix setmatrix
+setmatrix grestore gsave 244.0 293.0 translate 0.4318 0.3883 scale matrix
+currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0
+] concat newpath matrix currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0
+0 0 0 4.0 0.0 curveto 8 0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8
+88 8 74.0 10.0 curveto 60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0
+curveto 56 64 56 64 72.0 64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72
+68.0 76.0 curveto 56 80 56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto
+44 80 44 80 42.0 80.0 curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0
+68.0 curveto 8 64 8 64 24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28
+32 32.0 22.0 curveto 36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat
+matrix currentmatrix 24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360
+arc setmatrix closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0
+setrgbcolor stroke grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1
+42.311 75 ] concat 0 0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath
+gsave 0 0 0 setrgbcolor fill grestore setmatrix setmatrix setmatrix grestore
+gsave 292.0 293.0 translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1
+0 0 ] concat newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore gsave 196.0 197.0
+translate 0.4318 0.3883 scale matrix currentmatrix [ 1 0 0 1 0 0 ] concat
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 -1 0 ] concat 4.0 4.0 moveto 0 0 0 0 4.0 0.0 curveto 8
+0 8 0 52.0 0.0 curveto 96 0 96 0 92.0 4.0 curveto 88 8 88 8 74.0 10.0 curveto
+60 12 60 12 64.0 22.0 curveto 68 32 68 32 62.0 48.0 curveto 56 64 56 64 72.0
+64.0 curveto 88 64 88 64 84.0 68.0 curveto 80 72 80 72 68.0 76.0 curveto 56 80
+56 80 52.0 80.0 curveto 48 80 48 80 46.0 80.0 curveto 44 80 44 80 42.0 80.0
+curveto 40 80 40 80 28.0 76.0 curveto 16 72 16 72 12.0 68.0 curveto 8 64 8 64
+24.0 64.0 curveto 40 64 40 64 34.0 48.0 curveto 28 32 28 32 32.0 22.0 curveto
+36 12 36 12 22.0 10.0 curveto 8 8 8 8 4.0 4.0 curveto closepath gsave 0 0 0
+setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 34.311 79 ] concat matrix currentmatrix
+24 24 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix
+closepath gsave 0 0 0 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 42.311 75 ] concat 0
+0 moveto 0 11 lineto 8 11 lineto 8 0 lineto closepath gsave 0 0 0 setrgbcolor
+fill grestore setmatrix setmatrix setmatrix grestore grestore }
+EPS
+MX 20.0000 412.000 381.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 381.0 26.0] [0 0 381.0 26.0] EPSS
+{ gsave gsave (Times-Bold) cvn findfont [ 14.0 0.0 0.0 14.0 0.0 0.0 ] makefont
+setfont newpath 0 0 moveto 0 25.0 rlineto 380.0 0 rlineto 0 -25.0 rlineto
+closepath clip newpath 1 0.89 0.76 setrgbcolor 0 0 moveto 0 25.0 rlineto 380.0
+0 rlineto 0 -25.0 rlineto closepath fill 0 0 0 setrgbcolor 4 5.0 moveto 0 16
+rlineto 376.0 0 rlineto 0 -16 rlineto closepath clip newpath gsave newpath 1
+0.89 0.76 setrgbcolor 1 5.0 moveto 0 16 rlineto 377.0 0 rlineto 0 -16 rlineto
+closepath fill grestore 0 0 0 setrgbcolor 4 7.9999 moveto 0 0 rmoveto gsave 
+(Your move.) show grestore grestore grestore }
+EPS
+MX 20.0000 442.000 101.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 101.0 26.0] [0 0 101.0 26.0] EPSS
+{ gsave gsave gsave 1 1 1 setrgbcolor matrix currentmatrix 0 1 translate 10 0
+moveto 99.0 0 99.0 24.0 10 arcto pop pop pop pop 99.0 24.0 0 24.0 10 arcto pop
+pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 99.0 0 10 arcto pop pop pop
+pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath (Times-Bold) cvn findfont [ 14.0 0.0 0.0 14.0 0.0 0.0 ]
+makefont setfont 50.0 8.4999 moveto -32.8505 0.0 rmoveto (New Game) show
+grestore grestore grestore }
+EPS
+MX 125.000 442.000 81.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 81.0 26.0] [0 0 81.0 26.0] EPSS
+{ gsave gsave gsave 1 1 1 setrgbcolor matrix currentmatrix 0 1 translate 10 0
+moveto 79.0 0 79.0 24.0 10 arcto pop pop pop pop 79.0 24.0 0 24.0 10 arcto pop
+pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 79.0 0 10 arcto pop pop pop
+pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath (Times-Bold) cvn findfont [ 14.0 0.0 0.0 14.0 0.0 0.0 ]
+makefont setfont 40.0 8.4999 moveto -16.3379 0.0 rmoveto (Undo) show grestore
+grestore grestore }
+EPS
+MX 300.000 442.000 86.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 86.0 26.0] [0 0 86.0 26.0] EPSS
+{ gsave gsave gsave 1 1 1 setrgbcolor matrix currentmatrix 0 1 translate 10 0
+moveto 84.0 0 84.0 24.0 10 arcto pop pop pop pop 84.0 24.0 0 24.0 10 arcto pop
+pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 84.0 0 10 arcto pop pop pop
+pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath (Times-Bold) cvn findfont [ 14.0 0.0 0.0 14.0 0.0 0.0 ]
+makefont setfont 42.5 8.4999 moveto -13.6149 0.0 rmoveto (Quit) show grestore
+grestore grestore }
+EPS
+MX 210.000 442.000 86.0 26.0 false BL false WH 1 (cathy) (HyperNeWS drawing) 
+(--) [0 0 86.0 26.0] [0 0 86.0 26.0] EPSS
+{ gsave gsave gsave 1 1 1 setrgbcolor matrix currentmatrix 0 1 translate 10 0
+moveto 84.0 0 84.0 24.0 10 arcto pop pop pop pop 84.0 24.0 0 24.0 10 arcto pop
+pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 84.0 0 10 arcto pop pop pop
+pop closepath setmatrix gsave fill grestore 0.75 0.75 0.75 setrgbcolor gsave
+stroke grestore clip newpath (Times-Bold) cvn findfont [ 14.0 0.0 0.0 14.0 0.0
+0.0 ] makefont setfont 42.5 8.4999 moveto -31.6886 0.0 rmoveto (Last Move) show
+grestore grestore grestore }
+EPS
+] ME
+EndDrawing

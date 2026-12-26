@@ -1,0 +1,175 @@
+\section{The use of Scoped Variables}
+
+This section will discuss the implications of the implementation of
+scoped variables as defined in Section~\ref{sec:scoped}.
+
+Scoped variables are implemented by modifying the \verb$ParentDictArray$
+of an instance so that it contains the instance dictionaries of its
+parents in the containter hierarchy (see Figure~\ref{fig:parentscope}). 
+This makes any variable promoted by the objects parents
+available to the object if it is {\em not} defined in the objects class.
+This implementation has some implications:
+\begin{itemize}
+\item
+A scoped variable must be defined in at least one of the parents
+otherwise errors will occur.
+\item
+Changing the value of a scoped variable
+may have implications other objects (descendants) which use it.
+\item
+The value of a scoped variable may change when an object is placed
+in a different position in the container hierarchy.
+\end{itemize}
+For example, an \verb$edittext$ object use the scoped variable \verb$textfont$.
+This variable must first of all be defined somewhere for the object to work.
+This means that the variable \verb$textfont$ must be promoted in any of the
+parents of the object or in the object itself. It cannot be declared in the
+\verb$edittext$ class since class variables override scoped variables.
+Further more, when the \verb$textfont$ of the window in which the \verb$edittext$
+object lives is changed or when the \verb$edittext$ object is cut and pasted into
+another window, it will have to be notified somehow since  the change in font
+means that the object must reformat its text.
+This implies two things:
+\begin{enumerate}
+\item
+The scoped variable must be defined in the root of the container hierarchy.
+\item
+A mechanism for changing the scoped variable is required which notifies
+the users of the variable.
+\end{enumerate}
+To avoid anarchy we have to restrict the use of scoped variables to the
+following rules.
+\begin{enumerate}
+\item
+The \HN{} system will provide a set of predefined scoped variables with
+well defined meaning and type which will be generally available to all
+objects within the system.
+\item
+Changing scoped variables is allowed only through mechanism provided by
+the \HN{} system.
+\end{enumerate}
+Scoped variables must be seen as a service provided by the \HN{} system.
+It is a mechanism which is both powerful and dangerous if not used in
+the appropriate manner. Its is for these reasons that \HN{} will not
+support the user adding new scoped variables to the system.
+As long as the user declares the variables which he uses as class variables
+no problems will occur since class variables override scoped variables.
+
+\subsection{The root container}
+
+The exact structure of the \HN{} container hierarchy is still under
+discussion. Currently the root container is an instance dictionary which
+contains all system routines and all definitions of scoped variables.
+It contains all system routines because this makes them available to
+all objects because of the parent scope.
+
+This structure, altough adaquate for the current implementation is likely
+to change.
+
+\subsection{Ways in which scoped variables are used}
+
+In this section some examples of how scoped variables are used in the
+\HN{} system are given. Currently \HN{} defines no direct mechanims for
+changing scoped variables. These will be added later. Also the
+user will be able to change some scoped variables
+such as color and font etc. interactivally though property windows.
+
+Some scoped variabels are very straight forward. For example
+the variable \verb$logging$. It is defined in the root of the
+container hierarchy to be \verb$false$. If it is set to be
+\verb$true$ messages are printed on the console.
+To print only those message related to a particular window
+(and its descendants) it is promoted in the window instance to be
+\verb$true$.
+
+Color variables such as \verb$FG$, \verb$BG$, \verb$BG0$ etc. are
+defined in the root of the containter hierarchy. The color of an object
+can be changed easilly by promoting these variables to new values
+in the objects instance. This would also change the color of all the
+descendants of the object and therefore some notification or repaint
+message must be sent.
+
+A very powerful example of a scoped variable used by the system is the
+variable \verb$visible$. It is defined in the root of the container hierarchy
+to be \verb$true$. This more or less means: everything is
+visible unless specified otherwise. When an object is \verb$unmapped$ it
+promotes the variable \verb$visible$ to \verb$false$. This, because of
+the parent scope, makes all the descendants of the object invisible to.
+An object which wants to be visible even when its parent is invisble
+must promote \verb$visible$ to \verb$true$. This is the case with some
+of the windows and icons. 
+
+\subsection{Scoped variables and memory usage}
+
+Because the \verb$ParentDictArray$ of an object must contain
+all the parent instance dictionaries it can no longer be shared.
+In a \TNT{} instance however, the \verb$ParentDictArray$ is shared among 
+all instances of the same class. 
+Since it is no longer shared its length becomes
+a factor in the memory requirement of an instance.
+In \HN{} the \verb$ParentDictArray$
+contains not only classes but also the parent instances. It is therefore in general 
+longer, which requires more memory. The length is increased further when the
+classes of an object are not collapsed.
+
+The fact that the \verb$ParentDictArray$ is no longer shared is compensated
+by the following:
+\begin{itemize}
+\item
+An instance will contain far fewer keys because more can be
+defined in the parent scope.
+\item
+A scoped variable can be accessible to very many objects. This
+therefore avoids duplication of data and increases the amount of
+data which is shared.
+\end{itemize}
+Whether parent scope and scoped variables will require more memory remains to
+be seen. Its additional memory requirement cannot be computed directly since
+it depends on the run-time use of the system. We must must not
+forget the advantages in configurability provided by scoped variables.
+The only reasonable test will be the comparison between a \HN{} window and
+its \TNT{} look alike. Intial memory counts have sofar shown that
+the \HN{} implementations is in some cases more memory efficient that \TNT{}
+while in other cases it isn't. On the whole its memory useage appears to be similar
+to \TNT{} but with all the added advantages of scoped variables etc.
+
+
+\subsection{Hints towards a server based implementation of parent scope}
+
+Most of the memory requirements of parent scoping
+can be eliminated if the \NEWS{} server would
+support an alternative to the \verb$ParentDictArray$ implementation
+of the classing mechanism.
+
+In an alternative server based implementation every sendable instance
+would consist of a
+magic-dictionary containing 2 keys: \verb$Class$ and \verb$Parent$.
+The \verb$Class$ key refers to a linked list of classes, reminisant of the
+\TNT{} interpretation of the \verb$ParentDictArray$. The \verb$Parent$ key
+refers to a linked list of parents. 
+
+The \verb$send$ operator (when applied to such a magic instance) can
+create the object's context by following the two linked lists as follows:
+
+\begin{verbatim}
+/recursive-begin {   % magic-instance --
+       dup null eq {pop} {
+              dup /Parent get recursive-begin begin
+       } ifelse
+} def
+/magic-context-begin {  % magic-instance --
+       dup /Parent get recursive-begin
+       dup /Class get recursive-begin
+       begin
+} def
+\end{verbatim}
+This could be implemented efficiently in the server. Also it would not
+interfere with the current implementation of instances using the
+\verb$ParentDictArray$. 
+An initial server based implementation can easilly support both methods.
+If parent scoping is not required the \verb$Parent$ key can be made \verb$null$.
+
+The manipulation of instances, such as giving them a new parent or class,
+would be greatly simplified. The implementation would require only a
+fixed amount of memory per instance (probably about 8 bytes for 2 pointers).
+

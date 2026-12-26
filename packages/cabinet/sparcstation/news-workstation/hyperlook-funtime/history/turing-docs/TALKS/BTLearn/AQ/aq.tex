@@ -1,0 +1,586 @@
+\documentstyle[a4,12pt]{article}
+\def\b{{\small ESCFE}}
+\def\today{July, 1991}
+\include{picdef}
+
+\begin{document}
+
+\begin{tabbing}
+BT \b\                                              \` Tim Niblett \\
+Notes 2                                                 \` \today
+\end{tabbing}	
+
+\begin{center}		
+{ \Large
+    I. Pruning and II. The AQ algorithm
+}
+\end{center}
+
+\section{Pruning}
+\subsection{Noise}
+Real-world data more often than not contains inaccuracies due to human
+error or faults in sensors, or simply to the fact that the real-world
+is not a precise reflection of the simple-minded model that you're
+trying to induce.  
+
+Real-world data may also contain ``unknown'' values; values which for some
+reason aren't available.  Implementations of ID3 which can handle such
+values generally replace the ``unknowns'' by one or more
+likely-looking values based on the existing data, and this is another 
+source of noise.
+
+\subsection{Why prune?}
+The existence of noise generally causes ID3 to generate excessively
+large trees, as it tries to classify incorrect examples.  Such trees
+will be hard to understand, and will be inaccurate in classifying
+future examples.  Both faults can to some extent be rectified by the
+operation of ``pruning''. ``Pruning''
+means the same for decision-trees as it does for other
+plants---chopping off some of the longer branches.
+
+See the appendix at the end of these notes for an example.
+
+\subsection{A pruning algorithm}
+The purpose is to remove the bits of tree which were due simply
+to random noise, rather than real patterns in the data.
+
+The basic idea is very simple: for each node of the tree,  prune if the
+expected error  if you don't is greater than if you do.
+
+Formally:
+
+Partition your data into 2 sets, $T$ (for training) and $P$ (for pruning).
+
+Apply ID3 to set $T$ to give a decision tree.
+
+Then apply procedure {\bf prunetree Tree}:
+
+\begin{enumerate}
+ \item Set $N$ to be the root of Tree
+ \item Calculate the error $E$ at $N$ (if N were regarded as a leaf). 
+
+      Thus, $E$ is a measure of how badly the tree would perform if you
+      removed all the branches below node $N$.
+
+  \item For each subtree rooted at $N$, apply {\bf prunetree} to get a
+        pruned subtree and an error estimate.  Calculate the expected error
+        $E_s$ if we split at $N$ and use the subtrees to classify (based on
+        the error estimate for the subtrees).  Thus $E_s$ is a measure
+        of how badly the tree would perform if you {\it didn't} remove the
+        branches below $N$.
+
+\item   Now either prune or don't prune, depending on which gives the
+        smaller error, thus:
+      
+    If $E_s > E$ let {\bf prunetree(Tree)}  $ =\, N$ and {\bf Error} $=\, E$,
+
+
+    otherwise, let {\bf prunetree(Tree)} $=$ the tree rooted at $N$,
+    with subtrees being the original subtrees (possibly pruned),
+    and let {\bf Error} $ = E_s$
+\end{enumerate}
+
+Note: naively, the error $E$ at a node is simply the proportion of examples that
+are incorrectly classified, viz. $(n - n_c) / n$, where there are
+$n$ examples at a node, and $n_c$ of them are of the class predicted.
+A better error estimate, given by Laplace's law of succession, is
+$(n - n_c + k - 1) / (n + k)$ (where $k$ is the number of classes).
+(this is a minor detail--don't bother to remember it).
+
+
+\subsection{A simple example}
+Consider again the lion example, but this time the situation is
+even simpler: an animal is a lion if and only if it is furry.
+However, through an oversight, I have wrongly classified an
+old elephant as a lion. Then ID3 might generate a tree as follows:
+
+\bigskip
+
+\hndrawscale{0.8}{prunable.draw}
+
+Now I use the following data for pruning:
+
+\bigskip
+
+\begin{tabular}{|ll|l|} \hline
+\multicolumn{2}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+Has fur? & Age? &   \\ \hline 
+furry & old &   lion \\ 
+furry & young & lion \\ 
+not furry & old & not lion \\ 
+not furry & young & not lion  \\ \hline
+\end{tabular}
+
+\bigskip
+
+\hndrawscale{0.8}{prunable2.draw}
+
+\bigskip
+
+Then the error rate if I don't prune the ``Age'' node is greater
+than if I do, so I remove it.
+
+Note that noise in the pruning data won't prevent this working,
+provided there aren't too many old elephants that looks like 
+lions (which, provided the errors are random, there probably won't be).
+
+\section{AQ}
+Most traditional rule-induction algorithms fall into one of two
+families: the ID3 family and the AQ family.   The distinction,
+crudely, is:
+
+\begin{itemize}
+ \item ID3 repeatedly {\it partitions} the example space, and
+   generates  {\it decision trees} corresponding to these partitions.
+
+ \item AQ repeatedly finds easily-describable {\it areas} of the 
+       example space, until it has covered all the positive examples,
+       and generates {\it disjunctive rules} corresponding to these areas.
+\end{itemize}
+
+
+
+\subsection{The AQ algorithm}
+To form a rule (a {\it cover}) for identifying examples of a class:
+
+Until all positive examples are covered:
+\begin{enumerate}
+ \item Select an uncovered positive example (the {\it seed}).
+ \item Form a set of complexes which identify the seed but none of the
+       negative examples (the {\it star}).
+
+      The members of the star are alternative candidates for inclusion
+       in the final rule, to ensure the seed is covered.
+
+  \item Select the best complex in the star, and include it in the
+        final rule.
+\end{enumerate}
+
+
+To form a star:
+
+First define the star to be the most general rule possible:
+``Everything is a positive example''
+
+Then, until no negative examples are covered:
+\begin{enumerate}
+ \item Select a covered negative example.
+  \item Specialize all rules in the star so that they now {\it
+       exclude} the negative example.
+\end{enumerate}
+
+\subsection{Glossary}
+\begin{description}
+ \item[Complex:] A conjunct of tests, e.g. ``Age = Old AND Size =
+                  Large''.
+ \item[Star:] A set of complexes.
+
+ \item[Rule (in this context):] A disjunct of complexes, e.g. 
+
+    \begin{quotation}     \par \noindent
+        (Has fur = Furry AND Size = Large) \\
+    OR \\
+        (Has fur = Furry AND Size = Medium) \\
+    \end{quotation}
+\end{description}
+
+\begin{figure}
+\hndrawscale{0.7}{star.draw}
+\caption{Specialising a star}
+\label{aq}
+\end{figure}
+
+\subsection{A simple example}
+Consider the following data set of desk-top items.  We wish
+to induce rules describing which ones are writing implements:
+
+\bigskip
+
+\begin{tabular}{|l|llll|c|} \hline
+\multicolumn{5}{|c|}{Attributes} & 
+\multicolumn{1}{c|}{Class} \\ \hline
+(Object) & Ink? & Thin? & Lead?  & Colour & Writing Implement?\\ \hline 
+red pen & yes & yes & no & red & yes \\
+blue biro & yes & yes & no & blue & yes \\
+pencil &no & yes & yes & red & yes \\
+red felt & yes & yes & no & red & yes \\ \hline
+ink bottle & yes & no & no & blue & no \\
+rubber & no & no & no & blue & no \\
+penknife & no & yes & no & red & no  \\ \hline
+\end{tabular}
+
+\bigskip
+
+The algorithm proceeds as follows:
+\begin{enumerate}
+ \item Select a positive example as the first seed, say the red pen.
+ \item Initialise the star to the single rule ``Everything is a
+       writing implement''.
+    
+ \item Select a negative example, say the ink bottle.
+ \item Specialise the rule so that it still covers the red pen, but
+       not the ink bottle.  There are two ways of doing this, so the star
+       now consists of the two complexes: {\bf thin = yes} and
+       {\bf colour = red}.
+
+ \item Select another negative example, say the rubber.
+       Both the tests in the complex don't cover the rubber,
+       so we don't need to specialise them further.
+
+  \item Select the final negative instance: the pen-knife.  The only
+        way of specialising the tests in the complex so that they
+        still cover the red pen, but not the pen-knife, is by
+       adding the test {\bf ink = yes}.  Thus the star now contains
+      the two complexes {\bf thin = yes AND ink = yes}, and 
+      {\bf colour = red AND ink = yes}.
+
+   \item All the complexes have now been specialised so that they
+        don't cover any negative examples, so the next step is to
+        pick the best one. The first covers 3 positive examples and
+  the second only 2, so we select the first: {\bf thin = yes AND ink = yes}.
+  
+   \item Now we remove the 3 positive items covered by the chosen
+        complex, go back to step 1, and select another seed.  There
+        is only one left: the pencil.
+
+    \item Now proceed as before, distinguishing the pencil from each
+          of the negative examples. (The star gets a bit larger this
+         time, as there are lots of ways of distinguishing a pencil
+         from an ink bottle).  We end up with the best complex being
+         {\bf lead = yes}. 
+    
+     \item We've now covered all the positive examples, and have
+          generated the following rule:
+
+\begin{tabbing}
+ foo \= \kill
+\bf      writing\_implement IF  \\
+\bf      \bf thin = yes AND ink = yes  \\
+\> \bf       OR \\
+\bf        lead = yes
+\end{tabbing}
+\end{enumerate}
+
+\subsection{What to do if there are more than 2 classes}
+In this case, you just induce rules for each class in turn.  E.g. for
+the ``animal'' example later on, you first of all regard ``mammals''
+as positive examples and everything else as negative, and induce
+rules for mammals, and so on for the other classes.
+
+
+\subsection{Enhancement to the algorithm above: controlling the search}
+As the algorithm runs, considering more and more negative examples,
+the number of rules wihch cover the positive seed but none of the
+negative examples grows rapidly.  It soon becomes computationally
+intractible to examine {\it all} the possible rules.
+
+To cope with this, AQ imposes a (user-defined) {\it upper limit} on
+the size of the star (e.g. 10 complexes).
+
+If the number of complexes in the star exceeds this limit, the worst
+complexes are discarded until the limit is achieved.  'Worst' is
+defined by an evaluation function, e.g. 
+``\# Positive examples covered - \# Negative examples covered''
+
+
+
+\section{CN2: A more sophisticated version of AQ}
+CN2 is a more sophisticated version of AQ: it handles noise better,
+because  it includes a statistical test which rejects rules below a certain
+level of significance, and it doesn't necessarily reject  
+complexes which cover negative examples.
+
+Morever, it can be used to generate both unordered rule sets and 
+ordered rule lists.  
+
+\subsection{Rule sets and rule lists}
+A rule-set is an {\it unordered} set of rules, such as illustrated in
+the example above.  To use a rule-set to classify an example, you 
+look through the set and see which one has preconditions which are
+matched by the example.  (If more than one ``fires'', then you have to
+adopt some rather ad hoc method to resolve the clash.)
+
+A rule-list, on the other hand, is ordered---it's a kind of extended
+``if then else'' construct.  To use a rule-list to classify an
+example, you look at each rule  {\it in order}, and stop as soon
+as you find the first one that fires.
+
+
+
+{\small
+\begin{verbatim}
+
+**ATTRIBUTE AND EXAMPLE FILE**
+
+skin_covering: none hair feathers scales;
+milk:          yes no;
+homeothermic:  hot cold;
+habitat:       land sea air;
+reproduction:  oviparous viviparous;
+breathing:     lungs gills;
+class:	mammal fish reptile bird amphibian;
+@
+% mammal
+hair           yes     hot     land    viviparous      lungs mammal;
+none           yes     hot     sea     viviparous      lungs mammal;
+hair           yes     hot     sea     oviparous       lungs mammal;
+hair           yes     hot     air     viviparous      lungs mammal;
+%% fish
+scales         no      cold      sea     oviparous       gills fish;
+%% reptile
+scales         no      cold      land    oviparous       lungs reptile;
+scales         no      cold      sea     oviparous       lungs reptile;
+%% bird
+feathers       no      hot     air     oviparous       lungs bird;
+feathers       no      hot     land    oviparous       lungs bird;
+%% amphibian
+none           no      cold      land    oviparous       lungs amphibian;
+@
+
+**TREE FILE**
+@
+Time: [ Fri Apr 12 14:37:53 1991 ]
+Examples: yyy
+Readable: YES
+@
+skin_covering 
+(=  none:milk 
+    (=  yes:{ mammal} [ 1 0 0 0 0 ]
+     =  no:{ amphibian} [ 0 0 0 0 1 ]
+    )
+ =  hair:{ mammal} [ 3 0 0 0 0 ]
+ =  feathers:{ bird} [ 0 0 0 2 0 ]
+ =  scales:breathing 
+    (=  lungs:{ reptile} [ 0 0 2 0 0 ]
+     =  gills:{ fish} [ 0 1 0 0 0 ]
+    )
+)
+\end{verbatim}
+
+\begin{verbatim}
+     *------------------------*
+     |  UN-ORDERED RULE LIST  |
+     *------------------------*
+
+IF    milk = yes
+THEN  class = mammal  [4 0 0 0 0]
+
+IF    breathing = gills
+THEN  class = fish  [0 1 0 0 0]
+
+IF    skin_covering = scales
+  AND breathing = lungs
+THEN  class = reptile  [0 0 2 0 0]
+
+IF    skin_covering = feathers
+THEN  class = bird  [0 0 0 2 0]
+
+IF    skin_covering = none
+  AND reproduction = oviparous
+THEN  class = amphibian  [0 0 0 0 1]
+
+(DEFAULT) class = mammal  [4 1 2 2 1]
+
+     *-----------------------*
+     |   ORDERED RULE LIST   |
+     *-----------------------*
+
+IF    milk = yes
+THEN  class = mammal  [4 0 0 0 0]
+ELSE
+IF    skin_covering = feathers
+THEN  class = bird  [0 0 0 2 0]
+ELSE
+IF    skin_covering = scales
+  AND breathing = lungs
+THEN  class = reptile  [0 0 2 0 0]
+ELSE
+IF    skin_covering = none
+THEN  class = amphibian  [0 0 0 0 1]
+ELSE
+(DEFAULT) class = fish  [0 1 0 0 0]
+\end{verbatim}}
+
+
+\section{Comparative merits of formats}
+
+\subsection*{Weaknesses of trees, in comparison with rules}
+
+\begin{itemize}
+\item Decision trees are usually regarded as harder to understand
+
+\item Poor handling of disjunctive concepts.
+
+\item Susceptible to noise. (though the problem can be reduced by pruning).
+
+\item Null leaves can form, which fail to classify new examples.
+\end{itemize}
+
+
+\subsection*{Comparative merits of rule sets and rule lists}
+
+\begin{itemize}
+ \item Rule sets are easier to understand (because each rule can be
+     considered in isolation).  
+
+ \item Rule lists avoid the problem of multiple rule firing at
+       execution time.
+\end{itemize}
+
+{\bf Efficiency of execution}  isn't usually much of a problem, except for domains like
+robot control; the order is (most efficient first):
+
+\begin{enumerate}
+ \item Decision trees
+ \item Rule lists
+ \item Rule sets
+\end{enumerate}
+
+As far as {\bf predictive accuracy} is concerned, the latest programs
+in the ID3 and AQ ``families'' (C4.5 and CN2 respectively) do about
+equally well.
+
+\appendix
+\section{An pruning example}
+The problem is to predict the nature of one of a limited class of
+cancers, given the values of certain diagnostic tests.
+
+I have a set of examples, already partitioned randomly into 3 sets:
+lym.exa, lym.exb, lym.exa.  In the first experiment, I induce a tree
+from set A and test it on set C.  In the second experiment, I use set B
+to prune the tree, again test it on set C, and get a (slightly) better
+result.
+
+{\tiny
+\begin{verbatim}
+.newid
+            ********************************
+            *                              *
+            *      Welcome to New ID!      *
+            *                              *
+            ********************************
+
+ID> Read
+READ> Both, Atts, Examples or Tree? Attributes
+READ> Filename? lym.att
+Reading attributes...
+Finished reading attribute file!
+ID> Read
+READ> Both, Atts, Examples or Tree? Examples
+READ> Filename? lym.exsa
+Reading examples...
+49 examples!
+Finished reading example file!
+ID> Induce
+Running ID on current example set...
+..L L L L .L L L .L L L L L L L L .L L .L L L L L L .L L L L L L L L L 
+changesinnode 
+(=  no:lymphatics 
+    (=  normal:{ NULL } [ 0 0 0 0 ]
+     =  arched:{ NULL } [ 0 0 0 0 ]
+     =  deformed:{ fibrosis} [ 0 1 0 0 ]
+     =  displaced:{ malignantlymphoma} [ 0 0 0 1 ]
+    )
+ =  lacunar:changesinstru 
+    (=  no:{ NULL } [ 0 0 0 0 ]
+     =  grainy:{ NULL } [ 0 0 0 0 ]
+     =  droplike:{ metastases} [ 0 0 1 0 ]
+     =  coarse:lymphatics 
+        (=  normal:{ NULL } [ 0 0 0 0 ]
+         =  arched:{ malignantlymphoma} [ 0 0 0 1 ]
+         =  deformed:{ malignantlymphoma} [ 0 0 0 1 ]
+         =  displaced:{ metastases} [ 0 0 1 0 ]
+        )
+     =  diluted:{ fibrosis} [ 0 1 0 0 ]
+     =  reticular:{ NULL } [ 0 0 0 0 ]
+     =  stripped:{ malignantlymphoma} [ 0 0 0 1 ]
+     =  faint:{ malignantlymphoma} [ 0 0 0 3 ]
+    )
+ =  lacunarmarginal:changesinstru 
+    (=  no:{ NULL } [ 0 0 0 0 ]
+     =  grainy:{ metastases} [ 0 0 1 0 ]
+     =  droplike:blockofaffere 
+        (=  no:{ malignantlymphoma} [ 0 0 0 1 ]
+         =  yes:{ metastases} [ 0 0 6 0 ]
+        )
+     =  coarse:{ metastases} [ 0 0 6 0 ]
+     =  diluted:{ metastases} [ 0 0 9 0 ]
+     =  reticular:{ metastases} [ 0 0 1 0 ]
+     =  stripped:{ NULL } [ 0 0 0 0 ]
+     =  faint:noofnodesin 
+        (=  "9":{ metastases} [ 0 0 1 0 ]
+         =  "1019":{ metastases} [ 0 0 2 0 ]
+         =  "2029":{ NULL } [ 0 0 0 0 ]
+         =  "3039":{ malignantlymphoma} [ 0 0 0 1 ]
+         =  "4049":{ NULL } [ 0 0 0 0 ]
+         =  "5059":{ NULL } [ 0 0 0 0 ]
+         =  "6069":{ NULL } [ 0 0 0 0 ]
+         =  nad70:{ NULL } [ 0 0 0 0 ]
+        )
+    )
+ =  lacunarcentral:{ malignantlymphoma} [ 0 0 0 10 ]
+)
+ID> Read
+READ> Both, Atts, Examples or Tree? Examples
+READ> Filename? lym.exsc
+Reading examples...
+49 examples!
+Finished reading example file!
+ID> Execute
+Propagating counts...
+Done propagating!
+        PREDICTED 
+ACTUAL     normalf fibrosi metasta maligna Unclass Accuracy 
+normalfi   0.00    0.00    0.00    0.00    1.00      0 %
+fibrosis   0.00    0.00    0.00    1.00    0.00      0 %
+metastas   0.00    0.00   23.00    8.00    1.00     72 %
+malignan   0.00    0.00    3.00   11.00    1.00     73 %
+Overall accuracy: 69 %
+
+ID> Read
+READ> Both, Atts, Examples or Tree? Examples
+READ> Filename? lym.exsb
+Reading examples...
+49 examples!
+Finished reading example file!
+ID> Prune
+Chop! Chop! Chop! Chop! 
+Done pruning!
+changesinnode 
+(=  no:lymphatics 
+    (=  normal:{ NULL } [ 0 0 0 0 ]
+     =  arched:{ NULL } [ 0 0 0 0 ]
+     =  deformed:{ fibrosis} [ 0 1 0 0 ]
+     =  displaced:{ malignantlymphoma} [ 0 0 0 1 ]
+    )
+ =  lacunar:{ CLASH: malignantlymphoma} [ 0 1 2 6 ]
+ =  lacunarmarginal:{ CLASH: metastases} [ 0 0 26 2 ]
+ =  lacunarcentral:{ malignantlymphoma} [ 0 0 0 10 ]
+)
+ID> Read
+READ> Both, Atts, Examples or Tree? Examples
+READ> Filename? lym.exsc
+Reading examples...
+49 examples!
+Finished reading example file!
+ID> Execute
+Propagating counts...
+Done propagating!
+        PREDICTED 
+ACTUAL     normalf fibrosi metasta maligna Unclass Accuracy 
+normalfi   0.00    0.00    0.00    0.00    1.00      0 %
+fibrosis   0.00    0.00    0.00    1.00    0.00      0 %
+metastas   0.00    0.00   23.00    9.00    0.00     72 %
+malignan   0.00    0.00    2.00   13.00    0.00     87 %
+Overall accuracy: 73 %
+
+ID> Quit
+TTFN!
+\end{verbatim}}
+
+
+
+
+\end{document}
+

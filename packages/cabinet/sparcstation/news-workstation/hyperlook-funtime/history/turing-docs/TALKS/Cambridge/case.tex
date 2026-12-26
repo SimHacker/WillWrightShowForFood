@@ -1,0 +1,555 @@
+\documentstyle[11pt,named,a4]{article}
+%\input draft
+\input picdef
+\def\note#1{%
+\marginpar{\raggedright\sloppy\tiny#1}%
+}
+\title{Co-operative Expert Systems}
+\author{Tim Niblett \\ The Turing Institute\thanks{
+36 North Hanover St, Glasgow, Scotland
+{\bf Fax:} +44 41 552 2985 {\bf Email:} tim@turing.ac.uk
+}}
+\date{November 1991}
+\begin{document}
+\bibliographystyle{named}
+\maketitle
+
+\section{Introduction}
+
+We are developing expert systems which can not only reason in a
+domain and explain this reasoning to a user, but which can also argue
+with the user, justify conclusions, respond to criticisms, and
+generally behave as a colleague.  This paper explains how we are
+approaching this goal using a model of argumentation.  It describes an
+implementation of of this model which is in routine use in a very
+complex domain, and uses straightforward and robust technologies well
+suited to commercial exploitation.  Other domains which could be
+exploited with this technology are discussed.
+
+If an expert system is to function as a colleague it should support at
+least the following modes of interaction.
+\begin{enumerate}
+\item Decisions made by the system can be justified as well as
+  explained.
+\item An expert can identify the causes of disagreement with the
+  system.
+\item The system can identify causes of disagreement with an expert.
+\item Expert can use their specialized knowledge to improve the
+  system's solution.
+\item The system and/or experts can compare, contrast and discuss
+  the relationships between different cases.
+\end{enumerate}
+These interactions are necessary if the user of the system, and the
+system itself are to be engaged in a dialogue.  The technical
+developments necessary to support these interactions are firstly, the
+development of a framework for discussion, based on a format for
+argumentation between system and user and secondly, the development of
+algorithms for realising components of this framework.
+
+The implementation of this framework extends the power of expert
+system technology in several significant directions.
+\begin{enumerate}
+\item A system can operate in areas where experts do not agree, and
+  where one cannot construct a fixed and complete knowledge base.
+\item A system can do useful work with an incomplete knowledge base,
+  as the other colleagues can contribute missing knowledge.
+\item The case and discussion structures, in conjunction with the
+  algorithms used to support dialogues provide a mechanism for
+  knowledge acquisition and updating, which can largely solve the
+  problem of maintenance.
+\end{enumerate}
+
+\subsection*{Structure of this paper}
+
+In Section~\ref{sec:es-scope} we examine the scope of expert system
+technology, and the limitations that exist on the choice of domain.
+Section~\ref{sec:outline} we provide a discussion of argumentation and
+the structure of cases, which supports the discussion in
+Section~\ref{sec:arch} which describes the architecture we have
+developed to exploit these structures and produce an installed expert
+system.  In Section~\ref{sec:app} we briefly discuss two applications
+which have been undertaken at the Turing Institute, and discuss
+briefly possible applications in other areas. 
+
+\section{The scope of expert systems \label{sec:es-scope}}
+
+The early years of expert systems were characterized by a number of
+influential laboratory achievements, demonstrating for the first time
+the feasibility of capturing aspects of expert reasoning within a
+computer.  Examples include Mycin \cite{mycin} and Prospector
+\cite{prospector}.
+
+These achievements saw a rapid growth in commissioned expert systems
+during the 1980s.  However, surveys show high failure rates from this
+period.  Johnson's \shortcite{johnsonsurvey} survey of over 180
+commercially-targeted systems reveals that less than 20 achieved
+commercial success, and a later survey in 1987 showed that the failure
+rate remained high \cite{ESinUK}.  Early claims of the general
+applicability of expert systems came under strong criticism (eg.
+\cite{witherES}).
+
+Further experience has led to a a greater understanding of the scope
+and applicability of expert systems.  Buchanan
+\shortcite{buchanan:guidelines}\label{buch} states that the criteria
+for a good choice of application domain are that:
+\begin{enumerate}
+\item it should be bounded,
+\item there should be general agreement about the required
+  knowledge,
+\item and the problem should be relatively easy to solve.
+\end{enumerate}
+Studies of successful systems draw similar conclusions about
+appropriate domain characteristics
+\cite{successfulES,ESinUK,johnsonsurvey}, and criteria such as these
+have become established guidelines for selecting application domains
+(eg. \cite{ESperils}).
+
+How is it possible to extend the range of application of expert
+systems?  In particular what strategies are there which will enable us
+to cope with domains which do not satisfy the above criteria?  Our
+solution is to shift focus from the expert system in charge of a
+session with the user and responsible for the final conclusions, to
+the system co-operating with the user-as-expert in problem solving,
+with the user being ultimately responsible for the final conclusion.
+
+If we wish the system to construct a solution through a co-operative
+dialogue with the user, we must determine the context within which
+this dialogue can take place.  The {\em focus} of a dialogue is a {\em
+case}, which is a particular problem-solving episode.  The {\em
+structure} of a dialogue is an {\em argument} in support of a set of
+conclusions about the case being studied.  The {\em roles} of the
+system, differ from that of the expert and reflect the strengths of
+computers -- calculation, memory and display.  The system has the
+following functions.
+\begin{itemize}
+\item To construct and maintain arguments.
+\item To be responsible for determining where, how, and why an
+  expert disagrees with its arguments and for acquiring the necessary
+  knowledge to fix the disagreement;
+\item To compare and contrast the current argument, or particular
+  portions of the argument, with other arguments produced at different
+  times by other users. This allows the system to monitor the
+  consistency of arguments over time, and as knowledge evolves.
+\item To provide models, in term of rules for constructing argument,
+  of individual users.  This allows one user to simulate the decisions
+  that would be made by another user on a case and allows an expert's
+  knowledge to be captured.
+\item To maintain a comprehensive record of all arguments created by
+  users.
+\end{itemize}
+In the abstract the core of the system can be considered as a
+straightforward extension to the standard expert system architecture.
+Execution of the system's rulebase, as well as performing the normal
+functions constructs an argument, which can be thought of as a trace
+of the firing of rules as the system executes.  This structure is then
+used to provide the functions described above.  The format the
+rulebase must take, and other changes which must be made to
+accommodate arguments are described in Section~\ref{sec:arch} after we
+have surveyed the notion of argument a little more closely in the next
+section.
+
+Before looking at arguments we are now in a position to outline how
+the limitations on domains discussed by Buchanan can be overcome if
+this model is used.  We shall look at each criterion in turn.
+\begin{description}
+  
+\item [Bounded domain] A domain is bounded if it is possible to
+  specify all the knowledge that will be necessary to solve a class of
+  problems.  If the system is not in possession of some relevant piece
+  of knowledge, its arguments will be judged faulty by other experts
+  and adjusted accordingly.  The integration of the expert system into
+  a social context where its conclusions and working are subject to
+  review and correction is, in our opinion, the only feasible manner
+  in which robust behavior in the face of incomplete knowledge can
+  occur within the limitations of existing expert system technology.
+\item [Agreement between experts] If experts cannot agree the best
+  that a conventional system can do is to model the knowledge of a
+  single expert.  Our model allows the system to both hold multiple
+  knowledge bases, reflecting the beliefs of different experts but,
+  more importantly, it allows the system to compare and contrast
+  different knowledge bases as applied to the case in hand.
+\item [Easily solved problems] The requirement that domain problems
+  can be solved easily is a reflection of the heuristic basis of most
+  expert systems.  Once the expert is introduced into the loop the
+  requirement can be relaxed, as deeper knowledge can be supplied by
+  the human expert, with the expert system focusing on issues of
+  consistency.
+\end{description}
+
+\section{Arguments and cases\label{sec:outline}}
+
+The study of arguments has traditionally focussed on their logical
+form.  Practical reasoning is concerned with the making of claims, and
+the establishing of sound or valid foundations for these claims.  Such
+reasoning is public and interpersonal, and a method of examining
+claims critically.  It is a rational activity that operates within a
+specific forum, such as scientific debate or a court of law, under a
+shared set of assumptions or context.
+
+Some key terms, following \citeauthor{toulmin-text}
+\shortcite{toulmin-text}, are defined below.
+\begin{description}
+\item [Argumentation] is used to refer to the whole activity of making
+  claims, challenging them, backing them up by producing reasons,
+  criticizing those reasons, rebutting those criticisms, and so on.
+\item [Reasoning] is used, more narrowly, for the central activity
+  of presenting the reasons in support of a claim, so as to show how
+  those reasons succeed in giving strength to the claim.
+\item [An argument] in the sense of a train of reasoning, is the
+  sequence of interlinked claims and reasons that, between them,
+  establish the content and force of the position from which a
+  particular speaker is arguing.
+\item [Rationality] is shown by participants in an argument by the
+  manner in which they handle and respond to the offering of reasons
+  for or against claims.
+\end{description}
+
+We adopt a minor variation of the structure for arguments developed by
+Toulmin \shortcite{toulmin,toulmin-text}.  This structure is more
+complex than that of standard logical proofs, as it has more internal
+structure.  More importantly it is essentially {\em semantic} in that
+the soundness or otherwise of an argument cannot be determined solely
+by its syntax, as can the proofs of formal logic.
+
+This model is not the only one possible.  A different dialectic
+structure is used in \cite{gibis} for example, where the focus is on
+design problems.  We wish to focus on the {\em backing} or {\em
+justification} of arguments, which is omitted from most expert
+systems, and this model includes the backing in a manner suitable to
+our purpose.
+\begin{description}
+\item [Claim] The conclusion reached.
+\item [Grounds] The facts specific to a case.  The grounds are the
+  foundation of an argument, and the claim cannot be stronger than the
+  grounds on which it is based.
+\item [Warrant] A statement of a general relationship between the
+  grounds and the claim.  Warrants are the inference rules used in
+  most expert systems.
+\item [Backing] The knowledge which supports the warrant.  In the AI
+  literature the backing is usually (eg
+  \cite{endorsements,judgements}) referred to as the justification of
+  the warrant.
+\item [Rebuttal] Exceptions for which the claim is invalid.  The
+  rebuttal can attack any part of an argument.
+\item [Qualifier] A degree of confidence in the claim.  Toulmin
+  considers the qualifier to be modal, and to apply to the entire
+  argument.  Qualification can be appropriate because of uncertainty
+  about the grounds, because of a weak warrant, or because the general
+  warrant is of limited applicability in the specific circumstances to
+  which it is being applied.
+\end{description}
+These components can be read as:
+\begin{quotation}
+  \noindent Grounds, therefore qualified claim, unless rebuttal, since
+  warrant, on account of backing.
+\end{quotation}
+An example from \cite{toulmin-text} is shown in Figure~\ref{fig:arg}.
+\begin{figure}
+\hndrawscale{0.5}{arg.draw}
+\caption{An argument from the field of ethics \label{fig:arg}}
+\end{figure}
+This argument is from the field of ethics, and demonstrates all the
+components of an argument.  This example is typical in that it is not
+entirely deductive, and requires a common background between the
+participants for its conclusions to be accepted.  For example the
+warrant would be invalid if the argument were to take place in Japan.
+
+We use what is essentially this structure of argument, with some
+specialization to accommodate computational requirements.  Any
+argument can function only in a specific context.  We provide an
+implicit context by constraining the form of warrants.  The form of a
+warrant is:
+$$
+g_1 \land \ldots \land g_n \longrightarrow_p C
+$$ where the $g_i$ are the grounds, $C$ is the claim and $p$ is the
+strength of the warrant.  The $g_i$ and $C$ are typically general
+statements, instances of which appear in an instance of a warrant.
+The strength $p$ of a warrant is directly related to the qualification
+of an argument in which it participates.  The warrant, without a
+strength modifier, can be considered as a statement of relevance.  It
+is called the {\em skeleton warrant}.  We are saying that the $g_i$
+are potentially relevant to the claim $C$.  This is an uncontroversial
+claim, as an expert can in a concrete argument assign a value of $p$
+which means that the $g_i$ make no contribution to our belief in $C$.
+A common set of rule templates to which all experts can subscribe
+provides us with the common background which we require to reason with
+arguments.
+
+We attach qualifications only to warrants.  A {\em model} is a set of
+skeleton warrants $\cal W$, and an assignment of a qualification $p_w$
+to each $w \in \cal W$.  An argument constructed from a model is a
+tree.  Each node is either a claim or a conjunct of claims.  Each
+claim $C$ has an associated certainty, $p_C$.  Leaves of the tree are
+claims with an implicit warrant and grounds, which derive their
+authority either from a database of facts, or by assertion from a
+user.  Each arc is a warrant ($w$), connecting a claim or a conjunct
+of claims ($\land g_i$) acting as the grounds of the warrant to
+another claim $C$.  The warrant $w$ has an associated qualifier $p_w$.
+The certainty $p_C$ of $C$ is a function of the certainties of the
+$g_i$, and the strength of the qualifier $p_w$.  If $p_w$ differs from
+the value of $w$'s qualifier in the model, then $w$ must have a
+backing.  The justification for this is that a model represents a
+considered opinion as to how to generate sound arguments in the
+domain.  As such the qualifications of the warrants are already
+justified elsewhere, and only deviations from these values need to be
+considered.
+
+\subsection{The structure of backings}
+
+There are many types of backing.  Generally the character of backings
+varies with subject domain. Backing for {\ae}sthetic arguments is very
+different to the backing for mathematical arguments.  For our purposes
+we distinguish three different types of backing.
+\begin{description}
+\item [Statistical] The relationship between grounds and conclusion
+  can be justified statistically.  The justification can include
+  information about the statistical test, the data, and the degree of
+  confidence.
+\item [Precedent] Precedent is an important type of justification.  In
+  some areas, such as legal reasoning, this form of reasoning has been
+  made semi-formal.  The determination of precedents is a form of
+  case-based reasoning.  Generally it can be done in different ways:
+  using nearest neighbor methods, knowledge-based matching etc.  In
+  domains where there are relatively few cases, such as Geology,
+  precedent can also be important and can be considered as a form of
+  analogy.
+\item [Authority] Base level facts are just quoted in an argument.
+  These facts either come from a database, or from a raw assertion by
+  the expert-as-user.  It is always important to cite the source of
+  backing by authority.
+\end{description}
+As well as a bald statement of the type of the backing we allow (or
+rather insist on) an uninterpreted textual or sketched explanation of
+any backing.
+
+\section{A case-based architecture\label{sec:arch}}
+
+Expert systems should be judged by their success in applications.  The
+most sophisticated software tool may not produce better results that
+the least sophisticated.  In this section we describe very briefly an
+implemented system, Optimist \cite{geology,me:ewsl88,optimist}, which
+works in the domain of petroleum exploration.  This is a challenging
+domain.  Despite considerable attention and funding since the early
+work on Prospector \cite{prospector}, there is little evidence of any
+non-trivial knowledge-based systems having gone into service
+\cite{nielson}.  Optimist is being used on a regular basis.
+
+The two characteristics of the Optimist architecture which we believe
+to be of commercial interest are its its ability to function with
+incomplete expertise, and the ability of end-users rather than experts
+to add new knowledge to the system.
+
+The architecture of Optimist has three main components: the
+interactive construction and criticism of arguments, a set of
+functions for the comparison, summary, and criticism of arguments, and
+a sophisticated user interface.  We shall focus on the first two, as
+the user interface, though critically important to the success of the
+system is logically subordinate.
+
+The algorithm used by Optimist for interaction is shown
+in Figure~\ref{fig:interact}.
+\begin{figure}
+\begin{center} 
+\def\S{{\em [System]}}
+\def\U{{\em [User]}}
+\fbox{ 
+   \begin{minipage}{5in}
+\noindent{\bf repeat}
+\begin{enumerate}
+\item \U{} Select a claim to be justified
+\item \S{} Generate an argument for the claim
+\item \S{} Display argument
+\item \S{} Ask user to judge the argument
+\item {\bf if} 
+  \begin{enumerate}
+   \item \U{} {\bf if}  the user agrees {\bf then goto 1}
+   \item \U{} {\bf if} the user disagrees {\bf then}
+      \begin{enumerate}
+      \item \S{} Ask for a warrant with which the user disagrees.
+      \item \S{} Allow the user to change the warrant's qualification
+			 \& record a backing.
+      \item \S{} Update the model with the new warrant.
+                
+      \item {\bf goto 2} 
+      \end{enumerate}
+   \end{enumerate}
+\end{enumerate}
+{\bf until} there are no more unargued claims
+\begin{itemize}
+\item store argument as new case or overwrite old case
+\item store model as new model or overwrite old model
+\end{itemize}
+   \end{minipage} 
+  } 
+\end{center}
+\caption{The algorithm for argument construction\label{fig:interact}}
+\end{figure}
+We shall make three points about this process.  Firstly, it is highly
+interactive.  The user and the system are taking part in a stylized
+discussion about the domain.  Almost all the work of argument
+construction is done by the system; the user's role is primarily as a
+critic and a source of new knowledge in the form of backings and
+qualifications for warrants.  Secondly, at stage (3) in
+Figure~\ref{fig:interact} the user can make use of the functions for
+comparing and contrasting the current argument with previous
+arguments.  If is also possible to run other models over the data to
+see if the claims would be very different.  Finally, we should note
+that the focus on arguments has led us to a case-based system.  A case
+consists of (1) a claim, (2) a set of data (grounds) for the claim,
+(3) a model in the form of a set of warrants, and (4) an argument for
+the claim using the model and the grounds.  The presence of different
+users, different models and different claims induces a structure on
+the set of cases.  This contrasts strongly with traditional case-based
+systems, where cases are organized solely by claim (eg
+\cite{protos,kibler}).
+
+\subsection{Inter-argument functions}
+
+We shall briefly describe some functions implemented in Optimist which
+allow the user to produce the best possible arguments for claims.
+Functions which allow comparisons between arguments are very valuable
+because they exploit the computers large memory, and ability to search
+rapidly and exhaustively.  There is a very real opportunity to improve
+the consistency of decision making in ways which have previously been
+impossible.
+
+The possibility of effective analysis and comparison of arguments
+stems from the common framework of skeleton warrants, which represent
+the agreed field of relevant discourse to be fleshed out by the
+participants.  Let us look at some of these functions.
+\begin{description}
+\item [Claims of Consistency] When the user queries an argument the
+  system can justify a particular warrant by citing previous decisions
+  made in a similar context.  Alternatively if the user suggests a
+  change the system can argue against it by highlighting situations
+  where the user made a different decision in apparently similar
+  circumstances.  This seeking after consistency is the most important
+  function performed by the system.
+\item [Inter-model comparisons] It is often very useful to run
+  another model, either belonging to another user or to oneself but
+  intended for a different subarea of the domain.
+\item [Detection of similarity] If a warrant is in question it can
+  be very useful to investigate cases where that warrant was
+  overridden, or otherwise used in a similar fashion in a similar
+  situation.
+\item [Post-mortem analysis] If knowledge is to be incrementally
+  gathered it is important that the outcome of cases can be factored
+  back into the system.
+\end{description}
+We do not claim to have provided a full set of features in support of
+arguments.  We have proceeded by trying to satisfy users in their
+daily use of the system, so in this sense we have produced a minimally
+satisfactory system.  The most important point we can make is to say
+that a very straightforward model of argumentation has produced a
+powerful and robust system.  This is essential if this technology is
+to be successfully commercialized on a large scale.  Our claim is that
+the argumentation framework is epistemologically satisfactory and can
+comfortably be implemented within current knowledge-based systems
+technology.
+
+%\subsection{Appraisal of Optimist}
+
+\section{Application domains\label{sec:app}}
+
+We have stated that Optimist is an implementation of our ideas in the
+domain of geology -- in fact in the domain of prospect appraisal.
+Optimist is in regular use in a domain which cannot successfully be
+modeled with standard knowledge-based systems \cite{nielson}.  The
+essential characteristics of the domain which may it intractable to
+the standard approach are:
+\begin{itemize}
+\item Lack of agreement between experts, and discussion between
+  experts forming an important component in decision making.
+\item Inability to represent all the necessary knowledge.
+\item Knowledge changing over time with experience.
+\item Decision making takes a long time.  Typically several months
+  in prospect appraisal.
+\end{itemize}
+We shall briefly describe some other domains which have similar
+characteristics, and which could be suitable for the application of
+our methodology.  We shall also consider the more general application
+of this methodology as an extension of, rather than a replacement for,
+conventional expert system methodology.
+
+\subsection{Business decision making}
+
+Business decision making shares several characteristics with geology.
+\citeauthor{premkumar} \shortcite{premkumar} says that:
+\begin{itemize}
+\item the problems are not well-structured,
+\item the knowledge domain is not well-defined,
+\item incomplete and probabilistic information is used,
+\item knowledge is continually evolving, and
+\item expertise is distributed among multiple experts.
+\end{itemize}
+
+\subsection{Financial marketing}
+
+\citeauthor{fame} \shortcite{fame} report the application of expert
+systems to the domain of financial marketing.  They say that:
+\begin{quotation}
+  \noindent``This domain differs from the great majority of previous
+  expert system domains in that there are no well-defined answers (in
+  the traditional sense); the goal here is to obtain satisfactory
+  arguments to support the conclusions made'' (p71)
+\end{quotation}
+They claim that the expert system task is {\em not} to come up with an
+answer, but to support a conclusion.  This is also often the case in
+the geology domain.
+
+\subsection{Legal reasoning}
+
+Legal reasoning and legal expert systems have received considerable
+attention in the AI literature (eg \cite{AIandLaw}).  Legal reasoning
+is the most developed form of practical reasoning, and is very largely
+based on argumentation.  Any effective system of legal reasoning would
+require a more sophisticated model of argumentation than that
+described above, and the law would seem to be a good test domain for
+the extension and development of our ideas.
+
+\subsection{General purpose systems}
+
+Our focus has been on the use of expert systems by experts, and this
+is our major contribution.  However, it is possible that the
+architecture we have described could be used more generally.  There
+are two main reasons for believing this to be a useful step.
+\begin{enumerate}
+\item Non domain experts can run the system, and enjoy the benefits
+  of the inter-case functions to provide them with a guided
+  introduction to the domain.
+\item Non domain experts can use post-mortem functions to improve
+  the performance of the system.
+\item Domain experts could use the dialogue functions as a way of
+  tuning system performance and maintaining a changing knowledge-base
+  over time.  The case created by non-expert users can be used in this
+  tuning process.
+\end{enumerate}
+
+\section{Conclusion\label{sec:escfe}}
+
+We have argued that in a large class of domains it is possible to
+build expert systems which can assist experts in problem solving, by
+adopting an approach based on the use of arguments.  There is no
+requirement for the experts to have any knowledge of or expertise in
+Ai or computing.  The use of arguments leads naturally to a case-based
+organization of knowledge in the form of arguments and the components
+used to construct these arguments.
+
+We have described very briefly a system, Optimist, which assists
+experts in the domain of oil prospect appraisal, and which is in
+routine use.  This gives us confidence in the soundness and power of
+our approach.
+
+Other application areas include similar domains, such as business
+decision making, marketing, and legal reasoning.  Each of these areas
+has characteristics in similar with prospect appraisal, and each has
+proven resistant to conventional expert system modeling techniques.
+
+\section*{Acknowledgements}
+
+I would like to thank Pete Clark for useful discussions and
+assistance, without which this paper could not have been written.
+Thanks also to Mike Whyatt and Dave Rhodes of Enterprise Oil, without
+whom Optimist would not have been.  
+\bibliography{ref,bib}
+\end{document}

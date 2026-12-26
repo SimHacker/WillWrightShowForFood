@@ -1,0 +1,433 @@
+**************************************************************
+* General remarks
+**************************************************************
+
+1) Only names which agree with pdb are to be used (no '?' and
+   '-' character), the only exception is the '#' character.
+2) All names will be lower case, except for names of methods which
+   are commonly sub-classed in scripts.
+3) Where possible methods should have 0 or 1 results (pdb requirement).
+4) Where possible use the same names as the tnt API.
+
+**************************************************************
+* classing mechanism
+**************************************************************
+
+Class management
+----------------
+An object called class_mgr is responsible for managing
+plug-in and shared classes. It has the following methods:
+
+class_mgr: /find_class		% class_name -- class|null
+	Attempt to load a class. If the class cannot be
+	loaded it will load class /error. It that cannot
+	be loaded it will return null.
+
+class_mgr: /class_paths		% -- array-of-paths
+	The directories search when looking for classes.
+
+Structure of classes
+--------------------
+A class must be in a file called "<classname>.ps".
+The file will be executed and the definitions in the
+file are taken as class variables/methods. The file
+may contain a single call to /superclass to define and load
+the super class of the class. It must occur at the top of the file,
+before any definitions.
+
+class_mgr: /superclass		% class-name --
+	Define and load the super class of a class.
+
+A class is an instance of class_class containing the following keys,
+these can be accessed directly from the instances derived from this class:
+
+/classname	% the name of the class
+/superclass	% the super class of the class
+/shared		% a dictionary containing all shared sub classes
+/classfile	% the file from which the class was loaded
+
+A class dictionary is made 'readonly'. This means that classes cannot be
+changed once they are loaded. This also avoids assignment to
+class variables.
+
+Using self send
+----------------
+The "args.. /method self send" construct should not be
+used since it is in efficient the "args... method" construct
+should be used instead.
+
+Using super send
+----------------
+The "args.. /method super send" construct does not work.
+Instead use "args.. //method exec" which has the same
+behaviour. Note that the method called must NOT already be
+declared in the current class. 
+
+Structure of shared classes
+---------------------------
+A shared class is an instance of class_shared and contains
+the following keys:
+
+/superclass	% the plug-in super class of the class
+/shared		% a dictionary containing all shared sub classes
+/ps_script	% The PostScript script
+/pdb_script	% The Pdb (or other language) script
+
+Creating a new shared-class
+---------------------------
+A new shared-class is created by sending a /new message to
+a plug-in class.
+
+class_class: /new	% pdb-script|null ps-script -- shared-class
+	Create a new shared class from a plug-in class.
+
+Creating a new instance
+-----------------------
+A new instance is created by sending a /new message to
+a shared class.
+
+class_shared: /new	% -- instance
+	Create a new instance from a shared class.
+
+Persistence
+-----------
+Every class has a list of persistent variables. This list is created when
+a class is loaded by the routines:
+
+class_mgr: /persist		% name --
+	Mark a variable as persistent
+
+class_mgr: /unpersist		% name --
+	Un mark a variable as persistent.
+
+Obsolete classes
+----------------
+A class will be deleted once all instances, sub-classes and shared-classes 
+of a class have been become obsolete. It is than deleted from
+the class managers name space (it will be reloaded on demand).
+
+**************************************************************
+* Class structure
+**************************************************************
+
+Currently the follwing class tree is used:
+
+--object
+	--drawable
+		--component
+			--button(*)
+			--slider(*)
+			--text(*)
+			--error
+		--container
+			--editor
+				--group(*)
+				--layout(*)
+			--frame
+				--icon(*)
+				--window
+					--basewindow(*)
+					--propertywindow(*)
+					--commandwindow(*)
+					--helpwindow(*)
+					--noticewindow(*)
+
+The classes marked (*) are kernel templates for `real' classes. They should
+be sub-classed to form the actual OpenLook and HyperNeWS classes. Note that
+not all the above classes are currently defined and/or explained.
+
+object
+	Functionality common to all objects. Mainly variable management.
+
+drawable 	(object)
+	Defines the functionality associated with drawable objects such as
+	width, height, mapping, graphics state etc. Also gives names to
+	objects.
+
+component	(object drawable)
+	Base component class, defines interaction between components and
+	the container in which they live.
+
+error		(object drawable component)
+	A template component which is used when a plug-in class of a
+	component is not found.
+
+container	(object drawable)
+	Define the containment of objects.
+
+editor		(object drawable container)
+	Allow the interactive editing of its members.
+	
+group		(object drawable container editor)
+	A component container which can act as a component itself. Will be
+	used to define layout policies.
+
+layout		(object drawable container editor)
+	A component container which acts as the top level container in
+	a window.
+
+frame		(object drawable container)
+	A component container with an opague canvas acting as a window-frame.
+	Does all the event handling.
+
+icon		(object drawable container frame)
+	A simple window without layouts. Can only be used as a child of a
+	basewindow.
+
+window		(object drawable container frame)
+	A window which can have several layouts.
+
+basewindow		(object drawable container frame window)
+	An iconizable window.
+	
+
+
+**************************************************************
+* class object
+**************************************************************
+
+Object states
+-------------
+An object can be in one of two states.
+1) ROOTED. The object (and all its ancestors) are installed in the container
+   hierarchy. The ParentDictArray of the object is setup so that it contains
+   all the instance dictionaries of its ancestors.
+2) not ROOTED. The object has no root. It is NOT installed in the container
+   hierarchy. An objects ParentDictArray now only contains its shared class and
+   its base class. An object which is not rooted only contains its
+   persistent variables.
+
+An object is not rooted when it is in transition, that is when it is
+on the clipboard (copied), on disk etc.
+
+Object methods
+--------------
+object:	/self			% -- object
+	Returns the object it self.
+
+object:	/#parent		% -- object|null
+	Returns the object's parent or null if the object has no parent.
+
+object:	/parents		% -- array-of-objects
+	Returns the array of parents from the ParentDictArray.
+
+object:	/classes		% -- array-of-classes
+	Returns the array of classes. Always 2 classes long (base, shared).
+
+object:	/rooted			% -- boolean
+	Returns true if an object is rooted.
+
+object: /reparent		% array-of-parents --
+	Set the parent scope of an object
+
+Variables
+---------
+There are three types of variables:
+1)	Class. Defined in the class using 'def'.
+2)	Instance. Promoted variables.
+3)	Scoped. Must be promoted in at least on of the objects' parents.
+
+object:	/promote		% name value --
+	Promote a class or scoped variable to an instance variable.
+
+object:	/unpromote		% name --
+	Un promote an instance variable to a scoped or class variable.
+
+object: /promoted		% name -- boolean
+	Check if a variable is promoted to an instance variable.
+
+object: /softpromote		% name value -- 
+	Will promote a variable to an instance variable only if needed.
+
+object: /scoped			% name -- boolean
+	Check if a variable is a scoped variable.
+
+object: /persistent		% -- list-of-names
+	Return the list of persistent variables.
+
+destruction
+-----------
+
+object: /destroy		% --
+	De-allocate data and instance cleanout. Never needs
+	to be called explicitly.
+
+**************************************************************
+* class drawable
+**************************************************************
+
+initialization
+--------------
+
+drawable: /oninit		% --
+	Intialize object after it has been installed in the object hierarchy.
+	calls OnInit
+
+drawable: /OnInit		% --
+	Intialize object after it has been installed in the object hierarchy.
+
+names
+-----
+
+drawable: /rename		% name --
+	Assign a new name to an object. Note that no checking is done
+	to see wether the name is valid.
+
+drawable: /namestr		% -- str
+	Return a string representation of the object.
+
+visiblility
+-----------
+
+The scoped variable /visible has a default value true. An object
+can be visible or not. If it is not visible then there must be at least
+one parent (or self) which has promoted /visible to false.
+A container promoting /visible to false causes all members to be not visible.
+
+drawable: /visible		% -- boolean
+	true if an object is visible.
+
+drawable: /mappped		% -- boolean
+	True if an object is mapped. This does not mean that it must be visible.
+
+drawable: /map			% --
+	map an object, causes /damage to be called if needed
+
+drawable: /unmap		% --
+	unmap an object, causes /damage to be called if needed
+
+
+OnOpen/OnClose
+--------------
+
+drawable: /onopen		% --
+	called when an object has become visible. calls OnOpen
+	calls /gstart to establish the graphics state.
+
+drawable: /OnOpen		% --
+	called when an object has become visible.
+
+drawable: /onclose		% --
+	called when an object is about to become invisible. calls OnClose
+	calls /gstop to free the graphics state.
+
+drawable: /OnClose
+	called when an object is about to become invisible. 
+
+Graphics state
+--------------
+
+Every object has a graphics state which is set by /ginit. However since
+graphics states are complex objects. It is desirable to manage them efficiently.
+The system therefore support the dynamic allocation of graphics states.
+
+drawable: /gstart		% --
+	Allocate the graphics state if needed. Called when the object
+	becomes visible at the very first time.
+
+drawable: /gstop		% --
+	Deallocate the graphics state (if any). Called when the object
+	is about to become invisible.
+
+drawable: /greset	% --
+	Invalidate the graphics state (if any). Called when any
+	component of the graphics state is changed.
+
+drawable: /gset		% --
+	Compute the graphics state from the parent graphics state.
+	Is called with the object's parent graphics state set.
+
+drawable: /ginit		% --
+	Initialize (set and create if need) the graphics state.
+
+drawable: /gexec		% proc --
+	Execute proc in the objects' graphics state. The current graphics
+	is saved. proc is not called if the object is invisible.
+
+drawable: /gfix			% proc --
+	Similar to gexec but called when damage to the parent window has occured.
+
+Graphics parameters
+-------------------
+
+drawable: /mx		% -- matrix
+	The coordinate matrix of the object. The matrix is concatenated
+	with the matrices of all parents. Element 4 and 5 are equal to
+	the x and y location of the object.
+
+drawable: /x		% -- x
+	The x location of the object (in the object's parent coordinate system).
+
+drawable: /y		% -- y
+	The y location of the object (in the object's parent coordinate system).
+
+drawable: /location	% -- x y
+	The location of the object (in the object's parent coordinate system).
+
+drawable: /w		% -- width
+	The width of the object (in the object's coordinate system).
+
+drawable: /h		% -- height
+	The height of the object (in the object's coordinate system).
+
+drawable: /size		% -- width height
+	The size of the object (in the object's coordinate system).
+
+drawable: /bounds	% x y width height
+	Returns the bounding rectangle of the object in the parents coordinate
+	system.
+
+drawable: /preferredsize	% -- width height
+	The preferred size of the object (in the object's coordinate system).
+
+Painting
+--------
+
+drawable: /path		% --
+	Adds the path of the object to the currentpath. The caller must set
+	the graphics state.
+
+drawable: /paint		% --
+	Calls /Paint using /gexec to draw the object.
+
+drawable: /fix		% --
+	Calls /Paint using /gexec to draw the object.
+
+drawable: /Paint		% --
+	Called using /gexec or /gfix to draw the object.
+
+drawable: /damage		% --
+	Causes the area occupied by the object 
+	to be redrawn at some later point in time.
+
+
+Changing location/size
+----------------------
+
+drawable: /move			% x y --
+	Move the object to location x,y in its parent's coordinate system.
+	Updates are issued where needed.
+
+drawble: /reshape		% x y w h --
+	Change the position and size of an object. Updates are issued
+	where needed.
+
+
+**************************************************************
+* class container
+**************************************************************
+
+A container is an object with the abillity to contain other
+objects. Most messages (as mentioned above) are passed on to
+the members. For example /paint calls /Paint once just before
+a /paint messages is send to all members.
+More methods will be added later.
+
+container: /addmember		% object --
+	Add a member to the container. It will be the top most object.
+	
+container: /newmember		% class-name -- object
+	Create an instance of the indicated class and add it to the
+	container.
+
+

@@ -1,0 +1,342 @@
+\documentstyle[12pt,times,named,headerfooter,a4]{article}
+\parskip 0.3em
+\parindent 0pt
+\input{picdef}
+\pagefooter{\scriptsize\sf Cooperative expert systems\ldots}
+           {\scriptsize\sf Tim Niblett}
+{\small\sf Page \thepage}
+\begin{document}
+\bibliographystyle{plain}
+{\LARGE\bf  Modelling Uncertainty: Knowledge Acquisition}
+
+\vspace{1in}
+
+{\Large\bf Cooperative expert systems in risk assessment}
+
+\vspace{0.3in}
+
+{\Large\bf Tim Niblett}
+
+\vspace{0.3in}
+
+{\large\bf 8th April 1992\hfill 60 minute presentation, 15 minute
+discussion}
+
+\vspace{0.3in}
+
+The standard model of an expert system is a heuristic model of
+expertise, generally implemented by a rule-based system.  This
+approach has limitations when used to evaluate risk. One limitation is
+that the rule based paradigm is ill suited to the evaluation of
+probabilities. It will be argued that more fundamental defects in the
+standard model need to be addressed before automatic aids to risk
+analysis can play a central role in decision support under
+uncertainty.
+
+Many of these limitations are addressed by viewing an expert system as
+an expert {\em colleague\/}.  One way in which this can be achieved by
+the use of argumentation, in an Eristic system, is described.
+
+The notes are intended to supplement the lecture material, and should
+be read together with the supplied slides.  They are not intended to
+be self standing.
+
+\newpage
+\section{The standard model}
+
+The standard model of heuristic classification comes from mainline AI.
+It was first exemplified in the Mycin system.  A good description of the
+model is given by Clancey \shortcite{clancey:hc}.
+
+The technology used in expert systems ins interesting, and the early
+perceived achievements led to a rapid growth in commissioned expert
+systems during the 1980s.  However, surveys show high failure rates
+from this period.  Johnson's \shortcite{johnsonsurvey} survey of over
+180 commercially-targeted systems reveals that less than 20 achieved
+commercial success, and a later survey in 1987 showed that the failure
+rate remained high \cite{ESinUK}.  Early claims of the general
+applicability of expert systems came under strong criticism (eg.
+\cite{witherES}).
+
+
+\newpage
+\section{Limits of the standard model}
+
+
+Experience has led to a a greater understanding of the scope and
+applicability of expert systems.  Buchanan
+\shortcite{buchanan:guidelines} states that the criteria for a good
+choice of application domain are that:
+\begin{enumerate}
+\item it should be bounded,
+\item there should be general agreement about the required
+  knowledge,
+\item and the problem should be relatively easy to solve.
+\end{enumerate}
+Studies of successful systems draw similar conclusions about
+appropriate domain characteristics
+\cite{successfulES,ESinUK,johnsonsurvey}, and criteria such as these
+have become established guidelines for selecting application domains
+(eg. \cite{ESperils}).
+
+Several mechanisms have been used to increase the range of problems to
+which expert systems can be applied.  They include:
+\begin{itemize}
+\item{} Improved representation languages.
+\item{} Better integration with the user's computing environment.
+\item{} The use of causal and qualitative models of the domain.
+\end{itemize}
+
+These mechanisms have improved the applicability of the technology,
+and indeed are moving in to the computing mainstream. There are still
+some fundamental problems:
+\begin{itemize}
+\item{} Brittleness.
+\item{} Difficulty in updating knowledge.
+\item{} A focus on individual or consensus knowledge.
+\end{itemize}
+
+\newpage
+\section{The expert system as colleague}
+
+We shift focus from the expert system in charge of a session with the
+user and responsible for the final conclusions, to the system
+co-operating with the user-as-expert in problem solving, with the user
+being ultimately responsible for the final conclusion.
+
+If we wish the system to construct a solution through a co-operative
+dialogue with the user, we must determine the context within which
+this dialogue can take place.  The {\em focus} of a dialogue is a {\em
+case}, which is a particular problem-solving episode.  The {\em
+structure} of a dialogue is an {\em argument} in support of a set of
+conclusions about the case being studied.  The {\em roles} of the
+system, differ from that of the expert and reflect the strengths of
+computers -- calculation, memory and display.  The system has the
+following functions.
+\begin{itemize}
+\item To construct and maintain arguments.
+\item To be responsible for determining where, how, and why an
+  expert disagrees with its arguments and for acquiring the necessary
+  knowledge to fix the disagreement;
+\item To compare and contrast the current argument, or particular
+  portions of the argument, with other arguments produced at different
+  times by other users. This allows the system to monitor the
+  consistency of arguments over time, and as knowledge evolves.
+\item To provide models, in term of rules for constructing argument,
+  of individual users.  This allows one user to simulate the decisions
+  that would be made by another user on a case and allows an expert's
+  knowledge to be captured.
+\item To maintain a comprehensive record of all arguments created by
+  users.
+\end{itemize}
+In the abstract the core of the system can be considered as a
+straightforward extension to the standard expert system architecture.
+Execution of the system's rulebase, as well as performing the normal
+functions constructs an argument, which can be thought of as a trace
+of the firing of rules as the system executes.  This structure is then
+used to provide the functions described above. 
+
+\newpage
+\section{The advantages}
+
+It is worth looking at the limitations of the standard model in light
+of the shift in focus to cooperative problem solving.
+\begin{description}
+\item [Bounded domain] A domain is bounded if it is possible to
+  specify all the knowledge that will be necessary to solve a class of
+  problems.  If the system is not in possession of some relevant piece
+  of knowledge, its arguments will be judged faulty by other experts
+  and adjusted accordingly.  The integration of the expert system into
+  a social context where its conclusions and working are subject to
+  review and correction is, in our opinion, the only feasible manner
+  in which robust behaviour in the face of incomplete knowledge can
+  occur within the limitations of existing expert system technology.
+\item [Agreement between experts] If experts cannot agree the best
+  that a conventional system can do is to model the knowledge of a
+  single expert.  Our model allows the system to both hold multiple
+  knowledge bases, reflecting the beliefs of different experts but,
+  more importantly, it allows the system to compare and contrast
+  different knowledge bases as applied to the case in hand.
+\item [Easily solved problems] The requirement that domain problems
+  can be solved easily is a reflection of the heuristic basis of most
+  expert systems.  Once the expert is introduced into the loop the
+  requirement can be relaxed, as deeper knowledge can be supplied by
+  the human expert, with the expert system focusing on issues of
+  consistency.
+\item[Knowledge updating] The crucial point is that each case is
+  solved cooperatively between the user-as-expert and the system. The
+  domain independent functions for comparing and evaluating arguments
+  means that case-based knowledge is continually being acquired.
+\end{description}
+
+\newpage
+\section{A model for arguments}
+
+The model of arguments we used is based on the work of Toulmin
+\shortcite{toulmin-text}.
+
+Some key terms are:
+\begin{description}
+\item [Argumentation] is used to refer to the whole activity of making
+  claims, challenging them, backing them up by producing reasons,
+  criticising those reasons, rebutting those criticisms, and so on.
+\item [Reasoning] is used, more narrowly, for the central activity
+  of presenting the reasons in support of a claim, so as to show how
+  those reasons succeed in giving strength to the claim.
+\item [An argument] in the sense of a train of reasoning, is the
+  sequence of interlinked claims and reasons that, between them,
+  establish the content and force of the position from which a
+  particular speaker is arguing.
+\item [Rationality] is shown by participants in an argument by the
+  manner in which they handle and respond to the offering of reasons
+  for or against claims.
+\end{description}
+This model of arguments is semantic in that the soundness or otherwise
+of an argument cannot be determined solely by its semantics, as can
+the proofs of formal logic.
+
+The components of arguments are then:
+\begin{description}
+\item [Claim] The conclusion reached.
+\item [Grounds] The facts specific to a case.  The grounds are the
+  foundation of an argument, and the claim cannot be stronger than the
+  grounds on which it is based.
+\item [Warrant] A statement of a general relationship between the
+  grounds and the claim.  Warrants are the inference rules used in
+  most expert systems.
+\item [Backing] The knowledge which supports the warrant.  In the AI
+  literature the backing is usually (eg
+  \cite{endorsements,judgements}) referred to as the justification of
+  the warrant.
+\item [Rebuttal] Exceptions for which the claim is invalid.  The
+  rebuttal can attack any part of an argument.
+\item [Qualifier] A degree of confidence in the claim.  Toulmin
+  considers the qualifier to be modal, and to apply to the entire
+  argument.  Qualification can be appropriate because of uncertainty
+  about the grounds, because of a weak warrant, or because the general
+  warrant is of limited applicability in the specific circumstances to
+  which it is being applied.
+\end{description}
+
+\newpage
+\section{An Eristic algorithm}
+
+We shall look at the nature of backings, which are of critical
+importance to the usefulness of the model, and at the detailed
+algorithm used by Optimist.
+
+\begin{description}
+\item[Statistical] Sometimes warrants are backed by statistical
+  evidence of their validity. Given a set of examples, warrants could be
+  automatically generated from the data, backed as being from
+  statistical evidence in that data set. This is in fact the task that
+  inductive rule learning systems perform.
+\item[Precedent] Warrants can obtain some support even from a single
+  example of their use, especially when that example is recognised as
+  representative in some way of a class of examples.
+  
+  Many warrants could be generated from a precedent example, and
+  thus extra domain knowledge is needed to identify those where the
+  example offers more support than simply statistics over a sample
+  size of one.  Some work in `explanation-based generalisation' in
+  machine learning can be regarded as performing this task
+  \cite{mitchell:ebg}.
+  
+  Alternatively, {\it given} an existing warrant, the location of
+  precedents can play an important role in increasing support for it
+  (eg.  in law, where precedents strongly determine the interpretation
+  of terminology).
+  
+\item[Authority] Evidence that a backing supports a warrant can
+  simply be that a source of authority (eg. an expert) has stated that
+  this is the case.
+\item[Domain Knowledge] Support for a warrant is often given by
+  providing more knowledge, explaining why it should be believed. For
+  example, the warrant `geological faults often leak oil' might be
+  backed by a justification in terms of some established geophysical
+  theory.
+
+Domain knowledge backings are important, as evidenced by their regular
+use in human argumentation. Warrants expressing summaries of more
+complex reasoning are often used for conciseness, the complex
+reasoning (the backing) only later being presented should the warrant
+be challenged.
+
+This type of backing is also difficult to handle formally, because in
+many domains it is impossible to bound and/or represent all the
+potential backings that might be used. Because of this we represent
+this knowledge as {\em uninterpreted strings of text\/}, permitting
+arbitrary backings to be expressed but prohibiting formal analysis of
+the strength or soundness of their support for warrants. Although the
+semantics of these backings are inaccessible, they can still be
+manipulated as we know their {\em roles} in arguments.
+\end{description}
+
+
+The flow of control in Optimist is shown in Figure~\ref{fig:control}
+\begin{figure}[tbp]
+  \hndrawscale{0.6}{flowchart.draw}
+  \caption{The flow of control in Optimist}
+  \label{fig:control}
+\end{figure}
+
+\newpage
+\section{Inter-argument functions}
+
+
+The storage and recall of precedents is a form of case-based reasoning.
+Our model supports this activity in several ways:
+\begin{enumerate}
+\item A case contains not only a problem description (the grounds)
+  but also a representation of reasoning {\it about} that description
+  (the argument). The inclusion of the argument in a case constitutes
+  an explicit representation of the relationships between grounds and
+  claims. This is significant: \index{case representation} it allows
+  us to distinguish between relevant and incidental features relating
+  to a decision, and hence to know which case features to search for
+  when looking for precedents. We are thus using knowledge-based
+  rather than statistical techniques to identify feature relevance in
+  precedents.
+\item Warrants provide a natural way of expressing the components in
+  a chain of reasoning and how they combine to conclude a claim.
+  Because our model constrains all arguments to be constructed from
+  the same set of skeleton warrants, we can directly identify and
+  compare equivalent components of reasoning in the current and
+  precedent cases. This is very important; if the user challenges a
+  warrant in the current case, we are able to identify its equivalent
+  in precedents by locating the same skeleton warrant within it.  This
+  would not be possible if our argumentation model did not impose this
+  common skeleton warrant set constraint.
+\item The backings for warrants play a key role in case-based
+  justification.  Having retrieved a precedent, it is the backing
+  which provides the justification about {\it why} the precedent
+  decision was made. An important role of the argument structure is
+  thus to organise backings.
+\end{enumerate}
+
+\section{Summary}
+
+A model of argumentation is the central plank of our approach. This
+allows us to model the the eristic process between cooperating
+experts. This approach is orthogonal to other developments in expert
+systems, such as ``deep'' knowledge based systems, integration with
+databases, or improved human computer interaction.
+
+In complex domains such as oil prospect appraisal there is reason to
+believe that when assessing risk the process of establishing the frame
+of discernment, and the classes of events that may or may not have
+occurred is more important than the process of applying a defined
+probabilistic model. It is certainly logically prior.  It would be of
+great interest to determine whether the model we have developed could
+fruitfully be integrated with a more formal model of probablistic
+processes, as represented for example, by Bayesian nets.
+
+The way in which we store and reason with arguments is a contribution
+to the theory and practice of case based reasoning.  An important
+consequence of the treatment of arguments as cases is that the process
+of knowledge acquisition is integral to the use of the system, and can
+be done by domain experts without the intervention on a routine basis
+by a knowledge engineer.
+
+\bibliography{logrefs,ref,bib}
+\end{document}

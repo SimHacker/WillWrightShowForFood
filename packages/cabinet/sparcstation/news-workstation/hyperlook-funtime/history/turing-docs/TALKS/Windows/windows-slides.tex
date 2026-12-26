@@ -1,0 +1,164 @@
+\begin{slide}{}
+\begin{center}
+{\Large\bf Open Windowing}
+\end{center}
+\vspace{2in}
+\begin{center}
+Tim Niblett \\
+The Turing Institute
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Window system Architecture}
+
+A window system has the following architectural levels.
+\begin{enumerate}
+\item
+Application
+\item
+User Interface toolkit
+\item
+Window manager
+\item
+Base window system
+\item
+Graphics library
+\item
+Hardware
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The user interface toolkit}
+
+These commonly supply:
+\begin{itemize}
+\item
+Core definitions of {\em widgets}, such as buttons and sliders,
+including input routing to the appropriate widget on receipt of events.
+\item
+A library of pre-defined widgets, which can be attached to the core.
+\item
+User interface prototyping tools, which ease the process of attaching
+widgets to the core.
+\item
+A selection service which can be used directly or by programming.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The window manager}
+
+Allows the user to:
+\begin{itemize}
+\item
+Create, destroy, position and size windows
+\item
+Adjust the depth order of windows
+\item
+Change window states
+\item
+Set the {\em input focus}
+\end{itemize}
+Window managers also implement a window layout policy.
+Systems such as SunView or HyperNeWS implement the window
+manager inside the toolkit.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The base window system}
+
+The base window system has the following tasks.
+\begin{itemize}
+\item
+To provide the upper levels of the window system
+with abstractions of the physical resources.
+\item
+To assign real physical resources to the abstract
+objects.
+\end{itemize}
+The window system is an operating system with multiprocessing and
+virtual memory.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Base windows: 2}
+
+\begin{itemize}
+\item
+A logical to physical mapping from windows to screen must be provided.
+\item
+Damage must be handled by: maintaining off-screen buffers,
+maintaining a display list, or signalling clients that damage has occurred.
+\item
+Colormaps must be handled.
+\item
+Events must be handled by: serializing, formatting, time-stamping, 
+labelling with state and
+distributing.
+\item
+Handing input focus.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Graphics library}
+
+The graphics library provides an imaging model, determined by:
+\begin{itemize}
+\item
+The coordinate system it uses
+\item
+The drawing operations it provides
+\item
+Its font capabilities
+\end{itemize}
+Smalltalk popularised the {\em bitblt} (or {\em RasterOp})
+drawing operations.
+Fonts are the most exciting area at the moment.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Address and Multiprocessing structure}
+
+\begin{itemize}
+\item
+Single address space, single process.
+\item
+Single address space, multiple processes.
+\item
+Multiple address space, multiple processes.
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Review of historical systems}
+
+\begin{description}
+\item [Smalltalk (early 70s)] THe original window system.  RasterOp based,
+with single address space and single process.
+
+\item [Mesa (1977)]  Single address, multiple processes.  Introduces
+problems with {\em synchronisation} and {\em protection}, solved
+at the language level.
+
+\item [SunWindows (1983)] Multiple address spaces and multiple processes.
+Window database and synchronization in the kernel.  This made
+locking for synchronisation expensive.  Graphics libraries were
+duplicated in each application.
+
+\item [Andrew (1983)] Networked, device independent and high-level.
+Single thread of control and batching of user requests.
+
+\item [Macintosh (1984)] Single address, single process, with a 
+powerful graphics model (QuickDraw).
+
+\item [X10 (1985)] Very similar to Andrew, except window management
+done in a separate process.  Led to a device independent version X11
+in 1987.
+\end{description}
+\end{slide}
+

@@ -1,0 +1,45 @@
+**ATTRIBUTE AND EXAMPLE FILE**
+a: yes no;
+b: yes no;
+c: yes no;
+d: yes no;
+class: ele not_ele;
+
+@
+
+yes yes yes yes ele;
+yes yes yes no  ele;
+yes yes no  yes ele;
+yes yes no  no ele;
+
+yes yes yes yes ele;
+yes no yes yes ele;
+no yes  yes yes ele;
+no no  yes yes ele;
+
+% A C
+no yes no yes not_ele;
+no no no no not_ele;
+no no no yes not_ele;
+no yes no no not_ele;
+
+% A D
+no yes yes no not_ele;
+no yes no no not_ele;
+no no yes  no not_ele;
+no no no no not_ele;
+
+% B C
+no no no no not_ele;
+yes no no no not_ele;
+no no no yes not_ele;
+yes no no yes not_ele;
+
+% B D
+no no yes no not_ele;
+yes no no no not_ele;
+yes no yes no not_ele;
+no no no no not_ele;
+
+@
+

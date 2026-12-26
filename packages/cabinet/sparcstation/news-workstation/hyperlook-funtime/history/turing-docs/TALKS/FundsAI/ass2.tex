@@ -1,0 +1,37 @@
+\documentstyle[palatino,12pt]{article}
+\begin{document}
+\section*{Assignment 2}
+ 
+The ID3 algorithm,
+as described in your lecture notes assumes the following
+conditions on its examples
+\begin{itemize}
+\item
+There are no contradictory examples presented.
+Two examples are contradictory if they have the same attribute values
+for each attribute but different class values.
+  \begin{itemize}
+  \item
+  What will the algorithm (as described) do in this case?
+  \item
+  How would you suggest altering it?
+  What classification would you give to these contradictory examples?
+  \end{itemize}
+\item
+
+The algorithm does not deal with real-valued attributes.
+Can you think of an extention that uses the same entropy measure
+and produces a binary split at nodes where a real-valued attribute
+is tested?
+
+\item
+If data is not reliable (viz the first question) ID3 tends to produce
+very large trees which provide rather poor predictive accuracy.
+In statistical terms it has overfitted the data.
+Can you suggest mechanisms by which this tendency can be overcome?
+Try to justify any decisions you make.
+\end{itemize}
+
+% end
+
+\end{document}

@@ -1,0 +1,180 @@
+\documentstyle[11pt,a41]{article}
+\begin{document}
+\title{Design considerations for GoodNeWS}
+\author{Tim Niblett}
+\date{\today}
+\maketitle
+
+\begin{minipage}{3.5in}
+This document is a rather stream of consciousness summary of
+discussions I've had with Claude and Arthur about the development of
+GoodNeWS\footnote{
+Provisional name of the new windowing system under NeWS}.
+It is intended to provide the basis for more detailed specification.
+Please read and give me comments
+\end{minipage}
+\special{newsfile='/usr/src/GoodNeWS1.2/draw/garfield.draw', vscale=0.34,hscale=0.34,voffset=-46,hoffset=16}
+
+\subsection*{Functions of GoodNeWS}
+
+GoodNeWS should provide the following features.
+\begin{itemize}
+\item
+A good everyday window system such as the standard X-window or SunView
+interfaces.
+\item
+Tools for constructing user interfaces.
+\end{itemize}
+The good everyday system must provide basics like terminal emulators,
+screen management functions together with
+document production and programming interfaces.
+The ``obvious'' (to all but Claude and Arthur) programming environment
+is Gnu Emacs with an interface to GoodNeWS.
+
+The user interface construction tools are the most interesting part of
+the design.
+Our starting point is the HyperCard system on the Macintosh which is the
+most sophisticated interface design tool in widespread use.
+One of our motivations is to clean some of the flaws in the HyperCard 
+design.
+The current design conception for GoodNeWS
+is a multi-layered system as follows
+\begin{itemize}
+\item
+Postscript - the ''system programming'' language.
+\item
+GoodTalk(??) - The usual programming interface to the system. This will
+be a language with a large number of primitives of several kinds.
+\item
+Primitive object types (windows, events, squares, icons, images ....)
+\item
+Primitive language commands (set attribute, create, examine.
+\item
+Control flow -- if/then/else, while, subprogram, object-based event
+commands, interface to other processes etc.
+\end{itemize}
+A good initial base of primitive commands and control flow is
+HyperTalk -- together with Claude's analysis of flaws and omissions.
+
+We expect that the primitives will be coded in Postscript. 
+Claude feels strongly, and I am inclined to agree,
+that the user language should have a simpler syntax than PostScript.
+This language should be designed top down and having regard to the
+functional requirements noted below.
+One possible method of compilation for this language is a simple
+(macro) processor to perfom the necessray syntactic transformations
+with primitives, as we said, being coded in PostScript itself.
+
+The more detailed functional specification is approached 
+by sketching some of the applications the system should be able to deal
+with.
+First,
+we note in broad vein that we must be careful to delimit the 
+capabilities of the system. It should note be a general purpose
+programming language like Postscript.
+Maximum use should be taken of available tools such as Emacs
+and Prolog which are widely used and which perform their functions
+well.
+
+\subsection*{More detailed capabilities}
+
+Here are some examples of what it should be able to do.
+
+To have the functionality of Hypercard
+we would need primitives which include arrays
+or linked structures like lists and trees.
+Also a way of loading
+definitions in from disk (ie as resources) to avoid wasting space
+would be required.
+It is guite easy to imagine that large interface definitions for
+Hypercard-like systems could occupy megabytes.
+
+Another feature needed for Hypercard is a
+drawing/Paint tool. This tool should be able to manipulate in a 
+uniform way the graphical representation of all the objects in the
+system.  It should be possible to edit it-maps (Paint) or drawings
+in the same space. For overlaid paint/draw images overlay primitives
+in various static/dynamic (ie venetian blind) forms must be defined.
+Everything should be able to be
+not-displayed (transparent) of course.
+
+One of the primitives will be text fields of various shapes.
+Basic edit/read/write operations must be implemented (as for
+everything). Reading from the user is one way of asking
+questions so parse facilites must be available on input streams.
+Yacc, though attractive is not programmable enough,
+so one interesting sub-project is to devise a more
+sympathetic parser interface (which could be ``Hypercarded'').
+Edit operations should include some primitive formatting.
+Another interesting sub-project is to develop the tools for
+a proper pagesetting toolkit (what about TeX?).
+
+Event handling and its description is a critical matter.
+We should distinguish events and messages (ie methods)
+which can be thought of more as attributes (some executable).
+I'm not clear what attributes other than display related there
+will be.
+
+An object must specify how it responds to events.
+The default behaviour is to pass events up the line to parents.
+(the top object is antisocial and core dumps in this case
+as it doesnt have a parent).
+Specification of matches should be in a table-based manner
+a bit like a deterministic Prolog.
+This will make it easier to program the event handling.
+Among the actions an object can take is to send somenoe
+else an event (ie other than the parent/child).
+
+Events come in from the ``top'' of the system.
+Each object looks at incoming messages and distributes them
+according to to program.
+It may be desirable to restrict the users ability to modify
+some types of event handling (ie damage events) in case
+the system gets irretrievably screwed up.
+
+Many applications developed for Paneltools
+need to examine externally the state of the interface at
+any time.
+There should be facilities that allow both snapshots of the system
+and recordings of the system behaviour.
+These recordings should be programmable at various levels of
+abstraction.
+The simplest implementatation I can think of makes use
+of objects that can modify themselves as well as examine themselves.
+So if I want to get all objects if a certain class a message to
+send their actions to a ``mailbox''.
+Mailboxes, as well as storing historical data could be used to
+collect information statically about the system,
+acting as a sort of distributed database.
+It's not clear how complex  the mailbox needs to be in terms
+of operations (eg full relational database).
+
+\subsection*{Contentious points}
+
+The best way to proceed is to design the high-level language,
+making sure it has sufficient flexibility and is extendable by
+new primitives.
+The language should have a simple functional, infix syntax
+It should be mappable to Postscript and can share basic variable
+types.
+Suggestions for primitives from Hypercard and Smalltalk.
+Implementation should be bottom up in Postscript.
+
+A nice consistent set of Mac-like defaults should form the
+standard system.
+Users will be able to customise of course.
+
+People should comment on and help to make these ideas precise
+within the next two weeks. {\sc it will then be too late to get the features
+you want.}
+
+Arthur would like to get an $\alpha$-release out by the end of
+December.
+This means we'd like the basic design finalised by
+Mid-November.
+In the mean-time Arthur has $\alpha$-released the \TeX system.
+Please ask for it and use it.
+My feeling is that this should be distributed at nominal cost (\pounds 75)
+as a
+sweetener for GoodNeWS.
+\end{document}

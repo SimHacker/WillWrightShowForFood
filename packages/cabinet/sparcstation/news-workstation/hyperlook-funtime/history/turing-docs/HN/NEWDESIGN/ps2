@@ -1,0 +1,57 @@
+From arthur%turing.ac.uk@lurch Fri Feb 15 15:55:29 1991
+Received: from lurch.UUCP by turing.ac.uk; Fri, 15 Feb 91 15:55:22 GMT
+From: Arthur van Hoff <arthur@uk.ac.turing>
+Message-Id: <19329.9102151651@lurch.turing.ac.uk>
+Subject: More parent scope
+To: tim@uk.ac.turing (Tim Niblett)
+Date: Fri, 15 Feb 91 16:51:55 BST
+X-Mailer: ELM [version 2.2 PL0]
+Status: OR
+
+Hi Tim,
+
+I had forgotten to add one subsection to the section on parent scope
+which I mailed to you before. Here it is, just append it the the end..
+
+------------------
+
+\subsection{Hints towards a server based implementation of parent scope}
+
+Most of the memory requirements of parent scoping
+can be eliminated if the \NEWS{} server would
+support an alternative to the \verb$ParentDictArray$ implementation
+of the classing mechanism.
+
+In an alternative server based implementation every sendable instance
+would consist of a
+magic-dictionary containing 2 keys: \verb$Class$ and \verb$Parent$.
+The \verb$Class$ key refers to a linked list of classes, reminisant of the
+\TNT{} interpretation of the \verb$ParentDictArray$. The \verb$Parent$ key
+refers to a linked list of parents. 
+
+The \verb$send$ operator (when applied to such a magic instance) can
+create the object's context by following the two linked lists as follows:
+
+\begin{verbatim}
+/recursive-begin {   % magic-instance --
+       dup null eq {pop} {
+              dup /Parent get recursive-begin begin
+       } ifelse
+} def
+/magic-context-begin {  % magic-instance --
+       dup /Parent get recursive-begin
+       dup /Class get recursive-begin
+       begin
+} def
+\end{verbatim}
+This could be implemented efficiently in the server. Also it would not
+interfere with the current implementation of instances using the
+\verb$ParentDictArray$. 
+An initial server based implementation can easilly support both methods.
+If parent scoping is not required the \verb$Parent$ key can be made \verb$null$.
+
+The manipulation of instances, such as giving them a new parent or class,
+would be greatly simplified. The implementation would require only a
+fixed amount of memory per instance (probably about 8 bytes for 2 pointers).
+
+

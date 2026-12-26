@@ -1,0 +1,30 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+
+.LP
+.DS C
+\fBForm of training examples for ID3 :\fR
+.DE
+
+.LP
+Examples are specified using a list of attribute values of certain
+pre-chosen attributes. In addition, for training examples, the class
+of the example is given. For example, a data set might look :
+
+.TS
+center box tab(/);
+c s s | c
+c c c | c.
+Attributes/Class
+Has fur/Age/Size/
+furry/old/large/lion
+not furry/young/large/not lion
+furry/young/medium/lion
+furry/old/small/not lion
+furry/young/small/not lion
+furry/young/large/lion
+not furry/young/small/not lion
+not furry/old/large/not lion
+.TE

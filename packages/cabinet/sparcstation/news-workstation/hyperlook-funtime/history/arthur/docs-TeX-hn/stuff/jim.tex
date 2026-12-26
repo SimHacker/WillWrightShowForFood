@@ -1,0 +1,172 @@
+\documentstyle[a4]{article}
+
+%\input{jbr}
+\topmargin -2cm
+\newcommand{\hn}{HyperNeWS}
+
+\title{TNT and HyperNeWS1.4}
+\author{Jim Rudolf}
+
+\begin{document}
+
+\maketitle
+
+\begin{tabular}{|l|l|p{6.5cm}|}
+\hline
+\multicolumn{3}{|c|}{\bf Automatic Object Conversions} \\
+\hline\hline
+\multicolumn{1}{|c}{\bf Common Lisp} &
+\multicolumn{1}{|c|}{\bf NeWS} &
+\multicolumn{1}{c|}{\bf Comments} \\ \hline
+{\tt symbol} & {\tt name} & LispScript case conversion occurs in both
+directions.  A few minor idiosyncracies exist, see text. \\ \hline
+{\tt string} & {\tt string} & Characters within strings are properly
+escaped (Lisp {\tt "("} becomes \verb| (\()| in NeWS).  LispScript
+supports a {\tt ps:substring} construct as well. \\ \hline
+{\tt fixnum} & {\tt integer} & \\ \hline
+{\tt rational} & {\tt real} & NeWS will never generate rationals. \\ \hline
+{\tt float} & {\tt real} & \\ \hline
+{\tt vector} & {\tt array} & If the NeWS array is executable, it is sent to
+Lisp as a form instead.  Arrays may contain elements of diverse types, 
+including other arrays. \\ \hline
+{\tt lisp:nil} & {\tt null} & \\ \hline
+{\tt (lisp:list 'ps:true)} & {\tt true} &  \\ \hline
+{\tt (lisp:list 'ps:false)} & {\tt false} & \\ \hline
+{\tt (ps:hextring "str")} & {\tt <str>} & The string should contain only
+valid hexadecimal characters. \\ \hline
+{\tt fontexpression} & {\tt font} & See text. \\ \hline
+{\tt colorexpression} & {\tt color} & See text. \\ \hline
+\end{tabular}
+
+This describes in basic terms how canvases (described in gncanvas.ps)
+work in \hn 1.4.  It will also make suggestions how the file can be
+modified to incorporate the techniques involving TNT used by Arthur
+in \hn 2.0.
+
+\section{gncanvas.ps in HyperNeWS1.4}
+
+Routines and the like will be discussed in the order in which they are
+referenced in normal operation, which means we first talk about the
+high-level interface to canvases.
+
+\subsection{Interface to Canvases}
+\label{sec:hli}
+
+Canvases throughout \hn\ are referenced and managed by only a few
+routines, representing the highest level of abstraction.  Other
+routines (at lower levels) called from this highest level will be
+discussed when we get to that point.
+
+The important canvas routines invoked from outside gncanvas.ps are:
+\begin{description}
+\item [NewCanvas]
+	This takes the parent canvas as an argument and returns the new
+	canvas.  It creates a new NeWS canvas, saves it in CanvasDict,
+	and sets a couple defaults before returning the new canvas.
+\item [MapCanvas]
+	Passed a canvas, this routine will start a canvas event manager
+	(via StartCanvasEventMgr) if the canvas is valid (i.e. it
+	exists in CanvasDict).  It then maps the canvas and exits.
+\item [UnMapCanvas]
+	This simply unmaps the canvas that is passed as an argument.
+\item [DestroyCanvas]
+	Fork a process that unmaps the canvas, kills the event manager
+	(with StopCanvasEventManager), removes the canvas from
+	CanvasDict), and destroys all child canvases.
+\item[CleanUpCanvasDict]
+	Called when HyperNeWS is exited, this will check every canvas
+	in CanvasDict and destroy any that have a state of
+	``dead'' or ``zombie,'' and also have an active event manager.
+\end{description}
+Routines that handle canvas movement and bottom/top placement are
+also accessed by other files, but they are so obvious that they
+aren't interesting.
+
+\subsection{Event Management}
+
+The most interesting thing that happens to canvases when they are created
+or destroyed involves their event managers, which were briefly mentioned
+earlier.
+
+When \hn\ starts, a dictionary called CanvasEventDict is
+created.  Its keys are event names, and its values are routines that will
+be executed when a key is matched.
+If a /Damaged event is received, ExecDamageProc will be called, which
+executes the OnUpdate method for the canvas.  Most other events will
+(eventually) call ExecCanvasProc.  It will attempt to execute a routine
+with the same name as the event that was passed to it.
+
+When a canvas is mapped (using MapCanvas), a new event manager is
+started using StartCanvasEventMgr.  (There is a routine called
+RestartCanvasEventMgr that is never used, which is not a problem because
+StartCanvasEventMgr checks to see if a canvas has an active event
+manager before starting another one.)
+
+StartCanvasEventMgr forks off a process that eventually calls
+MainCanvasEventMgr.  The latter routine expresses interest in
+events that the canvas is interested in, then enters a loop that
+continuously issues 'awaitevent' and calls HandleCanvasEvent once
+an event has arrived.
+
+HandleCanvasEvent checks CanvasEventDict for a key that matches the
+name of the event.  If found, it executes the associated routine.
+If the event name is not found in CanvasEventDict, it will call
+ExecCanvasProc if the event was caused by a normal keystroke.
+If it was a keystroke combined with a meta key, or if it was a
+menu event, DistributeMenuEvent will be called.
+
+\section{Design Strategy for HyperNeWS1.4t}
+
+Here we talk about how to incorporate the concepts used by Arthur
+in \hn 2.0 but mapped onto the existing \hn 1.4 framework.  At press
+time, we had only discussed tracking so this section will also ignore
+menu and keyboard handling for the time-being.
+
+It is agreed that we wish to use TNT canvases to make future upgrades
+easier and to (hopefully) solve some of our X interoperability problems.
+The high-level interface discussed in Section~\ref{sec:hli} need not
+change to accomplish this.  Therefore, we can make millions of changes
+to the code in gncanvas.ps without changing the other files too.
+
+So our goal is to replace NeWS canvases with TNT canvases.  This could
+be done either by using ClassCanvas or defining a subclass that does
+what we want called ClassHNCanvas (for example).
+A preliminary list of the changes that will need to be made includes,
+in no particular order:
+\begin{description}
+\item [Events]
+	Events will obviously be done differently.
+	A primary concern is to work with the tracking routines
+	(TrackStart, TrackStop, etc.) so that tracking works the same
+	in 1.4t as it does in 1.4.
+	I don't see why we cannot use a similar approach as \hn 2.0 with
+	onselect and onadjust, where each of those will map onto
+	StackOnLeft and StackOnMiddle, defined in stack.ps.  If we
+	decide to keep pulldowns much like they are now, then we can also
+	use StackOnRight.  But if we want to use TNT menus (which I
+	doubt) then that will have to be done differently.
+
+	\hn 1.4 has capabilities for UpTransition events, which would
+	cause routines like OnLeftUp, and OnMiddleUp to be executed if
+	they existed.  But interest is never expressed in these UpTransition
+	events, so we could either remove the code or make the necessary
+	changes (i.e. define them as nullprocs) in stack.ps, for example.
+
+	It {\em appears} that buttons are already aware of UpTransition
+	events, because they remain highlighted until the mouse button is
+	released or moved out of the button.  But upon looking at
+	button.ps, a routine called TrackMouse uses GetAnimated to handle
+	the inverting interaction once the OnMouse has been received.
+	No new interests are expressed.
+\item [Clean up]
+	We can get rid of things that were done in 1.4 to support
+	canvases but that are done for us by ClassCanvas in TNT.  We can
+	probably get rid of CanvasDict and its related routines.
+\item [GetAnimated]
+	This must be changed to work with TNT canvases.  It may break
+	some existing code that relies on GetAnimated, but that is a
+	chance we will have to take.
+\end{description}
+
+\end{document}
+

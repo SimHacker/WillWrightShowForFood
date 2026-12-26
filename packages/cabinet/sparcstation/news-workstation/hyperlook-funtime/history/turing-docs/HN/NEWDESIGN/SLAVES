@@ -1,0 +1,25 @@
+
+
+Hi folks,
+
+There are some problems concerning pinned menus, property windows and
+sub windows in general. I think therefore that every object should have
+slaves. A slave is like a member but instead of inheriting the
+graphics context it inheritets only the parent scope. Also:
+
+- When the owner is opened, all its slaves are warned (owner_open).
+- When the owner is closed, all its slaves are warned (owner_close).
+- When the owner is destroyed all its slaves are destroyed.
+- When a slave is destroyed it is removed from its owner.
+- The slaves of an object are not persistent and are therefore not saved.
+
+A slave, can refer to its owner using the scoped variable @owner. This
+all means that you will be able add slaves to any object. The object
+there after orchestrates the mapping/unmapping and the life of the slave.
+Note that a property window (slave) of a button would be 
+unmapped when the button is unmapped (if the user 
+goes to the next layout for example).
+
+Does this make sense?
+
+

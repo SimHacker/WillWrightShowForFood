@@ -1,0 +1,721 @@
+Rafael,
+
+Here is the story on the use of HyperNeWS.
+
+We put people into 4 categories.
+
+(1) Those organisations to whom we have a maintenance commitement
+(2) Those organisations who have bought a copy for non-research use, 
+    and to whom we don't have a maintenance commitment.
+(3) People or organisations who have acquired copies from the net
+    and who have requested the HyperNeWS bulletin (probably users).
+(4) Others.  A lot of copies have gone out!  They're not here.
+
+A lot of Turing people are vacationing or conferencing at the moment,
+including "newsdev" so I've had to scratch around a bit for up-to-date
+info.  What is here is largely accurate and complete.
+
+Let me know what's happening.  Things are moving very fast here.
+
+(1) Maintenance commitment
+    ======================
+
+UK: 
+    Enterprise Oil, London
+    British Aerospace, Space & Communications, Stevenage
+    British Aerospace, Military Aircraft, Warton, Preston
+    UK Atomic Energy Authority, Culham
+    University of Aberdeen, Aberdeen
+    ICI, Winnington
+    BMT, Twickenham, London
+    Cambridge Control, Cambridge
+    British Telecom, Martlesham Heath [several departments]
+    Unilever, Colworth
+    BP/Britoil, Glasgow
+    British Aerospace, Bristol
+    Scottish Power, Glasgow
+    Loughborough University, Loughborough
+
+GERMANY:
+
+    GMD, Sankt Augustin
+    Siemens, Muenchen
+    Nixdorf, Paderborn
+    Draeger, Lubeck
+    Krupp, Essen
+    Philips, Aachen
+
+FRANCE:
+
+    LIA, Chamberg
+    Alcatel, Marcoussis
+    University of Paris-Sud
+    Intellisoft, Orsay
+    INRIA, Rocquencourt
+
+SPAIN:
+
+    Intelligent Decision Systems, Madrid
+
+ITALY:
+
+    ARS, Miland
+    Tecsiel, Pisa
+
+PORTUGAL:
+
+    University of Coimbra, Coimbra
+
+GREECE:
+
+    FORTH-Hellas-Heraklin
+
+BELGIUM:
+   
+    Katholieke University, Leuven
+
+IRELAND:
+
+    Work Research Centre, Dublin
+    University College, Dublin
+
+NETHERLANDS:
+  
+    Dow Benelux, Terheuzen
+
+(2) Other purchasers
+    ================
+
+These have been input by hand I'm afraid.
+
+Axion, Denmark
+Boeing, USA
+Bull, Italia
+CSIRO, Australia
+GMD, Germany
+Krupp, Germany
+Medical Research Council, UK
+Philips, Belgium
+Philips, Germany
+Philips, UK
+SISU, Sweden
+SRI International, US
+TEKNON, Germany
+TNO Defence Research, Netherlands
+Texaco, UK
+US Naval Surface Warfare Centre, US
+University of Wisconsin, USA
+University of Edinburgh, Scotland
+University of Manchester, UK
+YARD, Scotland
+
+(3) Bulletin followers
+    ==================
+
+These are people who haven't paid money, but use HyperNeWS
+and are interested enough to follow developments and make
+comments etc. We don't to my knowledge have any information
+about usage for these people.  There is some overlap iwht
+the previous categories.
+
+##### Exploders
+
+email	hypernews@moose.crd.ge.com
+name	Exploder for General Electic
+admin	Skip Montanaro (montanaro@crdgw1.ge.com)
+
+email	hn-bulletin%darmstadt.gmd.de@ukc
+name	Exploder for GMD
+admin	Dietmar Effenberger (effen%darmstadt.gmd.de@ukc)
+
+email	hypernews-in@memex.co.uk
+name	Exploder at Memex
+
+email	hypernews@math.ufl.edu
+name	Exploder for Dept. of Math, University of Florida
+admin	Randy Fischer (fischer@slothrop.math.ufl.edu)
+
+email	hypernews%mathematik.uni-ulm.de@ukc
+name	Exploder for Universitaet Ulm, Germany
+admin	Andreas Borchert (borchert%mathematic.uni-ulm.de@ukc)
+email	ml-hn-bulletin%lth.se@ukc
+name	Exploder for Lund Institute of Technology
+admin	Dan Oscarsson (Dan.Oscarsson%dna.lth.se@ukc)
+
+#### Sorted list of subscribers
+
+email	suhayya%ai.iit.nrc.ca@ukc
+name	Sue Abu-Hakima
+org	Knowledge Systems Lab, Nat'l Research Council
+addr	Ottawa, Canada
+
+email	anthony%uarthur%uunet.uu.net@ukc
+name	Tony Allen
+org	World Bank
+
+email	ray@nemesis.boeing.com
+name	Ray Allis
+org	Boeing
+
+email	paolo@delphi.uucp
+name	Paolo Alvari
+org	Delphi S.p.A.
+addr	Italy
+
+email	jerk%infolog.se@ukc
+name	Jerker Andersson
+org	Infologics AB
+addr	Sweden
+
+email	andrea%eric.mpr.ca@ukc
+name	Jennitta Andrea
+org	MPR Teltech Ltd
+addr	British Columbia, Canada
+
+email	M.Bergan%lut.ac.uk@ukc
+name	Marius Bergan
+org	Loughborough University of Technology
+addr	Loughborough, England
+
+email	scott@geom.umn.edu
+name	Scott Bertilson
+
+email	beser%swars.dnet%tron%uunet.uu.net@ukc
+name	Eric Beser
+org	Westinghouse Aerospace Software Engineering
+
+email	Amy.Bilson@eng.sun.com
+name	Amy Jo Bilson
+org	Sun Microsystems
+
+email	rxb@sun.com
+name	Rafael Bracho
+org	Sun Microsystems
+addr	Mt. View, CA
+
+email	prophet@sparc.com
+name	Michael Brooks
+org	SPARC International
+addr	Menlo Park, CA
+
+email	gordonc%aifh.ed.ac.uk@ukc
+#email	gordonc%fh.edai.ac.uk@ukc
+#mail	gordonc@fh.edai.ac.uk
+name	Gordon Cameron
+org	Dept of AI, University of Edinburgh
+addr	Edinburgh, Scotland
+
+email	bcarney@east.sun.com
+name	Brian Carney
+org	Sun Microsystems
+addr	Vienna, VA
+
+email	L.Carr@ecs.soton.ac.uk
+name	Les Carr
+org	Department of Electronics & CS, University of Southampton
+addr	Southampton, England
+
+email	jincai@archie.usc.edu
+name	Chang Jincai
+
+email	carm@cs.umd.edu
+name	Rick Chimera
+org	University of Maryland
+
+email	schriste@uceng.uc.edu
+name	Steven Christensen
+
+email	tunde@cs.glasgow.ac.uk
+name	Tunde Cockshott
+org	University of Glasgow
+addr	Glasgow, Scotland
+
+email	brucec@tekcrl.labs.tek.com
+name	Bruce Cohen
+org	Tektronix
+addr	Beaverton, OR
+
+email	dc@cs.qmw.ac.uk
+name	Daniel Cohen
+org	Queen Mary College
+addr	London, England
+
+email	grazyna@vax.ox.ac.uk
+name	Grazyna Cooper
+org	Center for Humanities Computing
+addr	Oxford, England
+
+email	corbet@astro.psu.edu
+name	Robin Corbet
+org	Department of Astronomy & Astrophysics, Penn State
+
+#email	ian@sq.com
+name	Ian Darwin
+org	SoftQuad
+addr	Toronto
+
+email	debra%win.tue.nl@ukc
+name	Paul de Bra
+
+email	GASPARD%HROEUR5.EARN@ukc
+name	Gaspard de Jong
+org	Utrecht University Hospital
+
+email	owen@sun.com
+name	Owen Densmore
+org	Sun Microsystems
+addr	Mt. View, CA
+
+email	desoi@cs.tamu.edu
+name	John DeSoi
+org	Texas A&M
+
+email	Charles.Ditzel@sun.com
+name	Charles Ditzel
+org	Sun Microsystems
+addr	Seattle, WA
+
+email	i_donald@edrc.glasgow.ac.uk
+name	Ian Donaldson
+org	Engineering Design Research Center, University of Glasgow
+addr	Glasgow, Scotland
+
+email	dedwards@uk.oracle.com
+name	Dave Edwards
+org	Oracle
+addr	UK
+
+email	eggert@twinsun.com
+name	Paul Eggert
+
+email	jke@bioch.ox.ac.uk
+name	JK Elder
+org	Department of Biochem, Oxford
+addr	Oxford, England
+
+email	ae2@cunixa.cc.columbia.edu
+name	Amiran Eliashvili
+org	Columbia University
+
+email	j.ellson@att.com
+name	John Ellson
+org	AT&T Network Management Software
+
+#email	richf@mobydick.leis.bellcore.com
+name	Rich Farenci
+org	Bellcore
+
+email	dfickes@sparc.com
+name	David Fickes
+title	Manager of Communication Programs
+org	SPARC International
+addr	Menlo Park, CA
+
+email	finn@erg.sri.com
+name	Kate Finn
+
+email	fischer%iesd.auc.dk@ukc
+name	Lars Fischer
+org	CS Department, University of Aalborg
+addr	Denmark
+
+email	rfish@verity.com
+name	Rob Fish
+
+email	johnfong@moonbeams.ebay.sun.com
+name	John Fong
+org	Sun Microsystems
+
+email	fozzard@boulder.colorado.edu
+name	Rich Fozzard
+
+email	cag@cs.du.edu
+name	Chris Gantz
+org	Martin Marietta
+addr	Denver, CO
+
+email	rick@pbi.com
+name	Rick Goldstein
+org	Perfect Byte
+addr	Omaha, NE
+
+email	fgreco@govt.shearson.com
+name	Frank Greco
+
+email	P.Griffiths@daresbury.ac.uk
+name	Paul Griffiths
+org	Daresbury Lab Graphics Group
+
+email	fmguerra@llnl.gov
+name	Frank Guerra
+
+email	haider@gmdzi.uucp
+name	Christian Haider
+org	GMD
+
+email	hanusj@bionette.cgrb.orst.edu
+name	Joe Hanus
+org	Dept of Botany & Plant Pathology, Oregon State University
+addr	Corvallis, OR
+
+email	iwh@aiai.ed.ac.uk
+name	Ian Harrison
+org	AI Applications Institute, University of Edinburgh
+addr	Edinburgh, Scotland
+
+email	marcus@ovi.uucp
+name	Marcus Haupt
+org	Open Vistas International
+
+email	phe%ida.liu.se@ukc
+name	Per Hedblom
+org	Linkoping University
+addr	Linkoping, Sweden
+
+email	mike@inti.lbl.gov
+name	Mike Helm
+
+email	csa29@seq1.kl.ac.uk
+name	Athula Herath
+org	Dept of CS, University of Keele
+addr	Keele, England
+
+email	hopkins@sun.com
+name	Don Hopkins
+org	Sun Microsystems
+addr	Mt. View, CA
+
+email	ingber@umiacs.umd.edu
+name	Lester Ingber
+org	Dept of Physics, University of Maryland
+
+email	S.C.F.Inwood%lut.ac.uk@ukc
+name	Simon Inwood
+org	Loughborough University of Technology
+addr	Loughborough, England
+
+email	jagger%src.bae.co.uk@ukc
+name	Jon Jagger
+org	British Aerospace
+
+email	janssen@parc.xerox.com
+name	Bill Janssen
+org	Xerox PARC
+addr	Palo Alto, CA
+
+email	wimj%ica.philips.nl@ukc
+name	Wim Janssen
+org	Philips
+
+email	rak@garage.att.com
+name	Richard Karhuse
+org	AT&T
+
+email	wpkege@sandia.llnl.gov
+name	Philip Kegelmeyer
+org	Sandia National Lab
+addr	Livermore, CA
+
+email	dbk@odgate.uucp
+name	Dan Keith
+org	Odesta Corporation
+
+email	kent@parc.xerox.com
+name	Chris Kent
+org	Xerox PARC
+addr	Palo Alto, CA
+
+email	Leigh_L._Klotz.PARC@xerox.com
+name	Leigh Klotz
+org	Xerox PARC
+
+email	landy@nyu.edu
+name	Mike Landy
+
+email	rslau@usc.edu
+name	Robert Lau
+org	University Computing Services, USC
+addr	Los Angeles, CA
+
+email	le@uniblab.aero.org
+name	Thach Le
+org	Aerospace Corp
+addr	El Segundo, CA
+
+email	lin@cs.wmich.edu
+name	Lite Lin
+org	Western Michigan
+
+email	etxanlg%avetx1.ericsson.se@ukc
+name	Anders Lindgren
+
+email	losert%mprgate.mpr.ca@ukc
+name	Radana Losert
+
+email	d.love@daresbury.ac.uk
+name	Dave Love
+
+email	anita%is.crl.sony.co.jp@ukc
+name	Anita Lundeberg
+org	Systems Research Lab, Sony
+addr	Tokyo
+
+email	sivan@bpa10.sbi.com
+name	Sivan Mahadevan
+org	Salomon Bros. Inc.
+addr	New York
+
+email	km@mathcs.emory.edu
+name	Ken Mandelberg
+org	Emory University
+addr	Atlanta, GA
+
+#email	cm%newton@acorn.co.uk
+#name	Colin Manning
+
+email	martin@nynexst.com
+name	John Martin
+org	NYNEX Science & Technology
+addr	White Plains, NY
+
+email	gaxy@cornella.cit.cornell.edu
+#email	gaxy@cornella.bitnet.com
+#email	gaxy@cornella.bitnet
+name	Stephen Masiclat
+org	Cornell University
+addr	New York
+
+email	C.D.McCartney1%lut.ac.uk@ukc
+name	Colin McCartney
+org	Loughborough University of Technology
+addr	Loughborough, England
+
+email	menges@eng.sun.com
+name	Tony Menges
+org	Sun Microsystems
+
+email	Garey.Mills@ebay.sun.com
+name	Garey Mills
+org	Sun Microsystems
+
+email	minio%ipsi.darmstadt.gmd.dbp.de@ukc
+name	Roberto Minio
+
+email	moore%src.bae.co.uk@ukc
+name	Chris Moore
+org	Advanced Info Processing Dept, British Aerospace
+addr	Bristol
+
+email	moriyasu%isl.rdc.toshiba.co.jp@ukc
+name	Takashi Moriyasu
+org	Information Systems Lab, Research & Development, Kawasaki
+addr	Japan
+
+email	morrison@cs.uiuc.edu
+name	Vance Morrison
+org	University of Illinois
+addr	Urbana-Champaign, IL
+
+email	cn%allgfx.oz.au@ukc
+name	Con Neri
+org	All Graphic R&D
+addr	Victoria
+
+email	van%iias.spb.su@ukc
+name	Vladimir Nikolaev
+org	Institute for Informatics & Automation
+addr	Leningrad, USSR
+
+email	ko@honet7.att.com
+name	Kostas Oikonimou
+org	AT&T
+
+email	pvo@oce.orst.edu
+name	Paul O'Neill
+org	College of Oceanography, Oregon State University
+addr	Corvallis, OR
+
+#email	motoole%twcs2@relay.nswc.navy.mil
+name	Edwina O'Toole
+org	Naval Surface Warfare Center
+addr	Virginia
+
+email	ott%piyopiyo.hatori.t.u-tokyo.ac.jp@ukc
+name	Max Ott
+
+email	jparker@east.sun.com
+name	Jeff Parker
+org	Sun Microsystems
+addr	Boston, MA
+
+email	stef@eng.sun.com
+name	Stephane Payrard
+org	Sun Microsystems
+
+email	peasem@chdasic.sps.mot.com
+name	Mark Pease
+
+email	mark.e.perkins@att.com
+#email	perkins@zippy.att.com (backup!)
+name	Mark Perkins
+org	AT&T Bell Labs
+addr	Holmdel, NJ
+
+email	pp%win.tue.nl@ukc
+name	Peter Peters
+org	Dept. of Math & CS, Eindhoven University of Technology
+addr	Eindhoven, Holland
+
+email	pete@egh-qc.uucp
+name	Pete Phillips
+org	Bridgend General Hospital
+addr	South Wales
+
+email	priha%tik.vtt.fi@ukc
+name	Ilkka Priha
+
+email	bp@cs.brown.edu
+name	Boris Putanec
+org	Brown University
+
+email	bala@convex1.tcs.tulane.edu
+name	Bala Ramanathan
+org	Tulane University
+
+email	marc@autodesk.com
+name	Mark Ramsey
+org	Autodesk, Inc.
+addr	Sausalito, CA
+
+email	rewerts@ecn.purdue.edu
+name	Chris Rewerts
+org	Purdue University
+
+email	philr@eng.sun.com
+name	Philip Robar
+org	Sun Microsystems
+
+email	lroberts@atc.boeing.com
+name	Louis Roberts
+org	Boeing
+
+email	rodgers@maxwell.mmwb.ucsf.edu
+name	Rick Rodgers
+
+#email	steve@jtsv16.jts.com
+name	Steve Rosenberg
+org	JTS Computer Systems
+addr	Toronto
+
+email	gss@edsdrd.eds.com
+name	Gary Schiltz
+org	EDS Research & Development
+
+#email	eric!cuff@think.com
+#email	eric%cuff@think.com
+name	Eric Schneider
+
+email	sch%ee.umanitoba.ca@ukc
+name	Roland Schneider
+org	University of Manitoba
+
+email	scott%sklib.usask.ca@ukc
+name	Peter Scott
+org	University of Saskatchewan Libraries
+addr	Saskatchewan, Canada
+
+email	rns@lanl.gov
+name	Randy Sims
+org	Savannah River Site, Dept of Energy
+addr	South Carolina
+
+email	spencer@tcs.com
+name	Reid Spencer
+org	Teknekron Communications Systems
+addr	Bellevue, WA
+
+email	murray@flatirons.central.sun.com
+name	Murray Stein
+org	Sun Microsystems
+addr	Colorado
+
+email	clouds@eff.org
+name	Kathy Strong
+
+email	jjszucs@cbmvax.commodore.com
+name	John Szucs
+org	Commodore
+
+email	theobald@wasser.colorado.edu
+name	David Theobald
+
+email	mabht%lux.sait.edu.au@ukc
+name	Bruce Thomas
+org	University of South Australia
+
+email	spa48%grathun1.earn@ukc
+name	Hugh Thomas
+org	01 Pliroforiki Ltd
+addr	Athens, Greece
+
+email	akl@sage.cc.purdue.edu
+name	Rob Tillotson
+org	Purdue University
+
+email	tozer@sun.com
+name	Hal Tozer
+org	Sun Microsystems
+title	NeWS Marketing & Business Development
+addr	Mtn. View
+
+email	kpt%ibism%uunet.uu.net@ukc
+name	Kevin Tyson
+org	Citibank
+addr	New York
+
+email	robin%lannion.cnet.fr@ukc
+name	Robin Valere
+org	Centre National d'Etudes des Telecommunications
+addr	Lannion, France
+
+email	Martien.van.Steenbergen%sun.nl@ukc
+name	Martien van Steenbergen
+org	Sun Microsystems
+addr	Amersfoort, Holland
+
+email	krishnav@faatcrl.uucp
+#email	krishnav@pilot.njin.net
+name	Krishna Veeraghanta
+org	Computer Technologies Association
+
+email	rwalzer@mdf.mitre.org
+name	Richard Walzer
+org	MITRE Corp
+addr	Bedford, MA
+
+email	wei@scam.berkeley.edu
+name	Pei Wei
+org	UC Berkeley
+addr	Berkeley, CA
+
+email	rob@independent.uucp
+name	Rob Willett
+org	The Independent
+addr	London
+
+email	gregory.williams@west.sun.com
+name	Greg Williams
+org	Sun Microsystems
+
+email	wohl@max.physics.sunysb.edu
+name	Jeremy Wohl
+
+email	woods@sun.com
+name	Don Woods
+title	TNT Developer
+org	Sun Microsystems
+
+email	tatjana%ninurta.fer.yu@ukc
+name	Tatjana Zrimec
+org	University of Ljubljana
+addr	Ljubljana, Yugoslavia

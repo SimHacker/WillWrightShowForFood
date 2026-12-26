@@ -1,0 +1,89 @@
+Dear Amy,
+
+Please let me know (a) if you get this mail and (b) what address you got for
+me.  The return address should be "tim@turing.ac.uk" (or ...@uk.ac.turing).
+
+As I said to you on the phone we have been developing software on NeWS for the
+past 3 months.
+We have chosen it over X largely because it is so much simpler to program.
+So far we have implemented the following.
+
+    - A windowing system, with "proper" terminal emulators that allow you
+      to change the number of characters in the window, as well as scroll
+      bars and multiple fonts.
+    - A drawing tool which looks a bit like a cut-down version of
+      Adobe Illustrator (except it has a full range of colours).
+    - A TeX tool that allows drawings to be pasted in.
+
+This is used largely in-house for document preparation and editing.
+
+We are working on an interface design tool that will look a bit like
+HyperCard on the Mac (in a multi-processing environment).  Our objective
+is to be able to hook interfaces up to AI languages -- Prolog in particular.
+
+I've got several questions of a global nature and some comments about
+problems we've had with NeWS.
+
+    - Can you send us a licence form for NeWS 1.1? Our address is:
+		The Turing Institute,
+		36 North Hanover St.,
+		Glasgow G1 2AD, Scotland.
+      We would like versions for SUN and MicroVax (and see below).
+    - Can you provide information about NeWS 1.1. In particular the
+      port to 80386 machines under System V?
+    - Can you give us the name/address of anyone who is porting or has
+      ported NeWS to the Mac II running AU/X?
+
+Here are some problems we've had with NeWS, really important ones have a '+'
+in front. (They're a bit top of the head I'm afraid).
+
+    + Memory allocation -- it doesnt seem to free memory properly.
+      We end up with processes so large that we run out of space
+      to dump core.
+    - pointinpath -- it core dumps rather than giving an error
+    - splines are incorrect
+    + Portability between colour and b/w isnt maintained.  For example
+      retained and non-retained canvases behave differently. Rotated text
+      doesnt work on b/w monitors. The color map should be set appropriately
+      for greyscale monitors.
+    - You cant get the date from NeWS (this means for example that a clock
+      has to talk to 'C' which is unnecessary).
+    + There should be some way the user can interrupt a PostScript program
+      -- to avoid crashing when in loops.
+    - It would be nice to have primitives for (a) saving dictionaries as
+      text (this is v. slow at the moment) and (b) copying structured objects.
+    + Some method for (a) accessing bit-maps and (b) saving bit-maps.
+      This is a hard one to call but is essential for operations such as
+      editing images and writing paint programs that can do random things like
+      spray paint.  We are not happly about doing this sort of thing from 'C'.
+      This would also imply that retained canvases can be larger than their
+      image on the screen.
+    + Transparent canvases should get /Damage events (for what seem to us to
+      be obvious reasons).  This would make implementations VERY much easier.
+      We appreciate that this might be horrendous implementationally!
+    - Rotation doesnt quite work properly at present. This is best shown
+      by a little picture.
+      This is what should happen:
+
+      xxxx
+	  xxxx
+
+      This shows a 1 pixel wide line (the lower one) that is rotated 180.
+      Here is what you get:
+
+      xxxxxxxx
+
+      This makes things like scroll bars ugly when rotated!
+
+We'd be most grateful for feedback on these points and some indication of 
+your intentions for future releases of NeWS. In PARTICULAR any indication
+as to what interface there will be between NeWS and X.11 on SUN's or
+other machines.
+
+If I've seemed a bit critical its unintentional.
+We are very impressed with NeWS.
+
+		Best wishes
+
+
+		Tim Niblett (tim@turing.ac.uk)

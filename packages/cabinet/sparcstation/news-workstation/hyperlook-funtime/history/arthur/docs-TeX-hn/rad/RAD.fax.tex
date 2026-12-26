@@ -1,0 +1,165 @@
+From tim%turing.uucp@turing Sun Nov 17 14:43:27 1991
+Received: from turing.UUCP by turing.ac.uk; Sun, 17 Nov 91 14:43:26 GMT
+From: Tim Niblett <tim@uucp.turing>
+Message-Id: <29508.9111171309@turing.ac.uk>
+Subject: Fax to RAD
+To: arthur@uucp.turing (ARTHUR van Hoff)
+Date: Sun, 17 Nov 91 13:08:59 GMT
+X-Mailer: ELM [version 2.3 PL11]
+Status: OR
+
+\documentstyle[12pt,a4new]{article}
+\input picdef
+\begin{document}
+
+\special{newsfile='/users/tim/.TeXinputs/faxhead.draw',hoffset=0,voffset=-270,hscale=1.02,vscale=1.02}
+
+\begin{center}
+\Large {\bf Fax memo}
+\end{center}
+
+\vspace{2.5cm}
+
+{\bf Date:} \today
+
+\vspace{.6cm}
+
+{\bf From:} Tim Niblett, +44 41 552 2985
+
+\vspace{.6cm}
+
+{\bf To:} Jeff Morgan, RAD Technology, +1 415 940 1961
+
+\vspace{.6cm}
+
+{\bf Subject: HyperNeWS agreement} 
+
+\vspace{.6cm}
+
+{\bf Pages:} 2 pages following this one
+
+\vspace{2cm} After our conversation yesterday I have spoken to Brian
+Jameson, our Chief Executive, and we have come up with a new agenda
+for discussion between Turing and RAD.  We are aware that time is
+short, and in particular that you wish to (a) Come to a preliminary
+agreement before the 24th November and (b) be able to launch a
+product at the UniForum meeting in January. The revised contract can
+take the form of a distribution agreement since we are not looking to
+move to HyperNeWS2.0.
+
+I've divided issues into 3.  The overall shape of the agreement;
+specific issues which we'd like to address, with an indication of our
+approach; and a technical summary of the changes we're making to
+HyperNeWS1.4 to get to 1.5.  
+
+If we can come to a broad agreement on terms over the next couple of
+days, we'll get our lawyers moving.
+
+\newpage
+\section*{Shape of agreement}
+
+\begin{enumerate}
+\item{} RAD will have an exclusive licence to distribute HyperNeWS1.5
+  on SunOS and Solaris platforms, in the United States and Japan.
+\item{} The Turing Institute (TI), will provide HyperNeWS1.5 to RAD,
+  and will make any minor alterations necessary to shape the product
+  for release, and to provide the technical information necessary for
+  support and documentation.  This work will not exceed 1 man month of
+  effort.
+\item{} RAD will be responsible for documentation, packaging,
+  distribution and front-line maintenance.  TI will provide an agreed
+  level of background technical support, at standard consultancy rates.
+\item{} TI will receive a 10\% royalty on the gross income on sales by
+  RAD of HyperNeWS1.5. There will be an initial payment by RAD to TI of
+  120,000 US dollars for the distribution licence.
+\item{} TI will make initial delivery to RAD of HyperNeWS1.5 on or
+  before the 13th December 1991.  The agreement should be signed by
+  12.00am (London time) on the 13th December, at which time the
+  initial payment should be received by TI.
+\end{enumerate}
+
+We want to get to heads of agreement before the 24th of November, when
+you leave for Japan.  My home phone is +44 31 229 1583.  Don't
+hesitate to contact me at any time.
+
+\section*{Issues and Observations}
+
+\begin{itemize}
+\item{} Any agreement will be subject to a satisfactory marketing
+  programme, and agreed targets.
+\item{} Some of the HN1.5 sources are in PdB.  A binary of PdB will be
+  supplied to RAD.
+\item{} We would like to retain the name HyperNeWS, which has
+  considerable recognition, especially in Europe.  We are taking
+  legal advice on this matter.
+\item{} The Turing name and logo should appear on the packaging,
+  manuals etc.
+\item{} RAD will be responsible for front-line technical support.  TI
+  can provide second-line backup.
+\item{} It is our intention to publish books and papers on HyperNeWS
+  --- in particular a ``HyperNeWS bible''.
+\item{} We would like an arrangement for sharing of customer lists.
+\item{} The release date should be no later than 1st April 1991.
+\end{itemize}
+
+\section*{Technical description of HyperNeWS1.5}
+
+HyperNeWS1.5 consists of:
+\begin{itemize}
+        \item{} HyperNeWS core system
+        \item{} HyperNeWS system stacks
+        \item{} the C-client interface
+        \item{} HyperDraw (II) and drawps
+        \item{} a few demos
+        \item{} (online) manuals.
+\end{itemize}
+A summary of the system is that we have tried to provide an
+industrial-strength tool, with X compatibility, which uses as much of
+the HyperNeWS2.0 technology as possible.
+
+Specific goals of the upgrade from 1.4 have been
+\begin{itemize}
+\item{} Improve the quality of the product upto industrial standards.
+  This means it is be faster, leaner and better.
+
+\item{} Lengthen the life time by making it run under OpenWindow 2.0 with
+  TNT2.0 and OpenWindow 3.0 with TNT3.0. This means that it will
+  have a supported platform for the coming 2 years at least. 
+  
+\item{} Improve the working relation with X. It is possible to
+  successfully run X applications and HN1.5 applications on the same
+  screen.  OPEN LOOK mouse compatibility has been added.
+  
+\item{} Lower the installation threshold. Installing HN1.4 requires
+  too much skill and effort. HN1.5 is a turn-key system which will run
+  straight of the floppy with no installation hassle. It has been
+  reduced in size.
+  
+\item{} Implementation of some of the features that we have been
+  discussing over the past year. Most of these new features have been
+  initiated by our customers.
+  
+\item{} The drawing tool has always been one of the major
+  attractions of HyperNeWS. It plays a more important role in HN1.5.
+  Many improvements have been and will be made.
+
+\item{} HyperNeWS 1.5 uses the NeWS classing mechanism. This makes it
+  much faster and it also means that the `send' primitive can be
+  used.
+  
+\item{} Improved performance by adding new basic object types to the
+  system. New objects are: text editor, scrolling list, exclusive or
+  buttons etc.  The text editor is {\em much\/} more efficient.  Menus
+  are now hierarchical etc. etc.
+
+\item{} Improved extendibility using plug-in classes. This allows the
+  unlimited extension of HyperNeWS object types.
+
+\item{} Improve the overall UI style by writing a style guide and making
+  sure that it is followed in a consistent manner.
+\end{itemize}
+
+
+\end{document}
+
+

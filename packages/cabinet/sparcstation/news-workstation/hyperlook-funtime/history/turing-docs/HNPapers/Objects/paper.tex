@@ -1,0 +1,517 @@
+\documentstyle[11pt,named,a4]{article}
+\def\hn{HyperNeWS}
+\def\ol{Open Look}
+\def\tnt{TNT}
+\title{The Object in HyperNeWS}
+\author{Tim Niblett}
+\date{July 1991}
+\begin{document}
+\bibliographystyle{named}
+\maketitle
+
+\begin{abstract}
+  \hn{} is a user interface design environment, which can be used both
+  for prototyping and delivery of graphical user interfaces. It has been
+  designed to be easy to learn, and yet to satisfy the needs of expert
+  users.  In addition it supports interface re-use, dialogue management
+  and\ldots.  Much of the power of \hn{} derives from a novel
+  architecture for objects, which is the subject of this paper.
+\end{abstract}
+
+\section{Introduction}
+
+The interface is one of the most complex components of an application.
+In some cases most of an application's code is invested in the
+interface (?refs?).  The interface is also the point of contact
+between the user and the application, and is critical to the user's
+acceptance and use of the underlying software.
+
+A peculiar aspect of interfaces is that they require expertise in
+aesthetics, psychology, design, and systems analysis as well as
+software engineering.  Interface design software should therefore
+support cooperative working and iterative design methods.
+
+\hn{} is an integrated interface design environment, which makes the
+development of interfaces as simple as we know.  At its core is an
+architecture for user interface objects which we believe is of general
+utility.  It has been designed {\em ab initio\/} to support
+cooperative working and iterative design.
+
+\subsection{Justifying the architecture}
+
+The main thrust of this paper is to explain and justify the object
+architecture defined by \hn{}. While it isn't possible to prove that
+our decisions are in way necessary, we hope to justify the design
+decisions that have been made in as rigorous a fashion as possible.
+
+The goals we wish to achieve are:
+\begin{enumerate}
+\item{} To provide a UIDE which can be used equally effectively for
+prototyping and for delivery systems.
+
+\item{} To provide an environment which supports a users with widely
+varying degrees and qualities of expertise.
+\end{enumerate}
+We believe that achievement of these goals is both possible and
+necessary if interface design tools are to make the contribution of
+which they are capable.  We now turn to a justification of these goals.
+
+\subsubsection*{Prototyping and delivery}
+
+We are suggesting that a single environment should support both
+prototyping and delivery of interfaces, not that the two activities
+are the same.  The advantages of providing a single environment are:
+\begin{itemize}
+\item{} It is possible to move between prototype and delivery system
+in an incremental manner.
+\item{} It is possible to conduct further prototyping and
+modification of an application that is being used.  This assists
+greatly in incremental development of software which is the rule
+rather than the exception.
+\item{} Developers only need to learn and use one environment.
+\item{} Issues of how the application and interface are structured
+and interact can be dealt with within the scope of the development
+tool.
+\end{itemize}
+%
+The principal disadvantage is that it is difficult to develop an
+interactive UIDE which is as efficient as a dedicated toolkit. There
+are other minor issues such as user access, but efficiency is the
+main concern.  This issue is examined in more depth in Section ??.
+
+\subsection*{Support for a range of expertise}
+
+Programmers of every kind must create interfaces.  Unless they are
+interface designers they will have to learn to use an interface tool of
+one kind or another.  The barriers to doing this should be as small as
+possible.
+\begin{itemize}
+\item{} Beginners eventually become experts.
+\item{} Experts and beginners should be able to co-operate.
+\item{} Beginners require that simple things can be simply done, which
+is essential for rapid interactive development.
+\item{} It may be possible for users to configure interfaces.
+\end{itemize}
+
+
+\subsection{The scope of \hn{}}
+
+\subsection{Structure of the paper}
+
+%
+%We can identify two defects with conventional software tools for
+%interface construction. Firstly they are technically complex,
+%presenting a steep learning curve to the software engineer. Secondly,
+%there is a discontinuity between interface prototypes and delivery systems
+%  The, in our opinion unnecessary, complexity of the task
+%of constructing an interface with existing software tools makes it
+%difficult to involve designers, or even to allow the programmer to
+%devote time to issues which are important to the user.
+%
+%It is therefore important, for the designer and programmer, that the
+%tools available for designing interfaces be as simple and powerful as
+%possible. 
+%
+%We believe that good interfaces can be built with much less
+%effort than that required by existing toolkits. This will
+%provide end-users and designers with much more immediate
+%feedback and participation in the design process, and should
+%lead to much more effective interfaces.
+%
+%A more sophisticated design environment can provide
+%advantages other than just efficiency.  We shall touch on
+%the re-use of interfaces, and interface components in this
+%paper.  Advantasges such as dialogue management ... (!!!)
+%
+%The \hn{} system is a UIDE which integrates both development
+%and delivery environments, provides an easy learning curve
+%for beginning users, and is powerful and general enough for
+%expert users. \hn{} is an object based system, and much of
+%its power comes from its novel architecture for objects,
+%which is the principal subject of this paper.
+%We believe that the model will provde useful for interface
+%systems outside the bounds of \hn{}.
+%
+%It is impossible to prove that our model is optimal, but our
+%belief in its utility is justified in two separate ways.
+%Firstly, we show that it satisfies certain goals and design
+%principles which are soundly motivated. Secondly, we show
+%that it WORKS by demonstrating an operational system. What
+%does this prove
+%
+%% The argument
+%The design goals state what we wish to achieve with the
+%system.  The design principles are operational in the sense
+%that we argue that a system which follows the design
+%principles will achieve the design goals. The art is to
+%chose the right principles.
+
+\subsection{The scope of \hn{}}
+
+\hn{} is largely used to design the forms, menus, property
+windows and dialogues of an application -- objects which are
+largely stereotyped and do not require a large amount of
+programming to determine their appearance or behaviour.
+\hn{} would not be used for a text editor for example,
+although it {\em would} be used for the editor's dialogues
+and menus.
+
+\section{Design Goals}
+
+\subsection{One system for both prototyping and delivery}
+
+% Explanation.
+Prototyping and delivery systems for user interfaces are
+usually distinct. There are several systems of this
+character (cite them).   There are several reasons for this
+The reasons are that prototyping systems don't have an
+application interface, that their output is code which has
+to be further modified, and that they are too inefficient
+for production platforms.  None of these is a necessary
+condition
+\begin{itemize}
+\item Use of a toolkit.
+\item Efficiency.
+\end{itemize}
+
+\subsection{Beginners and experts}
+
+% Explanation and justification
+The system should be useful to the complete range of users,
+from beginners to experts.  This has two major design
+implications.  Firstly, a layered environment is necessary
+for beginning users. Secondly, the environment should be
+configurable as well as extensible for advanced users. By
+configurable I mean:
+
+An environment is configurable if there are no unnecessary
+barriers to changing aspects of the environment, beyond the
+basic design parameters of the system.  Actually, HN falls
+down in terms of configurability when it comes to mouse
+input, since the conversion of events to messages is
+somewhat constrained.  Another way of looking at it is that
+non-fundamentatl assumptions made to create a particular
+environment should be capable of being undone.  The point is
+that the environment HAS to exist for the sake of beginning
+users, but it shouldn't get in the way of advanced users.
+This is really the principle used in programmable editors
+like Emacs, Brief or Epsilon.
+
+The system must be capable of being programmed in an
+arbitrary manner.  This means that objects can be subclasses
+etc.
+
+One implication, that is often missed of having the system
+programmable and usable by novices is that full and complete
+error handling must be included.  It should not be possible
+to crash an interface.  HN handles this via unreliable
+messaging.
+
+\subsection{Application-language independent}
+
+If our interface development system is to be widely useful
+it should be possible to use it from a variety of languages
+and systems.  This really implies that the system be run as
+a separate process from the application.  This allows
+connections to multiple processes, perhaps written in
+different languages.
+
+\section{Design principles}
+
+\subsection{Direct-manipulation}
+
+What is it?
+\begin{itemize}
+\item{} The ability to draw interfaces by:
+  \begin{itemize}
+  \item{} Positioning
+  \item{} Sizing
+  \item{} Creating (any type from programmability)
+  \item{} Selecting
+  \item{} Copying and pasting (arbitrary selections)
+  \item{} Programmable (for eg Open Look)
+  \end{itemize}
+\item{} Creation of an interface without programming
+\item{} Declarative setting of the properties of objects.
+\item{} Simple direct manipulation sharing and re-use of objects
+\end{itemize}
+What are its implications?
+An interface which has been created must be saved to be
+useful.
+Objects which have been programmed must be savable.  This
+requires that arbitrary programs be savable
+The requirement for re-use and sharing means that the
+grain-size of the persistence must be appropriate, and that
+individual objects must be separately recoverable
+
+\subsection{Programmable}
+
+What is it?
+What are its implications?
+
+\subsection{Flexible structure}
+
+What is it?
+There are many models of GUI.  Hypercard, OpenLook, Rooms
+etc.  We want an underlying structure which can approximate
+all of these.
+We have chosen an hierarchical (single inheritance)
+structure.  This is very general (though not universal
+mention?)
+
+What are its implications?
+Communication
+Structure and inheritance
+Grouping and identity
+
+\subsection{Justification.}
+
+Our justification of the design principles is that they
+support the design goals that we have discussed, while
+providing usable constraints on the design space we are
+working with.
+
+\section{Implementation decisions}
+
+\subsection{Efficiency close to that of a toolkit}
+
+\subsection{Separation of interface and applications}
+
+\subsection{C-like scripting language}
+
+\subsection{Use of X/NeWS for imaging and flexibility}
+
+\section{The structure of objects}
+
+\subsection{The classing mechanism}
+
+\subsubsection{Prototypes and inheritance}
+
+\hn{} uses a prototype-based classing mechanism, similar to
+that of Self, but with a hybrid implementation.
+
+\subsubsection{Locality and type}
+
+The requirement for persistence, means that when an object
+is saved it must be possible to re-construct it from the
+information saved with it together with the core of the
+\hn{} system.  Therefore each file must contain all the
+program code for the objects in contains.
+
+\subsubsection{Script handling}
+
+Each object has an associated script. Each saved file has at
+most one copy of any script, and at runtime there is at most
+one copy of any scripts.
+When a script is modified a completely new script is
+created.  It is not possible to modify an existing script,
+as it may be shared by other objects.
+This process of script cloning and modification is efficient
+enough to allow user-programmed obejcts to be used in much
+the same way as system-defined ones.  IT also supports the
+observed fact that the depth of subclassing in interface
+systems is relatively shallow (but bushy).
+
+\subsubsection{Persistent and promoted variables}
+
+\hn{} has a clear model of WHAT to save in an interface.
+This is not as obvious as might at first appear.  Restoring
+an object from file and copying and pasting an object from
+one window to another are identical operations for \hn{}.
+An object gains part of its identity from its environment.
+For example in \ol{} many of thte display properties are are
+like this.  Colour, as the pseudo-3D effect requires that an
+object assume the \ol{} color set of its neighbours, and
+position if an object is laid out by its parent.
+
+Every object descends from the fixed class hierarchy, which
+defines  the basic context for objects.  This hierarchy
+defines basic notions of good citizenship for objects. When
+an object is created it has very few instance variables (see
+the discussion on scoped variables (??) below.  It is
+possible to {\em promote} class variables to instance
+variables.  Those promoted variables which are declared
+persistent are saved with the object (and later restored).
+
+\subsection{The run-time hierarchy}
+
+% The generality.
+
+Objects in \hn{} are organised hierarchically.  Every object
+can have a set of members, and every object has a unique
+parent (except the root).
+The object hierarchy is {\em logical}, rather than being
+determined by the physical layout of windows.  This is
+essential.  For example a window may have a menu, which is
+logically a child but which physically is a sub-window of
+the root window.
+
+\subsection{Scoped variables}
+
+With a general hierarchy it is important that the right
+mechanisms are used to manage it.  One of the most important
+in \hn{} is the concept of a scoped variable, which is
+inherited through the run-time hierarchy.  Scoped variables
+occupy a distinct name-space to instance variables.  They
+are in control of features such as visibility, colour,
+logging etc.
+
+\subsection{Naming}
+
+A naming convention similar to that in Unix is used for
+objects.  Objects are named in terms of their place in the
+hierarchy. Scoped variables can be used in names: ie
+[@window, window-layout] to talk about the background of any
+window.
+
+\subsection{Message passing}
+
+There are two message passing conventions inside \hn{}, one
+public and one private.  The private mechanism (send, or
+little send) ...
+
+\subsection{Grouping}
+
+A direct manipulation system tends to proceed bottom-up in
+creating objects.  In some classing systems (not \hn{})
+there is the concept of multiple inheritance, or mixins. In
+\hn{} there is an analogous concept for the object hierarchy
+-- the group.
+Assume that we have a set of radio buttons. We wish to
+ensure that only one of them is set ``on'' at a time.  This
+can be done with grouping
+
+\subsection{Editing and environment}
+
+% Editing. (Probably omit --- small paper in its own right)
+
+Direct manipulation means that it is possible to move and
+shape objects interactively. In a hierarchical environment
+this raises questions about how to select objects; the
+presence of layout algorithms raises questions about moving
+obejcts; and constraints on sizes of objects raise questions
+about the shaping of objects.  We have developed a
+mechanism, {\em editing in context} which addresses all
+these issues.
+
+% Environment.(probably omit -- small paper)
+
+The object architecture we have described provides the core
+capabilities of \hn{}, This is not enough by itself to
+provide a usable system. \hn{} provides a complete
+environment which provides the following key components
+
+\subsection{Application models}
+
+\section{Ideas (misc)}
+
+\subsection{Typical architecture}
+
+\begin{itemize}
+
+\item{} Motif, XView or Olit
+
+\item{} Prototyping environment
+
+\item{} Problems w/ architecture
+\end{itemize}
+
+\subsubsection*{Levels}
+
+The user designs the interface at a different level, and
+with very different representations to those the program
+code goes at.  This means that the low-level toolkit must be
+seen by all users.
+
+\subsubsection*{Development}
+
+It is difficult to iterate a design, since the delivery and
+prototyping stages are separate, and the prototype does not
+have full functionality.  This means that too much of the
+development phase takes place with the less flexible
+delivery environment.
+
+\subsubsection*{Flexibility}
+
+Toolkits have a fixed API, which makes it very difficult to
+create new types of object.  For example if I wish to create
+a new kind of scrollbar, it is very difficult to do this
+with Motif or Xview, because they are not integrated
+programming systems.
+
+\subsection{Inheritance}
+
+\subsubsection*{Inheritance is a bad idea}
+
+The point of inheritance is to share code.  Otherwise it is
+a bad idea.  It compromises encapsulation.  It confuses code
+sharing and object substitution (see Emerald), it violates
+locality, and it does not provide sufficient granularity ovr
+code sharing.
+
+\section{Summary}
+
+\subsection{Classing mechanism w scipts and locality}
+
+\subsection{Logical container hierarchy with}
+
+\begin{itemize}
+\item{} Scoped variables
+
+\item{} Path-relative naming
+
+\item{} Unreliable messaging
+\end{itemize}
+
+Persistence using Unix w/ peristent vars saved, and
+  nodistinction between clipboard and file.
+
+Flexible application model.
+\bibliography{direct2}
+\appendix
+\section{Missing bits}
+
+\subsection*{Comparison with other UIMS, and object models}
+
+The argument should be that other UIMS use a standard model
+of obejcts which is not quite appropriate and so have to
+compromise along one or both the goals dimensions we have
+set.
+
+\subsection*{References}
+
+I have references for direct manipulation:
+\cite{4643,6010,18037,26055,42430,78083,71758,103951},
+and for UIMS:
+\cite{10540,100710,71783,70810,74508,62495,59034,50605,47895,hartson,24503,21988}.
+What others do I need? Ask Cathy.
+
+\subsection*{Definition of direct manipulation}
+
+\subsection*{Definition of and references to persistence}
+
+\section{Essential properties are design axes which we wish to push}
+
+as far as possible as make, and to make complementary. For example
+programmability and direct manipulation require a commitment to
+persistence if they are to be combined without compromise.
+
+Interestingly enough the implementation is general, but any specific
+interface has constraints.  For example HN2 has a specialised
+top-level structure.  This reflects an interesting point about
+interface architectures as opposed to programming languages.  We can
+solve the problem with careful design --- the trick is to show (for
+example) how a general principle (hierarchical objects) can be
+usefully implemented.
+
+The leads to the idea of a "virtual implementation" which never
+becomes concrete but which is the least general generalisation of all
+its instantiations!
+
+Combining design principles means not making distinctions.  For
+example, if we say that objects are or are not programmed then we
+should make no distinction between programmed and unprogrammed
+objects.  Every operation can be done equally to both.  Thus, direct
+manipulation and programmability imply a certain kind of persistence.
+
+\end{document}

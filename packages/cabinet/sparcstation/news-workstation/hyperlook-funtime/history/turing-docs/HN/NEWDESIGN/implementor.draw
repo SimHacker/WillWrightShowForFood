@@ -1,0 +1,28 @@
+BeginDrawing
+MX 0 0 540.0 304.0 false BL false WH 1 DR [
+MX 0.0 304.0 328.0 -304.0 true BL false WH 1 32 RR
+MX 64.0 124.0 128.0 -36.0 true BL true 0.87 0.87 0.87 1 1 32 RR
+MX 80.0 93.6001 93.0416 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Component) ] TE
+MX 128.0 4.0 0.0 84.0 true BL true 0.87 0.87 0.87 1 1 0 LI
+MX 24.0 246.4001 123.958 33.5999 true BL false WH 2 /Times-Roman /Center [ 
+(HyperNeWS) ] TE
+MX 88.0 212.0 40.0 -84.0 true BL false WH 2 2 AR
+MX 192.0 112.0 168.0 0.0 true BL false WH 2 2 LI
+MX 368.0 80.0 -172.0 0.0 true BL false WH 2 0 LI
+MX 200.0 80.0 -56.0 -72.0 true BL false WH 2 2 AR
+MX 24.0 206.4001 59.1358 21.5999 true BL false WH 2 /Helvetica-BoldOblique
+/Center [ (Message) ] TE
+MX 364.0 124.0 176.0 -56.0 true BL true WH 1 RE
+MX 364.0 208.0 176.0 -56.0 true BL true WH 1 RE
+MX 396.0 81.6001 114.029 26.3999 true BL false WH 1 /Helvetica /Center [ (Client\
+ process) ] TE
+MX 368.0 165.6001 168.0471 26.3999 true BL false WH 1 /Helvetica /Center [ 
+(Implementor process) ] TE
+MX 364.0 176.0 -176.0 -52.0 true BL true WH 1 3 LI
+MX 244.0 110.4001 42.0278 21.5999 true BL false WH 2 /Helvetica-Oblique /Center [
+(default) ] TE
+.965927 .258820 -.258820 .965927 232.294 138.598 79.3516 21.5999 true BL false
+WH 2 /Helvetica-Oblique /Center [ (programmed) ] TE
+] ME
+EndDrawing

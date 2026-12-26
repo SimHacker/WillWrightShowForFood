@@ -1,0 +1,24 @@
+BeginDrawing
+MX 0 0 416.0 392.0 false BL false WH 1 DR [
+MX 28.0 268.0 112.0 -56.0 true BL true WH 1 RE
+MX 280.0 268.0 112.0 -56.0 true BL true WH 1 RE
+MX 152.0 136.0 112.0 -104.0 true BL true WH 1 RE
+MX 176.0 58.4001 65.3518 61.5999 true BL false WH 1 /Times-Roman /Left [ (Button)
+(Class) ] TE
+MX 0.0 392.0 168.0 -88.0 true BL true WH 1 32 RR
+MX 248.0 392.0 168.0 -88.0 true BL true WH 1 32 RR
+MX 36.0 338.4001 101.8768 21.5999 true BL false WH 1 /Times-Roman /Left [ (Button\
+ Instance X) ] TE
+MX 284.0 328.4001 101.8768 39.5999 true BL false WH 1 /Times-Roman /Center [ 
+(Button Instance Y) (\(clone of X\)) ] TE
+MX 80.0 304.0 0.0 -36.0 true BL true WH 1 2 LI
+MX 340.0 304.0 0.0 -36.0 true BL true WH 1 2 LI
+MX 64.0 230.4001 35.7834 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(Script) ] TE
+MX 316.0 230.4001 35.7834 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(Script) ] TE
+MX 336.0 212.0 -112.0 -76.0 true BL true WH 1 2 LI
+MX 84.0 212.0 112.0 -76.0 true BL true WH 1 2 LI
+MX 208.0 32.0 0.0 -32.0 true BL true WH 1 2 LI
+] ME
+EndDrawing

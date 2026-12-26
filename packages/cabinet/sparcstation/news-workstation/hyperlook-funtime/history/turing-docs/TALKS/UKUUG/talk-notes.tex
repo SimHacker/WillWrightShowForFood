@@ -1,0 +1,149 @@
+\documentstyle[a4]{article}
+\title{Notes for UKUUG talk}
+\author{Tim Niblett}
+\date{July 1991}
+\def\hn{HyperNeWS}
+\def\ol{OPEN LOOK}
+\def\slide#1{\newpage\section{#1}}
+\begin{document}
+\maketitle
+
+\slide{Motivation}
+
+\hn{} started as an attempt to move away from a toolkit ---
+SunView. We wanted to be able to prototype interfaces {\em and\/}
+produce production interfaces with the same system.  We also wanted to
+have a layered structure which made learning easy for novice users.
+Novices in this context are programmers who know nothing about X/NeWS,
+PostScript, and/or interface technologies.
+
+On the other hand we wanted to provide an environment without
+artificial limitations, which can assist a highly skilled programmer.
+This is done by designing a general architecture, with \hn{} being a
+specific implementation of this architecture.  This allows experienced
+users to deconstruct \hn{} and create distinctive environments of
+their own. Central to this ability is the architecture for objects
+developed in \hn{}.
+
+\slide{Design principles}
+
+The design principles are each important in terms of the goals of the
+system. They are not independent, so a design which pushes each as far
+as possible should be as general as possible.  This is a way of
+searching the design space in an effective way!
+
+An example is an interaction between direct manipulation and
+programmability. Direct manipulation implies persistence, which
+implies that interfaces and components must be saved in some way or
+another. Programmability implies that ``programmed'' objects must be
+savable, and that they should be available for direct manipulation.
+These consideration determine the parameters of the classing mechanism
+used by \hn{}.
+
+\slide{An \hn{} window}
+
+This window shows an \hn{} window conforming to the \ol{} GUI.
+
+\slide{The window's structure}
+
+All \hn{} objects can have children.   A window thus forms a tree.
+The cloud shapes are invisible components.  Some points.
+\begin{itemize}
+\item{} The hierarchy is logical {\em not\/} based on window
+  containment.  For example a window may ``contain'' a menu, even
+  though both are child canvases of the root canvas.
+\item{} Windows can contain multiple layouts, with a distinguished
+  {\em window\/} layout (the background in HyperCard terminology).
+  Thus, the window class is a specialisation of the general idea, in
+  order to implement \ol{} and stack-based interfaces.
+\item{} Objects have instance variables and {\em scoped\/} variables,
+  which are essential to provide a context for objects.  Consider how
+  to get the pseudo-3D look of \ol{} when cutting and pasting!
+\end{itemize}
+
+\slide{Message passing}
+
+Events are translated into {\em messages\/} by \hn{}, and this is the
+level at which programming occurs.  A brief summary:
+\begin{itemize}
+\item{} System-generated messages arrive at the leaves of the object tree.
+\item{} Message passing is unreliable --- essential for a system
+  driven by users who make errors.
+\item{} Object naming (relative directory-like) is critical for
+  generality of programmed objects.
+\item{} Scoped variables simplify messages without loss of generality.
+\item{} Messages are the level at which standard client communication occurs
+\item{} Clients are part of the object hierarchy.
+\end{itemize}
+
+\slide{Architectural changes}
+
+The object hierarchy and message passing are quite general.  This is
+supported by a graphical model with some nice properties
+\begin{itemize}
+\item{} Objects which are invisible take up minimal space
+\item{} Objects have an associated graphical context which specifies
+  both scale and location (not rotation at the moment).
+\item{} This means that it would be possible to produce a system like
+  rooms without a change to the object architecture.  Different
+  top-level classes are all that would be required.  {\bf Note:} It
+  would be impossible (or very difficult) to share objects and code
+  between \hn{} and a rooms-like interface, as the scoped variables
+  and class assumptions would be different.  An interesting research
+  topic perhaps.
+\end{itemize}
+
+\slide{Presentation levels}
+
+It can be useful to make a distinction between the way objects look
+(presentation), and the way they behave.  It is impossible to be hard
+and fast, but we shall look at the presentation and then the
+behavioural levels of \hn{}, before summarising the application
+interface. 
+\begin{description}
+\item[Direct manipulation] 
+  The easiest way to construct interfaces is by direct manipulation.
+  This means that objects can be sized, laid out, copied and pasted
+  without the need for any programming. Many toolkits have some direct
+  manipulation environment (like Guide for Sun) to allow the layout
+  process to be automated a little.  The slide shows that life is a
+  little more complicated when dealing hierarchically.  The concept of
+  an {\em Edit Context\/} allows a parent to control the direct
+  manipulation of its children.  For example an \ol{} pane may impose
+  a layout policy which means that objects cannot be moved within the
+  pane; the \ol{} GUI is defined so that buttons can vary in width,
+  but have a fixed height, etc.
+\item[The Object Warehouse] 
+  With a complicated interface it is often the case that new classes
+  of object are required, either subclassed from existing objects, or
+  grouped from an existing set (for instance a text item with a
+  scrollbar).  The object warehouse is a means by which non-standard
+  objects can be copied into an interface without programming.  Thus,
+  if an interface is being constructed by a team of programmers, only
+  one need be concerned with the implementation of new objects, the
+  other just need to use them. 
+\item[Editing properties] 
+  It is possible to edit an object's properties using a property
+  editor. Any object, including new classes created by the user, can
+  have such an editor.  A user can edit the editor very simply to
+  provide more (or less) than the standard editing semantics.
+\item[Integrated drawings] 
+  \hn{} contains an integrated PostScript-based graphics editor, which
+  can be used to add graphics to interfaces, for import and for
+  export.  Several formats are supported, including bitmap, PostScript
+  and \hn{} internal format.
+\item[Minor scripting] 
+  Minor scripting is used to alter the ways in which objects
+  communicate via messages between each other or with applications, 
+  to change the presentation of objects, or to provide override
+  behaviour for groups of objects.
+\item[Major scripting] 
+  Major scripting is used to generate new classes of object.
+\end{description}
+
+\slide{Changing behaviours}
+
+\slide{Conclusions}
+
+\end{document}
+

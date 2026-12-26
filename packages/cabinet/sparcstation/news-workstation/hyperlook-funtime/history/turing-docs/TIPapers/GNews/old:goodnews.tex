@@ -1,0 +1,510 @@
+\documentstyle[11pt,a41]{article}
+\begin{document}
+\title{GoodNeWS -- Specification}
+\author{Tim Niblett}
+\date{\today}
+\maketitle
+
+
+\section{Introduction}
+
+This is the second document on GoodNeWS,
+the first ``Design Considerations for GoodNeWS'' coming out on the
+8th of October last.
+We start by discussing the primitives of the language and then
+how a HyperCard-like system can be easily integrated into the
+GoodNeWS environment.
+
+This specification is based on the work that Arthur H. van Hoff has been
+doing.
+We hope to have an initial implementation by the end of the year.
+Once this has been completed we will almost certainly need to do a 
+rewrite to improve efficiency and clean up rough edges.
+
+We first discuss primitives. Notice that a {\em canvas}
+is not a canvas as described in the NeWS manual.
+
+\subsection{Primitives}
+
+These include
+\begin{itemize}
+\item
+{\bf Windows}.
+Windows have the following subcomponents (optional).
+For compatibility these should be Mac-like and conform to the Mac guidelines
+by default.  I don't know the guidelines so adjust the following accordingly.
+	\begin{itemize}
+	\item 
+	Titlebar -- with a name, colour etc.
+	\item
+	Kill box in the titlebar.
+	\item
+	Expand-box -- in the titlebar.
+	\item
+	Stretch box in the bottonm right corner.
+	\item
+	Horizontal and vertical scrollbars.
+	\end{itemize}
+One particular form of window is the terminal window.
+At present this subtype will not be used apart from running shells or
+other programs.
+\item
+{\bf Scrollbars}
+This is a primitive type that can be attached to scroll various
+object types -- text and drawings initially.
+The internal structure does not have to be apparent but SunView-like
+attributes should be specifiable.
+\item
+{\bf Images}
+These should be in standard Postscript format.  Other formats such
+as HIPS, MacPaint, PICT (MacDraw) should be readable as required.
+\item
+{\bf Textedit fields}
+These should be text fields with the ability to have 
+objects (initially just buttons) attached to portions of text.
+The obvious way is to insert special escapes.
+{\em This feature should be planned for but not necessarily implemented
+immediately.}
+\item
+{\bf Drawings}
+These will be built of drawing primitives, such as squares, splines,
+lines etc. 
+A drawing will be a group of objects with some attributes set and
+gettable. 
+{\sl The critical ideas:
+	\begin{itemize}
+	\item 
+	Groups can be nested.
+	\item
+	Top level access should be provided to internal variables of 
+	objects inside groups so that new ``programmable'' objects can
+	be created, eg buttons with different pictures and user-settable
+	text.
+	\item
+	These new objects will be turned into new classes.
+	\end{itemize}
+}
+\item
+{\bf Menus}.
+Menus as at present with the following additions.
+	\begin{itemize}
+	\item 
+	The way of drawing items should be programmable.
+	The simplest approach is to have them as draw objects.
+	\item
+	Menus need to be able to grab input.
+	\item
+	Different behaviour styles should be programmed.
+	\item
+	It would be nice to have peel off menus that are around
+	for longer than the space between pressing and releasing
+	a button.
+	\item
+	The current implementation is defective -- it is possible
+	to leave a menu on the screen if you click fast enough.
+	?Perhaps the 
+	{\bf blockinputqueue} primitive needs to be used?
+	\end{itemize}
+\item
+{\bf Panel-item objects} - buttons, sliders etc.
+As mentioned above these may not need to be primitives, but
+a set of standard classes derived from active draw objects.
+\item
+{\bf Communication objects}
+These are programmable objects that allow communication with
+other languages such as {\sc Prolog}.
+Their main function will be to parse input and output
+and to receive and generate appropriate events.
+Typically these objects would be invisible and at the top of the
+hierarchy of objects.
+\end{itemize}
+The following observations should be made.
+\begin{itemize}
+\item
+Primitives should be primitive and inaccessible to the casual user.
+\item
+As far as possible these objects should have attributes that can
+be set and got to allow customisation.
+\item
+Objects should be able to determine their classes and methods.
+Where appropriate they should be able to determine where they
+are in the canvas hierarchy.
+\item
+They should also be able to identify themselves.
+\item
+All objects should have a ``save'' method.
+There should be a standard way of deriving the save method of groups
+and classes from their constituents.
+Ideally, to save space,
+only non-default settings should be saved for primitives.
+\item
+There should be two ways in which new objects/classes can be
+created.
+
+Objects can share some properties in common like
+being moved or copied together. This entails
+the creation of groups as in the drawing tool.
+
+New classes can be created, either as subclasses of
+existing classes or modifications of existing classes.
+This should of course involve some method of creating
+new attributes.
+Groups can form the basis of a new ``drawing'' class.
+Groups should have a well-defined default event handling mechanism.
+\end{itemize}
+
+\subsection{Event Handling}
+
+Event handling passes by default up the object (ie canvas)
+hierarchy. {\bf /Damage} events should be inaccessible.
+The primitives will have their own way of dealing with these.
+It {\bf should} be possible however to set backing canvases
+to be retained.
+Draw objects reside within a single canvas.
+The object therefore has to have its own event handling for
+deciding which sub-object has been pressed etc.
+
+Event logging (to a file or other object) should be possible.
+This means that it must be possible for objects to redistribute
+events.
+
+Apart from the built-in event classes the user should be able
+to create his own events and pass them around.
+It may be useful to have event classes (ie dictionary stacks).
+
+It seems that event ``programming'' will on the whole have to done
+using GoodTalk. As with HyperCard subroutines can be created
+by sending events to oneself.
+
+\subsection{GoodTalk}
+
+The syntax should be as follows:
+\begin{itemize}
+\item
+{\bf Expressions}
+All the usual arithmetic plus values from functions.
+Since PostScript is polymorphic expressions will be as well.
+\item
+{\bf Functions}
+Normal functional notation with a (variable)
+number of arguments.
+The first arguments will be already on
+the stack,
+the rest will be put on the stack. 
+These input and
+output arguments could have plusses and minusses in front of
+them to indicate I/O status.
+I think this will work though some PostScript functions
+have variable numbers of inputs and outputs.
+\item
+{\bf Control structures}
+The control structures will be:
+	\begin{itemize}
+	\item
+	sequence (eg ';')
+	\item
+	if ({\em boolean condition}) then else endif
+	\item
+	case
+	\item
+	while $\ldots$ endhile
+	\item
+	repeat $\ldots$ until
+	\item
+	forall	$\ldots$ endall
+	\item
+	onevent $\ldots$ endevent
+	\end{itemize}
+(or something easier to remember)
+\item
+{\bf Class constructors}
+New classes of events will be definable as with other object classes.
+\end{itemize}
+It is not convenient to implement GoodTalk in PostScript as
+{\sc sun} have not implemented the tokenizer and it is awkward to
+use arrays for parse trees.
+The simplest approach is to use a communication object to a 'C' coded
+process for parsing GoodTalk.
+During Parsing a special error processing dictionary should be used
+to send back error messages, so that the programmer knows where he
+has gone wrong.
+{\sl GoodTalk should be designed but not implemented at this stage.
+Since editing will happen in textedit fields (perhaps pasted from
+emacs or vi), it will be easy to add in the necessary communication
+object later.}
+
+\subsection{Editors}
+
+The ability to edit objects and object definitions should be provided.
+If the object is draw-able a picture of a ``canonical'' object should
+be available.
+We need editors for primitives such as:
+\begin{itemize}
+\item
+Drawings
+\item
+Images
+\item
+Menus
+\item
+Text fields
+\item
+Classes
+\item
+Events
+\item
+?HyperNeWS
+\item
+?Communication objects - for Prolog etc
+\end{itemize}
+These editors should be designable (or at least configurable)
+through GoodNeWS.
+With good design all the editors should be accessible through one tool.
+
+\subsection{Some Problems}
+
+There are some problems which are rather hard to see a solution to at
+the moment.
+
+There is no communication between Postscript and images in that 
+Postscript objects cannot be saved as images. This chiefly affects
+the painting tool. This is surely a tool that should be provided by
+SUN. It would be possible to add a primitive extension to do this
+if {\bf absolutely} necessary.
+The vision group can code transformations in ``C'.
+
+Similarly rendering a lot of copies of similar objects (ie pawns in 
+Chess) takes a long time. The Postscript font cache may provide a
+mechanism for making this more efficient (a factor of up to 4000).
+The font cache however does not save images in colour,
+so SUN would need to both implement them and extend the language!
+Note that if objects like pawns are defined as classes saving will
+be faster.
+Drawing will not be speeded up however.
+The Chess tool could be hand coded to use copyarea as an interim
+(unpleasant) measure.
+
+At present it does not seem worth implementing a paint tool,
+because of these uncertainties. 
+Most of the work can anyway be done by adding ``free-style''
+methods to the draw tool.
+One obvious case is to be able to sketch lines and closed figures
+and then have them approximated by splines.
+It should be possible to add extra control points to splines etc
+for greater control.
+
+\subsection{Other points}
+
+The terminal emulation windows should be improved to the
+extent that Gnu Emacs works and can be interfaced to GodNeWS.
+
+A standard mouse/menu interface should be implemented.
+This would use all three mouse buttons and perhaps
+include peel off menus.
+It would be nice if there was a Mac mode where only 1 mouse
+button is used so we can run GoodNeWS on the Mac II without
+buying a new mouse.
+
+Communication between {\sc windows} should be done (as at present)
+with a {\bf clipboard stack}.
+The stack could be of a user-defined size.
+Normally {\bf copy} and {\bf paste} push and pop this stack.
+The clipboard tool would allow the user to browse and modify the
+stack.
+
+An interesting possibility is to have two kinds of copy,
+\begin{enumerate}
+\item 
+Copy as on the Mac (copy by value).
+\item
+Copy by address, wherre further modifications to the object will
+also modify the copy.  This is important on PC's for spreadsheets and
+suchlike.
+\end{enumerate}
+
+\section{The HyperCard tool}
+
+The HyperCard clone will be the most useful component of GoodNews.
+It can be viewed as a large interactive database,
+a nice knowledge acquisition tool and lots of other things.
+The advantages that we shall have over HyperCard come from the
+hygeine of NeWS (ie PostScript),
+the closeness of HyperNeWS to GoodNeWS and the ease of interfacing
+to the language of your choice (thanks to Unix\footnote{
+Unix is a trademark of Bell Labs
+}).
+This means that editing tools can easily be launched from the 
+HyperNeWS environment for example.
+
+\subsection{Some features of the HyperNeWS tool (initial implementation)}
+
+HyperNeWS will be a user interface tool based on the GoodNeWS windowing 
+system.
+The basic object is be a card.
+Cards are composite objects which contain:
+\begin{itemize}
+\item
+A background field
+\item
+Text fields
+\item
+Buttons (with different drawings as their visible display).
+\item
+All the other panel objects.
+\item
+Pop ups -- confirm boxes, drawings, card subobjects as above.
+\end{itemize}
+Cards will be implemented as a GoodNeWS class.
+The ``extensibility'' of GoodNeWS objects means that the implementation 
+of specialised events etc will be straightforward.
+
+Cards will be organised into stacks (dictionaries of cards).
+Stacks can be organised heirarchically (why not).
+
+It may be worth having a distinguished card (a communication card),
+which will talk to external languages.
+There will be (at least) one of these for each language.
+
+Memory will be a problem with lots of stacks.
+I suggest a mechanism where only one stack is in memory at a time.
+{\sl (Arthur: does this mean {\sc sun} will have to implement garbage
+collection appropriately?)}
+
+HyperNeWS is compatible with GoodNeWS in that it can be used as just
+another class type.
+
+\subsection{Implementation status of HyperTalk primitives}
+
+The simplest way to ensure that we get the functionality of HyperCard
+is to make sure that we have the same kinds of functions.
+The following list looks at the functionality of HyperTalk and
+specifies equivalences or otherwise for HyperNeWS.
+
+For each HyperTalk primitive the following possibilities exist.
+\begin{enumerate}
+\item
+{\sc gn} -- equivalent to a previously specified GoodTalk primitive.
+\item
+{\sc ok} -- simply defined in GoodTalk.
+\item
+{\sc new} -- a new primitive that must be added.
+\item
+{\sc omit} -- dont bother to implement
+\item
+{\sc unknown} -- I don't know what it does or if we need it.
+\end{enumerate}
+I apologise for the confusion in these tables.
+Please work out your own consistent categories.
+They show that the HyperTalk primitives are,
+on the whole within the range of GoodNeWS.
+I don't think at this time that we should worry too much about
+anything like full compatibility.
+
+Implementation-wise HyperNeWS will be a good test of the cleanliness and
+generality of GoodNeWS itself.
+{\sc please} think about this this and let me have feedback.
+I'd like to get a general outline finalised for implementation by the
+end of next week at the latest.
+
+\begin{table}
+\small
+\begin{tabular}{l l l}
+{\bf HyperTalk Basis} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+Naming Objects		& {\sc ok}	& Defining things in dictionaries \\
+Stacks			& {\sc ok}	& Dictionaries \\
+Types			& {\sc gn}	& GoodNeWS has more \\
+Chunk expressions	& {\sc ok}	& How useful though? \\ 
+\hline
+on {\em event}		& {\sc gn}	& Except for ``continuing'' messages \\
+Conditionals		& {\sc gn}	& \\
+Functions		& {\sc gn}	& \\
+Event types		& {\sc ok}	& Except for ``continuous events'' \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small \begin{tabular}{l l l}
+{\bf HyperTalk Commands} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+add			& {\sc gn}	& \\
+answer			& {\sc ok}	& pop-up \\
+ask			& {\sc ok}	& pop-up \\
+beep			& {\sc omit}	& So we dont have a sound chip \\
+choose			& {\sc ok}	& Call appropriate editor and edit object \\
+			&	& selected in card \\
+click			& {\sc ok}	& Generate appropriate event \\
+close			& {\sc gn}	& \\
+convert			& {\sc gn}/{\sc ok}	& ie PostScript's cvs \\
+delete			& {\sc gn}	& With appropriate selection of standard \\
+			&	& GoodTalk methods \\
+dial			& {\sc omit}	& \\
+divide			& {\sc gn}	& From PostScript \\
+do			& {\sc gn}	& " \\
+DoMenu			& {\sc gn}	& \\
+Drag			& {\sc gn}	& Should be a draw primitive \\
+Edit Script		& {\sc ok}	& Trivial (maybe {\sc gn}) \\
+Get			& {\sc ok}	& Push onto stack \\
+Global			& {\sc ok}	& Put onto userdict \\
+Go			& {\sc ok}	& \\
+Hide			& {\sc gn}	& The show attribute set false \\
+Multiply		& {\sc gn}	& Postscript \\
+Open			& {\sc gn}	& Communication objects \\
+Play			& {\sc omit}	& See above (beep) \\
+Pop			& {\sc gn}	& A stack (PS) \\
+Print			& {\sc gn}	& By convention all objects can be printed \\
+Push			& {\sc gn}	& See pop \\
+Put			& {\sc gn}	& See def (PS manual) for object's dict \\
+read			& {\sc gn}	& Communication object (+ Unix) \\
+Reset Paint		& {\sc gn}	& But only draw (see text) \\
+Send			& {\sc gn}	& Create an event \\
+Set			& {\sc gn}	& \\
+show			& {\sc ok}	& \\
+Sort			& {\sc ok}	& Useful primitive \\
+Subtract		& {\sc gn}	& PS \\
+Type			& {\sc gn}	& Part of TextEdit fields \\
+Visual			& {\sc omit}	& Too hard $\ldots$ (nicest bit of HC) \\
+Wait			& {\sc unknown} & What's it for? \\
+Write			& {\sc ok}	& Communication object \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small\begin{tabular}{l l l}
+{\bf HyperTalk Functions etc} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+Operators		& {\sc gn}	& PS \\
+Constants		& {\sc gn}	& Dictionaries \\
+Easy Functions		& {\sc gn}	& PS \\
+ParamCount		& {\sc omit}	& Do we need it? \\
+Params			& {\sc ok}	& Do we need it? \\
+Result			& {\sc ok}	& With redefinition of error dictionaries \\
+Target			& {\sc unknown} & What is this? \\
+Tool			& {\sc ok}	& (I think) \\ \hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small\begin{tabular}{l l l}
+{\bf HyperTalk Properties} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline 
+userLevel		& {\sc omit}	& Probably crucial \\
+powerKeys		& {\sc omit}	& Always true \\
+blindTyping		& {\sc omit}	& Why?? \\
+editBkgrnd		& {\sc omit}	& Done with drawtool anyway \\
+language		& {\sc omit}	& English \\
+Cursor			& {\sc gn}	& {\sc gn} does it better \\
+lockScreen		& {\sc ok}	& Something better maybe?? \\
+dragspeed		& {\sc omit}	& Our mouse works differently. As far \\
+			&	& as I can see only need for paint. \\
+numberformat		& {\sc ok}	& But later \\
+lockmessages		& {\sc ok}	& But {\sc gn} has more power \\
+lockrecent		& {\sc ok}	& If considered necessary \\
+WindowProps		& {\sc ok}	& Get \\
+Painting Props		& {\sc ok}	& In draw tool primitives \\
+Stack Properties	& {\sc ok}	& Except freesize is unnecessary \\
+Others			& {\sc ok}/{\sc gn}	& These are all set/get properties of {\sc gn} \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\end{document}
+

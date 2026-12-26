@@ -1,0 +1,212 @@
+\documentstyle[11pt,palatino,a4]{article}
+\title{Trip report --- Sun Microsystems, March 11--15 1991}
+\author{Tim Niblett}
+\date{18th March 1991}
+\begin{document}
+\maketitle
+
+\section{Background}
+
+The outcome of the trip to Sun last September was an agreement
+to follow a twin-track 
+approach to our cooperation.
+We would start a collaborative research contract
+on the one hand, and pursue the possibility of licencing our software and
+delivering our ``know-how'' to Sun on the other.
+
+The collaborative research contract was finalized last October, and we have
+been working on this contract in the intervening six months.
+Meanwhile Rafael Bracho, who heads the TNT group at Sun with whom we are
+collaborating has been chasing up on the possibility of a more commercial
+relationship.
+The discussions we had during our trip focussed on technical directions,
+as well as the possible shape of our commercial relationship.
+I shall discuss both.
+
+\section{Business Relationship}
+
+There are three products under discussion.
+HyperNeWS 1.4, which embodies the work we have pursued over the past three
+years in developing novel interface ideas:
+PdB which translates from a C-like language to PostScript,
+making HyperNeWS and NeWS more generally potentially much more usable by
+sharply reducing the learning curve necessary to develop applications;
+and HyperNeWS 2.0 (codenamed {\sc cool} inside Sun),
+which is a reworked version of HyperNeWS designed to be compatible with the
+OpenWindows platform, and which can be developed into a fully commercial
+package.
+The intention is that these products, and the associated know-how
+be sold to Sun.
+
+The TNT group has limited resources which means that a one-off purchase
+of the software is impractical. 
+The suggestion that has been tabled is that Sun pay a limited down-payment
+of \$250,000, staged over six to twelve months, and simultaneously offer 
+Turing a two year research contract, starting the 1st October 1991,
+with a value of \$300,000 per annum.
+The down-payment will be scheduled to coincide with the delivery of PdB
+and HyperNeWS 2.0, which I discuss in the next section.
+Inside Sun this is being sold on the basis that Rafael will need to hire
+two less people given the technical input and software provided by Turing.
+Inside Turing this money could be considered as a payment of \$150,000 per
+annum for rights to the software delivered under the above schedule,
+and a research contract (1 person) for two years.
+In this year it would count as a contract for two people,
+with a payment of \$100,000 for software rights.
+
+\subsection{Intellectual property}
+
+The exact shape of the agreement on intellectual property which we
+reach with Sun is very important.  The Institute's general position,
+which is that we retain full rights to all our software and licence it
+to third parties is not acceptable to Sun. The reason is simple --- we
+are talking about system software to which they will have a hard
+commitment, and they feel that ownership is the only way to provide
+the guarantees they need.
+
+The agreement in principle which we reached last time is that TI will
+be permitted to use any software for internal purposes, including the
+servicing of contracts, support of existing customers, and research
+and development.
+This will include the continuing rights to licence and distribute
+HyperNeWS1.4.
+
+There are two issues which are of concern to me.
+Firstly,
+if we sell PdB to Sun we shall be unable to use it for any other
+version of HyperNeWS, unless we retain the right to (for example)
+distribute binaries of a version which is incompatible with that
+supplied by Sun.
+PdB is the core of HyperNeWS 2.0.
+Secondly,
+there is a possibility that Sun will diverge from the architecture
+of HyperNeWS2.0 and develop a system very tightly coupled with TNT
+with substantially less functionality.
+If this were to happen, and we had no way of continuing with
+our more ambitious programme of work, the future of HyperNeWS as a 
+vehicle for our personal research interests would be seriously compromised.
+
+I see one of the main goals of our negotiation as being the resolution
+of these intellectual property issues in the most satisfactory way.
+I believe that this will be possible given the good will on both sides.
+
+\subsection{Delivery schedule}
+
+Rafael would like to take delivery of PdB as soon as possible, 
+so that code can be shipped by Sun with OpenWindows Version 3.0.
+The date by which a working version of an upgraded PdB would need to
+be delivered to meet this schedule is the 17th May 1991.
+Specification of the additional work required by Turing is discussed
+in Section~\ref{sec:pdb-work}.
+
+The schedule for HyperNeWS is less fixed at present.
+The work being undertaken here is a joint cooperation between Sun and Turing,
+and there are still a lot of technical problems to be solved relating to the
+integration of TNT and HyperNeWS.
+These are discussed in Section~\ref{sec:hn-work} below.
+
+\section{Technical discussions and directions}
+
+The technical discussions fell into two parts:
+a presentation by Arthur and myself of the work that we've been doing over the
+past six months, and some fairly difficult discussions about how to proceed
+so as to produce a system with the features of HyperNeWS that can be
+maintained and interacts with TNT in a desirable way.
+We also discussed the possible uses of PdB, and ways in which it can be
+modified to provided a CPS replacement for use with the TNT toolkit.
+I shall start by summarising the PdB discussions.
+
+\section{PdB \label{sec:pdb-work}}
+
+We have proven over the past six months that PdB,
+functioning as a translator from C to PostScript,
+is powerful enough and efficient enough to implement HyperNeWS.
+This means that it is powerful enough to function as a replacement for CPS,
+which will mean that users of the TNT toolkit will no longer have to
+program in PostScript.
+
+It is impractical for TNT to be converted to PdB, but possible for
+header files to be written which will provide a definition of TNT which
+can be used by TNT programmers.
+For this to be possible some changes to the core of PdB are required,
+as well as syntactic extensions to accomodate the TNT classing mechanism.
+Arthur has defined the changes to the core C to PostScript code,
+and Rafael's group will provide a definition of the syntactic extensions
+they require.
+
+We defined three stages of work.
+\begin{enumerate}
+\item
+The core changes to PdB,
+which include a rewrite to separate the pre-processor, compiler
+and peephole optimizer;
+a change to the semantics to make dictionary references pointers,
+and the associated introduction of multiple return values via structures.
+\item
+The definition (by Sun)
+and implementation (by Arthur) of a syntax for classes which
+will allow for the type-checking of mixin class definitions.
+\item
+Checking and debugging of the code,
+and construction of a demonstration program.
+\end{enumerate}
+The deadline for inclusion in OpenWindows 3.0 states that Phase 2
+above must be completed by the 17th of May.
+
+\section{HyperNeWS \label{sec:hn-work}}
+
+We have been aware for some time, and it became crystal clear during
+our discussions that the work we have done has succeeded brilliantly in
+isolating and implementing a unified system which has several features
+such as persistence, parent scope, plug in and shared classes which seem
+to be essential for an {\sc open look} compatible version of HyperNeWS.
+We have {\em not} managed to find a satisfactory way of integrating 
+HyperNeWS and TNT.  The requirements for this integration are primarily
+threefold
+\begin{enumerate}
+\item
+HyperNeWS should use the base level services provided by TNT.
+\item
+As little of the code for the {\sc open look} components as possible
+should be duplicated.  
+A considerable proportion of the development
+time for TNT has gone into these classes.
+\item
+When changes or extensions to the low level services of TNT,
+such as internationalisation,
+changes to protocols for interaction with X,
+or the development of mouseless {\sc open look}
+are made they should be inherited seamlessly by {\sc cool}.
+\end{enumerate}
+We have substantially met goal (1),
+but not goal (2) or (3) which depends on (2).
+
+There was a lot of discussion about how these integration goals
+could be met.
+Despite considerable thought we have not been able to come up with a clean
+and feasible solution.
+It was agreed that Rafael's group would look into the problems involved as
+a matter of urgency and try to determine a strategy for either using
+our core code and integrating with TNT, or for implementing our core ideas
+within TNT somehow.
+In a couple of months (mid to end May) we should meet and try to determine
+a precise strategy for the development of {\sc cool} in the shortest possible
+time-frame.
+
+\section{Conclusions}
+
+Rafael has made a very strong commitment to {\sc cool} both in terms
+of his credibility, but also in terms of technical direction and
+commitment of the time of his staff.
+The money on the table is certainly the maximum that we can expect.
+We have the chance of making a significant contribution to an
+important software area, and one in which millions of people could use
+the software we are working on, and its a chance which I think we
+should take.  
+However,
+we must take great care in the negotiations with Sun to ensure that we
+get the best possible deal in terms of intellectual property rights,
+to ensure that if the work with Sun fails in any way we shall be at
+liberty to proceed further ourselves.
+
+\end{document}

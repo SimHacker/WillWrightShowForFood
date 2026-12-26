@@ -1,0 +1,86 @@
+\documentstyle[11pt,headerfooter,a4]{article}
+\pagefooterlinetrue
+\def\program{HyperLook}
+\pagefooter{\sf Turing Confidential}{\sf\thepage}{\sf DRAFT 15/5/92}
+\def\head{QC, Support and Bug Fix Policies for \program{}}
+\begin{document}
+\begin{tabbing}
+{\Large\bf\head}\\
+\` Tim Niblett\\
+\` 15th May 1992
+\end{tabbing}
+\section{Quality Control statement}
+
+\program{} has been developed to the highest standards. It has been
+thoroughly tested and is as free from errors as we know how to make
+it.  We have also made \program{} as easy to install and use as
+possible.
+
+\section{First level support}
+
+First level support for \program{} is provided by resellers, and
+consists of:
+\begin{itemize}
+\item{} Support on installation and media problems to customers.
+\item{} Front line bug support, where the problem can be resolved by
+  careful reading of the manual.
+\item{} Informing the customer of a work-around to bugs which have
+  been notified by Turing to the reseller.
+\item{} Passing on bug notifications (on new bugs) from customers to
+  Turing. Customers will specify the severity of bugs.
+\end{itemize}
+
+\section{Second line support}
+
+The Turing Institute provides second-line bug fix support.  Our goal
+is to provide the highest quality of support for bugs.  This will be
+helped by the fact that, based on the historical bug rate for
+\program{}, there will not be many bugs.
+
+\subsection{Bug statuses and triggers}
+
+Bugs will be given the following status:
+\begin{description}
+\item[Reported] A bug is entered into the database when reported by a
+  reseller. Resellers will be provided with forms detailing the
+  information we require. A check is made to ensure that this is not a
+  previously reported bug.
+\item[Acknowledged] An acknowledgement is sent to the customer within
+  24 hours of the bug being {\bf reported}. Acknowledgement is by
+  Email and Fax. If a bug is not {\bf acknowledged} within this period
+  action must be taken.  If a bug has not been {\bf fixed} with 96
+  hours an explanation should be sent to the customer.
+\item[Active] The bug is being worked on. A bug may be {\bf active}
+  before it is acknowledged. If a bug is {\bf active} 72 hours after
+  receipt action must be taken.  If it will be active for longer than
+  96 hours an explanation should be sent to the customer.
+\item[Fixed] Once a bug has been solved it must be recorded in the
+  bug database, together with the fix. Fixes include:
+  \begin{itemize}
+  \item{} Corrections to the manual.
+  \item{} Additions to the manual.
+  \item{} A patch to the software.
+  \end{itemize}
+\item[Answered] The fix has been sent to the user.  If this does not
+  happen within 24 hours of the bug being fixed, an alert is
+  raised.
+\item[Distributed] The fix has been distributed to resellers.
+\end{description}
+
+\subsection{Bug severity}
+
+Bugs are classified by severity.  There are four classes.
+\begin{enumerate}
+\item{} {\bf Fatal.} The software is unusable because of this bug.
+  {\em For example, stacks are always corrupted on save.}
+\item{} {\bf Serious.} A significant portion of the functionality of
+  the software is unusable. {\em For example, slider objects can't be
+  saved.} 
+\item{} {\bf Annoying.} Errors occur that the user can cope with but
+  are annoying. {\em For example, a stack may need to be explicitly
+  redrawn.}
+\item{} {\bf Minor.} Minor errors, which should be fixed, but that
+  don't inconvenience the user.
+\end{enumerate}
+
+\end{document}

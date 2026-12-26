@@ -1,0 +1,580 @@
+\cchapter{A provisional API \label{chap:api}}
+
+\begin{manpage}
+
+\subtitle{General remarks}
+
+The API of \HN\VERSION{} has been developed to be as consistent,
+clear and simple as possible.
+The documentation here is partial and fragmentary,
+and we cannot as yet provide any commitment to any elements.
+Some general points are in order.
+\begin{itemize}
+\item
+Only names which agree with \PDB{} are used (no `?' and
+   `-' characters), the only exception is the `@' character which
+   is allowed only at the begin of names.
+\item
+All names are in lower case, except for names of methods which
+   are commonly sub-classed in scripts.
+\item
+Where possible methods have 0 or 1 results (\PDB{}%
+\footnote{
+See the \PDB{} manual for a discussion of possible changes to
+\PDB{} to allow multiple return arguments.
+}requirement).
+
+\item
+Where possible we use the same names as the \TNT{} API.
+\end{itemize}
+
+The \PDB{} manual, Chapter~\ref{chap:kernel} and
+Appendix~\ref{chap:class} explain the theory behind
+and the implementation of \HN{} classes.
+Chapter~\ref{chap:struct} should be read carefully. 
+A provisional API for each of the most important \HN{} classes is 
+given below. It is important to realize that the API behaviour is 
+inherited as indicated by the class tree of Figure~\ref{fig:groupclass}.
+
+\subtitle{Class object}
+
+Some facts about objects:
+\begin{itemize}
+\item
+Every object can have a name.
+\item
+Every object can contain other objects. Every object is a container.
+\item
+Every object class defines which variables are persistent (which are saved).
+\item An object can be in one of two states.
+  \begin{enumerate}
+  \item {\bf rooted}. 
+  The object (and all its ancestors) are installed in the container
+     hierarchy. The \var{ParentDictArray} of the object 
+     is set up so that it contains
+     all the instance dictionaries of its ancestors.
+  \item {\bf not rooted}.
+  The object has no root. It is {\em not} installed in the container
+     hierarchy. 
+     An object's \var{ParentDictArray} now only contains its shared class 
+     and its base class. An object which is not rooted only contains its
+     persistent variables.  An object is not rooted when it is in transition,
+     that is when it is on the clipboard (copied), on disk etc.
+  \end{enumerate}
+\end{itemize}
+
+\subsubtitle{Classes}
+
+\function{object self()}
+	Returns the object itself.
+
+\function{shared\_class *classes()}
+	Returns the array of classes. 
+
+\function{boolean understands(name message)}
+	Returns true if the object understands the indicated message.
+
+\function{boolean descendantof(name classnm)}
+	Returns true if the objects class is the indicated class or if
+	it is a descendant of indicated class.
+
+\subsubtitle{Naming}
+
+\byhand{{\rm name} nm}
+	The name of the object. A persistent variable.
+
+\function{char *namestr()}
+	Return a string representation of the objects name.
+
+\function{boolean rename(name newname)}
+	Attempt to assign a new name to the object. Returns false if
+	the name is already used, is invalid or cannot be assigned.
+
+\function{void newname()}
+	Assign a new name to the object. An arbitrary unique name is chosen.
+
+\function{object find\_name(name addres)}
+	Given a name find the object associated with it.
+
+\function{object find\_path(name *path)}
+	Given a path of names find the object indicated by it. Note that
+	element 0 of the path is already resloved (is the current object).
+
+\function{object find\_object(any *address)}
+	Find an object by name or path. Returns null if the object is not found.
+	
+\subsubtitle{Container hierarchy}
+
+\function{object @parent()}
+	The parent of the object or null if the object is not rooted.
+	The root container of the container hierarchy also returns null.
+
+\byhand{{\rm object} *members}
+	A persistent variable containing all the members of the object.
+
+\function{object *parents()}
+	The array of parent objects.
+
+\function{boolean rooted()}
+	True if the object is in the container hierarchy.
+
+\function{void reparent(object *newparents)}
+	Assign new parents to the object (make the object rooted).
+
+\function{void initmember(object m)}
+	Initialize the new member object (reparent it).
+
+\function{void addmember(object m)}
+	Add a new member to the object. It is added to the end of the
+	members array.
+
+\function{object newmember(name classnm)}
+	Create a new member object of the indicated class.
+
+\function{void removemember(object m)}
+	Remove a member object.
+
+\function{void delmember(object m)}
+	Remove and destroy a member object.
+
+\function{boolean setscript(char *pdb, char *ps)}
+	Set the script of an object. This in effect creates a new shared class
+	which replaces the original shared class of the object.
+
+\subsubtitle{Initialization}
+
+\function{void OnInit()}
+	Called when the object has been rooted. Note that the parent
+	might not have been initialized yet.
+
+\function{void oninit()}
+	Intialize the object and its members.
+
+\subsubtitle{Variables}
+
+There are three types of variables:
+\begin{enumerate}
+\item	{\bf Class} Defined in the class using `def'.
+\item	{\bf Instance} Promoted variables.
+\item	{\bf Scoped} Must be promoted in at least on of the objects' parents.
+\end{enumerate}
+
+\byhand{{\rm name *}persistent}
+	The list of persistent variables.
+
+\function{void persist(name var)}
+	Mark a variable as persistent. This function only has meaning 
+	at compile time.
+
+\function{void unpersist(name var)}
+	Make a variable a not persistent. This undoes the effect of
+	\var{persist}.   This function only has meaning 
+	at compile time.
+	
+\function{void promote(name var, any value)}
+	Promote a class or scoped variable to an instance variable.
+
+\function{void softpromote(name var, any value)}
+	Promote a variable to an instance variable only if needed. That is
+	when the new value is different from the unpromoted value.
+
+\function{void unpromote(name var)}
+	Un promote an instance variable to a scoped or class variable.
+
+\function{boolean promoted(name var)}
+	Check if a variable is promoted to an instance variable.
+
+\function{boolean scoped(name var)}
+	Check if a variable is a scoped variable.
+
+\subsubtitle{Housekeeping}
+
+\function{void destroy()}
+	De-allocate data and cleanout the instance. Never needs 
+	to be called explicitly.
+
+\subsubtitle{Message passing}
+
+\byhand{{\rm boolean} logging}
+	Scoped variable.
+
+\function{void deliver\_self(name message)}
+	Call the indicated method in the current context.
+	Log the message and report errors.
+
+\function{void deliver\_parent(name message)}
+	Deliver a message to the parent object.
+
+\function{void deliver(name message)}
+	Deliver a message either (if possible) to the object itself
+	or to the parent of the object.
+
+\function{void doit(any thing)}
+	Execute a \PS{} object in the object's context.
+
+
+\subtitle{Class drawable}
+
+\byhand{{\rm matrixtype} mx}
+	The matrix of the object.
+
+\byhand{{\rm float} w}
+	The width of the object;
+
+\byhand{{\rm float} h}
+	The height of the object;
+
+\function{float x()}
+	The x postion of the object in its parent's coordinate system.
+
+\function{float y()}
+	The y postion of the object in its parent's coordinate system.
+
+\byhand{{\rm graphicsstatetype} gs}
+	The graphics state of the object 
+	(or null of the object is not visible).
+
+\subsubtitle{Graphics state management}
+
+Every object has a graphics state which is set by \proc{ginit()}. 
+However, since
+graphics states are complex objects it is 
+desirable to manage them efficiently.
+The system therefore supports the dynamic allocation of graphics states.
+
+\function{void gstart()}
+	Allocate the graphics state if needed. Called when the object
+	becomes visible at the very first time.
+
+\function{void gstop()}
+	Deallocate the graphics state (if any). Called when the object
+	is about to become invisible.
+
+\function{void greset()}
+	Invalidate the graphics state (if any). Called when any
+	component of the graphics state is changed.
+
+\function{void gset()}
+	Compute the graphics state from the parent graphics state.
+	Is called with the object's parent graphics state set.
+
+\function{void ginit()}
+	Initialize (set and create if needed) the graphics state.
+
+\function{void gexec(name proc)}
+	Execute \var{proc} in the object's graphics state. The current graphics
+	state is saved. proc is not called if the object is invisible.
+
+\function{void gexeca(name proc, any *args)}
+	Execute \var{proc} in the object's graphics state. The current graphics
+	state is saved. \var{proc} is not called if the object is invisible.
+	\var{args} is an array of arguments passed to \var{proc}.
+
+\function{void gfix(name proc)}
+	Similar to \proc{gexec} but called when damage to the 
+	parent window has occured.
+	\var{proc} is not called when 
+	the path of the object does not intersect the
+	damaged area.
+
+\subsubtitle{Mapping}
+
+The scoped variable \var{/visible} has a default value \var{true}. An object
+can be visible or not. If it is not visible then there must be at least
+one parent (or self) which has promoted \var{/visible} to false.
+An object promoting \var{/visible} to false 
+causes all members to be invisible.
+
+\byhand{{\rm boolean} visible}
+	\var{true} if an object is visible.
+
+\function{boolean mapped()}
+	True if an object is mapped. 
+	This does not mean that it must be visible.
+
+\function{void map()}
+	Map an object, causes \proc{damage()} to be called if needed.
+
+\function{void unmap()}
+	Unmap an object, causes \proc{damage()} to be called if needed.
+
+\function{void onopen()}
+	Called when an object has become visible. Calls \proc{OnOpen()}.
+	Calls \proc{gstart()} to establish the graphics state.
+
+\function{void OnOpen()}
+	Called when an object has become visible.
+
+\function{void onclose()}
+	Called when an object is about to become invisible. 
+	Calls \proc{OnClose()}.
+	Calls \proc{gstop()} to free the graphics state.
+
+\function{void OnClose()}
+	Called when an object is about to become invisible. 
+
+\subsubtitle{Slaves}
+
+\byhand{{\rm drawable} \@owner}
+	The owner object of a slave. The default value is \var{null}.
+
+\byhand{{\rm drawable *}slaves}
+	The list of slave objects.
+
+\function{void addslave(drawable s)}
+	Add a slave to the slaves list. Will call \proc{initmember()} to 
+	initialize the slave object.
+
+\function{void removeslave(drawable s)}
+	Remove a slave from the slaves list.
+
+\function{void delslave(drawable s)}
+	Remove a slave from the slaves list and destroy it.
+
+\function{void owner\_open()}
+	Called to notify a slave object that the owner has been opened. The
+	default action is to call \proc{map()}.
+
+\function{void owner\_close()}
+	Called to notify a slave object that the owner has been closed. The
+	default action is to call \proc{unmap()}.
+
+\subsubtitle{Painting}
+
+\function{void path()}
+	Adds the path of the object to the currentpath. The caller must set
+	the graphics state.
+
+\function{void paint()}
+	Calls \proc{Paint()} using \proc{gexec()} to draw the object.
+
+\function{void fix()}
+	Calls \proc{Paint()} using \proc{gexec()} to draw the object.
+
+\function{void Paint()}
+	Called using \proc{gexec()} or \proc{gfix()} to draw the object.
+
+\function{void damage()}
+	Causes the area occupied by the object 
+	to be redrawn at some later point in time.
+
+
+\subsubtitle{Location and size}
+
+\byhand{{\rm boolean} fixedwidth}
+	True if the user can change the width of an object.
+
+\byhand{{\rm boolean} fixedheight}
+	True if the user can change the height of an object.
+
+\byhand{{\rm float} minwidth}
+	The minimum width of an object.
+
+\byhand{{\rm float} minheight}
+	The minimum height of an object.
+
+\byhand{{\rm float} preferredwidth}
+	The nearest preferred width of an object. If the width is fixed this
+	should always be the same value;
+
+\byhand{{\rm float} preferredheight}
+	The nearest preferred height of an object. If the height is fixed this
+	should always be the same value;
+
+\function{void preferredshape()}
+	Reshape the object to its preferred dimensions.
+
+\function{rectangle bounds()}
+	returns \var{[x,y,w,h]}.
+
+\function{void move(float X, float Y)}
+	Move the object to location \var{x,y} 
+	in its parent's coordinate system.
+	Updates are issued where needed. The object's parent is invalidated.
+
+\function{void rmove(float X, float Y)}
+	Move the object relative to its current position.
+
+\function{void reshape(float X, float Y, float W, float H)}
+	Change the position and size of an object. Updates are issued
+	where needed. The specified \var{W} and \var{H}
+	is restricted to the values
+	specified by minwidth, minheight etc. The object and its parent is
+	invalidated.
+
+\subsubtitle{Validation}
+
+An object becomes invalid when its width or height are changed. When the
+object is validate it has the change to arrange its member object in
+the new dimensions or to arrange its internal data.
+
+\byhand{boolean invalid}
+	A boolean indication when an object is invalid 
+	(default is \var{false}).
+
+\function{void invalidate()}
+	Make an object invalid. Is automatically called when an object
+	is reshaped or moved.
+
+\function{void validate()}
+	Validate an object. Apply a placement algorithm to its members and
+	allow the object to validate its data 
+	(see \proc{Validate()}). \proc{validate} is
+	automatically called when an object becomes visible.
+
+\function{void Validate()}
+	Called when the internal data of an object may need validation.
+
+\subsubtitle{Placement}
+
+Placement is the manner in which a container places its member objects. 
+Placement
+is computed when an object has become invalid. 
+Note that a placement algorithm
+should move the object around but it should not change its size (although
+this is possible).
+
+\byhand{{\rm name} placemode}
+	The name of the placement algorithm which is applied when an object has
+	become invalid. Values can be:
+	\begin{description}
+		\item [\var{/left2right}] left to right, top to bottom
+		\item [\var{/top2bottom}] top to bottom, left to right
+		\item [\var{/none}] No placement algorithm
+		\item [\var{null}] Position objects.
+	\end{description}
+
+\byhand*{{\rm name} justification}
+\byhand*{{\rm float} place\_h}
+\byhand{{\rm float} place\_v}
+	Parameters used by the placement algorithms. Usually the gap width
+	between objects or the cell width. \var{justification} is scoped and
+	can have the values \var{/Left}, \var{/Centered} or \var{/Right}.
+
+\function{void placement()}
+	Apply the placement algorithm indicated by 
+	\var{placemode} to the members.
+	If the placement algorithm is not known (none of the above) it will
+	call \proc{Placement(\var{placemode})}.
+
+\function{void Placement(name mode)}
+	Called by \proc{placement()} when it does not understand the algorithm
+	specified by \var{placemode}.
+
+\function{void setplacement(name mode)}
+	Change the placement of an object.
+
+\function{void setjustification(name justify)}
+	Change the justification \var{/Left}, \var{/Right}, \var{/Centered}.
+	
+
+\subsubtitle{Position}
+
+Positioning is the process of positioning a single object in the space defined
+by its parent. 
+\proc{position()} is invoked by \proc{placement()} when it is up to the
+member objects to decide where they want to go.
+
+\byhand*{{\rm float} posN}
+\byhand*{{\rm float} posS}
+\byhand*{{\rm float} posE}
+\byhand{{\rm float} posW}
+	Positioning paramters. For example \var{posN} is the requested distance
+	between the north edge of the object and the north edge of its parent.
+
+\function{void setposition(any W, any S, any E, any N)}
+	Set the positioning variables (see above).  
+	Arguments are \var{null} or a float.
+	For example: 
+	\begin{verbatim}
+        setposition(null,0,10,0)
+	\end{verbatim}
+	Means position the object so that
+	it fits the vertical dimensions of its parent \var{(S, N)} and is positioned
+	10 points from the East border of the parent.
+
+\function{void Position(float X, float Y, float W, float H)}
+	Position the object to the new location indicated by 
+	\var{X}, \var{Y}, \var{W}, \var{H}. 
+	The default
+	action is to call \proc{reshape()}.
+
+\function{void position(float W, float H)}
+	Position an object given the \var{W}, \var{H} dimensions 
+	and the positioning parameters
+	\var{posN}, \var{posS}, \var{posW}, \var{posE}. 
+	Automatically called by \proc{placement()} when no
+	placement algorithm is given.
+
+\subsubtitle{Menu handling}
+
+\function{void OnMenu()}
+	Called using \proc{gexec()} if the user clicks the menu button in the
+	object and the object's menu is not null.
+
+\function{void onmenu()}
+	Called when the user clicks the menu button on the object.
+	If the object has a menu \proc{OnMenu()} is called otherwise control
+	is passed on to the parent.
+
+\function{menu @menu()}
+	Creates a menu using \proc{createmenu()} if the object is visible. 
+	Returns \var{null} 
+	if there is no menu or when the object is not visible.
+
+\subsubtitle{Mouse}
+
+\function{void OnSelect()}
+	Called using 
+	\proc{gexec()} when the user clicks the {\sc select}
+	button in the object.
+
+\function{void OnAdjust()}
+	Called using \proc{gexec()}
+	when the user clicks the {\sc adjust} button in the object.
+
+\function{void onselect()}
+	Calls \proc{OnSelect()} using \proc{gexec()}.
+
+\function{void onadjust()}
+	Calls \proc{OnAdjust()} using \proc{gexec()}.
+
+\subsubtitle{Hit detection}
+
+\function{boolean inpath(eventtype e)}
+	Return \var{true} if the event 
+	coordinates lie inside the path of the object.
+
+\function{drawable hit(eventtype e)}
+	Return the object (or \var{null}) which contains the event coordinates.
+
+\subsubtitle{Focus handling}
+
+The focus is the object which receives the characters when the user types in
+a window. It is up to each object to request the focus as a result of some 
+event. In general, inside a window, the focus should be requested when
+an object is clicked in. Focus management between windows is handled by
+\TNT{} and needs no special attention.
+
+\function{name focus\_state()}
+	Return the current focus state of the object. Returns \var{/none}
+	if the
+	object does {\em not} have the focus, 
+	returns \var{/inactive} if the object has
+	the focus but the window hasn't and returns 
+	\var{/active} if the object
+	has the focus {\em and} the window has the focus.
+
+\function{void request\_focus()}
+	Called by an object to request the focus. 
+	\proc{focus\_change()} will be
+	called if the focus state of the object changes.
+
+\function{void focus\_change()}
+	Called when the object's focus state changes (usually as a result of
+	a \proc{request\_focus()}
+	or because the window becomes the current focus).
+
+\end{manpage}
+
+

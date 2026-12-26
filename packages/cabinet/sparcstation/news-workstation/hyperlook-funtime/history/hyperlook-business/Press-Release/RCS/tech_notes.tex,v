@@ -1,0 +1,657 @@
+head	1.1;
+access;
+symbols;
+locks
+	tim:1.1; strict;
+comment	@% @;
+
+
+1.1
+date	92.06.03.11.08.35;	author tim;	state Exp;
+branches;
+next	;
+
+
+desc
+@Technical notes to accompany press release
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@% $Id$
+\documentstyle[11pt,headerfooter,a4]{article}
+\pagefooterlinetrue
+\pageheaderlinetrue
+\pageheader{\sf Not for external release}{}{\sf Draft of \rm\today}
+\pagefooter{\sf\copyright{} The Turing Institute 1992}{}{\sf Page \thepage}
+\reversemarginpar
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\def\hl{{\sc HyperLook}}
+\input{picdef}
+\begin{document}
+\begin{center}
+{\Huge\bf Technical background on the Turing Institute's \hl{}}
+\end{center}
+
+\section{Open windows with \hl{}}
+
+The Turing Institute's \hl{} brings a revolution to the ease with
+which complex applications and their interfaces can be developed.
+\hl{} spans the whole range of users, from non-programmers and casual
+programmers to serious developers of advanced mutlimedia applications.
+
+\section{\hl{} and the casual user}
+
+\hl{} can be used by a wide variety of people.  It can usefully be
+used without programming, in much the same way as Apple's HyperCard.
+It uses the same stack and card model for windows, and has a similar
+range of objects. This makes \hl{} ideal for notes, address books,
+presentations etc. \hl{}'s built-in graphics editor provides unique
+abilities for presentations.  Graphics can be imported and exported
+from a wide range of third party programs. An example of 
+
+\section{Casual programming and \hl{}}
+
+Just as with HyperCard users can learn to write casual programs with
+\hl{} very quickly. Unlike HyperCard users can do this either by using
+the built-in scripting language -- a form of PostScript, or by using
+the language of their choice. This is possible because \hl{} sits in
+the multiprocessing environment of Unix. 
+
+\subsection{Applications to go}
+
+In Figure~\ref{fig:hamburger} is a \hl{} window with two buttons and a
+text field.  The buttons are shaped like hamburgers.  This stack was
+created by direct manipulation, with no programming involved. The
+interesting shape of the hamburger buttons was designed using the
+\hl{} graphics editor.
+\begin{figure}[tbp]
+  \special{psfile="hamburger.eps",hscale=0.5,vscale=0.5}
+  \caption{The hamburger stack}
+  \label{fig:hamburger}
+  \special{psfile="message.eps",hscale=0.5,vscale=0.5}
+  \caption{The message stack}
+  \label{fig:message}
+\end{figure}
+Let's say that we want to press either of the hamburger buttons and
+have a message come up. If the crossed button is pressed the message
+says ``Please reconsider my offer!'', if the other hamburger is
+pressed the message is ``That is very nice for you'' and the hamburger
+stack disappears.
+
+\begin{figure}[tbp]
+  {\small\begin{verbatim}
+#include <stdio.h>
+#include <hyperlook.h>
+
+int yes()
+{
+        hl_send0("Message", "Init",
+		 hl_new_string("That is very nice for you."), 0);
+	return -1;
+}
+
+int no()
+{
+	hl_send0("Message", "Init",
+		 hl_new_string("Please reconsider my offer!"), 0);
+	return 1;
+}
+
+main(argc,argv)
+int argc;
+char *argv[];
+{
+	hl_verbose = 1;
+
+	hl_start(argv[0]);
+	hl_path(0);
+	hl_connect("Hamburger");
+	hl_show("Hamburger");
+	hl_register(yes, "Hamburger:yes", "Action");
+	hl_register(no, "Hamburger:no", "Action");
+	hl_listen(hl_forever);
+	hl_hide("Hamburger");
+	hl_stop();
+}
+
+  \end{verbatim}}
+  \caption{The C code to drive the hamburger stack}
+  \label{fig:hamburger-code}
+\end{figure}
+\section{\hl{} and multimedia applications}
+
+\section{\hl{} is open-ended}
+
+
+
+\section{The window wars}
+
+There has been much discussion in the past year about the ``window
+wars'' being waged by the major software and hardware vendors.  The
+emphasis has been on the Graphical User Interfaces provided by
+different manufacturers: Mac windows, Microsoft Windows, Motif,
+OpenLook, NextStep etc. etc.  Little attention has been paid the
+underlying programming issues, and the vastly complex software
+mechanisms that underly the graphical look and feel of these
+interfaces.
+
+To some extent this is natural; most users are using their machines
+with software packages which have been programmed by others, and their
+concern is that these packages work as well as possible.  The
+underlying mechanisms by which they are implemented are not of
+interest.  If the professional programmers who produce their software
+are enmeshed in complexity this does not matter.
+
+There are two reasons why this attitute should be challenged.
+Firstly, there are millions of users who {\em do} want to program, and
+the complexity of the software tools they must use can be a
+significant deterrent.  Secondly, if it is difficult and
+time-consuming to produce software, these costs will inevitably be
+passed on to the purchasers of software.  We are all paying more than
+we need to for software because complex tools are being used.
+
+All of the systems mentioned above have a common software architecture
+--- they consist of libraries of routines which are linked in to your
+application at compile time.  These libraries are of extraordinary
+complexity, requiring several hundred pages of manuals, and the memory
+of an elephant to absorb them.
+
+In this article we shall describe the Turing Institute's attempt to
+escape from the labyrinth of interface libraries by developing a tool,
+\hl{}, which significantly simplifies the programming effort
+required to develop user interfaces, whilst providing a complete
+environment with no artificial limitations.
+
+The underlying windowing system on which the \hl{} environment
+has been developed is Sun Microsystem's NeWS, or Network extensible
+Windowing System.  It is widely recognised that NeWS is
+technologically more advanced than the rival X-windows.  There are two
+main reasons for this.
+\begin{enumerate}
+\item NeWS uses the PostScript imaging model.  It is
+  resolution-independent and handles colour in a natural way, without
+  reference to implementation considerations such as colormaps.
+\item The NeWS server uses PostScript as its communication protocol.
+  All the server facilities, such as event handling and management of
+  windows are accessible from PostScript.  This means that the server
+  is extensible, and can handle a lot of time-critical processing.
+  This has the effect of greatly reducing communication overheads, and
+  opens the possibility of using NeWS over wide area networks and ISDN
+  lines.
+\end{enumerate}
+
+Despite these advantages, NeWS has had little impact and there are few
+if any applications which conclusively demonstrate its technical
+superiority.  There are several reasons for this, some of which are
+political, and reflect the intense competition between the major
+players in the workstation market, as well as a lack of commitment
+from Sun to NeWS.  In our opinion a major factor has been technical
+--- Sun have attempted to expoit NeWS by following the toolkit/library
+model discussed above.  This results in a software system of excessive
+complexity which does not offer users the services they require.
+
+\section{Why \hl{}?}
+\label{sec:intro}
+
+We started development of \hl{} in October 1987.  The Turing
+Institute had a requirement for a user-interface development tool, as
+a vehicle for the implementation of knowledge-based systems.  We had
+previously developed a system called {\em PanelTools} which was
+SunView-based and had a Prolog programming interface.  We found this
+system rather limited for a variety of reasons, and were looking to
+develop something more powerful.
+
+Two developments at around this time fired us with the enthusiasm to
+develop \hl{}.  The first was NeWS, which offered a giant leap
+forward over SunView or the then-emerging X-windows, and the second
+was Apple's HyperCard, which provided an interface tool which could be
+used without programming.
+
+There seemed an opportunity to combine the NeWS system, and the idea
+of open access computing to provide a genuinely useful tool, with
+greater flexibility than HyperCard.  We believe that \hl{} is
+such a tool.  The programming and detailed design of \hl{} was
+done by Arthur van Hoff of the Turing Institute, and the initial
+version (1.0) was completed in April 1988.  With the introduction of
+X/NeWS, the removal of many bugs from NeWS and the experience gained
+with version 1.0, a rewrite and simplification was done in June 1989.
+The current version (1.3) is substantially the same as that version,
+with minor revisions to conform to the merged X/NeWS server.
+
+\section{An example of \hl{}}
+
+Before explaining the goals of \hl{} we shall briefly explain
+its structure, and a simple application.
+\begin{figure}
+\caption{The standard objects available in \hl{}\label{fig:objects}}
+\end{figure}
+Figure~\ref{fig:objects} shows the standard objects available with
+\hl{}, placed in a \hl{} {\em stack} or window.  The
+objects available are: buttons, sliders, scroll-bars, text-items,
+menus, font and color selectors.  Each stack contains a menu which
+allows a new default object of a particular class to be created.  The
+user can then place, size and configure the object by direct
+manipulation.  Each object class has an {\em info} window which allows
+display parameters to be set.
+\begin{figure}
+\caption{The info stack for buttons\label{fig:buttoninfo}}
+\end{figure}
+Figure~\ref{fig:buttoninfo} shows the info stack for buttons.
+
+Users can modify the behaviour of objects, and save the objects so
+created.  These new objects have the same status as the built-in
+objects.  An example of a modified slider is shown in
+Figure~\ref{fig:dial}.  By placing such objects on your {\em
+NewObjects} stack, they can be added to stacks in the usual way.  It
+is also simple to create specialised info stacks for such objects.
+\begin{figure}
+\caption{A dial object created by modifying a slider\label{fig:dial}}
+\end{figure}
+
+A simple calendar application is shown in Figure~\ref{fig:cal}.
+\begin{figure}
+\caption{A personal calendar application\label{fig:cal}}
+\end{figure}
+
+The stack containing the calendar, contains a {\em table} object, a
+standard extra with \hl{}, and a text field containing
+information about appointments.  The functions provided are to display
+a selected month, and to store information about appointments on a
+given day.  The Unix {\em cal} utility is used to provide the table
+display, This is implemetned via the \hl{} C interface, and
+requires about xxx lines of code.  The information about each day is
+stored in the stack.  The complete implementation, including the C
+code and the code on the \hl{} side requires xxx lines of code,
+and was completed in an afternoon.
+
+\section{The goals of \hl{}}
+\label{sec:hn-goals}
+
+Our goals in developing \hl{} were:
+
+\begin{enumerate}
+\item To provide an environment which is programmer-friendly as well
+  as user-friendly.
+\item To develop a stand-alone interface system.
+\item To provide a system which can be programmed by direct
+  manipulation.
+\item To provide high-level interfaces to a variety of languages.
+\item To provide for transfer of interfaces, and interface
+  components, between different applications and users in a
+  transparent fashion.
+\item To provide extensibility, without sacrificing portability and
+  re-usability.
+\item To provide full on-line documentation of \hl{} in
+  \hl{}.
+\end{enumerate}
+
+Let us try to explain the rationale behind these goals.
+
+\begin{description}
+
+\item[{\sf Programmer-friendly}]
+  Apple's HyperCard was a revolutionary product in the PC market because
+  it offered users a system that could be used by almost anyone to
+  develop applications.  The learning curve was minimised.
+  Unfortunately, its beauty is skin deep.  It is very difficult to
+  develop sophisticated applications, and requires an in-depth knowledge
+  of the Mac toolkit-based programming environment.\par
+  Our aim was to develop a second-generation environment, which
+  combines initial ease of use with in-depth simplicity.  This is
+  possible because of the underlying simplicity and power of
+  PostScript under NeWS.
+\item[{\sf Stand-alone system }]
+  Interface toolkits, such as SunView, TNT or Xtk, provide a set of
+  language calls.  They do not provide a stand-alone environment in
+  which significant work can be done without programming. Hypercard
+  provides such an environment, although it is difficult to interface to
+  external languages, such as C, because of limitations in the Macintosh
+  operating system.  A stand-alone environment is essential if the
+  system is to have a gradual ``learning curve'' for new users.
+  Furthermore, many straightforward applications, such as simple help
+  systems should not require programming in the traditional sense.
+  Another advantage of a stand-alone system which has its own
+  programming language and communication mechanism is that it allows
+  different processes, perhaps written in different languages to
+  communicate, with no overhead on the application side.
+\item[{\sf Direct manipulation programming. }]\ A large amount of
+  the work in designing user interfaces can be done by direct
+  manipulation --- dragging, drawing and sizing objects with the mouse
+  and keyboard.  This is very much preferable to written
+  specification, as has to be done inside SunView, TNT or Xtk.  To be
+  effective at such manipulation the whole design of the interface
+  tool must be directed towards this end.  We had had previous
+  experience at grafting a direct-manipulation interface onto SunView
+  with limited success.
+\item[{\sf High-level interfaces }]
+  Under a Unix system it is inevitable that users will require
+  interfaces to high-level languages, such as Lisp, Prolog or C and its
+  variants.  Our goal was to provide an abstract interface to these
+  languages, which did not need to specify details about object
+  placement, low-level event handling, but instead focussed on the
+  functional characteristics of interfaces.  For example help
+  information about an application should be programmable in the
+  interface, and different types of object should be capable of
+  fulfilling the same interface functions at different times, without
+  having to rewrite the client software.
+\item[{\sf Component reusability }] \hl{} is object-oriented,
+  but is a hybrid system in the sense that the basic object types are
+  created with a classing mechanism similar to that of Smalltalt or
+  C++, but user-defined types are created from object templates or
+  prototypes.  The use of prototypes has major advantages.  Firstly,
+  it is usually the case that a large variety of small variants to
+  standard objects are required.  The standard classing mechanism will
+  then produce a large class hierarchy.  If I want to send someone an
+  object I have created I have to sent the whole class hierarchy.
+  This is usually not possible.  Prototypes can be seen as a standard
+  object, with a very small amount of additional or changed behaviour
+  -- the grain-size is more appropriate.  Secondly, prototypes as
+  deformations of a fixed class hierarchy support the notion of object
+  persistence.  A persistent object is one which exists beyond its
+  incarnation in a single process.  The most common example in
+  everyday life is the data maintained in databases.  Persistent
+  objects in \hl{} are stored in Ascii files.  IT twould be
+  extremely cumbersome if every object had to be stored together with
+  its complete class hierarchy.  Persistence is the mechanism which
+  allows users to share \hl{} objects.
+\item[{\sf Extensibility }] We have talked about the extensibility
+  of \hl{} provided by prototypes and persistence.  Another
+  aspect of extensibility is the capacity to integrate with existing
+  applications.  This is done in \hl{} via a special object
+  type --- the canvas.  Alien applications, obeying their own rules of
+  input, with interfaces to any external process can co-exist with
+  \hl{} interfaces.  A simple discipline allows programmers to
+  interface to \hl{} services.
+\end{description}
+
+\section{Implementation in PostScript	}
+\label{sec:hn-imp}
+\subsection{Introduction}
+\label{sec:imp-int}
+
+The implementation of \hl{} has been performed almost entirely
+by Arthur van Hoff at the Turing Institute.  Work started in October
+1987, and the first implementation was completed in April 1988.  We
+gained extensive experience of the system during the next year, and in
+the light of this experience a substantial rewrite of the system was
+performed in July--August 1989.  In this section we shall discuss the
+broad principles of the implementation, and the major design decisions
+that were taken.  We shall then relate these to the major design goals
+discussed above.
+
+The core of \hl{} is entirely implemented in PostScript and
+forms an extension to the NeWS server.  PostScript has had something
+of a bad press as a low-level language, akin to infix assembly code.
+Nothing could be further from the truth.  PostScript is a modern
+language, which shares much more with Lisp than it does with
+assembler.  We suspect that its reputation is based on the syntax of
+the language, rather than its semantics.
+
+The most important feature of the language from our viewpoint is that
+it can read its own code.  This is critical for our ability to save
+objects (persistence again), and to write simple PostScript
+interpreters for subsets of the language.  It is, for example,
+possible to write very good error handlers, which are essential in an
+interactive programming environment.
+
+
+The two main data structures are the list, and the dictionary.
+Dictionaries are a form of hash table, and can be used to implement a
+classing and message-passing mechanism very compactly.  Inside
+\hl{} the main body of the message-passing code requires only
+200 lines of code.  The whole of the core system contains 7000
+thousand lines of code.
+
+\subsection{The scripting language}
+\label{sec:script}
+
+\hl{} is a stand-alone system.  It requires a ``scripting
+language'' in which to specify object behaviours, and prototypes.  We
+debated about how best to implement a scripting language.  There is a
+considerable attraction in a simple language, such as HyperTalk, which
+can be learnt by users with little effort.  The initial versions of
+\hl{} used PostScript as the scripting language.  The main
+issues that arise in using PostScript were:
+
+\begin{itemize}
+\item How to deal with errors.  Users create and execute scripts.  It
+  is necessary that errors be caught, and explained to users.  We found
+  that PostScript, with its elegant error handling could be used to
+  catch errors and indicate to users where they occurred.
+\item How can scripts be stored?  The original version of \hl{}
+  stored scripts as PostScript code, translated into text for editing by
+  users.  From Version 1.3 scripts are stored as text.  This allows for
+  comments to be included, and for long scripts to be stored in external
+  files if desired.
+\end{itemize}
+Experience showed us that although PostScript is powerful, concise and
+elegant it had some practical diffculties.  Firstly, many users find
+the stack-based reverse Polish syntax extremely unfriendly.  To use it
+properly requires considerable effort.  Although \hl{} can be
+used to develop complex interfaces without scripting we were still
+faced with a considerable learning curve.  Secondly, even experienced
+PostScript programmers have difficulty, in degugging PostScript
+programs.  This is largely because of the lack of ``compile-time''
+type checking inside PostScript.
+
+The approach we adopted was to develop an architecture within which
+scripting languages which compile to PostScript can be developed.  Our
+solution has two noteworthy features:
+\begin{enumerate}
+\item Type-checking is performed on both the built-in PostScript
+  operators, and on \hl{} specific routines.
+\item Extra information is inserted into the PostScript code
+  allowing the user to debug procedures at runtime.
+\item The ``compiled'' PostScript code can be stored with each object.
+  This permits users to run interfaces supplied by others, even if they
+  don't possess the compiler for the scripting language used by the
+  originator of the interface.
+\end{enumerate}
+The Turing Institute provides a C-like scripting language by default
+with \hl{}.
+
+\section{The structure of \hl{}}
+\label{sec:hn-struct}
+\subsection{Introduction}
+\label{sec:hn-struct-intro}
+
+\hl{} is an object-oriented system.  Instantiated objects form
+a hierarchy at run-time, as shown in
+\begin{figure}[htb]
+\caption{The run-time object hierarchy in \hl{}. \label{fig:obj-hier} }
+\end{figure}Fig.~\ref{fig:obj-hier}.  Objects communicate by sending
+messages.  We shall describe the storage of objects, the handling of
+events within \hl{} and the message-passing mechanism.
+
+\subsection{The class hierarchy}
+\label{sec:obj-man}
+
+\hl{} objects are represented as PostScript dictionaries.  The
+class hierarchy is also stored as a set of dictionaries.  Each class
+contains a set of instance variables, and a set of methods.  In
+general it is expected that instance variables will be parameters, in
+the form of numbers, arrays, strings etc, while methods will be
+procedures (executable arrays).  This distinction is not however
+enforced.  An object in a given class inherits the instance variables
+of that method, and of all the superclasses of the given class.  A
+subclass method or instance-variable over-rides the dame method or
+variable defined in a superclass.  The difference between instance
+variables, and class methods is that each object has its own copy of
+instance variables, while methods are shared between all objects.
+This means that the user should not overwrite methods for a particular
+object, as this will change the behaviour of the entire \hl{}
+system.  If a method is required to be overwritten for a particular
+object, it can be included as an instance variable.
+
+The inheritance mechanism of \hl{} is tree-structured ---
+multiple inheritance is not supported.  It is unnecessary, because of
+the user's ability to create prototype objects, which we now describe.
+
+\subsection{The object hierarchy}
+\label{sec:obj-hire}
+
+The class hierarchy in \hl{} is static.  The object hierarchy
+is orthogonal, and determines the default manner in which messages are
+passed between objects.  The possible parent-child relationships that
+can exist are shown in Fig.~\ref{fig:obj-hier}.  The nodes in grey in
+Fig.~\ref{fig:obj-hier} represent objects that are displayed on the
+screen.  The object hierarchy has two effects
+
+\begin{enumerate}
+\item It determines the passing of messages between objects (see
+  Section~\ref{sec:mess}).
+\item It determines the order of display of objects.  Objects are
+  displayed in the following order -- objects displayed later overlay
+  those displayed earlier -- objects with the stack as parent, objects
+  with a background as parent, and finally objects with a card as
+  parent.
+\end{enumerate}
+
+A major difference between \hl{}, and the various toolkits
+provided by SUN for X/NeWS is that objects do not have their own
+canvases in general.  Each stack has a canvas, and the objects below
+the stack in the object hierarchy share this canvas.  This approach
+has advantages, and disadvantages, beyond the scope of this paper.
+
+\subsection{Message handling}
+\label{sec:mess}
+
+Message handling in \hl{} has been designed to fulfill the
+requirements of a user-interface design tool, and has been designed
+for reliability.  We considered it essential that, since the user will
+create messages, it should not be possible for the system to get into
+a irrecoverable situation from the passing of messages.
+
+
+The syntax of message passing is as follows:
+\begin{verbatim}
+[args] /Message Object Send
+\end{verbatim}
+Notice that the arguments to the message are enclosed in an array.  If
+the object the message is sent to cannot handle the message (it is not
+defined in its dictionary), the message is passed on to the parent of
+that object.  If the stack (the end of the line) cannot handle the
+message it is passed to the stack's client, if any (see
+Section~\ref{sec:clients}).
+
+
+When a message is sent to another object, and the message passing
+mechanism is implemented in PostScript, it is not simple to do this in
+a reliable manner.  A PostScript process has a graphics state, an
+execution stack, a dictionary stack, and an operand stack.  When a
+message is sent in \hl{}, all execution occurs within the same
+process.  The operand and dictionary stacks are saved, to ensure that
+if an error occurs execution can continue.  The execution stack is not
+saved --- we assume that this will not get clobbered by an error.  The
+graphics state is not saved or altered in any way.
+
+
+This approach has the consequence that it is not possible for the
+sender of a message to know whether it has been delivered correctly,
+or to know what the results of the computation engendered by the
+message were.  It is possible to get information from the graphics
+state.  This is used in the system to concatenate paths.  The drawback
+of not saving the graphics state is that objects cannot rely on any
+particular state when executing.
+
+\subsection{Input handling and synchronisation}
+\label{sec:sync}
+
+NeWS is a multi-processing system.  This is a potential cause of
+confusion to users, who will generally not want to be involved with
+this complexities that follow.  To overcome this potential problem,
+\hl{} has been designed to look as if there is only one thread
+of control.  To understand how this works we shall have to explain a
+little of the input management in \hl{}.  Each canvas (i.e.
+stack) has an event manager process, which sits in a tight loop
+waiting for input events, usually mouse, keyboard or damage events.
+When an event is received this process handles the event, which in
+\hl{} will usually involve one or more messages being sent.
+The process does not execute any {\tt pause} statements, so cannot
+lose control.  This means that at any one time there is at most one
+``\hl{} process'' running, and it is this which allow the user
+to assume operation under a single process.
+
+
+It is of course possible to program in multi-processing (using fork)
+oneself, but you then have to be very careful about the order in which
+you do things.  The very simple scheme implemented is easy to
+understand and will work robustly with a top-level monitor mechanism
+if NeWS ever gets pre-emptive scheduling.
+
+\subsection{Interfacing clients to \hl{}}
+\label{sec:clients}
+
+Simple applications can be run entirely within \hl{}, but more
+complicated ones should be programmed in a more appropriate language
+than PostScript.  This can be done via the C interface to
+\hl{}.  The interface provides a data structure in C for
+\hl{} messages and objects, and for both synchronous and
+asynchronous communication between stacks and their clients.
+
+
+The C interface is also used to build higher-level interfaces to the
+AI languages, Prolog and Lisp.  In some ways interpreted languages
+like these are easier to use for developing interfaces, as ideas can
+be tested out interactively.  At the Turing Institute we have built
+very large interfaces to Prolog-based AI programs.  Applications, such
+as the \hl{} manuals also use a C server, in the interest of
+minimising the data storage on the PostScript side.
+
+\subsection{Import and export}
+\label{sec:io}
+
+An advantage of using PostScript, as NeWS does, is that it offers the
+opportunity to import and export complex graphics.  \hl{}
+supports the import and export of PostScript in the following ways
+
+\begin{itemize}
+\item PostScript graphics, in the form of EPSF (Encapsulated
+  PostScript) files, can be imported into \hl{} to form the drawn
+  component of objects such as buttons.  This allows the user to draw
+  complex and precise objects using a specialised drawing tool, and to
+  use them inside \hl{}.
+\item All the visible \hl{} objects have a {\tt Draw} method,
+  which is used to draw objects on the screen.  \hl{} contains
+  a specialised PostScript interpreter, written in PostScript, which
+  can take arbitrary code and extract an EPSF description of the
+  drawing operations executed when the code is run.  The specialised
+  interpreter acts as a form of parital evaluator of the code modulo
+  the drawing instructions.  This is an extremely useful facility as
+  it means that a device and resolution independent snapshot can be
+  taken of any object or group of objects.  It is of course necessary
+  to use only the pure PostScript subset of the NeWS rendering
+  operations to get an accurate rendition of the object.
+\end{itemize}
+
+\section{Who is using \hl{}?}
+
+\hl{} is being used for applications development in the oil,
+aerospace, telecommunications and process control industries to
+provide flexible, sophisticated and above all usable interfaces to
+complex complex software systems.  It is being used on every
+continent, by both academic and industrial software scientists.
+
+\hl{} is freely available for private and research use.
+Incorporation in any software which is sold requires a licence from
+the Turing Institute. It can be obtained from the Turing Institute, or
+from a variety of file servers on various networks worldwide.  New
+versions are released at approximately six-monthly intervals.  For
+information on how to get hold of \hl{} contact:
+\begin{center}
+Doug Scoular\\
+The Turing Institute Ltd.\\
+George House\\
+North Hanover St.\\
+Glasgow G12AD, Scotland \\
+Tel: +44 41 552 8702 Fax: +44 41 552 2985 Email: hyperlook@@uk.ac.turing
+\end{center}
+\bibliography{myrefs}
+\end{document}
+@

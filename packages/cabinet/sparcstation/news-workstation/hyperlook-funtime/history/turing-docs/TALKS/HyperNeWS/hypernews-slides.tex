@@ -1,0 +1,214 @@
+\begin{slide}{}
+\begin{center}
+\LARGE\bf HyperNeWS \\ \large An Interactive Interface Design Tool
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf What is HyperNeWS?}
+
+A tool for the use, development and programming of user interfaces.
+\begin{itemize}
+\item
+An object-oriented system written in PostScript.
+\item
+Simple to use -- direct manipulation interface.
+\item
+A stand-alone programming environment.
+\item 
+Communication with multiple external clients.
+\item
+Persistent objects -- objects can be shared and saved.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf GoodNeWS}
+
+HyperNeWS runs under the Turing Institute's
+GoodNeWS environment.
+\begin{itemize}
+\item 
+Terminal emulators.
+\item
+A drawing tool.
+\item
+Colour palettes.
+\item
+A \LaTeX\ previewer.
+\item
+Full access to OpenWindows under X/NeWS.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf PostScript Model}
+
+HyperNeWS exploits the full power of PostScript:
+\begin{itemize}
+\item
+PostScript graphics can be imported, edited or created using an on-line
+graphics editor.
+\item
+A snapshot of any object can be taken at any time, 
+	and saved as PostScript
+\item
+The scripting language of HyperNeWS is PostScript-based.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Direct manipulation interface}
+
+For standard applications it is not necessary to program.
+\begin{itemize}
+\item
+The Clipboard is used for copying objects.
+\item
+Interfaces are designed by drawing, copying and pasting.
+\item
+A library of default objects exists which can be copied and modified 
+for personal use.
+\item
+Any system drawings, windows or objects can be {\it stolen} and
+used within your own interface.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Stand-alone environment}
+
+All objects in HyperNeWS may have methods defined.
+\begin{itemize}
+\item
+Methods are written in PostScript.
+\item
+Messages are passed from one object to another.  If an object cannot 
+handle a message it is sent on to its parent.
+\item
+Messages can be sent to and received from client programs.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Programming Interface}
+
+External interfaces exist to the following languages:
+\begin{description}
+\item[{\bf 'C'\/\/}] All low level communication is written in 'C'.  
+A set of high
+level functions send and receive data between a 'C' client
+and HyperNeWS.
+The interface is type-secure.
+\item[{\bf Prolog}] A Prolog interface is available, built on the 
+'C' interface.
+\item[{\bf Lisp}] A Lisp interface is under development.
+\end{description}
+Any language that can be linked to 'C' can be interfaced to HyperNeWS.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The structure of HyperNeWS}
+
+In HyperNeWS windows are referred to as {\it Stacks}. They consist
+of one of more {\it Cards}.
+
+\hnspecial{496pt}{266pt}{0.50}{/users/danny/pictures/StacksEtc.draw}
+
+\begin{itemize}
+\item
+Objects may be attached to individual {\it Cards}.
+\item
+Objects are shared between 
+Cards if they have the same {\it BackGround}. 
+\item
+Objects may be attached to the {\it Stack} itself 
+thereby appearing on all Cards.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Beyond the Toolkit}
+
+The design of HyperNeWS improves on the traditional
+toolkit design in the following ways:
+
+\begin{itemize}
+\item
+Any stack, and its objects can be saved, copied
+and reloaded -- {\bf object persistence}.
+
+\item
+Instead of creating new classes the user creates
+modified objects with persistence.
+
+\item
+Standard NeWS/C applications can be run from
+within HyperNeWS, using the canvas object.
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Object types}
+
+\begin{enumerate}
+\item
+{\bf Text} -- editable, scrollable, boxed etc.
+\item
+{\bf Button} -- pushbutton, checkbox, drawing or invisible.
+\item
+{\bf Slider} -- may be vertical, boxed, or can be displayed in a scrollbar form.
+\item
+{\bf PullDown} -- menu selection.
+\item
+{\bf ColorSelect} -- selects a color from a menu, or color pallet.
+\item
+{\bf Canvas} -- area for application use, examples include a spreadsheet
+and a graph editor.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Applications}
+
+\begin{itemize}
+\item
+A graphical front end to a qualitative model of a satellite's attitude \&
+orbit control system.  Animated simulations are supported.
+\item
+A graphical front end to animate a robot workcell simulation.
+\item
+The HyperNeWS manuals are available on-line as stacks.
+\item
+A geological exploration system uses HyperNeWS to 
+interact with a database (Oracle),
+maps, and an knowledge-based system written in Prolog.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf HyperNeWS Availability}
+
+\begin{itemize}
+\item
+HyperNeWS1.3 runs on SparcStations and the Sun3 range 
+using the X11/NeWS server ($\beta2$).
+It requires a minimum of 8 megabytes memory
+and is designed for color or gray-scale displays.
+\item
+Distribution under {\it OpenWindows 1.0} will commmence
+in early 1990.
+\item
+Licences are available for Commercial and Academic use.
+\end{itemize}
+\end{slide}

@@ -1,0 +1,58 @@
+BeginDrawing
+MX 0 0 595.0 596.3999 false BL false WH 1 DR [
+MX 538.0 310.8 42.0 -64.4 true BL true WH 1 2 LI
+MX 506.0 310.8 -32.0 -66.4 true BL true WH 1 2 LI
+MX 354.0 454.8 -120.0 -106.4001 true BL true WH 1 2 LI
+MX 386.0 452.3999 128.0 -101.5999 true BL true WH 1 2 LI
+MX 378.0 102.8 56.0 -56.0 true BL true WH 1 2 LI
+MX 354.0 102.8 -56.0 -56.0 true BL true WH 1 2 LI
+MX 138.0 206.8 -8.0 -64.0 true BL true WH 1 2 LI
+MX 322.0 492.3999 104.0 -40.0 true BL true WH 1 RE
+MX 322.0 564.3999 104.0 -40.0 true BL true WH 1 RE
+MX 178.0 348.3999 104.0 -40.0 true BL true WH 1 RE
+MX 466.0 348.3999 104.0 -40.0 true BL true WH 1 RE
+MX 194.0 140.3999 104.0 -40.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 66.0 140.3999 104.0 -40.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 314.0 140.3999 104.0 -40.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 258.0 44.3999 104.0 -40.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 341.0 458.0 65.9688 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(drawable) ] TE
+MX 337.0 531.0 77.4893 26.3999 true BL false WH 1 /Times-Roman /Center [ (root\
+ object) ] TE
+MX 195.0 316.0 66.9771 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(container) ] TE
+MX 490.0 314.0 50.9936 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(control) ] TE
+MX 226.0 106.0 44.9997 26.3999 true BL false WH 1 /Times-Roman /Center [ (layout)
+] TE
+MX 89.0 96.0 57.9955 48.3999 true BL false WH 1 /Times-Roman /Center [ (base) 
+(window) ] TE
+MX 344.0 106.0 41.9939 26.3999 true BL false WH 1 /Times-Roman /Center [ (group)
+] TE
+MX 282.0 0.0 50.9936 48.3999 true BL false WH 1 /Times-Roman /Center [ (control)
+(area) ] TE
+MX 226.0 308.3999 -64.0 -64.0 true BL true WH 1 2 LI
+MX 234.0 308.3999 64.0 -64.0 true BL true WH 1 2 LI
+MX 370.0 492.3999 0.0 32.0 true BL true WH 1 1 LI
+MX 370.0 564.3999 0.0 32.0 true BL true WH 1 1 LI
+MX 410.0 244.3999 104.0 -40.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 560.0 246.3999 35.0 -41.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 418.0 47.3999 35.0 -41.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 0.0 141.3999 43.0 -42.0 true BL true 0.81 0.81 0.81 1 1 RE
+MX 437.0 209.9999 46.008 26.3999 true BL false WH 1 /Times-Roman /Center [ 
+(button) ] TE
+MX 569.0 211.9999 13.5 26.3999 true BL false WH 1 /Times-Bold /Center [ (...) ] 
+TE
+MX 427.0 12.9999 13.5 26.3999 true BL false WH 1 /Times-Bold /Center [ (...) ] TE
+MX 13.0 105.9999 13.5 26.3999 true BL false WH 1 /Times-Bold /Center [ (...) ] TE
+MX 290.0 206.8 -48.0 -64.0 true BL true WH 1 2 LI
+MX 122.0 206.8 -96.0 -64.0 true BL true WH 1 2 LI
+MX 322.0 206.8 48.0 -64.0 true BL true WH 1 2 LI
+MX 98.0 244.3999 104.0 -40.0 true BL true WH 1 RE
+MX 116.0 212.0 57.9955 26.3999 true BL false WH 1 /Times-Roman /Center [ (window)
+] TE
+MX 258.0 244.3999 104.0 -40.0 true BL true WH 1 RE
+MX 268.0 199.0 79.9915 48.3999 true BL false WH 1 /Times-Roman /Center [ 
+(component) (container) ] TE
+] ME
+EndDrawing

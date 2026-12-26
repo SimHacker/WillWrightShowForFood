@@ -1,0 +1,30 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: tim
+BeginDrawing
+MX 0 0 271.554 165.6 false Bl false Wh 1 DR [
+MX 0 0 271.554 165.6 false Bl false Wh 1 DR [
+MX 0 128 14.7697 21.5999 true Bl false Wh 1 /Times-Roman /Left
+[(La)
+] TE
+MX 32 45.5999 208 120 false Bl false Wh 1 DR [
+MX 0 0 208 120 false Bl false Wh 1 DR [
+MX 0 120 0 -120 true Bl true Wh 1 0 LI
+MX 208 120 0 -120 true Bl true Wh 1 0 LI
+MX 48 120 0 -104 true Bl true Wh 1 0 LI
+MX 160 120 0 -104 true Bl true Wh 1 0 LI
+MX 48 16 112 0 true Bl true Wh 1 0 LI
+MX 0 0 208 0 true Bl true Wh 1 0 LI
+]ME
+MX 0 96 48 0 true Bl true Wh 1 0 LI
+MX 160 56 48 0 true Bl true Wh 1 0 LI
+]ME
+MX 256 88 15.5539 21.5999 true Bl false Wh 1 /Times-Roman /Left
+[(Lb)
+] TE
+MX 112 29.5999 40 0 true Bl true Wh 1 2 LI
+MX 120 0 20.9998 21.5999 true Bl false Wh 1 /Times-Roman /Left
+[(Fab)
+] TE
+]ME
+]216 400 ME
+EndDrawing

@@ -1,0 +1,39 @@
+\cchapter{\HN{} basics}.
+
+\begin{figure}
+\hndrawscale{0.7}{structure.draw}
+\caption{The \HN{} class tree.\label{fig:classstruct}}
+\end{figure}
+
+\begin{description}
+\item[object]
+Define the core functionality of all objects. This includes, parent scope,
+instance variable management and naming.
+\item[drawable]
+A drawable object is an object which has a graphical representation
+and which can contain other objects, have slave objects. It defines
+inheritence of the graphics state validation, positioning, placement etc.
+It also implements interactive editing of itself and its member objects.
+\item[frame]
+A drawable object with a canvas. Implements the interactive moving and
+reshaping of itself.
+\item[window]
+An editable window which contains layouts.
+\item[icon]
+Contains no layouts.
+\item[layout]
+A member of a window which contains components.
+\item[component]
+A user interface component.
+\item[button]
+Defines the tracking of the mouse in and out of the button.
+\item[text]
+An object intrested in the character focus.
+\item[group]
+A group of other components.
+\item[settings]
+A group of settings.
+\item[menu]
+A menu object.
+\end{description}
+

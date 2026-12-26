@@ -1,0 +1,89 @@
+\documentstyle[11pt,palatino,a4]{article}
+\title{Hyper2X -- HyperNeWS in an X environment}
+\author{Tim Niblett\thanks{%
+Tel: +44 41 552 6400, Fax: +44 41 552 2985, Email: tim@turing.ac.uk
+}\\ The Turing Institute}
+\date{October 1991}
+\def\hn{HyperNeWS}
+\def\hnn{Hyper2X}
+\begin{document}
+\maketitle
+
+
+\section{HyperNeWS and NeWS}
+\label{sec:intro}
+
+\hn{} is a user interface development environment, developed at the
+Turing Institute, which has proved very successful as it provides
+facilities not available elsewhere.  It is currently used at over
+a hundred sites worldwide.
+
+The strengths of \hn{} are:
+\begin{enumerate}
+\item{} It is a {\em language\/} rather than a {\em toolkit\/}, which
+  makes it flexible.
+\item{} It provides a powerful and intuitive object model which
+  provides a natural direct manipulation view of todays modern GUIs,
+  such as OpenLook and Motif, and yet which can be learnt
+  incrementally like HyperCard.
+\item{} The object model provides a high level and natural model for
+  re-use of interface objects.
+\item{} It uses the PostScript imaging model which allows the
+  presentation of objects to be changed very easily, and in addition
+  means that any interface or interface object can be directly printed
+  to a hard-copy output device.
+\end{enumerate}
+Much of the power of \hn{} derives from its implementation under the
+NeWS windowing system.  This provides both a programming language, and
+the PostScript imaging model.
+
+
+\section{\hn{} under X -- \hnn{}}
+\label{sec:hnn}
+
+NeWS is a limited platform as the windowing system is proprietary to
+Sun and available only on Sun machines. As a result the penetration of
+\hn{} is much smaller than we would like.  We have therefore
+investigated the possibility of ``porting'' \hn{} to the X-windows
+system. This can be done in the following manner:
+\begin{itemize}
+\item{} A server process will contain an interpreted language and will
+  manage the interface objects.  Users will be able to program objects
+  and interact with the server in much the same way as occurs with
+  \hn{} at present.
+\item{} The high quality graphics environment will be supplied by
+  making use of the Display Postscript extension to X-windows which is
+  available from a number of suppliers.
+\end{itemize}
+This proposal has several advantages. It provides a
+hardware-independent platform for \hn{}; \hnn{} will be much more
+efficient; connectivity to other applications will be greater; and,
+the services provided by \hnn{} can be expanded to include an
+integrated hypermedia environment over time.  I shall explain very
+briefly how these advantages will be obtained.
+
+
+\subsection{Efficiency}
+
+The \hn{} object model is implemented in PostScript at present.  While
+very efficient for graphics it is slow and wasteful of memory for the
+core system, which can be much more efficiently implemented in a
+purpose-built language.  It will also mean that the use of the C to
+PostScript compiler, PdB will become unnecessary, thereby reducing the
+complexity of the system.
+
+\subsection{Connectivity}
+
+\hn{} connects to applications via a layer on top of the underlying
+NeWS communication mechanism, which is far from ideal. \hnn{} will be
+able to provide a much more flexible mechanism for interaction with
+applications.
+
+\subsection{Services}
+
+The PostScript environment in NeWS limits the amount of computation
+which can be undertaken to implement objects.  \hnn{} will provide a
+tailored environment within which hypertext and multimedia facilities
+can be provided.
+
+\end{document}

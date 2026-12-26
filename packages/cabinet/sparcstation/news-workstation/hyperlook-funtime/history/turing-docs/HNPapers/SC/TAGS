@@ -1,0 +1,238 @@
+
+blocks.c,309
+#define LL(13,191
+CellRef celldiff(91,1977
+CellRef cellmake(73,1724
+CellRef cellr(136,2790
+CellRef cellref(83,1858
+CellRef cellrelative(119,2469
+BOOLEAN cellsame(112,2315
+CellRef cellsum(101,2144
+static void findcell(16,286
+#define isrowchar(14,237
+BOOLEAN legal_ref(67,1561
+void organise(54,1276
+
+cell.c,97
+void free_table(42,886
+Cell *new_cell(54,1059
+Table *new_table(9,113
+void visit_table(32,740
+
+decompile.c,134
+char *coltoa(17,297
+char *decompile_cell(54,893
+char *decompile_exp(67,1130
+char *decompile_ref(37,564
+void print_value(132,2748
+
+edit.c,319
+BOOLEAN alias(295,5937
+BOOLEAN assign(257,5329
+void copy_cell(88,1750
+void delete_cell(66,1325
+void delete_cells(191,3794
+Exp *dup_exp(102,1980
+void edit_from_cell(50,978
+static Exp *edit_from_cell_exp(20,378
+void insert_cells(228,4594
+Var *new_var(283,5782
+void shift_cell(166,3196
+Exp *shift_exp(136,2608
+
+eval.c,505
+CellList *add_cell_list(119,2612
+void add_dependencies(160,3275
+void add_to_attach_list(212,4414
+void add_to_update_list(207,4321
+void attach_all_cells(257,5270
+void attach_cell(236,4916
+static Value change_cell_value(30,755
+void detach_all_cells(272,5544
+void detach_cell(218,4548
+Value eval(38,911
+void free_cell_list(108,2481
+CellList *new_cell_list(98,2300
+void print_explist(313,6284
+int propagate_from_cell(291,5927
+CellList *remove_cell_list(140,2954
+void update_all_cells(245,5071
+
+expr.c,264
+Exp *aexp(112,1821
+void clear_expression(144,2264
+int constant_exp(138,2196
+Exp *copy_expr(172,2703
+Exp **eadd(72,1274
+Exp **elist(84,1487
+Exp **epair(60,1103
+Exp *expr(35,568
+Exp *new_exp(22,380
+Exp *nexp(128,2084
+Exp *sexp(92,1586
+Exp *vexp(102,1702
+
+funcs.c,560
+Value Cos(367,6514
+Value Date(333,5938
+Value Div(246,4081
+Value Equal(66,1055
+Value Greater(188,3149
+Value GreaterEqual(127,2099
+Value Id(258,4273
+Value If(321,5741
+Value Less(157,2628
+Value LessEqual(96,1573
+Value Log(361,6372
+Value MathFun1(343,6097
+Value MathFun2(352,6222
+Value Minus(228,3819
+Value Mul(237,3951
+Value Plus(219,3672
+Value Sin(364,6443
+Value Sum(288,5014
+FLOAT  V_TO_NUM(55,915
+Findex *ffind(22,312
+Findex *flookup(47,807
+void fregister(27,361
+void init_funs(372,6597
+Fun *new_funref(393,7519
+void sum_deps(264,4332
+
+hash.c,97
+#define ALLOC(9,132
+static int hash(41,1145
+void hash_init(85,1844
+void *hash_intern(57,1343
+
+io.c,122
+void format_cell(20,309
+void readfile(34,690
+void write_cell(58,1083
+void write_table(74,1451
+void writefile(93,2071
+
+main.c,67
+int getline(35,443
+main(59,881
+void sizes(47,640
+yywrap(30,417
+
+quickfit.c,541
+#define ALLOC(67,1601
+#define ALLOC(73,1728
+#define ALLOC(79,1861
+#define A_NEXT_ALL(92,2227
+#define CHECK(89,2096
+#define MAGIC(90,2133
+#define NEXT(85,2007
+#define NEXT_ALL(91,2178
+#define SIZE(86,2043
+		SIZE(237,5534
+	for 215,5053
+	if 159,3963
+void qf_free_heap(252,5770
+void *qfalloc(146,3675
+void qfchecknew(360,8577
+void qfcheckreuse(351,8288
+QFSIZE qfchecksum(335,7847
+void qffree(281,6362
+void qfstats(313,7014
+void qfstats(328,7745
+void qfverify(340,7983
+	if ( !(ptr = (Header *)ALLOC((QFSIZE)(sizeof(235,5429
+
+values.c,236
+Value new_bool_value(47,891
+Value new_err_value(81,1268
+Value new_null_value(73,1175
+Value new_num_value(55,983
+Value new_string_value(64,1076
+char *string_value(8,98
+char *unquoted_string_value(28,490
+int values_differ(89,1359
+
+date.c,94
+char *date_string(86,1155
+void from_julian(51,654
+long to_julian(34,369
+int wkday(80,1072
+
+cdisp.c,643
+#define ARGV(10,103
+#define CELL(13,229
+static int EditAct(188,3819
+static int Entry(124,2438
+#define N(11,151
+static int NewSize(137,2724
+#define S(12,190
+static int Scroll(98,1955
+static int Select(171,3513
+static int SelectFormat(145,2852
+static int SetRowColDims(159,3247
+static int StartTyping(111,2184
+static void hash_messages(65,1416
+static void hss_Default(203,4000
+void hss_default_funcs(208,4050
+hn_any *hss_init(304,6564
+char *hss_string_default(198,3955
+void init_sheet(241,4724
+hn_any *make_cell_format(229,4515
+#define max(96,1867
+#define min(97,1911
+void show_cell(287,6209
+static int spread_fun(79,1640
+
+graphics.c,347
+void g_update(100,2006
+void graph_main(215,4989
+void hss_EditAct_fun(118,2378
+void hss_Entry_fun(194,4427
+void hss_Select_fun(183,4149
+char *hss_get_format_fun(91,1830
+char *hss_get_margin_format_fun(33,653
+char *hss_get_value_fun(65,1232
+void hss_set_format_fun(82,1653
+void hss_set_margin_format_fun(55,1081
+void set_info_line(24,434
+
+blocks.h,0
+
+cell.h,0
+
+decompile.h,0
+
+edit.h,0
+
+eval.h,0
+
+expr.h,0
+
+funcs.h,30
+extern void fregister(23,328
+
+hash.h,0
+
+io.h,0
+
+quickfit.h,0
+
+spread.h,202
+#define ALLOC(7,95
+#define FREE(8,142
+#define TABLE(161,2904
+#define THECELL(162,2964
+#define TOUCHCELL(163,3025
+#define VALUE(63,970
+#define VTYPE(62,942
+#define max(33,458
+#define min(34,499
+
+values.h,0
+
+../PS/cdisp.h,0
+
+lex.l,0
+
+parse.y,21
+int yyerror(99,2288

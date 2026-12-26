@@ -1,0 +1,36 @@
+BeginDrawing
+MX 0 0 683.0 98.0 false BL false WH 1 DR [
+MX 88.0 89.0 145.0 -88.0 true 0 0 0 1 true 0.87 0.87 0.87 1 1 RE
+MX 242.0 89.0 441.0 -89.0 true 0 0 0 1 true 0.87 0.87 0.87 1 1 RE
+MX 216.0 30.0 45.0 0.0 true BL true WH 1 3 LI
+MX 63.0 32.0 45.0 0.0 true 0 0 0 1 true WH 1 3 LI
+MX 366.0 31.0 45.0 0.0 true BL true WH 1 3 LI
+MX 112.0 9.0 104.0 48.0 true BL false WH 1 DR [
+MX 0.0 48.0 104.0 -48.0 true BL true WH 1 RE
+MX 15.0 12.4001 75.4309 21.5999 true BL false WH 1 /Times-Bold /Left [ 
+(Presentation) ] TE
+] ME
+MX 261.0 9.0 104.0 48.0 true BL false WH 1 DR [
+MX 0.0 48.0 104.0 -48.0 true BL true WH 1 RE
+MX 26.0 1.4001 52.8916 39.5999 true BL false WH 1 /Times-Bold /Center [ 
+(Dialogue) (Control) ] TE
+] ME
+MX 411.0 3.4001 100.0 59.5999 true BL false WH 1 DR [
+MX 0.0 59.5999 100.0 -58.0 true BL true WH 1 RE
+MX 17.0 0.0 70.0135 57.5999 true BL false WH 1 /Times-Bold /Center [ 
+(Application) (Interface) (Model) ] TE
+] ME
+MX 0.0 54.0 61.0 -39.0 true 0 0 0 1 true WH 1 32 RR
+MX 15.0 5.4 27.9853 39.5999 true 0 0 0 1 false WH 1 /Times-Bold /Left [ (User) ()
+] TE
+MX 511.0 34.0 45.0 0.0 true 0 0 0 1 true WH 1 3 LI
+MX 557.0 57.0 113.0 -51.0 true 0 0 0 1 true WH 1 32 RR
+MX 573.0 12.4 80.1215 39.5999 true 0 0 0 1 false WH 1 /Times-Bold /Center [ 
+(Application) (Functionality) ] TE
+MX 115.0 71.6001 6 26.3999 true 0 0 0 1 false WH 1 /Times-Bold /Center [ () ] TE
+MX 94.0 67.4 38.1076 21.5999 true 0 0 0 1 false WH 1 /Times-Bold /Center [ (NeWS)
+] TE
+MX 245.0 67.4 76.2151 21.5999 true 0 0 0 1 false WH 1 /Times-Bold /Center [ 
+(HyperNeWS) ] TE
+] ME
+EndDrawing

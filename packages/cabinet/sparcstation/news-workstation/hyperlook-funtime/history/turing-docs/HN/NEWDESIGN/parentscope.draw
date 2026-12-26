@@ -1,0 +1,32 @@
+BeginDrawing
+MX 0 0 216.0 552.0 false BL false WH 1 DR [
+MX 0.0 448.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 392.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 280.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 224.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 168.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 112.0 216.0 -56.0 true BL true WH 1 RE
+MX 0.0 56.0 216.0 -56.0 true BL true WH 1 RE
+MX 32.0 410.4001 116.7168 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(Instance dictionary) ] TE
+MX 32.0 354.4001 78.5812 21.5999 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(shared class) ] TE
+MX 32.0 242.4002 19.4597 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(.....) ] TE
+MX 32.0 186.4002 159.5138 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(parent instance dictionary) ] TE
+MX 32.0 130.4002 159.5138 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(parent instance dictionary) ] TE
+MX 32.0 74.4002 19.4598 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(.....) ] TE
+MX 32.0 18.4002 108.1343 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(system dictionary) ] TE
+MX 0.0 448.0 0.0 104.0 true BL true WH 1 0 LI
+MX 216.0 448.0 0.0 104.0 true BL true WH 1 0 LI
+MX 0.0 280.0 216.0 56.0 true BL false WH 1 DR [
+MX 0.0 56.0 216.0 -56.0 true BL true WH 1 RE
+MX 32.0 18.4002 77.7962 21.5998 true BL false WH 1 /Helvetica-Oblique /Left [ 
+(plug-in class) ] TE
+] ME
+] ME
+EndDrawing

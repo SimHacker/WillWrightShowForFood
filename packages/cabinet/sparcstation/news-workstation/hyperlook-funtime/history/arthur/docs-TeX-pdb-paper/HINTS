@@ -1,0 +1,60 @@
+From tim%turing.ac.uk%venachar%turing.uucp@turing Fri Apr 26 20:45:06 1991
+Received: from turing.UUCP by turing.ac.uk; Fri, 26 Apr 91 20:45:05 +0100
+Received: from venachar.UUCP by turing.ac.uk; Fri, 26 Apr 91 19:42:00 BST
+From: Tim Niblett <tim@uucp.turing>
+Message-Id: <6726.9104261913@turing.ac.uk>
+Subject: Re: Paper?
+To: arthur%turing.ac.uk%lurch%turing.uucp@uucp.turing (Arthur van Hoff)
+Date: Fri, 26 Apr 91 19:13:26 GMT
+In-Reply-To: <25681.9104260930@turing.ac.uk>; from "Arthur van Hoff" at Apr 26, 91 10:30 am
+X-Mailer: ELM [version 2.2 PL0]
+Status: OR
+
+
+Arthur,
+
+I STILL haven't been able to get Rafael, or Ian Wallis.  It is 
+a good idea to write a paper in any event, and a good idea to do
+it on PdB.  I think that you should aim for something like
+the SPftware Practive and Experience journal, rather than Byte,
+although once its written Byte might be worth a shot.
+
+What angle should you take? There are several interesting questions
+I guess:
+
+(1) How do you map C code to PostScript?  Its much more difficult than
+    the traditional mapping to object code, because of PostScript's
+    funny structure.  In particular what bits of C can you not put in,
+    or don't make sense.
+
+(2) How efficient is it?  How can we measure the efficieny for a range
+    of programs?
+
+(3) How much if any do we lose of the power of PostScript?
+
+(4) How does the system compare with other systems (there are
+    a couple although I haven't got the references on me).
+
+(5) How does it hook in with NeWS --- classing, debugging etc.
+
+Questions (1) and (2) seem to be the most interesting. What do you think?
+The scripting language approach seems to me to be complicated
+because you have to bring in all sorts of issues relating to the
+environment --- HyperNeWS, HyperCard, ToolBook etc.  I think it would
+be best to start off tightly focussed and "academic".
+
+
+lisp-script
+c2ps
+
+-- 
+
+	Tim Niblett
+
+	E-mail:	tim@turing.ac.uk	Tel: +44 41 552 6400
+	Postal:	The Turing Institute	Fax: +44 41 552 2985
+		George House
+		36 N. Hanover Street
+		Glasgow G1 2AD
+		Scotland UK.
+

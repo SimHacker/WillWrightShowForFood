@@ -1,0 +1,76 @@
+
+\documentstyle[12pt,headerfooter,boxit,a4new]{article}
+\input picdef
+\parindent 0pt
+\parskip 0.3em
+\reversemarginpar
+\pagefooterlinetrue
+\pagefooter{\small\sf Strictly Confidential}{\small\sf Copyright \copyright The Turing
+Institute Limited 1992}{\small\sf Page \thepage}
+
+\begin{document}
+\newtheorem{goal}{Goal}
+\special{newsfile='/users/tim/.TeXinputs/faxhead.draw',hoffset=0,voffset=-270,hscale=1.02,vscale=1.02}
+
+\begin{center}
+\Large {\bf Fax memo}
+\end{center}
+
+\vspace{2.5cm}
+
+{\bf Date:} June 1st 1992
+
+\vspace{.6cm}
+
+{\bf From:} Tim Niblett, +44 41 552 2985
+
+\vspace{.6cm}
+
+{\bf To:} Chris Sweetnam, MAGI, +1 508 256 0810
+
+\vspace{.6cm}
+
+{\bf Subject:} Comments on the draft agreement by Tim and Mick.
+
+\vspace{2cm}
+
+Generally this should be phrased as a heads of agreement, rather than
+a contract.  This means that we can use relatively informal language,
+its still binding, and we can take a little more time getting the fine
+print written.
+
+We would like a clause specifying that he must reveal his marketing
+plan, get us to approve it, and send routine updates.
+
+{\bf Sheet 2. Line 9} The ownership must be specified. IE what do we
+own that DUX might lay claim to?
+
+{\bf Sheet 3, Line 30}  What does Turing get from copies sold to resellers.
+This is absolutely critical.  We MUST keep open the option (only an
+option) of finding resellers ourselves and using DUX purely as a
+warehouse. 
+
+{\bf Sheet 4 Line 13}  Can we have a condistion that if DUX are too slow or
+too poor quality we can take over the printing and they pay cost + 5\%?
+
+{\bf Sheet 4, Line 33} We are only providing bug-fix support.  The reseller
+should provide help with installation, known bugs, and RTFMs.  Do DUX
+have a Sun?  We must get much more detail in here, preferably by
+agreeing to our terms as laid out in a separate document (our buf fix
+and support policy).
+
+{\bf Sheet 5. Line 7} We should get them to state that they can offer such
+an option.  Do the telephone authorities have to agree?  What
+transitional arrangements will be offered if we go elsewhere after a
+few months?
+
+{\bf Sheet 5. Line 15} Serial numbers and stickers are supplied by Turing.
+This is important because its our copy protection scheme.
+
+{\bf Sheet 5, Line 20} Registration information should be sent by Fax or
+Email within 24 hours.
+
+{\bf Sheet 5, Line 28} TI will Email DUX within 2 business days of receipt
+of registration.
+
+\end{document}

@@ -1,0 +1,69 @@
+BeginDrawing
+MX 0 0 579.998 481.0 false BL false WH 1 DR [
+MX 156.0 295.0 14.0 4.0 true 0.62 0.62 0.62 1 true 0 0 0 1 1 0 LI
+0.9659 0.2588 -0.2588 0.9659 401.499 365.0 68 23.9999 true BL false WH 1
+/Times-Roman /Center [ (.................) ] TE
+MX 458.998 386.0243 13 3 true 0.03 0.03 0.03 0 true WH 1 2 LI
+MX 355.998 378.0 84 44 true BL false WH 1 0 AR
+MX 343.998 166.0 144 224 true BL true WH 1 [ [ 0 224 ] [ 0 64 ] [ 144 0 ] [ 144
+184 ] ] PO
+0.963 -0.256 0.256 0.963 427.998 346.0 55.095 23.997 true BL false WH 1
+/Times-Roman /Left [ (Window) ] TE
+MX 291.998 338.0 72 20 true BL true WH 1 2 LI
+MX 287.998 126.0 152 240 true BL true WH 1 [ [ 0 240 ] [ 0 80 ] [ 152 0 ] [ 152
+192 ] ] PO
+0.949 -0.306 0.306 0.949 379.8787 287.0225 45.3206 43.9945 true BL false WH 1
+/Times-Roman /Left [ (Layout) () ] TE
+MX 235.998 322.0 72 20 true BL true WH 1 2 LI
+MX 231.998 76.0 152 264 true BL true WH 1 [ [ 0 264 ] [ 0 96 ] [ 152 0 ] [ 152
+200 ] ] PO
+MX 131.998 42.0 152 264 true BL true WH 1 [ [ 0 264 ] [ 0 96 ] [ 152 0 ] [ 152
+200 ] ] PO
+0.911 -0.404 0.404 0.911 335.998 266.0 40.8733 23.997 true BL false WH 1
+/Times-Roman /Left [ (Group) ] TE
+0.911 -0.404 0.404 0.911 235.998 234.0 40.8733 23.997 true BL false WH 1
+/Times-Roman /Left [ (Group) ] TE
+MX 83.998 272.0 56 16 true BL true WH 1 2 LI
+MX 359.998 374.0 -359.998 -59.0 true BL false WH 1 0 AR
+MX 387.998 458.0 52 -35.998 true BL false WH 1 0 AR
+MX 279.998 442.0 108 32 true BL true WH 1 13 RR
+MX 471.998 374.0 108 40 true BL true WH 1 11 RR
+MX 468.998 88.0 108 40 true 0.5 0.5 0.5 1 true WH 1 11 RR
+MX 389.998 44.0 108 40 true 0.5 0.5 0.5 1 true WH 1 11 RR
+MX 281.998 2.0 108 40 true 0.5 0.5 0.5 1 true WH 1 11 RR
+MX 167.998 0.0 108 40 true 0.5 0.5 0.5 1 true WH 1 11 RR
+MX 499.998 382.0 44.4435 23.997 true BL false WH 1 /Helvetica-BoldOblique /Left [
+(Client) ] TE
+MX 496.998 96.0 44.4435 23.997 true 0.5 0.5 0.5 1 false WH 1
+/Helvetica-BoldOblique /Left [ (Client) ] TE
+MX 417.998 52.0 44.4435 23.997 true 0.5 0.5 0.5 1 false WH 1
+/Helvetica-BoldOblique /Left [ (Client) ] TE
+MX 309.998 10.0 44.4435 23.997 true 0.5 0.5 0.5 1 false WH 1
+/Helvetica-BoldOblique /Left [ (Client) ] TE
+MX 195.998 8.0 44.4435 23.997 true 0.5 0.5 0.5 1 false WH 1
+/Helvetica-BoldOblique /Left [ (Client) ] TE
+MX 311.998 446.0 46.2167 23.997 true BL false WH 1 /Helvetica-BoldOblique /Left [
+(NeWS) ] TE
+MX 214.0 313.0 25.998 7.0 true 0.62 0.62 0.62 1 true WH 1 2 LI
+MX 176.0 301.0 14.0 4.0 true 0.62 0.62 0.62 1 true 0 0 0 1 1 0 LI
+MX 196.0 307.0 14.0 4.0 true 0.62 0.62 0.62 1 true 0 0 0 1 1 0 LI
+MX 81.998 202.0 56 80 true BL true WH 1 [ [ 0 80 ] [ 0 32 ] [ 56 0 ] [ 56 56 ]
+] PO
+0.8964 -0.4358 0.4358 0.8964 89.4728 251.403 42.6544 23.997 true BL false WH 1
+/Times-Roman /Left [ (Object) ] TE
+MX 87.998 272.0 -87.998 43.0 true BL false WH 1 1 AR
+MX 216.0 457.0 56.0 0.0 true BL true WH 1 2 LI
+MX 224.0 459.4001 38.1076 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(Events) ] TE
+MX 400.0 459.4001 54.4309 21.5999 true BL false WH 1 /Times-Roman /Left [ 
+(Messages) ] TE
+MX 159.0 295.0 185.0 -174.0 true 0.5 0.5 0.5 1 true WH 1 0 AR
+MX 95.0 275.0 123.0 -144.0 true 0.5 0.5 0.5 1 true WH 1 0 AR
+MX 262.0 328.0 185.0 -174.0 true 0.5 0.5 0.5 1 true WH 1 0 AR
+MX 334.0 352.0 185.0 -174.0 true 0.5 0.5 0.5 1 true WH 1 0 AR
+MX 344.0 121.0 -1.0 -80.0 true 0.5 0.5 0.5 1 true WH 1 2 LI
+MX 218.0 130.0 0.0 -85.0 true 0.5 0.5 0.5 1 true WH 1 2 LI
+MX 447.0 154.0 0.0 -64.0 true 0.5 0.5 0.5 1 true WH 1 2 LI
+MX 519.0 178.0 -2.0 -49.0 true 0.5 0.5 0.5 1 true WH 1 2 LI
+] ME
+EndDrawing

@@ -1,0 +1,329 @@
+These are the release Notes for HyperNeWS.
+
+All HyperNeWS Developers should read these before porting 
+their software to a new release of HyperNeWS.
+
+Have fun,
+
+*************************************************
+Thu 29 Aug 1991 14:44    arthur
+The system stack does no longer take over the whole screen. It is a
+standalone stack which cannot be moved. The problem remains is that
+stuff may get lost behind it.
+
+*************************************************
+Thu 29 Aug 1991 14:48    arthur
+HyperNeWS is now a 'turn key' system. It can be started using
+the 'hypernews' script (in $HNHOME/bin/hypernews). Installation
+of PostScript files or setting of environment variables should no
+longer be necessary.
+
+*************************************************
+Thu 29 Aug 1991 14:49    arthur
+The source directory has undergone a serious reorganization.
+Only one SUN4/SPARC architecture is now supported.
+SPARC binaries will be included in future releases so that
+installation is no longer needed.
+
+*************************************************
+Thu 29 Aug 1991 14:50    arthur
+A shell program called 'showstack' was added to $HNHOME/bin which
+allows the showing of stack from UNIX. For example:
+    showstack ReleaseNotes
+shows this stack.
+
+
+*************************************************
+Thu 29 Aug 1991 14:52    arthur
+A shell program called 'hidestack' is now available. It does the
+reverse of 'showstack'.
+
+*************************************************
+Thu 29 Aug 1991 14:56    arthur
+A shell script called 'send' is added to $HNHOME/bin. It allows the
+user to send messages from unix to HyperNeWS. It takes the following
+arguments:
+
+    send <target> <message> [<args>...]
+
+Target is the object to which the message should be send. It is either
+a 'stackname' or it is a 'stackname:objectname'. For example:
+
+    send OpenStack:StackNameField SetValue "(ButtonIdeas)"
+
+
+*************************************************
+Thu 29 Aug 1991 14:58    arthur
+The inverted text is now black and no longer light-blue as in
+previous versions. The color of the invered text can be changed
+by specifying SelectionColor in the script of an EditText object.
+For example:
+
+    /SelectionColor [1 0 0 0] def
+
+Causes the selection to be bright red.
+
+*************************************************
+Thu 29 Aug 1991 15:03    arthur
+The PostScriptError stack can now report the execution trace as
+well as the operand stack. This was achieved by changing the
+error handler. It now uses 'stopped' contexts. This means
+that developers are no longer required to use the 'Stopped'
+operator (it is still provided for backward compatibility).
+
+*************************************************
+Thu 29 Aug 1991 15:27    arthur
+It is now possible to kill clients from the Client Info
+card on the System Info stack.
+
+*************************************************
+Thu 29 Aug 1991 15:40    arthur
+Fixed a bug in the EditText object which caused an error
+if the object was set to be EditOneLine and the value is empty.
+
+*************************************************
+Thu 29 Aug 1991 15:41    arthur
+Fixed a bug in the StackInfo Stack. It would cause an error
+if NO clients are connected to HyperNeWS and StackInfo is
+requested.
+
+*************************************************
+Thu 29 Aug 1991 15:43    arthur
+The Prolog and Lisp Interface are no longer part of
+the release. The can be obtained seperately.
+
+*************************************************
+Thu 29 Aug 1991 15:44    arthur
+The plot2 program is no longer part of the release.
+
+*************************************************
+Thu 29 Aug 1991 15:45    arthur
+The system stack no longer has a client called 'hnserver'. Its task
+was to maintain the date and to allow beeps. This is now possible
+through NeWS functionality.
+
+*************************************************
+Thu 29 Aug 1991 16:07    arthur
+
+The Text2Str utillity routine now converts leading spaces into
+TAB characters. The Str2Text routine now expands leading TAB
+characters to spaces.
+
+*************************************************
+Fri 30 Aug 1991 8:44    arthur
+
+Scripts are now stored, saved and loaded as PostScript strings.
+This means that stack files can be byte encoded. It makes loading
+of stacks faster and saves a lot of space.
+It also restricts the total script size to the maximum size of a
+string.
+
+*************************************************
+Fri 30 Aug 1991 10:19    arthur
+
+Stacks can now be save byte-encoded. This means that for large
+stacks saving is almost 10 times faster, loading is 10% faster
+and the stack files are 15% smaller.
+Stacks are now by default byte-encoded. The StackInfo stack now has
+a check box to select encoded or not encoded stacks.
+
+*************************************************
+Fri 30 Aug 1991 14:38    arthur
+
+Every HyperNeWS object now contains a 'ParentDictArray' key. This
+makes it possible that messages are 'send' to objects.
+The 'Send' and 'QuickSend' primitives have been rewritten using
+'send' for improved performance.
+
+*************************************************
+Fri 30 Aug 1991 20:35    arthur
+
+For improved performance objects are now drawn, opened and closed
+using /DrawAll, /OnOpenAll and /OnCloseAll. These use the much more
+efficient 'send' to pass the message to a list of objects.
+
+A side effect is that when the first objects causes an error then
+the rest will not be draw either. This was also the case because
+of a clipping problem!
+
+*************************************************
+Fri 30 Aug 1991 20:37    arthur
+
+The 'OpenFile' function is no longer supported. It did not work
+anyway!
+
+*************************************************
+Fri 30 Aug 1991 20:39    arthur
+
+The OpenFile stack now has a button to create a new stack.
+This means that the 'New Stack' button in the system stack
+is gone.
+
+It also gives an error message when the stack is not found!
+
+*************************************************
+Mon 2 Sep 1991 9:43    arthur
+
+The ColorPallet has been customized to speed it up and to save
+memory. It redisplays and loads much faster now!
+
+*************************************************
+Mon 2 Sep 1991 10:16    arthur
+
+HyperDraw now starts up without the ColorPallet. A button has been
+added to the HyperDraw window to show the Pallet once HyperDraw
+has been openened.
+
+*************************************************
+Mon 2 Sep 1991 10:22    arthur
+
+A new item has been added to the 'Stack' sub menu. The item is
+called 'Stack Script' and can be invoked using command-Y. It shows
+the Stack script so that you don't first have to open the
+StackInfo stack.
+
+*************************************************
+Mon 2 Sep 1991 15:13    arthur
+
+The ColorSelect menu now contains a 'Show Pallet' item which
+allows you to show the ColorPallet stack without having to
+use OpenStack.
+
+*************************************************
+Mon 2 Sep 1991 15:16    arthur
+
+Iconizing stacks is now done by rescaling the stack canvas.
+The icon is a miniature copy of the original stack. This was
+done because the original was too slow.
+The icon stacks are no longer used.
+
+*************************************************
+Mon 2 Sep 1991 16:35    arthur
+
+A bug in the 'Set Value' button of the EditTextInfo stack caused
+then Button to redraw in the target stack. Fixed.
+
+*************************************************
+Tue 3 Sep 1991 10:57    arthur
+
+The 'System Info' button on the system stack has been replaced
+by a 'System' button. This show the 'SystemParam' stack. This
+is a small stack which allows the modification of frequently
+used system paramters. It also contains a button which show
+the good-old 'SystemInfo' stack.
+
+*************************************************
+Tue 3 Sep 1991 10:58    arthur
+
+The 'ShowStack' routine no longer sends a 'Connect' message
+to the stack that is shown. Instead there is a 'ConnectShowStack'
+routine which is used in the client interface to connect to
+stacks.
+
+*************************************************
+Tue 3 Sep 1991 13:12    arthur
+
+Stacks which are not updated and not visible are now moved to
+the Thrash. They will remain there until the users zaps them.
+
+The StackInfo stacks has been changed so that the user can
+select the AutoZap time. This is the time that Stacks will remain
+in the Thrash before they are zapped.
+
+*************************************************
+Wed 4 Sep 1991 10:56    arthur
+
+The clipboard is now able to copy/paste text between HyperNeWS
+and TNT. It does not always work because there are X/NeWS problems
+with TNT. SUN will fix these in the final release.
+
+*************************************************
+Wed 4 Sep 1991 12:53    arthur
+
+There is now a routine called 'StartClient' which starts a
+client for a stack if no client is connected to the stack already.
+
+    StartClient    % programname -- flag
+
+A warning will be printed if the program cannot be executed or
+if no connection can be made within a preset time (30 seconds).
+
+*************************************************
+Wed 4 Sep 1991 12:54    arthur
+
+A routine called 'MyClient' has been added which returns the
+current client (or null) of a stack.
+
+	MyClient	% -- client|null
+
+
+*************************************************
+Wed 4 Sep 1991 12:55    arthur
+
+A routine called 'KillClient' has been added which Kills a client
+of a stack.
+
+	KillClient	% client --
+
+
+*************************************************
+Wed 4 Sep 1991 14:29    arthur
+
+Included the 'OpenLook' stack. It contains objects which
+look like OpenLook objects. They are larger than life and
+only look good when they are printed.
+
+*************************************************
+Wed 4 Sep 1991 14:29    arthur
+
+Changed the standard clients to startup using the new
+'StartClient' primiteve.
+
+*************************************************
+Wed 4 Sep 1991 14:31    arthur
+
+HyperNeWS should now release most of its memory when it exits. This
+is achieved by improvements to the 'ExitHyperNeWS' routine and
+the destroy method of Stacks.
+
+*************************************************
+Wed 30 Oct 1991 10:30 	arthur
+
+HyperNeWS now runs under OpenWindows 3.0. It will also support
+OpenWindows 2.0. Note that there are changes to the NeWS system
+which will affect HyperNeWS scripts and PostScript programs.
+
+*************************************************
+Wed 30 Oct 1991 10:34 	arthur
+
+Global variables are now stored in 'shareddict'. Under OW2.0 it
+is the same dictionary as the systemdict. Under OW3.0 ot is
+a seperate dictionary.
+
+*************************************************
+Wed 30 Oct 1991 10:35 	arthur
+
+HyperNeWS is now stored in 'shareddict'. HyperNeWS is now a
+NeWS class. A 'HyperNewS' operator is still available for
+backward compatibility.
+
+*************************************************
+Fri 1 Nov 1991 14:00 	arthur
+
+Each object can now have its own menu which is shown when
+the user clicks the right mouse button over the object.
+The object will recieve an 'OnMenu' message
+
+*************************************************
+Fri 1 Nov 1991 14:31 	arthur
+
+Meta key events are now handled using the 'OnMeta' message.
+This message is send to the object under the cursor when
+a function or meta key is typed.
+
+*************************************************
+Mon 4 Nov 1991 9:35 	arthur
+
+Better and more efficient scrollbars have been added to
+the system. They are now used in the EditText object.
+A new flavor of Slider object is added it is called 'ScrollBar'.

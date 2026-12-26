@@ -1,0 +1,14 @@
+\section{\PDB{} types}
+
+\PS{} has dynamic types.
+This means that the type of an object can be
+established at run time using the \verb$type$ operator. 
+For this reason the type \verb$any$ is introduced.
+It is used to represent a value of (at compile time) unknown type.
+It is allowed to assign any value to a variable of this type while
+the reverse is only allowed using an explicit cast. 
+\begin{verbatim}
+any x = 123;    /* no cast needed */
+int i = (int)x; /* explicit cast required */
+\end{verbatim}
+

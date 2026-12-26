@@ -1,0 +1,315 @@
+\chapter{\HN{} basics}
+
+In this first draft version of the kernel we have worked out
+the proposals from the design document and we have implemented
+most of the kernel. It is important to realize that the
+code is still being worked on and that it is by no means finalized.
+
+In order to allow the implementation of \HN{} in \PDB{} we found it
+necessary to extend \PDB to deal with the added complexity. 
+
+\section{Defining classes as structures}
+
+\PDB{} already had some simple constructs for defining classes. A class in \PDB{}
+is declared as a \verb$struct$ declaration. 
+
+\begin{verbatim}
+typedef struct object object;
+struct object {
+       name    nm;
+       object  parent;
+};
+\end{verbatim}
+
+Fields in these struct declarations can be accessed using the \verb$'.'$ notation
+the same way as in the C-language. For example:
+
+\begin{verbatim}
+extern object x;
+x.nm = /foo;
+x.parent.nm = /foodoo;
+\end{verbatim}
+
+Inheritance between structures is allowed usign the \verb$':'$ notation in the
+struct declaration. This is a way to add new fields to a structure but also to
+override fields defined in the parent structure. This concept is borrowed from
+the C++ language.
+
+\begin{verbatim}
+typedef struct drawable drawable;
+struct drawable : object {
+       drawable  parent;    /* override definition in object */
+       float     w;
+       float     h;
+};
+\end{verbatim}
+
+A structure of type \verb$drawable$ now contains not only the fields
+defined by \verb$struct drawable$ but also those defined by \verb$struct object$.
+The acces to these fields in unrestricted.
+
+\begin{verbatim}
+extern object x;
+extern drawable y;
+y.w = y.h = 14.5;
+y.nm = /foodootoo;
+x = y.parent;
+\end{verbatim}
+
+Note that the last assignment of a value of type \verb$drawable$ to
+a variable of type \verb$object$ is allowed. The reverse is not.
+
+\section{The use of {\tt send} in \PDB{}.}
+
+To allow the use of \verb$send$ to execute methods of objects it was
+necessarry to extend \PDB{}.  
+In a way similar to the declaration of
+structure fields it is now possible to add function fields to a
+structure declaration. 
+
+\begin{verbatim}
+typedef struct object object;
+struct object {
+       name    nm;
+       object  parent;
+       void    rename(name newnm);
+};
+
+typedef struct drawable drawable;
+struct drawable {
+       drawable parent;
+       float    w;
+       float    h;
+       void     resize(float W, float H);
+       float    area();
+};
+\end{verbatim}
+
+The methods described this way can be called using the \verb$'.'$ notiation.
+Again this construct is borrowed from the C++ language.
+
+\begin{verbatim}
+extern object x;
+extern drawable y;
+x.rename(/foo);
+x.parent.rename(/foodoo);
+y.resize(14.5,14.5);
+y.rename(/foodootoo);
+if (y.area() > x.area()) x.resize(y.w,y.h);
+\end{verbatim}
+
+The call of a methods is translated to \PS{} using the \verb$send$ primitive.
+For example the following \PDB{} code fragment:
+\begin{verbatim}
+extern object x;
+x.rename(/foo);
+\end{verbatim}
+is translated to the \PS{} code fragment:
+\begin{verbatim}
+/foo /rename x send
+\end{verbatim}
+In addition to calling methods declared as a function
+it is also allowed to call normal struct fields.
+The struct field is then interpreted as a function with no arguments returning
+the declared type. This is often usefull when accessing instance variables which
+may or may not have been promoted. For example:
+\begin{verbatim}
+extern drawable y;
+y.w = y.h();
+\end{verbatim}
+This would be translated into:
+\begin{verbatim}
+y /w /h y send put
+\end{verbatim}
+
+In a \verb$send$ statment the order of evaluation of the target object 
+and the arguments is reversed. This means a statement like:
+\begin{verbatim}
+members[i].hello(i++);
+\end{verbatim}
+will call \verb$hello$ with an upredictable value for \verb$i$. This sort
+of construct should be avoided.
+
+\subsection{{\tt self send} and {\tt super send}}
+
+There are two special forms of \verb$send$. The first is the \verb$self send$
+construct. A send to the special object \verb$self$ is translated as a normal
+function call. For example:
+\begin{verbatim}
+self.move(10,10);
+\end{verbatim}
+is translated into
+\begin{verbatim}
+10 10 move
+\end{verbatim}
+This means that although this use of \verb$self$ is allowed it is ignored in the
+translation process. You are adviced not to use this construct.
+
+The second special form of \verb$send$ is \verb$super send$. This is a
+very imporant construct in most classing systems. It is implemented very
+efficiently in \PDB{}. A send to the special variable \verb$super$:
+\begin{verbatim}
+super.reshape(0,0,10,10);
+\end{verbatim}
+is translated into
+\begin{verbatim}
+0 0 10 10 //reshape exec
+\end{verbatim}
+Due to the nature in which classes are loaded (explained elsewhere) 
+\verb$//reshape$ represents the value of \verb$reshape$ as defined in
+the super class of the current class. 
+A super send of a method which
+is already defined in the current class is not allowed since this would
+lead to the execution of the wrong code. The compiler will give an error if
+this is the case.
+
+\section{The use of {\tt Send} in \PDB}
+
+In the previous section we have seen how \verb$send$ can be used to
+send messages to objects. This form of sending messages requires that
+the objects class is known and that the message which is send to the object
+is declared in the struct definition of the objects class.
+The \verb$Send$ statement allows you to send any message to any object.
+
+Here are some examples of \verb$Send$ statements:
+\begin{verbatim}
+Send Action();                    /* send to self */
+Send move(100,100) to x;
+Send reshape(10,10,200,100) to /@window;
+Send ascii(64) to [/@window,/@focus];
+\end{verbatim}
+
+The first send with the missing target field is a send to \verb$self$.
+The target field can be either an object, the name of an object or an
+array (path) of object names.  The statements above are translated into 
+\PS{} as follows:
+
+\begin{verbatim}
+[] /Action self Send
+[100 100] /move x Send
+[10 10 200 100] /reshape /@window Send
+[64] /ascii [/@window /@focus] Send
+\end{verbatim}
+
+Note that \verb$Send$ does not allow a return value and that any message can
+be send to any object. There is no type checking of arguments neither at
+compile-time or at run-time. Also the indicated object might not exist, the 
+message is then lost.
+
+\section{Compiling classes}
+
+In the previous sections it was explained how \PDB{} has been extended
+to deal with some syntax and type requirements of \HN{}.
+The last thing that is needed is an extension to the compiler which
+makes it possible to take a set of these constructs and compile them into
+an actual class.
+The plugin classes used in \HN{} have the property that they occupy a
+seperate file each. The file name (with the \verb$.PS$ extension) indicates
+which plugin class is in the file. This means that the file name implies the
+class name. \PDB{} makes use of this when compiling classes.
+
+When a \PDB{} source file is compiled with the \verb$-class$ flag, the
+compiler assumes that the indicated file is a \HN{} plugin class.
+The compiler will compile the file as follows:
+\begin{enumerate}
+\item
+Load the file \verb$classname.h$.
+\item
+Take the structure declaration as defined in \verb$classname.h$ and
+declare the structure fields (including the inherited fields) as
+if they were declared as \verb$extern$.
+\item
+Declare the special variable \verb$self$ of the type
+\verb$struct classname$.
+\item
+If the class has a super class, that means if the \verb$struct$ declaration
+has a parent declared using the \verb$':'$ notation, then declare
+a variable \verb$super$ of that type.
+\item
+If the class has a super clas the compiler will generate the following 
+additional code at the beginning of the \PS{} output.
+\begin{verbatim}
+/superclassname superclass
+\end{verbatim}
+This code fragment allows \HN{} to load the superclass before loading the
+class itself.
+\item
+Compile the source file (\verb$clasname.pdb$) containing the source
+for the class.
+\end{enumerate}
+
+In simple terms this means that each class consists of a
+source file called \verb$classname.pdb$ and a declaration file
+called \verb$classname.h$. The declaration file may use \verb$#include$ to
+include the class definition of its super class. Note that the
+class definition files should only contain declarations and no definitions (code).
+
+The root class should declared as a structure with no parent or as a
+structure with a structure called \verb$root$ as a parent. In both cases
+\PDB{} will not generate superclass references.
+
+The following example explains the structure of the files involved in
+implementing the class \verb$button$ which is a sub class of \verb$component$.
+\begin{enumerate}
+\item
+The file \verb$button.h$ contains the declaration of \verb$struct button$ and
+includes the \verb$compontent.h$ file.
+\begin{verbatim}
+#include "component.h"
+
+typedef struct button button;
+struct button : component {
+       char   *label;
+       void   setlabel(char *str);
+       ...more variables and methods...
+};
+\end{verbatim}
+\item
+The file \verb$button.pdb$ contains the definition of the routines which were
+declared in the header file. Note that it should not include the header file
+explicitly, this is done automatically by the compiler.
+\begin{verbatim}
+char *label = "default label";
+
+void setlabel(char *str)
+{
+	...
+}
+
+...more variables and methods...
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Promoting instance variables}
+
+In order allow proper variable management it is important that
+the assignment to variables is done using the \verb$promote$
+construct. This means that when compiling a class file \PDB{} will
+use \verb$promote$ where it normally uses \verb$store$ or \verb$def$.
+The following \PDB{} code fragment from a class:
+\begin{verbatim}
+w = w + 10;
+\end{verbatim}
+is translated as follows when \verb$w$ is an instance variable.
+\begin{verbatim}
+/w w 10 add promote
+\end{verbatim}
+
+\section{\PDB{} problems}
+
+Currently there are a few bug/problems in \PDB which should be noted by
+the users.
+\begin{itemize}
+\item
+An optional return from forall loop may cause stack problems. This is due to
+an error in the data flow routines.
+\item
+A switchs statement with no default branch may also cause stack problems.
+Again this is due to some error in the data flow routines.
+\item
+Nested if statements which contain return statements may cause
+extravagant code duplication.
+\item
+The current implementation of switch statements is not very elegant. This
+can be fixed using double slash names (\verb$//switch$).
+\end{itemize}

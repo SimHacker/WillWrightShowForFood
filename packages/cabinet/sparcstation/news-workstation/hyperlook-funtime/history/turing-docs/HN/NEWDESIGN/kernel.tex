@@ -1,0 +1,585 @@
+
+\cchapter{\HN{} kernel design}
+\label{chap:kernel}
+
+This chapter will discuss the kernel issues involved in the
+implementation of \HN{}\VERSION{}.
+The changes we have made are radical, 
+and no attempt has been made to provide compatibility with
+version 1.4 of \HN{}%
+\footnote{
+In order to provide some upward compatibility a conversion program will be
+provided.
+}. 
+We
+intend to support most features of \HN1.4; the
+new \HN{} is be a functional super-set.
+
+\section{Use of \TNT{}}
+
+We have used the functionality of \TNT{} as much as possible.
+Its main function is to form a stable platform for
+\HN{} by providing interoperability with \X{} and
+enabling the sharing of global resources with other applications.
+A subsidiary function is to provide a common definition of the look and feel
+of \OL{} compliant applications. 
+\TNT{} fulfils both of these
+roles.
+We have proposed a common library of \OL{} drawing
+routines (see Appendix~\ref{chap:oldrawapi}
+for details) which will further the integration of \HN{} and \TNT{}.
+
+It is possible to make full use of all of \TNT{}'s
+services which implement the basic \OL{} functionalities. 
+This will
+guarantee the seamlessness of \HN{}, \TNT{}, \X{} and other
+applications running under \OW{}.
+
+\HN{} does not use the \TNT{} component classes for
+reasons mentioned below, 
+however the component classes are
+followed as closely as possible. 
+This means that \HN{} 
+uses the same drawing methods as \TNT{} for 
+drawing \OL{} components and that we use common 
+names for methods wherever possible.
+\HN{} uses the same
+layout algorithms as \TNT{}.
+
+We can't use the \TNT{} component classes directly for the following
+reasons:
+\begin{itemize}
+\item
+The contextual requirements of \TNT{} components and
+\HN{} components differ significantly. 
+Inside \TNT{} it is possible to make many more assumptions
+about how, for example, a \var{paint} procedure will be called.
+\item
+\TNT{} and \HN{} have differing ideas about containment and
+the integration between containers and their members. This
+means that the container classes would be incompatible.
+\item
+A high level of skill is required to program some 
+of the services provided by \TNT{}. This is incompatible with
+relatively naive users programming \HN{} objects. \HN{} must
+impose a layer on top of these services within object classes.
+\end{itemize}
+
+\section{The \HN{} classing mechanism}
+
+This section discusses in detail the 
+classing mechanism of \HN\VERSION. 
+Most of the
+changes from Version 1.4
+were  originally motivated by the requirement to minimize memory
+usage and to use \PDB{}.
+As a side-effect they have considerably simplified
+the structure of the kernel.
+
+\subsection{Why \HN{} must use \var{send}}
+
+The \TNT{} toolkit is class based. 
+Most events are therefore generated from within
+the context of a \TNT{} class. 
+This means that the receiver of the event cannot
+execute the \var{clearsendcontexts} operator, 
+since this would also clear the context of
+the \TNT{} event handler. 
+
+A problem is that the \var{Send} operator wants to 
+clear the dictionary stack for
+each \HN{} context switch; to do so it must currently execute 
+\var{clearsendcontexts} or at least
+\var{clearsendcontexts}
+must be executed whenever control is handed from \TNT{} to \HN{}.
+The bottom line is that any program wishing to unload the
+dictionary stack must do so using \var{clearsendcontexts} which makes that
+program incompatible with \TNT{}.
+
+There is a solution to this problem, 
+which is to use \var{send} to make the
+context switch. 
+To do this we have
+ensured that \HN{} classes are compatible with \TNT{} classes so that
+\var{send} can be used on instances of either \TNT{} or \HN{} classes.
+This meant adding just one field to each \HN{} instance: 
+\var{/ParentDictArray}.
+Using \var{/ParentDictArray} does {\em not} mean that
+\HN{} is required to use the \var{classbegin}
+and \var{classend} primitives to construct new classes of objects.
+It can use its own methodology to create object instances
+with the appropriate \var{/ParentDictArray}.
+
+\subsection{Little \var{send} and big \var{Send}}
+
+As we saw in the previous section, it is possible to use both
+\var{send} (say {\it little send}) and 
+\var{Send} (say {\it big send}) on all \HN{} objects.
+
+The kernel uses both of these primitives intermixed.
+The main difference between them is that \var{Send}
+provides a robust service which is potentially
+unreliable (that is the message may not arrive), while
+\var{send} provides a more efficient,
+and fragile service which can return values.
+\var{send} is used to access kernel
+based services while \var{Send} is used to implement the user
+interface services. 
+
+\subsection{Instance variables and promotion}
+\label{sec:instancevars}
+
+\HN{} no longer makes the distinction between instance variables
+and class variables. 
+Every variable is declared as a class variable
+and may be promoted to an instance variable using the \var{promote} 
+command.
+This means that all newly create instances consist of a dictionary
+containing only one key; \var{/ParentDictArray}.
+It is possible to un-promote an instance variable back to
+a class variable using the \var{unpromote} command.
+See also Section~\ref{sec:saveload}.
+
+\subsection{Plug-in classes}
+\label{sec:plug}
+
+The \HN{} architecture has been modified so that third parties 
+can add component classes to the system 
+without becoming incompatible 
+with the rest of the world.
+These so called plug-in classes must be defined
+before windows with instances of the new classes are loaded.
+It is possible to reload plug-in classes after they have 
+been modified outside \HN{}, this will not affect
+existing instances of the original class.
+
+Saving instances of plug-in
+classes must be done in a general manner since
+the plug-in class may not be available when the window is reloaded
+(see also Section~\ref{sec:saveload}).
+It is up to the user or application to ensure that the correct classes are
+installed when opening windows from other systems. 
+
+As the number of components in the system 
+grows and as users make use of different sets of components, 
+it is likely that some classes of component will not be used 
+in a session.
+It therefore makes sense not to load all classes, 
+but to wait until a class is first used. This is similar to the
+\var{AutoLoad} mechanism of \TNT{}.
+Also, classes which are no longer used can be unloaded when
+they become obsolete%
+\footnote{Or at least some fixed time after they become obsolete}.
+This is an implicit feature of plug-in classes.
+Unloading is more important in \HN{} than it is in \TNT{} 
+because of the greater variety of component classes supported by \HN{}.
+
+A discussion of the implementation of plug-in classes
+can be found in Appendix~\ref{chap:classes}.
+
+\subsection{Sharing classes between objects}
+
+\begin{figure}
+\hndrawscale{0.7}{clone.draw}
+\caption{Cloning objects without sharing data} 
+\end{figure}
+
+Every window, when loaded, places an overhead on the system. 
+\HN{} must
+contain at least the structure of the window (its container hierarchy) 
+plus information on
+how each instance is different from its originating class. 
+Classes can be seen as a way of sharing methods between objects 
+of the same type.
+In Section~\ref{sec:plug} ways of plugging in new classes are discussed. 
+In this section the sharing of classes is discussed. 
+
+In \HN{}1.4, 
+new classes of object can be created by sub-classing 
+an instance of an existing class. 
+This is done by adding
+methods and variables to the script of an object. 
+A method defined in the script always overwrites
+the base class method so that
+methods defined in this way can be used to modify
+the behaviour of instances.
+This,  
+although effective, 
+is memory inefficient.
+There are three copies of each script, 
+one copy is the \PDB{} source text,
+another copy is the \PS{} compiled text and the third copy is the
+compiled \PS{} in the form of executable arrays.
+Furthermore, 
+clones of a modified instance are made by hard copy,
+so that all the
+modifications are repeated in both the original object and the clone. 
+We must 
+put a halt to this byte drain by implementing a sharing mechanism.
+
+The question is what should objects share? 
+It makes no sense to share instance variables, 
+since these are likely to differ between objects anyway. 
+It makes much more sense for object clones to share
+behaviours as defined in scripts.
+Once a new object type has been created by editing
+a script,
+all its clones should share the behaviours expressed in the 
+original script.
+
+\begin{figure}
+\hndrawscale{0.7}{share.draw}
+\caption{Cloning objects in \HN{}}
+\end{figure}
+
+It really depends on how one views the script. 
+In \HN1.4 it defines some new instance
+methods and variables for an object. 
+In \HN\VERSION{} the script defines a new class, 
+this class
+is shared between clones of the original instance. 
+This type of class is called a shared class.
+We have solved some technical problems with
+shared classes.
+\begin{enumerate}
+\item
+Where are shared classes stored?
+\item
+Can shared classes be modified and thereby affect all 
+instances of the class?
+\end{enumerate}
+
+\subsubsection{Saving and loading of shared classes}
+
+In an ideal world shared classes would be saved in 
+a file which is universally accessible, 
+they would automatically get a unique name, 
+and could be referred to by that name.
+The file must be universally accessible since windows which use the class 
+could be opened by other users, 
+or the windows could be sent over the network.
+Names of classes must also be unique across the network.
+There is no way in which \HN{} can make this work 
+in the \UNIX{} environment%
+\footnote{
+It may be possible if we used the Xanadu file system
+}.
+
+The only other way to make shared classes
+work is to guarantee the atomicity of the window files. 
+This means that a window file must contain
+all information needed to make the window functional,
+which implies that a window file must contain a copy of every 
+shared class it uses. 
+More than one copy
+of the same shared class can 
+be saved if the class is used in more than 
+one window file.
+
+This creates a new problem at load time.
+When a shared class is loaded it might be a copy of a shared class
+previously loaded from another window file. 
+Therefore the shared class (the one which
+was just loaded) must be compared (scriptwise) against all other 
+shared classes in the system which have the same super class,
+in order to discover sharing across windows.
+This is an important way of saving memory.
+
+Although a shared class is saved every time 
+it is used within a window,
+it is still more efficient in disk space than the Version 1.4 approach, 
+which saves a copy of the modifications for
+every instance.
+
+\subsubsection{Modifying shared classes}
+
+What happens if a shared class is modified?
+It is very hard to guarantee consistent behaviour
+and updating if the user can directly modify 
+data which is shared between instances since
+this would require some mechanism of distributing the
+update to all the instances which are affected.
+Also,
+as we saw in the previous section, 
+it is possible that there are
+saved versions of the shared class which cannot be directly accessed.
+
+A more consistent approach is to create a new shared class 
+whenever a shared class is modified. 
+This guarantees that none of the instances of the original class, 
+which can
+be either on disk or in memory, 
+are affected by the change. 
+By modifying a shared class the user
+really creates a completely new shared class.
+The original shared class would of course be deleted when it
+becomes obsolete.
+
+\subsubsection{The implementation of shared classes}
+
+\begin{figure}
+\hndrawscale{0.7}{instance.draw}
+\caption{The structure of a \HN{} instance. \label{fig:instance}}
+\end{figure}
+
+In \HN{}\VERSION{}
+an instance consists 
+of a single dictionary containing all
+instance variables. 
+A complete instance consists of the following parts
+(see also Figure~\ref{fig:instance}):
+
+\begin{enumerate}
+\item
+The instance (a dictionary), which
+contains all instance variables 
+(promoted class variables, or other promoted variables).
+\item
+The shared class (a dictionary), which 
+contains the \PDB{} script (optional),
+the \PS{} script and the compiled \PS{} in the form of
+executable arrays (the actual class methods and class variables). 
+Only the \PDB{} and \PS{} text is saved, and only
+one copy per window is saved.
+\item
+The super classes  (which are in fact plug-in classes)
+which are defined by the \HN{} system and 
+therefore don't need saving.
+\end{enumerate}
+
+\section{The class and container hierarchies}
+\label{sec:hier}
+\begin{figure}
+\hndrawscale{0.5}{objctx.draw}
+\caption{Simplified class hierarchy \label{fig:groupclass}}
+\end{figure}
+
+Figure~\ref{fig:groupclass} shows a part of the class hierarchy as
+currently defined in \HN\VERSION.  See also Chapter~\ref{chap:struct}.
+All objects in the \HN{} system can act as containers.
+The actual run-time containment defines a ``container hierarchy''.
+An example of a container hierarchy is a window
+containing a layout which contains a group of buttons.
+It is important to note the difference between the class
+and container hierarchies.
+
+\subsection{Parent scope}
+\label{sec:parentscope}
+\begin{figure}
+\hndrawscale{0.7}{parentscope.draw}
+\caption{The dictionary stack of a \HN{} object \label{fig:parentscope}}
+\end{figure}
+
+An efficient method of sharing variables along
+the container hierarchy is required.
+A good example is provided by the \OL{} colors. 
+The system provides 
+default values, but any window (or actually any object)
+can override them and specify a different set of \OL{} colors which
+are inherited by all its children.
+
+\HN{} has introduced a powerful mechanism for the
+implementation of inheritance along the container hierarchy. This
+is referred to as ``the parent scope of an object''.
+The parent scope is defined by all the instance
+dictionaries of an object's ancestors in the container hierarchy. 
+To retrieve a value in the parent scope an instance would have to look
+for the first occurrence of the value in its parent scope (any of the
+parent instance dictionaries).
+This is implemented by \HN{} in an efficient way.
+The \var{/ParentDictArray}
+of every object is enriched with the instance dictionaries of all its
+ancestors (see Figure~\ref{fig:parentscope}). 
+This allows objects to directly access values in the instance dictionaries
+of an object's ancestors. 
+
+\subsection{Addressing of objects by name}
+
+Containers provide naming scope for objects. An object which
+is known by a name must be referenced through its parent. This
+means that to access an object path names are required. These
+are implemented using arrays. The first element of the path is
+the name of an ancestor, and the rest of the path identifies an object
+relative to that ancestor in a similar way to {\sc unix} path names.
+
+Object names and other \PS{} names are differentiated lexically.
+An object name always starts with a \var{\@} character. This is a
+convention which must be observed system wide, and can be enforced by
+the system.
+An efficient implementation of naming algorithms is available 
+when the parent scope is used.
+Every container has a reference to every named child in its 
+instance dictionary.
+
+It is possible to use generic names such as \var{\@window},
+\var{\@self} and \var{\@parent}. These are defined by the kernel.
+
+\subsection{Data hiding}
+
+Groups and addressing provide nice mechanisms for data hiding. 
+For example, a group
+representing a labeled text item could be created by grouping a 
+static text item (the label)
+and an editable text item (the value). 
+If the object is called \var{\@foo} users of the object could
+set the label by sending a \var{setvalue} message to the member 
+\var{\@label} of \var{\@foo}, 
+while the value of \var{\@foo} is changed by sending a 
+\var{setvalue} message to the member
+\var{\@value} of \var{\@foo}.
+
+Better data hiding can be provided if the group object is 
+programmed to implement the
+\var{setlabel} and \var{setvalue} functionality. 
+It is then up to the group to pass these
+messages on to the relevant member objects.
+
+Mechanisms are also provided for complete encapsulation of groups
+so that the internal structure is inaccessible, and a group
+appears to the outside world as a single unstructured object.
+
+\section{Persistence of data}
+\label{sec:saveload}
+\HN\VERSION{} has an improved model of persistent data.
+The implementation in Version 1.4 of the saving and loading of stacks
+has the following shortcomings:
+\begin{itemize}
+\item
+The save and load routines are specialized. 
+It is therefore not
+possible to add new classes since these require a change
+to both the kernel and the file format.
+\item
+Instance variables which are introduced in a script are not saved.
+The \var{/LocalDict} construct is provided to allow some
+persistent objects but this approach is very unsatisfactory.
+\end{itemize}
+
+A new categorization of variables has solved
+these problems. All variables are initially class variables and
+may be promoted to instance variables using \var{promote}
+(see Section~\ref{sec:instancevars}).
+Any variable can then be marked as persistent using the \var{persist}
+operator. When a variable is marked as persistent it is 
+saved if and only if it has been promoted to an instance variable.
+These variables also retain their values
+when the instance is copied to the clipboard etc.
+
+This makes the saving and loading of objects very simple.
+Even variables which in \HN1.4 are considered 
+to be system variables can be
+saved using a single generic routine.
+Since all objects are saved in exactly the same way, a class 
+does not need to have a save/load routine. Furthermore only
+the minimal set of variables which require to be be saved are saved
+thereby achieving more efficient disk usage and faster loading.
+
+It might be argued that objects should be able to control
+the way in which they are saved and loaded.
+For example,
+an object may contain a datatype which can be saved very efficiently by
+a special-purpose routine.
+This however could create havoc if that data is
+encoded directly into the \PS{} datastream.
+Firstly,
+the file can no longer be saved in byte-encoded form;
+secondly,
+if the object is loaded from a state where its class is
+not available, it may be impossible to reload the window
+since the data cannot necessarily be read by \HN{}.
+
+The problem of saving non-\PS{} data can easily
+be solved outside \HN{} by the application.
+\HN{} provides a general initialization routine
+for objects which can be used by applications to
+regenerate the state.
+
+\section{Using less memory --- weight watchers}
+
+In this section ways in which the memory overhead of \HN{} 
+have been reduced are discussed.
+In general \PDB{} has been used to write better code using better 
+data management techniques than is possible in \PS{}.
+For example the \var{EditText} object in \HN1.4 
+contained an array of strings representing the text.
+It also contained an array of arrays to define the mapping
+of these text lines to screen lines.
+Using \PDB{} it is now possible to write a text
+object which holds the text in a single string
+and uses a single array of offsets to define the mapping of the
+text to lines on the screen.
+
+Also, the use of the \var{Obsolete}
+service provided by \TNT{} has causes memory to 
+be freed where possible.
+
+\subsection{Parent scope}
+
+Parent scoping has resulted in a increase in
+memory efficiency by reducing the number of instance
+variables in each object
+(although the \var{/ParentDictArray} is an instance). 
+Take for  example the \OL{} colors.
+Instead of these being defined in the instance dictionary of
+virtually every object system wide, as is the case in \HN1.4,
+we now can use the one copy which is defined in the root of 
+the container hierarchy.
+Similar savings can be found for variables such as \var{\@window}
+(which used to be defined in every card object).
+
+\subsection{Shared classes}
+
+Once the user has created a new object type by modifying an 
+object, only one copy of the script (shared class) is
+in the system. 
+Hundreds of copies of the object can be created without any overhead
+in terms of duplication of the script.
+The implementation of a similar mechanism in \HN1.4 by Wim Janssen
+has shown that this mechanism makes a significant
+contribution to memory efficiency.
+
+\subsection{Drawing format}
+
+A new format for drawings which uses arrays instead of dictionaries
+is introduced in Chapter~\ref{chap:draw}. 
+Since arrays are more
+memory efficient than dictionaries and since drawings are used heavily
+inside \HN{}, large memory savings can be expected.
+We should also be able to share multiple copies of drawings.
+
+\subsection{Zapping of windows}
+
+In \HN1.4 it is not possible to delete a stack from memory.
+This means that all stacks used within one session are kept
+in memory.
+In \HN\VERSION{} it is possible to
+explicitly and automatically delete windows from memory
+when they are no longer used.
+
+\subsection{Zapping of classes}
+
+As discussed in Section~\ref{sec:saveload} classes become
+obsolete and are deleted when the last instance requiring the 
+class is deleted.
+
+\section{Message logging and error handling}
+
+It must be possible to log messages in a particular context, 
+for example all the messages sent to a window. 
+Also, the error handler should
+pass error messages to the offending object so that there is more
+control.
+The user should be able to specify in a every context
+whether error messages are reported or not.
+
+\section{Client support}
+
+A much more powerful \HN{} client model will be supported by the kernel.
+However, the kernel will only provide a mechanism for implementing client
+interfaces. It will not actually implement the client interface itself.
+The only mechanism that is needed to implement the new model
+is a set of hooks to allow the interception of messages for each object in
+the container hierarchy.
+See Chapter~\ref{chap:client} for a more detailed discussion of client
+support.
+

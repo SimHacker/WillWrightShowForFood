@@ -1,0 +1,245 @@
+\begin{slide}{}
+  \begin{center}
+    {\Huge\bf  Moving to C++}
+  \end{center}
+\end{slide}
+
+\begin{slide}{}
+  \head{C++ is incremental}
+
+  \begin{itemize}
+    \item Programmers can remain productive while learning C++.
+    \item C++ can yield significant benefits in a tool-poor
+      environment.
+    \item C++ program fragments can cooperate well with code
+      written in C and other traditional languages.
+    \item C++ has a large C-compatible set.
+  \end{itemize}
+  There is a progression of C $\rightarrow$ C $+$ data abstraction
+  $\rightarrow$ Object Oriented programming.
+\end{slide}
+
+\begin{slide}{}
+  \head{Programming styles}
+
+  \begin{description}
+  \item[Procedural] Decide which procedures you want; use the best
+    algorithms you can find.
+  \item[Modular] Decide which modules you want; partition the
+    program so that data is hidden in modules.
+  \item[ADTs] Decide which types you want; provide a full set of
+    operations for each type.
+  \item[OO] Decide which classes you want; provide a full set of
+    operations for each class; make commonality explicit by using
+    inheritance.
+  \end{description}
+\end{slide}
+
+\begin{slide}{}
+  \head{Differences between C and C++}
+  
+  \begin{itemize}
+  \item Function prototypes (also ANSI C).
+  \item Function name overloading.
+  \item Argument passing by reference.
+  \item Support for abstract data types (ADTs).
+  \item Exception handling.
+  \item Support for Object Oriented programming through inheritance
+    and dynamic binding.
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Function prototypes}
+
+  \begin{description}
+  \item[Example]\ \par 
+    \begin{verbatim}
+void *malloc(unsigned int size);
+    \end{verbatim}
+  \item[Advantage] Stricter type checking.
+  \item[Don't do this]\ \par 
+    \begin{verbatim}
+void function(int arg)
+{
+  char *malloc();
+  // ....
+}
+    \end{verbatim}
+  \end{description}
+\end{slide}
+
+\begin{slide}{}
+  \head{Function name overloading}
+
+  \begin{verbatim}
+int power(int, int);
+double power(double, double);
+  \end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Passing arguments by reference}
+
+  In C you do this:
+  \begin{verbatim}
+void swap(int *a, int *b)
+{
+  int temp = *a;
+  *a = *b;
+  *b = temp;
+}
+  \end{verbatim}
+  In C++ you do this:
+  \begin{verbatim}
+void swap(int& a, int& b)
+{
+  int temp = a;
+  a = b;
+  b = temp;
+}
+  \end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Abstract Data types}
+
+  \begin{itemize}
+  \item Support for initialisation, cleanup, and assignment.
+  \item Templates.
+  \item Multiple implementations of a type
+  \end{itemize}
+\end{slide}
+
+\begin{slide}{}
+  \head{Making a new type}
+
+  \small
+  \begin{verbatim}
+class string {
+  struct srep {        // ++ Embedded classes
+    char *s;           // The data
+    int n;             // Reference count
+    srep() { n = 1; }  // ++ Initialisation
+  };
+  public:
+    string(const char *)
+    string();
+    string(const string&) // Copy Constructor
+
+    string& operator=(const string &); // Assignment
+    string& operator=(const char *);
+    ~string();                         // Destructor
+
+    char& operator[](int i);           // Array index
+    const char &operator[](int i) const;
+
+    friend ostream& operator<<(ostream&, const string&);
+    friend istream& operator>>(istream&, string&);
+
+    friend int operator==(const string &x, const char *s);
+    // ...
+}
+  \end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Templates}\small
+
+  \begin{description}
+  \item[Definition]\ \par
+    \begin{verbatim}
+template <class T> 
+class Vector {
+  T* v;
+  int size;
+public:
+  Vector(int s);
+  T& operator[](int i);
+  // ...
+}
+    \end{verbatim}
+  \item[Use]\ \par
+    \begin{verbatim}
+void f()
+{
+  Vector<int> v1(100);
+  Vector<string> v2(99);
+  // ...
+}
+    \end{verbatim}
+  \end{description}
+\end{slide}
+
+\begin{slide}{}
+  \head{Exception handling}\small
+
+  \begin{verbatim}
+template <class T>
+class Vector {
+  // An exception type
+  class range() {};
+  // ...
+}
+
+T& vector::operator[](int i)
+{
+  if (i < 0 || size <= i) throw range();
+  return v[i];
+}
+
+void f(int i)
+{
+  // ...
+  try {
+    // ...
+    v[200] = 1; // Out of range error
+    // ...
+  }
+  catch (Vector::range) {
+    // error code
+  }
+  
+}
+  \end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+  \head{Multiple implementations}\small
+
+  Here is an abstract set.
+  \begin{verbatim}
+template <class T>
+class set {
+public:
+  virtual void insert(T*) = 0;
+  virtual void remove(T*) = 0;
+  virtual int is_member(T*) = 0;
+  virtual T* first() = 0;
+  virtual T* next() = 0;
+  virtual ~set() {}
+};
+  \end{verbatim}
+Here is a concrete set and its use.
+\begin{verbatim}
+class vector_set : public set, private vector {
+  int current_index;
+public:
+  void insert(T*);
+  // ... and so on
+}
+
+void foo(set& s)
+{
+  // operate on set s
+}
+
+void test()
+{
+  vector_set s;
+
+  foo(s);
+}
+
+\end{verbatim}
+\end{slide}

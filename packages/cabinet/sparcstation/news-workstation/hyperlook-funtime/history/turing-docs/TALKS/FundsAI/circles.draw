@@ -1,0 +1,26 @@
+BeginDrawing
+MX 0 0 372.0 376.0 false BL false WH 1 DR [
+MX 76.0 292.0 224.0 -224.0 true BL false WH 1 OV
+MX 128.0 376.0 104.0 -104.0 true BL false WH 1 OV
+MX 244.0 316.0 104.0 -104.0 true BL false WH 1 OV
+MX 268.0 192.0 104.0 -104.0 true BL false WH 1 OV
+MX 192.0 104.0 104.0 -104.0 true BL false WH 1 OV
+MX 76.0 108.0 104.0 -104.0 true BL false WH 1 OV
+MX 0.0 196.0 104.0 -104.0 true BL false WH 1 OV
+MX 20.0 316.0 104.0 -104.0 true BL false WH 1 OV
+MX 156.0 320.8 54.0119 19.2 true BL false WH 1 /Times-Roman /Left [ (Philosophy)
+] TE
+MX 284.0 264.8 54.0119 19.2 true BL false WH 1 /Times-Roman /Left [ (Philosophy)
+] TE
+MX 300.0 128.8 48.6718 19.2 true BL false WH 1 /Times-Roman /Left [ (Sociology) ]
+TE
+MX 220.0 32.8 38.6514 35.2 true BL false WH 1 /Times-Roman /Left [ (Venture) 
+(Capital) ] TE
+MX 108.0 32.8 47.3152 35.2 true BL false WH 1 /Times-Roman /Left [ (Time) 
+(Magazine) ] TE
+MX 28.0 128.8 37.3193 35.2 true BL false WH 1 /Times-Roman /Left [ (Neuro) 
+(Science) ] TE
+MX 44.0 248.8 47.3397 35.2 true BL false WH 1 /Times-Roman /Left [ (Cognitive) 
+(Science) ] TE
+] ME
+EndDrawing

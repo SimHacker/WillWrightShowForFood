@@ -1,0 +1,611 @@
+\documentstyle[12pt,a4]{article}
+
+\def\PDB{P\kern-.2emd\kern-.1emB}
+\def\PS{PostScript}
+\def\NEWS{NeWS}
+\def\TNT{tNt}
+\def\HN{Hyper\NEWS}
+\def\OL{OpenLook}
+\input{picdef2}
+\begin{document}
+\title{\HN{} into the future}
+\author{Arthur van Hoff \\ Tim Niblett \\ Cathy Waite \\ Jim Rudolf}
+\date{\today}
+\maketitle
+
+\section{Background}
+
+This document reflects the top-level details of discussions we had
+last week about the new generation of \HN{}.
+We intend it to form the basis, or overview, of an expanded architecture
+document, to be ready by the end of November.
+Please let us have feedback about the proposals in here.
+We are particularly interested in the following:
+\begin{itemize}
+\item
+Any proposed features which you can see won't work.
+\item
+Anything we've missed out that you think is essential.
+\end{itemize}
+
+\section{Introduction}
+
+This document is a proposal for changes to be made to \HN{}1.4. 
+The proposed changes are radical, 
+no attempt is made to provide compatibility with
+the current version of \HN{}%
+\footnote{
+In order to provide some upward compatibility a conversion program will be
+provided.
+}. 
+However, it is important to note that we  have the
+intention of supporting most features of the current \HN{}. 
+The new \HN{} will be a functional super-set.
+
+\subsection{System architecture}
+
+\PDB{} will be the implementation language of \HN{}. 
+This means that \PDB{} will need some extensions to allow the 
+definition of classes.
+Using \PDB{} it will be possible to write smaller, 
+faster and more error resistant code.
+The new \HN{} architecture will consist of the following components:
+\begin{itemize}
+\item
+The \HN{} kernel. 
+Provides the basic functionality of the system, 
+such as the classing mechanism, 
+message passing, 
+event handling,  loading and saving of stacks, etc.
+The kernel will also provide low level compatibility with \TNT{} and \OL. 
+We will
+keep the kernel as small as possible.
+\item
+The \HN{}/\TNT{} interface component classes.
+Implement (using subclassing) individual interface components which can 
+either be \TNT{} based or not. 
+The \TNT{} based components are either mixed in with a \HN{} class, 
+or the \HN{} instances will reference an \TNT{} component.
+\item
+The \HN{} user interface.
+Consists of all other system software which is (in theory) 
+modifiable by the user. 
+This will mainly consist of stack software such as the Info stacks etc,
+and will provide a consistent
+graphical user interface. 
+Most of the \OL{} specific user interface issues will be handled at
+this level.
+\item
+Other software and third party software.
+Examples of how \HN{} can be used to create both simple and 
+sophisticated applications. 
+This software is not considered part of \HN{} and is unsupported.
+We realise that this software will be critical for user acceptance of
+\HN{}, as it will provide an easy learning path for new users.
+\end{itemize}
+
+\subsection{\HN{} and the \TNT{} classing mechanism.}
+
+The \TNT{} toolkit is class based. 
+Most events are therefore generated from within
+the context of a \TNT{} class. 
+This means that the reciever of the event cannot
+execute the {\sf clearsendcontexts} operator, 
+since this would also clear the context of
+the \TNT{} event handler. 
+
+The problem is, 
+that the {\sf Send} operator wants to clear the dictionary stack for
+each \HN{} context switch, to do so it must currently execute 
+{\sf clearsendcontexts} or at least
+it must be executed whenever control is handed from \TNT{} to \HN{}.
+The bottom line is that any program that wishes to unload the
+dictionary stack must do so using {\sf clearsendcontexts} which makes that
+program incompatible with \TNT{}.
+
+There is one simple solution to this problem, 
+and that is to use {\sf send} to make the
+context switch. 
+Simply make sure that \HN{} classes are compatible with \TNT{} classes so that
+{\sf send} can be used on instances of either \TNT{} or \HN{} classes.
+Note that this means adding just one field to each \HN{} instance: 
+{\sf ParentDictArray}.
+
+If \HN{} uses the \TNT{} classing mechanism the code can
+be written using the {\sf beginclass} and {\sf endclass} operators.
+
+
+\subsection{Using less memory --- Weight Watchers}
+
+In this section some ways of reducing the memory overhead of \HN{} 
+will be discussed.
+In general \PDB{} code can be written using better 
+data management techniques than raw assembler (sorry \PS), 
+this will make the data structures smaller in general. 
+Also the correct management of {\sf Obsolete}
+events will cause memory to be freed where possible.
+
+\subsubsection{Dynamic loading of classes}
+
+As the number of components in the system will 
+grow and as users make use of different sets of components, 
+it is likely that some classes will not be used by some users in a session.
+It therefore makes sense not to load all classes, 
+but to wait until
+a class is first used.
+Also, 
+classes which are no longer used can be unloaded when
+they become obsolete%
+\footnote{Or at least some fixed time after they become obsolete}.
+
+\subsubsection{{\it Plug-in} classes}
+\label{sec:plug}
+
+The \HN{} architecture is chosen so that third parties 
+(eg Philips) can add component classes to the system 
+without becoming totally incompatible 
+with the rest of the world.
+These {\it plug-in} classes must be defined
+before stacks with instances of the new classes can be loaded.
+Perhaps it should be possible to reload plug-in classes after they have 
+been modified outside HyperNeWS.
+Note that saving instances of {\it plug-in} 
+classes must be done in a very general manner since
+the {\it plug-in} class may not be available when the stack is reloaded.
+
+{\it Plug-in} classes do not fit in with the \HN{} philosophy 
+and should only be used 
+when efficient memory usage is extremely important (pace Owen).
+It is up to the user to make sure that the correct classes are
+installed when opening stacks from other systems. 
+However \HN{} should provide some default
+behaviour when a {\it plug-in} class can't be found. 
+One solution is to refuse to load
+the whole stack.
+
+\subsubsection{AutoZap}
+
+In the current \HN{} it is sometimes difficult to work out whether
+a stack is zapped (deleted) or not.
+Currently a stack can be {\it zapped}, 
+this means that it's {\it changed} flag is set to false
+and it is closed. 
+When a stack is closed it is merely invisible. 
+Stacks can also be made iconic
+which confuses matters even more.
+Anyway, 
+it is not possible to get rid of a stack, 
+it always remains in memory.
+
+Some means of closing and {\it really} zapping a stack must be implemented. 
+One possibility
+would be an {\it AutoZap} feature which deletes unchanged stacks after 
+a preset amount of time.
+
+\subsubsection{Sharing data}
+
+\begin{figure}
+\hndrawscale{1}{clone.draw}
+\caption{Cloning objects without sharing data} 
+\end{figure}
+
+Every stack, when loaded, poses some overhead on the system. 
+\HN{} must
+at least contain the structure of the stack (its object hierarchy) 
+plus the information on
+how each instance is different from its orginating class. 
+Classes can be seen as a way of sharing methods between objects 
+of the same type.
+
+In Section~\ref{sec:plug} ways of plugging in new classes are discussed. 
+In this section
+the sharing of classes will be discussed. 
+
+In the current \HN{} system, 
+new classes of object can be created by modifying
+an instance of an existing class. 
+This is done by adding
+instance methods and variables. 
+Note that an instance method always overwrites
+a class method and that instance methods can therefore be used to modify
+the behaviour of instances.
+This,  
+although effective, 
+is very memory inefficient. 
+There are 3 copies of every script, 
+one copy is the \PDB{} source text,
+another copy is the \PS{} compiled text and the third copy is the
+compiled \PS{} in the form of executable arrays.
+Furthermore, 
+clones of a modified instance are made by hard copy. 
+This means that all the
+modifications are repeated in both the original and the clone. 
+Some ways of sharing data between cloned objects must be found.
+
+The question is what should objects share? 
+It makes no sense to share instance
+variables, 
+since these are likely to differ between objects anyway. 
+It makes much
+more sense when objects share the modified behaviour as expressed in the scripts.
+This would mean that once a modified object type has been created by editing
+the script of an object, 
+all its clones should share the modifications expressed in the script.
+
+\begin{figure}
+\hndrawscale{1}{share.draw}
+\caption{Cloning objects in \HN{}}
+\end{figure}
+
+It is really the way you look at the script. 
+Currently the script defines the instance
+methods of an object. 
+In the new \HN{} the script really defines a new class, 
+this class can
+be shared between clones of the orginal instance. 
+This type of class will be called a 
+{\it shared} class.
+
+There are some problem which must be solved involving shared classes.
+
+\begin{enumerate}
+\item
+Where are shared classes stored?
+\item
+Can shared classes be modified and thereby affect all 
+instances of the class?
+\item
+How do the shared classes fit in the \TNT{} classing mechanism?
+\end{enumerate}
+
+\subsubsection{Saving and loading of shared classes.}
+
+In an ideal world shared classes would be saved in 
+a file which is universally accessible, 
+they would automatically get a unique name, 
+and could be referred to by that name.
+The file must be universally accessible since stacks which use the class 
+could be opened by other users, 
+or the stacks could be send around over the network.
+Also the names of classes must be unique across the network.
+There is no way in which \HN{} could make this work 
+in the {\sc UNIX} environment.
+It would probably be possible if the 
+Xanadu file system were universally available.
+
+The only other way to make shared classes
+work is to guarantee the atomicity of the stack files. 
+With that is meant that a stack file must contain
+{\it all} information needed to make the stack functional.
+This means that a stack file must contain a copy of every shared class it uses, 
+multiple copies of the same shared class could 
+therefore be saved in multiple files.
+
+This creates a new problem at load time.
+When a shared class is loaded it might be a copy of a shared class
+which was previously loaded from another stack file. 
+Therefore the shared class (the one which
+was just loaded) must be compared (bitwise) against all other 
+shared classes in the system in order to discover sharing across stacks.
+
+It must be noted that although a shared class is saved every time 
+it is used within a stack,
+it is still more efficient than the current approach, 
+which saves a copy of the modifications for
+{\it every} instance.
+Also, 
+in the proposed scheme classes are shared 
+across stacks (at run-time) and
+even across the network sharing can be established.
+
+\subsubsection{Modifying shared classes}
+
+What happens if a shared class is modified?
+It is very hard to guarantee consistent behaviour
+and updating when the user can directly modify 
+data which is shared between instances.
+Also realize that, 
+as we saw in the previous section, 
+it is possible that there are
+saved versions of the shared class which cannot be directly accessed.
+
+A more consistent approach is to create a new shared class 
+whenever a shared class is
+modified. 
+This guarantees that none of the instances of the original class, 
+which can
+be either on disk or in memory, 
+are affected by the change. 
+By modifying a shared class the user
+really creates a completely new shared class.
+
+\subsubsection{Implementing shared classes}
+
+\begin{figure}
+\hndrawscale{1}{instance.draw}
+\caption{The structure of a \HN{} instance. \label{fig:instance}}
+\end{figure}
+
+An Instance will consist, 
+as in the current \HN{}, 
+of a single dictionary containing {\it all}
+instance variables. 
+A complete instance will consist of the following parts:
+(see also Figure~\ref{fig:instance}):
+
+\begin{enumerate}
+\item
+The instance (a dictionary). 
+Contains all instance variables, all data in this dictionary
+will be saved.
+\item
+The shared class (a dictionary). 
+Contains the \PDB{} script (optional),
+the \PS{} script and the compiled \PS{} in the form of
+executable arrays (the actual class methods). 
+Only the \PDB{} and \PS{} text is saved and only
+one copy per stack is saved.
+\item
+The base \HN{} class (a list of dictionaries). 
+System defined and therefore never needs to be saved.
+\end{enumerate}
+
+\subsection{Improved stack structure}
+
+The new \HN{} will not have the the rigid structure imposed 
+by the stack-background-card model.
+Instead a new structure based on the concept of arbitrarily nested 
+{\it groups} has been chosen.
+A group is a container of interface components and 
+is an interface component itself, 
+therefore it can
+be nested.
+
+\begin{figure}
+\hndrawscale{1}{groupclass.draw}
+\caption{Simplified class hierarchy \label{fig:groupclass}}
+\end{figure}
+
+See Figure~\ref{fig:groupclass} for a {\it simplified} class hierarchy. 
+Note that stack windows are
+sub classes of groups and therefore inherit all functionality.
+{\sf This will make it possible to implement rooms or drawers
+(as for Pica) directly if we so desire --- although it seems to break
+the \OL{} model (TN)}.
+
+\subsubsection{User interface structuring model}
+
+The user model in the current version of \HN{} is 
+based on the stack-background-card model. 
+This is mainly a matter of presentation. 
+The \HN{} user interface imposes concepts like `card' and
+`background' to provide the user with a simple and 
+understandable interface structuring model.
+
+In the new \HN{} we want to separate the structuring model from 
+the actual implementation.
+The grouping model (as described above) is general enough to represent at
+least the stack-background-card model.
+The kernel is no longer be concerned with stacks-cards-backgrounds, 
+but will restrict
+itself to grouping. 
+The casual user however, 
+can be presented with a different
+conceptual model imposed by the user interface.
+In other words: 
+the structuring model (the naive user's view of things) can be a 
+mere presentation 
+of a more general underlying model (the kernel's view of things).
+
+\subsubsection{Naming scope}
+
+The group model provides a solution to the naming problem.
+In the current \HN{} stacks are refered to by global names while 
+objects have names local to
+their stack.
+The new \HN{} will use a more powerful addressing scheme. 
+Each group provides a naming scope.
+This means that a group cannot contain more than one member 
+with the same name, 
+however the
+names within a group are local to that group.
+Objects must now be addressed, 
+not by a stack-name/object-name pair, 
+but by a path-name.
+The naming structure will be similar to the {\sc UNIX} file system.
+
+Path-names can be relative or absolute. 
+A path-name is represented in \PS{} as an array of names. 
+Generally speaking only relative path names should be used.
+
+\subsubsection{Data hiding}
+
+Groups and naming scope provide nice mechanisms for data hiding. 
+For example, a group
+representing a labeled text item could be created by grouping a 
+static text item (the label)
+and an editable text item (the value). 
+If the object is called {\it foo} users of the object could
+set the label by sending a {\sf SetValue} message to the member 
+{\it label} of {\it foo}, 
+while the actual value of foo is changed by sending a 
+{\sf SetValue} message to the member
+{\it value} of {\it foo}.
+
+Better data hiding can be provided if the group object is 
+programmed to implement the
+{\sf setlabel} and {\sf setvalue} functionality. 
+It is then up to the group to pass these
+messages on to the relevant member objects.
+
+\subsubsection{Scoped variables}
+
+Currently there are two types of variables in \HN{}. 
+Firstly there are class variables, these are
+not frequently used since \HN{} requires that values really are constant%
+\footnote{
+Class variables can not be changed to cause a global change in behaviour 
+among all instances of the class.}.  
+Secondly there are instances variables which 
+represent the more dynamic values of an instance.
+
+To make grouping even more powerful, 
+\HN{} will implement a third variation of
+variable called a {\it scoped} variable. 
+This variable is not inherited along the class hierarchy,
+like class variables and instance variables, 
+but it is inherited along the object hierarchy.
+
+Each group instance may define (export) a set of variable/value pairs 
+which can be used (imported)
+by the members of the group.
+For example, 
+if the root group exports a background color it can be imported by every
+member or sub member of this group.
+Every such object which requires a background color will inherit this value.
+The only exceptions are that a group may export (and thus override) 
+scoped variables which
+are in the parent scope of the group, 
+or individual objects may have instance variables overriding
+the scoped value.
+
+Every access of a scoped variable would, in a naive implementation,
+cause a lookup of the variable's value along the object hierarchy. 
+This would obviously be to slow. 
+Therefore a way must be found in which scoped variables 
+are distributed along the object hierarchy on a nead-to-know basis.
+Every instance must specify which scoped variables it imports and
+which scoped variables it exports. \HN{} will then make sure that the actual
+values are distributed correctly.
+
+When an object imports a new variable, 
+its value must be looked up. 
+If the variable has
+not been exported by any of the object's parents a default value will be used. 
+This value
+is then defined in the object's instance as if it were an instance variable.
+Similarly, 
+if a group exports a new value or new variable, 
+the value must be changed in all instances which import it. 
+This might require a lot of work since many instances may
+use the value. 
+However this operation will occur relatively infrequently.
+
+There are many situations in which an efficient 
+implementation of scoped variables can be
+very powerful. 
+For example \OL{} colors, coordinate matrices etc.
+
+\subsubsection{User interface considerations}
+
+There are some problems when allowing the user to modify groups. 
+For example, 
+what happens
+if the user clicks on an element of a group in edit mode, 
+does this select the outermost group
+or does this select the indicated element?
+Most of the problems are related to the fact that 
+groups are merely a structuring component and have no 
+obvious graphical representation.
+
+\subsection{Improved client model}
+
+\begin{figure}
+\hndrawscale{0.6}{connection.draw}
+\caption{Improved connectivity of \HN{}.\label{fig:connect}}
+\end{figure}
+
+The client process model has proven to be a very powerful method for
+user interface implementation. 
+However here are some ways in which it can be improved:
+
+\begin{itemize}
+\item
+\HN{} should support connection to \PS{} processes and client processes 
+in the same server as well as across the network, 
+see Figure~\ref{fig:connect}.
+\PS{} processes as \HN{} clients.
+\item
+Every object should be allowed to have a client (either \PS{} or {\sc UNIX}),
+see Figure~\ref{fig:message}.
+\item
+There should be a distinction between an {\it implementor} and a 
+{\it client} process.
+Every object should be allowed to have a client, 
+also objects with implementors.
+\end{itemize}
+
+\begin{figure}
+\hndrawscale{0.5}{message.draw}
+\caption{Message passing with multiple clients.\label{fig:message}}
+\end{figure}
+
+The actual communication between \HN{} and clients must be better 
+formalized so that it becomes
+general and symetrical (same data is send to and from \HN{}). 
+There are also some changes which must occur on the C-side. 
+In the current implementation
+one file descriptor is allocated per client,
+while clients may connect to many objects (stacks).
+The messages coming in are multiplexed by their sender field.
+To guarantee a more general aproach it will be neccessary to 
+use a single file-descriptor per connection. 
+The connection (file descriptor) now defines the context of the sender.
+Also, each connection will have a parent, and unhandled messages must be
+passed back to \HN{} and 
+sent to the parent of the connection (see Figure~\ref{fig:message}). 
+The client has become part of the object hierarchy.
+
+\begin{figure}
+\hndrawscale{0.8}{implementor.draw}
+\caption{An object with an implementor and a client.\label{fig:implementor}}
+\end{figure}
+
+The second type of communication is between objects and their implementors. 
+In Figure~\ref{fig:implementor} you can see how an object can explicitly
+communicate with an implementor while all unhandled messages still get passed on
+to the object's parent.
+This distinction is
+made because every object must be allowed to have a client, 
+also some objects will require
+a C-process for their implementation (like Jot editor objects).
+In this way
+HyperneWS becomes a universal glue for applications.
+
+\subsection{Drawing format}
+
+A new data structure for drawings has been proposed.
+The current data structure is memory inefficient and slow. 
+It is possible to make
+the drawing of drawings twice as fast if \PDB{} is used. 
+This speed up was achived by
+optimizing the use of {\sf gsave} and {\sf grestore}, 
+compiling paths, 
+the use of
+arrays as data structures, etc.
+
+Also, 
+the current drawing format cannot be extended without affecting a whole range
+of software (drawdef.ps, drawfile.ps, drawps, dvi2ps etc..). 
+The new \HN{} will use a simpler drawing data structure which 
+is more general so that
+every \PS{} drawing can be expressed. 
+However, this data structure is annotated by
+the drawingtool to allow high-level editing of drawings. 
+For example, a rectangle could also
+be expressed as a solid group of four lines which 
+is annotated to be a rectangle.
+New annotations can be invented, 
+based on the general drawing data structures, 
+without
+affecting \HN{} or other software.
+
+\subsection{Debugging}
+
+Since most of the code and scripts will be written in \PDB{} it will
+be possible to provide much better (source level) debugging.
+This could include step debugging, better message logging,
+better error handling etc.
+
+\end{document}
+

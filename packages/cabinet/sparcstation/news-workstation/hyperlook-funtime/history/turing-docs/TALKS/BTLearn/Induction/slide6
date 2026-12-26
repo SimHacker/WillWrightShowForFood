@@ -1,0 +1,26 @@
+.nr PS 20
+.nr VS 21
+.nr PD 12
+.nr PO 1.2i
+
+.DS C
+\fBClassifying new examples\fR
+.DE
+
+.LP
+To predict the class of new examples :
+
+.IP "1."
+Start at the root node (ie. at the top) of the tree.
+
+.IP "2."
+Make the attribute test represented by that node on the example.
+
+.IP "3."
+Follow the branch corresponding to the result of that test to the next node.
+
+.IP "4."
+Repeat until a leaf node is arrived at.
+
+.IP "5."
+The class attached to this leaf node is the predicted class of the example.

@@ -1,0 +1,85 @@
+This is TeX, C Version 3.0 (format=lplain3 90.8.9)  3 MAY 1991 15:41
+**main.tex
+(main.tex
+LaTeX Version 2.09 <7 Dec 1989>
+(/usr/local/lib/tex82/inputs/report.sty
+Document Style `report' <26 Apr 88>.
+(/usr/local/lib/tex82/inputs/rep12.sty)
+\descriptionmargin=\dimen99
+\c@part=\count78
+\c@chapter=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+
+(/usr/local/lib/tex82/inputs/titlepage.sty)) (/usr/ti/arthur/TeX/inputs/hn.sty)
+\@input{psfonts.aux}
+(/usr/ti/arthur/TeX/inputs/psfonts.tex) (picdef.tex
+\hnleft=\count87
+\hncenter=\count88
+\hnright=\count89
+\hn@pspoint=\dimen100
+\hn@file=\read0
+)
+No file main.aux.
+[0
+
+
+
+] [1] [2
+
+] (summary.tex) [3
+
+
+
+] [4
+
+
+] (main.toc)
+\tf@toc=\write3
+ [5
+
+] (main.lof)
+\tf@lof=\write4
+ [6
+
+] (goals.tex
+Chapter 1.
+LaTeX Warning: Reference `table:intro-terminology' on page 7 undefined.
+LaTeX Warning: Reference `chap:gloss' on page 7 undefined.
+LaTeX Warning: Reference `page:gloss' on page 7 undefined.
+[7
+
+
+
+] [8] [9] [10]) [11] (kernel.tex [12
+
+
+
+]
+Chapter 2.
+[13
+
+]
+! Font \\psf\@xivpt=Helevtica-Oblique scaled 1400 not loadable: Metric (TFM) fi
+le not found.
+<to be read again> 
+                   \relax 
+...
+l.77 \subsection{Why \HN{} must use \var{send}}
+                                               
+? X
+ 
+Here is how much of TeX's memory you used:
+ 300 strings out of 4430
+ 2741 string characters out of 63031
+ 33477 words of memory out of 262141
+ 2183 multiletter control sequences out of 9500
+ 33810 words of font info for 121 fonts, out of 72000 for 255
+ 14 hyphenation exceptions out of 607
+ 18i,9n,19p,159b,263s stack positions out of 300i,40n,60p,3000b,4000s
+Output written on main.dvi (14 pages, 17316 bytes).

@@ -1,0 +1,129 @@
+
+\cchapter{Glossary of terminology\label{chap:gloss}}
+\label{page:gloss}
+
+\begin{description}
+
+\item [Annotated object]
+A basic drawing object with annotation data added to define
+additional functionality above and beyond an RTS type.
+Annotated objects have greater complexity than RTS objects, and
+the type of annotation will define the object's behaviour in the
+drawing tool when subjected to user interaction.
+
+\item [Annotation data]
+Any data associated with an annotated drawing object that defines
+how it differs from an RTS object.
+
+\item [Annotation definition]
+A set of routines in the drawing tool that define user interaction
+behaviour for objects with a particular annotation.
+
+\item [Client]
+A lightwieght process,
+or a process external to the X/NeWS server
+which can send messages to and receive messages from \HN{}
+objects.
+
+\item [Collapsed class]
+A class which contains the shared code of itself and all its superclasses.
+
+\item[Component] Generic term for a control or a group.
+
+\item[Composite control] A group of controls which have been locked so that
+the user can not access each individual control.
+
+\item[Container] Any object that can contain other objects.
+
+\item[Container hierarchy] A single rooted hierarchy, formed from containers and
+their members (which may also be containers), with empty groups or controls 
+as the leaf nodes.
+
+\item[Control] A user interface component, including \OL{} controls and
+\HN{} controls.
+
+\item[Current layout] the layout currently being displayed by the window.
+
+\item[Desktop] The framebuffer.
+
+\item[First layout] The equivalent of the HomeCard on a stack.  The layout that will be displayed as the first layout.
+
+\item[Group] A visible container.
+
+\item[\HN{} command window] A command window containing
+\HN{} system commands such as {\em Create New Window} and {\em Open Window}.  
+The properties of this window will include any attributes global to
+\HN{}.
+
+\item [Implementor]
+An external process which implements one
+or more of the methods of an \HN{} object.
+
+\item[Layout] Equivalent of the \HN{} card.  Used to organise controls within the Window.
+
+\item[Member] an object which is contained within a container.
+
+\item[Object] The generic term for anything in \HN{}.
+
+\item [Parent scope]
+The inheritance of variables dynamically through
+the container hierarchy.
+
+\item [PdB]
+A C-like language, which compiles into PostScript and forms
+the principal implementation language of \HN{} 2.0.
+
+\item [Placement]
+Equivalent to the \TNT{} notion of layout,
+which is the way that members of a container are positioned
+within the container.  The container is in charge of placement,
+rather than the individual objects.
+
+\item [Plug-in class]
+A class added to the kernel of \HN{},
+which is not saved with windows, and which
+forms a new base class.
+
+\item [Positioning]
+The way an object positions itself within its parent container.
+The object is in charge as opposed to the parent.
+This is the way positioning happened in \HN{}1.4.
+
+\item[Properties] The window that displays the configurable attributes
+for an object, equivalent to the Info stack.
+
+\item [RTS type]
+A basic drawing object type.  The term Reduced Type
+Set is used because only a small set of basic object types are
+defined in HyperNeWS.  More complex drawing object types can be
+defined by adding annotation data to the object.
+
+\item[Script] A program associated with each object which can augment the
+default behaviour of the object.
+
+
+\item [Shared class]
+A class added to \HN{} by a user,
+which is saved with window containing it.
+
+\item [Slave]
+A special sort of child object,
+whose parent is its owner.
+Examples are popup windows,
+pinned menus and property windows.
+
+\item[Window]  A container with an associated canvas, equivalent to a \HN{} stack, and the basis for the \OL{} window.
+
+\item[Window component] A component with a window layout as an ancestor.
+
+\item[Window layout] The 0th layout on the window, which is always
+displayed under the current layout.  Used to display window components.
+
+\end{description}
+
+
+
+
+
+
+

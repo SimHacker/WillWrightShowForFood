@@ -1,0 +1,107 @@
+BeginDrawing
+MX 0 0 640.0 516.0 false BL false WH 1 DR [
+MX 284.0 490.4001 37.3518 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(object) ] TE
+MX 272.0 430.4001 56.7975 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(drawable) ] TE
+MX 140.0 286.4001 69.2579 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(component) ] TE
+MX 488.0 346.4001 35.7838 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(frame) ] TE
+MX 100.0 342.4001 37.3518 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(layout) ] TE
+MX 324.0 286.4001 35.0139 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(menu) ] TE
+MX 4.0 214.4001 63.7831 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olscrollbar) ] TE
+MX 312.0 134.4001 29.5676 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(label) ] TE
+MX 400.0 142.4001 22.568 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(text) ] TE
+MX 140.0 150.4001 38.92 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(button) ] TE
+MX 232.0 142.4001 35.7979 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(group) ] TE
+MX 64.0 170.4001 48.2438 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(settings) ] TE
+MX 308.0 70.4001 59.1353 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(oltextfield) ] TE
+MX 484.0 70.4001 27.9994 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(ollist) ] TE
+MX 392.0 70.4001 55.2438 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(statictext) ] TE
+MX 212.0 70.4001 41.2438 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(setting) ] TE
+MX 128.0 70.4001 49.8118 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olbutton) ] TE
+MX 28.0 70.4001 70.0278 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olcheckbox) ] TE
+MX 396.0 2.4001 45.1358 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(edittext) ] TE
+MX 208.0 2.4001 52.1356 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olsetting) ] TE
+MX 92.0 2.4001 84.8257 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olmenubutton) ] TE
+MX 528.0 270.4001 46.6754 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(window) ] TE
+MX 456.0 270.4001 25.6758 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(icon) ] TE
+MX 472.0 210.4001 77.0273 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(basewindow) ] TE
+MX 468.0 150.4001 87.9191 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olbasewindow) ] TE
+MX 580.0 210.4001 48.2436 21.5999 true 0 0 0 1 false WH 1 /Helvetica /Left [ 
+(olnotice) ] TE
+MX 248.0 516.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 248.0 456.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 120.0 312.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 64.0 368.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 288.0 312.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 448.0 372.0 108.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 432.0 296.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 516.0 296.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 380.0 168.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 200.0 96.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 384.0 96.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 384.0 28.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 52.0 196.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 128.0 176.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 296.0 160.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 216.0 168.0 68.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 464.0 236.0 96.0 -28.0 true 0 0 0 1 false WH 1 RE
+MX 300.0 456.0 0.0 32.0 true 0 0 0 1 false WH 1 0 LI
+MX 116.0 368.0 164.0 60.0 true 0 0 0 1 false WH 1 0 LI
+MX 504.0 176.0 0.0 32.0 true 0 0 0 1 false WH 1 0 LI
+MX 172.0 312.0 120.0 116.0 true 0 0 0 1 false WH 1 0 LI
+MX 340.0 312.0 -36.0 116.0 true 0 0 0 1 false WH 1 0 LI
+MX 496.0 372.0 -180.0 56.0 true 0 0 0 1 false WH 1 0 LI
+MX 496.0 344.0 -32.0 -48.0 true 0 0 0 1 false WH 1 0 LI
+MX 516.0 344.0 32.0 -48.0 true 0 0 0 1 false WH 1 0 LI
+MX 548.0 268.0 56.0 -32.0 true 0 0 0 1 false WH 1 0 LI
+MX 544.0 268.0 -32.0 -32.0 true 0 0 0 1 false WH 1 0 LI
+MX 196.0 284.0 136.0 -124.0 true 0 0 0 1 false WH 1 0 LI
+MX 208.0 284.0 204.0 -116.0 true 0 0 0 1 false WH 1 0 LI
+MX 172.0 284.0 -8.0 -108.0 true 0 0 0 1 false WH 1 0 LI
+MX 160.0 284.0 -72.0 -88.0 true 0 0 0 1 false WH 1 0 LI
+MX 152.0 284.0 -120.0 -44.0 true 0 0 0 1 false WH 1 0 LI
+MX 180.0 284.0 72.0 -116.0 true 0 0 0 1 false WH 1 0 LI
+MX 436.0 140.0 64.0 -44.0 true 0 0 0 1 false WH 1 0 LI
+MX 412.0 140.0 4.0 -44.0 true 0 0 0 1 false WH 1 0 LI
+MX 392.0 140.0 -56.0 -44.0 true 0 0 0 1 false WH 1 0 LI
+MX 420.0 68.0 0.0 -40.0 true 0 0 0 1 false WH 1 0 LI
+MX 148.0 148.0 -84.0 -52.0 true 0 0 0 1 false WH 1 0 LI
+MX 160.0 148.0 -8.0 -52.0 true 0 0 0 1 false WH 1 0 LI
+MX 172.0 148.0 60.0 -52.0 true 0 0 0 1 false WH 1 0 LI
+MX 232.0 68.0 0.0 -40.0 true 0 0 0 1 false WH 1 0 LI
+MX 144.0 68.0 0.0 -40.0 true 0 0 0 1 false WH 1 0 LI
+MX 0.0 240.0 76.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 24.0 96.0 84.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 84.0 28.0 100.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 120.0 96.0 68.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 200.0 28.0 68.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 304.0 96.0 68.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 464.0 96.0 68.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 464.0 176.0 96.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+MX 572.0 236.0 68.0 -28.0 true 0 0 0 1 false WH 1 32 RR
+] ME
+EndDrawing

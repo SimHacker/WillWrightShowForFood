@@ -1,0 +1,114 @@
+\chapter{\HN{} classes}
+
+\HN{} classes can be seperated into two categories:
+
+\begin{itemize}
+\item
+\verb$plugin$ classes, these are loaded from a file.
+These classes are called plugin classes since they are loaded when required and
+they are unloaded when they are no longer in use. 
+\item
+\verb$shared$ classes, these are defined by a plugin class and
+a script. The script contains code which modifies the behaviour
+of the plugin class. These classes are called shared classes since
+they provide the means for the sharing of scripts between many objects.
+\end{itemize}
+
+\begin{figure}
+\vspace{5cm}
+\hndrawscale{0.7}{objctx.draw}
+\caption{The context of a \HN{} object.\label{fig:objctx}}
+\end{figure}
+
+In Figure~\ref{fig:objctx} you see the top of the dictionary stack
+of a \HN{} instance. This is also called the object's context.
+The top most dictionary is the object itself. Below that is first
+the shared class followed by the plugin classes of the object.
+
+Note that there is the option of collapsing the
+plugin classes into one collapsed class dictionary. \HN{} currently
+supports both collapsed and not collapsed classes.
+
+\section{implementation}
+
+\begin{figure}
+\begin{verbatim}
+typedef struct root root;
+typedef struct plugin_class plugin_class;
+typedef struct shared_class shared_class;
+
+struct root : dicttype {
+       root          *ParentDictArray;
+       plugin_class  superclass;
+       plugin_class  *superclasses;
+       name          classname;
+};
+
+struct plugin_class : root {
+       char          *classfile;
+       shared_class   new(char *pdb_script, char *ps_script);
+};
+
+struct shared_class : root {
+       char          *ps_script;
+       char          *pdb_script;
+       root           new();
+};
+
+extern struct class_mgr : root {
+       char          **class_paths;
+       plugin_class  find_class(name classnm);
+} class_mgr;
+\end{verbatim}
+\caption{An extract from {\tt class.h}.\label{fig:classh}}
+\end{figure}
+
+All \HN{} classes are implemented in \PDB{}. 
+An object called the class manager is provided
+by the system to load and unload these classes. 
+Figure \ref{fig:classh} gives an extract from the 
+include file \verb$class.h$.
+All objects in the \HN{} systems are derived from \verb$struct root$. 
+
+A \HN{} plugin class is created by sending the message \verb$find_class$ to
+the class manager. The class is created by loading the
+appropriate file (if it is not already loaded).
+The class file is found by searching the directories
+\verb$class_mgr.class_paths$ for a file called \verb$classname.PS$.
+When the file is found it is loaded into
+a new class and this class is returned.
+The class will remain loaded until the last reference to it is dropped\footnote{
+The unloading of plugin classes is achieved using the \TNT{} \verb$Obsolete$ service.},
+after which it is deleted.
+
+A shared class is created by sending a \verb$new$ message to a plugin class
+with a \PDB{} and a \PS{} script as arguments. The shared class is created
+by compiling the \PS{} script into a new class this class is returned.
+If there already is a shared class with the same \PDB{} and \PS{} script then
+this class is returned (hence the sharing).
+
+A \HN{} instance is created by sending a \verb$new$ message to a shared class. IN
+the following example a button instance is created in three steps.
+
+\begin{verbatim}
+plugin_class p;
+shared_class s;
+root b;
+
+/* load the plugin class */
+p = class_mgr.find_class(/button);
+
+/* create the shared class, using an empty script */
+s = p.new("","");
+
+/* create the button instance */
+b = s.new();
+\end{verbatim}
+
+A plugin class contains a dictionary field called \verb$shared$. It is a
+dictionary containing all shared classes which were created from the
+plugin class. Before creating a new shared class a lookup in this dictionary
+is done to make check whether the shared class already exists.
+Note that scripts are defined as a single string. In previous versions
+of \HN{} scripts were arrays of strings, the new representation is much more
+memory efficient.

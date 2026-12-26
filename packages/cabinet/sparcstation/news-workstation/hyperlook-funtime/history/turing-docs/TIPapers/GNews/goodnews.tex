@@ -1,0 +1,579 @@
+\documentstyle[11pt,a41]{article}
+\begin{document}
+\title{GoodNeWS -- Specification}
+\author{Tim Niblett}
+\date{\today}
+\maketitle
+
+
+\section{Introduction}
+
+\begin{minipage}{3.0in}
+This is the second document on GoodNeWS,
+the first ``Design Considerations for GoodNeWS'' coming out on the
+8th of October last.
+We start by discussing the primitives of the language and then
+how a HyperCard-like system can be easily integrated into the
+GoodNeWS environment.
+\special{newsfile='/usr5/ti/arthur/NeWS/draw/garfield.draw',vscale=0.68,hscale=0.54,voffset=-104,hoffset=96}
+
+This specification is based on the work that Arthur H. van Hoff has been
+doing.
+We hope to have an initial implementation by the end of the year.
+Once this has been completed we will almost certainly need to do a 
+rewrite to improve efficiency and clean up rough edges.
+
+We first discuss primitives. Notice that a {\em canvas}
+is not a canvas as described in the NeWS manual.
+\end{minipage}
+
+\subsection{Motivation}
+
+There is need inside the Turing Institute,
+and further afield,
+for a good interactive interface design tool that can interface gracefully
+to high level languages such as Lisp and Prolog.
+The original system for this purpose designed in the Institute was
+PanelTools.
+This is a `C' program based on SunView and CGI graphics,
+that is SUN-specific and the code of which links into Quintus Prolog and Poplog.
+PanelTools has several drawbacks (along with its many strengths.
+These are:
+\begin{itemize}
+\item
+It is specific to Sunview.
+This means that it is not portable to other machines and that
+it inherits all the bugs and inadequacies of SunView and SUN CGI.
+\item
+Although SunView (and the CGI extension) is in some respects object-oriented
+there are no facilities to extend the system by adding new attributes or altering old
+ones.
+In particular there is no mechanism for creating new classes of objects.
+\item
+The imaging model used by SunView/CGI does not have the power provided by 
+Postscript.  
+\end{itemize}
+We feel that all these defects can be remedied by moving to NeWS.
+The proposed system GoodNeWS (provisional name) will be used initially
+to create an interface design tool similar to HyperCard on the Macintosh.
+
+Issues that need to be further discussed and evaluated are questions of the
+compatibility of NeWS with X Windows.
+Ideally it would be possible to run X applications from within GoodNeWS
+(it is currently possible to run SunView from GoodNeWS).
+We intend to port GoodNeWS to the microvax 2000 in the near future.
+\section{GoodNeWS primitives}
+
+\subsection{The Canvas}
+
+Canvases are of 4 types
+\begin{enumerate}
+\item
+{\bf Transparent}
+These are regions of the screen which are not visible
+but have shape and location.
+\item
+{\bf Text}
+These are for the display and editing of text.
+\item
+{\bf Paint}
+These are for the display of images. Editing is limited
+to the built-in Postscript operations,
+namely 2D transformations and grey-scale deformation.
+\item
+{\bf Draw}
+These are for the display of images and objects rendered
+using the Postscript primitive draw routines and other Postscript
+style operators or tools derived from them.
+\end{enumerate}
+
+\subsubsection{Canvas Properties}
+
+Canvases have various built-in properties and characteristics.
+There is a canvas hierarchy.
+The root is the full screen (or screens for Macs and SUNs).
+A canvas is completely contained physically within its parent
+unless it is transparent in which case it can be any area.
+A canvas of visible type that has not been filled is transparent in that
+canvases underneath are visible.
+
+Canvasses can be {\em scrollable} either horizontally or vertically.
+Scrollable canvases may be larger than the size displayed on the 
+screen.
+Only rectangular canvases can be scrollable.
+A canvas can be of an arbitrary (virtual) size.
+The size of a canvas can also be increased or decreased
+(usually on a non-scrolling canvas by adjusting the stretch box.
+A canvas contains its own  reference frame for rendering.
+This can be altered wrt its parent canvas (ie magnify in the
+draw tool).
+Other attributes a canvas can have include:
+titlebars, kill boxes and stretch boxes.
+These appear outside the area of the canvas (Claude not me).
+Implementationally these attributes can be created in terms
+of a larger canvas paned with these various features.
+
+Text canvases have primitive editing facilities which include
+\begin{itemize}
+\item
+cut and paste with selection
+\item
+wrapping
+\item
+font selection
+for the whole window or selected portions of text.
+\end{itemize}
+In particular text windows can contain object escapes.
+These allow for canvases (containing objects such as buttons)
+to be subcanvases that move with buttons.
+On resize canvases (without scrolling) fit text.
+If the text won't fit they should either do not further
+or introduce scrollbars.
+Text in text canvases is addressable by line, word
+and character.
+Text canvases allow input (by setting an attribute).
+A fixed caret is displayable.
+Button excapes are of course be interactively editable.
+
+\subsubsection{Paint canvas properties}
+
+Paint canvases contain images. No edit operations are possible
+except for the built-in PostScript operations on images.
+They can have scrollbars. titlebars etc.
+
+\subsubsection{Draw canvas Properties}
+
+Draw canvases, as other canvases, can take any shape.
+Typically draw canvases containing primitive draw objects will
+have a shape corresponding to the outline of the object.
+Note that some attributes such as scrolling, titlebars etc
+typically only apply to rectangular canvases.
+
+\subsection{Other objects}
+
+Each canvas contains a single object or a group.
+Text in text canvases is considered to be a single text object.
+An image is a single object.
+
+\subsubsection{Primitive draw objects}
+
+Draw objects consist of the following primitives
+\begin{itemize}
+\item
+Lines
+\item
+Curves
+\item
+Rectangles
+\item
+Ellipses and elliptical arcs
+\end{itemize}
+Note that color is not an object but an attribute of objects.
+These primitive draw objects have attributes and ``methods''.
+
+\subsubsection{Groups}
+
+As we said a canvas only contains a single object or a group.
+A group can contain multiple objects. 
+Groups can be formed by combining canvases.
+By default the canvas of a group will be the bounding box of the 
+canvases in the group.
+By default when a group receives a message (see below) instructing it
+to perform some method it will pass the method to the subobjects to be
+executed.
+The user can override this default behaviour.
+
+\subsubsection{Classes}
+
+All the primitive types form classes.
+New classes can be formed by combining old classes through the
+group mechanism.
+The user merely has to name the group and specify instance generation.
+
+\subsubsection{Menus}
+
+Menu is a class with items built from canvases.
+Peel off menus should be implemented.
+A default behaviour style (as at present) should be implemented.
+Menus are children of the root canvas.
+Requests for menus are routed to it.
+
+\subsubsection{The clipboard stack}
+
+Some global variables (in the root canvas object) are used.
+One of these is the clipboard stack.
+A tool should be provided to manipulate the clipboard stack.
+
+\subsubsection{Other Global objects and attributes}
+
+Other global variables will be needed (for colours from the colour
+palette for example).
+
+\subsection{Message handling}
+
+There are 2 classes of message which are useful to distinguish.
+\begin{itemize}
+\item
+Messages (events) generated by input devices such as mice and
+keyboards.
+\item
+Messages generated by objects (ie canvases)
+\end{itemize}
+
+Input events from keyboard or mouse go first to the topmost canvas
+which is under the mouse.
+One attribute of a canvas determines whether to pass events further to 
+canvases underneath. By default this is not done.
+If a canvas does not match the event it is passed to its parent in the 
+canvas hierarchy.
+If the root canvas cannot handle the message an error is generated.
+Objects/canvases can generate messages.
+These are either directed or undirected.
+Undirected messages (which are the default and should be encouraged
+travel through the canvas hierarchy.
+A message always contains information that allows the sender to be identified
+(ie a return address).
+
+\subsection{Communication}
+
+Communication between GoodNeWS and other languages is critically
+important.
+{\em Communication} objects will handle this communication.
+There will typically be one such object per IPC channel.
+Their main function will be to parse input and generate appropriate messages.
+
+
+\subsection{GoodTalk}
+
+GoodTalk is the language users will use to program GoodNews.
+It will have a nice functional syntax that will allow the
+user to create interfaces.
+As far as possible the creation of windows, drawings etc will be done using
+the draw tool and dialogue boxes.
+The main use of GoodTalk will be in defining messages and actions to take
+on receipt of messages.
+
+The syntax should be as follows:
+\begin{itemize}
+\item
+{\bf Expressions}
+All the usual arithmetic plus values from functions.
+Since PostScript is polymorphic expressions will be as well.
+\item
+{\bf Functions}
+Normal functional notation with a variable
+number of arguments if necessary (like argc and argv in `C').
+\item
+{\bf Control structures}
+The control structures will be:
+	\begin{itemize}
+	\item
+	sequence (eg ';')
+	\item
+	if ({\em boolean condition}) then else endif
+	\item
+	case
+	\item
+	while $\ldots$ 
+	\item
+	repeat $\ldots$
+	\item
+	forall	$\ldots$
+	\item
+	onevent $\ldots$
+	\end{itemize}
+(or something easier to remember).
+Procedure calling will not be included.
+This can be achieved,
+(as in HyperrTalk)
+by sending messages to {\em self}.
+\item
+{\bf Class constructors}
+New classes of events will be definable as with other object classes.
+For visible objects such as new buttons (with fancy images)
+this could normally be done by a combination of the draw tool and
+dialog boxes.
+\end{itemize}
+It is not convenient to implement GoodTalk in PostScript as
+{\sc sun} have not implemented the tokenizer and it is awkward to
+use arrays for parse trees.
+The simplest approach is to use a communication object to a 'C' coded
+process for parsing GoodTalk.
+During compilation to PostScript
+a special error processing dictionary should be used
+to send back error messages, so that the programmer knows where he
+has gone wrong.
+One implication of this approach to the design is that it will not
+be easy to create GoodTalk code on the fly from GoodTalk programs.
+{\sl GoodTalk should be designed but not implemented at this stage.
+Since editing will happen in textedit fields (perhaps pasted from
+emacs or vi), it will be easy to add in the necessary communication
+object later.}
+
+\subsection{Editors}
+
+The ability to edit objects and object definitions should be provided.
+If the object is draw-able a picture of a ``canonical'' object should
+be available.
+All editors should be available from the same draw tool.
+We need editors for primitives such as:
+\begin{itemize}
+\item
+Drawings
+\item
+Images
+\item
+Menus
+\item
+Text fields
+\item
+Classes
+\item
+Events
+\item
+?HyperNeWS
+\item
+?Communication objects - for Prolog etc
+\end{itemize}
+These editors should be designable (or at least configurable)
+through GoodNeWS.
+
+\subsection{Some Problems}
+
+There are some problems which are rather hard to see a solution to at
+the moment.
+
+There is no communication between Postscript and images in that 
+Postscript objects cannot be saved as images. This chiefly affects
+the painting tool. This is surely a tool that should be provided by
+SUN. It would be possible to add a primitive extension to do this
+if {\bf absolutely} necessary.
+The vision group can code transformations in `C'.
+
+Similarly rendering a lot of copies of similar objects (ie pawns in 
+Chess) takes a long time. The Postscript font cache may provide a
+mechanism for making this more efficient (a factor of up to 4000).
+The font cache however does not save images in colour,
+so SUN would need to both implement them and extend the language!
+Note that if objects like pawns are defined as classes saving will
+be faster.
+Drawing will not be speeded up however.
+The Chess tool could be hand coded to use {\bf copyarea} or 
+{\bf imagecanvas} as an interim
+(unpleasant) measure.
+
+At present it does not seem worth implementing a paint tool,
+because of these uncertainties. 
+Most of the work can anyway be done by adding ``free-style''
+methods to the draw tool.
+One obvious case is to be able to sketch lines and closed figures
+and then have them approximated by splines.
+It should be possible to add extra control points to splines etc
+for greater control.
+
+\subsection{Other points}
+
+The terminal emulation windows should be improved to the
+extent that Gnu Emacs works and can be interfaced to GodNeWS.
+
+A standard mouse/menu interface should be implemented.
+This would use all three mouse buttons and perhaps
+include peel off menus.
+It would be nice if there was a Mac mode where only 1 mouse
+button is used so we can run GoodNeWS on the Mac II without
+buying a new mouse.
+
+Communication between {\sc windows} should be done (as at present)
+with a {\bf clipboard stack}.
+The stack could be of a user-defined size.
+Normally {\bf copy} and {\bf paste} push and pop this stack.
+The clipboard tool would allow the user to browse and modify the
+stack.
+
+\section{The HyperCard tool}
+
+The HyperCard clone will be the most useful component of GoodNews.
+It can be viewed as a large interactive database,
+a nice knowledge acquisition tool and lots of other things.
+The advantages that we shall have over HyperCard come from the
+hygeine of NeWS (ie PostScript),
+the closeness of HyperNeWS to GoodNeWS and the ease of interfacing
+to the language of your choice (thanks to Unix\footnote{
+Unix is a trademark of Bell Labs
+}).
+This means that editing tools can easily be launched from the 
+HyperNeWS environment for example.
+
+\subsection{Some features of the HyperNeWS tool (initial implementation)}
+
+HyperNeWS will be a user interface tool based on the GoodNeWS windowing 
+system.
+The basic object is be a card (i.e. a set of canvases rooted in a draw
+canvas.
+Cards are composite objects which contain:
+\begin{itemize}
+\item
+A background field
+\item
+Text fields
+\item
+Buttons (with different drawings as their visible display).
+\item
+All the other panel objects.
+\item
+Pop ups -- confirm boxes, drawings, card subobjects as above.
+\end{itemize}
+Cards will be implemented as a GoodNeWS class.
+The ``extensibility'' of GoodNeWS objects means that the implementation 
+of specialised events etc will be straightforward.
+
+Cards will be organised into stacks (dictionaries of cards).
+Stacks can be organised heirarchically (why not).
+
+It may be worth having a distinguished card (a communication card),
+which will talk to external languages.
+There will be (at least) one of these for each language.
+
+We would like to have the facility to display more than one card at a time.
+Arthur has suggested the notion of a {\em project\/} which
+consists of card stacks and display stacks.
+This would have to be carefully managed to allow updating to work properly.
+
+HyperNeWS is compatible with GoodNeWS in that it can be used as just
+another class type.
+
+\subsection{Implementation status of HyperTalk primitives}
+
+The simplest way to ensure that we get the functionality of HyperCard
+is to make sure that we have the same kinds of functions.
+The following list looks at the functionality of HyperTalk and
+specifies equivalences or otherwise for HyperNeWS.
+
+For each HyperTalk primitive the following possibilities exist.
+\begin{enumerate}
+\item
+{\sc gn} -- equivalent to a previously specified GoodTalk primitive.
+\item
+{\sc ok} -- simply defined in GoodTalk.
+\item
+{\sc new} -- a new primitive that must be added.
+\item
+{\sc omit} -- dont bother to implement
+\item
+{\sc unknown} -- I don't know what it does or if we need it.
+\end{enumerate}
+I apologise for the confusion in these tables.
+Please work out your own consistent categories.
+They show that the HyperTalk primitives are,
+on the whole within the range of GoodNeWS.
+I don't think at this time that we should worry too much about
+anything like full compatibility.
+
+Implementation-wise HyperNeWS will be a good test of the cleanliness and
+generality of GoodNeWS itself.
+{\sc please} think about this this and let me have feedback.
+I'd like to get a general outline finalised for implementation by the
+end of next week at the latest.
+
+\begin{table}
+\small
+\begin{tabular}{l l l}
+{\bf HyperTalk Basis} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+Naming Objects		& {\sc ok}	& Defining things in dictionaries \\
+Stacks			& {\sc ok}	& Dictionaries \\
+Types			& {\sc gn}	& GoodNeWS has more \\
+Chunk expressions	& {\sc ok}	& How useful though? \\ 
+\hline
+on {\em event}		& {\sc gn}	& Except for ``continuing'' messages \\
+Conditionals		& {\sc gn}	& \\
+Functions		& {\sc gn}	& \\
+Event types		& {\sc ok}	& Except for ``continuous events'' \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small \begin{tabular}{l l l}
+{\bf HyperTalk Commands} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+add			& {\sc gn}	& \\
+answer			& {\sc ok}	& pop-up \\
+ask			& {\sc ok}	& pop-up \\
+beep			& {\sc omit}	& So we dont have a sound chip \\
+choose			& {\sc ok}	& Call appropriate editor and edit object \\
+			&	& selected in card \\
+click			& {\sc ok}	& Generate appropriate event \\
+close			& {\sc gn}	& \\
+convert			& {\sc gn}/{\sc ok}	& ie PostScript's cvs \\
+delete			& {\sc gn}	& With appropriate selection of standard \\
+			&	& GoodTalk methods \\
+dial			& {\sc omit}	& \\
+divide			& {\sc gn}	& From PostScript \\
+do			& {\sc gn}	& " \\
+DoMenu			& {\sc omit}	& Hack by Bill Atkinson \\
+Drag			& {\sc gn}	& Should be a draw primitive \\
+Edit Script		& {\sc ok}	& Trivial (maybe {\sc gn}) \\
+Get			& {\sc ok}	& Push onto stack \\
+Global			& {\sc ok}	& Put onto userdict \\
+Go			& {\sc ok}	& \\
+Hide			& {\sc gn}	& The show attribute set false \\
+Multiply		& {\sc gn}	& Postscript \\
+Open			& {\sc gn}	& Communication objects \\
+Play			& {\sc omit}	& See above (beep) \\
+Pop			& {\sc gn}	& A stack (PS) \\
+Print			& {\sc gn}	& By convention all objects can be printed \\
+Push			& {\sc gn}	& See pop \\
+Put			& {\sc gn}	& See def (PS manual) for object's dict \\
+read			& {\sc gn}	& Communication object (+ Unix) \\
+Reset Paint		& {\sc gn}	& But only draw (see text) \\
+Send			& {\sc gn}	& Create an event \\
+Set			& {\sc gn}	& \\
+show			& {\sc ok}	& \\
+Sort			& {\sc ok}	& Useful primitive \\
+Subtract		& {\sc gn}	& PS \\
+Type			& {\sc gn}	& Part of TextEdit fields \\
+Visual			& {\sc omit}	& Too hard $\ldots$ (nicest bit of HC) \\
+Wait			& {\sc unknown} & What's it for? \\
+Write			& {\sc ok}	& Communication object \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small\begin{tabular}{l l l}
+{\bf HyperTalk Functions etc} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline
+Operators		& {\sc gn}	& PS \\
+Constants		& {\sc gn}	& Dictionaries \\
+Easy Functions		& {\sc gn}	& PS \\
+ParamCount		& {\sc omit}	& Do we need it? \\
+Params			& {\sc ok}	& Do we need it? \\
+Result			& {\sc ok}	& With redefinition of error dictionaries \\
+Target			& {\sc unknown} & What is this? \\
+Tool			& {\sc ok}	& (I think) \\ \hline
+\end{tabular}\normalsize
+\end{table}
+
+\begin{table}
+\small\begin{tabular}{l l l}
+{\bf HyperTalk Properties} & {\bf GoodTalk} & {\bf Comment} \\ \\ \hline 
+userLevel		& {\sc omit}	& Probably crucial \\
+powerKeys		& {\sc omit}	& Always true \\
+blindTyping		& {\sc omit}	& Why?? \\
+editBkgrnd		& {\sc omit}	& Done with drawtool anyway \\
+language		& {\sc omit}	& English \\
+Cursor			& {\sc gn}	& {\sc gn} does it better \\
+lockScreen		& {\sc ok}	& Something better maybe?? \\
+dragspeed		& {\sc omit}	& Our mouse works differently. As far \\
+			&	& as I can see only need for paint. \\
+numberformat		& {\sc ok}	& But later \\
+lockmessages		& {\sc ok}	& But {\sc gn} has more power \\
+lockrecent		& {\sc ok}	& If considered necessary \\
+WindowProps		& {\sc ok}	& Get \\
+Painting Props		& {\sc ok}	& In draw tool primitives \\
+Stack Properties	& {\sc ok}	& Except freesize is unnecessary \\
+Others			& {\sc ok}/{\sc gn}	& These are all set/get properties of {\sc gn} \\
+\hline
+\end{tabular}\normalsize
+\end{table}
+
+\end{document}
+

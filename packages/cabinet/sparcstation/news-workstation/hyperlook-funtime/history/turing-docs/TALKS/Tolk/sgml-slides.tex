@@ -1,0 +1,282 @@
+\begin{slide}{}
+\begin{center}
+\LARGE\bf Programming with SGML
+\end{center}
+\begin{center}
+\large \theauthor
+\end{center}
+\begin{center}
+The Turing Institute \\
+36 North Hanover St. \\
+Glasgow G1 2AD \\
+Tel: (041) 552 6400
+\end{center}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf What is SGML?}
+
+SGML is an international standard (ISO 8879) for document interchange. 
+An SGML document consists of text marked up with tags that describe its
+logical content.
+\begin{itemize}
+\item
+Markup is logical, and has no procedural content.
+\item
+A Document Type Definition (DTD) specifies a precise grammar for
+documents.
+\end{itemize}
+A defined structure and absence of layout information allow us to view an
+SGML document as an abstract representation of information which can be
+processed in a variety of ways.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf An example of SGML}
+
+\begin{verbatim}
+<ARTICLE><HEADER>
+<TITLE>Document Preparation Facilities at 
+the Turing Institute</TITLE>
+<AUTHOR>Danny Pearce</AUTHOR>
+<DATE>21st December 1989</DATE>
+<BODY>
+<SECTION ID="sec:intro">
+<TI>Introduction</TI>
+<P>This is the manual for Tolk.
+Tolk is a program
+which translates documents 
+marked up in SGML into 
+other formats such as TeX, Guide,
+HyperCard, Nroff etc.
+....</P>
+
+</BODY></ARTICLE>
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf A Document Type Definition}
+
+\mbox{DTDs define allowable sequences of markup.}
+\begin{verbatim}
+<!-- toplevel definition -->
+<!ELEMENT     article   (head,body,tail?) > 
+<!ELEMENT     head      (title,author+,
+                         date, abstract?) > 
+<!ELEMENT     body      (section+)        > 
+<!ELEMENT     tail      (bib?,section*)   > 
+<!ELEMENT     title     (%p.txt;)+        > 
+<!ELEMENT     author    (%p.txt;)+        > 
+<!ELEMENT     date      (#PCDATA)         > 
+<!ELEMENT     abstract  (p)*              > 
+<!ELEMENT     bib       (bibitem+)        > 
+\end{verbatim}
+A number of public DTDs exist.  Within your own environment
+DTDs can be produced for each common document structure
+including {\it technical reports}, {\it memos}, {\it user manuals} etc.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Advantages of using SGML}
+
+\begin{itemize}
+\item
+Standardised document structure.
+\begin{itemize}
+\item forces a consistent structure and presentation, even if a document
+has multiple authors.
+\item no more "style guides" required.
+\end{itemize}
+\item
+Multiple output formats are possible from one source document.
+Translation is possible to popular PC word processors, \TeX, Troff,
+HyperCard, HyperText forms etc.
+\item
+SGML documents are pure ASCII text and can be transmitted over
+mail networks.
+\end{itemize}
+\end{slide}
+
+
+\begin{slide}{}
+{\large\bf The Future of SGML}
+
+Most SGML applications to date deal with electronic transmission of 
+documents, and
+production of some non-traditional form (database, CD-ROM).  It might seem
+SGML has a niche serving this specialised area. However:
+\begin{itemize}
+\item SGML has been chosen as a central pillar of the U.S. Department of
+Defence CALS programme.
+\item An international standard for multimedia (HyTime) has been developed,
+which is based on SGML.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The SGML translation process}
+
+\vspace*{1in}
+\hnspecial{472pt}{461pt}{0.8}{/users/danny/pictures/Translation.draw}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The Tolk Translation Program}
+
+Tolk is written in C and C++, making it portable. It consists of:
+\begin{itemize}
+\item An SGML parser. \\It takes a DTD and generates a parser for that
+language, which in turn is used to process the document.
+\item An interpreted 'C' like language, allowing a representation
+for specific translation rules.
+\end{itemize}
+As the SGML input file is processed a stack of tags is maintained.  Rule
+execution is driven by matching each rule guard against the current tagstack.
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Translation Rules}
+
+There are three types of rules which can be specified:
+\begin{enumerate}
+\item {\bf Special character rules}. Allow replacement of special characters
+in the source text by a specified string.
+\item {\bf Tag replacement rules}.  Allow replacement of tags by a specified
+string.
+\item {\bf Tag execution rules}.  Allow the execution of a set of statements
+when a tag is encountered.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf String manipulation functions}
+
+The language provides a number of string manipulation functions, all
+of which return strings.  These include:
+\begin{itemize}
+\item Cross reference file handling.
+\item Formatting of text strings.
+\item String buffer handling.
+\item Tag manipulation.
+\item Program statistics.
+\item User-defined functions.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Completing the picture}
+
+The natural companion to an SGML document is a device
+independent graphical representation for figures and diagrams.
+
+This can be achieved using the language PostScript, the native language
+for many laser printers, and used as a basis for Sun's 
+\mbox{Network extendible Window System (NeWS).}
+Our {\it GoodNeWS}
+system provides:
+\begin{enumerate}
+\item PostScript drawing tool.
+\item Terminal emulators.
+\item \LaTeX\ previewer.
+\item {\it HyperLook.}
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf HyperLook}
+
+HyperLook is a direct manipulation user interface tool.
+It can run as a stand-alone environment or communicate 
+with multiple external clients (including C, C++, Perl, Prolog and Lisp).
+
+An SGML document including PostScript figures, has the flexibility
+to be:
+\begin{enumerate}
+\item Shown as hypertext on screen.
+\item Printed on a postscript laser printer.
+\item \LaTeX\ documents can be previewed on screen before printing.
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf SGML and Expert Systems}
+
+By explicitly marking up {\it rules} or {\it processes} normally 
+described in a document in an unstructured form, translation to an 
+executable system is an exciting possibility. 
+
+\begin{verbatim}
+"If it is necessary to run at loads below 
+100MW then stabiliser control should be 
+switched to IN instead of AUTO."
+\end{verbatim}
+Marked up in SGML:
+\begin{verbatim}
+<RULE><COND>load below 150MW</COND>
+<ACTION>switch stabiliser control to 'IN'
+</ACTION></RULE>
+\end{verbatim}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf SGML and Integrity Checking}
+\nopagebreak
+
+We have developed a Knowledge Integrity Checker {\it KIC},
+capable of detecting inconsistencies in a knowledge base.
+
+By translating an SGML document, say for a 
+{\it Diagnostic Procedures Manual}, into a form suitable for {\it KIC}
+we can verify:
+\begin{itemize}
+\item Can all procedures be ref. by an event?
+\item Are events defined without procedures?
+\item Does an hypothesis lead to conflicting procedures?
+\item Can a hypothesis be confirmed from different symptoms?
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf Using multiple DTDs}
+
+Specialised applications require specialised DTDs.  For example, the
+introduction of diagnostic rules.
+
+Tolk can be used to translate from one DTD to another if:
+\begin{itemize}
+\item They have been designed for compatibility.
+\item  The target DTD contains less information than the
+source DTD
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{}
+{\large\bf The WiT editor}
+
+We are developing a general-purpose SGML editor with the
+following characteristics:
+
+\begin{itemize}
+\item
+WYSIWYG display, which can be programmed by the user.
+\item
+An object-based language for control of dynamic behaviours.
+\item
+Interfaces to external processes.
+\end{itemize}
+\end{slide}
+\begin{slide}{}
+{\large\bf Applications of WiT}
+\begin{itemize}
+\item
+Creation of structured hypertexts.
+\item
+Coordination of software development environments.
+\item
+A front end to large-scale document and information
+storage systems.
+
+\end{itemize}
+\end{slide}

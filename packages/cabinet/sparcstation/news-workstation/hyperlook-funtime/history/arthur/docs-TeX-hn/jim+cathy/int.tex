@@ -1,0 +1,536 @@
+% File: int.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Creating the User Interface}
+
+Much of a \hn\ user interface can be designed without writing any
+code at all.  By using direct manipulation, the design can be done
+with the mouse by moving and resizing objects on the screen.
+Experimentation with different interface styles can be done with
+less effort in \hn\
+compared to specification languages and toolkits.
+The system is interpreted, so the compile/link/execute
+cycle is nearly instantaneous.  Immediate feedback makes
+extremely fast development possible.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{The Design Model}
+
+% stack/card model
+
+User interfaces developed in \hn\ are based on the stack model used by
+HyperCard and similar hypertext systems.
+Individual windows are called {\em stacks}, representing a stack of
+items holding different pieces of information.
+Each stack can consist of one or more {\em cards}, of which only
+one is visible at a time. 
+This visible card is considered to be on the top of the stack, and it
+is called the {\em current card}.
+A common everyday example is a
+stack of index cards, where each card holds some
+information and only the card on the top of the stack is visible.
+Different information is displayed by moving other
+cards to the top of the stack.
+
+One or more cards can share a {\em background}, which holds
+elements common to each of the cards.
+This might consist of graphics that are to be displayed for each card
+or labels shared by different text fields.
+Objects such as menus and buttons that are used for
+interaction are called {\em control objects}, and they can reside on a
+card, background, or stack.
+
+% design strategy
+
+An effective design strategy when creating a user interface
+is to consider what control objects will be needed on the
+stack, and how many of them can be shared between multiple cards or all
+cards.  Control objects that are to be shown on every card (such as a
+help button) should reside on the stack.  If a label or graphic
+will be shown for a subset of cards, it should be placed on a
+background that the relevant cards share.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{\hn\ System Objects}
+
+There are a number of common objects that most designers will use
+when building a user interface.
+Examples include menus and scrollbars, each of which are used often
+but not trivial to implement.
+These reusable objects are provided so that each designer is not
+forced to ``reinvent the wheel'' and design the common objects
+from scratch.  The reusable objects supplied with the
+system have a default appearance and
+behavior that will provide basic functionality.
+If the capabilities of the system objects are not sufficient,
+new objects can be created by modifying the existing objects.
+
+% class hierarchy & descriptions
+
+\begin{figure}[bt]
+\mydrawscale{.4}{ClassHierarchy.draw}
+\caption{\label{fig:class}
+	The class hierarchy.}
+\end{figure}
+
+Each of the system objects represents a class, and
+the \hn\ {\em class hierarchy} defines the relationships
+between the 12 predefined object types shown in Figure~\ref{fig:class}.
+This hierarchy contains the classes that are likely to make up
+the graphical portion of an interface; each class has visual
+characteristics and each can respond to user input.
+The nine shaded classes represent objects that can exist in a
+user interface, while the classes shown in white are abstract
+superclasses.
+They are called ``abstract'' classes because they
+define the behavior and structure common to their subclasses,
+but objects of those classes are never found in a \hn\ GUI.
+
+Class RootObject defines instance variables and non-graphic
+methods common to all \hn\ object classes.
+The GraphObject class, the sole subclass of RootObject, defines the
+graphical behavior shared by all objects. 
+Class BackGround, a subclass of GraphObject, defines the
+capability to contain control objects.  This behavior is
+inherited by classes Stack and Card. 
+
+The GraphObject class is also the parent class of ControlObject, an
+abstract superclass that defines default behavior shared by all \hn\
+control objects.  The behavior defined in this class includes moving,
+resizing, and reacting to mouse or keyboard input.
+The descendent classes of ControlObject are more specialized, and they
+override or enhance some of the defaults defined in their parent class.
+
+\begin{figure}[bt]
+\mydrawscale{.4}{NewObjects.draw}
+\caption{\label{fig:newobjs}
+	The NewObjects stack.}
+\end{figure}
+
+The purpose
+of the six subclasses of ControlObject is to provide a set of predefined
+objects that will satisfy the basic needs of user interface developers.
+Sample control objects are shown in the NewObjects stack in
+Figure~\ref{fig:newobjs}.
+For example,
+class PullDown provides menus, class Slider provides scrollbars and
+percent-done indicators, and class ColorSelect defines a color object
+that can be used to define the color of an object.
+
+Text fields are represented by the EditText class.
+EditText objects with varying attributes can be used
+to create static text fields and editable fields with or without
+a scrollbar.
+
+Button objects can be one of four different styles.  A pushbutton is a
+button that inverts when it is clicked on.  A checkbox button can be
+toggled on or off, changing its value when it is clicked on.
+A drawing button can have one or more \hn\ drawings pasted into it.  The
+arrow buttons on the NewObjects stack are examples of drawing buttons.
+(Adding a drawing to a button will be discussed later.)
+Transparent buttons can be used to create a transparent field
+that detects input.
+
+The Canvas class is a special case.  Its main purpose is to provide access
+to a region of the screen so that existing applications can incorporate a
+\hn\ interface with few changes to the application other than
+to its existing I/O routines.  A terminal emulator is an example of an
+application that uses a Canvas object.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{Implementing the Interface}
+
+% browse/edit mode
+
+A distinction should be made between the two different activities
+involved in the development and use of an interface.
+{\em Edit mode} is used to design the stack and make modifications to it. 
+This allows for the selection and modification of objects.
+{\em Browse mode} allows user interaction with
+the objects on the stack, although they cannot be modified as they can in
+edit mode.
+Therefore, the design steps described herein are performed in edit
+mode, while evaluation of the interface or running
+the application is done in browse mode.
+Switching between the two modes is done with a menu selection or
+keyboard accelerator, making it
+possible to evaluate a change immediately after the change is made.
+
+% copy/paste 
+
+When building a user interface in \hn, the most common operations
+are those of copying and pasting.
+Once a stack is created, the designer first chooses
+a control object that has the desired appearance and behavior.
+This may reside on the NewObjects stack or on some other stack
+created previously.
+The object is then copied from that stack and pasted to the new stack,
+where its appearance or behavior can be changed if desired.
+
+% prototype/instantiate
+
+The process of copying and pasting objects to create new ones is 
+often referred to as {\em prototyping} \cite{borning:proto}.
+The desired object is considered a prototype upon which the new object
+will be modelled.  This is in contrast to 
+{\em instantiation}, where typically a {\em new} message is sent to
+a metaclass in order to create a new object.
+For many users new to the object-oriented philosophy, the concept of
+prototyping is easier to grasp than instantiation.
+To create a new scrollbar, just select one, copy it, and paste it.
+This demonstrates the philosophy of sharing objects across stacks.
+\hn\ makes it easy to transfer previously-developed
+interfaces and their objects from one stack to another in a
+straightforward manner that requires little or no programming.
+Using objects from an existing stack can create a similar look for
+the new stack, thus providing consistency simply using copy and paste
+operations.
+
+% stack creation example
+
+The first object that is needed to design a \hn\ interface is a stack.
+Essentially, a stack has the same functionality as a window.  A \hn\
+application will consist of one or more stacks, as other window-based
+applications will have one or more windows.
+
+A new stack is created by making changes to an existing stack and
+saving it with a new name.
+A template called the Untitled stack is provided which can be
+used as a starting point.
+This template provides a shape for the stack, a text field for
+the stack name, an iconify button,
+and navigation buttons to move between different cards in the stack.
+If the design of a different stack is preferred over
+the Untitled stack, a copy of that stack can be made just as easily.
+
+If the Untitled stack is used for a template, then the stack starts
+with only one card.
+If more cards are required, they can be added either by creating
+a new blank card, or by copying and pasting an existing card.
+
+Once a stack exists, control objects can be added.  A control
+object pasted onto a stack will always be placed on the current
+card.  From there, the control object can be moved to the background
+of the current card, or to the stack where it
+will always be visible.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{Specialization Without Programming}
+
+% subclassing
+
+When an object has been copied and pasted, it is considered to be
+of the same class as the prototype object, until it has been modified
+in some manner.
+Once it has been modified, the new object becomes specialized and
+effectively defines a new object class
+which is a subclass of the original object.
+In this way, an object can be specialized and then prototyped many
+times to create multiple copies of a user-defined object class.
+
+\begin{figure}[bt]
+\mydrawscale{.4}{EditTextInfo.draw}
+\caption{\label{fig:EditTextInfo}
+	The info stack for EditText objects.}
+\end{figure}
+
+While programming knowledge is required for more elaborate stacks,
+a surprising amount of specialization
+can be accomplished without programming.
+Different ways of modifying an object are broken down into
+{\em specialization levels}, of which the higher levels are
+possible with different forms of direct manipulation, and the
+lower levels are possible using the \hn\ scripting language.
+
+The most trivial example of object specialization takes place when
+an object is created, deleted, moved, or resized.  When a stack is
+in edit mode, the state of objects can be changed.  New
+cards and backgrounds can be created or deleted.  New control
+objects can be added to the stack, and existing ones can be either
+deleted or modified in some way.  Once the control
+object has been selected, it can be moved or resized using the
+mouse to determine its new location or size.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Object Attributes}
+
+Every object in \hn\ has a number of attributes associated with it,
+which typically affect the object's appearance.  The next level of
+specialization involves changing the values of these attributes,
+accessible via an object's {\em info stack}.
+Typical attributes that an object may have include the name of the
+object, its color, and the font style and size used for displaying
+the object.
+
+For example, the info stack for EditText objects, called the EditTextInfo
+stack, is shown in Figure~\ref{fig:EditTextInfo}.
+It has a number of flags that determine
+if the field is outlined with a box, if it has a scrollbar,
+and whether or not the text can be edited by a user.
+The info stack also has four ColorSelect objects along the bottom that
+define what colors are used to display different areas of the
+EditText object.  Other info stacks display similar object
+attributes that the user can modify without programming.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{The Drawing Tool}
+
+An object's info stack can be used to modify certain attributes, most
+of them visual.  However, the changes that can be made from the info
+stack are limited.
+The \hn\ drawing tool can be called upon
+to make more elaborate changes to the appearance of stacks and buttons.
+
+\begin{figure}[bt]
+\mydrawscale{.4}{HyperDraw.draw}
+\caption{\label{fig:HyperDraw}
+	The HyperNeWS drawing tool.}
+\end{figure}
+
+All graphics in \hn\ are created with
+the \hd\ drawing tool.  It is a direct manipulation
+graphical editor that provides facilities for the creation of text and
+graphics using the mouse and keyboard.   The drawing tool is shown in
+Figure~\ref{fig:HyperDraw}.
+
+The command panel for \hd\ is to the left of the drawing canvas.
+It has buttons for drawing lines, rectangles, splines,
+and text, as well as for stroked or filled objects
+and various line widths and styles.
+A separate stack called ColorPallet is used to control the color within
+\hd\ and any other stacks that use color.
+
+Besides being a complete drawing tool used to create \hn\ graphics,
+\hd\ is also the link to the graphical world outside \hn.
+Once graphics of different formats are imported into the drawing tool,
+they can be used for the same purposes as any drawing created within \hd.
+The drawing tool can import digitized images and graphic descriptions
+in a variety of formats.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Stack Graphics}
+
+\hd\ can be used in two ways to modify the appearance of a user
+interface.
+The first approach involves creating stack graphics, and the second
+involves creating button graphics.
+In the case of a stack object, graphics can be developed in \hd\ and then
+pasted into the stack.  The new graphics will replace the existing
+stack graphics, and the new shape of the stack will reflect the shape
+of the graphics.  (In this section, references to the
+{\em stack background} refer to the shape and graphics that make up
+the stack object itself.  It should not be confused with a background
+object connected to one or more cards.)
+
+The Untitled stack introduced earlier is an example of a stack
+template, but one that has a certain appearance.  It is useful
+for experimentation purposes, but it can be assumed
+that most designers will want to change the look of their stacks.
+This might only involve changing the color scheme, or it may involve
+changing the shape of the stack and adding complex graphics to the
+stack background.
+This can be done by creating graphics in \hd\ that
+the designer wants to use as the background of the stack,
+copying it to the Clipboard stack, and then pasting it
+into the stack being modified.
+
+% non-rectangular shapes
+
+When creating a stack background, the designer is not restricted to
+a rectangular stack shape.  \hn\ is built on the NeWS windowing
+system, and unlike other systems, it supports windows of arbitrary
+shape.
+For example, the EditTextInfo stack in Figure~\ref{fig:EditTextInfo}
+is a stack whose implementation would not be possible on
+most windowing systems because of its protruding buttons in
+the lower-left corner.
+
+\begin{figure}[bt]
+\mydrawscale{.4}{HDstack.draw}
+\caption{\label{fig:HDstack}
+	A specialized stack shape.}
+\end{figure}
+
+Figure~\ref{fig:HDstack} shows another example of a
+non-rectangular stack.
+This stack was defined by first creating four rectangles with
+a horizontal line near the top within \hd.
+The drawing is then copied to the Clipboard stack and pasted
+into an existing stack.
+Then text is added using EditText objects, and graphics are added
+by pasting drawings into Button objects
+(described in the next section).
+The outline of the stack will be defined as
+the outer boundary of the graphics that make up the stack.  Using
+this technique, it is possible to create a wide variety
+of unique stack shapes for different uses.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Button Graphics}
+
+A drawing button object can be specialized in
+a similar manner to stack backgrounds.
+As with the stack background, a drawing that is created in \hd\ can be
+pasted into a button via the Clipboard stack.
+The drawing can consist of Encapsulated \ps\ or digitized images
+as well as shapes created within \hd.
+
+\hn\ also provides the ability to show a different image
+from a group each time the mouse is clicked over it.
+When multiple drawings are copied to
+the Clipboard stack and then pasted into a button, the button
+interprets the drawings as a number of different drawings
+that are to be cycled through in response to mouse clicks.
+For example, drawings can be made of different states of a
+switch.  When they are pasted into a button, pressing the button
+will cycle to the next drawing
+in the group, representing the different states of the switch.
+The button will start over with the first drawing when the last
+one has been displayed.
+
+\begin{figure}[bt]
+\mydrawscale{.4}{HDbutton.draw}
+\caption{\label{fig:HDbutton}
+	Specialized buttons.}
+\end{figure}
+
+Figure~\ref{fig:HDbutton} shows examples of different drawing buttons.
+The top row shows different buttons with single drawings, including
+resize buttons used in the corners of resizable stacks, and an
+iconify button.
+The middle row shows examples of two groups of drawings that can be pasted
+into the same button for a cycling effect when the button is clicked on.
+Finally, the bottom row shows 3 digitized images that can be pasted into
+a drawing button.
+
+Pasting multiple images into a button can be used for an animated
+sequence.  By creating a loop within the button's script that
+simulates mouse clicks, the button will cycle through the images
+and start over when the last image has been displayed.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{Specialization With Programming}
+
+% specialization w/ scripts
+
+The levels of object modification discussed so far allow for
+specialization without programming.
+For the most part, they involve modification of an object's
+appearance.
+More substantial changes can be made to the appearance of the object
+or additional behavior can be defined by writing a {\em script}
+that will define new methods for the object.
+An object's script is a set of methods written in the scripting
+language, \ps.  The methods are local to the object
+and are invoked when the object receives a message of the same name.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Appearance}
+
+While limited changes to an object's appearance can be made
+with the info stack, the appearance
+can be changed more dramatically by redefining the routine
+that determines how the object is drawn.
+This is accomplished by redefining the {\tt Draw} method, defined in
+every class and invoked by \hn\ when the object needs to
+be redrawn.
+
+For instance, the drawing routine for a pushbutton
+object draws a rectangle with rounded corners and the label centered
+within it, as the left drawing in Figure~\ref{fig:button} shows.
+This method can be overridden by defining a {\tt Draw}
+method in the object's script.
+If desired, a method could be written that draws the button as a
+triangle with the label located along the bottom, as shown
+by the right-hand drawing in Figure~\ref{fig:button}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Behavior}
+
+The behavior of an object can also be changed or supplemented
+by adding methods to its script.
+This behavior is defined by the ways in which it
+responds to user input, which can be broken down into feedback
+and semantic actions.
+By default, \hn\ only provides user feedback, for example,
+a button inverting or a menu expanding when it is
+clicked on.  It acknowledges the user's action, but
+does not act on the action in any way.  Those semantic actions
+are left to the developer, since each object will most likely
+have application-specific behavior beyond the scope of \hn.
+
+The behavior of most control objects will be initiated by an
+action on the part of the user.
+When a user clicks on a control object, \hn\ will execute the
+{\tt Action} method for the object.  This method is not defined in
+the class of the object, but is left for the developer to specify.
+
+New instance variables can also be defined in an object's script.
+Once it is defined, copying and pasting the
+object will produce a new object with any instance variables
+that were defined in the original object.
+
+\begin{figure}[bt]
+\mydrawscale{.8}{button.draw}
+\caption{\label{fig:button}
+	Default and modified pushbutton appearance.}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Adding System Attributes}
+
+% new attributes accessed by info stacks
+
+Probably the most powerful level of specialization is
+when a programmer makes the necessary modifications to
+add a new object attribute that can be accessed using
+direct manipulation.
+
+New methods and instance variables can be created in the
+scripting language in order to specialize an object class.
+This new structure and behavior is accessible from the script,
+but it is not readily accessible for the non-programming designer.
+Since any new attributes defined in an object will probably be
+represented by instance variables, there needs to be a simple
+way to access that instance variable in order to benefit from
+its creation.
+
+Suppose that a programmer defined a new boolean instance
+variable called
+{\tt HalfSize} for a subclass of button that would render the
+object at half its normal size.
+The {\tt Draw} method would be redefined
+to check this attribute and draw the object at half size if
+the instance variable is true.  The feature would be easy to
+use, except that there would be no way for a graphic designer
+to set or read the attribute's setting.
+
+To remedy the situtation, a copy of the ButtonInfo stack could
+be created, called perhaps HalfSizeButtonInfo.  It would have
+an additional checkbox to represent the current state of the
+{\tt HalfSize} instance variable, which could be read or set
+by a designer using only a click of the mouse.  From the
+designer's point of view, it will be impossible to know if this
+object class is defined by the system or if it is a specialized
+version of a system class.
+
+The combination of the two specialization techniques,
+direct manipulation and scripting, creates an extensible
+interface development system.
+Not only can a great
+deal of an interface be designed without programming, but new
+object classes can be implemented such that they too can be
+specialized using only direct manipulation.

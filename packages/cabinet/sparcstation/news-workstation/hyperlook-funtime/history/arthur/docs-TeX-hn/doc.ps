@@ -1,0 +1,3729 @@
+%!PS-Adobe-2.0
+%%Title: PubTeX output 1992.02.11:1944
+%%Creator: Pubps,       ArborText, Inc.
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+
+%! 
+%  Dvips.pro - included prolog for DviLaser-generated PostScript files.
+% 
+%  Copyright (c) 1986-91, ArborText, Inc.
+%  Permission to copy is granted so long as the PostScript code
+%  is not resold or used in a commercial product.
+%
+%  $Header: dvips.pro.dist,v 1.18 90/08/06 17:19:53 jjs Locked $
+%
+systemdict /setpacking known  % use array packing mode if its available
+  {/savepackingmode currentpacking def 
+   true setpacking}
+  if
+ 
+/$DviLaser 400 dict def
+ 
+% Begin document
+/BeginDviLaserDoc {
+  vmstatus pop pop 0 eq 
+    { $DviLaser begin 
+      InitializeState }
+    { /DviLaserJob save def
+      $DviLaser begin
+      InitializeState
+      /DviLaserFonts save def }
+    ifelse
+} bind def
+ 
+% End document
+/EndDviLaserDoc {
+  vmstatus pop pop 0 eq 
+    { end }
+    { DviLaserFonts restore
+      end
+      DviLaserJob restore }
+    ifelse
+} bind def
+ 
+$DviLaser begin
+
+/tempstr 64 string def
+/tempint 0 def
+/tempmatrix matrix def
+ 
+%
+%  Debugging routines
+%
+/DebugMode false def
+
+/PrintInt {
+  tempstr cvs print
+} bind def
+
+/PrintLn {
+  (\n) print flush
+} bind def
+ 
+/PrintVMStats {
+  print
+  PrintLn
+  (VM status - ) print
+  vmstatus
+  3 copy
+  PrintInt (\(total\), ) print
+  PrintInt (\(used\), ) print
+  pop
+  exch sub 
+  PrintInt (\(remaining\), ) print
+  PrintInt (\(level\)) print
+  PrintLn
+} bind def
+ 
+/VMS /PrintVMStats load def 
+ 
+/VMSDebug {
+  DebugMode
+    {PrintVMStats}
+    {pop}
+    ifelse
+} bind def
+ 
+(beginning of common prolog) VMSDebug 
+
+% Make it easy to bind definitions.
+/bdef { bind def } bind def
+/xdef { exch def } bdef
+
+% Begin page
+/BP {
+  /Magnification xdef
+  /DviLaserPage save def
+  (beginning of page) VMSDebug 
+} bdef
+ 
+% End page
+/EP {
+  DviLaserPage restore
+} bdef
+ 
+% Exit page (temporarily) to add fonts/characters.
+/XP {
+  % Save current point information so it can be reset later. 
+  /Xpos where {pop Xpos} {0} ifelse
+  /Ypos where {pop Ypos} {0} ifelse
+  /currentpoint cvx stopped {0 0 moveto currentpoint} if 
+  /DviLaserPage where {pop DviLaserPage restore} if
+  moveto
+  /Ypos xdef
+  /Xpos xdef
+} bdef
+ 
+% Resume page
+/RP {
+  /DviLaserPage save def
+} bdef
+ 
+% Purge all fonts to reclaim memory space. 
+/PF {
+  GlobalMode
+  LocalMode
+} bdef
+ 
+% Switch to base save/restore level, saving state information. 
+/GlobalMode {
+  /UserSave where {pop UserSave} if  % invoke "UserSave" if available
+  PortraitMode 
+  PaperWidth 
+  PaperHeight 
+  PxlResolution 
+  Resolution 
+  Magnification
+  Ymax
+  RasterScaleFactor
+  % Save current point information so it can be reset later. 
+  /currentpoint cvx stopped {0 0 moveto currentpoint} if 
+  /DviLaserPage where {pop DviLaserPage restore} if
+  DviLaserFonts restore
+  RecoverState
+} bdef
+ 
+% Preserve state at the base level.
+/RecoverState {
+  10 copy
+  /Ypos xdef
+  /Xpos xdef
+  /RasterScaleFactor xdef
+  /Ymax xdef
+  /Magnification xdef
+  /Resolution xdef
+  /PxlResolution xdef
+  /PaperHeight xdef
+  /PaperWidth xdef
+  /PortraitMode xdef
+  DoInitialScaling
+  PortraitMode not {PaperWidth 0 SetupLandscape} if
+  Xpos Ypos moveto
+} bdef
+
+% Initialize state variables to default values.
+/InitializeState {
+  /Resolution 3600.0 def
+  /PxlResolution 300.0 def
+  /RasterScaleFactor PxlResolution Resolution div def
+  /PortraitMode true def
+  11.0 Resolution mul /PaperHeight xdef
+  8.5 Resolution mul /PaperWidth xdef
+  /Ymax PaperHeight def
+  /Magnification 1000.0 def
+  /Xpos 0.0 def
+  /Ypos 0.0 def
+  /InitialMatrix matrix currentmatrix def
+} bdef
+
+% Switch from base save/restore level, restoring state information. 
+/LocalMode {
+  /Ypos xdef
+  /Xpos xdef
+  /RasterScaleFactor xdef
+  /Ymax xdef
+  /Magnification xdef
+  /Resolution xdef
+  /PxlResolution xdef
+  /PaperHeight xdef
+  /PaperWidth xdef
+  /PortraitMode xdef
+  DoInitialScaling
+  PortraitMode not {PaperWidth 0 SetupLandscape} if
+  Xpos Ypos moveto
+  /UserRestore where {pop UserRestore} if  % invoke "UserRestore" if available
+  /DviLaserFonts save def
+  /DviLaserPage save def
+} bdef
+ 
+% Abbreviations 
+/S /show load def
+/SV /save load def
+/RST /restore load def
+ 
+/Yadjust {Ymax exch sub} bdef
+ 
+% (x,y) position absolute, just set Xpos & Ypos, don't move.
+/SXY {
+  Yadjust 
+  /Ypos xdef /Xpos xdef
+} bdef
+ 
+% (x,y) position absolute
+/XY {
+  Yadjust 
+  2 copy /Ypos xdef /Xpos xdef
+  moveto
+} bdef
+ 
+% (x,0) position absolute
+/X {
+  currentpoint exch pop 
+  2 copy /Ypos xdef /Xpos xdef
+  moveto
+} bdef
+ 
+% (0,y) position absolute
+/Y {
+  currentpoint pop exch Yadjust 
+  2 copy /Ypos xdef /Xpos xdef
+  moveto
+} bdef
+ 
+% (x,y) position relative
+/xy {
+  neg rmoveto
+  currentpoint /Ypos xdef /Xpos xdef
+} bdef
+ 
+% (x,0) position relative
+/x {
+  0.0 rmoveto
+  currentpoint /Ypos xdef /Xpos xdef
+} bdef
+ 
+% (0,y) position relative
+/y {
+  0.0 exch neg rmoveto
+  currentpoint /Ypos xdef /Xpos xdef
+  } bdef
+ 
+%
+% Print a rule.  Normally this is done with a filled area defined by rlineto.
+% Unfortunately, doing it this way introduces a 1 pixel error on some
+% PostScript printer implementations.  In order to get exactly correct
+% pixel size and positioning, an alternate approach is implemented under
+% control of boolean "PreciseRulePositioning".  With this approach,
+% we create a temporary font in which the rule is the only character.
+% Since the alternate mechanism causes documents with lots of rules to
+% print much more slowly, and since the 1 pixel maximum difference is
+% rarely noticed, it is not used by default.  Enable it by setting
+% "PreciseRulePositioning" true.
+%
+/PreciseRulePositioning false def
+
+/R {
+  /ht xdef
+  /wd xdef
+  PreciseRulePositioning ht 1950 le wd 1950 le and PxlResolution 400 le and and
+    {save
+    /tfd 6 dict def
+    tfd begin
+      /FontType 3 def
+      /FontMatrix [1 0 0 1 0 0] def
+      /FontBBox [0 0 wd ht] def
+      /Encoding 256 array dup 97 /a put def
+      /BuildChar {
+        pop   % ignore character code
+        pop   % ignore font dict, too
+        wd 0 0 0 wd ht setcachedevice
+        wd ht true
+        [1 0 0 -1 0 ht] {<FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF>} imagemask
+        } def
+      end % tfd
+    /tf tfd definefont setfont
+    (a) show
+    restore
+    }
+    {gsave
+    0 setgray
+    currentpoint
+    newpath
+      moveto
+      0.0 ht rlineto
+      wd 0.0 rlineto
+      0.0 ht neg rlineto
+      wd neg 0.0 rlineto
+    closepath fill
+    grestore
+    }
+  ifelse
+  wd 0.0 rmoveto
+  currentpoint /Ypos xdef /Xpos xdef
+} bdef
+
+%
+%  <PXL-file resolution(pix/inch)> <resolution(pix/inch)> RES
+%
+/RES {
+  /Resolution xdef
+  /PxlResolution xdef
+  /RasterScaleFactor PxlResolution Resolution div def
+  DoInitialScaling
+} bdef
+
+%
+% Do initial scaling.
+%
+/DoInitialScaling {
+  InitialMatrix setmatrix
+  72.0 Resolution div dup scale   
+} bdef
+ 
+%
+%  <paper-height(pix)> <paper-width(pix)> PM 
+%
+/PM { 
+  XP
+  /PaperWidth xdef 
+  /PaperHeight xdef
+  /Ymax PaperHeight def
+  /PortraitMode true def
+  DoInitialScaling
+  RP
+} bdef  
+ 
+%
+%  <paper-height(pix)> <paper-width(pix)> LM 
+%
+/LM {
+  XP
+  /PaperWidth xdef 
+  /PaperHeight xdef
+  /Ymax PaperWidth def
+  /PortraitMode false def
+  DoInitialScaling
+  PaperWidth 0 SetupLandscape
+  RP
+} bdef  
+  
+% Change magnification setting
+/MAG {
+  XP
+  /Magnification xdef
+  RP
+} bdef
+ 
+%
+%  Switch to landscape mode
+%
+/SetupLandscape {
+  translate
+  90.0 rotate
+} bdef
+ 
+%
+%  <mode> SPB - begin "\special" mode
+%
+%  This is the PostScript procedure used to transfer from the internal
+%  environment used for the DVI translation code emitted by DVIPS to
+%  a standard PostScript environment.
+%
+%  Parameters: 0 - Local
+%              1 - Global
+%              2 - Inline
+%
+/SPB {
+  /spc_mode xdef
+  spc_mode 0 eq spc_mode 2 eq or
+    {XP}
+    {spc_mode 1 eq {GlobalMode} if} 
+    ifelse
+  Resolution 72.0 div dup scale        % Restore default scaling...
+  Magnification 1000.0 div dup scale   % Adjust for any magnification...
+  /Xpos Xpos 72.0 Resolution div mul 1000.0 Magnification div mul def
+  /Ypos Ypos 72.0 Resolution div mul 1000.0 Magnification div mul def
+} bdef
+ 
+%
+%  <mode> SPE - end "\special" mode
+%
+%  This is the PostScript procedure used to reenter the internal
+%  environment used for the DVI translation code emitted by DVIPS from 
+%  the standard PostScript environment provided for processing user-supplied
+%  PostScript code.
+%
+%  Parameters: 0 - Local
+%              1 - Global
+%              2 - Inline
+%
+/SPE {
+  /spc_mode xdef
+  1000.0 Magnification div dup scale   % Un-adjust for any magnification...
+  72.0 Resolution div dup scale        % Restore default internal scaling...
+  spc_mode 0 eq spc_mode 2 eq or
+    {RP}
+    {spc_mode 1 eq {LocalMode} if} 
+    ifelse
+} bdef
+ 
+%
+%  <num-copies> PP
+%
+/PP {
+  /#copies xdef
+  showpage
+  /#copies 1 def
+} bdef
+ 
+%
+%  /font-name <point-size(pix)> DMF
+%
+/DMF {
+  /psz xdef
+  /nam xdef
+  nam findfont psz scalefont setfont
+} bdef
+ 
+%
+%  /abcd (xxx) str-concat  ==> /abcdxxx
+%
+/str-concatstr 64 string def
+
+/str-concat {
+  /xxx xdef
+  /nam xdef
+  /namstr nam str-concatstr cvs def
+  /newnam namstr length xxx length add string def
+  newnam 0 namstr putinterval
+  newnam namstr length xxx putinterval
+  newnam cvn 
+} bdef
+ 
+%
+%  /abcdef 2 str-strip ==> /cdef
+%
+/str-strip {
+  /num xdef
+  /nam xdef
+  /namstr nam tempstr cvs def
+  /newlen namstr length num sub def
+  namstr num newlen getinterval
+  cvn
+} bdef
+ 
+%
+%  <old-dict> copydict ==> new-dict on stack
+%
+/copydict {
+  dup length 1 add dict /newdict xdef
+    {1 index /FID ne
+      {newdict 3 1 roll put}
+      {pop pop}
+     ifelse
+    } forall 
+  newdict
+} bdef
+ 
+%
+%  <font-type> DefineCMEncoding
+%
+/DefineCMEncoding {
+  /EncodeType xdef
+ 
+  /CMEncoding 256 array def
+  /Times-Roman findfont /Encoding get aload pop CMEncoding astore pop
+ 
+  EncodeType 11 eq {Do-CM-rm-encoding} if
+  EncodeType 12 eq {Do-CM-it-encoding} if
+  EncodeType 13 eq {Do-CM-tt-encoding} if
+} bdef
+ 
+%
+%  Do special mappings for the various CM-font types.  Characters that
+%  get "covered up" are repositioned in the range (128,128+32).
+%
+/Do-standard-CM-encodings {
+  CMEncoding
+  dup 0 /.notdef put
+  dup 1 /.notdef put
+  dup 2 /.notdef put
+  dup 3 /.notdef put
+  dup 4 /.notdef put
+  dup 5 /.notdef put
+  dup 6 /.notdef put
+  dup 7 /.notdef put
+ 
+  dup 8 /.notdef put
+  dup 9 /.notdef put
+  dup 10 /.notdef put
+  dup 11 /.notdef put
+  dup 12 /fi put
+  dup 13 /fl put
+  dup 14 /.notdef put
+  dup 15 /.notdef put
+ 
+  dup 16 /dotlessi put
+  dup 17 /.notdef put
+  dup 18 /grave put
+  dup 19 /acute put
+  dup 20 /caron put
+  dup 21 /breve put
+  dup 22 /macron put
+  dup 23 /ring put
+ 
+  dup 24 /cedilla put
+  dup 25 /germandbls put
+  dup 26 /ae put
+  dup 27 /oe put
+  dup 28 /oslash put
+  dup 29 /AE put
+  dup 30 /OE put
+  dup 31 /Oslash put
+
+  dup 127 /dieresis put
+
+  dup 128 /space put
+  dup 129 /quotedbl put
+  dup 130 /sterling put
+  dup 131 /dollar put
+  dup 132 /less put
+  dup 133 /greater put
+  dup 134 /backslash put
+  dup 135 /asciicircum put
+
+  dup 136 /underscore put
+  dup 137 /braceleft put
+  dup 138 /bar put
+  dup 139 /braceright put
+  dup 140 /asciitilde put
+  pop
+} bdef
+ 
+/Do-CM-rm-encoding {
+  Do-standard-CM-encodings
+  CMEncoding
+  dup 32 /.notdef put
+  dup 34 /quotedblright put
+  dup 60 /exclamdown put
+  dup 62 /questiondown put
+  dup 92 /quotedblleft put
+  dup 94 /circumflex put
+  dup 95 /dotaccent put
+  dup 123 /endash put
+  dup 124 /emdash put
+  dup 125 /hungarumlaut put
+  dup 126 /tilde put
+  pop
+} bdef
+ 
+/Do-CM-it-encoding {
+  Do-standard-CM-encodings
+  CMEncoding
+  dup 32 /.notdef put
+  dup 34 /quotedblright put
+  dup 36 /sterling put
+  dup 60 /exclamdown put
+  dup 62 /questiondown put
+  dup 92 /quotedblleft put
+  dup 94 /circumflex put
+  dup 95 /dotaccent put
+  dup 123 /endash put
+  dup 124 /emdash put
+  dup 125 /hungarumlaut put
+  dup 126 /tilde put
+  pop
+} bdef
+ 
+/Do-CM-tt-encoding {
+  Do-standard-CM-encodings
+  CMEncoding
+  dup 12 /.notdef put
+  dup 13 /quotesingle put
+  dup 14 /exclamdown put
+  dup 15 /questiondown put
+  dup 94 /circumflex put
+  dup 126 /tilde put
+  pop
+} bdef
+
+%
+% Routines to handle packing/unpacking numbers.
+%
+%  <target> <pos> <num> PackHW --> <new target>
+%
+/PackHW {
+  /num xdef
+  /pos xdef
+  /target xdef
+  num 16#0000FFFF and 1 pos sub 16 mul bitshift
+    target or
+} bdef
+
+%
+%  <target> <pos> <num> PackByte --> <new target>
+%
+/PackByte {
+  /num xdef
+  /pos xdef
+  /target xdef
+  num 16#000000FF and 3 pos sub 8 mul bitshift
+    target or
+} bdef
+
+%
+%  <pos> <num> UnpkHW --> <unpacked value>
+%
+/UnpkHW {
+  /num xdef
+  /pos xdef
+  num 1 pos sub -16 mul bitshift 16#0000FFFF and
+  dup 16#00007FFF gt {16#00010000 sub} if
+} bdef
+
+%
+%  <pos> <num> UnpkByte --> <unpacked value>
+%
+/UnpkByte {
+  /num xdef
+  /pos xdef
+  num 3 pos sub -8 mul bitshift 16#000000FF and
+  dup 16#0000007F gt {16#00000100 sub} if
+} bdef
+
+%
+%  <int-font-name> <ext-font-name> <pt-sz(pix)> <type> <loaded-fg> DefineCMFont
+%
+%    type 10: "as-is" PostScript font
+%    type 11: CM-mapped PostScript font - roman
+%    type 12: CM-mapped PostScript font - text italic 
+%    type 13: CM-mapped PostScript font - typewriter type 
+%
+/int-dict-name {int (-dict) str-concat} bdef
+/int-dict {int (-dict) str-concat cvx load} bdef
+
+/DF {
+  true  % signal that the font is already loaded
+  DefineCMFont
+} bdef
+ 
+/DNF {
+  false  % signal that the font is not already loaded
+  DefineCMFont
+} bdef
+
+/DefineCMFont {
+  /loaded xdef
+  /typ xdef
+  /psz xdef
+  /ext xdef
+  /int xdef
+ 
+  typ 10 ne 
+    { % font_type = 11, 12, 13
+    loaded not
+      { /fnam ext 3 str-strip def
+        fnam findfont copydict /newdict xdef 
+        typ DefineCMEncoding
+        newdict /Encoding CMEncoding put
+        ext newdict definefont pop
+      } if
+    int-dict-name ext findfont psz scalefont def
+    currentdict int [int-dict /setfont cvx] cvx put
+    }
+    { % font_type = 10
+    /fnam ext def
+    int-dict-name fnam findfont psz scalefont def
+    currentdict int [int-dict /setfont cvx] cvx put
+    }
+  ifelse
+} bdef 
+ 
+%
+%  <int-font-name> <ext-font-name> <pt-sz(pix)> <PXL mag> <num-chars>
+%      [llx lly urx ury] <newfont-fg> DefinePXLFont
+%
+
+/PXLF {
+  true  % signal that the font is already loaded
+  DefinePXLFont
+} bdef
+ 
+/PXLNF {
+  false  % signal that the font is not already loaded
+  DefinePXLFont
+} bdef
+
+/PXLBuildCharDict 17 dict def
+ 
+/CMEncodingArray 256 array def
+0 1 255 {CMEncodingArray exch dup tempstr cvs cvn put} for
+
+/RasterConvert {RasterScaleFactor div} bdef
+ 
+/TransformBBox {
+  aload pop
+ 
+  /BB-ury xdef
+  /BB-urx xdef
+  /BB-lly xdef
+  /BB-llx xdef
+ 
+  [BB-llx RasterConvert BB-lly RasterConvert 
+   BB-urx RasterConvert BB-ury RasterConvert]
+} bdef
+
+/DefinePXLFont {
+  /newfont xdef
+  /bb xdef
+  /num xdef
+  /psz xdef
+  /dsz xdef
+  /pxlmag xdef
+  /ext xdef
+  /int xdef
+ 
+  /fnam ext (-) str-concat pxlmag tempstr cvs str-concat def
+ 
+  newfont not {
+    int-dict-name 13 dict def
+   
+    int-dict begin
+      /FontType 3 def
+      /FontMatrix [1 dsz div 0 0 1 dsz div 0 0] def
+      /FontBBox bb TransformBBox def
+      /Encoding CMEncodingArray def
+      /CharDict 1 dict def
+      CharDict begin
+        /Char-Info num array def
+        end
+  
+      /BuildChar
+        { 
+          PXLBuildCharDict begin
+            /char xdef
+            /fontdict xdef
+   
+            fontdict /CharDict get /Char-Info get char get aload pop
+   
+            /rasters xdef
+            /PackedWord1 xdef
+   
+            0 PackedWord1 UnpkHW 16#7FFF ne
+              { /PackedWord2 xdef
+                /wx 0 PackedWord1 UnpkHW def
+                /rows 2 PackedWord1 UnpkByte def
+                /cols 3 PackedWord1 UnpkByte def
+                /llx 0 PackedWord2 UnpkByte def
+                /lly 1 PackedWord2 UnpkByte def
+                /urx 2 PackedWord2 UnpkByte def
+                /ury 3 PackedWord2 UnpkByte def }
+              { /PackedWord2 xdef
+                /PackedWord3 xdef
+                /PackedWord4 xdef
+                /wx 1 PackedWord1 UnpkHW def
+                /rows 0 PackedWord2 UnpkHW def
+                /cols 1 PackedWord2 UnpkHW def
+                /llx 0 PackedWord3 UnpkHW def
+                /lly 1 PackedWord3 UnpkHW def
+                /urx 0 PackedWord4 UnpkHW def
+                /ury 1 PackedWord4 UnpkHW def }
+               ifelse
+
+            rows 0 lt
+              { /rows rows neg def
+                /runlength 1 def }
+              { /runlength 0 def }
+             ifelse
+ 
+            wx 0 
+            llx RasterConvert lly RasterConvert 
+            urx RasterConvert ury RasterConvert setcachedevice
+            rows 0 ne
+              {
+              gsave
+                cols rows true 
+                RasterScaleFactor 0 0 RasterScaleFactor neg llx neg ury 
+                  tempmatrix astore
+                {GenerateRasters} imagemask
+              grestore
+              } if
+            end
+        } def
+      end
+   
+      fnam int-dict definefont pop 
+    } if 
+ 
+  int-dict-name fnam findfont psz scalefont def
+  currentdict int [int-dict /setfont cvx] cvx put
+} bdef 
+ 
+%
+%  <int-font-name> <code> <wx> <llx> <lly> <urx> <ury> <rows> <cols> <runlength> <rasters> PXLC
+%
+/PXLC {
+ 
+  /rasters xdef
+  /runlength xdef
+  /cols xdef
+  /rows xdef
+  /ury xdef
+  /urx xdef
+  /lly xdef
+  /llx xdef
+  /wx xdef
+  /code xdef
+  /int xdef
+ 
+  % See if the long or short format is required
+  true cols CKSZ rows CKSZ ury CKSZ urx CKSZ lly CKSZ llx CKSZ 
+    TackRunLengthToRows
+    { int-dict /CharDict get /Char-Info get code 
+        [0 0 llx PackByte 1 lly PackByte 2 urx PackByte 3 ury PackByte
+         0 0 wx PackHW 2 rows PackByte 3 cols PackByte
+         rasters] put}
+    { int-dict /CharDict get /Char-Info get code 
+        [0 0 urx PackHW 1 ury PackHW
+         0 0 llx PackHW 1 lly PackHW
+         0 0 rows PackHW 1 cols PackHW
+         0 0 16#7FFF PackHW 1 wx PackHW
+         rasters] put} 
+    ifelse
+} bdef
+ 
+/CKSZ {abs 127 le and} bdef
+/TackRunLengthToRows {runlength 0 ne {/rows rows neg def} if} bdef
+ 
+%
+%  <wx> <dsz> <psz> <llx> <lly> <urx> <ury> <rows> <cols> <runlength> <rasters> PLOTC
+%
+/PLOTC {
+  /rasters xdef
+  /runlength xdef
+  /cols xdef
+  /rows xdef
+  /ury xdef
+  /urx xdef
+  /lly xdef
+  /llx xdef
+  /psz xdef
+  /dsz xdef
+  /wx xdef
+ 
+  % "Plot" a character's raster pattern.
+  rows 0 ne
+    {
+    gsave
+      currentpoint translate
+      psz dsz div dup scale
+      cols rows true 
+      RasterScaleFactor 0 0 RasterScaleFactor neg llx neg ury 
+        tempmatrix astore
+      {GenerateRasters} imagemask
+    grestore
+    } if
+  wx x
+} bdef
+ 
+% Routine to generate rasters for "imagemask".
+/GenerateRasters {
+  rasters
+  runlength 1 eq {RunLengthToRasters} if
+} bdef
+ 
+% Routine to convert from runlength encoding back to rasters.
+/RunLengthToRasters {
+  % ...not done yet...
+} bdef
+ 
+%
+%  These procedures handle bitmap processing.
+%
+%  <bitmap columns> <bitmap rows> <bitmap pix/inch> <magnification> BMbeg
+%
+/BMbeg {
+  /BMmagnification xdef
+  /BMresolution xdef
+  /BMrows xdef
+  /BMcols xdef
+
+  /BMcurrentrow 0 def
+  gsave
+    0.0 setgray
+    Resolution BMresolution div dup scale
+    currentpoint translate
+    BMmagnification 1000.0 div dup scale
+    0.0 BMrows moveto
+    BMrows dup scale
+    currentpoint translate
+    /BMCheckpoint save def
+  } bdef
+
+/BMend {
+  BMCheckpoint restore
+  grestore
+  } bdef
+
+%
+%  <hex raster bitmap> <rows> BMswath 
+%
+/BMswath {
+  /rows xdef
+  /rasters xdef
+
+  BMcols rows true
+  [BMrows 0 0 BMrows neg 0 BMcurrentrow neg]
+  {rasters}
+  imagemask
+
+  /BMcurrentrow BMcurrentrow rows add def
+  BMcurrentrow % save this on the stack around a restore...
+  BMCheckpoint restore
+  /BMcurrentrow xdef
+  /BMCheckpoint save def
+  } bdef
+
+%
+%  Procedures for implementing the "rotate <theta>" special:
+%  <theta> ROTB -
+%        - ROTE -
+
+/ROTB {
+  XP
+  gsave
+  Xpos Ypos translate
+  rotate % using <theta> from the stack
+  Xpos neg Ypos neg translate
+  RP
+  } bdef
+
+/ROTE {XP grestore RP} bdef
+
+%
+%  Procedures for implementing the "epsfile <filename> [<mag>]" special:
+%  <llx> <lly> <mag> EPSB -
+%  - EPSE -
+
+/EPSB {
+  0 SPB
+  save
+  4 1 roll % push the savelevel below the parameters
+  /showpage {} def
+  Xpos Ypos translate
+  1000 div dup scale % using <mag> from the stack
+  neg exch neg exch translate % using <llx> <lly> from the stack
+  } bdef
+
+/EPSE {restore 0 SPE} bdef
+
+%
+%  Procedure for implementing revision bars:
+%  <bary1> <bary2> <barx> <barw> REVB -
+%  The bar is a line of width barw drawn from (barx,bary1) to (barx,bary2).
+
+/REVB {
+  /barw xdef
+  /barx xdef
+  /bary2 xdef
+  /bary1 xdef
+  gsave
+    barw setlinewidth
+    barx bary1 Yadjust moveto
+    barx bary2 Yadjust lineto
+    stroke
+  grestore
+  } bdef
+
+%  
+%  A small array and two procedures to facilitate The Publisher's
+%  implementation of gray table cells:
+%                               <ptnum> GRSP -
+%  <ultpnum> <lrptnum> <graylev> <freq> GRFB -
+%  
+%  GRSP saves the current DVI location so that it can be retrieved later
+%  by the index <ptnum>.  GRFB fills a box whose corners are given by the
+%  indexes <ultpnum> and <lrptnum> with a halftone gray with the given
+%  level and frequency.  The array GRPM holds the coordinates of points
+%  marking the corners of gray table cells.
+
+/GRPM 40 dict def
+
+/GRSP {GRPM exch [Xpos Ypos] put} bdef
+
+/GRFB {
+  /GRfreq xdef
+  /GRgraylev xdef
+  GRPM exch get aload pop /GRlry xdef /GRlrx xdef
+  GRPM exch get aload pop /GRuly xdef /GRulx xdef
+  gsave
+    % set the screen frequency if it isn't zero
+    GRfreq 0 ne
+      {currentscreen
+      3 -1 roll pop GRfreq 3 1 roll
+      setscreen}
+    if
+    % set the gray level
+    GRgraylev setgray
+    % draw and fill the path
+    GRulx GRuly moveto
+    GRlrx GRuly lineto
+    GRlrx GRlry lineto
+    GRulx GRlry lineto
+    closepath
+    fill
+  grestore
+  } bdef
+
+
+%
+%  Procedures for implementing the "paper <source>" option:
+%  <name> <eop> SPS          -
+%         <eop> paper-manual -
+%  etc.  The boolean <eop> is passed so that a paper source procedure
+%  knows if it is being called at the beginning (false) or end
+%  (true) of a page.
+
+/SPS {
+  /eop xdef
+  /name xdef
+  name where {pop eop name cvx exec} if
+  } bdef
+
+/paper-manual {
+    {statusdict /manualfeed known
+      {statusdict /manualfeed true put}
+    if}
+  if
+  } bdef
+
+/paper-automatic {
+    {statusdict /manualfeed known
+      {statusdict /manualfeed false put}
+    if}
+  if
+  } bdef
+
+/paper-top-tray {
+    {}
+    {statusdict /setpapertray known
+      {statusdict begin gsave 0 setpapertray grestore end}
+    if}
+  ifelse
+  } bdef
+
+/paper-bottom-tray {
+    {}
+    {statusdict /setpapertray known
+      {statusdict begin gsave 1 setpapertray grestore end}
+    if}
+  ifelse
+  } bdef
+
+/paper-both-trays {
+    {}
+    {statusdict /setpapertray known
+      {statusdict begin gsave 2 setpapertray grestore end}
+    if}
+  ifelse
+  } bdef
+
+(end of common prolog) VMSDebug 
+
+end
+ 
+systemdict /setpacking known 
+  {savepackingmode setpacking}
+  if
+
+% 
+% End of included prolog section.
+%
+
+%%EndProlog
+%%BeginSetup
+BeginDviLaserDoc
+300 300 RES
+%%EndSetup
+
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 544 0 XY
+%%EndPageSetup
+XP /F45 /CM-Times-Bold 99.626 11 DNF RP
+544 936 XY F45(The)S 38 x(HyperNeWS)S 38 x(C++)S 39 x(Interface)S
+XP /F2 /CM-Times-Bold 49.813 11 DF RP
+988 1185 XY F2(Sven)S 23 x(Dack,)S 25 x(GMD-IPSI)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 131 555 466 625
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1080 0 XY
+%%EndPageSetup
+XP /F47 /CM-Helvetica-Bold 74.720 11 DNF RP
+1080 350 XY F47(Contents)S
+XP /F9 /CM-Helvetica 41.511 11 DNF RP
+287 458 XY F9(Preface)S 19 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 15 x(iii)S 58 y 287 X(1)S 685 X
+(The)S 14 x(CPPI)S 13 x(Classes)S 30 x(.)S 17 x(.)S 17 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(1)S
+58 y 337 X(1.1)S 685 X(CPPI)S 14 x(Class)S 14 x(HNInterface)S 12 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(1)S
+58 y 337 X(1.2)S 685 X(CPPI)S 14 x(Class)S 14 x(HNStack)S 11 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x
+(.)S 20 x(1)S 58 y 337 X(1.3)S 685 X(Other)S 14 x(Graphical)S 13 x
+(CPPI)S 14 x(Classes)S 10 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(1)S 58 y 
+337 X(1.4)S 685 X(CPPI)S 14 x(Class)S 14 x(HNName)S 14 x(and)S 14 x
+(HNBool)S 26 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S
+18 x(.)S 20 x(2)S 58 y 337 X(1.5)S 685 X(CPPI)S 14 x(Class)S 14 x
+(HNObject,)S 14 x(HNGraphObject)S 14 x(and)S 14 x(HNCardObject)S 
+34 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(2)S
+58 y 337 X(1.6)S 685 X(C++)S 14 x(and)S 14 x(HyperNeWS)S 14 x
+(\252Data)S 13 x(T)S -2 x(ypes\272)S 34 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 20 x(2)S 59 y 287 X(2)S 685 X(CPPI)S 14 x
+(Message)S 14 x(I/O)S 13 x(and)S 14 x(Handlers)S 24 x(.)S 18 x(.)S
+18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(3)S
+58 y 337 X(2.1)S 685 X(Messages)S 11 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(3)S 58 y 337 X
+(2.2)S 685 X(Handlers)S 34 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(3)S 58 y 337 X(2.3)S 685 X
+(Automatic)S 14 x(Invocation)S 14 x(of)S 14 x(Handlers)S 20 x(.)S 
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S
+20 x(3)S 58 y 287 X(3)S 685 X(An)S 14 x(Example)S 14 x(Application)S
+19 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x
+(5)S 58 y 287 X(4)S 685 X(Reference)S 14 x(Manual)S 14 x(of)S 14 x
+(the)S 14 x(CPPI)S 14 x(Class)S 14 x(Library)S 37 x(.)S 17 x(.)S 
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(8)S 58 y 
+337 X(4.1)S 685 X(Class)S 14 x(HNBackground)S 33 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 20 x(8)S 58 y 
+337 X(4.2)S 685 X(Class)S 14 x(HNBool)S 26 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 20 x(9)S 58 y 337 X(4.3)S 685 X(Class)S 14 x
+(HNButton)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(10)S 59 y 337 X
+(4.4)S 685 X(Class)S 14 x(HNCanvas)S 26 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(11)S
+58 y 337 X(4.5)S 685 X(Class)S 14 x(HNCard)S 19 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 26 x(12)S 58 y 337 X(4.6)S 685 X(Class)S 14 x
+(HNCardObject)S 15 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 26 x(13)S 58 y 337 X(4.7)S 685 X(Class)S 14 x
+(HNColorSelect)S 11 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 26 x(15)S 58 y 337 X(4.8)S 685 X(Class)S 14 x
+(HNEditT)S -5 x(ext)S 19 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(16)S 58 y 337 X
+(4.9)S 685 X(Class)S 14 x(HNGraphObject)S 19 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(19)S 58 y 337 X(4.10)S 
+685 X(Class)S 14 x(HNHandler)S 22 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(20)S 58 y 
+337 X(4.11)S 685 X(Class)S 14 x(HNHyperT)S -5 x(ext)S 9 x(.)S 17 x
+(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S
+26 x(21)S 58 y 337 X(4.12)S 685 X(Class)S 14 x(HNInterface)S 35 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+18 x(.)S 26 x(22)S 59 y 337 X(4.13)S 685 X(Class)S 14 x(HNName)S 
+27 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(24)S 58 y 337 X(4.14)S 685 X
+(Class)S 14 x(HNObject)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(25)S
+58 y 337 X(4.15)S 685 X(Class)S 14 x(HNPullDown)S 21 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x
+(26)S 58 y 337 X(4.16)S 685 X(Class)S 14 x(HNSlider)S 32 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 26 x(27)S 58 y 337 X(4.17)S 685 X(Class)S 14 x
+(HNStack)S 34 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x
+(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(29)S 58 y 287 X
+(Appendix)S 14 x(A)S 685 X(Object)S 14 x(Hierachie)S 36 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S
+18 x(.)S 26 x(32)S 58 y 287 X(Appendix)S 14 x(B)S 685 X(References)S
+16 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S
+18 x(.)S 18 x(.)S 18 x(.)S 18 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x
+(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 17 x(.)S 18 x(.)S 26 x(33)S
+XP /F48 /CM-Times-Roman 33.209 11 DNF RP
+1233 3306 XY F48(ii)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 69 46 539 765
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1107 0 XY
+%%EndPageSetup
+1107 348 XY F47(Preface)S
+XP /F6 /CM-Times-Roman 41.511 11 DF RP
+270 439 XY F6(The)S 11 x(HyperNeWS)S 11 x(C++)S 12 x(interface)S 
+11 x(is)S 12 x(a)S 12 x(class)S 11 x(library)S 12 x(that)S 11 x
+(allows)S 11 x(users)S 11 x(to)S 11 x(create,)S 12 x(modify)S 12 x
+(and)S 12 x(destroy)S 12 x(HyperNeWS)S 12 x(objects.)S 50 y 237 X
+(Therefore,)S 11 x(it)S 10 x(is)S 11 x(necessary)S 11 x(to)S 10 x
+(establish)S 11 x(a)S 11 x(connection)S 11 x(with)S 11 x(the)S 11 x
+(CPPI)S 11 x(from)S 10 x(a)S 11 x(C++)S 11 x(process)S 10 x
+(\(client\))S 11 x(to)S 10 x(HyperNeWS)S 11 x(stacks)S 11 x(and)S 
+50 y 237 X(their)S 12 x(objects.)S 17 x(The)S 11 x(CPPI)S 11 x(is)S
+12 x(also)S 11 x(able)S 12 x(to)S 11 x(read)S 11 x(messages)S 12 x
+(and)S 11 x(then)S 11 x(to)S 12 x(call)S 11 x(C++)S 11 x(functions)S
+11 x(that)S 11 x(are)S 11 x(associated)S 11 x(with)S 12 x(each)S 
+11 x(other.)S 58 y 270 X(The)S 17 x(CPPI)S 17 x(class)S 17 x
+(library)S 18 x(is)S 18 x(based)S 17 x(on)S 17 x(the)S 17 x(NIH)S 
+17 x(class)S 17 x(library)S 17 x([1],)S 18 x(the)S 17 x(HyperNeWS)S
+17 x(C)S 17 x(interface)S 17 x([2])S 17 x(and)S 18 x(Sun)S 17 x
+(NeWS)S 17 x(C)S 50 y 237 X(interface)S 20 x([3].)S 755 Y 270 X
+(The)S 15 x(NIH)S 15 x(class)S 15 x(library)S 15 x(has)S 15 x(been)S
+15 x(developed)S 15 x(at)S 15 x(the)S 15 x(National)S 15 x
+(Institute)S 15 x(of)S 15 x(Health)S 15 x(in)S 16 x(Maryland,)S 16 x
+(USA.)S 15 x(The)S 15 x(basic)S 15 x(idea)S 15 x(of)S 49 y 237 X
+(the)S 15 x(NIH)S 15 x(class)S 15 x(library)S 15 x(is)S 15 x(to)S 
+15 x(extend)S 15 x(functionality)S 16 x(similar)S 15 x(to)S 15 x
+(that)S 16 x(provided)S 16 x(by)S 15 x(some)S 15 x(of)S 15 x(the)S
+16 x(basic)S 15 x(Smalltalk-80)S 15 x(classes)S 16 x(to)S 50 y 237 X
+(programs)S 19 x(written)S 19 x(in)S 19 x(C++.)S 58 y 270 X(The)S 
+16 x(NIH)S 16 x(class)S 16 x(library)S 16 x(implements)S 16 x
+(abstract)S 16 x(data)S 16 x(types)S 16 x(that)S 16 x(were)S 16 x
+(designed)S 16 x(to)S 17 x(simplify)S 16 x(object-oriented)S 16 x
+(programming)S 50 y 237 X(using)S 11 x(C++.)S 17 x(It)S 10 x
+(contains)S 11 x(useful)S 11 x(data)S 11 x(types,)S 11 x(such)S 10 x
+(as)S 11 x(String,)S 11 x(T)S -1 x(ime,)S 10 x(OrderedCltn)S 11 x
+(\(indexed)S 11 x(arrays\))S 11 x(and)S 11 x(Dictionary)S 11 x
+(\(associative)S 50 y 237 X(arrays\).)S 1120 Y 270 X(T)S -3 x(o)S 
+12 x(work)S 12 x(with)S 12 x(the)S 12 x(CPPI)S 12 x(it)S 12 x(is)S
+12 x(necessary)S 12 x(to)S 13 x(understand)S 12 x(the)S 12 x
+(functionality)S 12 x(of)S 12 x(the)S 12 x(NIH)S 12 x(class)S 12 x
+(library!)S 18 x(Also)S 12 x(some)S 12 x(knowledge)S 50 y 237 X
+(about)S 18 x(HyperNeWS)S 17 x(scripts)S 18 x(could)S 18 x(work)S 
+18 x(wonders.)S 3306 Y 1228 X F48(iii)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 766
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 524 Y 869 X 
+F47(1)S 50 x(The)S 33 x(CPPI)S 33 x(Classes)S 698 Y 270 X F6(The)S
+15 x(following)S 15 x(sections)S 15 x(will)S 15 x(give)S 15 x(some)S
+15 x(explanations)S 15 x(about)S 15 x(what)S 15 x(each)S 15 x(CPPI)S
+15 x(class)S 15 x(stands)S 15 x(for)S 15 x(and)S 15 x(which)S 15 x
+(functionality)S 50 y 237 X(it)S 20 x(provides.)S 58 y 270 X(A)S 
+15 x(client)S 15 x(is)S 15 x(treated)S 15 x(by)S 15 x(HyperNeWS)S 
+15 x(as)S 15 x(just)S 14 x(another)S 15 x(object)S 15 x(and)S 15 x
+(each)S 15 x(stack)S 15 x(can)S 15 x(have)S 15 x(exactly)S 15 x
+(one)S 14 x(client.)S 22 x(On)S 15 x(the)S 15 x(client)S 50 y 237 X
+(side)S 12 x(HyperNeWS)S 12 x(objects)S 12 x(and)S 12 x(some)S 12 x
+(PostScript)S 11 x(datatypes)S 12 x([4])S 11 x(are)S 12 x
+(represented)S 12 x(as)S 12 x(instances)S 12 x(of)S 12 x(the)S 12 x
+(CPPI)S 11 x(classes.)S 18 x(The)S 12 x(CPPI)S 50 y 237 X(class)S 
+17 x(library)S 17 x(consists)S 18 x(of)S 18 x(16)S 17 x(normal)S 
+17 x(and)S 17 x(3)S 18 x(abstract)S 17 x(classes.)S
+XP /F5 /CM-Helvetica-Bold 49.813 11 DF RP
+237 1167 XY F5(1.1)S 25 x(CPPI)S 21 x(Class)S 20 x(HNInterface)S 
+1296 Y 270 X F6(The)S 15 x(class)S 15 x(HNInterface)S 15 x(is)S 15 x
+(the)S 15 x(most)S 15 x(important)S 15 x(in)S 15 x(the)S 15 x
+(library.)S 22 x(It)S 15 x(provides)S 15 x(all)S 15 x(the)S 15 x
+(methods)S 15 x(that)S 15 x(are)S 15 x(needed)S 15 x(to)S 15 x
+(build)S 15 x(up)S 50 y 237 X(the)S 15 x(connection)S 15 x(with)S 
+16 x(HyperNeWS)S 16 x(and)S 15 x(the)S 16 x(message)S 16 x(i/o.)S 
+24 x(That)S 16 x(is)S 16 x(why)S 16 x(it)S 16 x(is)S 15 x(very)S 
+16 x(important)S 16 x(to)S 16 x(create)S 15 x(an)S 16 x(instance)S
+16 x(of)S 16 x(this)S 50 y 237 X(class,)S 16 x(before)S 15 x
+(creating)S 16 x(any)S 15 x(other)S 15 x(CPPI)S 15 x(objects.)S 22 x
+(A)S 16 x(client)S 15 x(can)S 15 x(only)S 15 x(have)S 15 x(one)S 
+15 x(HNInterface)S 15 x(object.)S 58 y 270 X(The)S 16 x(class)S 16 x
+(is)S 16 x(also)S 16 x(responsible)S 17 x(for)S 16 x(calling)S 16 x
+(C++)S 16 x(functions)S 16 x(associated)S 16 x(to)S 16 x(messages.)S
+26 x(Those)S 16 x(associations)S 16 x(are)S 16 x(stored)S 16 x(in)S
+17 x(a)S 50 y 237 X(NIH)S 19 x(dictionary)S 19 x(inside)S 19 x(the)S
+19 x(object.)S 58 y 270 X(The)S 16 x(HNInterface)S 16 x(class)S 16 x
+(has)S 16 x(no)S 16 x(parents)S 16 x(or)S 16 x(children)S 17 x
+(\(see)S 16 x(class)S 16 x(hierachy\).)S 1823 Y 237 X F5(1.2)S 25 x
+(CPPI)S 21 x(Class)S 20 x(HNStack)S 1952 Y 270 X F6(HyperNeWS)S 15 x
+(stacks)S 16 x(are)S 16 x(represented)S 15 x(by)S 15 x(HNStack)S 
+16 x(objects.)S 23 x(The)S 15 x(methods)S 15 x(of)S 15 x(this)S 16 x
+(class)S 16 x(are)S 16 x(quite)S 15 x(the)S 15 x(same)S 16 x(as)S 
+16 x(those)S 15 x(on)S 50 y 237 X(the)S 15 x(HyperNeWS)S 15 x
+(side.)S 22 x(A)S 15 x(HNStack)S 15 x(object)S 16 x(is)S 15 x
+(initialized)S 15 x(with)S 15 x(the)S 15 x(HyperNeWS)S 15 x(name)S
+15 x(of)S 15 x(the)S 15 x(stack.)S 58 y 270 X(The)S 12 x
+(constructor)S 13 x(checks)S 13 x(if)S 13 x(a)S 13 x(stack)S 13 x
+(with)S 12 x(this)S 13 x(name)S 13 x(already)S 13 x(exists,)S 12 x
+(if)S 13 x(not,)S 13 x(a)S 13 x(copy)S 13 x(of)S 13 x(the)S 12 x
+('blank')S 13 x(stack)S 13 x(will)S 13 x(be)S 13 x(made.)S 18 x
+(The)S 50 y 237 X(thus)S 14 x(produced)S 14 x(stack)S 13 x(will)S 
+14 x(be)S 14 x(renamed)S 14 x(to)S 14 x(the)S 14 x(new)S 14 x
+(name.)S 19 x(This)S 13 x(technique)S 14 x(can)S 14 x(be)S 14 x
+(used)S 14 x(to)S 14 x(generate)S 13 x(new)S 13 x(stacks)S 14 x(at)S
+13 x(runtime.)S 58 y 270 X(The)S 13 x(destructor)S 13 x(kills)S 14 x
+(the)S 14 x(stack)S 14 x(and)S 14 x(removes)S 14 x(it)S 14 x
+(completely)S 14 x(out)S 14 x(of)S 13 x(the)S 14 x(HyperNeWS)S 14 x
+('StackDict')S 14 x(\(a)S 14 x(dictionary)S 14 x(that)S 14 x(holds)S
+50 y 237 X(all)S 20 x(stacks\).)S 58 y 270 X(The)S 14 x(HNStack)S 
+14 x(class)S 14 x(is)S 15 x(derived)S 15 x(from)S 14 x(the)S 15 x
+(HNBackground)S 15 x(class)S 14 x(and)S 15 x(has)S 15 x(no)S 15 x
+(children)S 15 x(\(see)S 15 x(class)S 14 x(hierachy\).)S 2537 Y 
+237 X F5(1.3)S 25 x(Other)S 20 x(Graphical)S 20 x(CPPI)S 20 x
+(Classes)S 2666 Y 270 X F6(Objects)S 12 x(of)S 12 x(those)S 12 x
+(classes)S 12 x(represent)S 13 x(the)S 13 x(equivalent)S 12 x
+(HyperNeWS)S 12 x(objects.)S 18 x(The)S 13 x(methods)S 12 x(of)S 
+12 x(those)S 12 x(class)S 12 x(are)S 12 x(quite)S 13 x(the)S 13 x
+(same)S 50 y 237 X(as)S 14 x(those)S 14 x(on)S 14 x(the)S 15 x
+(HyperNeWS)S 15 x(side.)S 20 x(Instances)S 14 x(of)S 15 x(those)S 
+15 x(classes)S 15 x(are)S 15 x(initialized)S 14 x(with)S 15 x
+(their)S 14 x(HyperNeWS)S 14 x(name.)S 58 y 270 X(The)S 15 x
+(constructor)S 15 x(checks)S 16 x(if)S 15 x(an)S 15 x(object)S 16 x
+(with)S 15 x(this)S 15 x(name)S 16 x(already)S 15 x(exists,)S 16 x
+(if)S 16 x(not,)S 16 x(an)S 16 x(object)S 15 x(with)S 16 x(this)S 
+15 x(name)S 15 x(will)S 15 x(be)S 16 x(created.)S 50 y 237 X(This)S
+17 x(technique)S 17 x(can)S 17 x(be)S 17 x(used)S 17 x(to)S 17 x
+(generate)S 17 x(new)S 17 x(Stacks)S 17 x(at)S 17 x(runtime.)S 58 y 
+270 X(The)S 17 x(destructor)S 18 x(removes)S 18 x(that)S 18 x
+(object)S 17 x(from)S 18 x(the)S 18 x(stack.)S 30 x(The)S 18 x
+(class)S 17 x(HNCard)S 17 x(is)S 17 x(derived)S 17 x(from)S 17 x
+(the)S 18 x(HNBackground)S 18 x(class,)S 50 y 237 X(which)S 13 x
+(again)S 12 x(is)S 12 x(derived)S 12 x(from)S 13 x(the)S 13 x
+(HNGraphObject)S 13 x(class.)S 18 x(The)S 13 x(class)S 13 x
+(HNHyperT)S -3 x(ext)S 12 x(is)S 12 x(a)S 12 x(child)S 13 x(of)S 
+13 x(the)S 12 x(HNEditT)S -3 x(ext)S 13 x(class)S 12 x(and)S 49 y 
+237 X(the)S 14 x(rest)S 15 x(of)S 14 x(the)S 15 x(above)S 15 x
+(mentioned)S 15 x(classes)S 15 x(are)S 15 x(derived)S 15 x(from)S 
+14 x(the)S 15 x(HNCardObject)S 15 x(class)S 14 x(\(see)S 15 x
+(class)S 14 x(hierachy\).)S 3306 Y 1234 X F48(1)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 237 X 
+F5(1.4)S 25 x(CPPI)S 20 x(Class)S 20 x(HNName)S 20 x(and)S 20 x
+(HNBool)S 414 Y 270 X F6(The)S 15 x(classes)S 15 x(HNName)S 15 x
+(and)S 15 x(HNBool)S 15 x(are)S 15 x(used)S 15 x(to)S 15 x
+(represent)S 15 x(the)S 15 x(two)S 15 x(PostScript)S 15 x
+(datatypes)S 15 x('name')S 15 x(and)S 15 x('bool'.)S 22 x(They)S 
+15 x(are)S 50 y 237 X(needed)S 17 x(to)S 17 x(assign)S 17 x(values)S
+17 x(to)S 17 x(HyperNeWS)S 17 x(variables.)S 28 x(The)S 17 x
+(HNName)S 17 x(class)S 17 x(is)S 17 x(necessary)S 17 x(to)S 17 x
+(distinguish)S 18 x(between)S 17 x(the)S 17 x(two)S 50 y 237 X
+(HyperNeWS)S 18 x(datatypes)S 17 x('name')S 17 x(and)S 18 x
+('string'.)S 30 x(The)S 18 x(HNBool)S 18 x(class)S 18 x(was)S 18 x
+(developed)S 17 x(to)S 18 x(represent)S 17 x(the)S 18 x('bool')S 
+18 x(HyperNeWS)S 50 y 237 X(datatype,)S 15 x(because)S 15 x(the)S 
+14 x(NIH)S 15 x(class)S 15 x(library)S 14 x(\(version)S 15 x(3.0\))S
+15 x(does)S 15 x(not)S 14 x(support)S 15 x(booleans,)S 14 x
+(neither)S 14 x(does)S 15 x(C)S 14 x(or)S 14 x(C++.)S 58 y 270 X
+(The)S 16 x(two)S 16 x(CPPI)S 16 x(classes)S 15 x(are)S 16 x
+(derived)S 16 x(from)S 16 x(the)S 16 x(HNObject)S 16 x(class)S 15 x
+(\(see)S 16 x(class)S 16 x(hierachy\).)S 767 Y 237 X F5(1.5)S 25 x
+(CPPI)S 18 x(Class)S 18 x(HNObject,)S 19 x(HNGraphObject)S 18 x
+(and)S 18 x(HNCardObject)S 846 Y 270 X F6(These)S 14 x(classes)S 
+14 x(are)S 14 x(abstract)S 14 x(classes.)S 19 x(The)S 14 x
+(HNObject)S 15 x(is)S 14 x(the)S 14 x(base)S 14 x(class)S 14 x(of)S
+14 x(the)S 15 x(CPPI)S 14 x(class)S 14 x(library)S 14 x(and)S 14 x
+(holds)S 14 x(the)S 14 x('hn\210any')S 50 y 237 X(C)S 15 x(union,)S
+15 x(which)S 15 x(is)S 15 x(necessary)S 15 x(for)S 15 x(the)S 15 x
+(HyperNeWS)S 15 x(C)S 15 x(interface.)S 22 x(The)S 15 x(HNObject)S
+15 x(class)S 15 x(is)S 15 x(the)S 15 x(connecting)S 15 x(link)S 15 x
+(to)S 15 x(the)S 15 x(NIH)S 50 y 237 X(class)S 16 x(library,)S 18 x
+(because)S 17 x(it)S 16 x(is)S 17 x(derived)S 17 x(from)S 16 x(the)S
+16 x(NIH)S 17 x(base)S 16 x(class)S 17 x('Object'.)S 58 y 270 X
+(The)S 16 x(class)S 16 x(HNObject)S 16 x(supports)S 16 x(some,)S 
+17 x(but)S 16 x(not)S 16 x(all)S 16 x(methods)S 16 x(of)S 16 x(the)S
+16 x(NIH)S 16 x(base)S 16 x(class.)S 25 x(For)S 16 x(example)S 16 x
+(the)S 16 x('deepenShallow-)S 50 y 237 X(Copy\(\)')S 14 x(function)S
+14 x(\(see)S 14 x([1]\))S 14 x(is)S 14 x(just)S 14 x(a)S 14 x
+(dummy.)S 19 x(Also)S 14 x(the)S 14 x('printOn\(\)')S 14 x
+(function)S 14 x(\(see)S 14 x(also)S 14 x([1]\))S 14 x(does)S 14 x
+(only)S 14 x(write)S 13 x(the)S 14 x(name)S 14 x(and)S 49 y 237 X
+(not)S 17 x(the)S 17 x(content)S 17 x(of)S 17 x(an)S 17 x(CPPI)S 
+17 x(object)S 17 x(onto)S 17 x(to)S 17 x(an)S 18 x(output)S 17 x
+(stream.)S 59 y 270 X(The)S 14 x(class)S 14 x(hierachy)S 14 x(of)S
+13 x(the)S 14 x(CPPI)S 14 x(classes)S 14 x(beneath)S 14 x(the)S 14 x
+(HNGraphObject)S 14 x(is)S 14 x(the)S 14 x(same)S 14 x(as)S 13 x
+(the)S 14 x(HyperNeWS)S 14 x(class)S 14 x(hierachy.)S 1307 Y 237 X 
+F5(1.6)S 25 x(C++)S 20 x(and)S 20 x(HyperNeWS)S 20 x(\252Data)S 20 x
+(T)S -4 x(ypes\272)S 1386 Y 270 X F6(The)S 15 x(following)S 16 x
+(table)S 15 x(shows)S 15 x(the)S 15 x(used)S 15 x(C++)S 15 x
+(classes)S 16 x(and)S 16 x(the)S 16 x(HyperNeWS)S 15 x(classes)S 
+16 x(and)S 16 x(datatypes:)S
+XP /F49 /CM-Courier 41.511 13 DNF RP
+673 1498 XY F49(C++)S 24 x(class)S 997 X(\212)S 49 x(HyperNeWS)S 
+50 y 474 X(---------------------------------------------)S 49 y 
+474 X(Int)S 25 x(\(NIH\))S 997 X(\212)S 49 x(int)S 25 x
+(\(datatype\))S 50 y 474 X(Float)S 25 x(\(NIH\))S 997 X(\212)S 49 x
+(real)S 25 x(\(datatype\))S 50 y 474 X(HNBool)S 25 x(\(CPPI\))S 
+997 X(\212)S 49 x(bool)S 25 x(\(datatype\))S 50 y 474 X(String)S 
+25 x(\(NIH\))S 997 X(\212)S 49 x(string)S 25 x(\(datatype\))S 50 y 
+474 X(HNName)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(name)S 25 x
+(\(datatype\))S 50 y 474 X(Dictionary)S 25 x(\(NIH\))S 997 X(\212)S
+49 x(---)S 49 y 474 X(OrderedCltn)S 24 x(\(NIH\))S 997 X(\212)S 49 x
+(array)S 25 x(\(datatype\))S 50 y 474 X(Object)S 25 x(\(NIH\))S 
+997 X(\212)S 49 x(---)S 50 y 474 X(HNObject)S 25 x(\(CPPI\))S 997 X
+(\212)S 49 x(---)S 50 y 474 X(HNInterface)S 24 x(\(CPPI\))S 75 x
+(\212)S 49 x(---)S 50 y 474 X(HNHandler)S 25 x(\(CPPI\))S 997 X
+(\212)S 49 x(---)S 49 y 474 X(HNGraphObject)S 25 x(\(CPPI\))S 25 x
+(\212)S 49 x(Root-)S 25 x(and)S 24 x(GraphObject)S 50 y 474 X
+(HNBackground)S 25 x(\(CPPI\))S 50 x(\212)S 49 x(Background)S 50 y 
+474 X(HNCard)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(Card)S 50 y 474 X
+(HNStack)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(Stack)S 50 y 474 X
+(HNCardObject)S 25 x(\(CPPI\))S 50 x(\212)S 49 x(CardObject)S 49 y 
+474 X(HNButton)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(Button)S 50 y 
+474 X(HNCanvas)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(Canvas)S 50 y 
+474 X(HNColorSelect)S 25 x(\(CPPI\))S 25 x(\212)S 49 x(ColorSelect)S
+50 y 474 X(HNEditText)S 25 x(\(CPPI\))S 997 X(\212)S 49 x(EditText)S
+50 y 474 X(HNHyperText)S 24 x(\(CPPI\))S 75 x(\212)S 49 x
+(HyperText)S 50 y 474 X(HNPullDown)S 25 x(\(CPPI\))S 997 X(\212)S 
+49 x(PullDown)S 49 y 474 X(HNSlider)S 25 x(\(CPPI\))S 997 X(\212)S
+49 x(Slider)S 2810 Y 270 X F6(NIH)S
+XP /F22 /cmsy10 300 41.5 41.5 128 [-1 -40 45 32] PXLNF RP
+XP /F22 32 42 3 3 40 17 14 40 0
+<0200000000 0400000000 0400000000 0800000000 1000000000 2000000000
+ FFFFFFFFF0 FFFFFFFFF0 2000000000 1000000000 0800000000 0400000000
+ 0400000000 0200000000>
+PXLC RP
+362 2810 XY F22( )S
+XP /F22 33 42 2 3 39 17 14 40 0
+<0000000400 0000000200 0000000200 0000000100 0000000080 0000000040
+ FFFFFFFFF8 FFFFFFFFF8 0000000040 0000000080 0000000100 0000000200
+ 0000000200 0000000400>
+PXLC RP
+403 2810 XY F22(!)S 18 x F6(a)S 18 x(class)S 18 x(of)S 18 x(the)S 
+18 x(NIH)S 18 x(Class)S 18 x(Library)S 58 y 270 X(CPPI)S 18 x F22
+( !)S 16 x F6(a)S 18 x(class)S 18 x(of)S 17 x(the)S 18 x(C++)S 18 x
+(Interface)S 18 x(Library)S 3306 Y 1234 X F48(2)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 401 Y 616 X 
+F47(2)S 49 x(CPPI)S 29 x(Message)S 30 x(I/O)S 30 x(and)S 29 x
+(Handlers)S 539 Y 237 X F5(2.1)S 25 x(Messages)S 616 Y 270 X F6
+(Messages)S 13 x(can)S 13 x(be)S 13 x(sent/received)S 13 x(by)S 13 x
+(the)S 13 x(HNInterface)S 13 x(object.)S 18 x(A)S 13 x(message)S 
+13 x(on)S 13 x(the)S 13 x(CPPI)S 13 x(side)S 13 x(is)S 13 x(an)S 
+13 x(OrderedCltn)S 13 x(with)S 13 x(three)S 49 y 237 X(elements.)S
+18 x(The)S 12 x(\014rst)S 13 x(is)S 13 x(a)S 13 x(HNGraphObject,)S
+13 x(the)S 12 x(second)S 13 x(a)S 12 x(HNName.)S 18 x(The)S 13 x
+(last)S 12 x(one)S 13 x(is)S 13 x(an)S 12 x(OrderedCltn.)S 18 x
+(The)S 13 x(HNGraphObject)S 50 y 237 X(represents)S 17 x(the)S 17 x
+(HyperNeWS)S 17 x(object)S 17 x(from)S 17 x(where)S 17 x(the)S 17 x
+(message)S 17 x(comes)S 17 x(or)S 17 x(to)S 17 x(where)S 17 x(it)S
+17 x(goes.)S 27 x(The)S 16 x(HNName)S 16 x(object)S 17 x(is)S 17 x
+(the)S 50 y 237 X(name)S 12 x(of)S 12 x(messages)S 12 x(like)S 13 x
+(\201W)S -3 x(ordAction\201)S 12 x(or)S 12 x(\201OnLeft\201.)S 18 x
+(The)S 12 x(ar)S -1 x(guments)S 12 x(of)S 12 x(the)S 12 x(message)S
+12 x(are)S 12 x(the)S 12 x(elements)S 12 x(of)S 12 x(the)S 12 x
+(OrderedCltn.)S 903 Y 237 X F5(2.2)S 25 x(Handlers)S 980 Y 270 X F6
+(A)S 16 x(CPPI)S 16 x(handler)S 16 x(is)S 15 x(a)S 15 x(C++)S 15 x
+(function.)S 24 x(The)S 16 x(prototype)S 16 x(of)S 16 x(such)S 15 x
+(an)S 16 x(handler)S 15 x(looks)S 16 x(like)S 15 x(this:)S 62 y 
+299 X F49(int)S 25 x(func\(const)S 25 x(HNGraphObject&,)S 50 y 523 X
+(const)S 25 x(HNName&,)S 50 y 523 X(const)S 25 x(OrderedCltn&\);)S
+66 y 270 X F6(When)S 16 x(the)S 15 x(handler)S 15 x(is)S 16 x
+(called)S 16 x(he)S 15 x(gets)S 16 x(the)S 15 x(message,)S 16 x(it)S
+15 x(is)S 16 x(associated)S 16 x(with)S 15 x(as)S 15 x(parameters.)S
+59 y 270 X(An)S 14 x(instance)S 14 x(of)S 14 x(CPPI)S 14 x(class)S
+14 x(HNHandler)S 14 x(holds)S 14 x(the)S 14 x(address)S 14 x(of)S 
+15 x(such)S 14 x(an)S 14 x(C++)S 14 x(function.)S 19 x(This)S 14 x
+(function)S 14 x(can)S 14 x(then)S 14 x(be)S 14 x(called)S 49 y 
+237 X(by)S 18 x(using)S 18 x(a)S 18 x(method)S 18 x(of)S 19 x(the)S
+18 x(HNHandler)S 18 x(class.)S 1454 Y 237 X F5(2.3)S 25 x
+(Automatic)S 19 x(Invocation)S 20 x(of)S 20 x(Handlers)S 1531 Y 
+270 X F6(The)S 12 x('HandlerDict')S 12 x(is)S 12 x(an)S 12 x
+(instance)S 12 x(of)S 12 x(the)S 12 x(NIH)S 12 x(Dictionary)S 12 x
+(class)S 12 x(and)S 13 x(is)S 13 x(a)S 12 x(public)S 13 x(member)S
+12 x(variable)S 12 x(inside)S 12 x(the)S 13 x(HNInterface)S 50 y 
+237 X(object.)S 24 x(The)S 16 x(Dictionary)S 16 x(class)S 16 x
+(allows)S 16 x(to)S 16 x(store)S 16 x(object)S 16 x(pairs)S 15 x
+(in)S 16 x(a)S 16 x(list.)S 24 x(The)S 16 x(\014rst)S 16 x(object)S
+16 x(of)S 16 x(a)S 16 x(list)S 16 x(entry)S 16 x(is)S 16 x(the)S 
+16 x(keyobject)S 15 x(or)S 50 y 237 X(\201de\014nition\201)S 15 x
+(of)S 15 x(the)S 15 x(second,)S 14 x(the)S 15 x(valueobject.)S 21 x
+(The)S 14 x(method)S 14 x('atKey')S 15 x(of)S 15 x(the)S 14 x
+(Dictionary)S 14 x(class)S 14 x(and)S 15 x(a)S 15 x(keyobject)S 15 x
+(as)S 15 x(parameter)S 50 y 237 X(returns)S 18 x(the)S 18 x
+(valueobject.)S 29 x(See)S 18 x([1])S 17 x(for)S 17 x(more)S 17 x
+(information.)S 58 y 270 X(The)S 10 x(keyobjects)S 11 x(of)S 10 x
+(the)S 10 x(HandlerDict)S 10 x(are)S 10 x(message)S 10 x
+(prototypes.)S 17 x(A)S 10 x(message)S 10 x(prototype)S 10 x(is)S 
+10 x(an)S 10 x(OrderedCltn)S 10 x(with)S 10 x(two)S 10 x(elements.)S
+50 y 237 X(The)S 12 x(\014rst)S 13 x(element)S 13 x(is)S 13 x(an)S
+13 x(instance)S 12 x(of)S 13 x(a)S 13 x(CPPI)S 13 x(class)S 13 x
+(that)S 13 x(represents)S 12 x(the)S 13 x(HyperNeWS)S 13 x(object)S
+12 x(from)S 13 x(where)S 13 x(the)S 13 x(message)S 13 x(should)S 
+50 y 237 X(be)S 18 x(send)S 18 x(and)S 19 x(the)S 18 x(second)S 18 x
+(element)S 18 x(is)S 18 x(the)S 18 x(name)S 18 x(of)S 19 x(the)S 
+18 x(message)S 18 x(\(for)S 18 x(example)S 18 x(\252W)S -3 x
+(ordAction)S
+(\272\).)S 31 x(T)S -3 x(o)S 18 x(add)S 18 x(these)S 18 x(elements)S
+49 y 237 X(into)S 17 x(an)S 17 x(OrderedCltn)S 17 x(you)S 17 x
+(should)S 17 x(use)S 17 x(the)S 17 x(following)S 17 x(preprocessor)S
+17 x(macros)S 17 x(because)S 17 x(they)S 17 x(make)S 17 x(sure)S 
+17 x(that)S 17 x(your)S 17 x(instances)S 50 y 237 X(will)S 19 x
+(not)S 19 x(be)S 19 x(destructed:)S 63 y 299 X F49(OrderedCltn)S 
+25 x(MyProto\(2\);)S 49 y 299 X(MyProto.add\(FROM\(MyStack\)\);)S 
+50 y 299 X(MyProto.add\(WHEN\(\201WordAction\201\)\);)S 67 y 270 X 
+F6(The)S 13 x(\014rst)S 13 x(macro)S 13 x(WHEN\(\))S 13 x(creates)S
+13 x(a)S 14 x(new)S 13 x(instances)S 13 x(of)S 13 x(your)S 14 x
+(object)S 13 x(and)S 14 x(the)S 14 x(second)S 13 x(one)S 13 x
+(FROM\(\))S 13 x(creates)S 13 x(an)S 13 x(instances)S 13 x(of)S 49 y 
+237 X(the)S 16 x(CPPI)S 16 x(class)S 17 x(HNName)S 16 x(which)S 16 x
+(can)S 16 x(then)S 16 x(be)S 16 x(added)S 17 x(to)S 17 x(the)S 17 x
+(OrderedCltn.)S 59 y 270 X(If)S 16 x(you)S 16 x(want)S 16 x(to)S 
+16 x(omit)S 16 x(the)S 16 x(sender)S 17 x(object)S 16 x(or)S 16 x
+(the)S 16 x(message)S 17 x(name)S 16 x(you)S 16 x(can)S 16 x
+(write:)S 62 y 299 X F49(MyProto.add\(FROM\(ANYWHERE\)\);)S 66 y 
+270 X F6(and/or)S 62 y 299 X F49(MyProto.add\(WHEN\(ANYTIME\)\);)S
+67 y 270 X F6(The)S 15 x(ANYWHERE)S 15 x(and)S 15 x(the)S 15 x
+(ANYTIME)S 15 x(are)S 15 x(also)S 15 x(preprocessor)S 16 x(macros)S
+15 x(and)S 16 x(behave)S 15 x(like)S 15 x(patterns.)S 2640 Y 270 X
+(The)S 16 x(valueobjects)S 17 x(of)S 16 x(the)S 16 x(HandlerDict)S
+17 x(are)S 17 x(instances)S 16 x(of)S 17 x(the)S 17 x(class)S 16 x
+(HNHandler.)S 58 y 270 X(Now)S 15 x(to)S 15 x(register)S 15 x(a)S 
+14 x(message)S 15 x(prototype)S 15 x(with)S 14 x(a)S 15 x(handler)S
+15 x(you)S 15 x(have)S 15 x(to)S 15 x(add)S 15 x(an)S 15 x
+(association)S 15 x(to)S 14 x(the)S 15 x(HandlerDict.)S 22 x(Again)S
+15 x(this)S 50 y 237 X(can)S 19 x(be)S 19 x(done)S 19 x(with)S 19 x
+(a)S 19 x(macro:)S 62 y 299 X F49
+(MyInterface.REGISTER\(MyProto,MyHandler\);)S 66 y 270 X F6(This)S
+16 x(macro)S 15 x(also)S 16 x(includes)S 16 x(the)S 16 x(creating)S
+15 x(of)S 16 x(a)S 16 x(HNHandler)S 16 x(object)S 16 x(so)S 16 x
+(the)S 16 x(second)S 16 x(parameter)S 16 x(only)S 16 x(has)S 16 x
+(to)S 16 x(be)S 16 x(the)S 16 x(name)S 15 x(of)S 50 y 237 X(the)S 
+19 x(C++)S 20 x(function.)S 3034 Y 270 X(The)S 12 x(HNInterface)S 
+12 x(class)S 12 x(now)S 12 x(has)S 12 x(a)S 13 x(method,)S 13 x
+(called)S 12 x('Listen'.)S 18 x(This)S 12 x(method)S 12 x
+(\201listens)S
+(\201)S 13 x(to)S 12 x(the)S 12 x(message)S 13 x(input)S 12 x
+(queue.)S 18 x(It)S 13 x(takes)S 50 y 237 X(a)S 17 x(message)S 17 x
+(out)S 16 x(of)S 17 x(the)S 17 x(queue)S 16 x(and)S 16 x(searches)S
+16 x(inside)S 17 x(the)S 16 x('HandlerDict')S 17 x(for)S 16 x(a)S 
+16 x(keyobject)S 17 x(\(message)S 16 x(prototype\))S 16 x(that)S 
+16 x(matches)S 3306 Y 1234 X F48(3)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 237 X 
+F6(the)S 18 x(message.)S 33 x(If)S 19 x(a)S 19 x(key)S 18 x(was)S 
+18 x(found,)S 20 x(it)S 18 x(invokes)S 18 x(the)S 18 x(method)S 18 x
+('Run')S 19 x(of)S 19 x(the)S 19 x(HNHandler)S 18 x(object)S 19 x
+(that)S 19 x(has)S 18 x(been)S 18 x(registered)S 49 y 237 X(with)S
+19 x(the)S 20 x(keyobject.)S 58 y 270 X(Every)S 11 x(handler)S 11 x
+(must)S 11 x(return)S 11 x(an)S 11 x(integer)S 11 x(value.)S 18 x
+(If)S 11 x(the)S 11 x(value)S 11 x(CONT)S 11 x(is)S 11 x(returned)S
+11 x(the)S 11 x(HNInterface)S 11 x(object)S 11 x(continues)S 11 x
+(searching)S 50 y 237 X(for)S 10 x(a)S 10 x(keyobjects)S 11 x(that)S
+10 x(matches)S 10 x(the)S 10 x(message.)S 17 x(But)S 10 x(will)S 
+10 x(then)S 10 x(use)S 10 x(patterns)S 10 x(for)S 10 x(the)S 10 x
+(search.)S 17 x(So)S 10 x(it)S 10 x(is)S 10 x(possible)S 10 x(that)S
+10 x(every)S 10 x(incoming)S 50 y 237 X(message)S 12 x(leads)S 12 x
+(to)S 12 x(the)S 12 x(invocation)S 12 x(of)S 12 x(at)S 12 x(least)S
+12 x(four)S 12 x(dif)S -1 x(ferent)S 14 x(handlers)S 12 x
+(\(remember:)S 18 x(the)S 13 x(message)S 13 x(prototype)S 12 x(has)S
+13 x(two)S 12 x(elements,)S 50 y 237 X(each)S 14 x(can)S 14 x(be)S
+13 x(matched)S 14 x(by)S 14 x(an)S 13 x(object)S 13 x(or)S 13 x(a)S
+13 x(pattern!\).)S 18 x(If)S 13 x(the)S 13 x(the)S 14 x(return)S 
+13 x(value)S 14 x(is)S 14 x(ST)S -1 x(OP,)S 13 x(the)S 14 x
+(HNInterface)S 14 x(stops)S 13 x(searching)S 13 x(and)S 50 y 237 X
+(takes)S 15 x(the)S 14 x(next)S 14 x(message)S 14 x(out)S 15 x(of)S
+14 x(the)S 14 x(queue.)S 21 x(The)S 15 x(last)S 15 x(return)S 15 x
+(value,)S 15 x(that)S 14 x(can)S 15 x(be)S 14 x(returned)S 14 x(is)S
+14 x(QUIT.)S 14 x(When)S 14 x(this)S 15 x(happens)S 14 x(the)S 50 y 
+237 X(HNInterface)S 17 x(stops)S 16 x(searching)S 17 x(and)S 16 x
+(reading)S 16 x(and)S 16 x(returns)S 17 x(to)S 16 x(the)S 16 x
+(main)S 17 x(program.)S 3306 Y 1234 X F48(4)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 418 Y 758 X 
+F47(3)S 49 x(An)S 31 x(Example)S 31 x(Application)S 523 Y 299 X F49
+(#include)S 24 x(\201HN++.h\201)S 66 y 270 X F6(The)S 15 x('HN++')S
+15 x(header)S 15 x(includes)S 15 x(all)S 15 x(the)S 15 x(other)S 
+15 x(header\014les)S 15 x(necessary)S 15 x(for)S 15 x(the)S 15 x
+(CPPI)S 15 x(and)S 15 x(NIH)S 15 x(classes.)S 62 y 299 X F49
+(HNInterface)S 25 x(I\(\201test\201\);)S 67 y 270 X F6(Start)S 15 x
+(the)S 15 x(connection)S 16 x(with)S 16 x(HyperNeWS)S 15 x(writing)S
+16 x(the)S 16 x(name)S 15 x(of)S 15 x(the)S 15 x(client.)S 23 x
+(The)S 16 x(variable)S 16 x('I')S 15 x(is)S 16 x(de\014ned)S 15 x
+(in)S 16 x(the)S 16 x(global)S 15 x(\014le)S 50 y 237 X(scope,)S 
+17 x(so)S 17 x(that)S 17 x(other)S 17 x(functions)S 17 x(can)S 16 x
+(access)S 17 x(the)S 16 x(methods)S 17 x(of)S 17 x(this)S 16 x
+(object.)S 62 y 299 X F49(HNStack)S 25 x(sys\(\201system\201\);)S 
+66 y 270 X F6(The)S 15 x('sys')S 16 x(object)S 16 x(stands)S 15 x
+(for)S 16 x(the)S 16 x(HyperNeWS)S 16 x(system)S 16 x(stack,)S 16 x
+(which)S 16 x(is)S 15 x(always)S 15 x(present.)S 63 y 299 X F49
+(HNButton)S 24 x(quit\(sys,\201Quit\201\);)S 66 y 270 X F6(Because)S
+14 x(the)S 14 x(system)S 14 x(stack)S 14 x(does)S 14 x(not)S 15 x
+(have)S 14 x(a)S 15 x(button)S 14 x(that)S 14 x(is)S 14 x(called)S
+14 x(\201Quit\201,)S 14 x(a)S 14 x(button)S 14 x(with)S 14 x(this)S
+14 x(name)S 14 x(will)S 14 x(be)S 14 x(created.)S 19 x(The)S 50 y 
+237 X(\014rst)S 14 x(parameter)S 15 x(of)S 15 x(the)S 15 x
+(constructor)S 15 x(is)S 15 x(the)S 15 x(name)S 15 x(of)S 15 x(the)S
+14 x(stack)S 15 x(where)S 15 x(it)S 15 x(is)S 15 x(located)S 15 x
+(\(or)S 15 x(will)S 15 x(be)S 15 x(placed\).)S 22 x(The)S 15 x
+('sys')S 14 x(object)S 15 x(in)S 50 y 237 X(fact)S 15 x(is)S 14 x
+(an)S 15 x(instance)S 15 x(of)S 15 x(the)S 14 x(class)S 15 x
+(HNStack)S 15 x(and)S 14 x(not)S 15 x(a)S 14 x(string)S 14 x
+(\(const)S 15 x(char*\).)S 21 x(Therefore)S 14 x(the)S 15 x(class)S
+15 x(HNGraphObject)S 15 x(provides)S 49 y 237 X(a)S 18 x(cast)S 17 x
+(operator,)S 19 x(which)S 18 x(all)S 18 x(his)S 18 x('children')S 
+17 x(can)S 18 x(access.)S 63 y 299 X F49(HNStack)S 25 x
+(news\(\201GMDEcho)S
+(\201\);)S 66 y 270 X F6(The)S 16 x(stack)S 16 x(\201GMDEcho\201)S
+16 x(is)S 16 x(created)S 16 x(by)S 16 x(duplicating)S 16 x(and)S 
+15 x(renaming)S 16 x(the)S 16 x('blank')S 15 x(stack.)S 62 y 299 X 
+F49(HNCard)S 25 x(card\(news,\201FirstCard\201\);)S 50 y 299 X
+(HNBackground)S 25 x(back\(news,\201FirstBackground\201\);)S 67 y 
+270 X F6(The)S 15 x('blank')S 15 x(stack)S 15 x(has)S 15 x(one)S 
+15 x(card)S 15 x(and)S 15 x(one)S 15 x(background.)S 22 x(So)S 15 x
+(the)S 15 x(\201FirstCard\201)S 15 x(and)S 15 x
+(\201FirstBackground)S
+(\201)S 15 x(objects)S 15 x(will)S 15 x(not)S 15 x(be)S 49 y 237 X
+(created,)S 20 x(because)S 19 x(these)S 18 x(are)S 18 x(their)S 19 x
+(names.)S 63 y 299 X F49(HNEditText)S 25 x
+(text\(news,\201text\201\);)S 50 y 299 X(HNButton)S 24 x
+(pic\(news,)S
+(\201pic\201\);)S 49 y 299 X(HNPullDown)S 25 x
+(popup\(news,\201PopUp)S
+(\201\);)S 67 y 270 X F6(These)S 17 x(three)S 16 x(objects)S 16 x
+(will)S 16 x(also)S 17 x(be)S 16 x(automatically)S 17 x(generated)S
+17 x(by)S 17 x(the)S 17 x(CPPI.)S 58 y 270 X(The)S 18 x(following)S
+18 x(part)S 18 x(shows)S 18 x(some)S 18 x(handlers.)S 62 y 299 X F49
+(int)S 25 x(Verbose\(const)S 25 x(HNGraphObject&)S 25 x(from,)S 50 y 
+299 X(const)S 25 x(HNName&)S 25 x(when,)S 50 y 299 X(const)S 25 x
+(OrderedCltn&)S 24 x(with\))S 50 y 299 X(\211)S 49 y 50 x(cout)S 
+25 x(\204\204)S 25 x(\201STATUS:\201)S 25 x(\204\204)S 25 x
+(hn\210ok\(\))S 25 x(\204\204)S 25 x(endl;)S 50 y 374 X(cout)S 25 x
+(\204\204)S 25 x(from)S 25 x(\204\204)S 24 x(endl)S 25 x(\204\204)S
+25 x(when)S 25 x(\204\204)S 25 x(endl)S 25 x(\204\204)S 25 x(with)S
+25 x(\204\204)S 25 x(endl;)S 50 y 374 X(return)S 25 x(CONT;)S 50 y 
+299 X(\213)S 66 y -54 x F6(This)S 14 x(is)S 14 x(a)S 14 x(C++)S 14 x
+(function,)S 14 x(that)S 14 x(will)S 14 x(be)S 14 x(used)S 14 x(as)S
+14 x(a)S 14 x(CPPI)S 14 x(handler.)S 19 x(When)S 14 x(called,)S 14 x
+(it)S 14 x(prints)S 14 x(out)S 14 x(a)S 14 x(text)S 14 x(and)S 14 x
+(its)S 14 x(parameters.)S 63 y 299 X F49(int)S 25 x(QuitPRG\(const)S
+25 x(HNGraphObject&)S 25 x(from,)S 49 y 299 X(const)S 25 x(HNName&)S
+25 x(when,)S 50 y 299 X(const)S 25 x(OrderedCltn&)S 24 x(with\))S 
+50 y 299 X(\211)S 50 y 50 x(return)S 25 x(QUIT;)S 50 y 299 X(\213)S
+66 y -54 x F6(This)S 15 x(handler)S 15 x(just)S 15 x(returns)S 15 x
+(the)S 14 x(QUIT)S 14 x(value)S 15 x(to)S 15 x(quit)S 15 x(the)S 
+15 x('listen')S 14 x(function)S 15 x(of)S 15 x(the)S 14 x
+(HNInterface)S 15 x(object)S 15 x('I'.)S 62 y 299 X F49(int)S 25 x
+(WordAction\(const)S 25 x(HNGraphObject&)S 25 x(from,)S 50 y 299 X
+(const)S 25 x(HNName&)S 25 x(when,)S 50 y 299 X(const)S 25 x
+(OrderedCltn&)S 24 x(with\))S 50 y 299 X(\211)S 50 y 50 x
+(OrderedCltn)S 25 x(menu\(3\);)S 49 y 374 X(String)S 25 x
+(tmp=\201search)S 25 x(for:)S 25 x(\201;)S 50 y 374 X
+(tmp&=*\(\(String*\)with[0]\);)S 50 y 374 X(menu.add\(tmp\);)S 3306 Y 
+1234 X F48(5)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 374 X 
+F49(menu.add\(*new)S 25 x(String\(\201-\201\)\);)S 49 y 374 X
+(menu.add\(*new)S 25 x(String\(\201just)S 24 x(do)S 25 x(it!\206n)S
+(\201\)\);)S 50 y 374 X(popup.Value\(menu\);)S 50 y 374 X
+(popup.Do\()S
+(\201)S 25 x(currentcursorlocation)S 25 x(Move)S 24 x(\201\);)S 50 y 
+374 X(I.SendMSG\(popup,\201OnMouse\201\);)S 50 y 374 X(return)S 25 x
+(STOP;)S 49 y 299 X(\213)S 67 y -54 x F6(This)S 13 x(handler)S 13 x
+(is)S 14 x(a)S 13 x(bit)S 13 x(more)S 13 x(complex)S 14 x(than)S 
+13 x(the)S 13 x(other)S 13 x(ones.)S 18 x(T)S -3 x(o)S 14 x
+(understand)S 13 x(the)S 14 x(C++)S 13 x(statements)S 14 x(you)S 
+13 x(should)S 13 x(reference)S 13 x([1].)S 50 y 237 X(The)S 14 x
+(function)S 14 x(takes)S 14 x(the)S 14 x(\014rst)S 14 x(element)S 
+14 x(of)S 14 x(the)S 14 x(OrderedCltn)S 14 x('with')S 14 x(and)S 
+14 x(adds)S 14 x(it)S 14 x(with)S 14 x(two)S 14 x(other)S 14 x
+(strings)S 14 x(into)S 14 x(the)S 14 x(OrderedCltn)S 49 y 237 X
+('menu')S 16 x(\(Remember:)S 22 x(the)S 16 x(OrderedCltn)S 16 x
+('with')S 15 x(is)S 16 x(the)S 15 x(array)S 15 x(of)S 16 x(ar)S -1 x
+(guments)S 16 x(which)S 16 x(are)S 16 x(being)S 16 x(passed)S 16 x
+(from)S 16 x(the)S 16 x(HNInterface)S 50 y 237 X(object)S 15 x(to)S
+14 x(the)S 15 x(handler)S 15 x(at)S 15 x(the)S 15 x(time)S 15 x(it)S
+15 x(will)S 14 x(be)S 14 x(invoked!\).)S 22 x(Then)S 15 x(the)S 15 x
+(value)S 15 x(of)S 14 x(the)S 15 x(HNPullDown)S 15 x(menu)S 15 x
+('popup')S 14 x(is)S 15 x(set)S 15 x(and)S 15 x(a)S 50 y 237 X
+(postscript)S 13 x(sequence)S 13 x(will)S 13 x(be)S 13 x(executed.)S
+18 x(The)S 12 x(postscript)S 13 x(sequence)S 13 x(moves)S 13 x(the)S
+13 x('popup')S 13 x(object)S 13 x(to)S 12 x(the)S 13 x(current)S 
+13 x(mouse)S 13 x(position.)S 50 y 237 X(After)S 14 x(this)S 14 x
+(has)S 15 x(been)S 14 x(done,)S 14 x(the)S 14 x(message)S 14 x
+(\201OnMouse)S
+(\201)S 14 x(will)S 14 x(be)S 14 x(sent)S 14 x(to)S 14 x(the)S 15 x
+('popup')S 14 x(object)S 14 x(with)S 14 x(no)S 15 x(ar)S -1 x
+(guments.)S 20 x(The)S 15 x(handler)S 50 y 237 X(returns)S 19 x
+(the)S 19 x(ST)S -1 x(OP)S 19 x(value)S 18 x(\(see)S 18 x(above)S 
+19 x(3.3\).)S 58 y 270 X(The)S 15 x(goal)S 15 x(of)S 15 x(this)S 
+15 x(function)S 15 x(is)S 16 x(to)S 15 x(\201pop)S 15 x(up\201)S 
+15 x(a)S 15 x(menu)S 15 x(at)S 15 x(the)S 16 x(current)S 15 x
+(mouse)S 15 x(position)S 15 x(every)S 15 x(time)S 15 x(a)S 15 x('W)S
+-3 x(ordAction')S 15 x(message)S 50 y 237 X(arrives)S 19 x(at)S 20 x
+(the)S 19 x(client.)S 1216 Y 270 X(After)S 14 x(the)S 14 x(objects)S
+14 x(needed)S 14 x(for)S 14 x(this)S 14 x(aplication)S 14 x(are)S 
+14 x(initialized)S 14 x(and)S 14 x(the)S 14 x(handlers)S 14 x(are)S
+14 x(written,)S 14 x(we)S 14 x(come)S 14 x(to)S 14 x(the)S 14 x
+(main)S 14 x(part)S 14 x(of)S 49 y 237 X(the)S 14 x(program.)S 20 x
+(In)S 15 x(general)S 14 x(the)S 14 x(main)S 15 x(program)S 15 x(is)S
+14 x(used)S 15 x(to)S 14 x(setup)S 14 x(the)S 15 x(objects)S 15 x
+(and)S 14 x(then)S 15 x(to)S 15 x(call)S 14 x(the)S 14 x('listen')S
+14 x(method.)S 63 y 299 X F49(void)S 25 x(main\(int)S 25 x(argc,)S
+25 x(char**)S 25 x(argv\))S 49 y 299 X(\211)S 50 y 50 x
+(quit.Hide\(\);)S 50 y 374 X(quit.Move\(5,35\);)S 50 y 374 X
+(quit.Label\()S
+(\201QUIT\201\);)S 50 y 374 X(quit.Script\(\201/Action)S 25 x(\211)S
+25 x(NIL)S 24 x(/QuitPRG)S 25 x(/GMDEcho)S 25 x(FindStack)S 25 x
+(Send)S 25 x(\213)S 25 x(def\201\);)S 50 y 374 X
+(quit.Rounding\(0\);)S 49 y 374 X(quit.Size\(153,27\);)S 50 y 374 X
+(quit.Show\(\);)S 67 y 270 X F6(The)S 13 x(methods)S 13 x(called)S
+13 x(here)S 13 x(are)S 13 x(self-explanatory.)S 18 x(The)S 12 x
+(script)S 12 x(of)S 13 x(the)S 12 x(\201Quit\201)S 13 x(button)S 
+13 x(says:)S 18 x(When)S 13 x(the)S 12 x(button)S 13 x(will)S 13 x
+(be)S 13 x(clicked,)S 49 y 237 X(send)S 16 x(the)S 16 x(message)S 
+16 x('QuitPRG')S 16 x(with)S 16 x(no)S 16 x(ar)S -1 x(guments)S 16 x
+(to)S 16 x(the)S 16 x('GMDEcho')S 16 x(stack.)S 25 x(The)S 16 x
+(stack)S 16 x(in)S 16 x(fact)S 16 x(has)S 16 x(no)S 17 x(function)S
+16 x(that)S 16 x(is)S 50 y 237 X(called)S 17 x('QuitPRG')S 17 x
+(and)S 17 x(so)S 16 x(the)S 17 x(message)S 17 x(will)S 17 x(be)S 
+17 x(passed)S 17 x(to)S 17 x(the)S 17 x(client.)S 62 y 374 X F49
+(news.Connect\(\);)S 59 y 270 X F6(Therefore,)S 15 x(it)S 15 x(is)S
+15 x(necessary)S 15 x(to)S 15 x(tell)S 14 x(HyperNeWS,)S 15 x(that)S
+15 x(the)S 15 x('news')S 15 x(object)S 15 x(\(which)S 14 x(is)S 15 x
+(the)S 15 x(\201GMDEcho\201)S 15 x(stack\))S 14 x(is)S 15 x
+(connected)S 49 y 237 X(to)S 17 x(the)S 17 x(client.)S 26 x(If)S 
+16 x(this)S 17 x(is)S 17 x(not)S 16 x(done,)S 17 x(the)S 16 x
+(client)S 17 x(is)S 17 x(unable)S 17 x(to)S 16 x(receive)S 16 x
+(messages.)S 63 y 374 X F49(news.Move\(200,50\);)S 49 y 374 X
+(news.FillColor\(0.9,0.9,0.9,0.9\);)S 50 y 374 X
+(news.Size\(700,800\);)S 58 y 270 X F6(This)S 19 x(code)S 19 x
+(should)S 19 x(be)S 19 x(obvious!)S 63 y 374 X F49
+(pic.ToCard\(card\);)S 66 y 270 X F6('T)S -3 x(oCard')S 17 x
+(places)S 18 x(the)S 18 x(button)S 17 x('pic')S 17 x(on)S 17 x(the)S
+18 x(card)S 18 x('card'.)S 62 y 374 X F49(pic.Move\(25,650-256\);)S
+50 y 374 X(pic.Size\(256,256\);)S 50 y 374 X
+(pic.SetDrawing\(\201/home/dack/drawings/picture.draw)S
+(\201\);)S 66 y 270 X F6(If)S 15 x(a)S 15 x(button)S 15 x(should)S
+15 x(contain)S 15 x(a)S 14 x(HyperDraw)S 15 x(drawing,)S 15 x
+(HyperNeWS)S 15 x(needs)S 15 x(the)S 15 x(\014lename)S 14 x(of)S 
+15 x(the)S 15 x(drawing.)S 21 x(This)S 15 x(is)S 15 x(done)S 14 x
+(by)S 50 y 237 X(the)S 18 x(method)S 18 x('SetDrawing',)S 19 x(as)S
+18 x(you)S 18 x(can)S 18 x(see)S 17 x(here.)S 62 y 374 X F49
+(text.ToCard\(card\);)S 50 y 374 X(text.Move\(25,25\);)S 50 y 374 X
+(text.FontName\()S
+(\201times-roman\201\);)S 50 y 374 X(text.FontSize\(20\);)S 50 y 
+374 X(text.Adjust\(LEFT\);)S 50 y 374 X(text.Editable\(TRUE\);)S 
+49 y 374 X(text.Box\(TRUE\);)S 3306 Y 1234 X F48(6)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 374 X 
+F49(text.Transparent\(TRUE\);)S 49 y 374 X(text.Scroll\(TRUE\);)S 
+50 y 374 X(text.Size\(650,800-50-125-25-256\);)S 50 y 374 X
+(text.Value\()S
+(\201\201\);)S 50 y 374 X(for\(int)S 25 x(i=0;i\20410;i++\))S 50 y 
+449 X(text.WriteLn\(\201Bla)S 25 x(blu)S 25 x(Bla)S 25 x(Bla)S 25 x
+(...)S 25 x(\201\);)S 66 y 270 X F6(Most)S 14 x(methods)S 14 x(of)S
+14 x(the)S 14 x(classes)S 14 x(for)S 14 x(the)S 14 x(graphical)S 
+14 x(objects)S 14 x(behave)S 14 x(quite)S 15 x(the)S 14 x(same)S 
+15 x(as)S 15 x(on)S 15 x(the)S 14 x(HyperNeWS)S 15 x(side.)S 21 x
+(For)S 15 x(more)S 50 y 237 X(information)S 16 x(about)S 16 x(the)S
+16 x(class)S 15 x(methods,)S 16 x(see)S 16 x(the)S 15 x('CPPI)S 16 x
+(Class)S 15 x(Library)S 15 x(Reference)S 15 x(Manual'.)S 62 y 374 X 
+F49(popup.Hide\(\);)S 50 y 374 X(popup.ToCard\(card\);)S 50 y 374 X
+(popup.ToFront\(\);)S 50 y 374 X(news.Show\(\);)S 66 y 270 X F6
+(Now)S 18 x(comes)S 18 x(the)S 18 x(most)S 18 x(interesting)S 18 x
+(part)S 18 x(of)S 18 x(the)S 18 x(program.)S 31 x(In)S 18 x(this)S
+18 x(part)S 18 x(everything)S 18 x(will)S 17 x(be)S 17 x(prepared)S
+17 x(for)S 18 x(the)S 18 x(automatic)S 50 y 237 X(handler)S 20 x
+(invocation.)S 62 y 374 X F49(OrderedCltn)S 25 x
+(protol\(2\),proto2\(2\),proto3\(2\);)S 66 y 270 X F6('proto1',)S 
+13 x('proto2')S 13 x(and)S 13 x('proto3')S 13 x(are)S 13 x(those)S
+13 x(OrderedCltns)S 14 x(that)S 13 x(represent)S 13 x(the)S 13 x
+(key)S 13 x(objects)S 13 x(of)S 13 x(the)S 13 x('HandlerDict')S 13 x
+(dictionary.)S 63 y 374 X F49(proto1.add\(FROM\(ANYWHERE\)\);)S 50 y 
+374 X(proto1.add\(WHEN\(\201QuitPRG\201\)\);)S 49 y 374 X
+(I.REGISTER\(protol,QuitPRG\);)S 50 y 374 X
+(proto2.add\(FROM\(ANYWHERE\)\);)S 50 y 374 X(proto2.add\(WHEN\()S
+(\201WordAction\201\)\);)S 50 y 374 X
+(I.REGISTER\(proto2,WordAction\);)S 50 y 374 X
+(proto3.add\(FROM\(ANYWHERE\)\);)S 49 y 374 X
+(proto3.add\(WHEN\(ANYTIME\)\);)S 50 y 374 X
+(I.REGISTER\(proto3,Verbose\);)S 67 y 270 X F6(The)S 13 x(words)S 
+13 x(that)S 13 x(are)S 13 x(written)S 13 x(in)S 13 x(capital)S 13 x
+(letters)S 14 x(are)S 14 x(the)S 14 x(preprocessor)S 13 x(macros,)S
+14 x(de\014ned)S 13 x(in)S 13 x(the)S 13 x(header)S 13 x(\014le)S 
+13 x(\201de\014nes.h\201.)S 19 x(They)S 49 y 237 X(do)S 16 x(most)S
+16 x(of)S 16 x(the)S 17 x(work)S 16 x(and)S 17 x(therefore)S 16 x
+(the)S 16 x(HNHandler)S 17 x(class)S 17 x(is)S 17 x(not)S 16 x
+(needed.)S 63 y 374 X F49(I.Listen\(\);)S 50 y 299 X(\213)S 3305 Y 
+1234 X F48(7)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 408 Y 401 X 
+F47(4)S 50 x(Reference)S 27 x(Manual)S 27 x(of)S 27 x(the)S 27 x
+(CPPI)S 27 x(Class)S 27 x(Library)S 499 Y 270 X F6(This)S 12 x
+(reference)S 12 x(manual)S 12 x(provides)S 11 x(a)S 12 x(synopsis)S
+11 x(of)S 12 x(each)S 11 x(CPPI)S 12 x(Library)S 12 x(class)S 11 x
+(and)S 12 x(a)S 12 x(description)S 11 x(of)S 12 x(each)S 11 x
+(class')S 11 x(public)S 12 x(member)S 50 y 237 X(variables)S 15 x
+(and)S 16 x(functions.)S 24 x(The)S 16 x(members)S 16 x(that)S 15 x
+(support)S 16 x(the)S 16 x(NIH)S 15 x(class)S 16 x(library)S 16 x
+(are)S 15 x(not)S 16 x(documented,)S 16 x(but)S 16 x(can)S 16 x(be)S
+16 x(referenced)S 50 y 237 X(in)S 18 x([1].)S 30 x(The)S 18 x
+(classes)S 18 x(appear)S 18 x(in)S 18 x(alpabetic)S 18 x(order.)S 
+30 x(If)S 18 x(a)S 18 x(member)S 18 x(function)S 18 x(has)S 18 x
+(an)S 18 x(equivalent)S 18 x(function)S 17 x(or)S 18 x(variable)S 
+18 x(on)S 17 x(the)S 50 y 237 X(HyperNeWS)S 17 x(side)S 17 x(it)S 
+17 x(will)S 17 x(be)S 17 x(listed)S 17 x(in)S 17 x(brackets)S 17 x
+(behind)S 17 x(the)S 16 x(function.)S 794 Y 237 X F5(4.1)S 25 x
+(Class)S 21 x(HNBackground)S
+XP /F75 /CM-Times-BoldItalic 45.662 12 DNF RP
+237 902 XY F75(Ancestor)S 20 x(Class\(es\):)S 62 y 270 X F6
+(HNGraphObject,)S 19 x(HNObject,)S 19 x(Object,)S 19 x(NIHCL)S 1072 Y 
+237 X F75(Descendant)S 19 x(Class\(es\):)S 62 y 270 X F6(HNCard,)S
+21 x(HNStack)S 1242 Y 237 X F75(Constructor\(s\):)S 67 y 299 X F49
+(HNBackground\(hn)S
+(\210any*)S 25 x(a=NULL\);)S 66 y 270 X F6(This)S 17 x(constructor)S
+17 x(is)S 17 x(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S
+18 x(use)S 17 x(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 
+18 x(who)S 17 x(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x
+(interface)S 50 y 237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x
+(classes.)S 62 y 299 X F49(HNBackground\(const)S 24 x(char*,)S 25 x
+(const)S 25 x(char*\);)S 66 y 270 X F6(This)S 16 x(is)S 16 x(the)S
+16 x(normal)S 15 x(constructor)S 15 x(for)S 15 x(a)S 15 x
+(HNBackground)S 15 x(object.)S 24 x(The)S 16 x(\014rst)S 16 x(ar)S
+-1 x(gument)S 15 x(must)S 16 x(be)S 15 x(the)S 16 x(name)S 16 x(of)S
+15 x(the)S 15 x(stack)S 15 x(and)S 50 y 237 X(the)S 18 x(second)S 
+19 x(one)S 18 x(the)S 18 x(name)S 18 x(of)S 18 x(the)S 18 x
+(object.)S 1711 Y 237 X F75(Destructor:)S 62 y 270 X F6(The)S 14 x
+(destructor)S 15 x(is)S 15 x(derived)S 15 x(from)S 15 x(the)S 15 x
+(HNObject)S 15 x(class.)S 21 x(The)S 14 x(object)S 14 x(will)S 15 x
+(only)S 14 x(be)S 15 x(destroyed)S 14 x(on)S 14 x(the)S 15 x(side)S
+14 x(of)S 15 x(the)S 15 x(CPPI,)S 15 x(not)S 50 y 237 X(on)S 19 x
+(the)S 20 x(HyperNeWS)S 19 x(side!)S 1931 Y 237 X F75
+(Operator\(s\):)S 67 y 299 X F49(void)S 25 x(operator=\(const)S 25 x
+(HNBackground&\);)S 49 y 299 X(bool)S 25 x(operator==\(const)S 25 x
+(HNBackground&\);)S 50 y 299 X(bool)S 25 x(operator!=\(const)S 25 x
+(HNBackground&\);)S 67 y 270 X F6(See)S 20 x([1].)S 2272 Y 237 X F75
+(Public)S 19 x(member)S 19 x(variable\(s\):)S 2380 Y 237 X(Public)S
+19 x(member)S 19 x(function\(s\):)S 66 y 299 X F49(void)S 25 x
+(Draw\(\);)S 25 x(//)S 25 x(\(method)S 25 x('Draw'\))S 66 y 270 X 
+F6(Draw)S 19 x(all)S 18 x(the)S 18 x(objects)S 18 x(of)S 18 x(the)S
+18 x(background.)S 63 y 299 X F49(bool)S 25 x(Showing\(\);)S 25 x
+(//)S 24 x(\(variable)S 25 x('Showing?'\))S 66 y 270 X F6(Is)S 18 x
+(TRUE,)S 17 x(when)S 18 x(the)S 18 x(background)S 17 x(is)S 18 x
+(the)S 18 x(current)S 17 x(one.)S 3306 Y 72 x F48(8)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.2)S 25 x(Class)S 21 x(HNBool)S 522 Y 237 X F75(Ancestor)S 20 x
+(Class\(es\):)S 62 y 270 X F6(HNObject,)S 21 x(Object,)S 20 x
+(NIHCL)S 692 Y 237 X F75(Descendant)S 19 x(Class\(es\):)S 800 Y 
+237 X(Constructor\(s\):)S 67 y 299 X F49(HNBool\(int)S 25 x
+(i=FALSE\);)S 66 y 270 X F6(This)S 16 x(is)S 16 x(the)S 15 x
+(standard)S 16 x(constructor.)S 24 x(The)S 16 x(default)S 16 x
+(value)S 16 x(of)S 16 x(the)S 15 x(boolean)S 15 x(is)S 16 x(set)S 
+15 x(to)S 15 x(F)S -3 x(ALSE.)S 1041 Y 237 X F75(Destructor:)S 62 y 
+270 X F6(The)S 17 x(destructor)S 18 x(is)S 17 x(derived)S 17 x
+(from)S 17 x(the)S 18 x(HNObject)S 18 x(class.)S 1211 Y 237 X F75
+(Operator\(s\):)S 67 y 299 X F49(void)S 25 x(operator=\(const)S 25 x
+(int\);)S 49 y 299 X(void)S 25 x(operator=\(const)S 25 x
+(HNBool&\);)S 50 y 299 X(bool)S 25 x(operator==\(const)S 25 x
+(int\);)S 50 y 299 X(bool)S 25 x(operator!=\(const)S 25 x(int\);)S
+50 y 299 X(bool)S 25 x(operator==\(const)S 25 x(HNBool&\);)S 50 y 
+299 X(bool)S 25 x(operator!=\(const)S 25 x(HNBool&\);)S 66 y 270 X 
+F6(See)S 20 x([1].)S 62 y 299 X F49(operator)S 24 x(int\(\);)S 50 y 
+299 X(operator)S 24 x(const)S 25 x(int\(\);)S 67 y 270 X F6(These)S
+18 x(cast)S 17 x(operators)S 17 x(are)S 17 x(used)S 17 x(when)S 17 x
+(an)S 18 x(integer)S 17 x(is)S 17 x(needed.)S 1879 Y 237 X F75
+(Public)S 19 x(member)S 19 x(variable\(s\):)S 1987 Y 237 X(Public)S
+19 x(member)S 19 x(function\(s\):)S 3306 Y 1234 X F48(9)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 411 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 403 Y 237 X 
+F5(4.3)S 25 x(Class)S 21 x(HNButton)S 506 Y 237 X F75(Ancestor)S 
+20 x(class\(es\):)S 62 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 670 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 773 Y 237 X
+(Constructor\(s\):)S 66 y 299 X F49(HNButton\(hn\210any*)S 25 x
+(a=NULL\);)S 67 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 17 x
+(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S 17 x
+(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 17 x
+(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 49 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 63 y 299 X 
+F49(HNButton\(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 
+66 y 270 X F6(This)S 17 x(is)S 17 x(the)S 16 x(normal)S 16 x
+(constructor)S 17 x(for)S 17 x(a)S 17 x(HNButton)S 16 x(object.)S 
+27 x(The)S 17 x(\014rst)S 17 x(ar)S -1 x(gument)S 17 x(must)S 17 x
+(be)S 17 x(the)S 17 x(name)S 16 x(of)S 17 x(the)S 17 x(stack)S 17 x
+(and)S 16 x(the)S 50 y 237 X(second)S 19 x(one)S 18 x(the)S 19 x
+(name)S 18 x(of)S 18 x(the)S 19 x(object.)S 1236 Y 237 X F75
+(Destructor:)S 63 y 270 X F6(The)S 17 x(destructor)S 17 x(is)S 17 x
+(derived)S 17 x(from)S 17 x(the)S 17 x(HNCardObject)S 18 x(class.)S
+1401 Y 237 X F75(Operator\(s\):)S 66 y 299 X F49(void)S 25 x
+(operator=\(const)S 25 x(HNButton&\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNButton&\);)S 50 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(HNButton&\);)S 66 y 270 X F6(See)S 20 x
+([1].)S 1736 Y 237 X F75(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 1838 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 67 y 299 X F49(void)S 25 x(BestSize\(\);)S 25 x
+(//)S 25 x(\(method)S 25 x('BestSize'\))S 66 y 270 X F6('BestSize')S
+16 x(changes)S 17 x(the)S 17 x(size)S 17 x(of)S 16 x(the)S 17 x
+(button)S 16 x(to)S 17 x(\014t)S 17 x(the)S 17 x(drawing)S 16 x(or)S
+16 x(the)S 16 x(path.)S 62 y 299 X F49(void)S 25 x
+(CheckBoxWidth\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ButtonWidth'\))S 50 y 299 X(int)S 25 x(CheckBoxWidth\(\);)S 67 y 
+270 X F6(Sets/Returns)S 19 x(the)S 19 x(size)S 19 x(of)S 19 x(a)S 
+19 x(checkbox.)S 62 y 299 X F49(void)S 25 x(Hilite\(\);)S 25 x(//)S
+25 x(\(method)S 25 x('DrawHilite'\))S 66 y 270 X F6(Draws)S 18 x
+(the)S 19 x(hilite)S 19 x(of)S 18 x(the)S 19 x(button.)S 63 y 299 X 
+F49(void)S 25 x(PushButton\(bool\);)S 25 x(//)S 25 x(\(method)S 25 x
+('DrawPushButton'\))S 66 y 270 X F6(Draws)S 15 x(the)S 15 x(shape)S
+15 x(of)S 15 x(the)S 15 x(button)S 16 x(corresponding)S 16 x(to)S 
+15 x(the)S 15 x(boolean)S 15 x(in)S 16 x(normal)S 16 x(or)S 16 x
+(inverted)S 15 x(style.)S 62 y 299 X F49(void)S 25 x
+(Rounding\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x('Round'\))S 
+50 y 299 X(int)S 25 x(Rounding\(\);)S 66 y 270 X F6(Sets/Returns)S
+18 x(the)S 18 x(rounding)S 18 x(of)S 19 x(a)S 18 x(pushbutton.)S 
+63 y 299 X F49(void)S 25 x(SetDrawing\(const)S 25 x(char*\);)S 66 y 
+270 X F6(Sets)S 16 x(the)S 15 x(drawing)S 16 x(of)S 15 x(a)S 15 x
+(button.)S 23 x(The)S 16 x(button)S 15 x(type)S 15 x(will)S 16 x
+(implicitly)S 16 x(change)S 16 x(to)S 16 x(DRA)S -3 x(WING.)S 62 y 
+299 X F49(void)S 25 x(Type\(int\);)S 25 x(//)S 24 x(\(variable)S 
+25 x('ButtonType'\))S 50 y 299 X(int)S 25 x(Type\(\);)S 67 y 270 X 
+F6(Sets/Returns)S 14 x(the)S 15 x(type)S 15 x(of)S 15 x(a)S 14 x
+(button.)S 20 x(Possible)S 15 x(values)S 14 x(are:)S 19 x(CHECK,)S
+15 x(DRA)S -3 x(WING,)S 15 x(PUSH)S 14 x(or)S 14 x(TRANSP)S -4 x
+(ARENT.)S 62 y 299 X F49(void)S 25 x(Value\(int\);)S 25 x(//)S 25 x
+(\(variable)S 24 x('Value'\))S 50 y 299 X(int)S 25 x(Value\(\);)S 
+66 y 270 X F6(Sets/Returns)S 19 x(the)S 19 x(value)S 18 x(of)S 18 x
+(the)S 18 x(button.)S 3306 Y 1225 X F48(10)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.4)S 25 x(Class)S 21 x(HNCanvas)S 522 Y 237 X F75(Ancestor)S 
+20 x(class\(es\):)S 62 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 692 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 800 Y 237 X
+(Constructor\(s\):)S 67 y 299 X F49(HNCanvas\(hn\210any*)S 25 x
+(a=NULL\);)S 66 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 17 x
+(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S 17 x
+(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 17 x
+(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 50 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X 
+F49(HNCanvas\(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 
+67 y 270 X F6(This)S 16 x(is)S 16 x(the)S 16 x(normal)S 17 x
+(constructor)S 17 x(for)S 16 x(a)S 16 x(HNCanvas)S 16 x(object.)S 
+25 x(The)S 16 x(\014rst)S 16 x(ar)S -1 x(gument)S 16 x(must)S 16 x
+(be)S 16 x(the)S 16 x(name)S 16 x(of)S 16 x(the)S 16 x(stack)S 16 x
+(and)S 16 x(the)S 49 y 237 X(second)S 19 x(one)S 18 x(the)S 19 x
+(name)S 18 x(of)S 18 x(the)S 19 x(object.)S 1269 Y 237 X F75
+(Destructor:)S 63 y 270 X F6(The)S 17 x(destructor)S 17 x(is)S 17 x
+(derived)S 17 x(from)S 17 x(the)S 17 x(HNCardObject)S 18 x(class.)S
+1439 Y 237 X F75(Operator\(s\):)S 67 y 299 X F49(void)S 25 x
+(operator=\(const)S 25 x(HNCanvas&\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNCanvas&\);)S 49 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(HNCanvas&\);)S 67 y 270 X F6(See)S 20 x
+([1].)S 1780 Y 237 X F75(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 1888 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 66 y 299 X F49(void)S 25 x(Cursor\(int\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('Cursor'\))S 50 y 299 X(int)S 25 x
+(Cursor\(\);)S 66 y 270 X F6(Sets/Returns)S 15 x(the)S 15 x(shape)S
+15 x(of)S 15 x(the)S 15 x(cursor.)S 20 x(Possible)S 14 x(values)S 
+15 x(are:)S 19 x(HAND1,)S 15 x(HAND2,)S 15 x(HOURG,)S 14 x(PTR)S 
+15 x(and)S 15 x(XHAIR)S 63 y 299 X F49(void)S 25 x
+(Retained\(bool\);)S 25 x(//)S 25 x(\(variable)S 25 x('Retained'\))S
+50 y 299 X(bool)S 25 x(Retained\(\);)S 66 y 270 X F6(Is)S 18 x
+(TRUE)S 18 x(when)S 18 x(the)S 18 x(canvas)S 19 x(is)S 19 x
+(retained.)S 62 y 299 X F49(void)S 25 x(SaveBehind\(bool\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('SaveBehind'\))S 50 y 299 X(bool)S 25 x
+(SaveBehind\(\);)S 66 y 270 X F6(Is)S 18 x(TRUE)S 18 x(when)S 18 x
+(canvas)S 17 x(is)S 18 x(in)S 18 x('save-behind')S 17 x(mode.)S 
+3306 Y 1225 X F48(11)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.5)S 25 x(Class)S 21 x(HNCard)S 522 Y 237 X F75(Ancestor)S 20 x
+(class\(es\):)S 62 y 270 X F6(HNBackground,)S 18 x(HNGraphObject,)S
+18 x(HNObject,)S 18 x(Object,)S 17 x(NIHCL)S 692 Y 237 X F75
+(Descendant)S 19 x(class\(es\):)S 800 Y 237 X(Constructor\(s\):)S 
+67 y 299 X F49(HNCard\(hn\210any*)S 25 x(a=NULL\);)S 66 y 270 X F6
+(This)S 17 x(constructor)S 17 x(is)S 17 x(espcially)S 17 x(meant)S
+17 x(for)S 18 x(internal)S 18 x(use)S 17 x(and)S 17 x(for)S 17 x
+(those)S 17 x(programmers)S 18 x(who)S 17 x(have)S 17 x(to)S 18 x
+(combine)S 17 x(C)S 17 x(interface)S 50 y 237 X(functions)S 19 x
+(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X F49(HNCard\(const)S
+25 x(char*,)S 25 x(const)S 25 x(char*\);)S 67 y 270 X F6(This)S 18 x
+(is)S 18 x(the)S 18 x(normal)S 18 x(constructor)S 18 x(for)S 18 x
+(a)S 18 x(HNCard)S 18 x(object.)S 32 x(The)S 18 x(\014rst)S 18 x
+(ar)S -1 x(gument)S 18 x(must)S 18 x(be)S 18 x(the)S 18 x(name)S 
+18 x(of)S 18 x(the)S 18 x(stack)S 18 x(and)S 18 x(the)S 49 y 237 X
+(second)S 19 x(one)S 18 x(the)S 19 x(name)S 18 x(of)S 18 x(the)S 
+19 x(object.)S 1269 Y 237 X F75(Destructor:)S 63 y 270 X F6(The)S 
+17 x(destructor)S 16 x(removes)S 17 x(the)S 17 x(object)S 16 x(on)S
+17 x(both)S 17 x(sides)S 17 x(of)S 17 x(the)S 17 x(interface.)S 
+1439 Y 237 X F75(Operator\(s\):)S 67 y 299 X F49(void)S 25 x
+(operator=\(const)S 25 x(HNCard&\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNCard&\);)S 49 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(HNCard&\);)S 67 y 270 X F6(See)S 20 x
+([1].)S 1780 Y 237 X F75(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 1888 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 3306 Y 1225 X F48(12)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 415 Y 237 X 
+F5(4.6)S 25 x(Class)S 21 x(HNCardObject)S 523 Y 237 X F75(Ancestor)S
+20 x(class\(es\):)S 63 y 270 X F6(HNGraphObject,)S 19 x(HNObject,)S
+19 x(Object,)S 19 x(NIHCL)S 694 Y 237 X F75(Descendant)S 19 x
+(class\(es\):)S 62 y 270 X F6(HNButton,)S 15 x(HNCanvas,)S 15 x
+(HNColorSelect,)S 16 x(HNEditT)S -3 x(ext,)S 15 x(HNHyperT)S -3 x
+(ext,)S 16 x(HNPullDown,)S 16 x(HNSlider)S 865 Y 237 X F75
+(Constructor\(s\):)S 62 y 270 X F6(This)S 19 x(is)S 19 x(an)S 19 x
+(abstract)S 20 x(class.)S 1036 Y 237 X F75(Destructor:)S 62 y 270 X 
+F6(The)S 10 x(destructor,)S 11 x(which)S 10 x(is)S 10 x(protected,)S
+11 x(removes)S 10 x(the)S 10 x(object)S 11 x(on)S 10 x(both)S 10 x
+(sides)S 11 x(of)S 11 x(the)S 11 x(interface.)S 17 x(The)S 10 x
+(destructors)S 11 x(of)S 11 x(the)S 11 x(descendent)S 50 y 237 X
+(classes)S 16 x(are)S 16 x(all)S 16 x(derived)S 17 x(from)S 17 x
+(the)S 16 x(HNCardObject)S 16 x(class,)S 17 x(but)S 16 x(they)S 17 x
+(are)S 16 x(all)S 16 x(public.)S 1256 Y 237 X F75(Operator\(s\):)S
+1365 Y 237 X(Public)S 19 x(member)S 19 x(variable\(s\):)S 1473 Y 
+237 X(Public)S 19 x(member)S 19 x(function\(s\):)S 67 y 299 X F49
+(void)S 25 x(Color\(OrderedCltn&\);)S 25 x(//)S 25 x(\(variable)S 
+25 x('Color'\))S 50 y 299 X(void)S 25 x(Color\(double,)S 24 x
+(double,)S 25 x(double,)S 25 x(double\);)S 49 y 299 X(OrderedCltn&)S
+25 x(Color\(\);)S 67 y 270 X F6(Sets/Returns)S 16 x(the)S 16 x
+(color)S 16 x(of)S 16 x(the)S 16 x(object.)S 26 x(The)S 17 x
+(OrderedCltn)S 17 x(must)S 17 x(consist)S 16 x(of)S 16 x(four)S 17 x
+(Float)S 16 x(objects.)S 26 x(They)S 16 x(represent)S 17 x(the)S 
+17 x(red,)S 50 y 237 X(green,)S 19 x(blue)S 19 x(and)S 18 x(gray)S
+18 x(values)S 18 x(of)S 18 x(the)S 18 x(color.)S 62 y 299 X F49
+(void)S 25 x(CopyDraw\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('CopyDraw'\))S 66 y 270 X F6(Copys)S 18 x(the)S 18 x(shape)S 18 x
+(of)S 18 x(the)S 18 x(object)S 18 x(to)S 18 x(the)S 18 x
+(clipboard.)S 63 y 299 X F49(void)S 25 x(Draw\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('Draw'\))S 66 y 270 X F6(Draws)S 19 x(the)S 19 x
+(object.)S 62 y 299 X F49(void)S 25 x(FillColor\(OrderedCltn&\);)S
+24 x(//)S 25 x(\(variable)S 25 x('FillColor'\))S 50 y 299 X(void)S
+25 x(FillColor\(double,)S 25 x(double,)S 25 x(double,)S 25 x
+(double\);)S 50 y 299 X(OrderedCltn&)S 25 x(FillColor\(\);)S 66 y 
+270 X F6(Sets/Returns)S 15 x(the)S 15 x(\014llcolor)S 15 x(of)S 15 x
+(the)S 15 x(object.)S 22 x(The)S 15 x(OrderedCltn)S 15 x(must)S 16 x
+(consist)S 15 x(of)S 15 x(for)S 15 x(Float)S 15 x(objects.)S 22 x
+(They)S 15 x(represent)S 15 x(the)S 16 x(red,)S 50 y 237 X(green,)S
+19 x(blue)S 18 x(and)S 18 x(gray)S 18 x(values)S 18 x(of)S 18 x
+(the)S 18 x(\014llcolor.)S 62 y 299 X F49(void)S 25 x
+(FontName\(const)S 25 x(char*\);)S 25 x(//)S 25 x(\(variable)S 24 x
+('FontName'\))S 50 y 299 X(const)S 25 x(char*)S 25 x(FontName\(\);)S
+67 y 270 X F6(Sets/Returns)S 18 x(the)S 18 x(name)S 18 x(of)S 18 x
+(the)S 18 x(postscript)S 18 x(font.)S 62 y 299 X F49(void)S 25 x
+(FontSize\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x('FontSize'\))S
+50 y 299 X(int)S 25 x(FontSize\(\);)S 66 y 270 X F6(Sets/Returns)S
+19 x(the)S 19 x(size)S 18 x(of)S 19 x(the)S 19 x(font.)S 62 y 299 X 
+F49(void)S 25 x(Hide\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('Hide'\))S 67 y 270 X F6(Hides)S 20 x(the)S 20 x(object.)S 62 y 
+299 X F49(void)S 25 x(Label\(const)S 25 x(char*\);)S 25 x(//)S 25 x
+(\(variable)S 25 x('Label'\))S 50 y 299 X(const)S 25 x(char*)S 25 x
+(Label\(\);)S 66 y 270 X F6(Sets/Returns)S 19 x(the)S 19 x(label)S
+19 x(of)S 19 x(the)S 18 x(object.)S 63 y 299 X F49(void)S 25 x
+(Move\(int,)S 25 x(int\);)S 25 x(//)S 25 x(\(method)S 25 x
+('Move'\))S 66 y 270 X F6(Moves)S 19 x(the)S 19 x(object)S 19 x(to)S
+18 x(a)S 18 x(new)S 19 x(location.)S 3306 Y 1225 X F48(13)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 299 X 
+F49(void)S 25 x(Position\(int,)S 24 x(int,)S 25 x(int,)S 25 x
+(int\);)S 25 x(//)S 25 x(\(method)S 25 x('Position'\))S 66 y 270 X 
+F6(Sets)S 17 x(the)S 17 x(position)S 17 x(of)S 17 x(the)S 17 x
+(object.)S 26 x(The)S 16 x(\014rst)S 16 x(value)S 16 x(is)S 16 x
+(the)S 16 x(distance)S 16 x(from)S 16 x(the)S 16 x(left)S 16 x
+(side,)S 17 x(the)S 16 x(second)S 16 x(from)S 16 x(the)S 16 x
+(bottom,)S 17 x(the)S 50 y 237 X(third)S 14 x(from)S 14 x(the)S 13 x
+(right)S 14 x(and)S 13 x(the)S 13 x(last)S 13 x(from)S 13 x(the)S 
+13 x(top.)S 18 x(If)S 13 x(a)S 14 x(value)S 13 x(is)S 13 x(SAME,)S
+13 x(the)S 13 x(distance)S 14 x(remains)S 13 x(the)S 14 x(same)S 
+13 x(as)S 13 x(before;)S 13 x(NOTREL)S 50 y 237 X(means)S 18 x
+(that)S 18 x(the)S 18 x(distance)S 19 x(is)S 19 x(not)S 18 x
+(relevant.)S 62 y 299 X F49(void)S 25 x(Show\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('Show'\))S 66 y 270 X F6(Shows)S 19 x(the)S 20 x
+(object.)S 63 y 299 X F49(bool)S 25 x(Showing\(\);)S 25 x(//)S 24 x
+(\(variable)S 25 x('Visible?'\))S 66 y 270 X F6(Is)S 19 x(TRUE)S 
+18 x(when)S 19 x(the)S 18 x(object)S 19 x(is)S 18 x(visible.)S 62 y 
+299 X F49(void)S 25 x(Size\(int,)S 25 x(int\);)S 25 x(//)S 25 x
+(\(method)S 25 x('Size'\))S 67 y 270 X F6(Changes)S 19 x(the)S 18 x
+(size)S 19 x(of)S 19 x(the)S 19 x(object.)S 62 y 299 X F49(void)S 
+25 x(ToBack\(\);)S 25 x(//)S 25 x(\(method)S 25 x('ToBack'\))S 66 y 
+270 X F6(Places)S 19 x(the)S 18 x(object)S 19 x(behind)S 19 x(all)S
+19 x(others.)S 63 y 299 X F49(void)S 25 x(ToBackground\(const)S 25 x
+(char*\);)S 66 y 270 X F6(Sends)S 18 x(the)S 18 x(object)S 18 x(to)S
+17 x(the)S 18 x(speci\014ed)S 18 x(background.)S 62 y 299 X F49
+(void)S 25 x(ToCard\(const)S 25 x(char*\);)S 67 y 270 X F6(Sends)S
+19 x(the)S 19 x(object)S 19 x(to)S 18 x(the)S 18 x(speci\014ed)S 
+18 x(card.)S 62 y 299 X F49(void)S 25 x(ToFront\(\);)S 25 x(//)S 
+24 x(\(method)S 25 x('ToFront'\))S 66 y 270 X F6(Places)S 18 x(the)S
+18 x(object)S 18 x(on)S 18 x(in)S 18 x(front)S 18 x(of)S 18 x(all)S
+18 x(others.)S 63 y 299 X F49(void)S 25 x(ToStack\(\);)S 25 x(//)S
+24 x(\(method)S 25 x('ToStack'\))S 66 y 270 X F6(Sends)S 19 x(the)S
+19 x(object)S 19 x(to)S 19 x(the)S 19 x(stack.)S 62 y 299 X F49
+(int)S 25 x(X\(\);)S 67 y 270 X F6(Returns)S 19 x(the)S 18 x(x)S 
+18 x(position)S 18 x(of)S 18 x(the)S 19 x(object.)S 62 y 299 X F49
+(int)S 25 x(Y\(\);)S 66 y 270 X F6(Returns)S 19 x(the)S 18 x(y)S 
+18 x(position)S 18 x(of)S 18 x(the)S 19 x(object.)S 3306 Y 1225 X 
+F48(14)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.7)S 25 x(Class)S 21 x(HNColorSelect)S 522 Y 237 X F75
+(Ancestor)S 20 x(class\(es\):)S 62 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 692 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 800 Y 237 X
+(Constructor\(s\):)S 67 y 299 X F49(HNColorSelect\(hn\210any*)S 25 x
+(a=NULL\);)S 66 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 17 x
+(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S 17 x
+(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 17 x
+(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 50 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X 
+F49(HNColorSelect\(const)S 25 x(char*,)S 25 x(const)S 25 x
+(char*\);)S 67 y 270 X F6(This)S 16 x(is)S 15 x(the)S 16 x(normal)S
+15 x(constructor)S 16 x(for)S 16 x(a)S 15 x(HNColorSelect)S 16 x
+(object.)S 24 x(The)S 16 x(\014rst)S 16 x(ar)S -1 x(gument)S 17 x
+(must)S 16 x(be)S 16 x(the)S 16 x(name)S 16 x(of)S 15 x(the)S 16 x
+(stack)S 16 x(and)S 49 y 237 X(the)S 18 x(second)S 19 x(one)S 18 x
+(the)S 18 x(name)S 18 x(of)S 18 x(the)S 18 x(object.)S 1269 Y 237 X 
+F75(Destructor:)S 63 y 270 X F6(The)S 17 x(destructor)S 17 x(is)S 
+17 x(derived)S 17 x(from)S 17 x(the)S 17 x(HNCardObject)S 18 x
+(class.)S 1439 Y 237 X F75(Operator\(s\):)S 67 y 299 X F49(void)S 
+25 x(operator=\(const)S 25 x(HNColorSelect&\);)S 50 y 299 X(bool)S
+25 x(operator==\(const)S 25 x(HNColorSelect&\);)S 49 y 299 X(bool)S
+25 x(operator!=\(const)S 25 x(HNColorSelect&\);)S 67 y 270 X F6
+(See)S 20 x([1].)S 1780 Y 237 X F75(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 1888 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 66 y 299 X F49(void)S 25 x(DrawValue\(\);)S 25 x
+(//)S 25 x(\(method)S 25 x('DrawValue'\))S 67 y 270 X F6(Draws)S 
+17 x(the)S 18 x(color)S 18 x(of)S 18 x(the)S 18 x(HNColorSelect)S 
+18 x(object.)S 62 y 299 X F49(void)S 25 x(Value\(OrderedCltn&\);)S
+25 x(//)S 25 x(\(variable)S 25 x('Value'\))S 50 y 299 X(void)S 25 x
+(Value\(double,)S 24 x(double,)S 25 x(double,)S 25 x(double\);)S 
+50 y 299 X(OrderedCltn&)S 25 x(Value\(\);)S 66 y 270 X F6
+(Sets/Returns)S 19 x(the)S 19 x(color)S 19 x(of)S 19 x(the)S 18 x
+(HNColorSelect)S 19 x(object.)S 33 x(The)S 19 x(OrderedCltn)S 19 x
+(must)S 18 x(consist)S 19 x(of)S 18 x(four)S 19 x(Float)S 19 x
+(objects.)S 33 x(They)S 50 y 237 X(represent)S 17 x(the)S 17 x
+(red,)S 18 x(green,)S 18 x(blue)S 17 x(and)S 17 x(gray)S 17 x
+(values)S 17 x(of)S 17 x(the)S 17 x(\014llcolor.)S 3306 Y 1225 X F48
+(15)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 412 Y 237 X 
+F5(4.8)S 25 x(Class)S 21 x(HNEditT)S -4 x(ext)S 520 Y 237 X F75
+(Ancestor)S 20 x(class\(es\):)S 62 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 689 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 62 y 270 X F6(HNHyperT)S
+-3 x(ext)S 858 Y 237 X F75(Constructor\(s\):)S 62 y 270 X F6
+(HNEditT)S -3 x(ext\(hn\210any*)S 19 x(a=NULL\);)S 59 y 270 X(This)S
+17 x(constructor)S 17 x(is)S 17 x(espcially)S 17 x(meant)S 17 x
+(for)S 18 x(internal)S 18 x(use)S 17 x(and)S 17 x(for)S 17 x(those)S
+17 x(programmers)S 18 x(who)S 17 x(have)S 17 x(to)S 18 x(combine)S
+17 x(C)S 17 x(interface)S 49 y 237 X(functions)S 19 x(with)S 19 x
+(CPPI)S 19 x(classes.)S 59 y 270 X(HNEditT)S -3 x(ext\(const)S 18 x
+(char*,)S 19 x(const)S 18 x(char*\);)S 58 y 270 X(This)S 16 x(is)S
+16 x(the)S 16 x(normal)S 17 x(constructor)S 17 x(for)S 16 x(a)S 16 x
+(HNCanvas)S 16 x(object.)S 25 x(The)S 16 x(\014rst)S 16 x(ar)S -1 x
+(gument)S 16 x(must)S 16 x(be)S 16 x(the)S 16 x(name)S 16 x(of)S 
+16 x(the)S 16 x(stack)S 16 x(and)S 16 x(the)S 49 y 237 X(second)S 
+19 x(one)S 18 x(the)S 19 x(name)S 18 x(of)S 18 x(the)S 19 x
+(object.)S 1302 Y 237 X F75(Destructor\(s\):)S 62 y 270 X F6(The)S
+17 x(destructor)S 17 x(is)S 17 x(derived)S 17 x(from)S 17 x(the)S 
+17 x(HNCardObject)S 18 x(class.)S 1471 Y 237 X F75(Operator\(s\):)S
+66 y 299 X F49(void)S 25 x(operator=\(const)S 25 x(HNEditText&\);)S
+50 y 299 X(bool)S 25 x(operator==\(const)S 25 x(HNEditText&\);)S 
+50 y 299 X(bool)S 25 x(operator!=\(const)S 25 x(HNEditText&\);)S 
+66 y 270 X F6(See)S 20 x([1].)S 1810 Y 237 X F75(Public)S 19 x
+(member)S 19 x(variable\(s\):)S 1918 Y 237 X(Public)S 19 x(member)S
+19 x(function\(s\):)S 66 y 299 X F49(void)S 25 x(Adjust\(int\);)S 
+25 x(//)S 25 x(\(variable)S 25 x('Adjust'\)int)S 25 x(Adjust\(\);)S
+66 y 270 X F6(Sets/Returns)S 14 x(a)S 14 x(number)S 14 x
+(representing)S 14 x(the)S 14 x(adjustment)S 14 x(of)S 14 x(the)S 
+14 x(text.)S 19 x(Possible)S 14 x(values)S 14 x(are)S 14 x(LEFT,)S
+14 x(RIGHT)S 14 x(and)S 14 x(CENTER.)S 63 y 299 X F49(void)S 25 x
+(Box\(bool\);)S 25 x(//)S 24 x(\(variable)S 25 x('EditBox?'\))S 49 y 
+299 X(bool)S 25 x(Box\(\);)S 67 y 270 X F6(The)S 17 x(boolean)S 17 x
+(is)S 17 x(TRUE)S 17 x(when)S 17 x(a)S 17 x(box)S 17 x(is)S 17 x
+(drawn)S 17 x(around)S 17 x(the)S 17 x(text.)S 62 y 299 X F49(void)S
+25 x(Clear\(\);)S 25 x(//)S 25 x(\(method)S 25 x('Clear'\))S 67 y 
+270 X F6(Erases)S 18 x(the)S 18 x(selected)S 19 x(\(inverted\))S 
+19 x(text.)S 62 y 299 X F49(void)S 25 x(Copy\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('Copy'\))S 66 y 270 X F6(Copies)S 17 x(the)S 17 x
+(selected)S 18 x(\(inverted\))S 18 x(text)S 18 x(to)S 17 x(the)S 
+18 x(clipboard.)S 63 y 299 X F49(void)S 25 x(Cursor\(bool\);)S 24 x
+(//)S 25 x(\(variable)S 25 x('Cursor?'\))S 49 y 299 X(bool)S 25 x
+(Cursor\(\);)S 67 y 270 X F6(The)S 17 x(boolean)S 17 x(is)S 18 x
+(TRUE)S 18 x(when)S 17 x(the)S 18 x(cursor)S 17 x(is)S 18 x
+(visible.)S 62 y 299 X F49(void)S 25 x(Cut\(\);)S 25 x(//\(method)S
+25 x('Cut'\))S 66 y 270 X F6(Cuts)S 18 x(the)S 17 x(selected)S 17 x
+(\(inverted\))S 18 x(text)S 18 x(into)S 18 x(the)S 18 x(clipboard.)S
+63 y 299 X F49(void)S 25 x(Editable\(bool\);)S 25 x(//)S 25 x
+(\(variable)S 25 x('Editable?'\))S 50 y 299 X(bool)S 25 x
+(Editable\(\);)S 66 y 270 X F6(The)S 18 x(boolean)S 18 x(is)S 17 x
+(true)S 18 x(when)S 18 x(the)S 18 x(text)S 17 x(is)S 18 x
+(editable.)S 62 y 299 X F49(void)S 25 x(EditCurLn\(int\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('EditCurLn'\))S 50 y 299 X(int)S 25 x
+(EditCurLn\(\);)S 3306 Y 1225 X F48(16)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 270 X 
+F6(Sets/Returns)S 17 x(the)S 16 x(screen)S 17 x(line)S 17 x(on)S 
+16 x(which)S 16 x(the)S 17 x(current)S 17 x(selection)S 16 x
+(starts.)S 62 y 299 X F49(void)S 25 x(EditCurPos\(int\);)S 25 x(//)S
+25 x(\(variable)S 25 x('EditCurPos'\))S 50 y 299 X(int)S 25 x
+(EditCurPos\(\);)S 66 y 270 X F6(Sets/Returns)S 16 x(the)S 16 x
+(position)S 16 x(in)S 16 x(the)S 16 x(screen)S 16 x(line)S 16 x(on)S
+16 x(which)S 15 x(the)S 16 x(current)S 15 x(selection)S 16 x
+(starts.)S 62 y 299 X F49(void)S 25 x(EditEndLn\(int\);)S 25 x(//)S
+25 x(\(variable)S 25 x('EditEndLn'\))S 50 y 299 X(int)S 25 x
+(EditEndLn\(\);)S 67 y 270 X F6(Sets/Returns)S 17 x(the)S 16 x
+(screen)S 17 x(line)S 17 x(on)S 16 x(which)S 17 x(the)S 17 x
+(current)S 16 x(selection)S 17 x(ends.)S 62 y 299 X F49(void)S 25 x
+(EditEndPos\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('EditEndPos'\))S 50 y 299 X(int)S 25 x(EditEndPos\(\);)S 66 y 270 X 
+F6(Sets/Returns)S 16 x(the)S 16 x(position)S 16 x(in)S 15 x(the)S 
+16 x(screen)S 16 x(line)S 16 x(on)S 15 x(which)S 16 x(the)S 15 x
+(current)S 16 x(selection)S 16 x(ends.)S 62 y 299 X F49(void)S 25 x
+(EditLines\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('EditLines'\))S 50 y 299 X(int)S 25 x(EditLines\(\);)S 66 y 270 X 
+F6(Sets/Returns)S 17 x(the)S 16 x(number)S 17 x(of)S 17 x(lines)S 
+16 x(of)S 17 x(text)S 17 x(when)S 16 x(the)S 17 x(text)S 17 x(is)S
+16 x(shown.)S 63 y 299 X F49(void)S 25 x(EditOneLine\(bool\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('EditOneLine?'\))S 50 y 299 X(bool)S 
+25 x(EditOneLine\(\);)S 66 y 270 X F6(The)S 16 x(boolean)S 16 x(is)S
+16 x(TRUE)S 16 x(when)S 16 x(the)S 16 x(HNEditT)S -3 x(ext)S 15 x
+(object)S 16 x(is)S 15 x(in)S 16 x(\201edit)S 16 x(one)S 16 x(Line)S
+(\201)S 15 x(mode.)S 62 y 299 X F49(void)S 25 x(EditTopLn\(int\);)S
+25 x(//)S 25 x(\(variable)S 25 x('EditTopLn'\))S 50 y 299 X(int)S 
+25 x(EditTopLn\(\);)S 66 y 270 X F6(Sets/Returns)S 19 x(the)S 19 x
+(topline)S 19 x(of)S 19 x(the)S 19 x(text.)S 63 y 299 X F49(void)S
+25 x(FocusCursor\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('FocusCursor'\))S 66 y 270 X F6(Scrolls)S 17 x(the)S 17 x(text)S 
+17 x(so)S 18 x(that)S 18 x(the)S 18 x(cursor)S 17 x(becomes)S 18 x
+(visible.)S 62 y 299 X F49(void)S 25 x(Insert\(const)S 25 x
+(char*\);)S 25 x(//)S 25 x(\(method)S 25 x('EditInsertString'\))S 
+67 y 270 X F6(Inserts)S 18 x(a)S 18 x(string)S 18 x(at)S 17 x(the)S
+18 x(current)S 18 x(cursor)S 18 x(position.)S 62 y 299 X F49(void)S
+25 x(Paste\(\);)S 25 x(//)S 25 x(\(method)S 25 x('Paste'\))S 67 y 
+270 X F6(Pastes)S 16 x(the)S 16 x(clipboard)S 17 x(content)S 16 x
+(\(if)S 17 x(it)S 16 x(is)S 16 x(a)S 16 x(text\))S 16 x(into)S 16 x
+(the)S 16 x(HNEditT)S -3 x(ext)S 16 x(object.)S 62 y 299 X F49
+(void)S 25 x(Scroll\(bool\);)S 24 x(//)S 25 x(\(method)S 24 x
+('SetScroll'\))S 50 y 299 X(bool)S 25 x(Scroll\(\);)S 66 y 270 X F6
+(The)S 17 x(boolean)S 17 x(is)S 17 x(TRUE)S 17 x(when)S 17 x(the)S
+17 x(HNEditT)S -3 x(ext)S 17 x(has)S 17 x(a)S 17 x(scrollbar.)S 62 y 
+299 X F49(void)S 25 x(ScrollColor\(OrderedCltn&\);)S 25 x(//)S 25 x
+(\(variable)S 25 x('ScrollColor'\))S 50 y 299 X(void)S 25 x
+(ScrollColor\(double,)S 25 x(double,)S 25 x(double,)S 24 x
+(double\);)S 50 y 299 X(OrderedCltn&)S 25 x(ScrollColor\(\);)S 66 y 
+270 X F6(Sets/Returns)S 15 x(the)S 15 x(color)S 15 x(of)S 16 x(the)S
+16 x(scrollbar.)S 23 x(The)S 16 x(OrderedCltn)S 15 x(must)S 15 x
+(consist)S 15 x(of)S 15 x(for)S 15 x(Float)S 15 x(objects.)S 23 x
+(They)S 15 x(represent)S 16 x(the)S 16 x(red,)S 50 y 237 X(green,)S
+19 x(blue)S 18 x(and)S 18 x(gray)S 18 x(values)S 18 x(of)S 18 x
+(the)S 18 x(\014llcolor.)S 62 y 299 X F49(void)S 25 x
+(ScrollEnd\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ScrollEnd'\))S 50 y 299 X(int)S 25 x(ScrollEnd\(\);)S 67 y 270 X 
+F6(Sets/Returns)S 18 x(the)S 18 x(end)S 18 x(value)S 18 x(of)S 18 x
+(the)S 18 x(scrollbar.)S 62 y 299 X F49(void)S 25 x
+(ScrollFill\(OrderedCltn&\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ScrollFill'\))S 50 y 299 X(void)S 25 x(ScrollFill\(double,)S 25 x
+(double,)S 25 x(double,)S 25 x(double\);)S 50 y 299 X(OrderedCltn&)S
+25 x(ScrollFill\(\);)S 66 y 270 X F6(Sets/Returns)S 15 x(the)S 15 x
+(\014ll)S 15 x(color)S 15 x(of)S 15 x(the)S 15 x(scrollbar.)S 22 x
+(The)S 15 x(OrderedCltn)S 15 x(must)S 15 x(consist)S 15 x(of)S 15 x
+(four)S 15 x(Float)S 16 x(objects.)S 22 x(They)S 15 x(represent)S 
+15 x(the)S 50 y 237 X(red,)S 19 x(green,)S 19 x(blue)S 18 x(and)S 
+18 x(gray)S 18 x(values)S 18 x(of)S 18 x(the)S 18 x(\014llcolor.)S
+62 y 299 X F49(void)S 25 x(ScrollPage\(int\);)S 25 x(//)S 25 x
+(\(variable)S 25 x('ScrollPage'\))S 50 y 299 X(int)S 25 x
+(ScrollPage\(\);)S 66 y 270 X F6(Sets/Returns)S 15 x(the)S 15 x
+(amount)S 15 x(of)S 15 x(screen)S 15 x(lines)S 15 x(the)S 15 x
+(text)S 15 x(has)S 15 x(to)S 15 x(scroll)S 15 x(when)S 15 x(the)S 
+15 x(scrollbar)S 15 x(is)S 15 x(clicked.)S 63 y 299 X F49(void)S 
+25 x(ScrollStart\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ScrollStart'\))S 49 y 299 X(int)S 25 x(ScrollStart\(\);)S 67 y 
+270 X F6(Sets/Returns)S 18 x(the)S 18 x(start)S 18 x(value)S 18 x
+(of)S 18 x(the)S 18 x(scrollbar.)S 3306 Y 1225 X F48(17)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 299 X 
+F49(void)S 25 x(ScrollStroke\(OrderedCltn&\);)S 25 x(//)S 25 x
+(\(variable)S 25 x('ScrollStroke'\))S 49 y 299 X(void)S 25 x
+(ScrollStroke\(double,)S 25 x(double,)S 25 x(double,)S 25 x
+(double\);)S 50 y 299 X(OrderedCltn&)S 25 x(ScrollStroke\(\);)S 67 y 
+270 X F6(Sets/Returns)S 15 x(the)S 15 x(color)S 15 x(of)S 16 x(the)S
+16 x(scrollbar.)S 23 x(The)S 16 x(OrderedCltn)S 15 x(must)S 15 x
+(consist)S 15 x(of)S 15 x(for)S 15 x(Float)S 15 x(objects.)S 23 x
+(They)S 15 x(represent)S 16 x(the)S 16 x(red,)S 49 y 237 X(green,)S
+19 x(blue)S 18 x(and)S 18 x(gray)S 18 x(values)S 18 x(of)S 18 x
+(the)S 18 x(\014llcolor.)S 63 y 299 X F49(void)S 25 x
+(ScrollValue\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ScrollValue'\))S 49 y 299 X(int)S 25 x(ScrollValue\(\);)S 67 y 
+270 X F6(Sets/Returns)S 18 x(the)S 18 x(value)S 19 x(of)S 18 x(the)S
+18 x(scrollbar.)S 62 y 299 X F49(void)S 25 x(SelectAll\(\);)S 25 x
+(//)S 25 x(\(method)S 25 x('SelectAll'\))S 67 y 270 X F6(Selects)S
+19 x(\(inverts\))S 19 x(the)S 18 x(whole)S 19 x(text.)S 62 y 299 X 
+F49(void)S 25 x(SelectDown\(\);)S 24 x(//)S 25 x(\(method)S 24 x
+('SelectDown'\))S 50 y 299 X(void)S 25 x(SelectLeft\(\);)S 24 x(//)S
+25 x(\(method)S 24 x('SelectLeft'\))S 66 y 270 X F6(Moves)S 20 x
+(the)S 20 x(cursor.)S 62 y 299 X F49(void)S 25 x
+(SelectLine\(int\);)S 25 x(//)S 25 x(\(method)S 25 x
+('SelectLine'\))S 67 y 270 X F6(Moves)S 18 x(the)S 19 x(cursor)S 
+19 x(to)S 18 x(the)S 18 x(speci\014ed)S 18 x(line.)S 62 y 299 X F49
+(void)S 25 x(SelectRight\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('SelectRight'\))S 50 y 299 X(void)S 25 x(SelectUp\(\);)S 25 x(//)S
+25 x(\(method)S 25 x('SelectUp'\))S 66 y 270 X F6(Moves)S 20 x(the)S
+20 x(cursor.)S 62 y 299 X F49(void)S 25 x(Sort\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('SortValue'\))S 67 y 270 X F6(Sorts)S 19 x(the)S 
+20 x(text.)S 62 y 299 X F49(void)S 25 x(Transparent\(bool\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('EditTrans'\))S 50 y 299 X(bool)S 25 x
+(Transparent\(\);)S 66 y 270 X F6(The)S 16 x(boolean)S 16 x(is)S 
+17 x(TRUE)S 17 x(when)S 16 x(the)S 17 x(text)S 17 x(has)S 17 x(a)S
+17 x(transparent)S 17 x(background.)S 63 y 299 X F49(void)S 25 x
+(Value\(const)S 25 x(char*\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('Value'\))S 49 y 299 X(void)S 25 x(Value\(const)S 25 x
+(OrderedCltn&\);)S 50 y 299 X(OrderedCltn&)S 25 x(Value\(\);)S 67 y 
+270 X F6(Sets/Returns)S 17 x(the)S 16 x(text.)S 27 x(The)S 17 x
+(OrderedCltn)S 17 x(consists)S 17 x(of)S 17 x(NIH)S 17 x(Strings.)S
+62 y 299 X F49(void)S 25 x(Write\(const)S 25 x(char*\);)S 25 x(//)S
+25 x(\(method)S 25 x('Write'\))S 66 y 270 X F6(Appends)S 18 x(a)S 
+19 x(string)S 18 x(at)S 19 x(the)S 19 x(end)S 19 x(of)S 18 x(the)S
+18 x(text.)S 63 y 299 X F49(void)S 25 x(WriteLn\(const)S 24 x
+(char*\);)S 25 x(//)S 24 x(\(method)S 25 x('WriteLn'\))S 66 y 270 X 
+F6(Appends)S 18 x(a)S 18 x(line)S 18 x(at)S 19 x(the)S 19 x(end)S 
+18 x(of)S 18 x(the)S 18 x(text.)S 3306 Y 1225 X F48(18)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 399 Y 237 X 
+F5(4.9)S 25 x(Class)S 20 x(HNGraphObject)S 500 Y 237 X F75
+(Ancestor)S 20 x(class\(es\):)S 62 y 270 X F6(HNObject,)S 21 x
+(Object,)S 20 x(NIHCL)S 663 Y 237 X F75(Descendant)S 19 x
+(class\(es\):)S 62 y 270 X F6(HNBackground,)S 17 x(HNCardObject,)S
+16 x(HNCard,)S 17 x(HNStack,)S 17 x(HNButton,)S 17 x(HNCanvas,)S 
+16 x(HNColorSelect,)S 17 x(HNEditT)S -3 x(ext,)S 16 x(HNPull-)S 50 y 
+237 X(Down,)S 20 x(HNSlider,)S 20 x(HNHyperT)S -3 x(ext)S 875 Y 
+237 X F75(Constructor\(s\):)S 67 y 299 X F49
+(HNGraphObject\(hn\210any*)S 25 x(any=NULL\);)S 66 y 270 X F6(This)S
+17 x(constructor)S 17 x(has)S 17 x(to)S 17 x(be)S 17 x(public)S 17 x
+(but)S 17 x(is)S 17 x(only)S 17 x(for)S 17 x(internal)S 17 x(use!)S
+1109 Y 237 X F75(Destructor:)S 62 y 270 X F6(The)S 17 x(destructor)S
+18 x(is)S 17 x(derived)S 17 x(from)S 17 x(the)S 18 x(class)S 18 x
+(HNObject.)S 1271 Y 237 X F75(Operator\(s\):)S 67 y 299 X F49(bool)S
+25 x(operator==\(const)S 25 x(HNGraphObject&\);)S 50 y 299 X(bool)S
+25 x(operator!=\(const)S 25 x(HNGraphObject&\);)S 66 y 270 X F6
+(See)S 20 x([1].)S 62 y 299 X F49(operator)S 24 x(const)S 25 x
+(char*\(\);)S 67 y 270 X F6(The)S 14 x(\014rst)S 15 x(cast)S 15 x
+(operator)S 15 x(is)S 15 x(mostly)S 15 x(used)S 14 x(for)S 14 x
+(the)S 15 x(constructors)S 14 x(of)S 14 x(the)S 15 x(descendent)S 
+15 x(classes)S 15 x(of)S 15 x(HNCardObject.)S 1683 Y 237 X F75
+(Public)S 19 x(member)S 19 x(variable\(s\):)S 1784 Y 237 X(Public)S
+19 x(member)S 19 x(function\(s\):)S 66 y 299 X F49(void)S 25 x
+(Do\(const)S 25 x(char*\);)S 67 y 270 X F6(Executes)S 19 x(the)S 
+19 x(postscript)S 19 x(code)S 20 x(in)S 19 x(the)S 19 x(NeWS)S 19 x
+(interpreter.)S 35 x(The)S 19 x(environment)S 19 x(in)S 19 x(which)S
+20 x(the)S 20 x(code)S 19 x(will)S 19 x(be)S 20 x(executed)S 19 x
+(is)S 50 y 237 X(\(nearly\))S 19 x(the)S 19 x(same)S 18 x(as)S 18 x
+(in)S 18 x(the)S 18 x(objects)S 18 x(script.)S 62 y 299 X F49
+(Object*)S 25 x(Get\(const)S 25 x(char*\);)S 66 y 270 X F6(Returns)S
+17 x(the)S 16 x(value)S 17 x(of)S 16 x(the)S 17 x(variable)S 17 x
+(that)S 17 x(is)S 16 x(represented)S 16 x(by)S 17 x(the)S 17 x
+(string.)S 62 y 299 X F49(int)S 25 x(Height\(\);)S 67 y 270 X F6
+(Returns)S 19 x(the)S 18 x(height)S 19 x(of)S 19 x(the)S 18 x
+(object.)S 62 y 299 X F49(void)S 25 x(Script\(const)S 25 x
+(char*\);)S 50 y 299 X(void)S 25 x(Script\(const)S 25 x
+(OrderedCltn&\);)S 50 y 299 X(OrderedCltn&)S 25 x(Script\(\);)S 66 y 
+270 X F6(Sets/Returns)S 16 x(the)S 15 x(script)S 16 x(of)S 16 x
+(the)S 15 x(object.)S 25 x(The)S 16 x(OrderedCltn)S 15 x(consists)S
+16 x(of)S 16 x(String)S 15 x(objects.)S 62 y 299 X F49(void)S 25 x
+(Set\(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 67 y 270 X 
+F6(Sets)S 14 x(the)S 14 x(value)S 14 x(of)S 14 x(an)S 14 x(object)S
+14 x(attribute.)S 19 x(The)S 14 x(\014rst)S 14 x(string)S 14 x
+(must)S 14 x(be)S 14 x(the)S 14 x(HyperNeWS)S 14 x(variable)S 14 x
+(and)S 14 x(the)S 14 x(second)S 14 x(the)S 14 x(value.)S 62 y 299 X 
+F49(bool)S 25 x(TestType\(const)S 25 x(char*\);)S 67 y 270 X F6
+(Returns)S 15 x(TRUE,)S 15 x(if)S 15 x(the)S 15 x(object)S 15 x
+(type)S 15 x(exists.)S 22 x(For)S 15 x(example)S 15 x('T)S -3 x
+(estT)S -3 x(ype\(\201HNST)S -3 x(ACK\201\)')S 16 x(returns)S 15 x
+(TRUE.)S 62 y 299 X F49(bool)S 25 x(TestObject\(const)S 25 x
+(char*,)S 25 x(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 
+66 y 270 X F6(Returns)S 18 x(TRUE)S 18 x(if)S 18 x(the)S 18 x
+(object)S 18 x(exists.)S 29 x(The)S 17 x(\014rst)S 17 x(parameter)S
+18 x(must)S 17 x(be)S 18 x(the)S 17 x(type)S 17 x(of)S 17 x(the)S 
+17 x(object)S 17 x(\(see)S 18 x(also)S 17 x('T)S -3 x(estT)S -3 x
+(ype'\),)S 18 x(the)S 50 y 237 X(second)S 14 x(one)S 14 x(the)S 14 x
+(name)S 14 x(of)S 14 x(the)S 15 x(object)S 14 x(and)S 14 x(the)S 
+14 x(last)S 14 x(parameter)S 14 x(must)S 14 x(be)S 14 x(the)S 14 x
+(name)S 14 x(of)S 14 x(the)S 14 x(stack)S 14 x(where)S 14 x(to)S 
+14 x(look)S 14 x(for)S 14 x(the)S 14 x(object.)S 50 y 237 X(If)S 
+15 x(the)S 15 x(object)S 15 x(to)S 15 x(test)S 15 x(is)S 15 x(a)S 
+15 x(stack,)S 15 x(the)S 15 x(second)S 15 x(and)S 15 x(the)S 15 x
+(third)S 15 x(ar)S -1 x(gument)S 15 x(must)S 15 x(be)S 15 x(the)S 
+15 x(name)S 15 x(of)S 15 x(the)S 15 x(stack.)S 62 y 299 X F49(int)S
+25 x(Width\(\);)S 67 y 270 X F6(Returns)S 19 x(the)S 18 x(width)S 
+19 x(of)S 19 x(the)S 18 x(object.)S 3306 Y 1225 X F48(19)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.10)S 25 x(Class)S 20 x(HNHandler)S 522 Y 237 X F75(Ancestor)S
+20 x(class\(es\):)S 62 y 270 X F6(Object,)S 21 x(NIHCL)S 692 Y 237 X 
+F75(Descendant)S 19 x(class\(es\):)S 800 Y 237 X(Constructor\(s\):)S
+67 y 299 X F49(HNHandler\(int\(*\)\(const)S 25 x(HNGraphObject&,)S
+49 y 723 X(const)S 25 x(HNName&,)S 50 y 723 X(const)S 25 x
+(OrderedCltn&\)\);)S 67 y 270 X F6(The)S 14 x(constructor)S 14 x
+(takes)S 14 x(the)S 14 x(address)S 14 x(of)S 14 x(a)S 15 x(C++)S 
+14 x(function)S 14 x(\(handler\))S 14 x(to)S 14 x(create)S 14 x(an)S
+15 x(instances)S 14 x(of)S 15 x(the)S 15 x(HNHandler)S 15 x(class.)S
+1141 Y 237 X F75(Destructor:)S 62 y 270 X F6(The)S 17 x(destructor)S
+17 x(is)S 17 x(implictly)S 17 x(generated)S 17 x(by)S 17 x(the)S 
+17 x(C++)S 17 x(compliler.)S 1311 Y 237 X F75(Operator\(s\):)S 66 y 
+299 X F49(void)S 25 x(operator=\(const)S 25 x(HNHandler&\);)S 50 y 
+299 X(bool)S 25 x(operator==\(const)S 25 x(HNHandler&\);)S 50 y 
+299 X(bool)S 25 x(operator!=\(const)S 25 x(HNHandler&\);)S 66 y 
+270 X F6(See)S 20 x([1].)S 1651 Y 237 X F75(Public)S 19 x(member)S
+19 x(variable\(s\):)S 62 y 270 X F6(It)S 15 x(only)S 16 x(exists)S
+16 x(one)S 16 x(protected)S 16 x(variable)S 16 x(which)S 16 x
+(holds)S 15 x(the)S 16 x(address)S 16 x(of)S 15 x(the)S 16 x(C++)S
+16 x(function.)S 1821 Y 237 X F75(Public)S 19 x(member)S 19 x
+(function\(s\):)S 67 y 299 X F49(int)S 25 x(Run\(const)S 25 x
+(HNGraphObject&,)S 50 y 499 X(const)S 25 x(HNName&,)S 49 y 499 X
+(const)S 25 x(OrderedCltn&\);)S 67 y 270 X F6(This)S 17 x(method)S
+17 x(calls)S 17 x(the)S 17 x(function)S 17 x(which)S 16 x(is)S 17 x
+(represented)S 17 x(by)S 17 x(the)S 17 x(object.)S 3306 Y 1225 X F48
+(20)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 512 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.11)S 25 x(Class)S 20 x(HNHyperT)S -4 x(ext)S 522 Y 237 X F75
+(Ancestor)S 20 x(class\(es\):)S 62 y 270 X F6(HNEditT)S -3 x(ext,)S
+17 x(HNCardObject,)S 17 x(HNGraphObject,)S 17 x(HNObject,)S 17 x
+(Object,)S 17 x(NIHCL)S 692 Y 237 X F75(Descendant)S 19 x
+(class\(es\):)S 800 Y 237 X(Constructor\(s\):)S 67 y 299 X F49
+(HNHyperText\(hn)S
+(\210any*)S 25 x(a=NULL\);)S 66 y 270 X F6(This)S 17 x(constructor)S
+17 x(is)S 17 x(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S
+18 x(use)S 17 x(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 
+18 x(who)S 17 x(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x
+(interface)S 50 y 237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x
+(classes.)S 62 y 299 X F49(HNHyperText\(const)S 25 x(char*,)S 25 x
+(const)S 25 x(char*\);)S 67 y 270 X F6(This)S 17 x(is)S 17 x(the)S
+17 x(normal)S 17 x(constructor)S 16 x(for)S 17 x(a)S 17 x(HNHyperT)S
+-3 x(ext)S 16 x(object.)S 27 x(The)S 17 x(\014rst)S 17 x(ar)S -1 x
+(gument)S 17 x(must)S 17 x(be)S 17 x(the)S 17 x(name)S 16 x(of)S 
+17 x(the)S 17 x(stack)S 17 x(and)S 49 y 237 X(the)S 18 x(second)S 
+19 x(one)S 18 x(the)S 18 x(name)S 18 x(of)S 18 x(the)S 18 x
+(object.)S 1269 Y 237 X F75(Destructor:)S 63 y 270 X F6(The)S 17 x
+(destructor)S 17 x(is)S 17 x(derived)S 17 x(from)S 17 x(the)S 17 x
+(HNCardObject)S 18 x(class.)S 1439 Y 237 X F75(Operator\(s\):)S 67 y 
+299 X F49(void)S 25 x(operator=\(const)S 25 x(HNHyperText&\);)S 50 y 
+299 X(bool)S 25 x(operator==\(const)S 25 x(HNHyperText&\);)S 49 y 
+299 X(bool)S 25 x(operator!=\(const)S 25 x(HNHyperText&\);)S 67 y 
+270 X F6(See)S 20 x([1].)S 1780 Y 237 X F75(Public)S 19 x(member)S
+19 x(variable\(s\):)S 1888 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 66 y 299 X F49(void)S 25 x(LineSpacing\(int\);)S
+25 x(//)S 25 x(\(variable)S 25 x('LineSpacing'\))S 50 y 299 X(int)S
+25 x(LineSpacing\(\))S 66 y 270 X F6(Sets/Returns)S 18 x(the)S 18 x
+(amount)S 18 x(of)S 18 x(the)S 17 x(line)S 18 x(spacing.)S 63 y 
+299 X F49(void)S 25 x(LinkColor\(OrderedCltn&\))S 25 x(const;)S 25 x
+(//)S 25 x(\(variable)S 25 x('LinkColor'\))S 50 y 299 X(void)S 25 x
+(LinkColor\(double,)S 25 x(double,)S 25 x(double,)S 25 x(double\))S
+25 x(const;)S 49 y 299 X(OrderedCltn&)S 25 x(LinkColor\(\))S 25 x
+(const;)S 67 y 270 X F6(Sets/Returns)S 14 x(the)S 14 x(color)S 14 x
+(of)S 14 x(the)S 14 x(default)S 14 x(link)S 14 x(color.)S 19 x(The)S
+14 x(OrderedCltn)S 14 x(must)S 14 x(consist)S 14 x(of)S 14 x(four)S
+14 x(Float)S 14 x(objects.)S 19 x(They)S 14 x(represent)S 50 y 237 X
+(the)S 17 x(red,)S 18 x(green,)S 17 x(blue)S 17 x(and)S 17 x(gray)S
+17 x(values)S 17 x(of)S 17 x(the)S 17 x(default)S 17 x(link)S 17 x
+(color.)S 62 y 299 X F49(void)S 25 x(Link\(int,)S 25 x(int,)S 25 x
+(OrderedCltn&\))S 25 x(const;)S 24 x(//)S 25 x(\(method)S 24 x
+('SetLink'\))S 50 y 299 X(void)S 25 x(Link\(int,)S 25 x(int,)S 25 x
+(const)S 25 x(char*,)S 25 x(const)S 25 x(char*,)S 25 x(const)S 24 x
+(char*\))S 25 x(const;)S 49 y 299 X(OrderedCltn&)S 25 x(Link\(int,)S
+25 x(int\))S 25 x(const;)S 25 x(//)S 25 x(\(method)S 25 x
+('GetLink'\))S 67 y 270 X F6(Sets/Returns)S 14 x(the)S 14 x(link)S
+14 x(with)S 14 x(its)S 14 x(attributes)S 14 x(at)S 14 x(given)S 14 x
+(position)S 14 x(in)S 14 x(the)S 15 x(text.)S 20 x(See)S 15 x(the)S
+14 x(HyperT)S -3 x(extDemo.stack)S 14 x(for)S 14 x(details.)S 62 y 
+299 X F49(void)S 25 x(Update\(\))S 25 x(const;)S 25 x(//)S 25 x
+(\(method)S 25 x('UpdateValue'\))S 67 y 270 X F6(Updates)S 18 x
+(the)S 18 x(text)S 18 x(and)S 18 x(redraws)S 18 x(it)S 18 x(on)S 
+18 x(the)S 18 x(screen.)S 3306 Y 1225 X F48(21)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 421 Y 237 X 
+F5(4.12)S 25 x(Class)S 20 x(HNInterface)S 533 Y 237 X F75(Ancestor)S
+20 x(class\(es\):)S 646 Y 237 X(Descendant)S 19 x(class\(es\):)S 
+758 Y 237 X(Constructor\(s\):)S 69 y 299 X F49(HNInterface\(const)S
+25 x(char*\);)S 66 y 270 X F6(The)S 17 x(constructor)S 17 x(builds)S
+17 x(up)S 17 x(the)S 17 x(connection)S 17 x(with)S 18 x(HyperNeWS.)S
+1006 Y 237 X F75(Destructor:)S 68 y 299 X F49(~HNInterface\(\);)S 
+66 y 270 X F6(The)S 17 x(destructor)S 17 x(shuts)S 18 x(the)S 17 x
+(connection)S 17 x(to)S 17 x(HyperNeWS)S 18 x(down.)S 1253 Y 237 X 
+F75(Operator\(s\):)S 1365 Y 237 X(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 69 y 299 X F49(Dictionary)S 25 x(HandlerDict;)S 
+66 y 270 X F6(This)S 16 x(is)S 17 x(the)S 17 x(Dictionary)S 17 x
+(which)S 16 x(holds)S 17 x(all)S 17 x(the)S 17 x(Handlers)S 16 x
+(for)S 16 x(the)S 16 x(\201listening\201.)S 1613 Y 237 X F75
+(Public)S 19 x(member)S 19 x(function\(s\):)S 68 y 299 X F49(void)S
+25 x(CheckLink\(\);)S 66 y 270 X F6(Checks)S 13 x(the)S 13 x
+(connection)S 13 x(to)S 13 x(HyperNeWS.)S 14 x(If)S 13 x(this)S 13 x
+(check)S 13 x(fails)S 13 x(the)S 13 x(program)S 13 x(will)S 13 x
+(be)S 13 x(terminated)S 13 x(and)S 13 x(a)S 13 x(message)S 13 x
+(will)S 13 x(be)S 13 x(left.)S 63 y 299 X F49(HNGraphObject*)S 25 x
+(Create\(const)S 25 x(char*,)S 25 x(const)S 24 x(char*,)S 25 x
+(const)S 25 x(char*,)S 49 y 847 X(const)S 25 x(char*,)S 25 x(const)S
+24 x(char*\);)S 67 y 270 X F6(Create)S 13 x(an)S 13 x(HyperNeWS)S 
+13 x(object)S 13 x(and)S 13 x(return)S 13 x(the)S 13 x(C++)S 13 x
+(object)S 13 x(pointer.)S 18 x(This)S 13 x(method)S 13 x(allows)S 
+14 x(to)S 13 x(create)S 13 x(stacks,)S 13 x(cards,)S 14 x(buttons)S
+50 y 237 X(etc.)S 21 x(and)S 14 x(to)S 15 x(place)S 14 x(the)S 15 x
+(created)S 14 x(objects)S 14 x(\(if)S 14 x(they)S 14 x(are)S 15 x
+(of)S 15 x(the)S 14 x(kind)S 15 x('HNCardObject'\))S 15 x(on)S 14 x
+(the)S 14 x(stack,)S 15 x(card)S 15 x(or)S 14 x(background.)S 20 x
+(The)S 49 y 237 X(\014rst)S 12 x(ar)S -1 x(gument)S 12 x(must)S 12 x
+(be)S 12 x(the)S 12 x(type)S 12 x(of)S 12 x(object)S 12 x(to)S 12 x
+(create,)S 13 x(for)S 12 x(example)S 12 x(\201HNST)S -3 x(ACK\201)S
+12 x(or)S 12 x(\201HNBUTT)S -1 x(ON\201.)S 18 x(The)S 12 x(second)S
+12 x(ar)S -1 x(gument)S 50 y 237 X(must)S 15 x(be)S 15 x(the)S 15 x
+(name)S 15 x(of)S 15 x(the)S 15 x(object)S 15 x(on)S 15 x(the)S 15 x
+(HyperNeWS)S 15 x(side.)S 22 x(The)S 15 x(last)S 15 x(three)S 15 x
+(ar)S -1 x(guments)S 15 x(depend)S 15 x(on)S 15 x(the)S 15 x(type)S
+15 x(of)S 15 x(object)S 15 x(that)S 50 y 237 X(will)S 16 x(be)S 17 x
+(created.)S 26 x(If)S 16 x(this)S 17 x(is)S 17 x(a)S 17 x(stack)S 
+16 x(these)S 16 x(three)S 16 x(ar)S -1 x(guments)S 16 x(must)S 16 x
+(all)S 16 x(be)S 17 x(NULL.)S 16 x(If)S 16 x(the)S 16 x(object)S 
+16 x(is)S 16 x(a)S 16 x(card)S 16 x(or)S 16 x(a)S 16 x(background)S
+50 y 237 X(the)S 14 x(third)S 14 x(ar)S -1 x(gument)S 16 x(must)S 
+15 x(be)S 14 x(the)S 15 x(name)S 14 x(of)S 14 x(the)S 14 x(stack)S
+14 x(where)S 15 x(it)S 14 x(should)S 15 x(go)S 15 x(to)S 14 x(and)S
+15 x(the)S 15 x(last)S 14 x(two)S 15 x(are)S 15 x(NULL.)S 14 x(For)S
+15 x(all)S 15 x(the)S 15 x(other)S 50 y 237 X(HyperNeWS)S 14 x
+(objects)S 13 x(like)S 14 x(buttons,)S 14 x(canvases)S 13 x(or)S 
+13 x(edittext,)S 14 x(the)S 14 x(third)S 14 x(ar)S -1 x(gument)S 
+13 x(must)S 14 x(be)S 13 x(the)S 14 x(name)S 13 x(of)S 13 x(the)S 
+14 x(stack,)S 14 x(the)S 13 x(forth)S 13 x(the)S 50 y 237 X(type)S
+16 x(of)S 15 x(the)S 16 x(location)S 16 x(object)S 15 x(and)S 16 x
+(the)S 15 x(last)S 15 x(the)S 16 x(name)S 15 x(of)S 16 x(the)S 16 x
+(location)S 15 x(object.)S 24 x(For)S 15 x(example:)S 2387 Y 299 X 
+F49(HNStack)S 25 x(*stack=)S 772 X(\(HNStack*\)Interface.Create\()S
+(\201HNSTACK\201,)S 49 y 772 X(\201stack\201,NULL,NULL,NULL\);)S 
+50 y 299 X(HNCard)S 25 x(*card=)S 772 X
+(\(HNCard*\)Interface.Create\()S
+(\201HNCARD\201,)S 50 y 772 X
+(\201FirstCard\201,\201stack\201,NULL,NULL\);)S 50 y 299 X
+(HNBackground)S 25 x
+(*back=\(HNBackground*\)Interface.Create\(\201HNBACKGROUND)S
+(\201,)S 50 y 772 X
+(\201FirstBackground\201,\201stack\201,NULL,NULL\);)S 49 y 299 X
+(HNButton)S 24 x(*button=)S 49 x(\(HNButton*\)Interface.Create\()S
+(\201HNBUTTON\201,)S 50 y 772 X
+(\201dummy\201,\201stack\201,\201HNSTACK)S
+(\201,\201stack\201\);)S 2856 Y 299 X(String&)S 25 x(Get\(const)S 
+25 x(char*,)S 25 x(const)S 25 x(char*,)S 50 y 598 X(const)S 25 x
+(char*,)S 25 x(const)S 25 x(char*\);)S 66 y 270 X F6(Returns)S 15 x
+(a)S 14 x(value.)S 20 x(The)S 14 x(\014rst)S 14 x(ar)S -1 x(gument)S
+15 x(must)S 15 x(be)S 14 x(the)S 14 x(type)S 14 x(of)S 14 x(the)S 
+14 x(object,)S 14 x(the)S 14 x(second)S 14 x(the)S 14 x(name)S 14 x
+(of)S 14 x(the)S 14 x(object,)S 14 x(the)S 15 x(third)S 14 x(the)S
+50 y 237 X(name)S 16 x(of)S 16 x(the)S 17 x(stack)S 16 x(and)S 16 x
+(the)S 16 x(last)S 16 x(the)S 17 x(name)S 17 x(of)S 16 x(the)S 16 x
+(value)S 16 x(that)S 16 x(should)S 16 x(be)S 16 x(returned.)S 62 y 
+299 X F49(void)S 25 x(Listen\(int)S 25 x(ms=DELAY\);)S 3306 Y 1225 X 
+F48(22)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 270 X 
+F6(Starts)S 20 x(\201listening\201.)S 39 x(The)S 20 x(value)S 21 x
+(that)S 20 x(can)S 20 x(be)S 20 x(given)S 21 x(to)S 20 x(the)S 21 x
+(function)S 20 x(is)S 20 x(there)S 21 x(only)S 20 x(for)S 21 x
+(historical)S 21 x(reasons.)S 38 x(For)S 21 x(more)S 49 y 237 X
+(information)S 20 x(see)S 19 x([2].)S 63 y 299 X F49(OrderedCltn&)S
+25 x(ReadMSG\(int)S 25 x(ms=DELAY\);)S 66 y 270 X F6(Reads)S 20 x
+(a)S 20 x(message.)S 37 x(The)S 20 x(value)S 20 x(that)S 20 x(can)S
+20 x(be)S 20 x(given)S 20 x(to)S 20 x(the)S 20 x(function)S 20 x
+(is)S 20 x(there)S 20 x(only)S 20 x(for)S 20 x(historical)S 20 x
+(reasons.)S 37 x(For)S 20 x(more)S 50 y 237 X(information)S 20 x
+(see)S 19 x([2].)S 62 y 299 X F49(Object*&)S 24 x(ReadSYNC\(int)S 
+25 x(ms=DELAY\);)S 67 y 270 X F6(W)S -2 x(ith)S 16 x(this)S 16 x
+(and)S 16 x(the)S 15 x('Do')S 15 x(function)S 16 x(of)S 16 x(the)S
+15 x(HNGraphObject)S 16 x(class)S 15 x(it)S 16 x(is)S 16 x
+(possible)S 15 x(to)S 15 x(read)S 15 x(data)S 16 x(from)S 16 x
+(HyperNeWS.)S 15 x(Here)S 15 x(is)S 49 y 237 X(an)S 19 x(example)S
+19 x(of)S 19 x(how)S 19 x(it)S 19 x(works:)S 63 y 299 X F49
+(myobject.Do\()S
+(\201)S 25 x(anything)S 25 x(PrintClient)S 25 x(\201\);)S 49 y 299 X
+(Object*)S 25 x(myvalue=myinterface.ReadSYNC\(\);)S 67 y 270 X F6
+(The)S 13 x('anything')S 13 x(stands)S 13 x(for)S 13 x(Postscript)S
+13 x(code)S 13 x(that)S 13 x(must)S 13 x(leave)S 13 x(a)S 13 x
+(value)S 14 x(on)S 13 x(the)S 13 x(stack.)S 18 x(The)S 14 x
+('PrintClient')S 14 x(function)S 13 x(then)S 13 x(sends)S 50 y 237 X
+(this)S 16 x(value)S 16 x(to)S 16 x(the)S 16 x(client)S 16 x(and)S
+16 x(which)S 16 x(can)S 16 x(be)S 16 x(read)S 16 x(by)S 16 x(the)S
+17 x('ReadSYNC')S 17 x(method.)S 62 y 299 X F49(void)S 25 x
+(SendMSG\(const)S 24 x(HNGraphObject&,)S 25 x(const)S 24 x(char*,)S
+50 y 623 X(const)S 24 x(OrderedCltn&)S 25 x(o=NOARGS\);)S 66 y 270 X 
+F6(Sends)S 16 x(a)S 16 x(message.)S 24 x(The)S 16 x(\014rst)S 16 x
+(parameter)S 16 x(is)S 16 x(the)S 16 x(object)S 15 x(where)S 16 x
+(this)S 16 x(message)S 16 x(should)S 16 x(go.)S 24 x(The)S 16 x
+(second)S 16 x(is)S 15 x(the)S 16 x(name)S 16 x(of)S 16 x(the)S 50 y 
+237 X(message)S 17 x(and)S 17 x(the)S 17 x(last)S 17 x(one)S 16 x
+(is)S 17 x(an)S 17 x(OrderedCltn)S 17 x(with)S 17 x(the)S 17 x(ar)S
+-1 x(guments.)S 62 y 299 X F49(void)S 25 x(Set\(const)S 25 x
+(char*,)S 25 x(const)S 25 x(char*,)S 25 x(const)S 24 x(char*,)S 50 y 
+523 X(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 66 y 270 X 
+F6(This)S 16 x(is)S 16 x(the)S 15 x(reverse)S 16 x(function)S 16 x
+(of)S 15 x('Get'.)S 24 x(The)S 16 x(last)S 16 x(ar)S -1 x(gument)S
+16 x(must)S 16 x(be)S 16 x(a)S 16 x(string)S 15 x(that)S 15 x
+(represents)S 15 x(the)S 16 x(value)S 15 x(of)S 15 x(the)S 16 x
+(variable.)S 50 y 237 X(The)S 15 x(string)S 15 x(must)S 15 x(be)S 
+15 x(coded)S 15 x(in)S 15 x(PostScript)S 15 x(syntax.)S 21 x(An)S 
+15 x(array)S 15 x(for)S 15 x(example)S 15 x(looks)S 15 x(like)S 15 x
+(this:)S 21 x(\201[1)S 15 x(2)S 15 x(3)S 15 x(4]\201.)S 3306 Y 1225 X 
+F48(23)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.13)S 25 x(Class)S 21 x(HNName)S 522 Y 237 X F75(Ancestor)S 20 x
+(class\(es\):)S 62 y 270 X F6(HNObject,)S 21 x(Object,)S 20 x
+(NIHCL)S 692 Y 237 X F75(Descendant)S 19 x(class\(es\):)S 800 Y 
+237 X(Constructor\(s\):)S 67 y 299 X F49(HNName\(const)S 25 x
+(char*)S 24 x(s=NULL\);)S 66 y 270 X F6(This)S 17 x(is)S 18 x(the)S
+18 x(normal)S 18 x(constructor)S 18 x(for)S 18 x(a)S 18 x(HNName)S
+17 x(object.)S 1041 Y 237 X F75(Destructor:)S 62 y 270 X F6(The)S 
+17 x(destructor)S 18 x(is)S 17 x(derived)S 17 x(from)S 17 x(the)S 
+18 x(HNObject)S 18 x(class.)S 1211 Y 237 X F75(Operator\(s\):)S 67 y 
+299 X F49(void)S 25 x(operator=\(const)S 25 x(char*\);)S 49 y 299 X
+(void)S 25 x(operator=\(const)S 25 x(HNName&\);)S 50 y 299 X(bool)S
+25 x(operator==\(const)S 25 x(char*\);)S 50 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(char*\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNName&\);)S 50 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(HNName&\);)S 66 y 270 X F6(See)S 20 x
+([1].)S 62 y 299 X F49(operator)S 24 x(char*\(\);)S 50 y 299 X
+(operator)S 24 x(const)S 25 x(char*\(\);)S 67 y 270 X F6(These)S 
+16 x(cast)S 16 x(operators)S 16 x(are)S 16 x(implicitly)S 15 x
+(invoked)S 16 x(when)S 15 x(a)S 16 x('char*')S 15 x(or)S 15 x(a)S 
+16 x('const)S 16 x(char*')S 15 x(is)S 15 x(needed.)S 1879 Y 237 X 
+F75(Public)S 19 x(member)S 19 x(variable\(s\):)S 1987 Y 237 X
+(Public)S 19 x(member)S 19 x(function\(s\):)S 3306 Y 1225 X F48(24)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 431 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.14)S 25 x(Class)S 20 x(HNObject)S 522 Y 237 X F75(Ancestor)S 
+20 x(class\(es\):)S 62 y 270 X F6(Object,)S 21 x(NIHCL)S 692 Y 237 X 
+F75(Descendant)S 19 x(class\(es\):)S 63 y 270 X F6(HNBool,)S 19 x
+(HNName,)S 19 x(HNGraphObject,)S 19 x(HNBackground,)S 18 x
+(HNCardObject,)S 18 x(HNCard,)S 19 x(HNStack,)S 19 x(HNButton,)S 
+18 x(HNCanvas,)S 49 y 237 X(HNColorSelect,)S 18 x(HNEditT)S -3 x
+(ext,)S 18 x(HNHyperT)S -3 x(ext,)S 17 x(HNPullDown,)S 17 x
+(HNSlider)S 912 Y 237 X F75(Constructor\(s\):)S 63 y 270 X F6(The)S
+19 x(constructor)S 19 x(is)S 19 x(protected.)S 1082 Y 237 X F75
+(Destructor:)S 63 y 270 X F6(The)S 16 x(destructor)S 16 x(frees)S 
+16 x(the)S 16 x(internal)S 16 x(structure)S 17 x(that)S 16 x(is)S 
+16 x(used)S 16 x(for)S 16 x(the)S 16 x(C)S 16 x(interface.)S 1253 Y 
+237 X F75(Operator\(s\):)S 66 y 299 X F49(operator)S 24 x
+(hn\210any*\(\);)S 66 y 270 X F6(The)S 11 x(cast)S 11 x(operator)S
+11 x(is)S 11 x(for)S 11 x(those)S 11 x(programmers)S 11 x(who)S 11 x
+(have)S 11 x(to)S 11 x(combine)S 11 x(C)S 11 x(interface)S 11 x
+(functions)S 11 x(with)S 11 x(CPPI)S 11 x(classes.)S 17 x(This)S 
+11 x(makes)S 50 y 237 X(it)S 10 x(possible)S 10 x(to)S 10 x(call)S
+10 x(a)S 10 x(C)S 10 x(function)S 10 x(which)S 10 x(needs)S 10 x(a)S
+10 x(pointer)S 10 x(to)S 10 x(a)S 10 x(hn\210any)S 10 x(structure,)S
+11 x(with)S 10 x(an)S 10 x(instance)S 10 x(of)S 10 x(a)S 11 x(CPPI)S
+10 x(class)S 10 x(as)S 10 x(parameter.)S 1543 Y 237 X F75(Public)S
+19 x(member)S 19 x(variable\(s\):)S 1651 Y 237 X(Public)S 19 x
+(member)S 19 x(function\(s\):)S 3306 Y 1225 X F48(25)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 414 Y 237 X 
+F5(4.15)S 25 x(Class)S 20 x(HNPullDown)S 522 Y 237 X F75(Ancestor)S
+20 x(class\(es\):)S 62 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 692 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 800 Y 237 X
+(Constructor\(s\):)S 67 y 299 X F49(HNPullDown\(hn\210any*)S 24 x
+(a=NULL\);)S 58 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 17 x
+(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S 17 x
+(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 17 x
+(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 50 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X 
+F49(HNPullDown\(const)S 25 x(char*,)S 25 x(const)S 24 x(char*\);)S
+58 y 270 X F6(This)S 14 x(is)S 14 x(the)S 14 x(normal)S 14 x
+(constructor)S 14 x(for)S 15 x(a)S 14 x(HNPullDown)S 14 x(object.)S
+19 x(The)S 14 x(\014rst)S 14 x(ar)S -1 x(gument)S 14 x(must)S 14 x
+(be)S 14 x(the)S 15 x(name)S 14 x(of)S 14 x(the)S 14 x(stack)S 14 x
+(and)S 14 x(the)S 50 y 237 X(second)S 19 x(one)S 18 x(the)S 19 x
+(name)S 18 x(of)S 18 x(the)S 19 x(object.)S 1253 Y 237 X F75
+(Destructor:)S 62 y 270 X F6(The)S 17 x(destructor)S 17 x(is)S 17 x
+(derived)S 17 x(from)S 17 x(the)S 17 x(HNCardObject)S 18 x(class.)S
+1423 Y 237 X F75(Operator\(s\):)S 66 y 299 X F49(void)S 25 x
+(operator=\(const)S 25 x(HNPullDown&\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNPullDown&\);)S 50 y 299 X(bool)S 25 x
+(operator!=\(const)S 25 x(HNPullDown&\);)S 58 y 270 X F6(See)S 20 x
+([1].)S 1755 Y 237 X F75(Public)S 19 x(member)S 19 x
+(variable\(s\):)S 1863 Y 237 X(Public)S 19 x(member)S 19 x
+(function\(s\):)S 66 y 299 X F49(void)S 25 x(ChangeLabel\(bool\);)S
+25 x(//)S 25 x(\(variable)S 25 x('SetLabel?'\))S 50 y 299 X(bool)S
+25 x(ChangeLabel\(\);)S 67 y 270 X F6(The)S 16 x(boolean)S 17 x(is)S
+17 x(TRUE)S 16 x(when)S 17 x(the)S 17 x(label)S 17 x(changes)S 17 x
+(on)S 16 x(selecting)S 16 x(a)S 16 x(menu)S 16 x(item.)S 62 y 299 X 
+F49(void)S 25 x(DrawLabel\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('DrawValue'\))S 66 y 270 X F6(Draws)S 18 x(the)S 19 x(label)S 19 x
+(of)S 19 x(the)S 19 x(menu.)S 62 y 299 X F49(void)S 25 x
+(ShadowColor\(OrderedCltn&\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('ShadowColor'\))S 50 y 299 X(void)S 25 x(ShadowColor\(double,)S 
+25 x(double,)S 25 x(double,)S 24 x(double\);)S 50 y 299 X
+(OrderedCltn&)S 25 x(ShadowColor\(\);)S 67 y 270 X F6(Sets/Returns)S
+15 x(the)S 14 x(shadow)S 15 x(color)S 15 x(of)S 15 x(the)S 15 x
+(menu.)S 22 x(The)S 15 x(OrderedCltn)S 15 x(must)S 15 x(consist)S 
+15 x(of)S 15 x(for)S 15 x(Float)S 15 x(objects.)S 21 x(They)S 14 x
+(represent)S 14 x(the)S 49 y 237 X(red,)S 19 x(green,)S 19 x(blue)S
+18 x(and)S 18 x(gray)S 18 x(values)S 18 x(of)S 18 x(the)S 18 x
+(\014llcolor.)S 63 y 299 X F49(void)S 25 x(ShadowSize\(int\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('ShadowSize'\))S 49 y 299 X(int)S 25 x
+(ShadowSize\(\);)S 67 y 270 X F6(Sets/Returns)S 18 x(the)S 18 x
+(size)S 18 x(\(depth\))S 18 x(of)S 18 x(the)S 18 x(shadow.)S 62 y 
+299 X F49(void)S 25 x(Value\(const)S 25 x(OrderedCltn&\);)S 25 x
+(//)S 25 x(\(variable)S 25 x('Value'\))S 50 y 299 X(OrderedCltn&)S
+25 x(Value\(\);)S 66 y 270 X F6(Sets/Returns)S 16 x(the)S 16 x
+(items)S 16 x(of)S 16 x(the)S 15 x(menu.)S 24 x(The)S 16 x
+(OrderedCltn)S 16 x(consists)S 16 x(of)S 16 x(String)S 15 x
+(objects.)S 3306 Y 1225 X F48(26)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 417 Y 237 X 
+F5(4.16)S 25 x(Class)S 21 x(HNSlider)S 527 Y 237 X F75(Ancestor)S 
+20 x(class\(es\):)S 63 y 270 X F6(HNCardObject,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 18 x(NIHCL)S 700 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 810 Y 237 X
+(Constructor\(s\):)S 67 y 299 X F49(HNSlider\(hn\210any*)S 25 x
+(a=NULL\);)S 67 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 17 x
+(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S 17 x
+(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 17 x
+(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 50 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X 
+F49(HNSlider\(const)S 25 x(char*,)S 25 x(const)S 25 x(char*\);)S 
+66 y 270 X F6(This)S 17 x(is)S 17 x(the)S 17 x(normal)S 17 x
+(constructor)S 17 x(for)S 17 x(a)S 17 x(HNSlider)S 17 x(object.)S 
+29 x(The)S 17 x(\014rst)S 17 x(ar)S -1 x(gument)S 18 x(must)S 17 x
+(be)S 17 x(the)S 17 x(name)S 17 x(of)S 18 x(the)S 18 x(stack)S 17 x
+(and)S 17 x(the)S 50 y 237 X(second)S 19 x(one)S 18 x(the)S 19 x
+(name)S 18 x(of)S 18 x(the)S 19 x(object.)S 1282 Y 237 X F75
+(Destructor:)S 63 y 270 X F6(The)S 17 x(destructor)S 17 x(is)S 17 x
+(derived)S 17 x(from)S 17 x(the)S 17 x(HNCardObject)S 18 x(class.)S
+1455 Y 237 X F75(Operator\(s\):)S 67 y 299 X F49(void)S 25 x
+(operator=\(const)S 25 x(HNSlider&\);)S 50 y 299 X(bool)S 25 x
+(operator==\(const)S 25 x(HNSlider&\))S 25 x(const;)S 50 y 299 X
+(bool)S 25 x(operator!=\(const)S 25 x(HNSlider&\))S 25 x(const;)S 
+66 y 270 X F6(See)S 20 x([1].)S 1798 Y 237 X F75(Public)S 19 x
+(member)S 19 x(variable\(s\):)S 1908 Y 237 X(Public)S 19 x(member)S
+19 x(function\(s\):)S 68 y 299 X F49(void)S 25 x(Box\(bool\);)S 25 x
+(//)S 24 x(\(variable)S 25 x('Box?'\))S 49 y 299 X(bool)S 25 x
+(Box\(\);)S 67 y 270 X F6(The)S 17 x(boolean)S 17 x(is)S 18 x(TRUE)S
+18 x(when)S 17 x(the)S 18 x(slider)S 18 x(has)S 18 x(a)S 18 x(box.)S
+62 y 299 X F49(void)S 25 x(Editable\(bool\);)S 25 x(\(variable)S 
+25 x('Editable?'\))S 50 y 299 X(bool)S 25 x(Editable\(\);)S 66 y 
+270 X F6(The)S 17 x(boolean)S 17 x(is)S 17 x(TRUE)S 17 x(when)S 17 x
+(the)S 17 x(slider)S 17 x(value)S 17 x(can)S 17 x(be)S 17 x
+(changed.)S 63 y 299 X F49(void)S 25 x
+(InActiveColor\(OrderedCltn&\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('InActiveColor'\))S 49 y 299 X(void)S 25 x(InActiveColor\(double,)S
+25 x(double,)S 25 x(double,)S 25 x(double\);)S 50 y 299 X
+(OrderedCltn&)S 25 x(InActiveColor\(\);)S 67 y 270 X F6
+(Sets/Returns)S 14 x(the)S 14 x(inactive)S 14 x(color)S 13 x(of)S 
+13 x(the)S 13 x(slider.)S 18 x(The)S 13 x(OrderedCltn)S 13 x(must)S
+14 x(consist)S 13 x(of)S 13 x(four)S 14 x(Float)S 14 x(objects.)S 
+18 x(They)S 14 x(represent)S 13 x(the)S 50 y 237 X(red,)S 19 x
+(green,)S 19 x(blue)S 18 x(and)S 18 x(gray)S 18 x(values)S 18 x(of)S
+18 x(the)S 18 x(\014llcolor.)S 62 y 299 X F49(void)S 25 x
+(Max\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x('MaxValue'\))S 50 y 
+299 X(int)S 25 x(Max\(\);)S 66 y 270 X F6(Sets/Returns)S 18 x(the)S
+18 x(maximum)S 18 x(of)S 19 x(the)S 19 x(slider.)S 62 y 299 X F49
+(void)S 25 x(Min\(int\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('MinVaue'\))S 50 y 299 X(int)S 25 x(Min\(\);)S 67 y 270 X F6
+(Sets/Returns)S 18 x(the)S 18 x(minimum)S 18 x(of)S 19 x(thee)S 18 x
+(slider.)S 62 y 299 X F49(void)S 25 x(ShowValue\(bool\);)S 25 x(//)S
+25 x(\(variable)S 25 x('ShowValue?'\))S 50 y 299 X(bool)S 25 x
+(ShowValue\(\);)S 66 y 270 X F6(The)S 17 x(boolean)S 17 x(is)S 17 x
+(true)S 17 x(when)S 17 x(the)S 17 x(value)S 17 x(of)S 17 x(the)S 
+17 x(slider)S 17 x(is)S 17 x(shown.)S 3306 Y 1225 X F48(27)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 299 X 
+F49(void)S 25 x(Type\(int\);)S 25 x(//)S 24 x(\(variable)S 25 x
+('SliderType'\))S 49 y 299 X(int)S 25 x(Type\(\);)S 67 y 270 X F6
+(Sets/Returns)S 11 x(the)S 11 x(type)S 11 x(of)S 11 x(the)S 11 x
+(slider.)S 17 x(The)S 11 x(value)S 10 x(BAR)S 10 x(changes)S 10 x
+(the)S 10 x(type)S 10 x(into)S 10 x(a)S 10 x(bar)S 11 x(and)S 10 x
+(the)S 10 x(SCROLL)S 10 x(value)S 10 x(into)S 10 x(a)S 10 x
+(scrollbar.)S 62 y 299 X F49(void)S 25 x(Value\(int\);)S 25 x(//)S
+25 x(\(variable)S 24 x('Value'\))S 50 y 299 X(int)S 25 x
+(Value\(\);)S 66 y 270 X F6(Sets/Returns)S 19 x(the)S 19 x(value)S
+18 x(of)S 18 x(the)S 18 x(slider.)S 63 y 299 X F49(void)S 25 x
+(ValueColor\(OrderedCltn&\);)S 25 x(\(variable)S 24 x
+('ValueColor'\))S 49 y 299 X(void)S 25 x(ValueColor\(double,)S 25 x
+(double,)S 25 x(double,)S 25 x(double\);)S 50 y 299 X(OrderedCltn&)S
+25 x(ValueColor\(\);)S 67 y 270 X F6(Sets/Returns)S 17 x(the)S 17 x
+(color)S 17 x(of)S 17 x(the)S 17 x(value.)S 28 x(The)S 17 x
+(OrderedCltn)S 17 x(must)S 17 x(consist)S 16 x(of)S 17 x(four)S 17 x
+(Float)S 17 x(objects.)S 28 x(They)S 17 x(represent)S 17 x(the)S 
+17 x(red,)S 49 y 237 X(green,)S 19 x(blue)S 18 x(and)S 18 x(gray)S
+18 x(values)S 18 x(of)S 18 x(the)S 18 x(\014llcolor.)S 63 y 299 X 
+F49(void)S 25 x(Vertical\(bool\);)S 25 x(//)S 25 x(\(variable)S 25 x
+('Vertical?'\))S 49 y 299 X(bool)S 25 x(Vertical\(\);)S 67 y 270 X 
+F6(The)S 16 x(boolean)S 16 x(is)S 16 x(TRUE)S 17 x(when)S 17 x(the)S
+16 x(slider's)S 16 x(height)S 16 x(is)S 17 x(greater)S 16 x(than)S
+16 x(its)S 16 x(width.)S 3306 Y 1225 X F48(28)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 417 Y 237 X 
+F5(4.17)S 25 x(Class)S 21 x(HNStack)S 527 Y 237 X F75(Ancestor)S 
+20 x(class\(es\):)S 63 y 270 X F6(HNBackground,)S 18 x
+(HNGraphObject,)S 18 x(HNObject,)S 18 x(Object,)S 17 x(NIHCL)S 700 Y 
+237 X F75(Descendant)S 19 x(class\(es\):)S 810 Y 237 X
+(Constructor\(s\):)S 67 y 299 X F49(HNStack\(hn\210any*)S 25 x
+(any=NULL\);)S 67 y 270 X F6(This)S 17 x(constructor)S 17 x(is)S 
+17 x(espcially)S 17 x(meant)S 17 x(for)S 18 x(internal)S 18 x(use)S
+17 x(and)S 17 x(for)S 17 x(those)S 17 x(programmers)S 18 x(who)S 
+17 x(have)S 17 x(to)S 18 x(combine)S 17 x(C)S 17 x(interface)S 50 y 
+237 X(functions)S 19 x(with)S 19 x(CPPI)S 19 x(classes.)S 62 y 299 X 
+F49(HNStack\(const)S 25 x(char*\);)S 66 y 270 X F6(This)S 18 x(is)S
+18 x(the)S 18 x(normal)S 17 x(constructor)S 17 x(for)S 17 x(a)S 17 x
+(HNStack)S 18 x(object.)S 29 x(The)S 17 x(\014rst)S 17 x(ar)S -1 x
+(gument)S 18 x(must)S 17 x(be)S 18 x(the)S 17 x(name)S 18 x(of)S 
+18 x(the)S 18 x(stack)S 18 x(and)S 17 x(the)S 50 y 237 X(second)S 
+19 x(one)S 18 x(the)S 19 x(name)S 18 x(of)S 18 x(the)S 19 x
+(object.)S 1282 Y 237 X F75(Destructor:)S 67 y 299 X F49
+(~HNStack\(\);)S 67 y 270 X F6(The)S 17 x(destructor)S 16 x
+(removes)S 17 x(the)S 16 x(stack)S 16 x(on)S 17 x(both)S 16 x
+(sides)S 17 x(of)S 17 x(the)S 17 x(interface.)S 1526 Y 237 X F75
+(Operator\(s\):)S 67 y 299 X F49(void)S 25 x(operator=\(const)S 25 x
+(HNStack&\);)S 50 y 299 X(bool)S 25 x(operator==\(const)S 25 x
+(HNStack&\);)S 50 y 299 X(bool)S 25 x(operator!=\(const)S 25 x
+(HNStack&\);)S 66 y 270 X F6(See)S 20 x([1].)S 1869 Y 237 X F75
+(Public)S 19 x(member)S 19 x(variable\(s\):)S 1979 Y 237 X(Public)S
+19 x(member)S 19 x(function\(s\):)S 67 y 299 X F49(void)S 25 x
+(Close\(\);)S 25 x(//)S 25 x(\(method)S 25 x('CloseStack'\))S 67 y 
+270 X F6(Closes)S 20 x(the)S 20 x(stack.)S 62 y 299 X F49(void)S 
+25 x(Connect\(\);)S 25 x(//)S 24 x(\(method)S 25 x('Connect'\))S 
+66 y 270 X F6(Connects)S 14 x(the)S 14 x(stack)S 14 x(to)S 15 x
+(HyperNeWS.)S 14 x(A)S 15 x(stack)S 14 x(can)S 15 x(only)S 15 x
+(receive)S 14 x(messages)S 14 x(when)S 15 x(connected)S 15 x(to)S 
+14 x(HyperNeWS.)S 63 y 299 X F49(void)S 25 x(CopyDraw\(\);)S 25 x
+(//)S 25 x(\(method)S 25 x('CopyDraw'\))S 66 y 270 X F6(Copies)S 
+16 x(the)S 16 x(complete)S 17 x(shape)S 17 x(of)S 17 x(the)S 17 x
+(stack)S 17 x(as)S 17 x(a)S 17 x(drawing)S 16 x(to)S 17 x(the)S 17 x
+(clipboard.)S 62 y 299 X F49(void)S 25 x(CopyShape\(\);)S 25 x(//)S
+25 x(\(method)S 25 x('CopyShape'\))S 67 y 270 X F6(Copies)S 16 x
+(only)S 17 x(the)S 17 x(shape)S 16 x(of)S 17 x(the)S 17 x(stack)S 
+17 x(as)S 16 x(a)S 17 x(drawing)S 16 x(to)S 16 x(the)S 17 x
+(clipboard.)S 62 y 299 X F49(void)S 25 x(Creator\(const)S 24 x
+(char*\);)S 25 x(\(variable)S 25 x('Creator'\))S 50 y 299 X(const)S
+25 x(char*)S 25 x(Creator\(\);)S 66 y 270 X F6(Sets)S 19 x(the)S 
+18 x(name)S 18 x(of)S 18 x(the)S 18 x(creator)S 18 x(of)S 18 x(the)S
+18 x(stack.)S 62 y 299 X F49(void)S 25 x(Drag\(bool\);)S 25 x(//)S
+25 x(\(variable)S 24 x('Drag'\))S 50 y 299 X(bool)S 25 x(Drag\(\);)S
+67 y 270 X F6(The)S 17 x(boolean)S 17 x(is)S 17 x(TRUE)S 18 x(when)S
+17 x(the)S 17 x(stack)S 18 x(can)S 18 x(be)S 17 x(dragged.)S 62 y 
+299 X F49(void)S 25 x(FillColor\(OrderedCltn&\);)S 50 y 299 X(void)S
+25 x(FillColor\(double,)S 25 x(double,)S 25 x(double,)S 25 x
+(double\);)S 66 y 270 X F6(Sets)S 16 x(the)S 16 x(\014llcolor)S 16 x
+(of)S 16 x(the)S 16 x(stack.)S 25 x(The)S 16 x(OrderedCltn)S 16 x
+(must)S 16 x(consist)S 16 x(of)S 15 x(four)S 16 x(Float)S 16 x
+(objects.)S 25 x(They)S 16 x(represent)S 16 x(the)S 16 x(red,)S 16 x
+(green,)S 50 y 237 X(blue)S 15 x(and)S 15 x(gray)S 14 x(values)S 
+15 x(of)S 14 x(the)S 15 x(\014llcolor.)S 21 x(This)S 14 x(only)S 
+15 x(works)S 15 x(when)S 15 x(the)S 14 x(shape)S 15 x(of)S 15 x
+(the)S 14 x(stack)S 14 x(is)S 15 x(a)S 15 x(real)S 15 x(rectangle.)S
+3306 Y 1225 X F48(29)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 299 X 
+F49(void)S 25 x(GoHomeCard\(\);)S 24 x(//)S 25 x(\(method)S 24 x
+('GoHomeCard'\))S 66 y 270 X F6(Goes)S 18 x(to)S 19 x(the)S 18 x
+(\014rst)S 18 x(card)S 18 x(of)S 18 x(the)S 19 x(stack.)S 62 y 299 X 
+F49(void)S 25 x(GoLastCard\(\);)S 24 x(//)S 25 x(\(method)S 24 x
+('GoLastCard'\))S 67 y 270 X F6(Goes)S 18 x(to)S 19 x(the)S 18 x
+(last)S 18 x(card)S 18 x(of)S 18 x(the)S 19 x(stack.)S 62 y 299 X 
+F49(void)S 25 x(GoNextCard\(\);)S 24 x(//)S 25 x(\(method)S 24 x
+('GoNextCard'\))S 66 y 270 X F6(Goes)S 18 x(to)S 19 x(the)S 18 x
+(next)S 18 x(card)S 19 x(of)S 18 x(the)S 18 x(stack.)S 63 y 299 X 
+F49(void)S 25 x(GoPreviousCard\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('GoPreviousCard'\))S 66 y 270 X F6(Goes)S 18 x(to)S 18 x(the)S 18 x
+(previous)S 19 x(card)S 18 x(of)S 18 x(the)S 18 x(stack.)S 62 y 
+299 X F49(void)S 25 x(GotoCard\(const)S 25 x(HNCard&\);)S 24 x(//)S
+25 x(\(method)S 24 x('GotoCard'\))S 50 y 299 X(void)S 25 x
+(GotoCard\(const)S 25 x(char*\);)S 50 y 299 X(void)S 25 x
+(GotoCard\(int\);)S 66 y 270 X F6(Goes)S 17 x(to)S 18 x(the)S 17 x
+(speci)S
+(\014ed)S 17 x(card.)S 29 x(The)S 17 x(HNCard)S 17 x(object)S 17 x
+(is)S 18 x(the)S 18 x(one)S 17 x(where)S 17 x(to)S 18 x(go,)S 18 x
+(the)S 17 x(second)S 17 x(is)S 17 x(the)S 17 x(name)S 18 x(of)S 18 x
+(the)S 17 x(card)S 17 x(and)S 50 y 237 X(the)S 18 x(third)S 19 x
+(the)S 19 x(number)S 19 x(of)S 19 x(the)S 18 x(card.)S 62 y 299 X 
+F49(void)S 25 x(Hide\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('Hide'\))S 67 y 270 X F6(Hides)S 20 x(the)S 20 x(stack.)S 62 y 
+299 X F49(void)S 25 x(Iconify\(\);)S 25 x(//)S 24 x(\(method)S 25 x
+('IconifyStack'\))S 66 y 270 X F6(Iconi\014es)S 20 x(the)S 20 x
+(stack.)S 63 y 299 X F49(void)S 25 x(MinHeight\(int\);)S 25 x(//)S
+25 x(\(variable)S 25 x('MinHeight'\))S 50 y 299 X(int)S 25 x
+(MinHeight\(\);)S 66 y 270 X F6(Sets/Returns)S 18 x(the)S 17 x
+(minimum)S 18 x(of)S 18 x(the)S 18 x(stack)S 18 x(height.)S 62 y 
+299 X F49(void)S 25 x(MinWidth\(int\);)S 25 x(//)S 25 x(\(variable)S
+25 x('MinWidth'\))S 50 y 299 X(int)S 25 x(MinWidth\(\);)S 66 y 270 X 
+F6(Sets/Returns)S 18 x(the)S 18 x(minimum)S 18 x(of)S 18 x(the)S 
+18 x(stack)S 18 x(width.)S 63 y 299 X F49(void)S 25 x(Move\(int,)S
+25 x(int\);)S 25 x(//)S 25 x(\(method)S 25 x('Move'\))S 66 y 270 X 
+F6(Moves)S 20 x(the)S 19 x(stack.)S 62 y 299 X F49(void)S 25 x
+(PasteShape\(\);)S 24 x(//)S 25 x(\(method)S 24 x('PasteShape'\))S
+67 y 270 X F6(Pasts)S 17 x(a)S 18 x(drwaing)S 18 x(out)S 17 x(of)S
+17 x(the)S 17 x(clipboard)S 18 x(onto)S 18 x(the)S 17 x(stack.)S 
+62 y 299 X F49(void)S 25 x(Redisplay\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('Redisplay'\))S 67 y 270 X F6(Redisplays)S 19 x
+(the)S 19 x(whole)S 18 x(stack.)S 62 y 299 X F49(void)S 25 x
+(Retained\(bool\);)S 25 x(//)S 25 x(\(variable)S 25 x('Retained'\))S
+50 y 299 X(bool)S 25 x(Retained\(\);)S 66 y 270 X F6(If)S 17 x(the)S
+17 x(boolean)S 17 x(is)S 17 x(TRUE)S 17 x(the)S 17 x(stack)S 17 x
+(will)S 17 x(be)S 17 x(in)S 17 x(retained)S 17 x(mode.)S 62 y 299 X 
+F49(void)S 25 x(SaveBehind\(bool\);)S 25 x(//)S 25 x(\(variable)S 
+25 x('SaveBehind'\))S 50 y 299 X(bool)S 25 x(SaveBehind\(\);)S 67 y 
+270 X F6(The)S 17 x(boolean)S 17 x(is)S 17 x(TRUE)S 17 x(when)S 17 x
+(the)S 16 x(stack)S 17 x(is)S 17 x(in)S 17 x(savebehind)S 17 x
+(mode.)S 62 y 299 X F49(void)S 25 x(Save\(const)S 25 x(char*\);)S 
+25 x(//)S 25 x(\(method)S 25 x('SaveStack'\))S 66 y 270 X F6(Saves)S
+18 x(the)S 18 x(stack)S 18 x(under)S 19 x(the)S 18 x(given)S 18 x
+(name.)S 62 y 299 X F49(void)S 25 x(Show\(\);)S 25 x(//)S 25 x
+(\(method)S 25 x('SaveStack'\))S 67 y 270 X F6(Shows)S 20 x(the)S 
+20 x(stack.)S 62 y 299 X F49(void)S 25 x(Size\(unsigned)S 24 x
+(int,unsigned)S 25 x(int\);)S 25 x(//)S 24 x(\(method)S 25 x
+('Size'\))S 67 y 270 X F6(Changes)S 19 x(the)S 19 x(size)S 19 x(of)S
+19 x(the)S 19 x(stack.)S 62 y 299 X F49(void)S 25 x
+(StrokeColor\(OrderedCltn&\);)S 25 x(//)S 25 x(\(method)S 25 x
+('StrokeColor'\))S 50 y 299 X(void)S 25 x(StrokeColor\(double,)S 
+25 x(double,)S 25 x(double,)S 24 x(double\);)S 66 y 270 X F6(Sets)S
+16 x(the)S 16 x(\014llcolor)S 16 x(of)S 16 x(the)S 16 x(stack.)S 
+25 x(The)S 16 x(OrderedCltn)S 16 x(must)S 16 x(consist)S 16 x(of)S
+15 x(four)S 16 x(Float)S 16 x(objects.)S 25 x(They)S 16 x
+(represent)S 16 x(the)S 16 x(red,)S 16 x(green,)S 50 y 237 X(blue)S
+15 x(and)S 15 x(gray)S 14 x(values)S 15 x(of)S 14 x(the)S 15 x
+(\014llcolor.)S 21 x(This)S 14 x(only)S 15 x(works)S 15 x(when)S 
+15 x(the)S 14 x(shape)S 15 x(of)S 15 x(the)S 14 x(stack)S 14 x(is)S
+15 x(a)S 15 x(real)S 15 x(rectangle.)S 3306 Y 1225 X F48(30)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 1054 0 XY
+%%EndPageSetup
+1054 194 XY F48(HyperNeWS)S 13 x(C++)S 13 x(Interface)S 336 Y 299 X 
+F49(void)S 25 x(ToBack\(\);)S 25 x(//)S 25 x(\(method)S 25 x
+('ToBack'\))S 66 y 270 X F6(Places)S 18 x(the)S 18 x(stack)S 17 x
+(behind)S 18 x(all)S 18 x(other)S 17 x(stacks)S 17 x(and)S 18 x
+(windows.)S 62 y 299 X F49(void)S 25 x(ToFront\(\);)S 25 x(//)S 24 x
+(\(method)S 25 x('ToFront'\))S 67 y 270 X F6(Places)S 18 x(the)S 
+18 x(stack)S 17 x(in)S 17 x(front)S 17 x(all)S 18 x(other)S 17 x
+(stacks)S 17 x(and)S 18 x(windows.)S 62 y 299 X F49(int)S 25 x
+(X\(\);)S 24 x(//)S 25 x(\(variable)S 25 x('ScreenX'\))S 66 y 270 X 
+F6(Returns)S 17 x(the)S 17 x(absolute)S 17 x(x)S 17 x(position)S 
+18 x(of)S 17 x(the)S 17 x(stack)S 18 x(on)S 17 x(the)S 17 x
+(screen.)S 63 y 299 X F49(int)S 25 x(Y\(\);)S 24 x(//)S 25 x
+(\(variable)S 25 x('ScreenY'\))S 66 y 270 X F6(Returns)S 17 x(the)S
+17 x(absolute)S 17 x(x)S 17 x(position)S 18 x(of)S 17 x(the)S 17 x
+(stack)S 18 x(on)S 17 x(the)S 17 x(screen.)S 3306 Y -68 x F48(31)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 65 46 343 803
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 237 0 XY
+%%EndPageSetup
+237 399 XY F47(Appendix)S 29 x(A)S 50 x(Object)S 29 x(Hierachie)S 
+283 2508 SXY
+ 0 SPB /ChartCheckPoint save def /showpage {} def Xpos
+Ypos translate 90 100 div dup scale 0 65536 div neg
+0 65536 div neg translate 
+
+283 2508 SXY
+%%BeginFile: /home/dack/PubDocs/doc/OH.eps
+%!PS-HyperNeWS drawing-
+%%BoundingBox:0 0 512 524.8
+save /psnewssav exch def
+
+% "@(#)drawlib.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {0 0 PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix exch concat} def
+/SM {setmatrix} def
+/BO {gsave newpath concat} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+
+/AR {	%  c s a x y --
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 3 -1 roll -20 20 arc 0 0 lineto
+	setmatrix FL
+} def
+/DA {	% x y --
+	matrix currentmatrix 3 1 roll
+	scale 0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IC {	% str w h --
+	scale LoadImage imagecanvas
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	systemdict /initgraphics get exec 
+	#Matrisk# setmatrix 
+} def
+/showpage {} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	systemdict /initgraphics get exec
+	#Matrisk# setmatrix
+	500 dict begin
+} def
+/EEPS {
+	end grestore end
+	restore
+} def
+gsave
+0.400 0.400 scale
+[1 0 0 1 0 0 ] BO
+[1 0 0 1 0 0 ] BO
+1280 1312 DR
+2 [1 1 1] [1 1 1] FS
+EO
+[1 0 0 1 64 122.200 ] BO
+[1 0 0 1 992 320 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNPullDown)] [0 0 0] 23.9999 /Helvetica SF 136.006 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 960 256 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNSlider)] [0 0 0] 23.9999 /Helvetica SF 95.9982 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 416 896 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [1 0.2 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNObject)] [0 0 0] 23.9999 /Helvetica SF 104.015 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 64 992 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNInterface)] [0 0 0] 23.9999 /Helvetica SF 128.039 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 768 704 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNName)] [0 0 0] 23.9999 /Helvetica SF 98.6627 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 64 704 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNBool)] [0 0 0] 23.9999 /Helvetica SF 82.6787 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 416 704 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [1 0.2 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNGraphObject)] [0 0 0] 23.9999 /Helvetica SF 170.711 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 768 512 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [1 0.2 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNCardObject)] [0 0 0] 23.9999 /Helvetica SF 156.022 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 128 512 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNBackground)] [0 0 0] 23.9999 /Helvetica SF 162.719 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 256 320 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNStack)] [0 0 0] 23.9999 /Helvetica SF 94.6791 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 544 320 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNButton)] [0 0 0] 23.9999 /Helvetica SF 104.039 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 576 256 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNCanvas)] [0 0 0] 23.9999 /Helvetica SF 116.015 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 608 192 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNColorSelect)] [0 0 0] 23.9999 /Helvetica SF 158.686 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 928 192 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNEditText)] [0 0 0] 23.9999 /Helvetica SF 122.686 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 514 1088 ] BO
+0 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 90 0 -160 AR
+EO
+[1 0 0 1 514 896 ] BO
+0 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 90 0 -160 AR
+EO
+[1 0 0 1 514 1088 ] BO
+352 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 155.556 352 -160 AR
+EO
+[1 0 0 1 514 896 ] BO
+-352 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 24.444 -352 -160 AR
+EO
+[1 0 0 1 514 896 ] BO
+352 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 155.556 352 -160 AR
+EO
+[1 0 0 1 514 704 ] BO
+-288 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 29.0546 -288 -160 AR
+EO
+[1 0 0 1 514 704 ] BO
+352 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 155.556 352 -160 AR
+EO
+[1 0 0 1 226 512 ] BO
+-128 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 51.3402 -128 -160 AR
+EO
+[1 0 0 1 226 512 ] BO
+128 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 128.66 128 -160 AR
+EO
+[1 0 0 1 866 512 ] BO
+-96 -224 LN
+1 [0 0 0] ST
+[0 0 0] 12 66.8014 -96 -224 AR
+EO
+[1 0 0 1 866 512 ] BO
+-64 -288 LN
+1 [0 0 0] ST
+[0 0 0] 12 77.4712 -64 -288 AR
+EO
+[1 0 0 1 866 512 ] BO
+128 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 128.66 128 -160 AR
+EO
+[1 0 0 1 866 512 ] BO
+96 -224 LN
+1 [0 0 0] ST
+[0 0 0] 12 113.199 96 -224 AR
+EO
+[1 0 0 1 866 512 ] BO
+64 -288 LN
+1 [0 0 0] ST
+[0 0 0] 12 102.529 64 -288 AR
+EO
+[1 0 0 1 866 512 ] BO
+-128 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 51.3402 -128 -160 AR
+EO
+[1 0 0 1 1026 192 ] BO
+0 -160 LN
+1 [0 0 0] ST
+[0 0 0] 12 90 0 -160 AR
+EO
+[1 0 0 1 0 320 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNCard)] [0 0 0] 23.9999 /Helvetica SF 86.6627 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 416 1088.000 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [1 0.2 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(Object)] [0 0 0] 23.9999 /Helvetica SF 69.3596 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 768 896.000 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNHandler)] [0 0 0] 23.9999 /Helvetica SF 118.678 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 928 -0.000 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 8 0.400 ] BO
+[(HNHyperText)] [0 0 0] 23.9999 /Helvetica SF 145.343 1 TS 7.59998 -25.9999 TC
+EO
+EO
+EO
+[1 0 0 1 323 221.600 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [0.5 1 1] FS
+EO
+[1 0 0 1 11 32 ] BO
+[(  regular class  )] [0 0 0] 23.9999 /Helvetica SF 169.415 1 TS 7.59998 -25.9999 TC
+EO
+EO
+[1 0 0 1 67 221.600 ] BO
+[1 0 0 1 0 0 ] BO
+192 32 DR
+1 [0 0 0] [1 0.2 1] FS
+EO
+[1 0 0 1 7 32.400 ] BO
+[(  abstract class  )] [0 0 0] 23.9999 /Helvetica SF 177.407 1 TS 7.59998 -25.9999 TC
+EO
+EO
+EO
+showpage grestore psnewssav restore
+
+%%EndFile
+283 2508 SXY
+ ChartCheckPoint restore 0 SPE 
+1225 3306 XY F48(32)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 314 753
+
+%%PageBoundingBox: (atend)
+%%BeginPageSetup
+1000 BP 3507 2481 PM /paper-automatic false SPS 237 0 XY
+%%EndPageSetup
+237 398 XY F47(Appendix)S 30 x(B)S 50 x(References)S 489 Y 270 X F6
+([1])S 15 x(Keith)S 15 x(E.)S 15 x(Gorlen,)S 16 x(Sanford)S 15 x
+(M.)S 15 x(Orlow,)S 15 x(Perrey)S 15 x(S.)S 15 x(Plexico,)S 16 x
+('Data)S 15 x(Abstraction)S 16 x(and)S 16 x(Object-Oriented)S 15 x
+(Programming)S 15 x(in)S 50 y 237 X(C++',)S 18 x(John)S 18 x(W)S 
+-2 x(iley)S 18 x(&)S 18 x(Sons,)S 19 x(Chichester,)S 19 x(UK,)S 18 x
+(1990.)S 58 y 270 X([2])S 15 x(Arthur)S 15 x(A.)S 15 x(van)S 15 x
+(Hof)S -1 x(f,)S 15 x('HyperNeWS)S 14 x(1.4)S 15 x(User)S 15 x
+(Guide)S 15 x(and)S 15 x(Reference)S 15 x(Manual',)S 15 x(The)S 15 x
+(T)S -1 x(uring)S 14 x(Institute,)S 16 x(Glasgow,)S 15 x(UK,)S 50 y 
+237 X(1990.)S 58 y -60 x([3])S 16 x(Sun)S 16 x(Microsystems,)S 18 x
+('NeWS)S 16 x(2.1)S 17 x(Programmer's)S 17 x(Guide',)S 18 x(USA,)S
+16 x(1990.)S 58 y 270 X([4])S 15 x(Adobe)S 15 x(Systems)S 16 x
+(Incorporated,)S 16 x('PostScript)S 15 x(Language)S 15 x
+(References)S 16 x(Manual',)S 16 x(USA,)S 15 x(1985.)S 3306 Y 1225 X 
+F48(33)S
+%%PageTrailer
+/paper-automatic true SPS 1 PP EP
+%%PageBoundingBox: 57 46 539 754
+
+%%Trailer
+EndDviLaserDoc
+
+%%BoundingBox: 57 46 539 803
+%%Pages: 36
+%%DocumentFonts: Times-Bold Helvetica-Bold Helvetica Times-Roman
+%%+ Courier Times-BoldItalic

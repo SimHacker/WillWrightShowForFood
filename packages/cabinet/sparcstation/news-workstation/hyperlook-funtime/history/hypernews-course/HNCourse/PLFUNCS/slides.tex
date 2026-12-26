@@ -1,0 +1,1011 @@
+\begin{slide}{}
+{  {\bf hn\_start/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+This command starts the HyperNeWS interface.  If HyperNeWS is already
+running, Prolog connects to it.  Otherwise it will start HyperNeWS.  Do not
+attempt to make a saved state of your Prolog program after having called
+this routine.  This routine gives the client program the default name
+{\bf prolog}.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_start/1}{\small (+Name)}}
+
+{DESCRIPTION}
+
+{\small
+Performs the same function as {\sf hn\_start/0 }  except
+that
+the name of the client program is supplied as the atom {\it Name}.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_stop/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+This routine disconnects Prolog from HyperNeWS.  However, it does not
+kill HyperNeWS.  It is safe to make a saved state of your Prolog program
+after calling this routine.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_run/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+This routine receives messages from HyperNeWS within an event loop.
+It
+calls the routine {\sf hn\_read/1 }  to wait for user input then
+{\sf hn\_message/3 }  to process the message received.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_run/1}{\small (+TimeOut)}}
+
+{DESCRIPTION}
+
+{\small
+This routine receives messages from HyperNeWS within an event loop.
+It
+calls the routine {\sf hn\_read/2 }  supplying an integer
+timeout value (in micro seconds).  If no user input has occured within the
+specified period,  the atom {\bf timeout}  is returned.  Otherwise a message
+from a HyperNeWS object will be present.  It then calls {\sf hn\_message/3 }  to process the message received.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_message/3}{\small (+Object, +Message,
++Args)}}
+
+{DESCRIPTION}
+
+{\small
+You should supply clauses for this routine if you use the standard control
+loop {\sf hn\_run/0 } . It is called by the control loop after
+data
+has been read from HyperNeWS. The arguments (see
+Section~\ref{subsec:responding} ) are returned from HyperNeWS
+through {\sf hn\_read/1 } .  Your clauses should allow
+messages to be handled by matching on object, message name or
+argument values.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the communication cannot be made successfully with
+HyperNeWS.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_flush\_input/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+Flush pending input from HyperNeWS.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_flush/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+Flush pending output to HyperNeWS.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_ok/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+Checks the status of the connection between Prolog and HyperNeWS.  It
+returns {\bf true}  if HyperNeWS is still running and the connection is good.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_verbose/1}{\small (+Flag)}}
+
+{DESCRIPTION}
+
+{\small
+Turns on or off verbose message information. Call with the argument
+{\bf on} 
+to turn on, or {\bf off}  to turn off.  Verbose is initially turned off.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_clear/0}{\small }}
+
+{DESCRIPTION}
+
+{\small
+The prolog routines use a stack structure to communicate their arguments
+and results from and to HyperNeWS. This predicate clears the
+communication stack. 
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_read/1}{\small (-Data)}}
+
+{DESCRIPTION}
+
+{\small
+Reads data from HyperNeWS.  If no data is present, the routine waits
+until
+input is available. Data is returned as the Prolog term
+{\tt message(Object,Message,Args)}. {\it Object, Message}  and {\it Args}  are
+defined in Section~\ref{subsec:responding}
+
+
+}{ERRORS}
+
+{\small 
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_read/2}{\small (-Data,+Delay)}}
+
+{DESCRIPTION}
+
+{\small
+Reads data from HyperNeWS.  If no data is present, the routine waits
+for
+{\it Delay}  micro seconds.  If no input is received within this time period, the
+atom {\bf timeout}  is returned. Otherwise data is returned  as the Prolog term
+{\tt message(Object,Message,Args)}. {\it Object, Message}  and {\it Args}  are
+defined in Section~\ref{subsec:responding} .
+
+
+}{ERRORS}
+
+{\small 
+Fails if  the argument {\it Delay}  is not an integer.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_send/3}{\small (+Object,+Message,+Args)}}
+
+{DESCRIPTION}
+
+{\small
+Sends the message {\it Message}  to the HyperNeWS object {\it Object} with the
+list of arguments given in {\it Args}. Details of the format of the arguments are
+given in Section~\ref{subsec:responding} .
+
+
+}{ERRORS}
+
+{\small 
+Arguments must be correctly typed otherwise the predicate fails.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_ps/1}{\small (+PostScript)}}
+
+{DESCRIPTION}
+
+{\small
+Sends the given PostScript code to the NeWS server.
+
+
+}{ERRORS}
+
+{\small 
+Arguments must be correctly typed otherwise the predicate fails.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_write/1}{\small (+Data)}}
+
+{DESCRIPTION}
+
+{\small
+Determines the type of the data, before writing it to HyperNeWS in a
+suitable format. See Section~\ref{subsec:typeconversion}  for details
+of data type conversion between Prolog and HyperNeWS.
+
+
+}{ERRORS}
+
+{\small 
+Arguments must be correctly typed otherwise the predicate fails.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_get/3}{\small (+Object,+Var,-Value)}}
+
+{DESCRIPTION}
+
+{\small
+Returns in {\tt Value,}  the current value of the instance variable
+{\tt Var}  from the
+HyperNeWS object {\tt Object} .  See Section~\ref{subsec:sysobjinstances}  for details of which variables are appropriate for each
+object class.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or the variable is not an instance
+variable
+within the object's class.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_put/3}{\small (+Object,+Var,+Value)}}
+
+{DESCRIPTION}
+
+{\small
+Sets the instance variable {\tt Var}  within the HyperNeWS object
+{\tt Object}  to
+{\tt Value}. The instance variable must be capable of being set. See
+Section~\ref{subsec:sysobjinstances}  for details of which variables
+are appropriate for each object class.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, if the variable is not an instance
+variable
+within the object's class or if the value given is not of the correct type.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_set\_text/2}{\small (+Stack:edittext(Object),+Text)}}
+
+{DESCRIPTION}
+
+{\small
+Sets the edittext object on the given stack to the value of the text
+by
+sending a {\bf Setvalue}  message. The {\tt Text}  argument should take one of
+the following forms:
+
+\begin{enumerate}
+\item
+An {\tt atom}. Useful for setting the object to a single
+line of text.
+\item
+A list of {\tt string(TextLine)}  terms.  Each {\tt TextLine} argument holds a
+single line of  text as an atom.
+\item
+The term {\tt text(TextList)}. where {\tt TextList}  is
+a list of atoms, one per
+line of text.
+\end{enumerate}
+
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or if the text is not in the format
+described
+above.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_get\_text/2}{\small (+Stack:edittext(Object),-Text)}}
+
+{DESCRIPTION}
+
+{\small
+Returns the current value of the edittext object on the given stack.
+{\tt Text}  is
+returned as a list of {\tt string(TextLine)}  terms.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_show/1}{\small (+Object)}}
+
+{DESCRIPTION}
+
+{\small
+Show the given object.  If the object is a stack, the client is first
+connected. 
+No action is taken if the object is already visible.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the given object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_hide/1}{\small (+Object)}}
+
+{DESCRIPTION}
+
+{\small
+Hide the given object.  Connection is not broken if the object is a
+stack. 
+No action is taken if the object is already hidden.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_connect/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Connect the client program to the given stack.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_exists/1}{\small (+Object)}}
+
+{DESCRIPTION}
+
+{\small
+Returns true if the given object exists.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_update/1}{\small (+Object)}}
+
+{DESCRIPTION}
+
+{\small
+Updates the object (the object will be redrawn).
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_lock\_update/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Lock all updates for the given stack.  Updates will be performed when
+the
+stack is unlocked.  No action is taken if the stack is already locked.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_unlock\_update/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Unlock all updates for the given stack.  Any changes to the stack since
+it
+was locked will be performed.  No action is taken if the stack is already
+unlocked.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_stack\_copy/2}{\small (+stack(Stack),-stack(NewStack)}}
+
+{DESCRIPTION}
+
+{\small
+Create a new copy of the given stack, returning its (unique) name as
+the
+{\tt NewStack}  argument.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_save/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Save the stack using its current name.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_save\_as/2}{\small (+stack(Stack),Name)}}
+
+{DESCRIPTION}
+
+{\small
+Give the stack a new name and save it.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist, or if the name is not atomic.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_rename/3}{\small (+Stack:Object,+Name,-Stack:NewObject)}}
+
+{DESCRIPTION}
+
+{\small
+Rename the object to the atom {\tt NewStack}. Stacks cannot be
+renamed
+using this predicate.  To rename a stack use the {\sf hn\_save/1 }  or {\sf hn\_save\_as/2 }  routine.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack or object does not exist, or if the name is not
+atomic.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_new\_object/2}{\small (+stack(Stack),+Name)}}
+
+{DESCRIPTION}
+
+{\small
+Add a new object to the stack taken from the template {\it NewObjects} stack. 
+The supplied name must be the name of an existing object on that stack. 
+This routine calls {\sf hn\_menu/3 }  to select the object from
+the {\bf New}  menu (see Fig.~\ref{fig:newmenu} ).
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist, or if the name is not atomic.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_start\_edit/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Puts the stack into edit mode.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_stop\_edit/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Puts the stack into browse mode.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_select/1}{\small (+Stack:CardObject)}}
+
+{DESCRIPTION}
+
+{\small
+Selects the given card object.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or if the object is not a card
+object.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_show\_error/1}{\small (+Text)}}
+
+{DESCRIPTION}
+
+{\small
+Shows the error stack with text taken from the argument.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or if the object is not a card
+object.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_confirm/2}{\small (+Text,-Answer)}}
+
+{DESCRIPTION}
+
+{\small
+Opens the {\it Confirm}  stack, displaying the text message.  It
+waits for user
+input before returning the answer {\tt yes}  or {\tt no}.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or if the object is not a card
+object.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_set\_drawing/2}{\small (+Stack:button(Name),+File)}}
+
+{DESCRIPTION}
+
+{\small
+Copies a drawing from the file into the button.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist, or if the object is not a card
+object.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_home\_card/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Goto the home card of the given stack
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_next\_card/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Goto the next card of the given stack
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_previous\_card/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Goto the previous card of the given stack
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_last\_card/1}{\small (+stack(Stack))}}
+
+{DESCRIPTION}
+
+{\small
+Goto the last card of the given stack
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_goto\_card/1}{\small (+Stack:card(CardName))}}
+
+{DESCRIPTION}
+
+{\small
+Goto the named card on the given stack
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack or card does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_goto\_card/2}{\small (+Stack,+Card)}}
+
+{DESCRIPTION}
+
+{\small
+Goto the named card on the given stack.  The argument {\tt Card} may either
+be an integer card number, or atomic card name.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack or card does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_move/2}{\small (+Object,+[X,Y])}}
+
+{DESCRIPTION}
+
+{\small
+Move the object to coordinate location {\tt [X,Y]}. Coordinates
+are given in
+screen pixels.  If the object is a stack, the coordinates are screen based.
+Card object coordinates are relative to their stack position.   Card and
+background objects cannot be moved.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_size/2}{\small (+Object,+[W,H])}}
+
+{DESCRIPTION}
+
+{\small
+Resize the object to new width {\tt W}  and height {\tt H}.
+Sizes are given in screen
+pixels.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_reshape/2}{\small (+Object,+[X,Y,W,H])}}
+
+{DESCRIPTION}
+
+{\small
+Resize the object to new width {\tt W}  and height {\tt H} and also move the object
+to position {\tt [X,Y]}. Sizes are given in screen pixels.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the object does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_menu/3}{\small (+stack(Stack),+Message,+Args)}}
+
+{DESCRIPTION}
+
+{\small
+Sends the message to the selected object or to the current card.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_focus\_menu/3}{\small (+stack(Stack),+Message,+Args)}}
+
+{DESCRIPTION}
+
+{\small
+Sends the message to the current focus.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+
+\begin{slide}{}
+{  {\bf hn\_stack\_menu/3}{\small (+stack(Stack),+Message,+Args)}}
+
+{DESCRIPTION}
+
+{\small
+Sends the message to the stack.
+
+
+}{ERRORS}
+
+{\small 
+Fails if the stack does not exist.
+
+}
+
+\end{slide}
+

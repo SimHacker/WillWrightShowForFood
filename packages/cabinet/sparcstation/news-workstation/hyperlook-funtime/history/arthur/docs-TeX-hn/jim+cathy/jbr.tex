@@ -1,0 +1,47 @@
+% File: jbr.tex
+% Customizations to make my work easier.
+
+% --- Often-used names ---
+
+\newcommand{\ps}{PostScript}
+\newcommand{\hn}{HyperNeWS}
+\newcommand{\hd}{HyperDraw}
+\newcommand{\ow}{OpenWindows}
+\newcommand{\ol}{{\sc open look}}
+\newcommand{\unix}{{\sc Unix}}
+\newcommand{\kbm}{{\sc kb-musica}}
+\newcommand{\sparc}{{\sc sparc}-station}
+\newcommand{\twiddle}{$\sim$}
+\newcommand{\drager}{Dr\"{a}ger}
+\newcommand{\lubeck}{L\"{u}beck}
+
+% --- Never-ending quest for the properly formatted page ---
+
+% Use this to make dvips print out right
+\topmargin -2cm
+
+% --- Hyphenation for glorious hi-tech words ---
+
+\hyphenation{hyper-draw}
+\hyphenation{hyper-news}
+\hyphenation{open-windows}
+\hyphenation{post-script}
+
+% --- Notes to myself ---
+
+\newcommand{\note}[1]{
+	{ \small \sf \begin{quotation} #1 \end{quotation} }
+}
+
+% --- Patch to leave space at top of Tim's \hndrawscale ---
+
+\newcommand{\mydrawscale}[2]{
+	\vspace*{.4cm}
+	\hndrawscale{#1}{#2}
+}
+
+% --- Allow multiple drawings on a page ---
+
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\setcounter{bottomnumber}{2}

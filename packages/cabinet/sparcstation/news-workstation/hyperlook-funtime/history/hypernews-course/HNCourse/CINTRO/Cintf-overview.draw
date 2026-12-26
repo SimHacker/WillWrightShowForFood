@@ -1,0 +1,43 @@
+BeginDrawing
+MX 0 0 400.3267 340.0007 false BL false WH 1 DR [
+MX 48 200 272 -200 true BL true WH 1 RE
+MX 48 292 48 -48 true BL true WH 1 RE
+MX 120 292 48 -48 true BL true WH 1 RE
+MX 192 292 48 -48 true BL true WH 1 RE
+MX 264 292 48 -48 true BL true WH 1 RE
+MX 56 250.4004 34.1738 21.6003 true BL false WH 1 /Times-Roman /Left [(Client)] TE
+MX 128 252 34.1738 21.6003 true BL false WH 1 /Times-Roman /Left [(Client)] TE
+MX 200 252 34.1738 21.6003 true BL false WH 1 /Times-Roman /Left [(Client)] TE
+MX 272 252 34.1738 21.6003 true BL false WH 1 /Times-Roman /Left [(Client)] TE
+MX 60 5.6005 92.8984 26.4003 true BL false WH 1 /Times-Roman /Left [(HyperNeWS)] TE
+MX 72 100 64 -44 true BL true 0.87 0.87 0.87 0.87 1 RE
+MX 148 132 64 -44 true BL true 0.87 0.87 0.87 0.87 1 RE
+MX 236 100 64 -44 true BL true 0.87 0.87 0.87 0.87 1 RE
+MX 206 210 20 -20 true BL true 0.87 0.87 0.87 0.87 1 OV
+MX 100 100 0 52 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 180 132 -36 52 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 268 100 28 84 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 216 184 36 -84 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 76 212 0 32 true BL true 0.87 0.87 0.87 0.87 1 1 LI
+MX 144 216 0 28 true BL true 0.87 0.87 0.87 0.87 1 1 LI
+MX 216 216 0 28 true BL true 0.87 0.87 0.87 0.87 1 1 LI
+MX 274 214 0 28 true BL true 0.87 0.87 0.87 0.87 1 1 LI
+MX 0 313.6005 133.3607 26.4003 true BL false WH 1 /Times-Roman /Left [(PostScript Process)] TE
+MX 16 308 40 -96 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 296 301.6005 104.3267 26.4003 true BL false WH 1 /Times-Roman /Left [(File descriptor)] TE
+MX 364 280 -52 -68 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 364 300 0 -20 true BL true 0.87 0.87 0.87 0.87 1 0 LI
+MX 64 210 20 -20 true BL true 0.87 0.87 0.87 0.87 1 OV
+MX 92 176 20 -20 true BL true 0.43 0.43 0.43 0.43 1 OV
+MX 100 184 -12 56 true BL true WH 1 2 LI
+MX 72 180 20 -76 true BL true WH 1 2 LI
+MX 134 210 20 -20 true BL true 0.87 0.87 0.87 0.87 1 OV
+MX 180 184 20 -20 true BL true 0.5 0.5 0.5 0.5 1 OV
+MX 190 134 0 28 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 184 188 -26 54 true BL true WH 1 2 LI
+MX 266 210 20 -20 true BL true 0.87 0.87 0.87 0.87 1 OV
+MX 290 210 20 -20 true BL true 0.37 0.37 0.37 0.37 1 OV
+MX 300 214 0 28 true BL true 0.87 0.87 0.87 0.87 1 2 LI
+MX 274 184 -12 -78 true BL true 0.43 0.43 0.43 0.43 1 2 LI
+] ME
+EndDrawing

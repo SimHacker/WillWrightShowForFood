@@ -1,0 +1,2491 @@
+%!PS-HyperNeWS drawing-
+%%Creator:tim
+%%Title:HyperNeWS drawing.
+%%BoundingBox:86.0541 207.52 525.706 584.72
+%%TemplateBox:86.0541 207.52 525.706 584.72
+%%EndComments
+save /psnewssav exch def
+
+% "@(#)drawlib.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% -- drawlib.ps -- Header file for PostScript drawings.
+/SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
+/MX {1 0 0 1} def
+/CT {curveto} def
+/CP {closepath} def
+/LT {lineto} def
+/PT {moveto} def
+/PC {{lineto} stopped {moveto} if} def
+/LN {0 0 PT LT} def
+/LC {0 0 PC LT} def
+/FL {SC fill} def
+/ST {SC setlinewidth stroke} def
+/FS {gsave FL grestore ST} def
+/CM {matrix currentmatrix exch concat} def
+/SM {setmatrix} def
+/BO {gsave newpath concat} def
+/EO {grestore} def
+/SG {gsave SC eofill grestore ST} def
+/FG {SC eofill} def
+
+/AR {	%  c s a x y --
+	newpath matrix currentmatrix 5 1 roll
+	newpath translate rotate
+	0 0 moveto 0 0 3 -1 roll -20 20 arc 0 0 lineto
+	setmatrix FL
+} def
+/DA {	% x y --
+	matrix currentmatrix 3 1 roll
+	scale 0 1 1 -90 0 arc
+	setmatrix
+} def
+/DR {	% w h --
+	0 0 moveto
+	exch dup 0 lineto
+	1 index lineto
+	0 exch lineto
+	closepath
+} def
+/DO {	% w h --
+	matrix currentmatrix 3 1 roll
+	scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc closepath
+	setmatrix
+} def
+/RR {	% w h c --
+	10 dict begin 
+	2 index abs 2 index abs 
+	dup 2 index lt {exch pop} {pop} ifelse 2 div
+	dup 2 index lt {exch pop} {pop} ifelse
+	/c exch def /h exch def /w exch def
+	c 0 moveto
+	mark
+	w 0 w h c arcto
+	w h 0 h c arcto
+	0 h 0 0 c arcto
+	0 0 w 0 c arcto
+	cleartomark closepath
+	end
+} def
+/DP {	% d1 d2 w h --
+	matrix currentmatrix 5 1 roll scale
+	0.5 0.5 moveto
+	0.5 0.5 0.5 5 -2 roll arc
+	0.5 0.5 lineto
+	setmatrix
+} def
+/SF {	% text col fontsize font -- text width
+	findfont exch scalefont setfont SC
+	1 1 index {stringwidth pop abs 2 copy lt {exch} if pop} forall
+} def
+/TS {	% width w h --
+	exch 2 index div exch scale
+} def
+/TL {	% text w h lh --
+	5 dict begin /h exch def 0 exch moveto pop
+	{gsave show grestore 0 h rmoveto} forall
+	end
+} def
+/TR {	% text w h bh --
+	5 dict begin /h exch def moveto 
+	{ gsave dup stringwidth pop neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/TC {	% text w h bh --
+	5 dict begin /h exch def 
+	exch 2 div exch moveto 
+	{ gsave dup stringwidth pop 2 div neg 0 rmoveto show 
+	  grestore 0 h rmoveto} forall
+	end
+} def
+/IR {	% w h
+	DR gsave 1 setgray fill grestore 0 setgray stroke
+} def
+/IC {	% str w h --
+	scale LoadImage imagecanvas
+} def
+/IM {	% ... --
+	/pstr exch string def
+	0 exch translate scale
+	{} settransfer
+	0 0 3 -1 roll 0 0 6 array astore
+	{currentfile pstr readhexstring pop} image
+} def
+/EPSdict 10 dict begin
+/initmatrix {
+	#Matrisk# setmatrix 
+} def
+/initgraphics {
+	systemdict /initgraphics get exec 
+	#Matrisk# setmatrix 
+} def
+/showpage {} def
+currentdict end def
+/BEPS {
+	save 5 1 roll
+	EPSdict begin
+	gsave scale translate
+	matrix currentmatrix /#Matrisk# exch def
+	systemdict /initgraphics get exec
+	#Matrisk# setmatrix
+	500 dict begin
+} def
+/EEPS {
+	end grestore end
+	restore
+} def
+gsave initmatrix 86.054 207.520 translate
+0.820 0.820 scale
+[1 0 0 1 0 0 ] BO
+[1 0 0 1 158 0 ] BO
+[1 0 0 1 0 0 ] BO
+282 460 DR
+[0.9 0.9 0.9] FL
+EO
+EO
+[1 0 0 1 210 364 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+191 84 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 0 translate
+newpath
+0 0 moveto
+0 83 rlineto
+190 0 rlineto
+0 -83 rlineto
+closepath
+0.900 0.900 0.900 setrgbcolor
+fill
+0 0 moveto
+0 83 rlineto
+190 0 rlineto
+0 -83 rlineto
+closepath
+2 2 moveto
+0 79 rlineto
+186 0 rlineto
+0 -79 rlineto
+closepath
+0.500 0.500 0.500 setrgbcolor
+eofill
+newpath
+4 4 moveto
+-4 -4 rlineto
+-2 -2 rlineto
+0 87 rlineto
+194 0 rlineto
+-2 -2 rlineto
+-4 -4 rlineto
+closepath
+clip
+newpath
+0 0 moveto
+0 83 rlineto
+190 0 rlineto
+0 -83 rlineto
+closepath
+2 2 moveto
+0 79 rlineto
+186 0 rlineto
+0 -79 rlineto
+closepath
+1 1 1 setrgbcolor
+eofill
+grestore
+gsave
+0 0 0 setrgbcolor
+(Times-Italic)cvn
+findfont
+[
+32 0 0 32 0 0 ]
+makefont
+setfont
+15.913 34.500 moveto
+(HyperNeWS)show
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 160 328 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+282 132 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 1 moveto
+0 130 rlineto
+280 0 rlineto
+0 -130 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 119 rlineto
+273.820 0 rlineto
+0 -119 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 127 0 ]
+concat
+0 0 moveto
+0 31 lineto
+136 31 lineto
+136 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 127 0 ]
+concat
+0 0 moveto
+0 31 lineto
+136 31 lineto
+136 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 127 0 ]
+concat
+0 0 moveto
+0 31 lineto
+136 31 lineto
+136 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 51 35 ]
+concat
+0 0 moveto
+0 84 lineto
+191 84 lineto
+191 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 51 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+0.667 0 0 0.500 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 16 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 32 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 48 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 64 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+0.670 0 0 0.500 80 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 2 6 ]
+concat
+0 0 moveto
+0 -4 lineto
+14 -4 lineto
+14 0 lineto
+closepath
+gsave
+0.900 0.900 0.900 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 6 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 18 2 ]
+concat
+2 0 moveto
+0 2 lineto
+18 2 lineto
+16 0 lineto
+2 0 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 0 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.500 0.500 0.500 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+-1 0 0 -1 2 8 ]
+concat
+0 6 moveto
+0 2 lineto
+2 0 lineto
+2 8 lineto
+0 6 lineto
+closepath
+gsave
+0.010 1 0.010 setrgbcolor
+fill
+grestore
+setmatrix
+setmatrix
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 141 36 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+0.707 0.707 -0.707 0.707 0 16.968 ]
+concat
+matrix
+currentmatrix
+24 -24 scale
+0 1 1 -90 0 arc
+setmatrix
+gsave
+0.500 0.500 0.500 setrgbcolor
+4 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 32.945 1 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+-0.707 -0.707 0.707 -0.707 33.935 16.968 ]
+concat
+matrix
+currentmatrix
+24 -24 scale
+0 1 1 -90 0 arc
+setmatrix
+gsave
+0.500 0.500 0.500 setrgbcolor
+4 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 65.940 0.030 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+0.707 0.707 -0.707 0.707 0 16.968 ]
+concat
+matrix
+currentmatrix
+24 -24 scale
+0 1 1 -90 0 arc
+setmatrix
+gsave
+0.500 0.500 0.500 setrgbcolor
+4 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 32.945 1 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+-0.707 -0.707 0.707 -0.707 33.935 16.968 ]
+concat
+matrix
+currentmatrix
+24 -24 scale
+0 1 1 -90 0 arc
+setmatrix
+gsave
+0.500 0.500 0.500 setrgbcolor
+4 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+setmatrix
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 210 307 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+191 38 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 0 translate
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.900 0.900 0.900 setrgbcolor
+fill
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.500 0.500 0.500 setrgbcolor
+eofill
+newpath
+18.500 18.500 moveto
+-18.500 -18.500 rlineto
+-2 -2 rlineto
+0 41 rlineto
+194 0 rlineto
+-2 -2 rlineto
+-18.500 -18.500 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+1 1 1 setrgbcolor
+eofill
+grestore
+gsave
+0 0 0 setrgbcolor
+(Helvetica-Bold)cvn
+findfont
+[
+18 0 0 18 0 0 ]
+makefont
+setfont
+18.500 14.500 moveto
+(Window)show
+gsave
+159.500 12.500 translate
+12 12 scale
+1 1 translate
+90 rotate
+-1 1 scale
+gsave
+0 0 translate
+1 1 scale
+newpath
+0.200 0.850 moveto
+0.850 0.850 lineto
+0.500 0.200 lineto
+closepath
+0.800 0.800 0.800 setrgbcolor
+fill
+0 1 moveto
+1 1 lineto
+1 0.900 lineto
+0.550 0 lineto
+0.450 0 lineto
+0 0.900 lineto
+closepath
+0.200 0.850 moveto
+0.850 0.850 lineto
+0.500 0.200 lineto
+closepath
+0.500 0.500 0.500 setrgbcolor
+eofill
+0.550 0 moveto
+0.450 0 lineto
+0.450 0.100 lineto
+0.850 0.850 lineto
+1 0.850 lineto
+closepath
+1 1 1 setrgbcolor
+fill
+grestore
+grestore
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 210 242 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+191 38 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 0 translate
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.900 0.900 0.900 setrgbcolor
+fill
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.500 0.500 0.500 setrgbcolor
+eofill
+newpath
+18.500 18.500 moveto
+-18.500 -18.500 rlineto
+-2 -2 rlineto
+0 41 rlineto
+194 0 rlineto
+-2 -2 rlineto
+-18.500 -18.500 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+1 1 1 setrgbcolor
+eofill
+grestore
+gsave
+0 0 0 setrgbcolor
+(Helvetica-Bold)cvn
+findfont
+[
+18 0 0 18 0 0 ]
+makefont
+setfont
+18.500 14.500 moveto
+(Draw...)show
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 211 177 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+191 38 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 0 translate
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.900 0.900 0.900 setrgbcolor
+fill
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.500 0.500 0.500 setrgbcolor
+eofill
+newpath
+18.500 18.500 moveto
+-18.500 -18.500 rlineto
+-2 -2 rlineto
+0 41 rlineto
+194 0 rlineto
+-2 -2 rlineto
+-18.500 -18.500 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+1 1 1 setrgbcolor
+eofill
+grestore
+gsave
+0 0 0 setrgbcolor
+(Helvetica-Bold)cvn
+findfont
+[
+18 0 0 18 0 0 ]
+makefont
+setfont
+18.500 14.500 moveto
+(Warehouse...)show
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 211 116 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+191 38 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+0 0 translate
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.900 0.900 0.900 setrgbcolor
+fill
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+0.500 0.500 0.500 setrgbcolor
+eofill
+newpath
+18.500 18.500 moveto
+-18.500 -18.500 rlineto
+-2 -2 rlineto
+0 41 rlineto
+194 0 rlineto
+-2 -2 rlineto
+-18.500 -18.500 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+0 0 translate
+18.500 0 moveto
+190 0 190 37 18.500 arcto
+pop
+pop
+pop
+pop
+190 37 0 37 18.500 arcto
+pop
+pop
+pop
+pop
+0 37 0 0 18.500 arcto
+pop
+pop
+pop
+pop
+0 0 190 0 18.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+matrix
+currentmatrix
+2 2 translate
+16.500 0 moveto
+186 0 186 33 16.500 arcto
+pop
+pop
+pop
+pop
+186 33 0 33 16.500 arcto
+pop
+pop
+pop
+pop
+0 33 0 0 16.500 arcto
+pop
+pop
+pop
+pop
+0 0 186 0 16.500 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+1 1 1 setrgbcolor
+eofill
+grestore
+gsave
+0 0 0 setrgbcolor
+(Helvetica-Bold)cvn
+findfont
+[
+18 0 0 18 0 0 ]
+makefont
+setfont
+18.500 14.500 moveto
+(Exit)show
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 212 20 ] BO
+[1 0 0 1 3 10 ] BO
+[1 0 0 1 0 31 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[1 0 0 1 24 31 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[1 0 0 1 12 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[1 0 0 1 17 11 ] BO
+[0 1 -1 0 2 2 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[0 1 -1 0 2 0 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[0 -1 1 0 6 18 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[0 1 -1 0 8 16 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+[0 -1 1 0 0 2 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+EO
+EO
+[1 0 0 1 35 0 ] BO
+%%EPS: tim, HyperNeWS drawing, --
+gsave
+151 51 DR
+grestore
+-0 -0 1 1 BEPS
+gsave
+gsave
+(Courier-Bold)cvn
+findfont
+[
+48 0 0 48 0 0 ]
+makefont
+setfont
+newpath
+0 0 moveto
+0 50 rlineto
+150 0 rlineto
+0 -50 rlineto
+closepath
+clip
+newpath
+0.800 0.800 0.800 setrgbcolor
+4 -4 moveto
+0 50 rlineto
+146 0 rlineto
+0 -50 rlineto
+closepath
+clip
+newpath
+0.800 0.800 0.800 setrgbcolor
+4 11 moveto
+0 0 rmoveto
+gsave
+(uring)show
+grestore
+grestore
+grestore
+ EEPS
+EO
+[1 0 0 1 0 68 ] BO
+[1 0 0 1 0 0 ] BO
+[0.667 0 0 0.500 0 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 16 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 32 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 48 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 64 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 80 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+EO
+[1 0 0 1 96 0 ] BO
+[0.667 0 0 0.500 0 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 16 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 32 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 48 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 64 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+[0.670 0 0 0.500 80 0 ] BO
+[1 0 0 1 2 6 ] BO
+14 -4 DR
+[0.9 0.9 0.9] FL
+EO
+[1 0 0 1 0 6 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.01 1 0.01] FL
+EO
+[-1 0 0 -1 18 2 ] BO
+2 0 PT
+0 2 LT
+18 2 LT
+16 0 LT
+2 0 LT CP
+[0.5 0.5 0.5] FL
+EO
+[1 0 0 1 16 0 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.5 0.5 0.5] FL
+EO
+[-1 0 0 -1 2 8 ] BO
+0 6 PT
+0 2 LT
+2 0 LT
+2 8 LT
+0 6 LT CP
+[0.01 1 0.01] FL
+EO
+EO
+EO
+EO
+EO
+[-0.342 0.940 -0.940 -0.342 501 333 ] BO
+-54.6634 109.948 DA
+1 [0 0 0] ST
+[0 0 0] 12 -90 -54.6634 109.948 AR
+EO
+[1 0 0 1 0 334.400 ] BO
+[(Current Selection)] [0 0 0] 13.9999 /Times-Bold SF 106.146 1 TS 5.59998 -15.9999 TL
+EO
+[1 0 0 1 441 317.400 ] BO
+[()] [0 0 0] 13.9999 /Times-Bold SF 6 1 TS 5.59998 -15.9999 TL
+EO
+[1 0 0 1 458 328 ] BO
+[(Current Edit)(Context)] [0 0 0] 14 /Times-Bold SF 78.1608 1 TS 23.5999 -16 TC
+EO
+[1 0 0 1 186 358 ] BO
+230 -255 DR
+2 [0.62 0.62 0.62] ST
+EO
+[0.966 0.259 -0.259 0.966 203.320 269.970 ] BO
+-129.402 97.856 DA
+1 [0 0 0] ST
+[0 0 0] 12 180 0 0 AR
+EO
+[1.356 0 0 1.095 205 238 ] BO
+[1 0 0 1 0 42 ] BO
+146 -42 DR
+1 [0 0 0] ST
+EO
+[1 0 0 1 0 42 ] BO
+6 -6 DR
+1 [0 0 0] [0 0 0] FS
+EO
+[1 0 0 1 0 6 ] BO
+6 -6 DR
+1 [0 0 0] [0 0 0] FS
+EO
+[1 0 0 1 140 42 ] BO
+6 -6 DR
+1 [0 0 0] [0 0 0] FS
+EO
+[1 0 0 1 140 6 ] BO
+6 -6 DR
+1 [0 0 0] [0 0 0] FS
+EO
+EO
+EO
+showpage grestore psnewssav restore

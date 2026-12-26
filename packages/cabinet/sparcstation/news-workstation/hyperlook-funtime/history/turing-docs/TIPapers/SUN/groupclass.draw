@@ -1,0 +1,34 @@
+BeginDrawing
+MX 0 0 426.0 301.5999 false BL false WH 1 DR [
+MX 144.0 269.5999 104.0 -40.0 true BL true WH 1 RE
+MX 72.0 165.5999 104.0 -40.0 true BL true WH 1 RE
+MX 0.0 61.5999 104.0 -40.0 true BL true WH 1 RE
+MX 120.0 61.5999 104.0 -40.0 true BL true WH 1 RE
+MX 216.0 165.5999 104.0 -40.0 true BL true WH 1 RE
+MX 160.0 230.0 69.2579 39.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(graphical) (component) ] TE
+MX 88.0 126.0 69.2579 39.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(component) (group) ] TE
+MX 32.0 22.0 46.6754 39.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(stack) (window) ] TE
+MX 152.0 22.0 46.6752 39.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(tNt) (window) ] TE
+MX 280.0 96.0 134.1458 21.5999 true BL false WH 1 /Times-Italic /Center [ 
+(interface components....) ] TE
+MX 40.0 0.0 209.9825 21.5999 true BL false WH 1 /Times-Italic /Center [ (canvas\
+ based containers \(windows\)...) ] TE
+MX 248.0 136.0 38.92 21.5999 true BL false WH 1 /Helvetica-Oblique /Center [ 
+(button) ] TE
+MX 192.0 229.5999 -64.0 -64.0 true BL true WH 1 2 LI
+MX 120.0 125.5999 -64.0 -64.0 true BL true WH 1 2 LI
+MX 200.0 229.5999 64.0 -64.0 true BL true WH 1 2 LI
+MX 128.0 125.5999 64.0 -64.0 true BL true WH 1 2 LI
+MX 192.0 269.5999 0.0 32.0 true BL true WH 1 1 LI
+MX 216.0 229.5999 154.0 -62.0 true BL true WH 1 2 LI
+MX 144.0 125.5999 154.0 -62.0 true BL true WH 1 2 LI
+MX 354.0 127.5999 0.0 40.0 true BL true WH 1 0 LI
+MX 250.0 23.5999 0.0 40.0 true BL true WH 1 0 LI
+MX 354.0 167.5999 72.0 0.0 true BL true WH 1 0 LI
+MX 250.0 63.5999 72.0 0.0 true BL true WH 1 0 LI
+] ME
+EndDrawing

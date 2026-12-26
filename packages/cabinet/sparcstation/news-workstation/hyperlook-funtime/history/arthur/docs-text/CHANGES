@@ -1,0 +1,208 @@
+
+Here is a list of all the major differences between
+HyperNeWS 1.4 and HyperNeWS 1.5. The main goals which
+are to be achieved are:
+
+******* GOALS **************************************
+- Improve the quality of the product upto industrial standards.
+  This means it must be faster, leaner and better.
+
+- Lengthen the life time by making it run under OpenWindow 2.0 with
+  TNT2.0 and OpenWindow 3.0 with TNT3.0. This means that it will
+  have a supported platform for the coming 12-18 months.
+
+- Improve the working relation with X. It will be possible to
+  sucessfully run X applications and HN1.5 applications on the same
+  screen.
+
+- Lower the installation threshold. Installing HN1.4 requires too much
+  skill and effort. HN1.5 will be a turn-key system which will run
+  straight of the floppy with no installation hassle. It also means 
+  that it has to be reduced in size.
+
+- Implementation of some of the features that we have been discussing
+  over the past year. Most of these new features have been initiated
+  by our customers. 
+
+- The drawing tool has always been one of the major attractions of
+  HyperNeWS. It will play a more important role in HN1.5. Many
+  improvements have been and will be made.
+
+- HyperNeWS 1.5 will use the NeWS classing mechanism. This makes it
+  much faster and it also means that the 'send' primitive can be
+  used.
+
+- Improved performance by adding new basic object types to the
+  system. New objects will be: text editor, scrolling list,
+  exclusive or buttons etc.
+
+- Improved extendibility using plug-in classes. This allows the
+  unlimited extention of HyperNeWS object types.
+
+- Improve the overall UI style by writing a style guide and making
+  sure that it is followed in a consitent manner.
+
+******* CHANGES already made *********************************
+- The system stack does no longer take over the whole screen. It is a
+  standalone stack which cannot be moved. 
+
+- HyperNeWS is now a 'turn key' system. It can be started using
+  the 'hypernews' script (in $HNHOME/bin/hypernews). Installation
+  of PostScript files or setting of environment variables should no
+  longer be necessary.
+
+- The source directory has undergone a serious reorganization.
+  Only one SUN4/SPARC architecture is now supported.
+  SPARC binaries will be included in future releases so that
+  installation is no longer needed.
+
+- A set of 'sh' programs have been added in order to allow
+  greater control over HyperNeWS from the unix shell. 
+     hypernews, showstack, hidestack, send, exithypernews
+
+- The inverted text is now black and no longer light-blue as in
+  previous versions. The color of the invered text can be changed
+  by specifying SelectionColor in the script of an EditText object.
+
+- The PostScriptError stack can now report the execution trace as
+  well as the operand stack. This was achieved by changing the
+  error handler. It now uses 'stopped' contexts. This means
+  that developers are no longer required to use the 'Stopped'
+  operator (it is still provided for backward compatibility).
+
+- It is now possible to kill clients from the Client Info
+  card on the System Info stack.
+
+- The system stack no longer has a client called 'hnserver'. Its task
+  was to maintain the date and to allow beeps. This is now possible
+  through NeWS functionality.
+
+- The Text2Str utillity routine now converts leading spaces into
+  TAB characters. The Str2Text routine now expands leading TAB
+  characters to spaces.
+
+- Scripts are now stored, saved and loaded as PostScript strings.
+  This means that stack files can be byte encoded. It makes loading
+  of stacks faster and saves a lot of space.
+
+- Every HyperNeWS object now contains a 'ParentDictArray' key. This
+  makes it possible that messages are 'send' to objects.
+  The 'Send' and 'QuickSend' primitives have been rewritten using
+  'send' for improved performance.
+
+- For improved performance objects are now drawn, opened and closed
+  using /DrawAll, /OnOpenAll and /OnCloseAll. These use the much more
+  efficient 'send' to pass the message to a list of objects.
+
+- The OpenFile stack now has a button to create a new stack.
+  This means that the 'New Stack' button in the system stack
+  is gone.
+
+- A new item has been added to the 'Stack' sub menu. The item is
+  called 'Stack Script' and can be invoked using command-Y. It shows
+  the Stack script so that you don't first have to open the
+  StackInfo stack.
+
+- Iconizing stacks is now done by rescaling the stack canvas.
+  The icon is a miniature copy of the original stack. This was
+  done because the original solution was too slow.
+
+- The 'System Info' button on the system stack has been replaced
+  by a 'System' button. This show the 'SystemParam' stack. This
+  is a small stack which allows the modification of frequently
+  used system paramters. It also contains a button which show
+  the good-old 'SystemInfo' stack.
+
+- Stacks which are not updated and not visible are now moved to
+  the Thrash. They will remain there until the users zaps them.
+  The StackInfo stacks has been changed so that the user can
+  select the AutoZap time. This is the time that Stacks will remain
+  in the Thrash before they are zapped.
+
+- The clipboard is now able to copy/paste text between HyperNeWS
+  and TNT. It does not always work because there are X/NeWS problems
+  with TNT. SUN will fix these in the final release.
+
+- HyperNeWS should now release all of its memory when it exits. This
+  is achieved by improvements to the 'ExitHyperNeWS' routine and
+  the destroy method of Stacks.
+
+- HyperNeWS now runs under OpenWindows 3.0. It will also support
+  OpenWindows 2.0. Note that there are changes to the NeWS system
+  which will affect HyperNeWS scripts and PostScript programs.
+
+- Global variables are now stored in 'shareddict'. Under OW2.0 it
+  is the same dictionary as the systemdict. Under OW3.0 ot is
+  a seperate dictionary.
+
+- Each object can now have its own menu which is shown when
+  the user clicks the right mouse button over the object.
+  The object will recieve an 'OnMenu' message
+
+- Meta key events are now handled using the 'OnMeta' message.
+  This message is send to the object under the cursor when
+  a function or meta key is typed.
+
+- Better and more efficient scrollbars have been added to
+  the system. They are now used in the EditText object.
+  A new flavor of Slider object is added it is called 'ScrollBar'.
+
+- The pulldown menu buttons now support pull right menus.
+
+- The meta key icon in menus is changed from a '#' to a diamond shape.
+
+- The colorselection objects now show a special purpose color menu.
+  This makes the selection of a color much more obvious.
+
+- Menus now do layout on demand which makes them lest costly to create.
+
+- The script info stack now reports script error messages.
+
+******* CHANGES made to the drawingtool *********************************
+- The drawingtool now is an object type. This means that many
+  drawing tools can be open at one time without causing any overheads.
+
+- Horizontal and Vertical scrollbars were added.
+
+- It is no longer a canvas object which means that it is much quicker
+  to iconize it
+
+- Improved tools pallet. It is know drawn (much quicker) directly
+  from PostScript. It is part of the drawing tool object.
+
+- Better text editing. Text can be entered directly into the drawing
+  tool. The text will be in xor-mode during editing. Text properties
+  can be changed from the menu.
+
+- Some bugs were fixed in drawing arrow heads on lines and arcs.
+
+- Colors can now be selected directly from the tools pallet.
+
+- The drawing can be printed directly from the drawing tool menu.
+
+- Better polygon and spline editing
+
+- It is now possible to edit drawings with no grid.
+
+******* CHANGES still to do *********************************
+
+- Autload (plug-in) classes
+- Use NeWS classing mechanism
+- Better edittext (ability to handle tabs)
+- Implement scrolling list
+- Implement Check boxes/Radio buttons
+- Allow Buttons to be deactivated.
+- Improve color management and make sure that it runs without the
+  staticvis flag
+- Add 'Duplicate' option to the edit menu.
+- Allow entering of non-ascii characters using the compose key.
+- Fix the loading of EPS files and report errors where possible.
+- Improve the client interface by making it less wordy.
+- Fix the 'Find String' menu option
+- Improve loading diagnostics (report errors when loading failed)
+- Combine Card and Background info
+- Allow editing of User Profile on SystemInfo stack
+- Improve stack/file management
+- Implement more editing short cuts.
+
+This list is growing rapidly.
