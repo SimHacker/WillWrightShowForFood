@@ -431,6 +431,25 @@ the PDP-7's Forth and Micropolis; then MCP and agents join in.
   read through `fetchTitan`, and whose tools are each host's services (Micropolis's commands,
   a guest's `tcl` and `shell`), so an agent works the room the way a page or a Snap! script does.
 
+### A gateway on hyperties.org: titan:// on the web [proposed] (Don, 26 December 2026)
+
+`titan://foo/bar` is also `https://hyperties.org/titan/foo/bar`, so anything on the web (a link
+in a page, a script, an agent, a program on a guest) can reach the room's machines without being
+in the room.
+
+- **Signed in**, the gateway knows whose machines to reach: the account's rooms and fleets. The
+  hyperties.org server holds a connection to each of the account's open tabs (the room server,
+  `apps/rooms`, already does for players), hands the request to the tab whose page serves `foo`
+  or whose machines can reach it, the tab answers with `fetchTitan` as it answers its own
+  `titan://` requests, and the server returns the reply. With no tab open, a 503 saying so.
+- **Not signed in, read-only and safe**: a host can publish some of its paths for everyone, a
+  screen as PNG, the 340's drawing, a city's file, a machine's status, marked public by the host
+  that serves them. Only GET, only those paths, rate-limited and cached, so a published link
+  (`https://hyperties.org/titan/player1/pdp7/340/drawing.svg`) works for anyone who follows it,
+  and nothing can be written or run that way.
+- **Names**: the same as in the room, with the owner first when it is not the asker's own
+  (`/titan/player1/...`, `/titan/m2.player1/...`).
+
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
 A player can run several machines: a SPARCstation for SimCity, another for NeWS, ITS on a
