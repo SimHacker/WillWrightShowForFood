@@ -89,6 +89,7 @@ machine:                                 # here or in an include; the recipe's o
   kbd: true                              # a Type 5 keyboard and a mouse
   desktop: [2, 3]                        # screens one window system spans, left to right (below)
   disks: { 3: disks/news-workstation.hd, 1: disks/news-workstation-src.hd }
+  cdrom: dl/newsprint/printers-palette-vol1.iso   # an ISO on target 6 (sr0), or { target, image }
   clock: now                             # or a date, so the screen's clock is the same each run
 steps:
   - console-login: don                   # a definition from lib.yml
@@ -125,6 +126,13 @@ browsers. To the primary it is `player1` (`10.0.1.10`), and the primary is `play
 player 0 add player 1 this way. `event: [room, leave, 2]` takes player 2's trunks down, as
 closing their tab does; their machines run on alone, and the primary's adapter resets TCP
 connections to them.
+
+A machine with `cdrom:` has a CD-ROM drive on SCSI target 6, `sr0` to SunOS, with that ISO in
+it. `event: [cdrom, insert, IMAGE]` puts in another disc, an ISO in the work directory, and
+`event: [cdrom, eject]` takes it out; SunOS reads the change at its next command. The kernel only
+finds the drive if it is there at boot, so such a recipe starts from power on, or from a snapshot
+made with a drive.
+[`probe-cdrom.yml`](recipes/news-workstation/probe-cdrom.yml) mounts a disc, reads it and ejects it.
 
 Times are the machine's, in emulated seconds since power on, counted in SPARCstation 1 cycles
 on either model as `sparc-prom.mjs` counts them. Screens are numbered by slot from 1. Points are

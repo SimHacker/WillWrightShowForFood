@@ -32,6 +32,7 @@ import { Ufs, partitionDevice, readLabel } from "@wwsff/sunos-ufs";
 import { SimCityPort } from "@wwsff/simcitynet";
 import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
+import { ScsiCdrom } from "../dist/sparc/cdrom.js";
 import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
 import { RecipePlayer, SECOND, afterMark, expandRecipe, parseRecipe, screenPicture, templatesOf } from "../dist/sparc/recipe.js";
@@ -109,6 +110,14 @@ function buildMachine() {
 	const scsi = [];
 	const blocks = [];
 	for (const [target, path] of Object.entries(diskPaths)) scsi[Number(target)] = new ScsiDisk((blocks[Number(target)] = new FileBlocks(path, false)));
+	// The CD drive, on target 6 unless the recipe says: an ISO read only, or an empty drive.
+	const cd = typeof mc.cdrom === "string" ? { image: mc.cdrom } : mc.cdrom;
+	const cdrom = cd ? new ScsiCdrom(cd.image ? new FileBlocks(join(W, cd.image), false) : null) : null;
+	if (cdrom) {
+		const t = cd.target ?? 6;
+		if (scsi[t]) throw new Error(`SCSI target ${t} has a disk and the CD drive`);
+		scsi[t] = cdrom;
+	}
 	const fbs = (Array.isArray(mc.fb) ? mc.fb : mc.fb ? [mc.fb] : []).map((name) => makeCard(name, W));
 	const keyboard = mc.kbd ? new SunKeyboard() : null;
 	const mouse = mc.kbd ? new SunMouse() : null;
@@ -168,7 +177,7 @@ function buildMachine() {
 			return typeof syms === "string" ? { m, syms: null, note: syms } : { m, syms, note: "" };
 		}),
 	);
-	return { m, net, titan, simcities, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
+	return { m, net, titan, simcities, fbs, keyboard, mouse, cdrom, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 
 // What a machine's speaker played, as the samples that were not silence, for the report.
@@ -333,6 +342,20 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			save: (name) => saveOf(pm, prefix, name),
 			titan: pm.titan,
 			room: { leave: (p) => leaveRoom(p), quiet: () => (pm.net.quiet = true) },
+			...(pm.cdrom
+				? {
+						cdrom: {
+							insert: (image) => {
+								pm.cdrom.insert(new FileBlocks(join(W, image), false));
+								log(`${prefix}cdrom: ${image} in`);
+							},
+							eject: () => {
+								pm.cdrom.insert(null);
+								log(`${prefix}cdrom: out`);
+							},
+						},
+					}
+				: {}),
 			simcities: pm.simcities,
 			say: (text) => log(`${prefix}say: ${text}`),
 			log: (s) => log(`${prefix}${s}`),

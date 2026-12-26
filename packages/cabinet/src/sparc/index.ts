@@ -29,6 +29,7 @@ export {
 	type Vm,
 } from "./sunos.js";
 export { ScsiDisk, MemoryBlocks, type BlockDevice } from "./scsi.js";
+export { ScsiCdrom, msf, type CdromSaved } from "./cdrom.js";
 export { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "./bwtwo.js";
 export { Cgthree, CG3_WIDTH, CG3_HEIGHT } from "./cgthree.js";
 export { SunKeyboard, SunMouse, TYPE5_CODES, SHIFT, CONTROL, keyForChar } from "./sunkbd.js";

@@ -1230,6 +1230,22 @@ Not built:
    invalidates the page. The interpreter can be generated from the sea
    ([by Korz hands](#the-interpreter-by-korz-hands)), and Self's code zone needs a policy of its
    own ([Self writes into its own code](#self-writes-into-its-own-code)).
+10. **A CD-ROM drive [built in Node; the page next] (Don, 26 December 2026).**
+    [src/sparc/cdrom.ts](src/sparc/cdrom.ts), a read-only SCSI target beside `ScsiDisk`, on
+    target 6 where Sun put its CD drive: SunOS 4.1.4 finds `sr0 at esp0 target 6 lun 0` at boot,
+    and `mount -r -t hsfs /dev/sr0 /cdrom` reads an ISO 9660 image
+    ([probe-cdrom.yml](sparcstation/recipes/news-workstation/probe-cdrom.yml) checks a file's sum
+    against the Mac's). It answers inquiry as Sun's Sony CDU-8012, a removable CD-ROM; reads in
+    512-byte blocks as Sun's drives were set to, and in 2048 when a mode select asks; and takes
+    read capacity, read TOC (one data track, in blocks or minutes, seconds and frames), start and
+    stop with eject, and prevent and allow medium removal. It refuses writes, answers not ready
+    with no disc, and unit attention once after a change. A recipe puts a disc in with
+    `machine.cdrom` and changes it with `event: [cdrom, insert, IMAGE]` or `[cdrom, eject]`; a
+    snapshot keeps the drive's state and not its disc. The drive must be there when the kernel
+    probes, so a recipe that uses it starts from power on or from a snapshot made with a drive.
+    Next: the page's worker with a CD from a URL or a dropped `.iso`, and the cart's CD packs
+    ([CARTRIDGES.md](CARTRIDGES.md)). Then Sun's own CDs install as they shipped: The Printer's
+    Palette on SunOS 4.1, and NeWSprint 2.5 on Solaris 2.1 or later.
 
 ## To check
 

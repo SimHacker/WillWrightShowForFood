@@ -14,6 +14,7 @@ import { Bwtwo } from "./bwtwo.js";
 import { Cgthree } from "./cgthree.js";
 import type { EspSaved, LinkSaved } from "./esp.js";
 import type { BlockDevice } from "./scsi.js";
+import { ScsiCdrom, type CdromSaved } from "./cdrom.js";
 import { ScsiDisk } from "./scsi.js";
 import type { Sun4c } from "./sun4c.js";
 
@@ -161,6 +162,10 @@ export function saveSun4c(store: MemoryStore, m: Sun4c, id: string, shas: DiskSh
 		store.put(`scsi/${disk.id}/written.yml`, toYaml({ blocks, bytes: 512 }));
 		store.put(`scsi/${disk.id}/written.bin`, bin);
 	}
+	// A CD drive keeps its state, not its disc: the disc is whatever image the run puts in it.
+	m.esp.targets.forEach((t, id) => {
+		if (t instanceof ScsiCdrom) store.put(`scsi/${id}/cdrom.yml`, toYaml(t.save()));
+	});
 }
 
 /** Loads a snapshot into a machine built with the same PROM, the same disks and the same cards. */
@@ -275,6 +280,10 @@ export function loadSun4c(store: MemoryStore, m: Sun4c, shas: DiskShas = {}): Sp
 			w.over.setWrittenBlocks(w.blocks.map((lba, i) => [lba, w.bin!.subarray(i * 512, (i + 1) * 512)] as [number, Uint8Array]));
 		}
 	}
+	// A drive saved with a different disc in it, or none, reads the change as a drive did.
+	m.esp.targets.forEach((t, id) => {
+		if (t instanceof ScsiCdrom && store.has(`scsi/${id}/cdrom.yml`)) t.load(parse(store.text(`scsi/${id}/cdrom.yml`)) as CdromSaved);
+	});
 	m.rearm();
 	return snap;
 }

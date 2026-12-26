@@ -33,6 +33,12 @@ export interface RecipeMachine {
 	kbd?: boolean;
 	/** Disk images by SCSI target, relative to the work directory. */
 	disks?: Record<string, string>;
+	/**
+	 * A CD-ROM drive (cdrom.ts): an ISO image in the work directory, on target 6 as Sun put it,
+	 * or `{ target, image }`, with `image` left out for an empty drive. SunOS sees sr0 and mounts
+	 * it with `mount -r -t hsfs /dev/sr0 /cdrom`.
+	 */
+	cdrom?: string | { target?: number; image?: string };
 	/** The machine's clock at the start: "now", or a date, so the screen's clock is the same each run. */
 	clock?: string;
 }
@@ -124,6 +130,11 @@ export interface RecipeHost {
 	 * `event: [room, quiet]` has the adapter acknowledge what this machine sends a player who left (Adapter.quiet).
 	 */
 	room?: { leave: (player: number) => void; quiet: () => void };
+	/**
+	 * The CD-ROM drive: `event: [cdrom, insert, IMAGE]` puts in another disc, an ISO in the work
+	 * directory; `event: [cdrom, eject]` takes it out. The next command reads the change.
+	 */
+	cdrom?: { insert: (image: string) => void; eject: () => void };
 }
 
 /** Wakes at cycles, once each, so a machine idling does not run past them. */
@@ -298,6 +309,7 @@ export function sunAdapter(host: RecipeHost): MachineAdapter {
 			...(keys ? { kbd: { event: (kind, args) => (kind === "text" ? keys.type(String(args[0])) : (kind === "down" || kind === "up") && keys.key(Number(args[0]), kind === "down")) } } : {}),
 			...(host.titan ? { titan: { event: (kind: string, args: (string | number)[]) => host.titan!.event(kind, args) } } : {}),
 			...(host.simcities ? { simcity: simcityDevice(host.simcities) } : {}),
+			...(host.cdrom ? { cdrom: { event: (kind: string, args: (string | number)[]) => (kind === "insert" ? host.cdrom!.insert(String(args[0])) : kind === "eject" && host.cdrom!.eject()) } } : {}),
 			...(host.room ? { room: { event: (kind: string, args: (string | number)[]) => (kind === "leave" ? host.room!.leave(Number(args[0])) : kind === "quiet" && host.room!.quiet()) } } : {}),
 			...(pointer ? { mouse: { event: (kind, args) => (kind === "move" ? pointer.move(Number(args[0]), Number(args[1]), 1) : kind === "button" && pointer.button(Number(args[0]), !!Number(args[1]))) } } : {}),
 		},

@@ -783,6 +783,18 @@ entries and the Apple page's disk menu leave it out unless the URL has `?all`. T
 prompt it names; writing edited characters back to a disk; the capability registry and panels
 chosen by it, URL write-back for inputs, save as entry, then the steps below.
 
+**Media packs [to do] (Don, 26 December 2026).** A cart carries packs of removable media beside
+its disk images: a CD pack, a floppy pack, a tape rack. Each medium has a title, a description, a
+URL for its image (fetched by range, as the SPARCstation's disks are) and where it came from, and
+the pack is paged through as the disk images are. Picking one puts it in the running machine's
+drive: an ISO in the SPARCstation's CD drive ([SPARCSTATION.md](SPARCSTATION.md), `sr0` on SCSI
+target 6), a floppy in its floppy drive or the Apple's Disk II, a tape on the PDP-10's drive; eject
+takes it out. A person can add their own media to a pack, kept in the browser's storage beside
+their written blocks, and a cart can take a pack from another cart. The Node player already does
+this for a recipe (`machine.cdrom`, `event: [cdrom, insert, IMAGE]`), which is how software is
+installed from Sun's CDs onto a disk image; the first CDs are NeWSprint 2.5 and The Printer's
+Palette, volume 1, which wait to be published until their packs exist.
+
 ## 7b. Programs from other sites: framed, or mounted
 
 A program that already runs in the browser on its own site can be an entry without being

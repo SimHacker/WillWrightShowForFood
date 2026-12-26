@@ -1,0 +1,23 @@
+recipe: probe-cdrom
+about: >
+  A probe, saving nothing. The CD-ROM drive (src/sparc/cdrom.ts) on target 6 with a small ISO 9660
+  image made on the Mac: SunOS 4.1.4 finds sr0 at boot, mounts the disc read only, lists it,
+  checks a file's sum, then ejects it. From power on, since the drive must be there when the
+  kernel probes.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+  cdrom: dl/cdtest/test.iso
+from: boot
+steps:
+  - console-login: don
+  - shell: sh
+  - shell: cat > /tmp/cd.sh << 'EOF'
+  - shell: "dmesg | grep sr0; [ -d /cdrom ] || mkdir /cdrom"
+  - shell: "mount -r -t hsfs /dev/sr0 /cdrom && echo MOUNTED; ls -l /cdrom; cat /cdrom/readme.txt; sum /cdrom/big.bin"
+  - shell: "df /cdrom; cd /; umount /cdrom; eject sr0; echo CD-END"
+  - shell: EOF
+  - shell: su root -c 'sh /tmp/cd.sh' > /dev/ttya 2>&1
+  - wait: { console: CD-END, within: 300 }
