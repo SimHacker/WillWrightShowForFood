@@ -1,6 +1,7 @@
 # Donald Michie (Duckmouse)
 
 Memorial character for the Will Wright Show for Food / Repo Show.
+- **From the Turing tapes (December 2026):** the Turing Memorial Lecture proposal, the pole-balancing demo in the line of BOXES, and the Institute's papers: [`turing-tapes-2026.md`](../don-hopkins/media/turing-institute/turing-tapes-2026.md)
 
 **Start:** [GLANCE.md](GLANCE.md) → [memorial.md](memorial.md) → [CHARACTER.yml](CHARACTER.yml)
 

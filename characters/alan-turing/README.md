@@ -2,6 +2,8 @@
 
 *Memorial portrayal -- not Alan Turing.* [Standards](../../schemas/portrayal-standards.md#memorial-mode)
 
+**The Turing Institute (Glasgow, 1983–1994), named for him by Donald Michie:** its papers and software, read from its tapes in December 2026: [`turing-tapes-2026.md`](../don-hopkins/media/turing-institute/turing-tapes-2026.md).
+
 ## The other founding memorial
 
 If [John von Neumann](../john-von-neumann/) designed a machine that could *copy itself*, Turing

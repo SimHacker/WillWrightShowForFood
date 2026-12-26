@@ -2,6 +2,8 @@
 
 Living invitation room for **Dr Peter Mowforth** — Turing Institute cofounder/director, First Robot Olympics organiser, HyperLook-era colleague, INDEZ CEO, and author of a people-first book about the Institute.
 
+**From the Turing tapes (December 2026):** what the tapes hold for Pete's history of the Institute, and what is published: [`turing-tapes-2026.md`](../don-hopkins/media/turing-institute/turing-tapes-2026.md).
+
 Portrayal only. Not Pete. Consent: not yet asked for show use — warm contact, draft invite.
 
 ## Why he's here
