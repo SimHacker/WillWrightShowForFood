@@ -11,7 +11,6 @@ const NAMES = {
 	'guide-room': { name: 'How to Use' },
 	'guide-workbench': { name: 'NeWS Workstation', shortName: 'Workstation' },
 	'guide-hyperlook': { name: 'HyperLook and SimCity', shortName: 'HyperLook' },
-	guide: { name: 'Sketchpad Guide', shortName: 'Guide' },
 	videos: { name: 'Videos' },
 	pies: { name: 'Pie Menus' },
 	about: { name: 'About', group: 'guides' },

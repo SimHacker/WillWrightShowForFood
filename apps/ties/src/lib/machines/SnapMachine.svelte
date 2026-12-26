@@ -235,7 +235,7 @@
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
-			{ id: `${id}-guide`, name: 'Snap! Guide', title: 'Guide: Snap! in the Machine Room', hint: "What Snap! is, and how its blocks reach the room's machines", group: 'program' },
+			{ id: `${id}-guide`, name: 'Snap! Guide', shortName: 'Guide', title: 'Guide: Snap! in the Machine Room', hint: "What Snap! is, and how its blocks reach the room's machines", group: 'program' },
 			{ id: `${id}-demos`, name: 'Demos', title: 'Demos', hint: 'Snap! projects that use the room, ready to open, no login', group: 'program', essential: true },
 			{ id: `${id}-snaps`, title: 'Snapshots', hint: withCity ? 'Save the Snap! project and the city together, and come back to both' : 'Save the Snap! project in this browser, and come back to it', group: 'machine' },
 			{ id: `${id}-cloud`, name: 'Snap! Cloud', title: 'Your Snap! Cloud projects', hint: 'Log in to the Snap! Cloud from here: what it takes, and your choice', group: 'program' },
@@ -261,7 +261,7 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="{id}-guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/snap.md')} title="Guide: Snap! in the Machine Room" hint="What Snap! is, and how its blocks reach the room's machines">
+	<Outline id="{id}-guide" name="Snap! Guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/snap.md')} title="Guide: Snap! in the Machine Room" hint="What Snap! is, and how its blocks reach the room's machines">
 		<GuideDoc at="packages/cabinet/guides/snap.md" />
 	</Outline>
 {/snippet}

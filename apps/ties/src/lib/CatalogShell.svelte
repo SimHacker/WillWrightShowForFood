@@ -499,8 +499,9 @@
 		></div>
 		<aside class={{ ghost }}>
 			<div class="bar">
-				<span class="brand">Machine Room:</span>
+				<!-- First, where the › that opened the catalog was: a second click in the same place closes it. -->
 				<button class="toggle" onclick={() => (sidebar = false)} aria-expanded="true" aria-label="Hide the catalog" title="Hide the catalog">‹</button>
+				<span class="brand">Machine Room:</span>
 			</div>
 			<input type="search" placeholder="Search titles, tags, notes" bind:value={text} />
 			<div class="views" role="group" aria-label="View">
@@ -719,10 +720,12 @@
 	.edge.ghost {
 		background: linear-gradient(90deg, transparent 3px, #3a3a3a 3px, #3a3a3a 5px, transparent 5px);
 	}
+	/* Its ‹ in line with the page's ›: the aside's padding and this together are the header's 1rem. */
 	.bar {
 		display: flex;
-		justify-content: space-between;
+		gap: 0.4rem;
 		align-items: center;
+		padding-left: 0.5rem;
 		margin-bottom: 0.4rem;
 	}
 	.brand {

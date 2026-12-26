@@ -141,7 +141,7 @@
 	const plan = stackFor('micropolis-workstation', undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
-			{ id: 'micropolis-guide', name: 'Micropolis Guide', title: 'Guide: Micropolis', hint: 'What Micropolis is, a first city, and where things are', group: 'program' },
+			{ id: 'micropolis-guide', name: 'Micropolis Guide', shortName: 'Guide', title: 'Guide: Micropolis', hint: 'What Micropolis is, a first city, and where things are', group: 'program' },
 			{ id: 'micropolis-snaps', title: 'Snapshots', hint: 'Save the city and its whole screen as they are, and come back to them later', group: 'machine' },
 			{ id: 'micropolis-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 			{ id: 'micropolis-pies', title: 'Pie menus', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
@@ -165,7 +165,7 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="micropolis-guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/micropolis.md')} title="Guide: Micropolis" hint="What Micropolis is, a first city, and where things are">
+	<Outline id="micropolis-guide" name="Micropolis Guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/micropolis.md')} title="Guide: Micropolis" hint="What Micropolis is, a first city, and where things are">
 		<GuideDoc at="packages/cabinet/guides/micropolis.md" />
 	</Outline>
 {/snippet}

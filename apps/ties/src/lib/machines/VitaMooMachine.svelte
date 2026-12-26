@@ -111,7 +111,7 @@
 	$effect(() => {
 		shelf.places = [
 			{ id: 'vitamoo-screens', title: 'Screens', hint: 'Put the stage full screen on another display, linked to this one', group: 'machine' },
-			{ id: 'vitamoo-guide', name: 'VitaMoo Guide', title: 'Guide: VitaMoo', hint: 'What VitaMoo is, a first production number, and where things are', group: 'program' },
+			{ id: 'vitamoo-guide', name: 'VitaMoo Guide', shortName: 'Guide', title: 'Guide: VitaMoo', hint: 'What VitaMoo is, a first production number, and where things are', group: 'program' },
 			{ id: 'vitamoo-snaps', title: 'Snapshots', hint: 'Save the whole show as it is, and come back to it later', group: 'machine' },
 			{ id: 'vitamoo-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 			{ id: 'vitamoo-pies', title: 'Pie menus', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
@@ -147,7 +147,7 @@
 	</Outline>
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="vitamoo-guide" move={outline.move} href={guidePage('packages/cabinet/guides/vitamoo.md')} title="Guide: VitaMoo" hint="What VitaMoo is, a first production number, and where things are">
+	<Outline id="vitamoo-guide" name="VitaMoo Guide" move={outline.move} href={guidePage('packages/cabinet/guides/vitamoo.md')} title="Guide: VitaMoo" hint="What VitaMoo is, a first production number, and where things are">
 		<GuideDoc at="packages/cabinet/guides/vitamoo.md" />
 	</Outline>
 {/snippet}

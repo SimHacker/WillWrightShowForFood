@@ -261,7 +261,7 @@
 	const plan = stackFor('sketchpad-workstation', undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
-			{ id: 'sketchpad-guide', title: 'Guide: Sketchpad', hint: 'What Sketchpad was, who made it and this one, and a first drawing to follow', group: 'program' },
+			{ id: 'sketchpad-guide', name: 'Sketchpad Guide', shortName: 'Guide', title: 'Guide: Sketchpad', hint: 'What Sketchpad was, who made it and this one, and a first drawing to follow', group: 'program' },
 			{ id: 'sketchpad-videos', title: 'Videos', hint: "Alex Warth's A Guided Tour of Sketchpad, every part of it", group: 'program' },
 			{ id: 'sketchpad-tape', title: 'Record and replay', hint: 'Record what you do to the drawing and this page, and play it back', group: 'machine' },
 			{ id: 'sketchpad-snaps', title: 'Snapshots', hint: 'Save every drawing as it is, and come back to it later', group: 'machine' },
@@ -323,7 +323,7 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="sketchpad-guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/sketchpad.md')} title="Guide: Sketchpad" hint="What Sketchpad was, who made it and this one, and a first drawing to follow">
+	<Outline id="sketchpad-guide" name="Sketchpad Guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/sketchpad.md')} title="Guide: Sketchpad" hint="What Sketchpad was, who made it and this one, and a first drawing to follow">
 		<GuideDoc at="packages/cabinet/guides/sketchpad.md" />
 	</Outline>
 {/snippet}
