@@ -1256,6 +1256,32 @@ needs `/usr/NeWS/smi`, which the disk lacks).
         events; it doesn't put words in real people's mouths.
       - **Passwords as clues.** With PWORD on, a fictional user's password is found in
         someone's mail or files, or by running something, as with the PDP-7 rings above.
+    - **Order the pizza** (Don, 26 December 2026). Somewhere in the room, in a fictional user's
+      ITS mail, a HyperLook stack's notes or a listing on the PDP-7's printer, is an order: a
+      size, a style, the toppings (half and half, say), whether it is delivered or to go, and the
+      special instructions word for word. The player finds PizzaTool on the Sun
+      (`/usr/openwin/demo/pizzatool`), builds that pizza with its pie menus, fills in the
+      fields and sends it. The order goes by mail to Titan's pizza server, is rendered through
+      the `newsprint` queue, and comes out of the fax machine in the room as a page and a PDF
+      ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md), PizzaTool's fax). The parlor judges the
+      order from the mail's text, so it is the machine that decides:
+      - **the right order** gets a reply, mailed back to the address in PizzaTool's Email
+        field on the guest: the order number on the fax is a password, or the reply says where
+        to go next;
+      - **a wrong order** gets the parlor calling back, as a reply that says what it can't
+        make, which is a hint ("we're out of anchovies; did you mean the other half?");
+      - **the PDF itself** carries something to use: the fax header's time, or a line that
+        reads only once the page is printed or held up to the light, for a puzzle on another
+        machine.
+      A probe recipe plays the right order through and checks the reply, as every goal's test.
+    - **Souvenirs** (Don, 26 December 2026). Everything the room prints is kept as a souvenir,
+      each with its machine, program and date: the pizza fax, a SimCity map printed from
+      HyperLook, a PDP-7 listing on green bar, an XGP page from ITS, a hires picture printed from
+      the Apple, a cassette saved from it. They are listed in Titan's printed jobs and can be
+      downloaded as PDFs. Signed in, they go into the person's own storage and come back on the
+      next visit, and can be shared like any medium
+      ([CARTRIDGES.md](../CARTRIDGES.md#7a-the-catalog-one-browser-for-every-machine), media
+      packs). Finishing the room hands over the whole set as one pack.
     - **An open world** (Don: "grand theft auto simulated world freedom to do things in any
       order"). The clues are not a single line to follow: the machines are all there and can
       be tried in any order. The mailbox you found is the map you keep coming back to.
