@@ -751,6 +751,9 @@ funtime() {
 		cp "$FT/distribution/openlook-cdrom/$f.README" "$T/ftstacks/$f/" 2>/dev/null || true
 	done
 	pack "$T/ftstacks" "$T/ftstacks.tar"
+	# funtime-soak (hyperlook-funtime/machine-room/), for probe-funtime-soak.yml.
+	$U rm "$SYS" /usr/local/bin/funtime-soak 2>/dev/null || true
+	$U put "$SYS" "$FT/machine-room/funtime-soak.sh" /usr/local/bin/funtime-soak --gid 10 --mode 755
 	$U rm "$SYS" /usr/local/hyperlook-funtime-stacks 2>/dev/null || true
 	install_tar "$SYS" "$T/ftstacks.tar" /usr/local/hyperlook-funtime-stacks 0 10
 	$U check "$SYS"

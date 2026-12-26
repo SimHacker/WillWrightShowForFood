@@ -4,6 +4,7 @@
     funtime.py init [--force]   lay out funtime/ from what shipped (once; it is the source after that)
     funtime.py check            every source against what shipped: the same tokens?
     funtime.py build OUT        HyperLook, SimCity and the demos as plain PostScript, editor and all
+    funtime.py lint             procedures whose begin/end, dictbegin/dictend or gsave/grestore do not balance
     funtime.py paste-editor STACK...    put a #StackEditor object in stacks that have none
 
 What shipped stays as it is: runtime/HyperLook1.5-runtime/ and the tar files in
@@ -503,6 +504,9 @@ if __name__ == "__main__":
         init("--force" in sys.argv)
     elif cmd == "check":
         sys.exit(check())
+    elif cmd == "lint":
+        import funtime_lint
+        funtime_lint.lint(FUNTIME)
     elif cmd == "build":
         build(sys.argv[2])
     elif cmd == "paste-editor":

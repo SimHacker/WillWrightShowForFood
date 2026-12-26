@@ -1,0 +1,39 @@
+recipe: probe-funtime-soak
+about: >
+  HyperLook Funtime's soak test, on the work disks: starts Funtime's HyperLook, then runs
+  funtime-soak, which opens every system and misc stack in turn and says, on its last line in the
+  terminal, whether a PostScript error came up. Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - mark: hyperlook
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+    note: the licence window's Done button, as in the shipped runtime
+  - wait: { stable: 3, screen: 2 }
+  - shot: funtime-introduction
+    note: the Introduction, saying what Funtime is
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - shot: funtime-hyperlook
+  - home
+  - click: [150, 30]
+  - shell: funtime-soak
+  - mark: soak
+  - wait: 600
+    note: 24 stacks, about 4 seconds each, and HyperLook's own time to load each; the verdict shows in HyperLook's status window
+  - wait: { stable: 3, screen: 2 }
+  - shot: funtime-soak
