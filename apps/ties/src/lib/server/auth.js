@@ -18,7 +18,7 @@ export async function verifyLogin(username, password) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT id, username, display_name, password_hash
+		SELECT id, username, display_name, role, password_hash
 		FROM users
 		WHERE username = ${username.trim().toLowerCase()}
 		LIMIT 1
@@ -32,7 +32,8 @@ export async function verifyLogin(username, password) {
 	return {
 		id: row.id,
 		username: row.username,
-		displayName: row.display_name
+		displayName: row.display_name,
+		role: row.role
 	};
 }
 
@@ -67,7 +68,7 @@ export async function getSessionUser(token) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT u.id, u.username, u.display_name, s.expires_at
+		SELECT u.id, u.username, u.display_name, u.role, s.expires_at
 		FROM sessions s
 		JOIN users u ON u.id = s.user_id
 		WHERE s.token_hash = ${hashToken(token)}
@@ -85,7 +86,8 @@ export async function getSessionUser(token) {
 	return {
 		id: row.id,
 		username: row.username,
-		displayName: row.display_name
+		displayName: row.display_name,
+		role: row.role
 	};
 }
 
@@ -109,4 +111,72 @@ export function clearSessionCookieOptions() {
 		sameSite: 'lax',
 		maxAge: 0
 	};
+}
+
+/** The signed-in user's metadata (users.metadata), {} when there is none. */
+export async function getUserMetadata(userId) {
+	const sql = getDb();
+	if (!sql) return {};
+	const rows = await sql`SELECT metadata FROM users WHERE id = ${userId} LIMIT 1`;
+	return rows[0]?.metadata ?? {};
+}
+
+/** Sets one key of the user's metadata, or removes it with null. */
+export async function setUserMetadataKey(userId, key, value) {
+	const sql = getDb();
+	if (!sql) return;
+	if (value === null) await sql`UPDATE users SET metadata = metadata - ${key} WHERE id = ${userId}`;
+	else await sql`UPDATE users SET metadata = jsonb_set(metadata, ${[key]}, ${sql.json(value)}, true) WHERE id = ${userId}`;
+}
+
+export const ROLES = ['user', 'admin'];
+const BCRYPT_ROUNDS = 12;
+export const hashPassword = (password) => bcrypt.hash(password, BCRYPT_ROUNDS);
+
+/** A user name: lower case letters, digits, dot, dash and underscore, 2 to 32 of them. */
+export const validUsername = (u) => typeof u === 'string' && /^[a-z0-9._-]{2,32}$/.test(u);
+/** A password long enough to mean something. */
+export const validPassword = (p) => typeof p === 'string' && p.length >= 8 && p.length <= 200;
+
+/** Every user, for the Admin page: never their hashes or saved secrets, only which accounts are saved. */
+export async function listUsers() {
+	const sql = getDb();
+	if (!sql) return [];
+	const rows = await sql`SELECT id, username, display_name, role, created_at, metadata FROM users ORDER BY username`;
+	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, role: r.role, createdAt: r.created_at, snap: r.metadata?.snap?.username ?? null }));
+}
+
+export async function createUser({ username, displayName, password, role = 'user' }) {
+	const sql = getDb();
+	const hash = await hashPassword(password);
+	const rows = await sql`
+		INSERT INTO users (username, display_name, password_hash, role)
+		VALUES (${username}, ${displayName}, ${hash}, ${role})
+		RETURNING id`;
+	return rows[0].id;
+}
+
+/** Changes a user's display name, role or password; each only when given. `keepToken`: the session making the change, which a new password leaves signed in. */
+export async function updateUser(id, { displayName, role, password }, keepToken = null) {
+	const sql = getDb();
+	if (displayName !== undefined) await sql`UPDATE users SET display_name = ${displayName} WHERE id = ${id}`;
+	if (role !== undefined) await sql`UPDATE users SET role = ${role} WHERE id = ${id}`;
+	if (password !== undefined) {
+		await sql`UPDATE users SET password_hash = ${await hashPassword(password)} WHERE id = ${id}`;
+		// A new password ends that user's other sessions.
+		const keep = keepToken ? hashToken(keepToken) : '';
+		await sql`DELETE FROM sessions WHERE user_id = ${id} AND token_hash <> ${keep}`;
+	}
+}
+
+export async function deleteUser(id) {
+	const sql = getDb();
+	await sql`DELETE FROM users WHERE id = ${id}`;
+}
+
+/** Whether `password` is this user's password now. */
+export async function checkPassword(id, password) {
+	const sql = getDb();
+	const rows = await sql`SELECT password_hash FROM users WHERE id = ${id} LIMIT 1`;
+	return !!rows[0] && (await bcrypt.compare(password, rows[0].password_hash));
 }

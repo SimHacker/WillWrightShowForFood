@@ -1,5 +1,7 @@
-// The Snap! Cloud bridge (lib/server/snapcloud.js): signed-in hyperties.org users only, Snap!'s cloud
-// API only. Snap!'s own cloud client calls it as `/api/snapcloud/api/v1/...`.
+// The Snap! Cloud bridge (lib/server/snapcloud.js): Snap!'s cloud API only, for anyone who has
+// chosen it on the Snap! page, with no hyperties.org account needed; a few requests a second from
+// one address at most, so it carries people's Snap! sessions and nothing in bulk. Snap!'s own cloud
+// client calls it as `/api/snapcloud/api/v1/...`.
 import { forward } from '$lib/server/snapcloud.js';
 
 export const prerender = false;
@@ -7,10 +9,27 @@ export const prerender = false;
 const BRIDGE = '/api/snapcloud';
 
 /** @param {import('@sveltejs/kit').RequestEvent} event */
-async function bridge({ request, params, url, locals }) {
-	if (!locals.user) {
-		return new Response('Sign in to hyperties.org first: the Snap! Cloud bridge is only for people who have chosen to use it.\n', { status: 401 });
-	}
+/** Requests per address in the last minute. */
+const recent = new Map();
+const PER_MINUTE = 240;
+function tooMany(address) {
+	const now = Date.now();
+	const times = (recent.get(address) ?? []).filter((t) => now - t < 60_000);
+	times.push(now);
+	recent.set(address, times);
+	if (recent.size > 10_000) for (const [k, v] of recent) if (!v.length || now - v[v.length - 1] > 60_000) recent.delete(k);
+	return times.length > PER_MINUTE;
+}
+
+/** The person's address: the last X-Forwarded-For entry, the one Caddy adds and a client can't forge. */
+function addressOf(request, getClientAddress) {
+	const xff = request.headers.get('x-forwarded-for');
+	const last = xff?.split(',').pop()?.trim();
+	return last || getClientAddress();
+}
+
+async function bridge({ request, params, url, getClientAddress }) {
+	if (tooMany(addressOf(request, getClientAddress))) return new Response('Too many Snap! Cloud requests from here: wait a minute.\n', { status: 429 });
 	try {
 		return await forward({
 			method: request.method,

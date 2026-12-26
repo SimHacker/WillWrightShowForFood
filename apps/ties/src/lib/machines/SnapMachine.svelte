@@ -155,14 +155,19 @@
 	 * files are found under /snap/. A frame loaded by URL would be a separate agent to this page,
 	 * which machine pages isolate (the server's Document-Isolation-Policy), and the page could not
 	 * reach into it; a srcdoc frame is this page's own, as Sketchpad's is. Through the bridge, its
-	 * cloud setting (snap-cloud-domain, read by its cloud.js) points at the bridge.
+	 * cloud setting (snap-cloud-domain, read by its cloud.js) points at the bridge. Its page
+	 * registers a service worker (sw.js) to work offline; here that is left out, so nothing caches
+	 * an old Snap! over /snap/ after an update.
 	 */
 	let program = $state('');
+	/** Counts reloads asked for (a saved Snap! Cloud login), so the frame's document changes and Snap! starts again. */
+	let reloads = $state(0);
 	$effect(() => {
+		const again = reloads;
 		const head = cloud === 'bridge' ? `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${location.origin}/api/snapcloud">` : '<head><base href="/snap/">';
 		fetch('/snap/snap.html')
 			.then((r) => r.text())
-			.then((t) => (program = t.replace('<head>', head)))
+			.then((t) => (program = t.replace('<head>', head).replace("navigator.serviceWorker.register('sw.js');", '/* no service worker in the Machine Room */') + (again ? `<!-- reload ${again} -->` : '')))
 			.catch((e) => (trouble = `Snap! did not load: ${e.message}`));
 	});
 
@@ -288,7 +293,7 @@
 {/snippet}
 {#snippet cloudNode()}
 	<Outline id="{id}-cloud" move={outline.move} title="Your Snap! Cloud projects" hint="Log in to the Snap! Cloud from here: what it takes, and your choice" summary={cloud === 'direct' ? 'direct' : cloud === 'bridge' ? 'through hyperties.org' : 'off'}>
-		<SnapCloud bind:mode={cloud} />
+		<SnapCloud bind:mode={cloud} onlogin={() => reloads++} />
 	</Outline>
 {/snippet}
 {#snippet machinesNode()}

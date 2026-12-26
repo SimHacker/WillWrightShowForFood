@@ -92,7 +92,9 @@ with `runs.with` (`applications/snap-micropolis` is `runs: { machine: snap, with
 each plug-in mounts beside Snap! in the page and registers on `titan://` under its own name, so
 Snap! talks to all of them the same way. Hosts are numbered from 0 (`titan://micropolis/0/`,
 `titan://micropolis/1/`, ...), so many of one kind can run at once; the bare name is the first.
-The plug-ins are a table in `SnapMachine.svelte` (`PLUGINS`); Micropolis is the first.
+The plug-ins are a table in `SnapMachine.svelte` (`PLUGINS`); Micropolis is the first. The catalog
+lists one Snap!, the one with Micropolis (Don, 27 December 2026), so there is one place to go; its
+Both, Snap! and Micropolis buttons show Snap! alone too. The base stays at its address, unlisted.
 
 ### Projects as cartridges
 

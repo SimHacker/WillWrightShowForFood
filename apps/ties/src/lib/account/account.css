@@ -1,0 +1,15 @@
+/* The account pages (login, account, admin): one plain column. */
+.account-page { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+.account-page h1 { font-size: 1.5rem; margin: 0 0 0.3rem; }
+.account-page h2 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+.account-page nav { font-size: 0.9rem; margin-bottom: 1.2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.account-page form { display: grid; gap: 0.4rem; max-width: 28rem; }
+.account-page label { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 0.5rem; }
+.account-page input, .account-page select { font: inherit; padding: 0.25rem 0.4rem; }
+.account-page button { font: inherit; padding: 0.25rem 0.8rem; cursor: pointer; justify-self: start; }
+.account-page .said { font-weight: 600; }
+.account-page .bad { color: #b00; }
+.account-page .note { font-size: 0.85rem; opacity: 0.75; }
+.account-page table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.account-page th, .account-page td { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid #ddd; vertical-align: middle; }
+.account-page td input, .account-page td select { width: 100%; box-sizing: border-box; }
