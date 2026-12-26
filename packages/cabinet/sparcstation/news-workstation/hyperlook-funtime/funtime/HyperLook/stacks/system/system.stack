@@ -168,8 +168,8 @@ If you click on it, the Introduction stack is shown!) def
         /Retained false def
         /Drag true def
         /Resizable? false def
-        /ScreenX 14 def
-        /ScreenY 13 def
+        /ScreenX 969 def
+        /ScreenY 629 def
         /MinWidth 400 def
         /MinHeight 300 def
     DO HLEND

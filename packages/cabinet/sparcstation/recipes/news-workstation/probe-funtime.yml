@@ -1,0 +1,38 @@
+recipe: probe-funtime
+about: >
+  HyperLook Funtime on the work disks (build.sh funtime), before they are finished: boots, opens
+  OpenWindows, starts Funtime's HyperLook from /home/HyperLook-Funtime and then SimCity from
+  /home/SimCity-Funtime, and pictures each, so Funtime can be compared with the shipped runtime
+  (simcity-hyperlook.yml) without remaking the disks and their snapshots. Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - mark: hyperlook
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+    note: the licence window's Done button, as in the shipped runtime
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - shot: funtime-hyperlook
+  - home
+  - click: [150, 30]
+  - shell: /home/SimCity-Funtime/SimCity &
+  - mark: simcity
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - shot: funtime-simcity

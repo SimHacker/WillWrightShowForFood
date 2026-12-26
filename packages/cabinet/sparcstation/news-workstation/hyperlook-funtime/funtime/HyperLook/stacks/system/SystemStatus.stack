@@ -131,8 +131,8 @@ by other applications.) def
         /Retained false def
         /Drag true def
         /Resizable? false def
-        /ScreenX 803 def
-        /ScreenY 9 def
+        /ScreenX 801 def
+        /ScreenY 535 def
         /MinWidth 400 def
         /MinHeight 300 def
     DO HLEND

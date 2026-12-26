@@ -43,6 +43,11 @@
 #   build.sh lisp      onto the system work image again: CMU Common Lisp 18a and Garnet 3.0's
 #                      source, which MACHINE_AT_BOOT=1 machine.sh
 #                      'sh /usr/local/src/make-garnet.sh' compiles on the machine
+#   build.sh funtime   onto the system work image again: HyperLook Funtime beside the shipped
+#                      runtime, built from hyperlook-funtime/ as plain PostScript with the editor
+#                      in: /home/HyperLook-Funtime, /home/SimCity-Funtime (its scripts made as
+#                      InstallSimCity makes them, the patched sim) and the demo stacks in
+#                      /usr/local/hyperlook-funtime-stacks
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
 #                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
@@ -60,6 +65,7 @@ W=${SPARC_WORK:-$HOME/GroundUp/git/sparcstation}
 G=$HOME/GroundUp/git
 C=$HOME/GroundUp/Code
 TENOX=$G/DonHopkins/sites/tenox.pdp-11.net/apps/simcity
+FT=$HERE/hyperlook-funtime
 U="node $REPO/packages/sunos-ufs/dist/cli.js"
 SYS=$W/disks/news-workstation-work.hd
 SRC=$W/disks/news-workstation-src-work.hd
@@ -385,10 +391,10 @@ system() {
 	nemacs
 	sdi
 
-	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
+	pack "$FT/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
 
-	mkdir "$T/pdb" && zcat "$G/hyperlook/pdb-2.1/pdb2.1.1-sun4.tar.Z" | bsdtar -xf - -C "$T/pdb"
+	mkdir "$T/pdb" && zcat "$FT/pdb-2.1/pdb2.1.1-sun4.tar.Z" | bsdtar -xf - -C "$T/pdb"
 	pack "$T/pdb/pdb2.1.1-sun4" "$T/pdb.tar"
 	install_tar "$SYS" "$T/pdb.tar" /usr/local/pdb 0 10
 
@@ -411,10 +417,10 @@ system() {
 	# The HyperLook stacks of the OpenLook CD-ROM.
 	mkdir "$T/stacks"
 	for f in CAM Happy HyperLook-Clocks; do
-		mkdir "$T/stacks/$f" && zcat "$G/hyperlook/distribution/openlook-cdrom/$f.tar.Z" | bsdtar -xf - -C "$T/stacks/$f"
-		cp "$G/hyperlook/distribution/openlook-cdrom/$f.README" "$T/stacks/$f/" 2>/dev/null || true
+		mkdir "$T/stacks/$f" && zcat "$FT/distribution/openlook-cdrom/$f.tar.Z" | bsdtar -xf - -C "$T/stacks/$f"
+		cp "$FT/distribution/openlook-cdrom/$f.README" "$T/stacks/$f/" 2>/dev/null || true
 	done
-	mkdir "$T/stacks/Flowers" && cp "$G/hyperlook/distribution/openlook-cdrom/Flowers.stack" "$T/stacks/Flowers/"
+	mkdir "$T/stacks/Flowers" && cp "$FT/distribution/openlook-cdrom/Flowers.stack" "$T/stacks/Flowers/"
 	pack "$T/stacks" "$T/stacks.tar"
 	install_tar "$SYS" "$T/stacks.tar" /usr/local/hyperlook-stacks 0 10
 
@@ -706,6 +712,47 @@ EOF
 	$U put "$SYS" "$T/SystemStatus.stack" $rt/stacks/system/SystemStatus.stack --gid 10 --mode 644
 }
 
+# HyperLook Funtime (hyperlook-funtime/README.md), installed beside the shipped runtime so the two
+# can be compared: HyperLook at /home/HyperLook-Funtime, SimCity at /home/SimCity-Funtime and the
+# demo stacks at /usr/local/hyperlook-funtime-stacks, all built by tools/funtime.py as plain
+# PostScript with the editor in. SimCity's scripts are written as its InstallSimCity writes them,
+# pointing at Funtime, and its sim is the patched one that needs no key. hyperlook-funtime runs it:
+# HLHOME=/home/HyperLook-Funtime, then its bin/hyperlook.
+funtime() {
+	python3 "$FT/tools/funtime.py" build "$T/ft"
+	local S=$T/ft/SimCity
+	for script in GetKey SimCity SimCity.GenerateCity SimCity.NewCity Scenario.Bern Scenario.Boston \
+		Scenario.Rio_de_Janeiro Scenario.Detroit Scenario.San_Francisco Scenario.Dullsville \
+		Scenario.Tokyo Scenario.Hamburg; do
+		{
+			echo '#!/bin/csh'
+			echo 'if ($?SIMHOME == 0) setenv SIMHOME /home/SimCity-Funtime'
+			echo 'if ($?HLHOME == 0) setenv HLHOME /home/HyperLook-Funtime'
+			echo 'if ($?SIMCITY_KEYDIR == 0) setenv SIMCITY_KEYDIR /home/SimCity-Funtime/Resources/Keys'
+			echo "if (\$?SIMCITY_HOST == 0) setenv SIMCITY_HOST $HOST"
+			echo 'if ($?SIMCITY_MEM == 0) setenv SIMCITY_MEM /tmp'
+			cat "$S/Resources/Template.$script"
+		} > "$S/$script"
+		chmod 755 "$S/$script"
+	done
+	lzip -dc "$TENOX/cracked/sim-hyperlook-patched.lz" > "$S/Resources/sim"
+	chmod 755 "$S/Resources/sim"
+	for d in HyperLook-Funtime:HyperLook1.5-runtime SimCity-Funtime:SimCity; do
+		pack "$T/ft/${d#*:}" "$T/${d%%:*}.tar"
+		$U rm "$SYS" "/home/${d%%:*}" 2>/dev/null || true
+		install_tar "$SYS" "$T/${d%%:*}.tar" "/home/${d%%:*}" 0 10
+	done
+	mkdir "$T/ftstacks"
+	for f in HyperLook-Clocks Happy CAM; do
+		cp -R "$T/ft/$f" "$T/ftstacks/$f"
+		cp "$FT/distribution/openlook-cdrom/$f.README" "$T/ftstacks/$f/" 2>/dev/null || true
+	done
+	pack "$T/ftstacks" "$T/ftstacks.tar"
+	$U rm "$SYS" /usr/local/hyperlook-funtime-stacks 2>/dev/null || true
+	install_tar "$SYS" "$T/ftstacks.tar" /usr/local/hyperlook-funtime-stacks 0 10
+	$U check "$SYS"
+}
+
 sdi() {
 	mkdir -p "$T/sdi"
 	bsdtar -xzf "$G/PieMenus/SunView/sdi.tgz" -C "$T/sdi"
@@ -819,6 +866,6 @@ emacs18() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds | lisp | emacs18) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds|lisp|emacs18" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18" >&2; exit 2 ;;
 esac

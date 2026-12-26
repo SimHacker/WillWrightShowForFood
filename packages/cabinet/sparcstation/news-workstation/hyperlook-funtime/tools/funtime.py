@@ -148,8 +148,15 @@ EDITOR_OBJECT = """{i}%%authoring: the stack editor; the runtime build leaves it
 
 
 # Deliberate changes from what shipped, as (shipped, now): check puts the shipped text back
-# before comparing. The runtime said RunTime? true, which hides Edit Mode; Funtime edits.
-CHANGED = {"HyperLook/src/HyperLook/globals.ps": [(b"/RunTime? true doc def", b"/RunTime? false doc def")]}
+# before comparing. RunTime? true hid Edit Mode; Funtime edits. The date's two-digit year is
+# read as 20xx, so dates past 1999 come out right. HyperLook's own window opens at the top
+# right of the workstation's screen and its status window under it.
+CHANGED = {
+    "HyperLook/src/HyperLook/globals.ps": [(b"/RunTime? true doc def", b"/RunTime? false doc def")],
+    "HyperLook/src/HyperLook/util.ps": [(b"2 getinterval cvi 1900 add exch", b"2 getinterval cvi 2000 add exch")],
+    "HyperLook/stacks/system/system.stack": [(b"/ScreenX 14 def\n        /ScreenY 13 def", b"/ScreenX 969 def\n        /ScreenY 629 def")],
+    "HyperLook/stacks/system/SystemStatus.stack": [(b"/ScreenX 803 def\n        /ScreenY 9 def", b"/ScreenX 801 def\n        /ScreenY 535 def")],
+}
 
 
 def as_shipped(path):

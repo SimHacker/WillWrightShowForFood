@@ -37,7 +37,7 @@ last event.)
 /&InitSysDate {
     (date +'%a%d%h%y%H%M') pipe pop 32 string readline {
         [ exch dup 0 3 getinterval exch dup 3 2 getinterval cvi exch dup 5 3 getinterval exch dup 8
-            2 getinterval cvi 1900 add exch dup 10 2 getinterval cvi exch dup 12 2 getinterval cvi
+            2 getinterval cvi 2000 add exch dup 10 2 getinterval cvi exch dup 12 2 getinterval cvi
             exch pop 0 ] /&StartupSysDate exch store
         /&StartupSysTime currenttime store
     } { pop } ifelse
