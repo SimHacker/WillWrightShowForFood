@@ -258,6 +258,13 @@ on Titan that saves it, loads it, and converts it for whoever asks.
 - **PIXIE drawing:** SYMELEC's rings as the link sends them (`PXID`, `DSBEG`, `DSEND`,
   `SAVINS`), plus the display list its compiled display file draws.
 
+**HyperLook is one of the consumers** (Don, 26 December 2026): the SPARCstation's HyperLook asks
+the service for either level as a HyperDraw drawing, and pastes it as a group of lines and
+points, green, or in each stroke's color once the 340 has color instructions. SYMELEC uploads a
+PIXIE drawing to Titan; the Sun downloads it as a HyperLook drawing. The design of the HyperLook
+side, the button and the format, is in the Funtime's
+[MACHINE-ROOM.md](sparcstation/news-workstation/hyperlook-funtime/MACHINE-ROOM.md#copy-from-type-340-display-planned).
+
 Send takes the 340's last completed frame. For a display file that isn't on the tube, the host
 runs it through `preview340`, the throwaway 340 that draws one pass without running the CPU, and
 gets the same annotated segments.

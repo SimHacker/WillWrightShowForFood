@@ -258,8 +258,19 @@ YAML capture, video and the light pen, so a drawing is one more consumer.
    drawing gives each line its own stroke color, and a color picture copies to HyperLook in
    color. A display file without them is green, as the phosphor was.
 
+**PIXIE drawings too.** Don: SYMELEC can upload PIXIE drawings to Titan, and the Sun can
+download them as HyperLook drawings. Titan's drawing service, planned in the cabinet's
+[TINY-TITAN.md](../../../TINY-TITAN.md#drawings-converted-for-each-consumer), already takes both levels: the
+340's display list (Send display list to Titan) and SYMELEC's rings as the link sends them (Send
+PIXIE drawing to Titan, or SYMELEC's own TITAN command), and converts either for whoever asks.
+HyperDraw is one more conversion: the rings' geometry, by way of the display file SYMELEC's
+down-compiler builds from them, becomes the same lines and points. The button's menu then offers
+the 340's screen now, and the drawings saved on Titan by name.
+
 **Later, the other way.** HyperLook drawings pasted onto the 340: a group compiled to a display
 file (lines to vector mode, points to point mode) and loaded into the PDP-7's core through its
 own Titan host, so a picture drawn in HyperDraw on the Sun shows on the 340 and can be pointed at
 with the light pen. And a room clipboard: any machine copies, any other pastes, with the formats
-each understands (HyperDraw, SVG, text).
+each understands (HyperDraw, SVG, text). Don: the Apple II's hi-res screen copies as a PNG and its
+text screen as a text file, so a HyperLook stack can paste an Apple II picture as an image or its
+screen as text, as it pastes the 340's picture as a drawing.
