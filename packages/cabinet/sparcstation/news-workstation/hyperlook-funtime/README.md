@@ -35,6 +35,9 @@ The order:
 
 ## To do
 
+- **Fix the bugs and carry on**: the bugs found while commenting, by priority, how a fix is made, and the
+  work after them: [FIXES-AND-PLANS.md](FIXES-AND-PLANS.md).
+
 - **A new manual, in Markdown: HyperLook Funtime, and hacking SimCity HyperLook Edition.** How to
   run Funtime on the workstation, edit stacks with the editor and the property sheets, write
   scripts and classes, and change SimCity's interface, with screenshots from the emulator. It

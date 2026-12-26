@@ -2824,7 +2824,7 @@ Stable) () DC
                 /Objects [
 
                     % Text #84: the label "CAPITAL" (shipped as "CAPTIAL"; fixed by Claude Opus 5.5, medium effort, 26 December 2026). Help: Your city category.
-                    % Possible bug (Claude): the title is misspelled; it should read CAPITAL.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the title read CAPTIAL.
                     /Text (#84) () BO
                         [ 1 0 0 1 44 209 ] 390 35 292 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
@@ -2943,8 +2943,8 @@ Stable) () DC
             DO
 
             % Card MegalopolisNotice: the highest category, the megalopolis.
-            % Possible bug (Claude): ShowPicture 39 in SimCityNotice.script goes to
-            % /MetalopolisNotice, not /MegalopolisNotice, so this card is never shown that way.
+            % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): ShowPicture 39 in
+            % SimCityNotice.script named /MetalopolisNotice, so this card was never shown.
             /Card (MegalopolisNotice) () BO
                 [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
@@ -3688,8 +3688,8 @@ Stable) () DC
             DO
 
             % Card Riots.
-            % Possible bug (Claude): ShowPicture 44 in SimCityNotice.script goes to /Riot, not
-            % /Riots, so this card is never shown that way.
+            % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): ShowPicture 44 in
+            % SimCityNotice.script named /Riot, so this card was never shown.
             /Card (Riots) () BO
                 [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
