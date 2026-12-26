@@ -37,7 +37,7 @@ import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
 import { RecipePlayer, SECOND, afterMark, expandRecipe, parseRecipe, screenPicture, templatesOf } from "../dist/sparc/recipe.js";
 import { crop, decodePng, encodePng } from "../dist/angel/png.js";
-import { FileBlocks, fileSha1, makeCard, writeCardPng } from "./sparc-host.mjs";
+import { CdImageBlocks, FileBlocks, fileSha1, makeCard, writeCardPng } from "./sparc-host.mjs";
 import { LinkHost, serveLink, sunLinkMachine } from "./sparc-link.mjs";
 import { slotStopped } from "../dist/sparc/slots.js";
 
@@ -112,7 +112,7 @@ function buildMachine() {
 	for (const [target, path] of Object.entries(diskPaths)) scsi[Number(target)] = new ScsiDisk((blocks[Number(target)] = new FileBlocks(path, false)));
 	// The CD drive, on target 6 unless the recipe says: an ISO read only, or an empty drive.
 	const cd = typeof mc.cdrom === "string" ? { image: mc.cdrom } : mc.cdrom;
-	const cdrom = cd ? new ScsiCdrom(cd.image ? new FileBlocks(join(W, cd.image), false) : null) : null;
+	const cdrom = cd ? new ScsiCdrom(cd.image ? new CdImageBlocks(join(W, cd.image)) : null) : null;
 	if (cdrom) {
 		const t = cd.target ?? 6;
 		if (scsi[t]) throw new Error(`SCSI target ${t} has a disk and the CD drive`);
@@ -346,7 +346,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 				? {
 						cdrom: {
 							insert: (image) => {
-								pm.cdrom.insert(new FileBlocks(join(W, image), false));
+								pm.cdrom.insert(new CdImageBlocks(join(W, image)));
 								log(`${prefix}cdrom: ${image} in`);
 							},
 							eject: () => {

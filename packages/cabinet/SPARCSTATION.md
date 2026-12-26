@@ -1251,7 +1251,17 @@ Not built:
     [sunos-ufs](../sunos-ufs/) reads it on the Mac (`sunos-ufs ls newsprint-2.5.iso /`). Its
     software is SVR4 packages (SUNWabNPT, SUNWsteNP, printer sets for the SPARCprinter, the
     NeWSprinter 20, HP and PostScript printers) installed by `npcdm` or `npcdmanager`, so it
-    waits for Solaris (step 8).
+    waits for Solaris (step 8), except its PostScript, which is written for OpenWindows 3
+    ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md), Sun's NeWSprint on OpenWindows 3's xnews).
+    The Printer's Palette is on archive.org as a raw rip, 2352-byte sectors, which the drive
+    reads as it is (`CdImageBlocks` in [scripts/sparc-host.mjs](scripts/sparc-host.mjs)); its
+    UFS file system mounts on SunOS 4.1.4 with `mount -r -t 4.2 /dev/sr0 /cdrom`
+    ([probe-cdrom-palette.yml](sparcstation/recipes/news-workstation/probe-cdrom-palette.yml)).
+    It holds 33 products for SunOS 4.1: NeWSprint handlers for some 25 printers (Sun's
+    SPARCprinter, Tektronix, CalComp, Seiko, Mitsubishi, Kodak, Talaris, Xerox and Versatec), four
+    volumes of URW's F3 fonts (locked, each with `fontunlock`), CADleaf Plus (CAD files to raster
+    and EPS), uShare (an AppleShare server on the Sun, a demo), and slide shows for each, run by
+    `cdmanager` and `cdm`.
 
 ## To check
 

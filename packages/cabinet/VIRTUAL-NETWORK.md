@@ -374,6 +374,21 @@ they are reached.
     page setup it needs is small: Don's
     [newsprint.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/newsprint.ps), the
     NeWS compatibility header for the LaserWriter, is the same idea run the other way;
+  - **Sun's NeWSprint on OpenWindows 3's xnews [proposed] (Don, 26 December 2026).** NeWSprint
+    is xnews run with no screen and its own PostScript: the Printer's Palette's driver script
+    (`npcomm`, David Saffren, 1989) starts `$OPENWINHOME/bin/xnews` with `HOME` set to
+    `$NPHOME/np/nps` and its keyboard on `/dev/null`. NeWSprint 2.5's `np/nps` (on its CD, in
+    package SUNWsteNP) is 25 PostScript files, `init.ps` among them, which says "OWV3 postbeta
+    compatible", sets `openwinversion 3` and loads itself with OpenWindows 3's packages
+    (`/NeWSprint 2 0 findpackage`), and `bootstrap.ps`, `prolog.ps`, `dev.ps`, `prt.ps` and
+    `ras_handler.ps`, which writes Sun rasters. The rest is eight small Solaris programs in
+    `np/bin` (`np_filter`, the spooler's filter into the server, `ping_xnews`, `blt`, `fl`,
+    `pv`, `cimghelper`, `eehelper`, `ras_handler`), which can't run on SunOS 4. So the plan is
+    real NeWSprint PostScript in the workstation's own xnews (a second xnews with no screen, as
+    `npcomm` ran it), with `np_filter`'s part done by Titan or a small script: read what it sends
+    from its strings and from the PostScript that answers it. The Printer's Palette's handlers
+    (`descrip_*.ps`, `banner.ps`, `separator.ps`, `errorprint.ps`, `trailer.ps`, per printer)
+    show the other end, a printer's resolution, paper and banner pages.
   - `newsprint` on a print server of its own: a second SPARCstation in the room, by default a
     copy of the workstation's own disks, or Solaris 2.x running Sun's NeWSprint 2.5 once Solaris
     boots, that only renders. In the page it runs in its own worker, as every machine does, so a

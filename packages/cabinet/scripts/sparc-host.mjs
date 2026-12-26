@@ -10,6 +10,39 @@ import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js
 import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
 
 /** A raw disk image read through a file descriptor. Writes stay in memory unless `writable`. */
+/**
+ * A CD image for the CD drive, read only, in 512-byte blocks: a plain image of 2048-byte sectors
+ * (an .iso, or a UFS disc), or a raw rip of 2352-byte sectors (a .bin, as archive.org's Printer's
+ * Palette is), whose data is read from inside each sector: after the 16-byte header in mode 1,
+ * the 24 bytes of header and subheader in mode 2 form 1.
+ */
+export class CdImageBlocks {
+	constructor(path) {
+		this.fd = openSync(path, "r");
+		const size = fstatSync(this.fd).size;
+		this.raw = size % 2048 !== 0 && size % 2352 === 0;
+		this.blocks = this.raw ? (size / 2352) * 4 : Math.floor(size / 512);
+		this.sector = Buffer.alloc(2352);
+	}
+	read(lba, count, into) {
+		if (lba + count > this.blocks) return false;
+		if (!this.raw) {
+			readSync(this.fd, into, 0, count * 512, lba * 512);
+			return true;
+		}
+		for (let i = 0; i < count; i++) {
+			const b = lba + i;
+			readSync(this.fd, this.sector, 0, 2352, Math.floor(b / 4) * 2352);
+			const data = this.sector[15] === 2 ? 24 : 16;
+			into.set(this.sector.subarray(data + (b % 4) * 512, data + (b % 4 + 1) * 512), i * 512);
+		}
+		return true;
+	}
+	write() {
+		return false;
+	}
+}
+
 export class FileBlocks {
 	constructor(path, writable) {
 		this.fd = openSync(path, writable ? "r+" : "r");
