@@ -72,7 +72,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % Button #6: the frame's top edge (SimCityEdge.script: click to raise and drag the
@@ -162,7 +161,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
                     0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
                     6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
-                    false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                    false Bl false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
                     18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
                     18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
                     -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
@@ -193,7 +192,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
-                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 4 #g 5 #g 6 #g 7 #g 8 #g ] ME ]
+                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 5 #g 6 #g 7 #g 8 #g 9 #g ] ME ]
                     ME ] ME ED def
 
                 /Alternating? false def
@@ -253,7 +252,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
                     0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
                     -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
-                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME
+                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME
                     6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
                     6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
                     -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
@@ -396,7 +395,7 @@ def) BO
                     /Text (#16) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 14 252 ] 122 20 91 #g null DG
+                        [ 1 0 0 1 14 252 ] 122 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Tax Rate Percent:) ()
                             DC
 
@@ -426,7 +425,7 @@ def) BO
                     % a drop shadow by SimCityTitle.script's drawln. A click raises the window; when
                     % the window changes size it plays sound 15.
                     /Text (BudgetTitle) (\(SimCityTitle.script\) IncludeScript) BO
-                        [ 1 0 0 1 49 270 ] 376 31 91 #g null DG
+                        [ 1 0 0 1 49 270 ] 376 31 92 #g null DG
                         /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false (Fiscal Budget) () DC
 
                         /HelpText (This is the window title. 
@@ -455,7 +454,7 @@ Clicking on it brings the window to the top.) def
                     /Text (#63) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 226 227 ] 30 23 91 #g null DG
+                        [ 1 0 0 1 226 227 ] 30 23 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (0%) () DC
 
                         /HelpText (0% is the minimum value of the slider.) def
@@ -483,7 +482,7 @@ Clicking on it brings the window to the top.) def
                     /Text (#64) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 331 230 ] 35 20 91 #g null DG
+                        [ 1 0 0 1 331 230 ] 35 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (20%) () DC
 
                         /HelpText (20% is the maximum value of the slider.) def
@@ -511,7 +510,7 @@ Clicking on it brings the window to the top.) def
                     /Text (#18) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 21 219 ] 115 23 91 #g null DG
+                        [ 1 0 0 1 21 219 ] 115 23 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Taxes Collected:) ()
                             DC
 
@@ -540,7 +539,7 @@ Clicking on it brings the window to the top.) def
                     /Text (TaxesCollected) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 220 ] 85 20 91 #g null DG
+                        [ 1 0 0 1 136 220 ] 85 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
                             DC
 
@@ -569,7 +568,7 @@ Clicking on it brings the window to the top.) def
                     /Text (#20) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 178 ] 85 40 91 #g null DG
+                        [ 1 0 0 1 136 178 ] 85 40 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Amount
 Requested) () DC
                         /HelpText
@@ -600,7 +599,7 @@ Requested) () DC
                     /Text (#21) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 225 177 ] 85 40 91 #g null DG
+                        [ 1 0 0 1 225 177 ] 85 40 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Amount
 Allocated) () DC
                         /HelpText [ (The three numeric fields below control how much money you alloca)
@@ -630,7 +629,7 @@ Allocated) () DC
                     /Text (#55) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 325 178 ] 30 19 91 #g null DG
+                        [ 1 0 0 1 325 178 ] 30 19 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (0%) () DC
 
                         /HelpText (0% is the minimum value of the sliders.) def
@@ -658,7 +657,7 @@ Allocated) () DC
                     /Text (#56) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 420 179 ] 45 20 91 #g null DG
+                        [ 1 0 0 1 420 179 ] 45 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (100%) () DC
 
                         /HelpText (100% is the maximum value of the sliders.) def
@@ -686,7 +685,7 @@ Allocated) () DC
                     /Text (#24) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 26 157 ] 110 20 91 #g null DG
+                        [ 1 0 0 1 26 157 ] 110 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Fire Fund:) () DC
 
                         /HelpText [ (The funds allocated to fire departments.
@@ -717,7 +716,7 @@ Allocating less than the requested amount will d) (ecrease the effective coverag
                     /Text (FireFundRequested) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 158 ] 85 20 91 #g null DG
+                        [ 1 0 0 1 136 158 ] 85 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
                             DC
 
@@ -748,7 +747,7 @@ Allocating less than the requested amount will d)
                     /Text (#66) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 225 160 ] 15 20 91 #g null DG
+                        [ 1 0 0 1 225 160 ] 15 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
 
                         /FocusNr 100 def
@@ -775,7 +774,7 @@ Allocating less than the requested amount will d)
                     /Text (#26) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 26 127 ] 110 20 91 #g null DG
+                        [ 1 0 0 1 26 127 ] 110 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Police Fund:) () DC
 
                         /HelpText [ (The funds allocated to police departments.
@@ -806,7 +805,7 @@ Allocating less than the requested amount wi)
                     /Text (PoliceFundRequested) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 128 ] 85 20 91 #g null DG
+                        [ 1 0 0 1 136 128 ] 85 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
                             DC
 
@@ -837,7 +836,7 @@ Allocating less than the requested amount wi)
                     /Text (#68) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 225 130 ] 15 20 91 #g null DG
+                        [ 1 0 0 1 225 130 ] 15 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
 
                         /FocusNr 100 def
@@ -864,7 +863,7 @@ Allocating less than the requested amount wi)
                     /Text (#25) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 26 97 ] 110 20 91 #g null DG
+                        [ 1 0 0 1 26 97 ] 110 20 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Trans. Fund:) () DC
 
                         /HelpText [ (The funds allocated to transportation system upkeep.
@@ -897,7 +896,7 @@ Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
                     /Text (TransFundRequested) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 98 ] 85 20 91 #g null DG
+                        [ 1 0 0 1 136 98 ] 85 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
                             DC
 
@@ -930,7 +929,7 @@ Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
                     /Text (#67) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 225 100 ] 15 20 91 #g null DG
+                        [ 1 0 0 1 225 100 ] 15 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
 
                         /FocusNr 100 def
@@ -957,7 +956,7 @@ Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
                     /Text (#27) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 21 22 ] 115 65 91 #g null DG
+                        [ 1 0 0 1 21 22 ] 115 65 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Cash Flow:
 Previous Funds:
 
@@ -989,7 +988,7 @@ It will be ) (a negative number if your yearly maintenance costs are greater t) 
                     /Text (Funds) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 136 22 ] 85 66 91 #g null DG
+                        [ 1 0 0 1 136 22 ] 85 66 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false (\001\003+$0\001\001
 $0
 
@@ -1061,7 +1060,7 @@ It will be ) (a negative number if your yearly maintenance costs are greater t) 
 /Action {
   StopSand Hide
 } def) BO
-                        [ 1 0 0 1 407 220 ] 30 45 91 #g null DG
+                        [ 1 0 0 1 407 220 ] 30 45 92 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 2
                             (Button) DC
 
@@ -1153,7 +1152,7 @@ If you click on the hour glass, it will stop and go away, so) ( the budget windo
 /Action {
   [exch] /SetTaxRate MyStack Send
 } def) BO
-                        [ 1 0 0 1 138 249 ] 221 20 91 #g null DG
+                        [ 1 0 0 1 138 249 ] 221 20 92 #g null DG
                         /Helvetica-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (This is the tax rate selector. It has both a slider and a numeri)
@@ -1179,7 +1178,7 @@ The optimum tax rate for fa) (st growth is between 5% and 7%. To slow city growt
                     /SimCityFundSlider (FireFund) (/Action {
   [exch] /SetFireFund MyStack Send
 } def) BO
-                        [ 1 0 0 1 239 158 ] 221 20 91 #g null DG
+                        [ 1 0 0 1 239 158 ] 221 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (The funds allocated to fire departments.
@@ -1200,7 +1199,7 @@ See the "Ta) (x Rate Percent" slider help text to learn how to use this contro) 
                     /SimCityFundSlider (PoliceFund) (/Action {
   [exch] /SetPoliceFund MyStack Send
 } def) BO
-                        [ 1 0 0 1 239 128 ] 221 20 91 #g null DG
+                        [ 1 0 0 1 239 128 ] 221 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (The funds allocated to police departments.
@@ -1221,7 +1220,7 @@ See t) (he "Tax Rate Percent" slider help text to learn how to use this ) (contr
                     /SimCityFundSlider (TransFund) (/Action {
   [exch] /SetTransFund MyStack Send
 } def) BO
-                        [ 1 0 0 1 239 98 ] 221 20 91 #g null DG
+                        [ 1 0 0 1 239 98 ] 221 20 92 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (The funds allocated to transportation system upkeep.
@@ -1249,7 +1248,7 @@ See the "Tax Rate) ( Percent" slider help text to learn how to use this control.
   NIL /ResumeSim MyStack Send
   NIL /Hide MyStack Send
 } def) BO
-                        [ 1 0 0 1 250 44 ] 190 20 91 #g null DG
+                        [ 1 0 0 1 250 44 ] 190 20 92 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Set the budget parameters and continue the simulation.) def
@@ -1265,7 +1264,7 @@ See the "Tax Rate) ( Percent" slider help text to learn how to use this control.
                     /Text (#22) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 360 178 ] 60 39 91 #g null DG
+                        [ 1 0 0 1 360 178 ] 60 39 92 #g null DG
                         /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Funding
 Level) () DC
                         /HelpText (The sliders below set the funding level as a percentage.) def

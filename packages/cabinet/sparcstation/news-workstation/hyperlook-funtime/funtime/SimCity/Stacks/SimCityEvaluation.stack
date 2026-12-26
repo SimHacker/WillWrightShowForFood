@@ -66,7 +66,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % Button #6: the frame's top edge (SimCityEdge.script: click to raise and drag the
@@ -156,7 +155,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
                     0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
                     6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
-                    false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                    false Bl false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
                     18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
                     18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
                     -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
@@ -187,7 +186,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
-                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 4 #g 5 #g 6 #g 7 #g 8 #g ] ME ]
+                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 5 #g 6 #g 7 #g 8 #g 9 #g ] ME ]
                     ME ] ME ED def
 
                 /Alternating? false def
@@ -394,7 +393,7 @@ def) BO
                     /Text (#18) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 29 183 ] 220 25 95 #g null DG
+                        [ 1 0 0 1 29 183 ] 220 25 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Is the mayor doing a good job?) () DC
 
@@ -426,7 +425,7 @@ def) BO
                     /Text (#16) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 29 213 ] 220 25 95 #g null DG
+                        [ 1 0 0 1 29 213 ] 220 25 96 #g null DG
                         /LucidaSans-Bold 18 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (PUBLIC OPINION) () DC
 
@@ -460,7 +459,7 @@ def) BO
                     /Text (#17) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 254 213 ] 210 25 95 #g null DG
+                        [ 1 0 0 1 254 213 ] 210 25 96 #g null DG
                         /LucidaSans-Bold 18 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (STATISTICS) () DC
 
@@ -492,7 +491,7 @@ def) BO
                     /Text (#21) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 94 138 ] 155 45 95 #g null DG
+                        [ 1 0 0 1 94 138 ] 155 45 96 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Yes
 No) () DC
                         /HelpText
@@ -523,7 +522,7 @@ No) () DC
                     /Text (#22) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 29 103 ] 220 25 95 #g null DG
+                        [ 1 0 0 1 29 103 ] 220 25 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true true
                             (What are the worst problems?) () DC
 
@@ -571,7 +570,7 @@ Unem) (ployment
                     /Text (WorstProblemPercents) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 29 23 ] 65 80 95 #g null DG
+                        [ 1 0 0 1 29 23 ] 65 80 96 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false ( 
  
  
@@ -620,7 +619,7 @@ Unem) (ployment
                     /Text (WorstProblemNames) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 94 23 ] 155 80 95 #g null DG
+                        [ 1 0 0 1 94 23 ] 155 80 96 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false ( 
  
  
@@ -670,7 +669,7 @@ Unem) (ployment
                     /Text (#25) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 254 113 ] 110 95 95 #g null DG
+                        [ 1 0 0 1 254 113 ] 110 95 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Population:
 Net Migration:
 \(last year\) 
@@ -718,7 +717,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (Statistics) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 364 113 ] 100 95 95 #g null DG
+                        [ 1 0 0 1 364 113 ] 100 95 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (0
 0
  
@@ -769,7 +768,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (#27) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 254 63 ] 210 40 95 #g null DG
+                        [ 1 0 0 1 254 63 ] 210 40 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Overall City Score
 \(0 - 1000\)) () DC
                         /HelpText [ (Overall City Score is a composite score based on the following f) (actors \(some positive, some negative\):
@@ -806,7 +805,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (#28) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 254 43 ] 105 20 95 #g null DG
+                        [ 1 0 0 1 254 43 ] 105 20 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (current score) () DC
 
@@ -835,7 +834,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (#29) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 359 43 ] 105 20 95 #g null DG
+                        [ 1 0 0 1 359 43 ] 105 20 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (annual change) () DC
 
@@ -863,7 +862,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (CurrentScore) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 254 23 ] 105 20 95 #g null DG
+                        [ 1 0 0 1 254 23 ] 105 20 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (500) ()
                             DC
 
@@ -892,7 +891,7 @@ The Catagorie) (s are defined by population as follows:
                     /Text (AnnualChange) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 359 23 ] 105 20 95 #g null DG
+                        [ 1 0 0 1 359 23 ] 105 20 96 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (0) ()
                             DC
 
@@ -920,7 +919,7 @@ The Catagorie) (s are defined by population as follows:
                     % drawn with a drop shadow by SimCityTitle.script's drawln. A click raises the
                     % window; when the window changes size it plays sound 15.
                     /Text (EvaluationTitle) (\(SimCityTitle.script\) IncludeScript) BO
-                        [ 1 0 0 1 50 238 ] 412 26 95 #g null DG
+                        [ 1 0 0 1 50 238 ] 412 26 96 #g null DG
                         /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false (City Evaluation  1901)
                             () DC
 
@@ -950,7 +949,7 @@ Clicking on it brings the window to the top.) def
                     /Text (GoodJobPercents) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 29 138 ] 65 45 95 #g null DG
+                        [ 1 0 0 1 29 138 ] 65 45 96 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (0%
 0%) () DC
                         /HelpText

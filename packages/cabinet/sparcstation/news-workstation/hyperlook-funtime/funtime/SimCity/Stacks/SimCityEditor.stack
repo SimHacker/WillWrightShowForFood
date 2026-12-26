@@ -72,7 +72,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % Button #6: the frame's top edge (SimCityEdge.script: click to raise and drag the
@@ -164,7 +163,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
                     0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
                     6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
-                    false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                    false Bl false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
                     18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
                     18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
                     -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
@@ -195,7 +194,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
-                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 4 #g 5 #g 6 #g 7 #g 8 #g ] ME ]
+                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 5 #g 6 #g 7 #g 8 #g 9 #g ] ME ]
                     ME ] ME ED def
 
                 /Alternating? false def
@@ -255,7 +254,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
                     0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
                     -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
-                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME
+                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME
                     6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
                     6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
                     -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
@@ -290,7 +289,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
                     [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
                     Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
-                    false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
+                    false Wh 1 DR [ 16 #g 17 #g 18 #g 19 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18 28 0 2
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26 -16 -16
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21 28 21 21
@@ -320,7 +319,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
 
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
-                    Bl false Wh 1 DR [ 48 #g 49 #g 50 #g 51 #g 52 #g ] ME ] ME ED def
+                    Bl false Wh 1 DR [ 49 #g 50 #g 51 #g 52 #g 53 #g ] ME ] ME ED def
 
                 /Alternating? false def
             DO
@@ -393,7 +392,7 @@ def) BO
                     % selection moves. A choice sends DoSetWandState with the tool's number to the
                     % stack. The cursor is the panning hand.
                     /SimCityPieMenu (PieMenuTarget) () BO
-                        [ 1 0 0 1 70 45 ] 565 464 82 #g null DG
+                        [ 1 0 0 1 70 45 ] 565 464 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
 
                         /GlueN true def
@@ -408,7 +407,7 @@ def) BO
                     /Button (#51) (/Action {
   [exch] /SetHeatSteps MyStack Send
 } def) BO
-                        [ 1 0 0 1 829 542 ] 56 30 82 #g null DG
+                        [ 1 0 0 1 829 542 ] 56 30 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -435,8 +434,8 @@ def) BO
                             0.76e0 0.75e0 1 [ 0 48 0 0 8 0 8 40 32 40 32 48 8 48 ] PO ] ME ] ME ] ME -0.39e0
                             0 0 0.36e0 43.68e0 0 112 80 false Bl false Wh 1 DR [ 3.06152e-16 1 -1
                             3.06152e-16 108 4 40 104 false Bl false Wh 1 DR [ MX 32 8 8 96 false Bl false Wh
-                            1 DR [ 91 #g 92 #g ] ME MX 0 0 40 96 false Bl false Wh 1 DR [ 94 #g 95 #g 96 #g
-                            97 #g 98 #g ] ME ] ME MX 0 80 112 -80 false Bl false Wh 1 RE ] ME ] 285.32e0 472
+                            1 DR [ 92 #g 93 #g ] ME MX 0 0 40 96 false Bl false Wh 1 DR [ 95 #g 96 #g 97 #g
+                            98 #g 99 #g ] ME ] ME MX 0 80 112 -80 false Bl false Wh 1 RE ] ME ] 285.32e0 472
                             ME ED def
 
                         /Alternating? true def
@@ -474,7 +473,7 @@ def) BO
     Draw
   } if
 } def) BO
-                        [ 1 0 0 1 732 542 ] 95 25 82 #g null DG
+                        [ 1 0 0 1 732 542 ] 95 25 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 2 () DC
 
                         /HelpText (This secret slider cools or heats the molten city. Be careful!) def
@@ -495,7 +494,7 @@ def) BO
                     % BeveledEdge (Button): the beveled frame around EditorView, drawn by
                     % SimCityBeveledEdge.script.
                     /Button (BeveledEdge) (\(SimCityBeveledEdge.script\) IncludeScript) BO
-                        [ 1 0 0 1 65 45 ] 575 469 82 #g null DG
+                        [ 1 0 0 1 65 45 ] 575 469 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
 
                         /HelpText (This is an artifical beveled edge.
@@ -519,7 +518,7 @@ Don't be fooled, it's only an illusion.) def
   \(%\) Mag 100 mul cvi \(%% Magnification\) sprintf
   [exch] /SetValue /MessageField Send
 } def) BO
-                        [ 1 0 0 1 70 50 ] 565 459 82 #g null DG
+                        [ 1 0 0 1 70 50 ] 565 459 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
 
                         /HelpText [ (This is the SimCity editor.
@@ -541,7 +540,7 @@ It shows a detailed view of the city)
                     % the bottom is 100%). There is no such slider in this stack; the zoom rocker
                     % #18 does that job.
                     /Button (#1) () BO
-                        [ 1 0 0 1 15 32 ] 25 27 82 #g null DG
+                        [ 1 0 0 1 15 32 ] 25 27 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText [ (This is a scaling slider label.
@@ -562,7 +561,7 @@ which is fastest.) ] MS def
                     /Button (#158) (/Action {
   [13] /MakeSound /SimCity Send
 } def) BO
-                        [ 1 0 0 1 65 570 ] 125 35 82 #g null DG
+                        [ 1 0 0 1 65 570 ] 125 35 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
 
                         /HelpText (This is SimCity in the Official Font.) def
@@ -593,7 +592,7 @@ which is fastest.) ] MS def
 
                     % FundsField (Field): "Funds: $20,000" until sim sets it.
                     /Field (FundsField) () BO
-                        [ 1 0 0 1 15 519 ] 160 25 82 #g null DG
+                        [ 1 0 0 1 15 519 ] 160 25 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94e0 0.94e0 0.94e0 rgbcolor true false
                             (Funds: $20,000) () DC
 
@@ -616,7 +615,7 @@ which is fastest.) ] MS def
 
                     % DateField (Field): the year and month, "1901 Jan" until sim sets it.
                     /Field (DateField) () BO
-                        [ 1 0 0 1 175 519 ] 90 25 82 #g null DG
+                        [ 1 0 0 1 175 519 ] 90 25 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94e0 0.94e0 0.94e0 rgbcolor true false
                             (1901 Jan) () DC
 
@@ -639,7 +638,7 @@ which is fastest.) ] MS def
 
                     % MessageField (Field): messages from sim (SetMessage) and the magnification.
                     /Field (MessageField) () BO
-                        [ 1 0 0 1 265 519 ] 376 25 82 #g null DG
+                        [ 1 0 0 1 265 519 ] 376 25 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94e0 0.94e0 0.94e0 rgbcolor true false () () DC
 
                         /HelpText (This label tells you important messages.) def
@@ -664,7 +663,7 @@ which is fastest.) ] MS def
                     % DoSetWandState to the stack. The power plant icon pops up a menu, Coal or
                     % Nuclear (SetPowerType, on to sim). InitGame picks the bulldozer and coal.
                     /Button (EditorPallet) (\(SimCityEditorPallet.script\) IncludeScript) BO
-                        [ 1 0 0 1 15 322 ] 42 193 82 #g null DG
+                        [ 1 0 0 1 15 322 ] 42 193 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 (Button) DC
 
                         /HelpText [ (This is the SimCity editor pallet.
@@ -736,7 +735,7 @@ Press "z" to select the previous) ( tool.) ] MS def
                     % (SimCityDemandGauge.script). SetDemand r c i, from sim, draws three bars, up
                     % for demand and down for too much, green, blue and yellow.
                     /Button (DemandGauge) (\(SimCityDemandGauge.script\) IncludeScript) BO
-                        [ 1 0 0 1 15 268 ] 40 50 82 #g null DG
+                        [ 1 0 0 1 15 268 ] 40 50 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Demand) DC
 
                         /HelpText [ (This is the SimCity demand gauge.
@@ -767,7 +766,7 @@ It displays the demand for res)
 
                     % Field #21: the label "Zoom" over the rocker.
                     /Field (#21) () BO
-                        [ 1 0 0 1 11 248 ] 44 21 82 #g null DG
+                        [ 1 0 0 1 11 248 ] 44 21 83 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Zoom) () DC
 
                         /HelpText [ (Rock this switch up and down to zoom the view in and out. Press )
@@ -831,7 +830,7 @@ It displays the demand for res)
   NIL /ClipChanged /EditorView Send
   gsave newpath NIL /Draw /EditorView Send grestore
 } def) BO
-                        [ 1 0 0 1 13 167 ] 42 83 82 #g null DG
+                        [ 1 0 0 1 13 167 ] 42 83 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button)
                             DC
 
@@ -931,7 +930,7 @@ It displays the demand for res)
   NIL /ClipChanged /EditorView Send
   gsave newpath NIL /Draw /EditorView Send grestore
 } def) BO
-                        [ 1 0 0 1 13 138 ] 42 27 82 #g null DG
+                        [ 1 0 0 1 13 138 ] 42 27 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button)
                             DC
 
@@ -972,7 +971,7 @@ It displays the demand for res)
                     % CostField (Field): the tool and what it costs, "Bulldoze Area: $1" until sim
                     % sets it.
                     /Field (CostField) () BO
-                        [ 1 0 0 1 65 14 ] 285 25 82 #g null DG
+                        [ 1 0 0 1 65 14 ] 285 25 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94e0 0.94e0 0.94e0 rgbcolor true false
                             (Bulldoze Area: $1) () DC
 
@@ -997,7 +996,7 @@ It displays the demand for res)
                     % by sim. Drawn with a shadow by SimCityTitle.script; a click raises the window;
                     % resizing plays sound 15.
                     /Text (EditorTitle) (\(SimCityTitle.script\) IncludeScript) BO
-                        [ 1 0 0 1 190 573 ] 445 35 82 #g null DG
+                        [ 1 0 0 1 190 573 ] 445 35 83 #g null DG
                         /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false (Bern) () DC
 
                         /HelpText (This is the window title. 
@@ -1051,7 +1050,7 @@ Clicking on it brings the window to the top.) def
     { NIL /DoQuitSimCity /SimCity Send }
   } exch get exec
 } def ) BO
-                        [ 1 0 0 1 40 547 ] 61 20 82 #g null DG
+                        [ 1 0 0 1 40 547 ] 61 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 6 ]
                             (File) DC
 
@@ -1104,7 +1103,7 @@ Quit:) (
 /Action { % bits => -
   [exch] /SetOptions ClientSend
 } def) BO
-                        [ 1 0 0 1 110 547 ] 96 20 82 #g null DG
+                        [ 1 0 0 1 110 547 ] 96 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 1 2 3 4 ]
                             (Options) DC
 
@@ -1170,7 +1169,7 @@ When Sound is on, SimCity makes all kinds of noises. When )
     { NIL /MakeMeltdown ClientSend }
   } exch get exec
 } def) BO
-                        [ 1 0 0 1 215 547 ] 108 20 82 #g null DG
+                        [ 1 0 0 1 215 547 ] 108 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 3 ]
                             (Disasters) DC
 
@@ -1211,7 +1210,7 @@ The only way to find out what the) (y do is to try them!
 /Action {
    [exch] /SetSpeed ClientSend
 } def) BO
-                        [ 1 0 0 1 330 547 ] 72 20 82 #g null DG
+                        [ 1 0 0 1 330 547 ] 72 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 0 ]
                             (Time) DC
 
@@ -1256,7 +1255,7 @@ This menu sets the speed that time passes in the simula)
    [exch] /SetNice ClientSend
    [exch] /SetDelay ClientSend
 } def) BO
-                        [ 1 0 0 1 415 547 ] 94 20 82 #g null DG
+                        [ 1 0 0 1 415 547 ] 94 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 5 ]
                             (Priority) DC
 
@@ -1306,7 +1305,7 @@ The mellower the priority, the more time the simulator s)
     { /SimCityEditor ShowStack }
   } exch get exec
 } def) BO
-                        [ 1 0 0 1 520 547 ] 103 20 82 #g null DG
+                        [ 1 0 0 1 520 547 ] 103 20 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 3 ]
                             (Windows) DC
 
@@ -1346,7 +1345,7 @@ Editor
   [0 100000] sleep
   [/SimCityIntro] /ShowNotice /SimCity Send
 } def) BO
-                        [ 1 0 0 1 31 569 ] 34 36 82 #g null DG
+                        [ 1 0 0 1 31 569 ] 34 36 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is the City Simulator, from Maxis and DUX Software.) def

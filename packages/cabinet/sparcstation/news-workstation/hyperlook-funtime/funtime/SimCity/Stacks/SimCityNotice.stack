@@ -17,7 +17,7 @@
 %   AlertBackground (red)       PollutionAlert, CrimeAlert, TrafficWarning, MonsterAttack, MeltDown,
 %                               Riots, VaporWare, DemoDone, ImpeachmentNotice
 % Each background is built inline in the DG line of its first card; the cards after it name it by
-% load number (176 #g, 270 #g, 414 #g).
+% load number (177 #g, 271 #g, 415 #g).
 %
 % Classes: Button, Text, Field, Slider, SimCityTextField, SimCitySettings, SimCityPushButton,
 % SimCityMenuButton. Scripts: SimCityNotice.script (the stack: ShowNotice, Wiggle, Bulge,
@@ -78,7 +78,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % Button #38: the frame's top right corner (SimCityCorner.script: click to raise and
@@ -169,7 +168,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                 /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
                     DR [ MX 0 0 28 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 0 0 6 0 6 22 28 22 28 28 0
                     28 ] PO MX 0 28 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI MX 10 8 10 10 false Bl
-                    false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME MX 26 18 2 0 true 0.37e0 0.37e0 0.37e0
+                    false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME MX 26 18 2 0 true 0.37e0 0.37e0 0.37e0
                     false Wh 1 0 LI MX 10 0 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI -1 3.67382e-16
                     -3.67382e-16 -1 10 2 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR MX 7 0 21 21
                     true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO MX 6 0 22 22 true Bl false Wh 1 [ 22 22 0
@@ -198,7 +197,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
-                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 21 #g 22 #g 23 #g 24 #g 25 #g ]
+                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 22 #g 23 #g 24 #g 25 #g 26 #g ]
                     ME ] ME ] ME ED def
 
                 /Alternating? false def
@@ -227,7 +226,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
                     0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
                     -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
-                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME
+                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME
                     6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
                     6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
                     -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
@@ -291,7 +290,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
                     [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
                     Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
-                    false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
+                    false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18 28 0 2
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26 -16 -16
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21 28 21 21
@@ -323,7 +322,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 /DrawingData BD MX 0 0 10.92e0 1361.92e0 false Bl false Wh 1 DR [ MX 0 0 10.92e0
                     1361.92e0 false Bl false Wh 1 DR [ MX 0 1361.92e0 0 -4 false Bl true 0.56e0 0.56e0
                     0.56e0 1 0 LI 3.06152e-16 1 -1 3.06152e-16 10.92e0 0 1361.92e0 10 false Bl false Wh
-                    1 DR [ 59 #g 60 #g 61 #g 62 #g 63 #g ] ME ] ME ] ME ED def
+                    1 DR [ 60 #g 61 #g 62 #g 63 #g 64 #g ] ME ] ME ] ME ED def
 
                 /Alternating? false def
             DO
@@ -397,7 +396,7 @@ def) BO
                     /Text (#19) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 238 13 ] 215 29 82 #g null DG
+                        [ 1 0 0 1 238 13 ] 215 29 83 #g null DG
                         /LucidaSans-BoldItalic 18 0 0 0 rgbcolor 0.74e0 0.87e0 1 rgbcolor true false
                             (Press the "Help" key!) () DC
 
@@ -428,7 +427,7 @@ def) BO
                     /Text (#17) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 236 15 ] 215 29 82 #g null DG
+                        [ 1 0 0 1 236 15 ] 215 29 83 #g null DG
                         /LucidaSans-BoldItalic 18 1 0 0 rgbcolor 0.74e0 0.87e0 1 rgbcolor true false
                             (Press the "Help" key!) () DC
 
@@ -459,7 +458,7 @@ def) BO
                     /Text (#11) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 237 14 ] 215 29 82 #g null DG
+                        [ 1 0 0 1 237 14 ] 215 29 83 #g null DG
                         /LucidaSans-BoldItalic 18 1 1 1 rgbcolor 0.74e0 0.87e0 1 rgbcolor true false
                             (Press the "Help" key!) () DC
 
@@ -491,7 +490,7 @@ def) BO
   [22] /MakeSound /SimCity Send
   [0 100000] sleep
 } def) BO
-                        [ 1 0 0 1 40 23 ] 188 230 82 #g null DG
+                        [ 1 0 0 1 40 23 ] 188 230 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is the City Simulator, from Maxis and DUX Software.) def
@@ -552,7 +551,7 @@ def) BO
                     /Text (#20) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 226 220 ] 221 45 82 #g null DG
+                        [ 1 0 0 1 226 220 ] 221 45 83 #g null DG
                         /LucidaSans-Bold 32 0 0 0 rgbcolor 0.74e0 0.87e0 1 rgbcolor true false (Welcome To)
                             () DC
 
@@ -580,7 +579,7 @@ def) BO
                     /Text (#23) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 225 221 ] 221 45 82 #g null DG
+                        [ 1 0 0 1 225 221 ] 221 45 83 #g null DG
                         /LucidaSans-Bold 32 0 1 1 rgbcolor 0.74e0 0.87e0 1 rgbcolor true false (Welcome To)
                             () DC
 
@@ -608,7 +607,7 @@ def) BO
                     /Button (#158) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 226 169 ] 223 61 82 #g null DG
+                        [ 1 0 0 1 226 169 ] 223 61 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
 
                         /HelpText (This is SimCity in the Official Font.) def
@@ -642,7 +641,7 @@ def) BO
                     /Button (#13) (/Action {
   [13] /MakeSound /SimCity Send
 } def) BO
-                        [ 1 0 0 1 100 172 ] 62 47 82 #g null DG
+                        [ 1 0 0 1 100 172 ] 62 47 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is the DUX logo.
@@ -734,7 +733,7 @@ Quack! Quack!) def
                     /Text (#22) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 234 39 ] 219 135 82 #g null DG
+                        [ 1 0 0 1 234 39 ] 219 135 83 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 0.75e0 rgbcolor true false [ (Unix SimCity Implementation,
 PostScript Graphics,
 and User Inter) (face
@@ -770,7 +769,7 @@ There will be a quiz.) def
                     /Text (#21) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 233 40 ] 219 135 82 #g null DG
+                        [ 1 0 0 1 233 40 ] 219 135 83 #g null DG
                         /LucidaSans-Bold 12 1 1 0 rgbcolor 1 1 0.75e0 rgbcolor true false [ (Unix SimCity Implementation,
 PostScript Graphics,
 and User Inter) (face
@@ -807,7 +806,7 @@ There will be a quiz.) def
             % Card NewCityDialog: the new city dialog: the city's name and the game level, with the
             % starting funds of each. Its background, IntroBackground (the blue place mat), is built
             % inline in its DG line; the dialog cards and the scenario introductions after it use it
-            % too (176 #g).
+            % too (177 #g).
             /Card (NewCityDialog) () BO
                 [ 1 0 0 1 0 0 ] 0 0 /BackGround (IntroBackground) () BO
                     [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
@@ -818,7 +817,7 @@ There will be a quiz.) def
                         % Button #196: the blue place mat, an object of IntroBackground, under every
                         % dialog card.
                         /Button (#196) () BO
-                            [ 1 0 0 1 18 200 ] 450 60 176 #g null DG
+                            [ 1 0 0 1 18 200 ] 450 60 177 #g null DG
                             /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                             /HelpText (This is a nice blue place mat.) def
@@ -853,7 +852,7 @@ There will be a quiz.) def
 
                     % Text #212: the label "NEW CITY". Help: The card title.
                     /Text (#212) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 175 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 176 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (NEW CITY) () DC
 
@@ -879,7 +878,7 @@ There will be a quiz.) def
 
                     % Button #215: A keen little icon.
                     /Button (#215) () BO
-                        [ 1 0 0 1 20 160 ] 35 35 175 #g null DG
+                        [ 1 0 0 1 20 160 ] 35 35 176 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is a keen little icon.) def
@@ -901,7 +900,7 @@ There will be a quiz.) def
 
                     % Text #216: the label "Creating New Map ...". Help: Crunch, crunch, crunch!
                     /Text (#216) () BO
-                        [ 1 0 0 1 55 160 ] 225 30 175 #g null DG
+                        [ 1 0 0 1 55 160 ] 225 30 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Creating New Map ...) () DC
 
@@ -928,7 +927,7 @@ There will be a quiz.) def
                     % Text #217: the label "City Name:". Help: Type the name of your new city into
                     % this text field.
                     /Text (#217) () BO
-                        [ 1 0 0 1 20 125 ] 115 30 175 #g null DG
+                        [ 1 0 0 1 20 125 ] 115 30 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (City Name:)
                             () DC
 
@@ -955,7 +954,7 @@ There will be a quiz.) def
                     % Text #220: the label "Game Level:". Help: Click on this exclusive setting to
                     % select a game level.
                     /Text (#220) () BO
-                        [ 1 0 0 1 20 90 ] 115 30 175 #g null DG
+                        [ 1 0 0 1 20 90 ] 115 30 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Game Level:)
                             () DC
 
@@ -982,7 +981,7 @@ There will be a quiz.) def
                     % Text #77: the label "Initial Funds: $10,000". Help: A medium game starts with
                     % $10,000 in funds.
                     /Text (#77) () BO
-                        [ 1 0 0 1 235 60 ] 225 29 175 #g null DG
+                        [ 1 0 0 1 235 60 ] 225 29 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Initial Funds: $10,000) () DC
 
@@ -1009,7 +1008,7 @@ There will be a quiz.) def
                     % Text #222: the label "Initial Funds: $20,000". Help: An easy game starts with
                     % $20,000 in funds.
                     /Text (#222) () BO
-                        [ 1 0 0 1 235 90 ] 225 28 175 #g null DG
+                        [ 1 0 0 1 235 90 ] 225 28 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Initial Funds: $20,000) () DC
 
@@ -1036,7 +1035,7 @@ There will be a quiz.) def
                     % Text #225: the label "Initial Funds: $5,000". Help: A hard game starts with
                     % $5,000 in funds.
                     /Text (#225) () BO
-                        [ 1 0 0 1 235 30 ] 225 30 175 #g null DG
+                        [ 1 0 0 1 235 30 ] 225 30 176 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Initial Funds: $5,000) () DC
 
@@ -1063,7 +1062,7 @@ There will be a quiz.) def
                     % CityNameField (SimCityTextField): the name of the new city. "Use This Map" in
                     % the map window reads it and sends it to sim (SetCityName).
                     /SimCityTextField (CityNameField) () BO
-                        [ 1 0 0 1 140 130 ] 290 21 175 #g null DG
+                        [ 1 0 0 1 140 130 ] 290 21 176 #g null DG
                         /LucidaSans-Bold 18 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false (Bern) ()
                             DC
 
@@ -1083,7 +1082,7 @@ There will be a quiz.) def
 /Action {
   [exch] /SetGameLevel MyStack Send
 } def) BO
-                        [ 1 0 0 1 140 30 ] 95 87 175 #g null DG
+                        [ 1 0 0 1 140 30 ] 95 87 176 #g null DG
                         /LucidaSans-Bold 18 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 0 ] () DC
 
                         /HelpText (Click on this exclusive setting to select a game level.) def
@@ -1099,16 +1098,16 @@ There will be a quiz.) def
             % Card AreYouSureDialog: asks before the city is thrown away. AreYouSure?
             % (SimCityNotice.script) keeps the sender and the card it came from, and comes here; Yes
             % does what the sender asked (Respond), No goes back to the card it came from. Its DG
-            % names IntroBackground (176 #g).
+            % names IntroBackground (177 #g).
             /Card (AreYouSureDialog) () BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
                 /HelpText (This is the Are You Sure dialog.) def
 
                 /Objects [
 
                     % Text #10: the label "ARE YOU SURE?". Help: The card title.
                     /Text (#10) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 206 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 207 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (ARE YOU SURE?) () DC
 
@@ -1137,7 +1136,7 @@ There will be a quiz.) def
                     /Text (RUSureMessage) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 20 110 ] 445 80 206 #g null DG
+                        [ 1 0 0 1 20 110 ] 445 80 207 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false
                             (Are you sure you want to replace the current city?) () DC
 
@@ -1168,7 +1167,7 @@ There will be a quiz.) def
 /Action {
   NIL /Yes ParentSend
 } def) BO
-                        [ 1 0 0 1 65 79 ] 125 20 206 #g null DG
+                        [ 1 0 0 1 65 79 ] 125 20 207 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Press this button to go ahead and wipe out the current city.) def
@@ -1186,7 +1185,7 @@ There will be a quiz.) def
 /Action {
   NIL /No ParentSend
 } def) BO
-                        [ 1 0 0 1 200 79 ] 224 20 206 #g null DG
+                        [ 1 0 0 1 200 79 ] 224 20 207 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click on this button if you don't want to lose the current city.) def
@@ -1202,7 +1201,7 @@ There will be a quiz.) def
             % Card QuitDialog: Really Quit? Shown by DoQuitSimCity (SimCity.script). Its DG names
             % IntroBackground.
             /Card (QuitDialog) () BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
                 /HelpText (This is the Really Quit dialog.) def
 
                 /Objects [
@@ -1214,7 +1213,7 @@ There will be a quiz.) def
 /Action {
   NIL /DoSaveCity /SimCity Send
 } def) BO
-                        [ 1 0 0 1 70 115 ] 90 20 211 #g null DG
+                        [ 1 0 0 1 70 115 ] 90 20 212 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click here to save the city to disk.) def
@@ -1237,7 +1236,7 @@ There will be a quiz.) def
     /SimCityGraph
   ] Send
 } def) BO
-                        [ 1 0 0 1 180 115 ] 102 20 211 #g null DG
+                        [ 1 0 0 1 180 115 ] 102 20 212 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click here to exit SimCity.) def
@@ -1266,7 +1265,7 @@ There will be a quiz.) def
 
 /ConfirmNo {
 } def) BO
-                        [ 1 0 0 1 305 115 ] 109 20 211 #g null DG
+                        [ 1 0 0 1 305 115 ] 109 20 212 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click here to repent.) def
@@ -1279,7 +1278,7 @@ There will be a quiz.) def
 
                     % Text #151: the label "REALLY QUIT?". Help: The card title.
                     /Text (#151) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 211 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 212 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (REALLY QUIT?) () DC
 
@@ -1308,14 +1307,14 @@ There will be a quiz.) def
             % Card PrintDialog: printing the city, and editing its pictures in HyperDraw. Its DG
             % names IntroBackground.
             /Card (PrintDialog) () BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
                 /HelpText (This is the Print City dialog.) def
 
                 /Objects [
 
                     % Text #15: the label "PRINT CITY". Help: The card title.
                     /Text (#15) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 216 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 217 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (PRINT CITY) () DC
 
@@ -1344,7 +1343,7 @@ There will be a quiz.) def
                     /SimCitySettings (PrintColor) (/ItemList [\(Monochrome\)\(Color\)] def
 /LayoutParameters [true 1 {List length}] def
 /Justification /Centered def) BO
-                        [ 1 0 0 1 20 166 ] 238 25 216 #g null DG
+                        [ 1 0 0 1 20 166 ] 238 25 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 0 ] () DC
 
                         /HelpText [ (Click on this exclusive setting to select between monochrome \(bl)
@@ -1361,7 +1360,7 @@ There will be a quiz.) def
                     % Text #25: the label "Printer Command:". Help: Type the Unix command to print a
                     % PostScript file into this text field.
                     /Text (#25) () BO
-                        [ 1 0 0 1 15 110 ] 150 20 216 #g null DG
+                        [ 1 0 0 1 15 110 ] 150 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Printer Command:) () DC
 
@@ -1396,7 +1395,7 @@ There will be a quiz.) def
     { }
   ] /InitResponse /Confirm Send
 } def) BO
-                        [ 1 0 0 1 175 80 ] 144 20 216 #g null DG
+                        [ 1 0 0 1 175 80 ] 144 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Press this button to print the city map on a PostScript printer!) def
@@ -1414,7 +1413,7 @@ There will be a quiz.) def
   /SimCity FindStack /PrinterCommand {PrinterCmd} ?get SetValue
   /OnOpen super send
 } def) BO
-                        [ 1 0 0 1 170 110 ] 285 20 216 #g null DG
+                        [ 1 0 0 1 170 110 ] 285 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false (lpr -Plw2)
                             () DC
 
@@ -1434,7 +1433,7 @@ There will be a quiz.) def
 /Action {
   /PrinterQueue ShowStack
 } def) BO
-                        [ 1 0 0 1 20 50 ] 174 20 216 #g null DG
+                        [ 1 0 0 1 20 50 ] 174 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (Press this button to show the PrinterQueue stack, which lets you)
@@ -1452,7 +1451,7 @@ There will be a quiz.) def
                     /Text (PrintStatus) (/OnOpen {
   \(\) SetValue
 } def) BO
-                        [ 1 0 0 1 55 15 ] 395 30 216 #g null DG
+                        [ 1 0 0 1 55 15 ] 395 30 217 #g null DG
                         /LucidaSans-Bold 14 1 1 1 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false () () DC
 
                         /HelpText (This displays the page being printed.) def
@@ -1482,7 +1481,7 @@ There will be a quiz.) def
 /Action {
   NIL /HyperDrawLargeMap /SimCity Send
 } def) BO
-                        [ 1 0 0 1 175 135 ] 136 20 216 #g null DG
+                        [ 1 0 0 1 175 135 ] 136 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText
@@ -1502,7 +1501,7 @@ There will be a quiz.) def
 /Action {
   NIL /HyperDrawSmallMap /SimCity Send
 } def) BO
-                        [ 1 0 0 1 20 135 ] 131 20 216 #g null DG
+                        [ 1 0 0 1 20 135 ] 131 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText
@@ -1525,7 +1524,7 @@ There will be a quiz.) def
     { }
   ] /InitResponse /Confirm Send
 } def) BO
-                        [ 1 0 0 1 20 80 ] 139 20 216 #g null DG
+                        [ 1 0 0 1 20 80 ] 139 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Press this button to print the city map on a PostScript printer!) def
@@ -1543,7 +1542,7 @@ There will be a quiz.) def
 /Action {
   NIL /HyperDrawCityView /SimCity Send
 } def) BO
-                        [ 1 0 0 1 335 135 ] 125 20 216 #g null DG
+                        [ 1 0 0 1 335 135 ] 125 20 217 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText
@@ -1561,7 +1560,7 @@ There will be a quiz.) def
             % Card GetKeyDialog: installing a license key from DUX Software. Its DG names
             % IntroBackground.
             /Card (GetKeyDialog) () BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
                 /HelpText (This is the Get Key dialog.
 How nice of you to visit!) def
 
@@ -1570,7 +1569,7 @@ How nice of you to visit!) def
                     % Text #44: DUX Software's address and telephone numbers in black, the shadow of
                     % #41.
                     /Text (#44) () BO
-                        [ 1 0 0 1 326 24 ] 150 155 228 #g null DG
+                        [ 1 0 0 1 326 24 ] 150 155 229 #g null DG
                         /LucidaSans-Bold 12 0 0 0 rgbcolor 0.55e0 0.55e0 0.55e0 rgbcolor true false (DUX Software
 4906 El Camino Real
 Suite 1
@@ -1602,7 +1601,7 @@ FAX:
 
                     % Text #36: the label "INSTALL KEY". Help: The card title.
                     /Text (#36) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 228 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 229 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (INSTALL KEY) () DC
 
@@ -1629,7 +1628,7 @@ FAX:
                     % Field #39: the label "To get a key for SimCity, contact DUX Software at:".
                     % Help: Thank you for pressing help.
                     /Field (#39) () BO
-                        [ 1 0 0 1 20 175 ] 445 25 228 #g null DG
+                        [ 1 0 0 1 20 175 ] 445 25 229 #g null DG
                         /LucidaSans 16 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (To get a key for SimCity, contact DUX Software at:) () DC
 
@@ -1652,7 +1651,7 @@ FAX:
 
                     % Text #41: DUX Software's address and telephone numbers, over their shadow #44.
                     /Text (#41) () BO
-                        [ 1 0 0 1 325 25 ] 150 155 228 #g null DG
+                        [ 1 0 0 1 325 25 ] 150 155 229 #g null DG
                         /LucidaSans-Bold 12 0.94e0 0.94e0 0.94e0 rgbcolor 0.55e0 0.55e0 0.55e0 rgbcolor true
                             false (DUX Software
 4906 El Camino Real
@@ -1685,7 +1684,7 @@ FAX:
 
                     % Field #34: the label "License Type:". Help: This is your license type.
                     /Field (#34) () BO
-                        [ 1 0 0 1 20 140 ] 115 25 228 #g null DG
+                        [ 1 0 0 1 20 140 ] 115 25 229 #g null DG
                         /LucidaSans-Bold 14 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (License Type:) () DC
 
@@ -1718,7 +1717,7 @@ A Network license may be used by other compute) (rs over the network.
 /Action {
   NIL /OnOpen /LicenseCode Send
 } def) BO
-                        [ 1 0 0 1 135 141 ] 164 25 228 #g null DG
+                        [ 1 0 0 1 135 141 ] 164 25 229 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 0 ] () DC
 
                         /HelpText [ (This is your license type.
@@ -1734,7 +1733,7 @@ A Network license may be used by other compute) (rs over the network.
 
                     % Field #58: the label "License Code:". Help: This is your license code.
                     /Field (#58) () BO
-                        [ 1 0 0 1 20 105 ] 110 25 228 #g null DG
+                        [ 1 0 0 1 20 105 ] 110 25 229 #g null DG
                         /LucidaSans-Bold 14 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (License Code:) () DC
 
@@ -1791,7 +1790,7 @@ You tell this number to DUX Software, and they tell you what key to enter.) def
     SetValue
   } fork /ProcessName \(Get Key\) put
 } def ) BO
-                        [ 1 0 0 1 135 105 ] 185 25 228 #g null DG
+                        [ 1 0 0 1 135 105 ] 185 25 229 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (5540c180) () DC
 
@@ -1816,7 +1815,7 @@ You tell this number to DUX Software, and they tell you what key to enter.) def
                     % Field #60: the label "Enter Key:". Help: This is where you type your license
                     % key.
                     /Field (#60) () BO
-                        [ 1 0 0 1 45 70 ] 85 25 228 #g null DG
+                        [ 1 0 0 1 45 70 ] 85 25 229 #g null DG
                         /LucidaSans-Bold 14 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Enter Key:) () DC
 
@@ -1852,7 +1851,7 @@ You tell your license c) (ode number to DUX Software, and they tell you what key
     NIL /CheckLicense ClientSend
   } fork /ProcessName \(SimCity CheckLicense\) put
 } def) BO
-                        [ 1 0 0 1 135 70 ] 185 20 228 #g null DG
+                        [ 1 0 0 1 135 70 ] 185 20 229 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false () () DC
 
                         /HelpText [ (This is where you type your license key.
@@ -1872,7 +1871,7 @@ You tell your license c) (ode number to DUX Software, and they tell you what key
 /Action {
   NIL /Action /Key Send
 } def) BO
-                        [ 1 0 0 1 135 35 ] 100 20 228 #g null DG
+                        [ 1 0 0 1 135 35 ] 100 20 229 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText [ (Press this button after entering your license key.
@@ -1890,14 +1889,14 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
             % Card EarthquakeDialog: the earthquake controls. Its DG names IntroBackground.
             /Card (EarthquakeDialog) () BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
                 /HelpText (This is the Earthquake Controls dialog.) def
 
                 /Objects [
 
                     % Text #165: the label "EARTHQUAKE CONTROLS". Help: The card title.
                     /Text (#165) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 240 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 241 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (EARTHQUAKE CONTROLS) () DC
 
@@ -1934,7 +1933,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 /ConvertValue {
   10 div \(%\) exch \(%%\) sprintf
 } def) BO
-                        [ 1 0 0 1 170 165 ] 290 25 240 #g null DG
+                        [ 1 0 0 1 170 165 ] 290 25 241 #g null DG
                         /LucidaSans-Bold 16 0 0 0 rgbcolor 0.9e0 0.9e0 0.9e0 rgbcolor true false 30 () DC
 
                         /HelpText (Move this slider to set the intensity of earthquakes.) def
@@ -1957,7 +1956,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
                     /Text (#16) (/OnMouse {
     NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 45 160 ] 125 30 240 #g null DG
+                        [ 1 0 0 1 45 160 ] 125 30 241 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (Richter Scale:) () DC
 
@@ -1987,7 +1986,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 /Action {
   NIL /MakeEarthquake ClientSend
 } def) BO
-                        [ 1 0 0 1 180 85 ] 109 20 240 #g null DG
+                        [ 1 0 0 1 180 85 ] 109 20 241 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click here to have an earthquake.) def
@@ -2007,13 +2006,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [1] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #108: the label "DULLSVILLE, USA 1900". Help: The scenario title.
                     /Text (#108) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 245 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 246 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (DULLSVILLE, USA  1900) () DC
 
@@ -2039,7 +2038,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #109: The scenario description.
                     /Text (#109) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 245 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 246 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Things haven't changed much around here in the last hundred )
                             (years or so and the residents are beginning to get bored.  They )
@@ -2076,13 +2075,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [2] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #208: the label "SAN FRANCISCO, CA. 1906". Help: The scenario title.
                     /Text (#208) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 248 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 249 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (SAN FRANCISCO, CA.  1906) () DC
 
@@ -2108,7 +2107,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #209: The scenario description.
                     /Text (#209) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 248 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 249 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Damage from the earthquake was minor compared to that of the) ( ensuing fires, which took days to control.  1500 people died.
  ) (   Controlling the fires should be your initial concern.  Then c)
@@ -2143,13 +2142,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [3] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #213: the label "HAMBURG, GERMANY 1944". Help: The scenario title.
                     /Text (#213) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 251 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 252 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (HAMBURG, GERMANY  1944) () DC
 
@@ -2175,7 +2174,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #214: The scenario description.
                     /Text (#214) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 251 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 252 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Allied fire-bombing of German cities in WWII caused tremendo)
                             (us damage and loss of life.  People living in the inner cities w) (ere at greatest risk.
@@ -2212,13 +2211,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [4] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #218: the label "BERN, SWITZERLAND 1965". Help: The scenario title.
                     /Text (#218) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 254 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 255 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (BERN, SWITZERLAND  1965) () DC
 
@@ -2244,7 +2243,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #219: The scenario description.
                     /Text (#219) () BO
-                        [ 1 0 0 1 24 50 ] 440 150 254 #g null DG
+                        [ 1 0 0 1 24 50 ] 440 150 255 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    The roads here are becoming more congested every day, and th)
                             (e residents are upset.  They demand that you do something about ) (it.
@@ -2281,13 +2280,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [5] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #223: the label "TOKYO, JAPAN 1957". Help: The scenario title.
                     /Text (#223) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 257 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 258 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (TOKYO, JAPAN  1957) () DC
 
@@ -2313,7 +2312,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #224: The scenario description.
                     /Text (#224) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 257 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 258 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    A large reptilian creature has been spotted heading for Toky)
                             (o bay.  It seems to be attracted to the heavy levels of industri) (al pollution there.
@@ -2347,13 +2346,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [8] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #238: the label "RIO DE JANEIRO, BRAZIL 2047". Help: The scenario title.
                     /Text (#238) () BO
-                        [ 1 0 0 1 35 210 ] 410 35 260 #g null DG
+                        [ 1 0 0 1 35 210 ] 410 35 261 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (RIO DE JANEIRO, BRAZIL  2047) () DC
 
@@ -2379,7 +2378,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #239: The scenario description.
                     /Text (#239) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 260 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 261 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    In the mid-21st century, the greenhouse effect raised global)
                             ( temperatures 6 degrees F.  Polar icecaps melted and raised sea )
@@ -2414,13 +2413,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [7] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #233: the label "BOSTON, MA. 2010". Help: The scenario title.
                     /Text (#233) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 263 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 264 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (BOSTON, MA.  2010) () DC
 
@@ -2446,7 +2445,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #234: The scenario description.
                     /Text (#234) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 263 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 264 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    A major meltdown is about to occur at one of the new downtow)
                             (n nuclear reactors.  The area in the vicinity of the reactor wil)
@@ -2481,13 +2480,13 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
   [6] /LoadScenario Self Send
   [/CityMap] /GotoCard /SimCityMap Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 0 0 176 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 177 #g null DG
 
                 /Objects [
 
                     % Text #228: the label "DETROIT, MI. 1972". Help: The scenario title.
                     /Text (#228) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 266 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 267 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (DETROIT, MI.  1972) () DC
 
@@ -2513,7 +2512,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #229: The scenario description.
                     /Text (#229) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 266 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 267 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    By 1970, competition from overseas and other economic factor)
                             (s pushed the once "automobile capital of the world" into recessi)
@@ -2543,7 +2542,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
             % Card StatusNotice: the zone status, shown by ShowZoneStatus (from sim, when the player
             % queries a zone). Its background, NoticeBackground (the green place mat), is built
-            % inline in its DG line; the city growth notices after it use it too (270 #g).
+            % inline in its DG line; the city growth notices after it use it too (271 #g).
             /Card (StatusNotice) () BO
                 [ 1 0 0 1 0 0 ] 0 0 /BackGround (NoticeBackground) () BO
                     [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
@@ -2553,7 +2552,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                         % NoticeMat (Button): the green place mat, an object of NoticeBackground.
                         /Button (NoticeMat) () BO
-                            [ 1 0 0 1 18 200 ] 450 60 270 #g null DG
+                            [ 1 0 0 1 18 200 ] 450 60 271 #g null DG
                             /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                             /HelpText (This is a lovely green place mat.) def
@@ -2567,8 +2566,8 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                             % The green place mat: arcs and lines.
                             /DrawingData BD MX 0 0 445 55 false Bl false Wh 1 DR [ MX 0 0 445 55 false Bl
-                                false Wh 1 DR [ MX 0 0 445 55 false Bl true 0.04e0 0.74e0 0.56e0 1 DR [ 181
-                                #g 182 #g 183 #g 184 #g 185 #g 186 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 0
+                                false Wh 1 DR [ MX 0 0 445 55 false Bl true 0.04e0 0.74e0 0.56e0 1 DR [ 182
+                                #g 183 #g 184 #g 185 #g 186 #g 187 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 0
                                 39 -15 -16 true 0.06e0 0.99e0 0.75e0 false Wh 1 0 AR 0 -1 -1 0 15 55 0 -414
                                 true 0.06e0 0.99e0 0.75e0 false Wh 1 0 LI 3.06152e-16 1 -1 3.06152e-16 429
                                 55 -15 -16 true 0 0.51e0 0.08e0 false Wh 1 0 AR MX 445 40 0 -40 true 0
@@ -2583,7 +2582,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % Text #72: the label "ZONE STATUS". Help: The card title.
                     /Text (#72) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 269 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 270 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (ZONE STATUS) () DC
 
@@ -2609,7 +2608,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % ZoneTypeField (Text): the kind of zone, set by ShowZoneStatus.
                     /Text (ZoneTypeField) () BO
-                        [ 1 0 0 1 20 155 ] 440 45 269 #g null DG
+                        [ 1 0 0 1 20 155 ] 440 45 270 #g null DG
                         /LucidaSans-Bold 32 1 1 1 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false
                             (Commercial) () DC
 
@@ -2635,7 +2634,7 @@ You tell your) ( server code number to DUX Software, and they tell you what key 
 
                     % ZoneStatusLabels (Text): Density, Value, Crime, Pollution, Growth.
                     /Text (ZoneStatusLabels) () BO
-                        [ 1 0 0 1 45 15 ] 190 140 269 #g null DG
+                        [ 1 0 0 1 45 15 ] 190 140 270 #g null DG
                         /LucidaSans 24 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false (Density:
 Value:
 Crime:
@@ -2665,7 +2664,7 @@ Growth:
                     % ZoneStatusField (Text): the values for those five, one per line, set by
                     % ShowZoneStatus.
                     /Text (ZoneStatusField) () BO
-                        [ 1 0 0 1 240 15 ] 210 140 269 #g null DG
+                        [ 1 0 0 1 240 15 ] 210 140 270 #g null DG
                         /LucidaSans 24 1 1 1 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false (Low
 Slum
 Safe
@@ -2696,13 +2695,13 @@ Stable) () DC
             % Card TownNotice: the village is a town, 2,000 citizens. ShowPicture 35. Its DG names
             % NoticeBackground.
             /Card (TownNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #157: the label "TOWN". Help: This is your city category.
                     /Text (#157) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 285 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 286 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (TOWN) () DC
 
@@ -2729,7 +2728,7 @@ Stable) () DC
                     % Text #161: the label "Congratulations, your village has grown to town status.
                     % You now hav...". Help: Just read it!
                     /Text (#161) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 285 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 286 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (    Congratulations, your village has grown to town status.  You now have 2,000 citizens.)
                             () DC
@@ -2758,13 +2757,13 @@ Stable) () DC
 
             % Card CityNotice: the town is a city, 10,000. ShowPicture 36.
             /Card (CityNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #81: the label "CITY". Help: This is your city category.
                     /Text (#81) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 288 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 289 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (CITY) () DC
 
@@ -2791,7 +2790,7 @@ Stable) () DC
                     % Text #82: the label "Your town has grown into a full sized city, with a
                     % current populati...". Help: Just read it!
                     /Text (#82) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 288 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 289 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (    Your town has grown into a full sized city, with a current population of 10,000.  Keep up the good work!)
                             () DC
@@ -2820,14 +2819,14 @@ Stable) () DC
 
             % Card CapitalNotice: the city is a capital, 50,000. ShowPicture 37.
             /Card (CapitalNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #84: the label "CAPTIAL". Help: Your city category.
                     % Possible bug (Claude): the title is misspelled; it should read CAPITAL.
                     /Text (#84) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 291 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 292 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (CAPTIAL) () DC
 
@@ -2854,7 +2853,7 @@ Stable) () DC
                     % Text #85: the label "Your city has become a capital. The current population
                     % here is 50,0...". Help: Just read it!
                     /Text (#85) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 291 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 292 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (    Your city has become a capital.  The current population here is 50,000.  Your political future looks bright.)
                             () DC
@@ -2883,13 +2882,13 @@ Stable) () DC
 
             % Card MetropolisNotice: the city is a metropolis, 100,000. ShowPicture 38.
             /Card (MetropolisNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #88: Just read it!
                     /Text (#88) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 294 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 295 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Your capital city has now achieved the status of metropolis.)
                             (  The current population is 100,000.  With your management skill)
@@ -2917,7 +2916,7 @@ Stable) () DC
 
                     % Text #87: the label "METROPOLIS". Help: This is your city category.
                     /Text (#87) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 294 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 295 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (METROPOLIS) () DC
 
@@ -2947,13 +2946,13 @@ Stable) () DC
             % Possible bug (Claude): ShowPicture 39 in SimCityNotice.script goes to
             % /MetalopolisNotice, not /MegalopolisNotice, so this card is never shown that way.
             /Card (MegalopolisNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #90: the label "MEGALOPOLIS". Help: This is your city category.
                     /Text (#90) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 297 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 298 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (MEGALOPOLIS) () DC
 
@@ -2979,7 +2978,7 @@ Stable) () DC
 
                     % Text #91: Just read it!
                     /Text (#91) () BO
-                        [ 1 0 0 1 19 50 ] 440 150 297 #g null DG
+                        [ 1 0 0 1 19 50 ] 440 150 298 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Congratulation, you have reached the highest category of urb) (an development, the megalopolis.
     If you manage to reach this) ( level, give us a call at MAXIS or send us a copy of your city. )
@@ -3009,13 +3008,13 @@ Stable) () DC
 
             % Card WinnerNotice: the scenario is won. ShowPicture 100.
             /Card (WinnerNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 270 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 271 #g null DG
 
                 /Objects [
 
                     % Text #93: the label "YOU'RE A WINNER!". Help: A cause for celebration!
                     /Text (#93) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 300 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 301 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (YOU'RE A WINNER!) () DC
 
@@ -3041,7 +3040,7 @@ Stable) () DC
 
                     % Text #94: Time to get wasted!
                     /Text (#94) () BO
-                        [ 1 0 0 1 19 30 ] 441 170 300 #g null DG
+                        [ 1 0 0 1 19 30 ] 441 170 301 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Your mayorial skill and city planning expertise have earned ) (you the KEY TO THE CITY.
 
@@ -3075,7 +3074,7 @@ Stable) () DC
                     /Button (#95) (/Action {
   [14] /MakeSound /SimCity Send
 } def) BO
-                        [ 1 0 0 1 315 100 ] 138 59 300 #g null DG
+                        [ 1 0 0 1 315 100 ] 138 59 301 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is the key to the city!!!!) def
@@ -3202,7 +3201,7 @@ Stable) () DC
             DO
 
             % Card PollutionAlert: ShowPicture 10. Its background, AlertBackground (the red place
-            % mat), is built inline in its DG line; the alerts after it use it too (414 #g).
+            % mat), is built inline in its DG line; the alerts after it use it too (415 #g).
             /Card (PollutionAlert) () BO
                 [ 1 0 0 1 0 0 ] 0 0 /BackGround (AlertBackground) () BO
                     [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
@@ -3212,7 +3211,7 @@ Stable) () DC
 
                         % Button #243: the red place mat, an object of AlertBackground.
                         /Button (#243) () BO
-                            [ 1 0 0 1 18 200 ] 450 60 414 #g null DG
+                            [ 1 0 0 1 18 200 ] 450 60 415 #g null DG
                             /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                             /HelpText (This is a shocking red place mat.) def
@@ -3226,8 +3225,8 @@ Stable) () DC
 
                             % The red place mat: arcs and lines.
                             /DrawingData BD MX 0 0 445 55 false Bl false Wh 1 DR [ MX 0 0 445 55 false Bl
-                                false Wh 1 DR [ MX 0 0 445 55 false Bl true 0.9e0 0 0 1 DR [ 181 #g 182 #g
-                                183 #g 184 #g 185 #g 186 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 0 39 -15 -16
+                                false Wh 1 DR [ MX 0 0 445 55 false Bl true 0.9e0 0 0 1 DR [ 182 #g 183 #g
+                                184 #g 185 #g 186 #g 187 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 0 39 -15 -16
                                 true 0.99e0 0.72e0 0.72e0 false Wh 1 0 AR 0 -1 -1 0 15 55 0 -414 true 0.99e0
                                 0.72e0 0.72e0 false Wh 1 0 LI 3.06152e-16 1 -1 3.06152e-16 429 55 -15 -16
                                 true 0.53e0 0 0 false Wh 1 0 AR MX 445 40 0 -40 true 0.53e0 0 0 false Wh 1 0
@@ -3241,7 +3240,7 @@ Stable) () DC
 
                     % Text #54: the label "POLLUTION ALERT!". Help: A bad sign!
                     /Text (#54) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 413 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 414 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (POLLUTION ALERT!) () DC
 
@@ -3267,7 +3266,7 @@ Stable) () DC
 
                     % Text #50: Shame on you!
                     /Text (#50) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 413 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 414 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Pollution in your city has exceeded the maximum allowable am)
                             (ounts established by the SimCity Pollution Agency.  You are runn) (ing the risk of grave ecological consequences.
@@ -3296,13 +3295,13 @@ Stable) () DC
 
             % Card CrimeAlert: ShowPicture 11. Its DG names AlertBackground.
             /Card (CrimeAlert) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #55: the label "CRIME ALERT!". Help: A bad sign!
                     /Text (#55) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 427 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 428 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (CRIME ALERT!) () DC
 
@@ -3328,7 +3327,7 @@ Stable) () DC
 
                     % Text #40: Shame on you!
                     /Text (#40) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 427 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 428 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Crime in your city is our of hand.  Angry mobs are looting a) (nd vandalizing the central city.
     The president will send in ) (the national guard soon if you cannot control the problem.) ] MS
@@ -3358,13 +3357,13 @@ Stable) () DC
 
             % Card TrafficWarning: ShowPicture 12.
             /Card (TrafficWarning) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #56: the label "TRAFFIC WARNING!". Help: A bad sign!
                     /Text (#56) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 430 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 431 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (TRAFFIC WARNING!) () DC
 
@@ -3390,7 +3389,7 @@ Stable) () DC
 
                     % Text #43: Shame on you!
                     /Text (#43) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 430 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 431 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    Traffic in this city is horrible.  The city gridlock is expa) (nding.  The commuters are getting militant.
     Either build mor) (e roads and rails or get a bulletproof limo.) ] MS () DC
@@ -3418,13 +3417,13 @@ Stable) () DC
 
             % Card MonsterAttack: ShowPicture 21.
             /Card (MonsterAttack) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #57: the label "MONSTER ATTACK!". Help: A bad sign!
                     /Text (#57) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 433 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 434 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (MONSTER ATTACK!) () DC
 
@@ -3450,7 +3449,7 @@ Stable) () DC
 
                     % Text #46: You poor devil!
                     /Text (#46) () BO
-                        [ 1 0 0 1 20 30 ] 440 170 433 #g null DG
+                        [ 1 0 0 1 20 30 ] 440 170 434 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    A large reptilian creature has been spotted in the water.  I) (t seems to be attracted to areas of high pollution.
     There is) ( a trail of destruction wherever it goes.  As a very last resort) (, you might try calling on                         .
@@ -3478,7 +3477,7 @@ Stable) () DC
                     % Button #51: the monster's picture ("Ultra Man", says the help, not the movie
                     % star).
                     /Button (#51) () BO
-                        [ 1 0 0 1 59 76 ] 156 24 433 #g null DG
+                        [ 1 0 0 1 59 76 ] 156 24 434 #g null DG
                         /Times-Roman 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false 0 (Button) DC
 
                         /HelpText [ (I seem to remember Will Wright saying that this means "Ultra Man)
@@ -3627,13 +3626,13 @@ Stable) () DC
 
             % Card MeltDown: a nuclear meltdown. ShowPicture 43.
             /Card (MeltDown) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #61: You can't say you weren't warned!
                     /Text (#61) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 578 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 579 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    A nuclear meltdown has occured at your power plant.  You are)
                             ( advised to avoid the area until the radioactive isotopes decay.) (
@@ -3662,7 +3661,7 @@ Stable) () DC
 
                     % Text #62: the label "NUCLEAR MELTDOWN!". Help: A bad sign!
                     /Text (#62) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 578 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 579 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (NUCLEAR MELTDOWN!) () DC
 
@@ -3692,13 +3691,13 @@ Stable) () DC
             % Possible bug (Claude): ShowPicture 44 in SimCityNotice.script goes to /Riot, not
             % /Riots, so this card is never shown that way.
             /Card (Riots) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #30: the label "RIOTS!". Help: A bad sign!
                     /Text (#30) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 581 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 582 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (RIOTS!)
                             () DC
 
@@ -3724,7 +3723,7 @@ Stable) () DC
 
                     % Text #32: You can't say you weren't warned!
                     /Text (#32) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 581 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 582 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    The citizens are rioting in the streets, setting cars and ho) (uses on fire, and bombing government buildings and businesses!
  ) (   All media coverage is blacked out, while your well-funded pol)
@@ -3756,13 +3755,13 @@ Stable) () DC
             % Everywhere that former administrations promised. Nothing in these sources goes to this
             % card; sim may, with GotoCard.
             /Card (VaporWare) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #98: the label "VAPORWARE ALERT!". Help: A bad sign!
                     /Text (#98) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 584 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 585 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (VAPORWARE ALERT!) () DC
 
@@ -3789,7 +3788,7 @@ Stable) () DC
                     % Text #100: If I don't understand it, then it's a research problem. -Michael
                     % Powell
                     /Text (#100) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 584 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 585 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    The citizens are demanding that you deliver on insincere pro)
                             (mises made years ago by former administrations, who said they wo)
@@ -3820,13 +3819,13 @@ Stable) () DC
 
             % Card DemoDone: the end of the demo, for a copy with no key.
             /Card (DemoDone) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #2: the label "END OF DEMO!". Help: Time to get a key!
                     /Text (#2) () BO
-                        [ 1 0 0 1 45 210 ] 390 35 587 #g null DG
+                        [ 1 0 0 1 45 210 ] 390 35 588 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (END OF DEMO!) () DC
 
@@ -3852,7 +3851,7 @@ Stable) () DC
 
                     % Text #8: Hey, why don't you get a key? Just click on the button!
                     /Text (#8) () BO
-                        [ 1 0 0 1 20 50 ] 440 150 587 #g null DG
+                        [ 1 0 0 1 20 50 ] 440 150 588 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    This machine does not have a license to play SimCity!  Call )
                             (DUX Software and get a key, to keep your city from melting all t) (he time! The phone numbers are: 
@@ -3885,7 +3884,7 @@ Stable) () DC
 /Action {
   NIL /DoGetKey /SimCity Send
 } def) BO
-                        [ 1 0 0 1 200 30 ] 79 20 587 #g null DG
+                        [ 1 0 0 1 200 30 ] 79 20 588 #g null DG
                         /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Click on this button to get a key to SimCity!) def
@@ -3900,13 +3899,13 @@ Stable) () DC
 
             % Card ImpeachmentNotice: the mayor is thrown out. ShowPicture 200.
             /Card (ImpeachmentNotice) () BO
-                [ 1 0 0 1 0 0 ] 0 0 414 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 415 #g null DG
 
                 /Objects [
 
                     % Text #66: the label "IMPEACHMENT NOTICE". Help: A bad sign!
                     /Text (#66) () BO
-                        [ 1 0 0 1 44 209 ] 390 35 591 #g null DG
+                        [ 1 0 0 1 44 209 ] 390 35 592 #g null DG
                         /LucidaSans-Bold 24 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (IMPEACHMENT NOTICE) () DC
 
@@ -3933,7 +3932,7 @@ Stable) () DC
                     % Text #65: the impeachment notice: an angry mob, led by your mother, is near
                     % city hall.
                     /Text (#65) () BO
-                        [ 1 0 0 1 20 30 ] 440 170 591 #g null DG
+                        [ 1 0 0 1 20 30 ] 440 170 592 #g null DG
                         /LucidaSans 18 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false [
                             (    The entire population of this city has finally had enough of)
                             ( your inept planning and incompetant management.  An angry mob -)

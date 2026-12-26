@@ -69,7 +69,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % StackName (Field): the stack's name, "Audio", in the top left; OnOpen (by way of
@@ -519,7 +518,7 @@
                     /Button (#8) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack
 } def) BO
-                        [ 1 0 0 1 0 0 ] 20 20 41 #g null DG
+                        [ 1 0 0 1 0 0 ] 20 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
 
                         /GlueN false def
@@ -540,7 +539,7 @@
                     /Button (#6) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack Send
 } def) BO
-                        [ 1 0 0 1 499 0 ] 20 20 41 #g null DG
+                        [ 1 0 0 1 499 0 ] 20 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
 
                         /GlueN false def
@@ -558,7 +557,7 @@
 
                     % Field #12: the label "Play Gain:".
                     /Field (#12) () BO
-                        [ 1 0 0 1 5 105 ] 135 25 41 #g null DG
+                        [ 1 0 0 1 5 105 ] 135 25 42 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Play Gain:) () DC
 
                         /FocusNr 100 def
@@ -579,7 +578,7 @@
 
                     % Field #11: the label "Record Gain:".
                     /Field (#11) () BO
-                        [ 1 0 0 1 5 75 ] 135 25 41 #g null DG
+                        [ 1 0 0 1 5 75 ] 135 25 42 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Record Gain:) () DC
 
                         /FocusNr 100 def
@@ -600,7 +599,7 @@
 
                     % Field #14: the label "Monitor Gain:".
                     /Field (#14) () BO
-                        [ 1 0 0 1 5 45 ] 135 25 41 #g null DG
+                        [ 1 0 0 1 5 45 ] 135 25 42 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Monitor Gain:) () DC
 
                         /FocusNr 100 def
@@ -621,7 +620,7 @@
 
                     % Field #18: the label "Output:".
                     /Field (#18) () BO
-                        [ 1 0 0 1 5 10 ] 135 25 41 #g null DG
+                        [ 1 0 0 1 5 10 ] 135 25 42 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Output:) () DC
 
                         /FocusNr 100 def
@@ -646,7 +645,7 @@
   dup /SetValue SuperDo
   [exch] /SetPlayGain /Audio Send
 } def) BO
-                        [ 1 0 0 1 145 105 ] 352 20 41 #g null DG
+                        [ 1 0 0 1 145 105 ] 352 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 59 () DC
 
                         /GlueN false def
@@ -668,7 +667,7 @@
   dup /SetValue SuperDo
   [exch] /SetRecordGain /Audio Send
 } def) BO
-                        [ 1 0 0 1 145 75 ] 352 20 41 #g null DG
+                        [ 1 0 0 1 145 75 ] 352 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 33 () DC
 
                         /GlueN false def
@@ -691,7 +690,7 @@
   dup /SetValue SuperDo
   [exch] /SetMonitorGain /Audio Send
 } def) BO
-                        [ 1 0 0 1 145 45 ] 352 20 41 #g null DG
+                        [ 1 0 0 1 145 45 ] 352 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
 
                         /GlueN false def
@@ -712,7 +711,7 @@
                     /PullDown (#19) (/Action {
   [exch \(Speaker\) eq { 0 } { 1 } ifelse] /SetOutputPort /Audio Send
 } def) BO
-                        [ 1 0 0 1 145 10 ] 100 25 41 #g null DG
+                        [ 1 0 0 1 145 10 ] 100 25 42 #g null DG
                         /LucidaSans 16 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Speaker) (Jack) ]
                             (Speaker) DC
 

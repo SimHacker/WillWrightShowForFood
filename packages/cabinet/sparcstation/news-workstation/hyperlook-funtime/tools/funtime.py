@@ -135,12 +135,10 @@ def sources(part):
 AUTHORING = re.compile(rb"^[ \t]*%%(authoring|funtime)\b.*?^[ \t]*%%end \1[^\n]*\n", re.M | re.S)
 
 # The editor object paste-editor puts first in a stack's Objects. The loader (load15.ps) numbers
-# objects in load order, each BO taking the next slot of OL, and objects name their parents by
-# those numbers (N #g). A stack saved without the editor was numbered without it, so after the
-# editor's DO the loader's count goes back one: nothing refers to the editor by number, the next
-# object takes its slot, and every number in the rest of the stack stays right. When the editor
-# saves the stack, HyperLook numbers it again with the editor counted, as in the stacks that
-# shipped with one.
+# objects in load order, each BO (and each Bd) taking the next slot of OL, and objects name their
+# parents by those numbers (N #g). So paste-editor renumbers the stack as HyperLook would have
+# numbered it had it saved the stack with the editor in it: every N #g at or past the editor's
+# slot goes up by one. check takes the block out and the numbers back down before comparing.
 EDITOR_OBJECT = """{i}%%authoring: the stack editor object, the #StackEditor that StackFrame talks to
 {i}/StackEditor (#StackEditor) () BO
 {i}    [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
@@ -150,13 +148,13 @@ EDITOR_OBJECT = """{i}%%authoring: the stack editor object, the #StackEditor tha
 {i}    /EditBorder 10 def
 {i}    /PasteTo /Card def
 {i}DO
-{i}/OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
 {i}%%end authoring
 {i}"""
 
 
 # Deliberate changes from what shipped, as (shipped, now): check puts the shipped text back
-# before comparing. RunTime? true hid Edit Mode; Funtime edits. The date's two-digit year is
+# before comparing. Both are matched with any whitespace between their words, so laying the
+# source out again does not break them. RunTime? true hid Edit Mode; Funtime edits. The date's two-digit year is
 # read as 20xx, so dates past 1999 come out right. HyperLook's own window opens at the top
 # right of the workstation's screen and its status window under it.
 CHANGED = {
@@ -167,12 +165,87 @@ CHANGED = {
 }
 
 
+def _loose(words):
+    """A pattern for these words (bytes) with any whitespace between them."""
+    return re.compile(rb"\s+".join(re.escape(w) for w in words.split()))
+
+
+def code_spans(src, comments=False):
+    """(start, end) of the stretches of src that are code: not strings or hex strings, and not
+    comments unless `comments`."""
+    spans, i, n, start = [], 0, len(src), 0
+    while i < n:
+        c = src[i:i + 1]
+        if c == b"%" and comments:
+            j = src.find(b"\n", i)
+            i = n if j < 0 else j
+        elif c == b"%":
+            spans.append((start, i))
+            j = src.find(b"\n", i)
+            i = n if j < 0 else j
+            start = i
+        elif c == b"(":
+            spans.append((start, i))
+            depth, i = 1, i + 1
+            while i < n and depth:
+                d = src[i:i + 1]
+                if d == b"\\":
+                    i += 1
+                elif d == b"(":
+                    depth += 1
+                elif d == b")":
+                    depth -= 1
+                i += 1
+            start = i
+        elif c == b"<" and src[i + 1:i + 2] not in (b"<",):
+            spans.append((start, i))
+            j = src.find(b">", i)
+            i = n if j < 0 else j + 1
+            start = i
+        else:
+            i += 1
+    spans.append((start, n))
+    return [(a, b) for a, b in spans if b > a]
+
+
+GREF = re.compile(rb"(?<![\w.#/])(\d+)(\s+#g)\b")
+SLOT = re.compile(rb"(?<![\w./])(BO|Bd)(?![\w.])")
+
+
+def count_slots(src):
+    """How many load slots (BO and Bd) the code in src takes."""
+    return sum(len(SLOT.findall(src[a:b])) for a, b in code_spans(src))
+
+
+def renumber(src, slot, by):
+    """Every N #g with N >= slot moved by `by`, in the code and in comments that cite load numbers,
+    never in strings."""
+    out, last = [], 0
+    for a, b in code_spans(src, comments=True):
+        out.append(src[last:a])
+        out.append(GREF.sub(lambda m: (str(int(m.group(1)) + by).encode() if int(m.group(1)) >= slot else m.group(1)) + m.group(2), src[a:b]))
+        last = b
+    out.append(src[last:])
+    return b"".join(out)
+
+
 def as_shipped(path):
-    """A source as it compares with what shipped: no authoring blocks, the deliberate changes undone."""
-    src = AUTHORING.sub(b"", open(path, "rb").read())
+    """A source as it compares with what shipped: the added blocks out, with the object numbers
+    they shifted taken back down, and the deliberate changes undone."""
+    src = open(path, "rb").read()
+    while True:
+        m = AUTHORING.search(src)
+        if not m:
+            break
+        taken = count_slots(m.group(0))
+        slot = count_slots(src[:m.start()])
+        src = src[:m.start()] + src[m.end():]
+        if taken:
+            src = src[:m.start()] + renumber(src[m.start():], slot, -taken)
     for old, new in CHANGED.get(os.path.relpath(path, FUNTIME), []):
-        assert new in src, path
-        src = src.replace(new, old)
+        pat = _loose(new).pattern
+        assert re.search(pat, src), path
+        src = re.sub(pat, old.replace(b"\\", b"\\\\"), src, count=1)
     return src
 
 
@@ -247,7 +320,10 @@ def paste_editor(paths):
             print(f"{path}: no Objects")
             continue
         block = EDITOR_OBJECT.format(i=m.group(1) + "    ")
-        src = src[:m.end()].rstrip(" ") + "\n" + block + src[m.end():]
+        head = src[:m.end()].rstrip(" ") + "\n"
+        slot = count_slots(head.encode("latin-1"))
+        tail = renumber(src[m.end():].encode("latin-1"), slot, 1).decode("latin-1")
+        src = head + block + tail
         open(path, "w", encoding="latin-1").write(src)
         print(f"{path}: editor pasted")
 

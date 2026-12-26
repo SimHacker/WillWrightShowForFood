@@ -71,7 +71,6 @@
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
-            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
 
             % SimCityMenuButton #7: the window menu button at the top left. SimCityWMMenu.script
@@ -201,7 +200,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
                     0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
                     6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
-                    false Bl false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                    false Bl false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
                     18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
                     18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
                     -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
@@ -232,7 +231,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
-                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 21 #g 22 #g 23 #g 24 #g 25 #g ]
+                    -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 22 #g 23 #g 24 #g 25 #g 26 #g ]
                     ME ] ME ] ME ED def
 
                 /Alternating? false def
@@ -292,7 +291,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
                     0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
                     -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
-                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME
+                    2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME
                     6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
                     6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
                     -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
@@ -323,7 +322,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
 
                 % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
-                    Bl false Wh 1 DR [ 49 #g 50 #g 51 #g 52 #g 53 #g ] ME ] ME ED def
+                    Bl false Wh 1 DR [ 50 #g 51 #g 52 #g 53 #g 54 #g ] ME ] ME ED def
 
                 /Alternating? false def
             DO
@@ -351,7 +350,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
                     [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
                     Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
-                    false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
+                    false Wh 1 DR [ 9 #g 10 #g 11 #g 12 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18 28 0 2
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26 -16 -16
                     true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21 28 21 21
@@ -430,7 +429,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     /Button (#158) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 80 285 ] 296 79 82 #g null DG
+                        [ 1 0 0 1 80 285 ] 296 79 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
 
                         /HelpText (This is SimCity in the Official Font.) def
@@ -465,7 +464,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     /Text (#159) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 81 254 ] 295 35 82 #g null DG
+                        [ 1 0 0 1 81 254 ] 295 35 83 #g null DG
                         /LucidaSans-BoldItalic 22 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
                             (HyperLook Edition) () DC
 
@@ -493,7 +492,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                     /Text (#18) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
-                        [ 1 0 0 1 80 255 ] 295 35 82 #g null DG
+                        [ 1 0 0 1 80 255 ] 295 35 83 #g null DG
                         /LucidaSans-BoldItalic 22 0.96e0 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
                             false (HyperLook Edition) () DC
 
@@ -521,7 +520,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
 
                     % Text #178: "Select a Scenario" in black, the shadow of #19.
                     /Text (#178) () BO
-                        [ 1 0 0 1 143 197 ] 165 65 82 #g null DG
+                        [ 1 0 0 1 143 197 ] 165 65 83 #g null DG
                         /LucidaSans-Bold 24 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Select a
 Scenario) () DC
                         /FocusNr 100 def
@@ -545,7 +544,7 @@ Scenario) () DC
 
                     % Text #19: "Select a Scenario" in white, over its shadow #178.
                     /Text (#19) () BO
-                        [ 1 0 0 1 142 200 ] 163 63 82 #g null DG
+                        [ 1 0 0 1 142 200 ] 163 63 83 #g null DG
                         /LucidaSans-Bold 24 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Select a
 Scenario) () DC
                         /HelpText (Each of the eight scenarios is actually a game in itself, with an unlimited number of ways to win -- or lose.
@@ -582,7 +581,7 @@ Scenario) () DC
 /Action {
   Value SetValue
 } def) BO
-                        [ 1 0 0 1 400 320 ] 25 30 82 #g null DG
+                        [ 1 0 0 1 400 320 ] 25 30 83 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (PushButton)
                             DC
 
@@ -608,9 +607,9 @@ Scenario) () DC
                             0.35e0 true Wh 1 0 LI -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 13.4442e0
                             13.4342e0 2 2 true 0.35e0 0.35e0 0.35e0 true Wh 1 0 AR 0.707107e0 -0.707107e0
                             0.707107e0 0.707107e0 1.41422e0 1.41422e0 2 2 true 0.87e0 0.87e0 0.87e0 true Wh
-                            1 0 AR ] ME MX 5 5 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 103 #g 104 #g
-                            105 #g 106 #g 107 #g 108 #g 109 #g ] ME MX 10 0 14.8584e0 14.8535e0 false Bl
-                            false Wh 1 DR [ 103 #g 104 #g 105 #g 106 #g 107 #g 108 #g 109 #g ] ME ] ME
+                            1 0 AR ] ME MX 5 5 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 104 #g 105 #g
+                            106 #g 107 #g 108 #g 109 #g 110 #g ] ME MX 10 0 14.8584e0 14.8535e0 false Bl
+                            false Wh 1 DR [ 104 #g 105 #g 106 #g 107 #g 108 #g 109 #g 110 #g ] ME ] ME
                             1.0057e0 0 0 1.0059e0 0 0 24.8584e0 24.8535e0 false Bl false Wh 1 DR [ -1
                             1.22461e-16 -1.22461e-16 -1 14.8584e0 24.8535e0 14.8584e0 14.8535e0 false Bl
                             false Wh 1 DR [ -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 2.8342e0
@@ -624,10 +623,10 @@ Scenario) () DC
                             -0.707107e0 13.4442e0 13.4342e0 2 2 true 0.35e0 0.35e0 0.35e0 true Wh 1 0 AR
                             0.707107e0 -0.707107e0 0.707107e0 0.707107e0 1.41422e0 1.41422e0 2 2 true 0.87e0
                             0.87e0 0.87e0 true Wh 1 0 AR ] ME -1 1.22461e-16 -1.22461e-16 -1 19.8584e0
-                            19.8535e0 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 114 #g 115 #g 116 #g 117
-                            #g 118 #g 119 #g 120 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 24.8584e0 14.8535e0
-                            14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 114 #g 115 #g 116 #g 117 #g 118 #g
-                            119 #g 120 #g ] ME ] ME ] 279 455 ME ED def
+                            19.8535e0 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 115 #g 116 #g 117 #g 118
+                            #g 119 #g 120 #g 121 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 24.8584e0 14.8535e0
+                            14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 115 #g 116 #g 117 #g 118 #g 119 #g
+                            120 #g 121 #g ] ME ] ME ] 279 455 ME ED def
 
                         /Alternating? true def
                     DO
@@ -647,7 +646,7 @@ Scenario) () DC
 /Action {
   NIL /DoStartNewCity /SimCity Send
 } def) BO
-                        [ 1 0 0 1 30 220 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 30 220 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -699,7 +698,7 @@ Scenario) () DC
 /Action {
   NIL /DoLoadCity /SimCity Send
 } def) BO
-                        [ 1 0 0 1 355 220 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 355 220 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -755,7 +754,7 @@ Scenario) () DC
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 30 145 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 30 145 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -786,12 +785,12 @@ Win Condition:	Me) (tropolis) ] MS def
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.1.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.2.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 352 448 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 352 448 ME ED def
 
                         /Alternating? true def
                     DO
@@ -815,7 +814,7 @@ Win Condition:	Me) (tropolis) ] MS def
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 140 145 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 140 145 ] 70 60 83 #g null DG
                         /LucidaSans 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -845,12 +844,12 @@ Win Condition:	Metropolis
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.3.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.4.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 320 448 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 320 448 ME ED def
 
                         /Alternating? true def
                     DO
@@ -873,7 +872,7 @@ Win Condition:	Metropolis
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 250 145 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 250 145 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -903,12 +902,12 @@ Win Condition:	) (Metropolis
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.5.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.6.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 320 448 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 320 448 ME ED def
 
                         /Alternating? true def
                     DO
@@ -931,7 +930,7 @@ Win Condition:	) (Metropolis
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 355 145 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 355 145 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -961,12 +960,12 @@ Win Condition:	L) (ow Average Traffic Density) ] MS def
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.7.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.8.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 272 416 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 272 416 ME ED def
 
                         /Alternating? true def
                     DO
@@ -989,7 +988,7 @@ Win Condition:	L) (ow Average Traffic Density) ] MS def
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 30 50 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 30 50 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -1019,12 +1018,12 @@ Win Condition:	City Score above 500
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.9.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.10.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 366 446 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 366 446 ME ED def
 
                         /Alternating? true def
                     DO
@@ -1047,7 +1046,7 @@ Win Condition:	City Score above 500
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 140 50 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 140 50 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -1076,12 +1075,12 @@ Win Condition:	City S) (core above 500) ] MS def
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.11.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.12.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 286 420 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 286 420 ME ED def
 
                         /Alternating? true def
                     DO
@@ -1104,7 +1103,7 @@ Win Condition:	City S) (core above 500) ] MS def
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 250 50 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 250 50 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -1133,12 +1132,12 @@ Win Condition:	City Score above 500) ] MS def
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.13.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.14.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 250 446 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 250 446 ME ED def
 
                         /Alternating? true def
                     DO
@@ -1163,7 +1162,7 @@ Win Condition:	City Score above 500) ] MS def
     pop pop
   } { pop } ifelse
 } def) BO
-                        [ 1 0 0 1 355 50 ] 70 60 82 #g null DG
+                        [ 1 0 0 1 355 50 ] 70 60 83 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
                             (Button) DC
 
@@ -1194,12 +1193,12 @@ Win Condition:	Low Average Crime Density) ] MS def
                         /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
                             1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.15.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
-                            165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 160 #g 161 #g 162 #g 163 #g 164 #g 165 #g
+                            166 #g 167 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
                             Bl false Wh 1 null IM RC
                 %%raster SimCityMap.stack.16.ras
-                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
-                            179 #g 180 #g ] ME ] ME ] 275 422 ME ED def
+                        IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 174 #g 175 #g 176 #g 177 #g 178 #g 179 #g
+                            180 #g 181 #g ] ME ] ME ] 275 422 ME ED def
 
                         /Alternating? true def
                     DO
@@ -1207,7 +1206,7 @@ Win Condition:	Low Average Crime Density) ] MS def
                     % Text #15: "Dullsville 1900 / Boredom" in black, the shadow of #3, under the
                     % scenario's picture.
                     /Text (#15) () BO
-                        [ 1 0 0 1 11 114 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 11 114 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Dullsville  1900
 Boredom) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1232,7 +1231,7 @@ Boredom) () DC
 
                     % Text #3: the same label in yellow, over its shadow #15.
                     /Text (#3) () BO
-                        [ 1 0 0 1 10 115 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 10 115 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Dullsville  1900
 Boredom) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1258,7 +1257,7 @@ Boredom) () DC
                     % Text #16: "San Francisco 1906 / Earthquake" in black, the shadow of #4, under
                     % the scenario's picture.
                     /Text (#16) () BO
-                        [ 1 0 0 1 113 115 ] 120 34 82 #g null DG
+                        [ 1 0 0 1 113 115 ] 120 34 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (San Francisco  1906
 Earthquake) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1283,7 +1282,7 @@ Earthquake) () DC
 
                     % Text #4: the same label in yellow, over its shadow #16.
                     /Text (#4) () BO
-                        [ 1 0 0 1 112 116 ] 120 34 82 #g null DG
+                        [ 1 0 0 1 112 116 ] 120 34 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (San Francisco  1906
 Earthquake) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1309,7 +1308,7 @@ Earthquake) () DC
                     % Text #17: "Hamburg 1944 / Bombing" in black, the shadow of #5, under the
                     % scenario's picture.
                     /Text (#17) () BO
-                        [ 1 0 0 1 231 114 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 231 114 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Hamburg  1944
 Bombing) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1334,7 +1333,7 @@ Bombing) () DC
 
                     % Text #5: the same label in yellow, over its shadow #17.
                     /Text (#5) () BO
-                        [ 1 0 0 1 230 115 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 230 115 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Hamburg  1944
 Bombing) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1360,7 +1359,7 @@ Bombing) () DC
                     % Text #20: "Bern 1965 / Traffic" in black, the shadow of #8, under the
                     % scenario's picture.
                     /Text (#20) () BO
-                        [ 1 0 0 1 336 114 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 336 114 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Bern  1965
 Traffic) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1385,7 +1384,7 @@ Traffic) () DC
 
                     % Text #8: the same label in yellow, over its shadow #20.
                     /Text (#8) () BO
-                        [ 1 0 0 1 335 115 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 335 115 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Bern  1965
 Traffic) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1411,7 +1410,7 @@ Traffic) () DC
                     % Text #24: "Tokyo 1957 / Monster Attack" in black, the shadow of #10, under the
                     % scenario's picture.
                     /Text (#24) () BO
-                        [ 1 0 0 1 11 19 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 11 19 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Tokyo  1957
 Monster Attack) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1436,7 +1435,7 @@ Monster Attack) () DC
 
                     % Text #10: the same label in yellow, over its shadow #24.
                     /Text (#10) () BO
-                        [ 1 0 0 1 10 20 ] 105 35 82 #g null DG
+                        [ 1 0 0 1 10 20 ] 105 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Tokyo  1957
 Monster Attack) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1462,7 +1461,7 @@ Monster Attack) () DC
                     % Text #23: "Rio de Janeiro 2047 / Coastal Flooding" in black, the shadow of
                     % #11, under the scenario's picture.
                     /Text (#23) () BO
-                        [ 1 0 0 1 116 19 ] 120 35 82 #g null DG
+                        [ 1 0 0 1 116 19 ] 120 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Rio de Janeiro  2047
 Coastal Flooding) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1487,7 +1486,7 @@ Coastal Flooding) () DC
 
                     % Text #11: the same label in yellow, over its shadow #23.
                     /Text (#11) () BO
-                        [ 1 0 0 1 115 20 ] 120 35 82 #g null DG
+                        [ 1 0 0 1 115 20 ] 120 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Rio de Janeiro  2047
 Coastal Flooding) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1513,7 +1512,7 @@ Coastal Flooding) () DC
                     % Text #22: "Boston 2010 / Nuclear Meltdown" in black, the shadow of #12, under
                     % the scenario's picture.
                     /Text (#22) () BO
-                        [ 1 0 0 1 231 19 ] 110 35 82 #g null DG
+                        [ 1 0 0 1 231 19 ] 110 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Boston  2010
 Nuclear Meltdown) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1538,7 +1537,7 @@ Nuclear Meltdown) () DC
 
                     % Text #12: the same label in yellow, over its shadow #22.
                     /Text (#12) () BO
-                        [ 1 0 0 1 230 20 ] 110 35 82 #g null DG
+                        [ 1 0 0 1 230 20 ] 110 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Boston  2010
 Nuclear Meltdown) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1564,7 +1563,7 @@ Nuclear Meltdown) () DC
                     % Text #21: "Detroit 1972 / Crime" in black, the shadow of #13, under the
                     % scenario's picture.
                     /Text (#21) () BO
-                        [ 1 0 0 1 341 19 ] 95 35 82 #g null DG
+                        [ 1 0 0 1 341 19 ] 95 35 83 #g null DG
                         /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Detroit  1972
 Crime) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1589,7 +1588,7 @@ Crime) () DC
 
                     % Text #13: the same label in yellow, over its shadow #21.
                     /Text (#13) () BO
-                        [ 1 0 0 1 340 20 ] 95 35 82 #g null DG
+                        [ 1 0 0 1 340 20 ] 95 35 83 #g null DG
                         /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Detroit  1972
 Crime) () DC
                         /HelpText (This label goes with the picture above.) def
@@ -1618,7 +1617,7 @@ Crime) () DC
   [13] /MakeSound /SimCity Send
   [/Welcome] /GotoCard /SimCityNotice Send
 } def) BO
-                        [ 1 0 0 1 20 292 ] 62 47 82 #g null DG
+                        [ 1 0 0 1 20 292 ] 62 47 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (This is the DUX logo.
@@ -1711,7 +1710,7 @@ Quack! Quack!) def
   [14] /MakeSound /SimCity Send
   NIL /DoGetKey /SimCity Send
 } def) BO
-                        [ 1 0 0 1 375 295 ] 55 25 82 #g null DG
+                        [ 1 0 0 1 375 295 ] 55 25 83 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText (Click here to get a key to SimCity!) def
@@ -1854,7 +1853,7 @@ def) BO
                         % Button #37: the beveled frame around the map, drawn by
                         % SimCityBeveledEdge.script; an object of the background MapBackground.
                         /Button (#37) (\(SimCityBeveledEdge.script\) IncludeScript) BO
-                            [ 1 0 0 1 45 17 ] 370 310 420 #g null DG
+                            [ 1 0 0 1 45 17 ] 370 310 421 #g null DG
                             /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
 
                             /HelpText (This is an artifical beveled edge.
@@ -1875,7 +1874,7 @@ Don't be fooled, it's only an illusion.) def
                         % and dragging in it moves them. An object of the background MapBackground,
                         % so it is on GenerateDialog and CityMap.
                         /SimCityMapView (MapView) () BO
-                            [ 1 0 0 1 50 22 ] 360 300 420 #g null DG
+                            [ 1 0 0 1 50 22 ] 360 300 421 #g null DG
                             /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
 
                             /HelpText [ (This is the SimCity map view.
@@ -1905,7 +1904,7 @@ You can press the left or middle button down i)
 /Action {
   [] /GenerateNewCity /SimCity Send
 } def) BO
-                        [ 1 0 0 1 50 335 ] 191 20 419 #g null DG
+                        [ 1 0 0 1 50 335 ] 191 20 420 #g null DG
                         /LucidaSans 16 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Create a new map.) def
@@ -1931,7 +1930,7 @@ You can press the left or middle button down i)
     [3] /SetSpeed ClientSend
     /SimCityEditor FindStack ShowStack
 } def) BO
-                        [ 1 0 0 1 245 335 ] 163 20 419 #g null DG
+                        [ 1 0 0 1 245 335 ] 163 20 420 #g null DG
                         /LucidaSans 16 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
 
                         /HelpText (Start playing the game with this map.) def
@@ -1944,12 +1943,12 @@ You can press the left or middle button down i)
                 ] def
             DO
 
-            % Card CityMap: the map while playing. Its DG names MapBackground (420 #g), loaded with
+            % Card CityMap: the map while playing. Its DG names MapBackground (421 #g), loaded with
             % GenerateDialog, so it shows the same MapView.
             /Card (CityMap) (/HelpText
 \(This is the SimCity map.\)
 def) BO
-                [ 1 0 0 1 0 0 ] 0 0 420 #g null DG
+                [ 1 0 0 1 0 0 ] 0 0 421 #g null DG
                 /HelpText (This is the SimCity map.) def
 
                 % The title, the legend and the pallet, beside the map.
@@ -1959,7 +1958,7 @@ def) BO
                     % drawn with a drop shadow by SimCityTitle.script's drawln. A click raises the
                     % window; when the window changes size it plays sound 15.
                     /Text (MapTitle) (\(SimCityTitle.script\) IncludeScript) BO
-                        [ 1 0 0 1 45 330 ] 375 30 425 #g null DG
+                        [ 1 0 0 1 45 330 ] 375 30 426 #g null DG
                         /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false
                             (City Map: Comprehensive) () DC
 
@@ -1990,7 +1989,7 @@ Clicking on it brings the window to the top.) def
                     /Button (MapLegend) (/OnMouse {
   NIL /ToFront MyStack Send
 } def) BO
-                        [ 1 0 0 1 15 30 ] 25 100 425 #g null DG
+                        [ 1 0 0 1 15 30 ] 25 100 426 #g null DG
                         /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 2
                             (Button) DC
 
@@ -2032,7 +2031,7 @@ It shows the correspondence between map overlay colors, and map graph values.) d
                     % (SetZoneType), population density or rate of growth (SetPopNRate), fire or
                     % police radius (SetPoliceRadius).
                     /Button (MapPallet) (\(SimCityMapPallet.script\) IncludeScript) BO
-                        [ 1 0 0 1 16 133 ] 24 197 425 #g null DG
+                        [ 1 0 0 1 16 133 ] 24 197 426 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
 
                         /HelpText [ (This is the SimCity map pallet.
