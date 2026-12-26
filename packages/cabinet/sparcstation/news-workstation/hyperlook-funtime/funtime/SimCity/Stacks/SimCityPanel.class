@@ -2,8 +2,65 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPanel.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: Don's bridge from HyperLook to TNT. A SimCityPanel is a HyperLook card object
+% that owns a real TNT canvas, MyPanel (a SimTNTPanel unless a subclass names another
+% PanelClass), made lazily the first time it is asked for, as a child of the stack's canvas.
+% The HyperLook object keeps MyPanel's shape and place in step with its own (Reshape,
+% OnSize), maps and activates it when the object opens and unmaps it when it closes, and
+% copies its colours and cursor to it (Validate). Subclasses put TNT widgets in it
+% (InitPanel) and turn their notifications into HyperLook Action messages. When the stack is
+% iconized the panel is moved offscreen (unmapped, retained) and its image is drawn into
+% the icon instead, so the TNT widgets show in the icon.
+%
+% Loading this class first includes SimTNTFixes.script, the patches to TNT the panels need.
+%
+% Superclass: CardObject (HyperLook), found with FindBaseClass.
+%
+% Used by (subclasses): SimCityMenuButton, SimCityPushButton, SimCitySettings,
+% SimCityTextField, SimCityFundSlider, SimCityPieMenu and PieMenu.
+%
+% Methods (HyperLook object procedures and messages):
+%   Reshape          x y w h --  new bounds: size enforced by EnforceSize, Matrix moved,
+%                                and OnSize sent
+%   OnSize           --        reshape MyPanel to the object's bounds, in the stack canvas
+%   EnforceSize      w h -- w' h'   at least MyPanel's minimum size
+%   Show, Hide       --        open and map / unmap, deactivate and close
+%   OnOpen, OnClose  --        validate, activate and map / unmap, deactivate, invalidate
+%   Activate         --        activate MyPanel under the stack canvas's TNT event manager,
+%                              making one (robust, console output) if it has none
+%   DeActivate       --        deactivate MyPanel
+%   ToFront, ToBack  --        raise or lower MyPanel with the object
+%   Iconized?        -- bool   the stack is iconized
+%   StackCanvas      -- canvas the stack's canvas, MyPanel's parent
+%   Update, OnUpdate --        redraw the stack under the object's area
+%   Draw             --        iconized: image MyPanel (offscreen); else paint it
+%   OnStackIconify, OnStackDeIconify  --  move MyPanel off and on the screen
+%   OffScreen, OnScreen  --    unmapped, opaque and retained (so it can be imaged) /
+%                              transparent and mapped again
+%   NewPanel         args parent -- panel   a new instance of FindPanelClass
+%   FindPanelClass   -- class  load PanelClass by name (FindBaseClass)
+%   NewArgs          -- args   what the panel's /new wants before the parent: /Calculated
+%                              (a TNT layout placement) for a ClassPanel
+%   ColorMap         canvas -- canvas colormap
+%   ?Validate, Invalidate, ValidatePanel, Validate  --  MyPanel's cursor and colours from
+%                              the object's Cursor, Color and FillColor, once until invalid
+%   MyPanel          -- panel  make the panel the first time (promoting it as MyPanel, so
+%                              later calls get it directly), InitPanel, Reshape
+%   InitPanel        --        put widgets in the panel: here a label, "TNT Panel"
+%   destroy          --        deactivate and destroy MyPanel, if made, then the object
+% Variables:
+%   Matrix Width Height Visible? Valid? NeedsUpdate? OffScreen? PanelClass,
+%   Cursor (saved): the cursor shown over the panel, /ptr
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimTNTFixes.script) IncludeScript /CardObject FindBaseClass [ ] classbegin
+(SimTNTFixes.script) IncludeScript
+
+/CardObject FindBaseClass [ ] classbegin
+
     /Matrix [ 1 0 0 1 200 40 ] def
     /Width 5 def
     /Height 5 def
@@ -11,12 +68,18 @@
     /Valid? false def
     /Cursor /ptr inst pers def
     /NeedsUpdate? true def
+
+    % x y w h -- : the object's new bounds. The size as the panel allows, the Matrix's
+    % translation set to x y, then OnSize to move the panel.
     /Reshape {
         Damage ?Validate EnforceSize /Height exch store
         /Width exch store
         Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
         Damage NIL /OnSize Self Send
     } def
+
+    % -- : the panel to the object's bounds (y is one less: TNT's and HyperLook's origins
+    % differ by a pixel).
     /OnSize {
         gsave
         StackCanvas setcanvas
@@ -24,7 +87,10 @@
         0 0 Width Height /reshape MyPanel send
         grestore
     } def
+
+    % w h -- w' h' : no smaller than the panel's minimum.
     /EnforceSize { /minsize MyPanel send xymax } def
+
     /Show { [ ] /OnOpen Self Send /Visible? true store } def
     /Hide {
         MyPanel null ne {
@@ -33,8 +99,12 @@
             [ ] /OnClose Self Send
         } if
     } def
+
     /OnOpen { ?Validate Activate /map MyPanel send } def
     /OnClose { Visible? { Damage /unmap MyPanel send DeActivate } if Invalidate } def
+
+    % -- : TNT delivers events to the panel through the stack canvas's event manager; make
+    % one if the canvas has none yet.
     /Activate {
         /eventmgr StackCanvas send
         dup null eq {
@@ -46,11 +116,17 @@
         } if
         /activate MyPanel send
     } def
+
     /DeActivate { /deactivate MyPanel send } def
+
+    % Raise and lower the panel with the object (if it has been made).
     /ToFront { /MyPanel promoted? { /totop MyPanel send Damage } if /ToFront super send } def
     /ToBack { /MyPanel promoted? { /tobottom MyPanel send Damage } if /ToBack super send } def
+
     /Iconized? { MyStack /Iconized? get } def
     /StackCanvas { MyStack /MyCanvas get } def
+
+    % -- : redraw the stack under the object, then clip to the rest.
     /Update {
         NeedsUpdate? {
             SetCanvas newpath
@@ -60,6 +136,8 @@
             ClipCanvas
         } if
     } def
+
+    % -- : in the icon, the panel's image; on screen, the panel paints itself.
     /Draw {
         NeedsDraw? {
             Iconized? { OffScreen? not { OffScreen } if MyPanel imagecanvas } {
@@ -68,10 +146,14 @@
             } ifelse
         } if
     } def
+
     /OnUpdate { Update } def
     /OnStackIconify { Showing? { OffScreen } if } def
     /OnStackDeIconify { Showing? { OnScreen } if } def
+
     /OffScreen? false def
+
+    % -- : unmapped but retained and painted, so Draw can image it into the icon.
     /OffScreen {
         /OffScreen? true def
         MyPanel /Mapped false put
@@ -79,19 +161,28 @@
         MyPanel /Retained true put
         /paint MyPanel send
     } def
+
+    % -- : back on the screen.
     /OnScreen {
         /OffScreen? false def
         MyPanel /Retained false put
         MyPanel /Transparent true put
         MyPanel /Mapped true put
     } def
+
+    % args parent -- panel
     /NewPanel { /new FindPanelClass send } def
     /PanelClass /SimTNTPanel def
     /FindPanelClass { PanelClass FindBaseClass } def
     /NewArgs { /Calculated } def
+
+    % canvas -- canvas colormap
     /ColorMap { dup /Colormap get } def
+
     /?Validate { Valid? not { Validate } if } def
     /Invalidate { /Valid? false def } def
+
+    % -- : the panel's colours and cursor from the object's.
     /ValidatePanel {
         /Valid? true def
         Cursor Color FillColor {
@@ -100,15 +191,23 @@
             /setcursor self send
         } MyPanel send
     } def
+
     /Validate { /ValidatePanel self send } def
-    /Invalidate { /Valid? false def } def
+    /Invalidate { /Valid? false def } def                % (defined twice, the same)
+
+    % -- panel : make the panel on first use: /new with NewArgs, the stack canvas and its
+    % colormap; promote it so this procedure is not run again; fill it; place it.
     /MyPanel {
         /MyPanel NewArgs StackCanvas ColorMap NewPanel promote InitPanel x y Width Height Reshape
             MyPanel
     } def
+
+    % -- : the default contents: a centred label.
     /InitPanel {
         /Label (TNT Panel) MyPanel /new ClassLabel send
         [ /Center { /Center PARENT POSITION } ] /addclient MyPanel send
     } def
+
     /destroy { /MyPanel promoted? { DeActivate /destroy MyPanel send } if /destroy super send } def
+
 classend

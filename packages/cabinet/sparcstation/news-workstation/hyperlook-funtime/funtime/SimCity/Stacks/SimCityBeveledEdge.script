@@ -2,12 +2,34 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityBeveledEdge.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of a Button that draws a sunken, beveled frame (dark grey top-left,
+% light grey bottom-right, black outlines) around a view, the bevel Edge pixels wide. It
+% ignores the mouse.
+%
+% Used by: Button BeveledEdge in SimCityEditor.stack (round the editor view); #37 in
+% SimCityGraph.stack and SimCityMap.stack; BeveledEdge, #, #37 and #40 in SimCitySurveyor.stack.
+%
+% Handlers:
+%   OnMouse  --   nothing: a click on the frame does nothing
+%   Draw     --   draw the frame, when the object needs drawing
+% Variables:
+%   Edge     the bevel's width, 5
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /OnMouse { } def
 /Edge 5 def
+
+% -- : draw the bevel in the button's own coordinates, 0 0 to Width Height.
 /Draw {
     NeedsDraw? {
         gsave
+
+        % The top and left bevel, dark grey: the outer corner along the top to the right,
+        % in to the inner corner, down the inside and back out at the bottom left.
         0 Height moveto
         Width Height lineto
         Edge neg dup rlineto
@@ -17,6 +39,8 @@
         closepath
         0.4e0 setgray
         fill
+
+        % The bottom and right bevel, light grey.
         Width 0 moveto
         0 0 lineto
         Edge dup rlineto
@@ -26,14 +50,19 @@
         closepath
         0.8e0 setgray
         fill
+
+        % Black lines: the two mitres at the top-left and bottom-right corners...
         0 setgray
         0 Height moveto
         Edge dup neg rlineto
         Width 0 moveto
         Edge dup neg exch rlineto
+
+        % ...and the outer and inner rectangles.
         Edge 0 0 Width Height 4 copy rectpath 1 1 xyadd -1 0 translate
         insetrect rectpath 1 setlinewidth
         stroke
+
         grestore
     } if
 } def

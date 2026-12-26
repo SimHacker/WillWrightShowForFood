@@ -2,6 +2,31 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityWMMenu.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the small menu button in the corner of each SimCity window, which
+% stands in for the window manager's menu (SimCity's windows have no window manager frame).
+% It sets the menu's items and does what each one says.
+%
+% Used by: SimCityMenuButton #7 in SimCityBudget.stack, SimCityEditor.stack,
+% SimCityEvaluation.stack, SimCityGraph.stack, SimCityMap.stack and SimCitySurveyor.stack,
+% and #1 in SimCityNotice.stack. SimCityMenuButton.class is the button.
+%
+% Settings it gives the SimCityMenuButton: no title or label, not pinnable, abbreviated
+% (a small menu mark instead of a labelled button), default item 3 (Close).
+%
+% Handlers:
+%   Action  index --   do item index (0 to 6):
+%     0 SimCity    show the SimCityIntro card of the SimCity stack (ShowNotice)
+%     1 HyperLook  show the Introduction stack
+%     2 Close      iconize this window
+%     3 Back       send it to the back
+%     4 Refresh    redraw it
+%     5 Hide       hide it
+%     6 Quit       ask the SimCity stack to quit (DoQuitSimCity: the quit dialog)
+%
+% Sends nothing to sim directly.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /Title () def
 /Label null def
@@ -9,12 +34,16 @@
 /Abbreviated? true def
 /Default 3 def
 /ItemList [ (SimCity) (HyperLook) (Close) (Back) (Refresh) (Hide) (Quit) ] def
+
+% index -- : run the procedure for the chosen item.
 /Action {
     {
-        { [ /SimCityIntro ] /ShowNotice /SimCity Send } { /Introduction ShowStack } {
-            NIL /IconifyStack MyStack Send
-        } { NIL /ToBack MyStack Send } { NIL /Draw MyStack Send } {
-            NIL /Hide MyStack Send
-        } { NIL /DoQuitSimCity /SimCity Send }
+        { [ /SimCityIntro ] /ShowNotice /SimCity Send }       % 0 SimCity
+        { /Introduction ShowStack }                           % 1 HyperLook
+        { NIL /IconifyStack MyStack Send }                    % 2 Close
+        { NIL /ToBack MyStack Send }                          % 3 Back
+        { NIL /Draw MyStack Send }                            % 4 Refresh
+        { NIL /Hide MyStack Send }                            % 5 Hide
+        { NIL /DoQuitSimCity /SimCity Send }                  % 6 Quit
     } exch get exec
 } def

@@ -1,0 +1,24 @@
+recipe: probe-funtime-cam
+about: >
+  Don's Cellular Automata Machine on HyperLook Funtime, on the work disks (build.sh funtime): the
+  CAM stacks built as plain PostScript from hyperlook-funtime/funtime/demos/CAM, run with
+  HLHOME at /home/HyperLook-Funtime, as cam.yml runs the shipped ones on the runtime. Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: "xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime sh -c 'cd /usr/local/hyperlook-funtime-stacks/CAM && exec ./cam' &"
+  - mark: started
+  - wait: 300
+    note: the Lava Lamp keeps the screen moving, so it never settles; a fixed wait
+  - home
+  - shot: funtime-cam

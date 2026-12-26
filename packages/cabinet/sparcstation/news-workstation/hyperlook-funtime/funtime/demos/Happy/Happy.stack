@@ -2,38 +2,89 @@
 %
 % Funtime source. Shipped plain in distribution/openlook-cdrom/Happy.tar.Z, Happy.stack;
 % decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+%
+% The happy faces: a demonstration of a plug-in class (Happy.class) and its property sheet
+% (HappyProps.stack), from Happy.README. A slider sets the smile of the big face, from a frown
+% (left) to a smile (right), with the labels Sad, Neutral and Happy along it and a small face at
+% each end, sad (-1) on the left and happy (1) on the right. In Edit Mode,
+% select a face and press Props to edit it in HappyProps.
+%
+% Objects: the stack's name, the iconify button and the stack editor (the stack's own); card #5
+% with the slider, the faces and their labels.
+% Classes: Field, Button, StackEditor, Slider, Happy (loaded from Happy.class when the stack is
+% read).
+%
+% How to read a stack file. HyperLook/src/HyperLook/load15.ps reads it (and loaddraw.ps the drawings):
+%   1.5e0 HLBEGIN ... HLEND        the stack, for version 1.5 of the loader
+%   /Class (name) (script) BO      begin an object: a new dictionary, taking the next number in load order.
+%                                  The script is a string of PostScript, run when the object is defined;
+%                                  "(X.script) IncludeScript" reads a shared script file from the stack's
+%                                  folder. Names like #6 are the editor's names for unnamed objects
+%   matrix w h parent local DG     its graphics: Matrix, Width, Height, ObjectParent (N #g is the Nth object
+%                                  loaded; null for the stack), LocalDict
+%   font size color fill visible? focus? value label DC
+%                                  its card-object variables: FontName, FontSize, Color, FillColor,
+%                                  Visible?, Focus?, Value, Label (a null leaves one unset)
+%   /Key value def                 its other properties
+%   DO                             define it: find the class (FindBaseClass), run the script, ReInit
+%   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
+%                                  every card. /CardList [ ... ] def holds the stack's cards
+%   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
+%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
+%                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
+%                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
+%                                  black and white. Drawing elements take load numbers too, so a drawing can
+%                                  use an element again as N #g
+%   [ (...) (...) ] MS             a long string written in pieces, joined when loaded
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 % HyperLook stack (c)1992 Turing Institute
 % Creator: hopkins
 1.5 HLBEGIN
+
+    % The stack: the happy faces. No script.
     /Stack (Happy) () BO
         [ 1 0 0 1 0 0 ] 473 330 null null DG
         /HelpText null def
-        /Objects [ /Field (StackName) (/OnStack {	% --
+
+        % The stack's own objects, on every card: its name, the iconify button and the stack editor
+        % object.
+        /Objects [
+
+            % StackName (Field): the stack's name at the top left; OnOpen (by way of OnStack) sets
+            % it from MyStack's ObjectName.
+            /Field (StackName) (/OnStack {	% --
 	MyStack /ObjectName get SetValue
 } def
 
 /OnOpen {	% --
 	OnStack
 } def) BO
-            [ 1 0 0 1 5 295 ] 170 30 0 #g null DG
-            /LucidaSans-BoldItalic 18 0 0.62 0.5 rgbcolor 1 1 1 rgbcolor true false (Happy) () DC
-            /HelpText (This is the title of the stack.) def
-            /FocusNr 100 def
-            /GlueN true def
-            /GlueE false def
-            /GlueS false def
-            /GlueW true def
-            /Editable? false def
-            /EditTrans? true def
-            /EditBox? false def
-            /Number? false def
-            /MaxLength 0 def
-            /Adjust /Left def
-            /ScrollColor 0.6 0.6 0.6 rgbcolor def
-            /ScrollFill 1 1 1 rgbcolor def
-            /SelectionColor 0 0 0 rgbcolor def
-        DO /Button (#IconifyButton) (/Action {	% --
+                [ 1 0 0 1 5 295 ] 170 30 0 #g null DG
+                /LucidaSans-BoldItalic 18 0 0.62 0.5 rgbcolor 1 1 1 rgbcolor true false (Happy) () DC
+
+                /HelpText (This is the title of the stack.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO
+
+            % #IconifyButton (Button): the iconify button at the top right. It shows itself pressed
+            % while the mouse is down over it; Action iconifies the stack.
+            /Button (#IconifyButton) (/Action {	% --
 	NIL /IconifyStack MyStack Send
 } def
 
@@ -50,43 +101,66 @@
 		} ifelse
 	} if
 } def) BO
-            [ 1 0 0 1 440 300 ] 20 20 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
-            /HelpText (This is the close button. Press this button to iconify the stack.) def
-            /GlueN true def
-            /GlueE true def
-            /GlueS false def
-            /GlueW false def
-            /Round 10 def
-            /ButtonWidth 14 def
-            /ButtonType /Drawing def
-            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
-                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
-                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
-                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
-                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
-                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
-                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
-                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
-                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
-                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
-                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
-                336 472 ME ED def
-            /Alternating? true def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Slider (#SmileSlider) (/Action {
+                [ 1 0 0 1 440 300 ] 20 20 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
+
+                /HelpText (This is the close button. Press this button to iconify the stack.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+
+                % Two frames, up and pressed: a little sun of lines around a black oval.
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                    DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                    12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                    false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                    Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                    1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                    Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                    0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                    5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                    Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                    0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                    336 472 ME ED def
+
+                /Alternating? true def
+            DO
+
+            % #StackEditor: the stack editor object, which StackFrame talks to in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        % The one card.
+        /CardList [
+
+            % Card #5: the only card. Its background (#0) is built inline in its DG line and is
+            % empty.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                    /Objects [ ] def
+                DO null DG
+
+                % The slider, the big face, the labels under the slider and the two small faces at
+                % its ends.
+                /Objects [
+
+                    % #SmileSlider (Slider): the smile, -10 to 10 (5 as saved). Action sends
+                    % SetValue Value/10 to Face; ConvertValue shows the value divided by 10, as an
+                    % integer when it is one.
+                    /Slider (#SmileSlider) (/Action {
   [Value 10 div] /SetValue /Face Send
 } def
 
@@ -95,105 +169,139 @@
   dup dup cvi eq {cvi} if
   \(%\) sprintf
 } def) BO
-                [ 1 0 0 1 110 30 ] 265 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 1 rgbcolor true false 5 () DC
-                /HelpText
-                    (This slider adjusts the mouth of the face from a frown \(to the left\) to a smile \(to the right\).)
-                    def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue -10 def
-                /MaxValue 10 def
-                /ValueColor 1 1 0 rgbcolor def
-            DO /Happy (Face) () BO
-                [ 1 0 0 1 140 100 ] 210 205 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 0 rgbcolor true false 0.5 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /EyeColor 0.5 0.62 1 rgbcolor def
-            DO /Field (#4) () BO
-                [ 1 0 0 1 315 55 ] 60 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Happy) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#6) () BO
-                [ 1 0 0 1 110 55 ] 40 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sad) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#7) () BO
-                [ 1 0 0 1 210 55 ] 65 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Neutral) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Happy (#16) () BO
-                [ 1 0 0 1 55 20 ] 45 45 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 1 rgbcolor true false -1 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /EyeColor 1 0 0 rgbcolor def
-            DO /Happy (#17) () BO
-                [ 1 0 0 1 385 20 ] 45 45 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 0 rgbcolor true false 1 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /EyeColor 0.5 0.62 1 rgbcolor def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 110 30 ] 265 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 1 rgbcolor true false 5 () DC
+
+                        /HelpText
+                            (This slider adjusts the mouth of the face from a frown \(to the left\) to a smile \(to the right\).)
+                            def
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /SliderType /Bar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue -10 def
+                        /MaxValue 10 def
+                        /ValueColor 1 1 0 rgbcolor def
+                    DO
+
+                    % Face (Happy): the big face, yellow, with a smile of 0.5 and light blue eyes;
+                    % the slider sets its Value.
+                    /Happy (Face) () BO
+                        [ 1 0 0 1 140 100 ] 210 205 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 0 rgbcolor true false 0.5 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /EyeColor 0.5 0.62 1 rgbcolor def
+                    DO
+
+                    % Field #4: the label "Happy", at the right of the slider.
+                    /Field (#4) () BO
+                        [ 1 0 0 1 315 55 ] 60 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Happy) () DC
+
+                        /FocusNr 100 def
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Field #6: the label "Sad", at the left of the slider.
+                    /Field (#6) () BO
+                        [ 1 0 0 1 110 55 ] 40 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sad) () DC
+
+                        /FocusNr 100 def
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Field #7: the label "Neutral", in the middle.
+                    /Field (#7) () BO
+                        [ 1 0 0 1 210 55 ] 65 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Neutral) () DC
+
+                        /FocusNr 100 def
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Happy #16: the small face at the left end of the slider, sad, Value -1, blue
+                    % with red eyes.
+                    /Happy (#16) () BO
+                        [ 1 0 0 1 55 20 ] 45 45 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 1 rgbcolor true false -1 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /EyeColor 1 0 0 rgbcolor def
+                    DO
+
+                    % Happy #17: the small face at the right end, happy, Value 1, yellow with light
+                    % blue eyes.
+                    /Happy (#17) () BO
+                        [ 1 0 0 1 385 20 ] 45 45 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 0 rgbcolor true false 1 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                        /EyeColor 0.5 0.62 1 rgbcolor def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (hopkins) def
         /Cdate (Fri 24 Jul 1992 18:27) def
         /TrashDelay 10 def
+
+        % StackShape: the window, a light grey rectangle.
         /StackShape BD MX 0 0 472 328 false Bl false Wh 1 DR [ MX 0 0 472 328 true Bl true 0.87 0.87
             0.87 1 RE ] 120 296 ME ED def
+
         /StackPath { 0 0 moveto 0 329 lineto 473 329 lineto 473 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -203,4 +311,5 @@
         /ScreenY 158 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

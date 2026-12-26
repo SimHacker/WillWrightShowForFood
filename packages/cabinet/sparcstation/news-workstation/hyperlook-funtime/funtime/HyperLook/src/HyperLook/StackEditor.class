@@ -2,6 +2,51 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/StackEditor.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% In HyperLook 1.5 the stack editor is a component, not part of the stack
+% (EDITOR.md, sections 1 and 2). Every stack lists an invisible object of
+% class StackEditor, named #StackEditor, on its own layer, and StackFrame
+% sends it eleven messages: EditModeOn, EditModeOff, SelectObject,
+% DeSelectObject, DrawSelect, ShowHilite, HideHilite, StackReshaped,
+% WaitCursor, SelectCursor (from NormalCursor) and NormalCursor. The full
+% HyperLook had a real StackEditor class; the runtime shipped this dummy in
+% its place, so every stack loads but none can be edited.
+%
+%   RootObject -> GraphObject -> CardObject -> StackEditor
+%
+% The object a saved stack lists keeps the editor's own settings, kept per
+% stack and read by a real editor: EditInvisible? (show invisible objects
+% while editing), EditorGrid (snap, 5 points), EditBorder (a 10-point
+% margin) and PasteTo (/Card, /BackGround or /Stack). The dummy does not
+% declare them; they are just variables in the saved object.
+%
+% WHAT THE DUMMY DOES
+%
+%   - It is 10 by 10, invisible, at the stack's origin.
+%   - EditModeOn shows a Message: "This is a run-time stack, so you can't
+%     go into edit mode." EditModeOff, DrawSelect, WaitCursor,
+%     NormalCursor, StackReshaped, ShowHilite and HideHilite do nothing;
+%     SelectObject and DeSelectObject drop their argument.
+%   - It does not define SelectCursor, which StackFrame's NormalCursor
+%     sends; the message then goes up the ObjectParent chain to the stack,
+%     whose SelectCursor sets the hand cursor (and NormalCursor sets it
+%     again).
+%   - It replaces two procedures in the HyperLook class, CustomerName and
+%     SerialNr (the licence details the full product showed), with ones
+%     that return an empty string. The names and the default strings are
+%     written with every character shifted up by 2, and the procedure d
+%     shifts them back in place: "UgtkcnPt" is SerialNr, "EwuvqogtPcog" is
+%     CustomerName, and "@---..." becomes ">+++...". Each new procedure
+%     returns its string unless it starts with ">" (62), and the strings
+%     here always do, so both answer the empty string. d, e and f are then
+%     removed from the class.
+%
+% Funtime puts a real editor in this object's place (EDITOR.md, "Putting
+% it in the stacks"); this file is the runtime's, kept as shipped.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,13 +64,24 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass [ ] classbegin
+pop
+
+% StackEditor is a subclass of CardObject.
+/CardObject FindBaseClass [ ] classbegin
+
+    % A small invisible object at the origin.
     /Matrix [ 1 0 0 1 0 0 ] def
     /Width 10 def
     /Height 10 def
     /Visible? false def
+
     /ClassDocumentation (This is the dummy stack editor class.) def
     /HelpText (This is a dummy stack editor.) def
+
+    % ------------------------------------------------------------------
+    % The editor's messages, answered with nothing.
+
+    % Edit Mode: say no.                                         % --
     /EditModeOn {
         [ (This is a run-time stack, so you can't go into edit mode.) ] /Init /Message Send
     } def
@@ -34,16 +90,33 @@ pop /CardObject FindBaseClass [ ] classbegin
     /WaitCursor { } def
     /NormalCursor { } def
     /StackReshaped { } def
+
+    % ------------------------------------------------------------------
+    % Blank the licence details: CustomerName and SerialNr in the
+    % HyperLook class return the empty string.
+
+    % Shift every character of a string down by 2, in place.     % string -- string
     /d { 0 1 2 index length 1 sub { 2 copy 2 copy get 2 sub put pop } for } def
+
+    % The two default strings: ">" and 11 or 31 "+"s once shifted.
     /e (@-----------) d def
     /f (@-------------------------------) d def
+
+    % SerialNr and CustomerName: the string, or the empty string if it
+    % starts with ">".
     HyperLook (UgtkcnPt) d { //e dup 0 get 62 eq { pop //nullstring } if } put
     HyperLook (EwuvqogtPcog) d { //f dup 0 get 62 eq { pop //nullstring } if } put
+
+    % Remove the helpers.
     currentdict /d undef
     currentdict /e undef
     currentdict /f undef
-    /SelectObject { pop } def
-    /DeSelectObject { pop } def
+
+    % ------------------------------------------------------------------
+    % Selection and highlight, ignored.
+
+    /SelectObject { pop } def                                  % [obj] --
+    /DeSelectObject { pop } def                                % [obj] --
     /ShowHilite { } def
     /HideHilite { } def
 classend

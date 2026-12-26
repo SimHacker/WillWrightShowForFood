@@ -2,12 +2,40 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTextField.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a SimCityPanel whose panel is itself a TNT text field (PanelClass
+% SimTNTTextField, which goes numb under Control). Return sends Action to the object with
+% the text; every character typed updates Value (TextFieldPreview), so the script can read
+% it at any time.
+%
+% Superclass: SimCityPanel (SimCityPanel.class) -> CardObject.
+%
+% Used by: SimCityTextField CityNameField, PrinterCommand and Key in SimCityNotice.stack.
+% SimCity.script sets CityNameField for a new city and reads PrinterCommand when printing.
+%
+% Methods:
+%   NewArgs           -- (nothing)   a text field's /new needs no layout argument
+%   Validate          --          font, value, cursor and colours into the field; Reshape
+%   EnforceSize       w h -- w' h'   the field's height, and at least its minimum width
+%   InitPanel         --          notify this object; after each character typed, preview
+%   TextFieldNotify   string field --  Return: Value and Action, in the stack's canvas
+%   TextFieldPreview  string field --  a character typed: Value
+%   Val               -- string   the field's text
+%   SetValue          string --   set the text
+%   Action            string --   a default that does nothing
+% Variables:
+%   FillColor, Value (the text), PanelClass /SimTNTTextField
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /SimCityPanel FindBaseClass [ ] classbegin
+
     /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def
     /Value () def
     /PanelClass /SimTNTTextField def
     /NewArgs { } def
+
+    % -- : the field's look and text; then fit it.
     /Validate {
         /Valid? true def
         SetFont currentfont Value Cursor Color FillColor {
@@ -19,7 +47,11 @@
         } MyPanel send
         x y Width Height Reshape
     } def
+
+    % w h -- w' h' : the width at least the minimum, the height always the field's own.
     /EnforceSize { /minsize MyPanel send 3 -1 roll pop 3 1 roll max exch } def
+
+    % -- : notify this object, and preview each character.
     /InitPanel {
         self /settarget MyPanel send
         /TextFieldNotify /setnotifier MyPanel send
@@ -29,6 +61,8 @@
             /TextFieldPreview /ExecuteNotifier self send
         } /installmethod MyPanel send
     } def
+
+    % string field -- : Return: the text to Action.
     /TextFieldNotify {
         gsave
         MyCanvas setcanvas
@@ -36,8 +70,12 @@
         [ exch ] /Action Self Send
         grestore
     } def
+
+    % string field -- : a character typed: keep the text.
     /TextFieldPreview { gsave MyCanvas setcanvas initgraphics pop /Value exch def grestore } def
+
     /Val { /value MyPanel send } def
     /SetValue { /Value 1 index def /setvalue MyPanel send } def
     /Action { pop } def
+
 classend

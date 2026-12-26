@@ -2,17 +2,55 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityGraphPlot.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the graph window's plot: up to six history curves (residential,
+% commercial, industrial, cash flow, crime, pollution), each 120 samples of 0 to 255 kept as
+% a 120-byte string, over a range of 10 or 120 years, with year ticks and labels along the
+% bottom. It draws into an offscreen Buffer canvas and then images that onto the button, so
+% the window never flickers. The six check boxes and the 10/120-year buttons of the stack
+% turn curves on and off by defining Res, Com, Ind, Money, Crime, Pollution here (GraphMe).
+%
+% Used by: Button GraphPlot in SimCityGraph.stack.
+%
+% Handlers:
+%   InitGraph   --        from sim: buttons and switches back to their start, data cleared
+%   SetGraph    [range year month res com ind money crime pollution] --
+%                         from sim: new data for the curves; redraw
+%   ClearData   --        six empty 120-byte strings
+%   OnSize      ... --    the button was resized: drop the Buffer
+%   MakeBuffer  --        an 8-bit offscreen canvas the button's size
+%   GraphMe     name bool --  def a switch (Res, Com, ...) and redraw; from the check boxes
+%   Draw        --        draw the plot into Buffer and image it
+%   DrawGraph   string color --  one curve
+%   DrawAbsica  --        the time axis: ticks and year labels (sic: abscissa)
+%   LabelYear   year --   a year written upwards at the tick
+%   OnMouse     nothing
+% Variables:
+%   Range Year Month       the range in years (10 or 120) and the latest date
+%   Res Com Ind Money Crime Pollution   which curves to draw
+%   ResData ... PollutionData           the curves; ResColor ... PollutionColor their colours
+%   Buffer Border TextMatrix            the offscreen canvas, the margin, the text matrix
+%
+% Messages from sim: InitGraph, SetGraph (both in sim's strings; SetGraphRange too).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /OnMouse nullproc def
+
+% The range shown, and the date of the newest sample.
 /Range 10 def
 /Year 1900 def
 /Month 0 def
+
+% Which curves are drawn.
 /Res true def
 /Com true def
 /Ind true def
 /Money true def
 /Crime true def
 /Pollution true def
+
+% -- : empty curves, one byte (0 to 255) a sample.
 /ClearData {
     /ResData 120 string def
     /ComData 120 string def
@@ -21,31 +59,48 @@
     /CrimeData 120 string def
     /PollutionData 120 string def
 } def
-ClearData /ResColor 0 0.9e0 0 rgbcolor def
+
+ClearData
+
+% The curves' colours.
+/ResColor 0 0.9e0 0 rgbcolor def
 /ComColor 0 0 1 rgbcolor def
 /IndColor 1 1 0 rgbcolor def
 /MoneyColor 0 1 1 rgbcolor def
 /CrimeColor 1 0 0 rgbcolor def
 /PollutionColor 0.6e0 0.5e0 0.3e0 rgbcolor def
+
 /Buffer null def
 /Border 5 def
+
+% -- : from sim, for a new city: 10 years, every curve on, no data.
 /InitGraph {
     [ 1 ] /SetValue /Year10 Send
     [ 0 ] /SetValue /Year120 Send
     [ 1 ] /SetValue [ /Money /Crime /Pollution ] Send
     [ 1 ] /SetValue [ /Res /Com /Ind ] Send
+
     [ /Res /Com /Ind ] { true def } forall
     [ /Money /Crime /Pollution ] { true def } forall
+
     /Range 10 def
     /Year 1900 def
     /Month 0 def
     ClearData
 } def
+
+% The button was resized: make the buffer again at the next Draw.
 /OnSize { /OnSize SuperDo /Buffer null def } def
+
+% -- : an offscreen 8-bit canvas, the button's size, in the framebuffer's colours.
 /MakeBuffer {
     /Buffer Width Height 8 [ 1 0 0 -1 0 Height ] null framebuffer /Colormap get buildimage def
 } def
+
+% name bool -- : turn a curve on or off, and redraw.
 /GraphMe { def Draw } def
+
+% [range year month res com ind money crime pollution] -- : from sim: the new data.
 /SetGraph {
     aload pop /PollutionData exch def
     /CrimeData exch def
@@ -58,18 +113,26 @@ ClearData /ResColor 0 0.9e0 0 rgbcolor def
     /Range exch def
     Draw
 } def
+
 /TextMatrix matrix def
+
+% -- : the whole plot, drawn offscreen and then imaged onto the button.
 /Draw {
     NeedsDraw? {
         Buffer null eq { MakeBuffer } if
+
         gsave
         Buffer setcanvas
         SetFont /TextMatrix matrix currentmatrix def
+
+        % The background and a frame.
         clippath
         FillColor setcolor
         fill
         0 1 Width 1 sub Height 1 sub rectpath Color setcolor
         stroke
+
+        % The curves, scaled to 120 samples across and 256 levels up, inside the Border.
         gsave
         Border dup translate
         Width Border dup add sub 120 div Height Border dup add sub 256 div scale
@@ -81,27 +144,37 @@ ClearData /ResColor 0 0.9e0 0 rgbcolor def
         Crime { CrimeData CrimeColor DrawGraph } if
         Pollution { PollutionData PollutionColor DrawGraph } if
         DrawAbsica grestore
+
         grestore
+
+        % Copy the buffer onto the button.
         gsave
         initclip
         SetCanvas Buffer imagecanvas
         grestore
     } if
 } def
+
+% string color -- : one curve: a line through the 120 samples, 3 pixels wide, round.
 /DrawGraph {
     gsave
     1 setlinejoin
     1 setlinecap
     3 setlinewidth
     setcolor
-    0 1 index 0 get moveto
+    0 1 index 0 get moveto                                   % string
     1 119 getinterval { 1 0 translate 0 exch lineto } forall
-    initmatrix stroke
+    initmatrix stroke                                        % stroke in device space: 3 pixels
     grestore
 } def
+
+% -- : the time axis, drawn from the right (now) to the left (Range years ago): a base line,
+% a tick each year, and the years labelled (every year at 10, every tenth at 120).
 /DrawAbsica {
     gsave
     0 setgray
+
+    % One unit a year, from the right edge; 0 to 1 is the height.
     120 0 translate
     120 Range div 256 scale
     0 setlinewidth
@@ -111,11 +184,17 @@ ClearData /ResColor 0 0.9e0 0 rgbcolor def
     0 1 moveto
     Range neg 1 lineto
     stroke
+
+    % Back by the months into this year, so ticks fall on New Year.
     Month -12 div 0 translate
+
     Range 10 eq {
+        % Ten years: a full-height line and a label for each.
         Year 10 { 0 0 moveto 0 1 lineto stroke dup LabelYear 1 sub -1 0 translate } repeat
         LabelYear
     } {
+        % 120 years: a full line and a label each decade, a tick each 5 years (longer)
+        % and each year (shorter).
         Year 120 {
             dup 10 mod 0 eq { 0 0 moveto 0 1 lineto stroke dup LabelYear } {
                 0 0 moveto
@@ -125,11 +204,16 @@ ClearData /ResColor 0 0.9e0 0 rgbcolor def
             } ifelse
             1 sub -1 0 translate
         } repeat
+
+        % The last decade's label.
         dup 10 mod dup -1 mul 0 translate
         sub LabelYear
     } ifelse
+
     grestore
 } def
+
+% year -- : the year as text, turned to read upwards, at the top of the tick.
 /LabelYear {
     gsave
     0 1 moveto

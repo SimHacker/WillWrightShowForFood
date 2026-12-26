@@ -28,8 +28,40 @@
 %       Power = 12
 % One item to a line; indent under an item to make it a submenu; "= value" gives the value
 % (PostScript: 1, /name, (string), true), and "@ angle" a submenu's initial angle.
+%
+% Superclass: SimCityPanel (SimCityPanel.class) -> CardObject. Loading it first includes
+% pie.ps (ClassPreviewPieMenu, ClassPieMenuCanvas).
+%
+% Used by: PieMenuProps.stack, its property sheet, which edits ItemList as an outline
+% (ItemOutline, OutlineOK?, SetItemOutline). No SimCity stack has one yet; SimCityEditor.stack
+% still uses SimCityPieMenu.
+%
+% Methods:
+%   Reshape, Show, Hide, OnOpen, OnClose, Draw, OnStackIconify, OnStackDeIconify,
+%   OffScreen, OnScreen        as SimCityPieMenu's
+%   Validate        --         build the menu from ItemList and give it to the canvas
+%   DisplayItem     label -- displayitem    the label, or its image (ImageFormat)
+%   MakePie         items path angle -- pie a ClassPreviewPieMenu and its submenus
+%   PieAction       value --   from a leaf's notifier: Action, in the stack's canvas
+%   PiePreview      path index|null --      from PieMotion: Preview
+%   Action, Preview            defaults that do nothing; scripts define them
+%   Value2Str       value -- string         a value as PostScript text
+%   ItemOutline     -- string               ItemList as an outline
+%   OutlineLines    items indent -- line ...
+%   SetItemOutline  string --               ItemList from an outline, and rebuild
+%   OutlineOK?      string -- bool
+%   OutlineItems    string -- items
+%   Indent          line -- n,  Trim  string -- string,  ReadLevel  indent -- items
+%
+% Sends nothing to sim itself; a script's Action does what the item means.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is
+% unchanged (its tokens compared with the restored version of 12 December 2026).
 
-(pie.ps) IncludeScript /SimCityPanel FindBaseClass [ ] classbegin
+(pie.ps) IncludeScript
+
+/SimCityPanel FindBaseClass [ ] classbegin
+
     /ClassDocumentation (A TNT pie menu, popped up with the right button.
 Its items are in ItemList.) def
     (The menu: an array of (label), [(label) value],

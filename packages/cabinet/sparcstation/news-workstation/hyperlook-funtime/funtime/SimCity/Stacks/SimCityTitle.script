@@ -2,23 +2,57 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTitle.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the title Text object at the top of each SimCity window. It draws
+% each line of the title centred, embossed (once in FillColor, then again one pixel up and
+% left in the text colour), brings the window to the front when clicked, and makes a sound
+% when the window is resized.
+%
+% Used by: Text BudgetTitle (SimCityBudget.stack), EditorTitle (SimCityEditor.stack),
+% EvaluationTitle (SimCityEvaluation.stack), #13 (SimCityGraph.stack), MapTitle
+% (SimCityMap.stack) and ViewTitle (SimCitySurveyor.stack).
+%
+% Handlers (on a HyperLook Text object, Text.class):
+%   OnStackSize  ... --   play sound 15 when the stack is resized while showing, then do
+%                         Text's own OnStackSize
+%   OnMouse      --       bring the window to the front
+%   drawln       line# -- draw one line of the text: Text.class's drawln, redone to centre
+%                         the line and emboss it
+%
+% Sends: MakeSound to the SimCity stack (SimCity.script), which plays WAVE.15.au.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
+% The window was resized: a sound, then the Text's own resizing.
 /OnStackSize { Showing? { [ 15 ] /MakeSound /SimCity Send } if /OnStackSize SuperDo } def
+
+% A click on the title brings the window to the front.
 /OnMouse { NIL /ToFront MyStack Send } def
+
+% line# -- : draw text line line#, centred and embossed.
+% lnmap holds the offset of each line's start in Value; EditTopLn is the first line shown.
 /drawln {
     dup 0 lt { pop } {
         dup lnmap length 1 sub ge { pop } {
+
+            % The line's characters, and the point to start drawing it.
             Value lnmap 2 index get lnmap 3 index 1 add get lnmap 4 index get sub exch 2 index
                 length min dup 3 index length exch sub 3 -1 roll min getinterval 4 Height 3 index
                 EditTopLn sub 1 add FontSize neg 2 sub mul add currentfont fontdescent add 4 sub
                 moveto
+
+            % Centre it: move right by half the width left over.
             txttrim txtWidth 1 index stringwidth pop sub 2 div 0 rmoveto
+
+            % Emboss: the shadow in FillColor, then the text one pixel left and up.
             gsave
             FillColor setcolor
             dup show
             grestore
             -1 1 rmoveto
             show
+
+            % The selection, if the text has the focus and a cursor.
             Showing? {
                 Cursor? { Focus? { selStart selEnd drawlnsel } { pop } ifelse } { pop } ifelse
             } { pop } ifelse

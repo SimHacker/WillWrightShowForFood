@@ -2,20 +2,53 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityBudget.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCityBudget.stack, the yearly budget: the tax rate, the
+% taxes collected, the funds, and how much of the fire, police and transportation requests
+% to fund. The sliders are SimCityFundSlider objects (TaxRateSlider, FireFund, PoliceFund,
+% TransFund); GoWithTheseFigures is a SimCityPushButton.
+%
+% Used by: Stack SimCityBudget in SimCityBudget.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle   --   the right and middle buttons drag the window
+%   SetBudget    funds [collected] [rate] --
+%                show the funds, the taxes collected and the tax rate
+%   SetMaxFunds  [transreq] [transmax] [policereq] [policemax] [firereq] [firemax] --
+%                each department's request: the slider's maximum and the "requested" figure
+%   StartWaiting --   show the HourGlass object while the budget waits for the player
+%
+% Messages from sim: SetBudget, SetMaxFunds and StartWaiting are all names sim's binary
+% sends (its strings list them); the arguments arrive each wrapped as a SetValue or SetMax
+% argument array, so each is handed on as it is.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% funds [collected] [rate] -- : from sim, the figures at the top of the budget.
 /SetBudget {
     /SetValue /TaxRateSlider Send
     /SetValue /TaxesCollected Send
     [ exch ] /SetValue /Funds Send
 } def
+
+% [transreq] [transmax] [policereq] [policemax] [firereq] [firemax] -- : from sim, how much
+% each department asks for: the most its slider can give, and the figure beside it.
 /SetMaxFunds {
     /SetMax /FireFund Send
     /SetValue /FireFundRequested Send
+
     /SetMax /PoliceFund Send
     /SetValue /PoliceFundRequested Send
+
     /SetMax /TransFund Send
     /SetValue /TransFundRequested Send
 } def
+
+% -- : from sim, while it waits for the player to accept the budget.
 /StartWaiting { NIL /Show /HourGlass Send } def

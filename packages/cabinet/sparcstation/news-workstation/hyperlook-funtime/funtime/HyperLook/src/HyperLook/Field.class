@@ -2,6 +2,88 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Field.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% Field is a CardObject holding one line of text (Value), editable or
+% static, left, centre or right adjusted. When the text is wider than the
+% field it scrolls sideways: arrow buttons appear at the ends and the
+% visible part is Value from showStart to showEnd. The selection, from
+% selStart to selEnd (equal for a caret), is drawn with an xor of
+% FillColor and SelectionColor while the field has the focus. Return,
+% Enter or Escape sends Action [Value]; a double click on a word sends
+% WordAction (ShiftWordAction, MetaWordAction, ControlWordAction with a
+% modifier) with the word.
+%
+%   RootObject -> GraphObject -> CardObject -> Field
+%
+% A transparent field (EditTrans?) draws only its text, cannot be edited,
+% and passes clicks to its parent: a label.
+%
+% This class was written in PdB, which compiles C-like source to
+% PostScript; the source is hyperlook-1.5-src/pdb/src/Field.pdb, and the
+% names in the comments here (LEFT, RIGHT, LMAR, RMAR, base, x1, x2) are
+% its. Hence `documentq`, separate persist statements, switch
+% dictionaries (Name$sN, with $dEfAUlT the default case) and branches
+% that leave work for an ifelse after them.
+%
+% From Field.pdb's macros:
+%
+%   MAR1 4, MAR2 17           the margin without and with a scroll arrow
+%   LEFT  = showStart > 0     text hidden off the left: a left arrow
+%   RIGHT = showEnd < length  text hidden off the right: a right arrow
+%   LMAR = LEFT ? 17 : 4      left margin; RMAR the same for the right
+%   base = Height-4-(FontSize+2) + the font's descent, the baseline
+%
+% Valid? says whether showStart and showEnd fit the text; invalidate
+% clears it, validate (and FitValue) works them out again.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   Editable?        saved: the user can edit it
+%   EditTrans?       saved: transparent (a label)
+%   EditBox?         saved: a box is drawn round it
+%   Changed?         the user changed the text since SetValue
+%   Number?          saved: only a number may be typed
+%   Valid?           showStart and showEnd are up to date
+%   Value            the text
+%   MaxLength        saved: the longest the text may be (0: no limit)
+%   showStart showEnd  the visible part of the text
+%   selStart selEnd  the selection
+%   FocusNr          100: fields take the focus
+%   Adjust           saved: /Left, /Center or /Right
+%   ScrollColor ScrollFill  saved: the scroll arrows' colours
+%   SelectionColor   saved: the selection colour
+%   WordSp           a 256-byte table, non-zero for word separators
+%   selBegin         the fixed end of the selection while dragging
+%
+% A new field is 100 by 30 at 20 80, visible.
+%
+% MESSAGES
+%
+%   layout     FitValue validate invalidate OnSize
+%   drawing    initdraw LeftArrowPath RightArrowPath DrawInterior
+%              DrawSelection DoSelect DrawCursor DrawValue Draw reDraw
+%              scrollDraw
+%   selection  Selection spaceBegin spaceEnd wordBegin wordEnd SelectText
+%              SelectAll SelectUp SelectDown SelectLeft SelectRight
+%              SelectLine
+%   editing    Copy Clear Cut Paste isNumber EditInsertString
+%              ClipboardTextData
+%   keyboard   OnAsciiUp OnAscii FocusRank AcceptFocus RejectAscii
+%   mouse      ExecWordAction xy2off TrackMouse OnMouse
+%   settings   SetValue SetAdjust SetBoxed SetEditable SetTransparent
+%              FontChange
+%
+% THE PROPERTY SHEETS
+%
+% FieldProps (left out of the runtime) sets the text, Editable?,
+% EditTrans?, EditBox?, Number?, MaxLength and Adjust through the Set...
+% messages above. The property sheets are built of fields: a sheet's
+% ResetValue puts an object's value in a field with SetValue, and its
+% Apply reads Value and Changed? (EDITOR.md, the sheet protocol).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,41 +101,74 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass nulldict classbegin
+pop
+
+% Field is a subclass of CardObject.
+/CardObject FindBaseClass nulldict classbegin
+
     /ClassDocumentation (This is a text field.) def
+
+    % ------------------------------------------------------------------
+    % Variables.
+
     /Editable? ("True if the text is editable.") documentq /Editable? true def
-    /Editable? persist /EditTrans? ("True if the text is transparent.") documentq /EditTrans? false
+    /Editable? persist
+    /EditTrans? ("True if the text is transparent.") documentq /EditTrans? false
         def
-    /EditTrans? persist /EditTrans? ("True if a box is drawn around the text.") documentq /EditBox?
+    /EditTrans? persist
+
+    % Possible bug (Claude): the documentation for EditBox? is given to
+    % EditTrans? (Field.pdb has DOCUMENT(EditTransQ, ...) here), so
+    % EditTrans? is documented as the box and EditBox? not at all.
+    /EditTrans? ("True if a box is drawn around the text.") documentq /EditBox?
         false def
-    /EditBox? persist /Changed? ("True if the text has been changed since
+    /EditBox? persist
+    /Changed? ("True if the text has been changed since
 the last SetValue.") documentq /Changed? false def
     /Number? ("True if the text may only contain numbers.") documentq /Number? false def
-    /Number? persist /Valid? false def
+    /Number? persist
+    /Valid? false def
     /Visible? true def
     /Value ("The string that is being edited.") documentq /Value //nullstring def
     /MaxLength ("The maximum length of the Value.") documentq /MaxLength 0 def
-    /MaxLength persist /showStart 0 def
+    /MaxLength persist
+
+    % The visible part and the selection; -1 means "work it out".
+    /showStart 0 def
     /showEnd -1 def
     /selStart 0 def
     /selEnd -1 def
     /FocusNr 100 def
+
     /Adjust ("How the text is adjusted
 \(/Left, /Center, /Right\).") documentq /Adjust /Left def
-    /Adjust persist /Width 100 def
+    /Adjust persist
+
+    /Width 100 def
     /Height 30 def
     /Matrix [ 1 0 0 1 20 80 ] def
+
     /ScrollColor ("The stroke color of the scroll buttons.") documentq /ScrollColor 0.6 0.6 0.6
         rgbcolor def
-    /ScrollColor persist /ScrollFill ("The fill color of the scroll buttons.") documentq /ScrollFill
+    /ScrollColor persist
+    /ScrollFill ("The fill color of the scroll buttons.") documentq /ScrollFill
         1 1 1 rgbcolor def
-    /ScrollFill persist /SelectionColor ("The color of the text selection.") documentq
+    /ScrollFill persist
+    /SelectionColor ("The color of the text selection.") documentq
         /SelectionColor 0 0 0 rgbcolor def
-    /SelectionColor persist /WordSp ("A string containing the characters
+    /SelectionColor persist
+
+    % The word separators: a table indexed by character code, 1 for
+    % space, tab, newline, brackets, punctuation, quotes and the
+    % control characters 1 to 7.
+    /WordSp ("A string containing the characters
 that seperate words.") documentq /WordSp 256 string def
     (/ 	
 \(\){}[]:;.,!?\\"'\001\002\003\004\005\006\007)
     { WordSp exch 1 put } forall
+
+    % The help: static, numeric or editable, the maximum length, % -- string
+    % and how to activate it.
     /ClassHelpText {
         Editable? not { (This is a static text field.) } {
             Number? { (This is a numeric text field.) } { (This is an editable text field.) } ifelse
@@ -64,11 +179,24 @@ It can hold a maximum of % characters.) [ MaxLength ] sprintf append } if
 Type return to activate the field)
         append
     } def
+
+    % ------------------------------------------------------------------
+    % Validation: which part of the text is visible.
+
+    % Hold showStart and showEnd to the text. If it all fits     % --
+    % (or the field is transparent) show it all. Otherwise: while at
+    % the right end, show more on the left while it fits; then drop
+    % characters from the right until the part fits between the
+    % margins; then add characters on the right while they fit.
     /FitValue {
-        /showStart 0 showStart Value length min max promote /showEnd 0 showEnd Value length min max promote EditTrans? {
+        /showStart 0 showStart Value length min max promote
+        /showEnd 0 showEnd Value length min max promote
+        EditTrans? {
             true
         } { Value stringwidth pop Width 8 sub le } ifelse
         { /showStart 0 promote /showEnd Value length promote } {
+
+            % Grow to the left while showing the end.
             {
                 showStart 0 gt {
                     showEnd Value length eq {
@@ -79,9 +207,12 @@ Type return to activate the field)
                 not { exit } if
                 /showStart showStart 1 sub promote
             } loop
+
+            % Shrink on the right until it fits in Width-(LMAR+RMAR).
             {
                 showEnd showStart gt {
-                    Value showStart showEnd showStart sub getinterval stringwidth pop Width showStart 0 gt {
+                    Value showStart showEnd showStart sub getinterval stringwidth pop
+                    Width showStart 0 gt {
                         17
                     } { 4 } ifelse
                     sub showEnd Value length lt { 17 } { 4 } ifelse
@@ -90,9 +221,12 @@ Type return to activate the field)
                 not { exit } if
                 /showEnd showEnd 1 sub promote
             } loop
+
+            % Grow on the right while one more character fits.
             {
                 showEnd Value length lt {
-                    Value showStart showEnd showStart sub 1 add getinterval stringwidth pop Width showStart 0 gt {
+                    Value showStart showEnd showStart sub 1 add getinterval stringwidth pop
+                    Width showStart 0 gt {
                         17
                     } { 4 } ifelse
                     sub showEnd Value length 1 sub lt { 17 } { 4 } ifelse
@@ -103,6 +237,9 @@ Type return to activate the field)
             } loop
         } ifelse
     } def
+
+    % If not valid: a -1 showEnd or selEnd becomes the end of    % --
+    % the text (the start, for a transparent field), and FitValue.
     /validate ("--
 Format and validate the text.") documentq /validate {
         Valid? not {
@@ -119,10 +256,18 @@ Format and validate the text.") documentq /validate {
             /Valid? true promote
         } if
     } def
+
     /invalidate ("--
 Invalidate the text.") documentq /invalidate { /Valid? false promote } def
     /OnSize { invalidate } def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % Validate, set the font and clip inside the border.          % --
     /initdraw { validate SetFont newpath 1 1 Width 2 sub Height 2 sub rectpath clip newpath } def
+
+    % The scroll arrows, sitting on the line under the text.       % base --
     /LeftArrowPath {
         4 exch 6 add moveto
         6 6 rlineto
@@ -143,12 +288,18 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
         0 -3 rlineto
         6 6 rlineto
     } def
+
+    % The background. An editable field is filled above and below % base --
+    % the line at base, which is drawn in Color at the ends (as far as
+    % the margins) and in ScrollColor between; a static field is just
+    % filled. Then the arrows, if any part is hidden.
     /DrawInterior {
         Editable? {
             showStart 0 gt { 17 } { 4 } ifelse
             1 sub showEnd Value length lt { 17 } { 4 } ifelse
-            1 sub 1 3 index Width 2 sub Height 6 index sub 1 sub rectpath 1 1 Width 2 sub 5 index 2
-                sub rectpath FillColor SetColor fill
+            1 sub                                                      % base x1 x2
+            1 3 index Width 2 sub Height 6 index sub 1 sub rectpath
+            1 1 Width 2 sub 5 index 2 sub rectpath FillColor SetColor fill
             1 3 index moveto
             1 index 1 sub 0 rlineto
             Width 2 sub 3 index moveto
@@ -158,6 +309,8 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             Width 3 -1 roll sub exch sub 2 sub 0 rlineto
             ScrollColor SetColor stroke
         } { 1 1 Width 2 sub Height 2 sub rectpath FillColor SetColor fill } ifelse
+
+        % The arrows (base is still on the stack).
         showStart 0 gt { true } { showEnd Value length lt } ifelse
         {
             ScrollColor SetColor showStart 0 gt { dup LeftArrowPath } if
@@ -168,6 +321,8 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             stroke
         } { pop } ifelse
     } def
+
+    % switch (Adjust): x1, where the visible text starts.          % str -- x1
     /DrawSelection$s1 3 dict dup begin
         /$dEfAUlT { pop showStart 0 gt { 17 } { 4 } ifelse } def
         /Center { Width exch stringwidth pop sub 2 div } def
@@ -177,15 +332,22 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
         } def
     end
     def
+
+    % Invert the selection from f to t, by xor: a caret (a       % f t --
+    % vertical line) if f = t, else a band. Drawing it twice takes it
+    % away again. Only with the focus, in an editable field.
     /DrawSelection {
         Focus? { Editable? } { false } ifelse
         not { pop pop } {
             gsave
-            FillColor SelectionColor setxorop Value showStart showEnd showStart sub getinterval //DrawSelection$s1 Adjust 2 copy known not {
+            FillColor SelectionColor setxorop
+            Value showStart showEnd showStart sub getinterval //DrawSelection$s1 Adjust 2 copy known not {
                 pop /$dEfAUlT
             } if
-            get exec
+            get exec                                                   % f t x1
             2 index 2 index eq {
+
+                % A caret at f, if f is visible.
                 exch pop 1 index showStart ge {
                     1 index showEnd le {
                         Value showStart 4 -1 roll showStart sub getinterval stringwidth pop add
@@ -195,13 +357,16 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
                     } { pop pop } ifelse
                 } { pop pop } ifelse
             } {
+
+                % A band from max(f, showStart) to t (or the right
+                % margin if t is hidden).
                 showStart 4 -1 roll max 3 1 roll 1 index showEnd gt {
                     exch pop Width showEnd Value length lt { 17 } { 4 } ifelse
                     sub
                 } {
                     dup Value showStart 0 6 -1 roll showStart sub max getinterval stringwidth pop
                         add
-                } ifelse
+                } ifelse                                               % f x1 x2
                 exch Value showStart 0 6 -1 roll showStart sub max getinterval stringwidth pop add
                     exch 1 index Height FontSize sub 6 sub 3 -1 roll 4 -1 roll sub FontSize 2 add
                     rectpath fill
@@ -209,12 +374,20 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             grestore
         } ifelse
     } def
+
+    % Change the selection to f..t (either order, held to the    % f t --
+    % text), inverting only what changes.
     /DoSelect {
         2 copy gt { exch } if
-        0 Value length 4 -1 roll min max exch 1 index Value length 3 -1 roll min max 2 copy eq {
+        0 Value length 4 -1 roll min max exch 1 index Value length 3 -1 roll min max   % f t
+        2 copy eq {
+
+            % A caret: remove the old selection, draw the caret.
             pop selStart selEnd DrawSelection /selStart exch /selEnd 1 index promote promote
                 selStart selStart DrawSelection
         } {
+
+            % A range: remove an old caret, then move each end.
             selStart selEnd eq { selStart selEnd DrawSelection } if
             1 index selStart lt { 1 index selStart DrawSelection /selStart 2 index promote } if
             1 index selStart gt {
@@ -224,6 +397,9 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             dup selEnd gt { selEnd 1 index DrawSelection /selEnd exch promote } { pop } ifelse
         } ifelse
     } def
+
+    % Invert the selection, clipped between the margins (used to  % --
+    % show and hide it when the focus comes and goes).
     /DrawCursor {
         NeedsDraw? {
             gsave
@@ -234,6 +410,8 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             selStart selEnd DrawSelection grestore
         } if
     } def
+
+    % switch (Adjust): show the string at the baseline.            % base str --
     /DrawValue$s2 3 dict dup begin
         /$dEfAUlT { showStart 0 gt { 17 } { 4 } ifelse 3 -1 roll moveto show } def
         /Right {
@@ -244,44 +422,66 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
         /Center { Width 2 div 3 -1 roll moveto cshow } def
     end
     def
+
+    % Show the visible part of the text, adjusted.                 % base --
     /DrawValue {
         Value showStart showEnd showStart sub getinterval Color SetColor //DrawValue$s2 Adjust 2 copy known not {
             pop /$dEfAUlT
         } if
         get exec
     } def
+
+    % Draw it all: the box, the background, the text clipped       % --
+    % between the margins, and the selection.
     /Draw {
         validate NeedsDraw? {
             gsave
             newpath
             EditBox? { 0 1 Width 1 sub Height 1 sub rectpath Color SetColor stroke } if
-            initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi EditTrans? not {
+            initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi EditTrans? not {   % base
                 dup 2 sub DrawInterior
             } if
             showStart 0 gt { 17 } { 4 } ifelse
             exch Width showEnd Value length lt { 17 } { 4 } ifelse
-            sub exch 2 index 1 4 -1 roll 5 -1 roll sub Height 2 sub rectpath clip
+            sub exch 2 index 1 4 -1 roll 5 -1 roll sub Height 2 sub rectpath clip   % x1 1 x2-x1 H-2
             newpath
             DrawValue selStart selEnd DrawSelection grestore
         } if
     } def
+
+    % Replace the text with val and put the caret at selPt, then  % val updFrom selPt --
+    % redraw as little as it can: if the left arrow and adjust are
+    % unchanged, only from updFrom on. f, l and r are showStart,
+    % LEFT and RIGHT before the change.
     /reDraw {
         gsave
-        SetFont showStart showStart 0 gt exch showEnd Value length lt exch /Changed? true promote /Value 7 -1 roll dup length string copy promote /selStart 0 Value length 7 -1 roll min max /selEnd 1 index promote promote FitValue selStart showStart lt {
+        SetFont showStart showStart 0 gt exch showEnd Value length lt exch   % val updFrom selPt l r f
+        /Changed? true promote
+        /Value 7 -1 roll dup length string copy promote
+        /selStart 0 Value length 7 -1 roll min max /selEnd 1 index promote promote   % updFrom l r f
+
+        % Scroll so the caret is visible.
+        FitValue selStart showStart lt {
             /showStart selStart 4 sub promote FitValue
         } if
         { selStart showEnd le { exit } if /showStart showStart 1 add promote FitValue } loop
         grestore
+
         NeedsDraw? {
             gsave
+
+            % base; x1 = LMAR if LEFT is unchanged, else 1; x2 the same.
             initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi showStart 0 gt 4 index eq {
                 showStart 0 gt { 17 } { 4 } ifelse
             } { 1 } ifelse
             Width showEnd Value length lt 6 -1 roll eq {
                 showEnd Value length lt { 17 } { 4 } ifelse
             } { 1 } ifelse
-            sub 1 index 1 2 index 4 index sub Height 2 sub rectpath clip
+            sub 1 index 1 2 index 4 index sub Height 2 sub rectpath clip   % updFrom l f base x1 x2
             newpath
+
+            % Left adjusted, same start: x1 moves on to updFrom.
+            % Otherwise drop updFrom and f.
             showStart 0 gt 6 -1 roll eq {
                 Adjust /Left eq {
                     3 index showStart eq {
@@ -290,17 +490,20 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
                         } { 4 -1 roll pop 4 -1 roll pop } ifelse
                     } { 4 -1 roll pop 4 -1 roll pop } ifelse
                 } { 4 -1 roll pop 4 -1 roll pop } ifelse
-            } { 4 -1 roll pop 4 -1 roll pop } ifelse
+            } { 4 -1 roll pop 4 -1 roll pop } ifelse                     % base x1 x2
             1 index 1 3 -1 roll 4 -1 roll sub Height 2 sub rectpath clip
             newpath
             EditTrans? not { dup 2 sub DrawInterior } if
             DrawValue selStart selEnd DrawSelection grestore
         } { pop pop pop pop } ifelse
     } def
+
+    % Scroll the visible part by dir characters (-1 or 1) and      % dir --
+    % redraw, the arrows too if one appeared or went.
     /scrollDraw {
         gsave
         SetFont showStart 0 gt showEnd Value length lt /showStart showStart 5 -1 roll add promote
-            FitValue grestore
+            FitValue grestore                                          % l r
         NeedsDraw? {
             gsave
             initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi showStart 0 gt 4 -1 roll eq {
@@ -315,10 +518,17 @@ Invalidate the text.") documentq /invalidate { /Valid? false promote } def
             DrawValue selStart selEnd DrawSelection grestore
         } { pop pop } ifelse
     } def
+
+    % ------------------------------------------------------------------
+    % The selection.
+
+    % The selected text.                                            % -- str
     /Selection ("-- str
 The currently selected text.") documentq /Selection {
         validate Value selStart selEnd selStart sub getinterval
     } def
+
+    % Back over separators from off; stops after a newline.        % off -- off
     /spaceBegin {
         {
             1 sub dup 0 ge { WordSp Value 2 index get get 0 ne } { false } ifelse
@@ -326,6 +536,8 @@ The currently selected text.") documentq /Selection {
             Value 1 index get 10 eq { 1 add exit } if
         } loop
     } def
+
+    % On over separators from off, not past a newline.             % off -- off
     /spaceEnd {
         {
             dup Value length ge { exit } if
@@ -334,15 +546,22 @@ The currently selected text.") documentq /Selection {
             1 add
         } loop
     } def
+
+    % Back to the start of the word before off.                    % off -- off
     /wordBegin {
         {
             1 sub dup 0 lt { 0 max exit } if
             WordSp Value 2 index get get 0 ne { 1 add exit } if
         } loop
     } def
+
+    % On to the end of the word at off.                             % off -- off
     /wordEnd {
         { dup Value length ge { exit } if WordSp Value 2 index get get 0 ne { exit } if 1 add } loop
     } def
+
+    % Select f..t (held to the text). If t is out of view,        % f t --
+    % scroll to it and redraw everything; else DoSelect.
     /SelectText {
         0 Value length 4 -1 roll min max exch 0 Value length 3 index 4 -1 roll max min max validate NeedsDraw? {
             gsave
@@ -354,6 +573,7 @@ The currently selected text.") documentq /Selection {
             grestore
         } { /selStart 3 -1 roll promote /selEnd exch promote } ifelse
     } def
+
     /SelectAll ("-- 
 Select all text.") documentq /SelectAll { 0 Value length SelectText } def
     /SelectUp ("-- 
@@ -370,13 +590,22 @@ Move the cursor left.") documentq /SelectLeft {
 Move the cursor right.") documentq /SelectRight {
         selEnd 1 add selEnd 1 add SelectText
     } def
+
+    % A field has one line: select it all.                        % n --
     /SelectLine ("n -- 
 Select a line of text.") documentq /SelectLine { pop SelectAll } def
+
+    % ------------------------------------------------------------------
+    % Editing.
+
     /Copy ("-- 
 Copy the current selection to
 the clipboard.") documentq /Copy {
         [ Selection Str2Text ] /PutText /Clipboard Send
     } def
+
+    % Delete the selection: head(Value, selStart) +                 % --
+    % tail(Value, selEnd), caret at selStart.
     /Clear ("-- 
 Clear the current selection.") documentq /Clear {
         Editable? {
@@ -386,11 +615,15 @@ Clear the current selection.") documentq /Clear {
             } if
         } if
     } def
+
     /Cut ("-- 
 Cut the current selection to
 the clipboard.") documentq /Cut {
         Editable? { Copy Clear } if
     } def
+
+    % Ask the clipboard for text (it answers ClipboardTextData);  % --
+    % a static field passes Paste to the card.
     /Paste ("-- 
 Paste text from the clipboard.") documentq /Paste {
         Editable? { [ /Text ] /Get /Clipboard } {
@@ -398,8 +631,11 @@ Paste text from the clipboard.") documentq /Paste {
         } ifelse
         Send
     } def
+
+    % Is the string an optional "-", digits, an optional ".",     % str -- bool
+    % digits, and nothing else?
     /isNumber {
-        0 0 2 index length lt { 2 copy get 45 eq { 1 add } if } if
+        0 0 2 index length lt { 2 copy get 45 eq { 1 add } if } if        % "-"
         {
             2 copy exch length lt {
                 2 copy get 48 ge { 2 copy get 57 le } { false } ifelse
@@ -407,7 +643,7 @@ Paste text from the clipboard.") documentq /Paste {
             not { exit } if
             1 add
         } loop
-        2 copy exch length lt { 2 copy get 46 eq { 1 add } if } if
+        2 copy exch length lt { 2 copy get 46 eq { 1 add } if } if        % "."
         {
             2 copy exch length lt {
                 2 copy get 48 ge { 2 copy get 57 le } { false } ifelse
@@ -417,10 +653,17 @@ Paste text from the clipboard.") documentq /Paste {
         } loop
         exch length eq
     } def
+
+    % Replace the selection with str, cut to MaxLength; in a      % str --
+    % numeric field only if the result is a number.
     /EditInsertString ("str -- 
 Insert a string.") documentq /EditInsertString {
         Editable? not { pop } {
-            Clear validate selStart 2 copy exch length add Value selStart 1 index length min 0 exch getinterval 4 -1 roll Value selEnd 1 index length min 1 index length 1 index sub getinterval append append 3 1 roll MaxLength 0 ne {
+            Clear validate selStart 2 copy exch length add                 % str f sel
+            Value selStart 1 index length min 0 exch getinterval 4 -1 roll
+            Value selEnd 1 index length min 1 index length 1 index sub getinterval append append
+            3 1 roll                                                       % new f sel
+            MaxLength 0 ne {
                 MaxLength 3 index length lt {
                     3 -1 roll MaxLength 1 index length min 0 exch getinterval 3 1 roll
                 } if
@@ -428,29 +671,47 @@ Insert a string.") documentq /EditInsertString {
             Number? not { reDraw } { 2 index isNumber { reDraw } { pop pop pop } ifelse } ifelse
         } ifelse
     } def
+
+    % Text from the clipboard, less a final newline, inserted.    % text --
     /ClipboardTextData {
         Text2Str dup length 0 ne {
             dup dup length 1 sub get 10 eq { 0 1 2 index length exch sub 0 max getinterval } if
         } if
         EditInsertString
     } def
+
+    % ------------------------------------------------------------------
+    % The keyboard.
+
     /OnAsciiUp { pop } def
+
+    % The switch of OnAscii (Field.pdb), Emacs-like. Each case gets
+    % the key and leaves a boolean that OnAscii drops.
+    %   ^A ^S  start         ^E ^Z  end         ^B ^F  left, right
+    %   ^R     back a word   ^G     on a word   ^L     redraw
+    %   ^D     delete right  ^H DEL delete left ^W     delete word back
+    %   ^U     delete to start  ^K  delete to end  ^C  delete all
+    %   ^N ^O ^P ^Q ^V  beep     Tab ^T  next field
+    %   Return, LF, Escape  Action [Value]
+    %   other  insert the character (MaxLength, Number? checked)
     /OnAscii$s3 27 dict dup begin
         /$dEfAUlT {
             validate Clear MaxLength 0 eq { true } { MaxLength Value length gt } ifelse
             {
-                Value selStart 1 index length min 0 exch getinterval exch cvis Value selEnd 1 index length min 1 index length 1 index sub getinterval append append Number? not {
+                Value selStart 1 index length min 0 exch getinterval exch cvis
+                Value selEnd 1 index length min 1 index length 1 index sub getinterval append append
+                Number? not {
                     true
                 } { dup isNumber } ifelse
                 { selStart selStart 1 add reDraw } { pop beep } ifelse
             } { pop beep } ifelse
             true
         } def
-        9 { pop FocusForward true } def
-        13 { pop [ Value ] /Action Self Send true } def
-        10 currentdict 13 get def
-        27 currentdict 13 get def
-        127 {
+        9 { pop FocusForward true } def                                  % Tab
+        13 { pop [ Value ] /Action Self Send true } def                  % Return
+        10 currentdict 13 get def                                         % LF
+        27 currentdict 13 get def                                         % Escape
+        127 {                                                             % DEL
             pop selStart selEnd eq {
                 selStart 0 gt {
                     Value selStart 1 sub 1 index length min 0 exch getinterval Value selEnd 1 index
@@ -460,57 +721,72 @@ Insert a string.") documentq /EditInsertString {
             } { Clear } ifelse
             true
         } def
-        8 currentdict 127 get def
-        23 {
+        8 currentdict 127 get def                                         % ^H
+        23 {                                                              % ^W
             pop selStart selEnd eq { /selStart selStart spaceBegin wordBegin promote } if
             Clear true
         } def
-        20 { pop FocusForward true } def
-        18 { pop selStart spaceBegin wordBegin dup SelectText true } def
-        21 { pop selStart selEnd eq { /selStart 0 promote } if Clear true } def
-        22 { pop beep true } def
-        17 currentdict 22 get def
-        16 currentdict 22 get def
-        15 currentdict 22 get def
-        14 currentdict 22 get def
-        12 { pop Draw true } def
-        11 { pop selStart selEnd eq { /selEnd Value length promote } if Clear true } def
-        7 { pop selStart spaceEnd wordEnd spaceEnd dup SelectText true } def
-        6 { pop SelectRight true } def
-        26 { pop Value length dup SelectText true } def
-        5 currentdict 26 get def
-        4 {
+        20 { pop FocusForward true } def                                  % ^T
+        18 { pop selStart spaceBegin wordBegin dup SelectText true } def  % ^R
+        21 { pop selStart selEnd eq { /selStart 0 promote } if Clear true } def   % ^U
+        22 { pop beep true } def                                          % ^V
+        17 currentdict 22 get def                                         % ^Q
+        16 currentdict 22 get def                                         % ^P
+        15 currentdict 22 get def                                         % ^O
+        14 currentdict 22 get def                                         % ^N
+        12 { pop Draw true } def                                          % ^L
+        11 { pop selStart selEnd eq { /selEnd Value length promote } if Clear true } def  % ^K
+        7 { pop selStart spaceEnd wordEnd spaceEnd dup SelectText true } def   % ^G
+        6 { pop SelectRight true } def                                    % ^F
+        26 { pop Value length dup SelectText true } def                   % ^Z
+        5 currentdict 26 get def                                          % ^E
+        4 {                                                               % ^D
             pop selStart selEnd eq {
                 selEnd Value length ge { false } { /selEnd selStart 1 add promote true } ifelse
             } { true } ifelse
             { Clear true } { false } ifelse
         } def
-        3 {
+        3 {                                                               % ^C
             pop selStart selEnd eq { /selStart 0 promote /selEnd Value length promote } if
             Clear true
         } def
-        2 { pop SelectLeft true } def
-        19 { pop 0 0 SelectText true } def
-        1 currentdict 19 get def
+        2 { pop SelectLeft true } def                                     % ^B
+        19 { pop 0 0 SelectText true } def                                % ^S
+        1 currentdict 19 get def                                          % ^A
     end
     def
+
+    % A key: an editable field runs its case; the pop drops the   % ch --
+    % case's boolean (or the key, in a static field).
     /OnAscii {
         Editable? { //OnAscii$s3 1 index 2 copy known not { pop /$dEfAUlT } if get exec } if
         pop
     } def
+
+    % Only an editable field takes the focus.                       % -- nr
     /FocusRank { Editable? { FocusNr } { -1 } ifelse } def
+
+    % Take the focus: show the selection, tell the stack.          % --
     /AcceptFocus {
         Focus? not {
             /Focus? true promote NeedsDraw? { gsave DrawCursor grestore } if
             //nullarray /AcceptAscii MyStack Send
         } if
     } def
+
+    % Lose the focus: hide the selection, tell the stack.          % --
     /RejectAscii {
         Focus? {
             NeedsDraw? { gsave DrawCursor grestore } if
             /Focus? unpromote //nullarray /RejectAscii MyStack Send
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % The mouse.
+
+    % A double-clicked word: send WordAction, or Shift-, Meta- or  % word --
+    % ControlWordAction if that modifier is down.
     /ExecWordAction {
         LastEvent /Shift /modifierdown? ClassKeyboard send
         exch pop { [ exch ] /ShiftWordAction } {
@@ -522,7 +798,10 @@ Insert a string.") documentq /EditInsertString {
         } ifelse
         Self Send
     } def
+
     /selBegin null def
+
+    % switch (Adjust): make x relative to where the text starts.   % x y str -- x' y str
     /xy2off$s4 3 dict dup begin
         /$dEfAUlT { exch showStart 0 gt { 17 } { 4 } ifelse sub exch } def
         /Center { exch Width neg 2 index stringwidth pop add 2 div add exch } def
@@ -532,28 +811,36 @@ Insert a string.") documentq /EditInsertString {
         } def
     end
     def
+
+    % The character offset nearest a point: below the field the   % x y -- offset
+    % end, above it the start; left or right of the visible text
+    % showStart or showEnd; else the character whose middle is past x.
     /xy2off {
         dup 0 lt { pop pop Value length } {
             Height gt { pop 0 } {
                 Value showStart showEnd showStart sub getinterval //xy2off$s4 Adjust 2 copy known not {
                     pop /$dEfAUlT
                 } if
-                get exec
+                get exec                                               % x str
                 1 index 0 le { pop pop showStart } {
                     1 index exch stringwidth pop ge { pop showEnd } {
                         showStart {
                             dup showEnd ge { exch pop exit } if
-                            Value 1 index get ( ) dup 0 4 -1 roll put
+                            Value 1 index get ( ) dup 0 4 -1 roll put       % a one-character string
                             stringwidth pop exch 2 index 2 index 2 div lt {
                                 exch pop exch pop exit
                             } if
-                            3 1 roll sub exch 1 add
+                            3 1 roll sub exch 1 add                          % x -= w; i++
                         } loop
                     } ifelse
                 } ifelse
             } ifelse
         } ifelse
     } def
+
+    % Called by track_time while dragging. On the timer, scroll  % --
+    % if the mouse is past a hidden end. Select from selBegin to the
+    % mouse; a double click selects whole words, a triple click all.
     /TrackMouse {
         track_is_timed {
             showStart 0 gt { trackx 0 lt } { false } ifelse
@@ -567,11 +854,24 @@ Insert a string.") documentq /EditInsertString {
         } ifelse
         DoSelect
     } def
+
+    % A click: on a scroll arrow, scroll while held (the arrow is  % --
+    % filled black meanwhile). Elsewhere in an editable field: the
+    % first click takes the focus and puts the caret there; a later
+    % one starts a new selection, or with Shift extends the current
+    % one from its far end; then track the drag, and on a double
+    % click send the word. A transparent or static field passes the
+    % click to its parent.
+    % Possible bug (Claude): a transparent field sends OnMouse to its
+    % parent at the start and, being not editable, again at the end,
+    % so the parent gets the click twice (Field.pdb does the same).
     /OnMouse {
         EditTrans? { //nullarray /OnMouse ObjectParent Send } if
         NeedsDraw? {
             showStart 0 gt { LastX 17 lt } { false } ifelse
             {
+
+                % The left arrow.
                 gsave
                 initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi 2 sub
                     LeftArrowPath gsave
@@ -587,6 +887,8 @@ Insert a string.") documentq /EditInsertString {
             } {
                 showEnd Value length lt { LastX Width 17 sub gt } { false } ifelse
                 {
+
+                    % The right arrow.
                     gsave
                     initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi 2 sub
                         RightArrowPath gsave
@@ -603,6 +905,8 @@ Insert a string.") documentq /EditInsertString {
                     Editable? {
                         gsave
                         initdraw Focus? not {
+
+                            % First click: take the focus, caret here.
                             gsave
                             initclip
                             //nullarray /AcceptAscii MyStack Send
@@ -610,6 +914,9 @@ Insert a string.") documentq /EditInsertString {
                             /Focus? true promote /selStart LastX LastY xy2off /selBegin 1 index
                                 promote /selEnd 1 index promote promote DrawCursor
                         } {
+
+                            % Shift: anchor at the end further from the
+                            % click. Otherwise anchor at the click.
                             LastEvent /Shift /modifierdown? ClassKeyboard send
                             exch pop {
                                 LastX LastY xy2off selEnd 1 index lt {
@@ -631,6 +938,11 @@ Insert a string.") documentq /EditInsertString {
             } ifelse
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Settings.
+
+    % switch (type): anything to a string.                          % any -- string
     /SetValue ("text -- 
 Set the value of the field.") documentq /SetValue$s5 6 dict dup begin
         /$dEfAUlT { pop //nullstring } def
@@ -641,6 +953,11 @@ Set the value of the field.") documentq /SetValue$s5 6 dict dup begin
         /nametype { 256 string cvs } def
     end
     def
+
+    % Set the text (a string, number, name, or lines of text),     % text --
+    % cut to MaxLength, with the caret and view at the end, and
+    % redraw (a transparent field by damage, as what is under it
+    % must be drawn too).
     /SetValue {
         /Changed? unpromote //SetValue$s5 1 index type 2 copy known not { pop /$dEfAUlT } if
         get exec
@@ -650,12 +967,14 @@ Set the value of the field.") documentq /SetValue$s5 6 dict dup begin
             MaxLength 0 ne {
                 MaxLength 1 index length lt { MaxLength 1 index length min 0 exch getinterval } if
             } if
-            /Value exch dup length string copy promote /showEnd -1 /selEnd -1 promote promote invalidate Showing? {
+            /Value exch dup length string copy promote /showEnd -1 /selEnd -1 promote promote invalidate
+            Showing? {
                 EditTrans? { Damage } { Draw } ifelse
             } if
             grestore
         } ifelse
     } def
+
     /SetAdjust ("name -- 
 Set the field adjust
 \(/Left, /Center, /Right\).") documentq /SetAdjust {
@@ -667,6 +986,9 @@ Set the field adjust
 Make the field boxed or not.") documentq /SetBoxed {
         EditBox? ne { /EditBox? EditBox? not promote Showing? { Damage } if } if
     } def
+
+    % Making a field static drops the focus and recomputes the    % bool --
+    % view; making it editable makes it opaque.
     /SetEditable ("bool -- 
 Make the field editable or not.") documentq /SetEditable {
         Editable? 1 index eq { pop } {
@@ -676,6 +998,8 @@ Make the field editable or not.") documentq /SetEditable {
             /Editable? exch promote Showing? { EditTrans? { Damage } { Draw } ifelse } if
         } ifelse
     } def
+
+    % A transparent field is never editable.                       % bool --
     /SetTransparent ("bool -- 
 Make the field transparent or not.") documentq /SetTransparent {
         EditTrans? ne {
@@ -684,5 +1008,6 @@ Make the field transparent or not.") documentq /SetTransparent {
                 Damage
         } if
     } def
+
     /FontChange { invalidate Showing? { EditTrans? { Damage } { Draw } ifelse } if } def
 classend

@@ -2,6 +2,110 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Text.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% Text is a CardObject holding a string of many lines (Value, lines
+% separated by newlines): an editor with a vertical scroll bar, word or
+% character wrapping, left, centre or right adjusting, tabs, Emacs-like
+% keys and automatic indenting. Static and transparent text are labels and
+% help pages. Escape sends Action [a copy of Value]; a double click on a
+% word sends WordAction (or Shift-, Meta-, ControlWordAction); HyperLook's
+% hypertext stacks use that.
+%
+%   RootObject -> GraphObject -> CardObject -> Text
+%
+% This class was written in PdB, which compiles C-like source to
+% PostScript; the source is hyperlook-1.5-src/pdb/src/Text.pdb, and the
+% names and descriptions here are its. Hence `documentq`, separate persist
+% statements, switch dictionaries (Name$sN, with $dEfAUlT the default
+% case), and branches that leave `bool {then} {else}` for one ifelse, or
+% `a b {proc}` for one for, written after them.
+%
+% THE LINE MAP
+%
+% lnmap is the formatted text: an array of offsets into Value, one per
+% screen line, plus the end; line n is Value from lnmap[n] to lnmap[n+1].
+% The end entry is 65536 (EOT) less the offset when a line ran off the end
+% of the text, so it can be recognised. From Text.pdb's macros:
+%
+%   lncount      length(lnmap)-1, the number of lines
+%   lnheight     FontSize+2
+%   lnposy(n)    (Height-4) - ((n-EditTopLn)+1) * lnheight, the bottom of
+%                line n on the canvas; lnposx is 4 (EditMar)
+%   EditTopLn    the first visible line; EditBotLn the line after the last
+%   EditLines    the number of lines that fit
+%   txtWidth     Width-8, less 19 for the scroll bar
+%
+% The map is made lazily: formatinvalidate defines lnmap as a procedure
+% that formats the text and then answers the map (txtformat promotes the
+% array in its place), so anything that reads lnmap formats first.
+% formatok asks whether lnmap is an array; formatinvalid says whether the
+% caller must give up on drawing (not showing, not visible, or not
+% formatted) and invalidates if so. Editing reformats only the lines that
+% change (txtreformat) and redraws only those.
+%
+% Line breaking depends on Adjust:
+%
+%   /None    breakln0, only at newlines
+%   /Wrap    breakln1, as many characters as fit
+%   /Left    breakln3, whole words, with tabs
+%   /Center /Right  breakln2, whole words, tabs ignored
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   Value            the text
+%   lnmap            saved: the line map (see above)
+%   EditTopLn        the top visible line
+%   EditLines        saved: lines that fit
+%   selStart selEnd  the selection (equal for a caret)
+%   FocusNr          100: text takes the focus
+%   Changed?         changed since SetValue
+%   Scroll?          saved: has a scroll bar
+%   Cursor?          saved: the selection is shown (HideCursor clears it)
+%   Editable?        saved: the user can edit it
+%   EditTrans?       saved: transparent
+%   EditBox?         saved: a box round it
+%   EditAutoIndent?  saved: Return indents like the line before
+%   Adjust           saved: /None, /Wrap, /Left, /Center, /Right
+%   tabWidth         saved: the width of a tab stop, in points
+%   ScrollColor ScrollFill SelectionColor  saved: colours
+%   WordSp           the word separator table
+%   selBegin         the fixed end of the selection while dragging
+%
+% A new text is 120 by 80 at 30 40, visible.
+%
+% MESSAGES
+%
+%   text       tabwidth txtlength txtoffset txtshow txtwidth txttrim
+%              strxoff txtxoff
+%   position   x2off xy2off off2x
+%   drawing    initdraw drawlnsel drawsel DrawCursor drawln redrawln
+%              redrawlnpart Draw reDraw ShowCursor HideCursor
+%   breaking   txtbrk txtbrksp breakstr breakln0..3 breakln
+%   format     EditBotLn txtHeight txtWidth lnmap formatinvalidate
+%              formatok formatinvalid txtformat txtreformat
+%   scrolling  SetTopLine FocusOffset FocusCursor
+%   selection  selectedText Selection SelectedLine spaceBegin spaceEnd
+%              wordBegin wordEnd lineBegin lineEnd lineNext selText
+%              SelectText SelectLine SelectAll selectUp SelectUp
+%              selectDown SelectDown SelectRight SelectLeft
+%   mouse      ExecWordAction SelectTrack OnMouse
+%   editing    Clear InsertOptimized Insert Copy Cut Paste
+%              ClipboardTextData EditAutoIndentStr EditAutoIndent
+%   keyboard   OnAsciiUp OnAscii FocusRank AcceptFocus RejectAscii
+%   settings   OnSize DefaultTabWidth SetValue SetScroll SetAdjust
+%              FontChange SetTabWidth SetEditable SetTransparent SetBoxed
+%              SetAutoIndent
+%
+% THE EDITOR AND PROPERTY SHEETS
+%
+% TextProps (left out of the runtime) sets Adjust, Scroll?, Editable?,
+% EditTrans?, EditBox?, EditAutoIndent? and the tab width through the
+% Set... messages. ScriptProps edits a script in a Text object and hands
+% the result to SetScript; the Help stack shows help text in one.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,47 +123,77 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass nulldict classbegin
+pop
+
+% Text is a subclass of CardObject.
+/CardObject FindBaseClass nulldict classbegin
+
     /ClassDocumentation (This is the text editor class.) def
+
+    % ------------------------------------------------------------------
+    % Variables.
+
     /Value ("The text, a string seperated by newlines.") documentq /Value //nullstring def
     /lnmap ("An array of offsets into the text
 defining the lines of the screen.") documentq /lnmap //nullarray def
-    /lnmap persist /EditTopLn ("The top line on the screen.") documentq /EditTopLn 0 def
+    /lnmap persist
+    /EditTopLn ("The top line on the screen.") documentq /EditTopLn 0 def
     /EditLines ("The number of lines in the text.") documentq /EditLines 1 def
-    /EditLines persist /selStart 0 def
+    /EditLines persist
+    /selStart 0 def
     /selEnd 0 def
     /FocusNr 100 def
     /Changed? ("True if the text has been changed
 since the last SetValue.") documentq /Changed? false def
     /Scroll? ("True if the text is scrollable.") documentq /Scroll? true def
-    /Scroll? persist /Cursor? true def
-    /Cursor? persist /Editable? ("True if the text is editable.") documentq /Editable? true def
-    /Editable? persist /EditTrans? ("True if the text is transparent.") documentq /EditTrans? false
+    /Scroll? persist
+    /Cursor? true def
+    /Cursor? persist
+    /Editable? ("True if the text is editable.") documentq /Editable? true def
+    /Editable? persist
+    /EditTrans? ("True if the text is transparent.") documentq /EditTrans? false
         def
-    /EditTrans? persist /EditBox? ("True if the text has a bounding box.") documentq /EditBox? true
+    /EditTrans? persist
+    /EditBox? ("True if the text has a bounding box.") documentq /EditBox? true
         def
-    /EditBox? persist /EditAutoIndent? ("True if auto indentation is active.") documentq
+    /EditBox? persist
+    /EditAutoIndent? ("True if auto indentation is active.") documentq
         /EditAutoIndent? true def
-    /EditAutoIndent? persist /Visible? true def
+    /EditAutoIndent? persist
+    /Visible? true def
     /Adjust ("The way the text is formatted
 \(/None, /Wrap, /Left, /Center, /Right\).") documentq /Adjust /Left def
-    /Adjust persist /tabWidth ("The width of a tab.") documentq /tabWidth 40 def
-    /tabWidth persist /ScrollColor ("The stroke color of the scroll buttons.") documentq
+    /Adjust persist
+    /tabWidth ("The width of a tab.") documentq /tabWidth 40 def
+    /tabWidth persist
+    /ScrollColor ("The stroke color of the scroll buttons.") documentq
         /ScrollColor 0.6 0.6 0.6 rgbcolor def
-    /ScrollColor persist /ScrollFill ("The fill color of the scroll buttons.") documentq /ScrollFill
+    /ScrollColor persist
+    /ScrollFill ("The fill color of the scroll buttons.") documentq /ScrollFill
         1 1 1 rgbcolor def
-    /ScrollFill persist /SelectionColor ("The color of the selected text.") documentq
+    /ScrollFill persist
+    /SelectionColor ("The color of the selected text.") documentq
         /SelectionColor 0 0 0 rgbcolor def
-    /SelectionColor persist /txtWidth Width 8 sub cvi def
+    /SelectionColor persist
+
+    % Placeholders (computed from the inherited size); redefined
+    % below as procedures and promoted as numbers by txtformat.
+    /txtWidth Width 8 sub cvi def
     /txtHeight Height 8 sub cvi def
+
     /Width 120 def
     /Height 80 def
     /Matrix [ 1 0 0 1 30 40 ] def
+
+    % The word separators: space, tab, newline, brackets,
+    % punctuation, quotes and the control characters 1 to 7.
     /WordSp ("A string containing the characters that
 seperate words.") documentq /WordSp 256 string def
     (/ 	
 \(\){}[]:;.,!?\\"'\001\002\003\004\005\006\007)
     { WordSp exch 1 put } forall
+
+    % switch (Adjust) for the help: how the text is laid out.     % str -- str
     /ClassHelpText$s1 4 dict dup begin
         /Wrap { (
 The text wraps at character boundaries.) append } def
@@ -71,6 +205,9 @@ The text is right adjusted.) append } def
 The text is left adjusted.) append } def
     end
     def
+
+    % The help: static or editable, scrollable, the layout, and   % -- string
+    % how many lines fit. Each branch leaves sprintf's arguments.
     /ClassHelpText {
         Editable? not { (This is static text.) } {
             (This is editable text. Use the cursor keys to move around. The left mouse button can be used to select text.)
@@ -86,19 +223,33 @@ There are % lines of text.)
         } ifelse
         sprintf append
     } def
+
+    % ------------------------------------------------------------------
+    % The scroll bar (vscroll.ps): its value is the top line, its range
+    % the lines that don't fit, a page EditLines-3.
+
     VScrollBar { def } forall
     /VScrollX { Width 19 sub } def
     /VScrollH { Height } def
     /VScrollValue { EditTopLn } def
     /VScrollMax { lnmap length 1 sub EditLines sub 0 max } def
     /VScrollPageSize { EditLines 3 sub 1 max } def
-    /VScrollJump { EditTopLn add SetTopLine } def
+    /VScrollJump { EditTopLn add SetTopLine } def            % delta --
     /ScrollStroke { Color } def
+
+    % ------------------------------------------------------------------
+    % Text processing.
+
+    % The width of a tab at x: to the next multiple of tabWidth. % pos -- width
     /tabwidth { 1 tabWidth max div dup floor sub neg 1 add 1 tabWidth max mul } def
+
+    % The number of lines in a string.                           % text -- n
     /txtlength {
         0 exch { (
 ) search not { length 0 ne { 1 add } if exit } if pop pop exch 1 add exch } loop
     } def
+
+    % The offset where line ln of a string starts.               % text ln -- offset
     /txtoffset {
         0 exch {
             exch (
@@ -107,6 +258,9 @@ There are % lines of text.)
         } repeat
         exch pop
     } def
+
+    % Show a string at the current point, tabs moving to the    % str --
+    % next stop.
     /txtshow {
         matrix currentmatrix exch currentpoint translate
         {
@@ -116,12 +270,16 @@ There are % lines of text.)
         } loop
         setmatrix
     } def
+
+    % The width of a string with tabs, starting at pos.         % str pos -- width
     /txtwidth {
         {
             exch (	) search not { stringwidth pop add exit } if
             exch pop stringwidth pop 3 -1 roll add dup tabwidth add
         } loop
     } def
+
+    % The string without trailing spaces.                       % str -- str
     /txttrim {
         {
             dup length dup 0 le { pop exit } if
@@ -129,6 +287,8 @@ There are % lines of text.)
             0 exch getinterval
         } loop
     } def
+
+    % The character offset in str nearest x (no tabs).          % str x -- off
     /strxoff {
         0 3 -1 roll {
             ( ) dup 0 4 -1 roll put
@@ -137,6 +297,8 @@ There are % lines of text.)
         } forall
         exch pop
     } def
+
+    % The same with tabs.                                        % str x -- off
     /txtxoff {
         0 0 4 -1 roll {
             exch 1 index 9 eq { exch pop dup tabwidth } {
@@ -148,17 +310,31 @@ There are % lines of text.)
         } forall
         pop exch pop
     } def
+
+    % ------------------------------------------------------------------
+    % Positions: offsets and points.
+
+    % switch (Adjust): x relative to where line's text starts.   % x str -- x' str
     /x2off$s2 2 dict dup begin
         /Right { exch txtWidth neg 2 index txttrim stringwidth pop add add exch } def
         /Center { exch txtWidth neg 2 index txttrim stringwidth pop add 2 div add exch } def
     end
     def
+
+    % The offset nearest x on line n. Past the right edge, the   % n x -- off
+    % line's end; well left of a line that follows a newline, the
+    % newline (the end of the line before).
     /x2off {
         4 sub dup txtWidth gt { pop Value length lnmap 3 -1 roll 1 add get min } {
-            Value lnmap 3 index get lnmap 4 index 1 add get lnmap 5 index get sub exch 2 index length min dup 3 index length exch sub 3 -1 roll min getinterval dup length 0 ne {
+
+            % s = lnstr(n) without a final newline.
+            Value lnmap 3 index get lnmap 4 index 1 add get lnmap 5 index get sub exch 2 index
+            length min dup 3 index length exch sub 3 -1 roll min getinterval dup length 0 ne {
                 dup dup length 1 sub get 10 eq { 0 1 2 index length exch sub 0 max getinterval } if
             } if
             //x2off$s2 Adjust 2 copy known { get exec } { pop pop } ifelse
+
+            % n = lnstart(n); before the line?
             Value length lnmap 5 -1 roll get min 3 1 roll 1 index -25 lt {
                 2 index 0 gt {
                     Value 3 index 1 sub get 10 eq { pop pop 1 sub false } { true } ifelse
@@ -176,11 +352,16 @@ There are % lines of text.)
             } if
         } ifelse
     } def
+
+    % The offset nearest a point: below the visible lines the   % x y -- off
+    % end of the last one, above them the top line's start.
     /xy2off {
         EditTopLn Height 3 -1 roll sub 4 sub FontSize 2 add div add cvi dup EditBotLn ge {
             pop pop Value length lnmap EditBotLn get min
         } { dup EditTopLn lt { pop pop lnmap EditTopLn get } { exch x2off } ifelse } ifelse
     } def
+
+    % switch (Adjust): x of the end of s0 in line s.             % pos s s0 -- x
     /off2x$s3 3 dict dup begin
         /$dEfAUlT { exch pop 0 txtwidth add } def
         /Right {
@@ -192,16 +373,28 @@ There are % lines of text.)
         } def
     end
     def
+
+    % The x of offset off on line n: the left margin before the % n off -- x
+    % line, the right edge after it.
     /off2x {
         4 1 index lnmap 4 index get lt { exch pop exch pop } {
             1 index lnmap 4 index 1 add get ge { exch pop exch pop txtWidth add } {
-                Value lnmap 4 index get lnmap 5 index 1 add get lnmap 6 index get sub exch 2 index length min dup 3 index length exch sub 3 -1 roll min getinterval dup 4 -1 roll lnmap 6 -1 roll get sub 1 index length min 0 exch getinterval //off2x$s3 Adjust 2 copy known not {
+                Value lnmap 4 index get lnmap 5 index 1 add get lnmap 6 index get sub exch 2 index
+                length min dup 3 index length exch sub 3 -1 roll min getinterval            % s
+                dup 4 -1 roll lnmap 6 -1 roll get sub 1 index length min 0 exch getinterval  % s0
+                //off2x$s3 Adjust 2 copy known not {
                     pop /$dEfAUlT
                 } if
                 get exec
             } ifelse
         } ifelse
     } def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % Format if needed; clip to the lines' area (at most the      % --
+    % visible lines); set the font and colour.
     /initdraw {
         formatok not { txtformat } if
         newpath
@@ -210,6 +403,9 @@ There are % lines of text.)
         newpath
         SetFont Color SetColor
     } def
+
+    % Invert the part of f..t on line n (xor): a caret line if   % n f t --
+    % f = t, else a band. Then back to Color and the copy rasterop.
     /drawlnsel {
         1 index lnmap 4 index 1 add get lt {
             dup lnmap 4 index get ge {
@@ -228,14 +424,23 @@ There are % lines of text.)
             } { pop pop pop } ifelse
         } { pop pop pop } ifelse
     } def
+
+    % Invert f..t on every visible line.                         % f t --
     /drawsel { EditTopLn 1 EditBotLn 1 sub { 2 index 2 index drawlnsel } for pop pop } def
+
+    % Invert the selection, if it is shown.                      % --
     /DrawCursor { Showing? { Cursor? { Focus? { selStart selEnd drawsel } if } if } if } def
+
+    % switch (Adjust): show line n's string at the current point. % str --
     /drawln$s4 3 dict dup begin
         /$dEfAUlT { txtshow } def
         /Right { txttrim txtWidth 1 index stringwidth pop sub 0 rmoveto show } def
         /Center { txttrim txtWidth 1 index stringwidth pop sub 2 div 0 rmoveto show } def
     end
     def
+
+    % Draw the text of line n at its baseline, and its part of   % n --
+    % the selection if shown.
     /drawln {
         dup 0 lt { pop } {
             dup lnmap length 1 sub ge { pop } {
@@ -251,6 +456,8 @@ There are % lines of text.)
             } ifelse
         } ifelse
     } def
+
+    % Clear line n's band and draw it, if visible.               % n --
     /redrawln {
         dup EditTopLn ge {
             dup EditTopLn EditLines add lt {
@@ -260,6 +467,8 @@ There are % lines of text.)
             } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % Redraw line n from offset f on (clipped from f's x).        % n f --
     /redrawlnpart {
         1 index EditTopLn ge {
             1 index EditTopLn EditLines add lt {
@@ -271,6 +480,9 @@ There are % lines of text.)
             } { pop pop } ifelse
         } { pop pop } ifelse
     } def
+
+    % Format and draw it all: the background (not for            % --
+    % transparent static text), the box, the scroll bar, the lines.
     /Draw {
         NeedsDraw? {
             txtformat gsave
@@ -286,6 +498,8 @@ There are % lines of text.)
             grestore
         } if
     } def
+
+    % Draw the inside again (not the box), and update the bar.   % --
     /reDraw {
         NeedsDraw? {
             gsave
@@ -300,8 +514,15 @@ There are % lines of text.)
             grestore
         } if
     } def
-    /ShowCursor { Cursor? not { /Cursor? true promote DrawCursor } if } def
-    /HideCursor { Cursor? { DrawCursor /Cursor? false promote } if } def
+
+    /ShowCursor { Cursor? not { /Cursor? true promote DrawCursor } if } def    % --
+    /HideCursor { Cursor? { DrawCursor /Cursor? false promote } if } def      % --
+
+    % ------------------------------------------------------------------
+    % Line breaking.
+
+    % txtbrk: the first word of a string, a word ending at a tab   % str -- word
+    % or newline; a tab or newline alone is a word.
     /TXTBRK dictbegin
         (
 )
@@ -320,6 +541,8 @@ There are % lines of text.)
             } ifelse
         } if
     } def
+
+    % txtbrksp: the same, a space also ending a word.             % str -- word
     /TXTBRK dictbegin
         (
 )
@@ -341,6 +564,9 @@ There are % lines of text.)
         } if
     } def
     currentdict /TXTBRK undef
+
+    % How many characters to chop off the end of str to make it   % str w -- n
+    % w points shorter: a binary search on the halves.
     /breakstr {
         1 index length dup 1 le { 3 -1 roll pop exch 0 le { pop 0 } if } {
             2 div cvi 2 index 1 index 4 index length 3 index sub getinterval dup stringwidth pop 3 index 1 index lt {
@@ -348,12 +574,20 @@ There are % lines of text.)
             } { exch length 5 -1 roll 0 5 -1 roll getinterval 4 -2 roll sub breakstr add } ifelse
         } ifelse
     } def
+
+    % /None: the line from off runs to just after the next        % off -- n
+    % newline, or (EOT - off) at the end.
     /breakln0 {
         Value 2 copy length min 1 index length 1 index sub getinterval (
 ) search {
             length 1 add 4 1 roll pop pop pop
         } { pop 65536 exch sub } ifelse
     } def
+
+    % switch (word) for breakln1: a newline ends the line; a tab
+    % moves to the next stop (ending the line past the edge); the
+    % end of the text gives EOT - off; a word past the edge is
+    % broken with breakstr.
     /breakln1$s5 4 dict dup begin
         /$dEfAUlT {
             3 index stringwidth pop add exch 3 index length add exch dup txtWidth gt {
@@ -372,6 +606,9 @@ There are % lines of text.)
         { pop exch pop exch pop exch pop 1 add exit } def
     end
     def
+
+    % /Wrap: as many characters as fit.                           % off -- n
+    % The loop keeps: off s n pos (s the rest of the text).
     /breakln1 {
         Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
             //breakln1$s5 3 index txtbrk dup 6 1 roll 2 copy known not { pop /$dEfAUlT } if
@@ -379,6 +616,9 @@ There are % lines of text.)
             4 -1 roll length 3 index 1 index 6 -1 roll length 4 -1 roll sub getinterval 3 1 roll
         } loop
     } def
+
+    % switch (word) for breakln2: spaces count, tabs don't; a
+    % word (not the first) past the edge ends the line before it.
     /breakln2$s6 5 dict dup begin
         /$dEfAUlT {
             3 index stringwidth pop add 1 index 0 ne {
@@ -393,6 +633,8 @@ There are % lines of text.)
         { pop exch pop exch pop exch pop 1 add exit } def
     end
     def
+
+    % /Center and /Right: whole words, tabs ignored.               % off -- n
     /breakln2 {
         Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
             //breakln2$s6 3 index txtbrksp dup 6 1 roll 2 copy known not { pop /$dEfAUlT } if
@@ -401,6 +643,8 @@ There are % lines of text.)
                 roll sub getinterval 3 1 roll
         } loop
     } def
+
+    % switch (word) for breakln3: as breakln2, tabs to the next stop.
     /breakln3$s7 5 dict dup begin
         /$dEfAUlT {
             3 index stringwidth pop add 1 index 0 ne {
@@ -415,6 +659,8 @@ There are % lines of text.)
         { pop exch pop exch pop exch pop 1 add exit } def
     end
     def
+
+    % /Left: whole words, with tabs.                               % off -- n
     /breakln3 {
         Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
             //breakln3$s7 3 index txtbrksp dup 6 1 roll 2 copy known not { pop /$dEfAUlT } if
@@ -423,6 +669,8 @@ There are % lines of text.)
                 roll sub getinterval 3 1 roll
         } loop
     } def
+
+    % switch (Adjust): the breaker to use.
     /breakln$s8 5 dict dup begin
         /$dEfAUlT { breakln0 } def
         /Right { breakln2 } def
@@ -431,24 +679,43 @@ There are % lines of text.)
         /Wrap { breakln1 } def
     end
     def
+
+    % The length of the line starting at off (EOT - off past the  % off -- n
+    % end of the text).
     /breakln {
         dup Value length ge { neg 65536 add } {
             //breakln$s8 Adjust 2 copy known not { pop /$dEfAUlT } if
             get exec
         } ifelse
     } def
+
+    % ------------------------------------------------------------------
+    % Formatting. These four are procedures until txtformat promotes
+    % numbers (and the map) in their place.
+
     /EditBotLn { lnmap length 1 sub EditTopLn EditLines add min } def
     /txtHeight { Height 8 sub } def
     /txtWidth { Width 8 sub Scroll? { 19 sub } if } def
     /lnmap { txtformat lnmap } def
+
+    % Make lnmap a procedure that formats, then answers the map.  % --
+    % Possible bug (Claude): the documentation is given to the name
+    % formatinvalidated, not formatinvalidate (Text.pdb has the same
+    % DOCUMENT(formatinvalidated, ...)).
     /formatinvalidated ("--
 Invalidate the text formatting.") documentq /formatinvalidate {
         /lnmap [ /txtformat cvx /lnmap cvx ] cvx def
     } def
+
+    % Formatted if lnmap is an array, not a procedure.            % -- flag
     /formatok ("-- flag
 Check if the text is formatted.") documentq /formatok {
         /lnmap load xcheck not
     } def
+
+    % True if the caller should not draw: not showing, or not     % -- flag
+    % formatted, or not visible on the screen (then invalidated so
+    % the next draw formats).
     /formatinvalid {
         Showing? {
             /lnmap load xcheck { true } {
@@ -456,17 +723,33 @@ Check if the text is formatted.") documentq /formatok {
             } ifelse
         } { formatinvalidate true } ifelse
     } def
+
+    % Format it all: txtWidth, txtHeight and EditLines from the   % --
+    % size and font, then the line map, line by line with breakln,
+    % then EditTopLn held in range and EditBotLn.
     /txtformat ("--
 Format the text.") documentq /txtformat {
-        currentfont SetFont /txtWidth 0 Width Scroll? { 19 } { 0 } ifelse
-        sub 8 sub max cvi promote /txtHeight 0 Height 8 sub max cvi promote /EditLines 1 txtHeight FontSize 2 add div max cvi promote 0 /lnmap [ 0 ] promote {
+        currentfont SetFont
+        /txtWidth 0 Width Scroll? { 19 } { 0 } ifelse
+        sub 8 sub max cvi promote
+        /txtHeight 0 Height 8 sub max cvi promote
+        /EditLines 1 txtHeight FontSize 2 add div max cvi promote
+        0 /lnmap [ 0 ] promote {
             dup Value length gt { pop exit } if
             /lnmap lnmap [ 4 -1 roll dup breakln add dup 5 1 roll ] append promote
         } loop
         /EditTopLn 0 lnmap length EditLines sub 1 sub EditTopLn min max promote /EditBotLn lnmap
             length 1 sub EditTopLn EditLines add min promote setfont
     } def
+
+    % Reformat after an edit at off, redrawing the lines that     % off --
+    % change: find the line i holding off; rebreak the line before
+    % it (a deletion may let a word move up); rebreak from i on until
+    % a line break falls where it was before; if the text ended,
+    % shorten the map and clear the lines below; else extend the map.
     /txtreformat {
+
+        % i: the line holding off.
         0 {
             dup lnmap length 2 sub ge { exit } if
             1 index lnmap 2 index 1 add get le { exit } if
@@ -475,12 +758,17 @@ Format the text.") documentq /txtformat {
         1 index Value length lt {
             exch lnmap 2 index 1 add get eq { lnmap length 2 sub exch 1 add min } if
         } { exch pop } ifelse
+
+        % The line before: rebreak, and redraw it if its end moved.
         dup 0 gt {
             lnmap 1 index 1 sub get dup breakln add exch lnmap 1 index get 2 index ne {
                 lnmap 1 index 3 index put
                 dup 1 sub redrawln
             } if
-        } { lnmap 1 index get exch } ifelse
+        } { lnmap 1 index get exch } ifelse                        % off i
+
+        % Line i, then each next line while its break moved
+        % (keeping prev, the old break, on the stack).
         lnmap 1 index 1 add get lnmap 2 index 1 add 5 -1 roll dup breakln add dup 6 1 roll put
         1 index redrawln exch 1 add exch {
             2 index 65536 ge { pop true exit } if
@@ -489,46 +777,70 @@ Format the text.") documentq /txtformat {
             lnmap 1 index 1 add get lnmap 2 index 1 add 5 -1 roll dup breakln add dup 6 1 roll put
             1 index redrawln exch 1 add exch
         } loop
+
+        % Fix the end of the map.
         {
             1 index 65536 eq {
-                exch pop /lnmap lnmap 0 3 index 1 add getinterval promote /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote 1 EditTopLn EditLines add 1 sub {
+
+                % The text ends here: cut the map, clear the rest.
+                exch pop /lnmap lnmap 0 3 index 1 add getinterval promote
+                /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote
+                1 EditTopLn EditLines add 1 sub {
                     redrawln
                 } for
                 EditTopLn lnmap length 1 sub ge {
                     /EditTopLn lnmap length 1 sub /EditBotLn 1 index promote promote
                 } if
             } {
+
+                % More text: break the rest and draw it.
                 {
                     1 index Value length gt { exch pop exit } if
                     /lnmap lnmap [ 5 -1 roll dup breakln add dup 6 1 roll ] append promote
                 } loop
-                /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote 1 EditBotLn 1 sub {
+                /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote
+                1 EditBotLn 1 sub {
                     redrawln
                 } for
             } ifelse
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Scrolling.
+
+    % Scroll so line n (held in range) is at the top. Lines that  % n --
+    % stay visible are moved with copyarea and only the new ones
+    % drawn; each branch leaves `d -1 1 {proc}` for the one for.
     /SetTopLine ("n --
 Scroll the text to the new top line.") documentq /SetTopLine {
         0 lnmap length EditLines sub 1 sub 3 -1 roll min max dup EditTopLn eq { pop } {
             formatinvalid { /EditTopLn exch promote } {
                 gsave
                 initdraw dup EditTopLn gt {
+
+                    % Scroll down by d lines: move the rest up, draw d
+                    % lines at the bottom.
                     EditLines exch EditTopLn sub dup 3 1 roll gt {
                         4 Height EditTopLn EditLines add EditTopLn sub FontSize neg 2 sub mul add 4
                             sub txtWidth EditLines 4 index sub FontSize 2 add mul rectpath 0 1 index
                             FontSize 2 add mul copyarea
                     } if
-                    /EditTopLn EditTopLn 2 index add promote /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote -1 1 {
+                    /EditTopLn EditTopLn 2 index add promote
+                    /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote -1 1 {
                         EditTopLn EditLines add exch sub redrawln
                     }
                 } {
+
+                    % Scroll up by d lines: move the rest down, draw d
+                    % lines at the top.
                     EditLines EditTopLn 3 -1 roll sub dup 3 1 roll gt {
                         4 Height EditTopLn EditLines add 3 index sub EditTopLn sub FontSize neg 2
                             sub mul add 4 sub txtWidth EditLines 4 index sub FontSize 2 add mul
                             rectpath 0 1 index neg FontSize 2 add mul copyarea
                     } if
-                    /EditTopLn EditTopLn 2 index sub promote /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote -1 1 {
+                    /EditTopLn EditTopLn 2 index sub promote
+                    /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote -1 1 {
                         EditTopLn add 1 sub redrawln
                     }
                 } ifelse
@@ -538,6 +850,9 @@ Scroll the text to the new top line.") documentq /SetTopLine {
             } ifelse
         } ifelse
     } def
+
+    % If off is not on a visible line, scroll its line to a third  % off --
+    % of the way down.
     /FocusOffset ("off --
 Focus the text on a character.") documentq /FocusOffset {
         dup lnmap EditTopLn get lt { true } {
@@ -554,24 +869,36 @@ Focus the text on a character.") documentq /FocusOffset {
             EditLines 3 div cvi sub SetTopLine
         } { pop } ifelse
     } def
+
+    % Keep the caret in view.                                       % --
     /FocusCursor ("--
 Focus the text on the cursor.") documentq /FocusCursor {
         NeedsDraw? { gsave initdraw selStart FocusOffset grestore } if
     } def
+
+    % ------------------------------------------------------------------
+    % The selection.
+
+    % A copy of the text from f to t.                               % f t -- str
     /selectedText {
         Value 2 index 3 -1 roll 4 -1 roll sub exch 2 index length min dup 3 index length exch sub 3
             -1 roll min getinterval dup length string copy
     } def
+
     /Selection ("-- string
 The currently selected text.") documentq /Selection {
         selStart selEnd selectedText
     } def
+
+    % The first line of the selection, without its newline.        % -- string
     /SelectedLine ("-- string
 The currently selected line of text.") documentq /SelectedLine {
         Selection 0 1 index 1 txtoffset 1 sub max 2 copy exch length lt {
             2 copy get 10 eq { 1 index length min 0 exch getinterval } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % Back over separators from off; stops after a newline.        % off -- off
     /spaceBegin {
         {
             1 sub dup 0 ge { WordSp Value 2 index get get 0 ne } { false } ifelse
@@ -579,6 +906,8 @@ The currently selected line of text.") documentq /SelectedLine {
             Value 1 index get 10 eq { 1 add exit } if
         } loop
     } def
+
+    % On over separators from off, not past a newline.             % off -- off
     /spaceEnd {
         {
             dup Value length ge { exit } if
@@ -587,28 +916,44 @@ The currently selected line of text.") documentq /SelectedLine {
             1 add
         } loop
     } def
+
+    % Back to the start of the word before off.                    % off -- off
     /wordBegin {
         {
             1 sub dup 0 lt { 0 max exit } if
             WordSp Value 2 index get get 0 ne { 1 add exit } if
         } loop
     } def
+
+    % On to the end of the word at off.                             % off -- off
     /wordEnd {
         { dup Value length ge { exit } if WordSp Value 2 index get get 0 ne { exit } if 1 add } loop
     } def
+
+    % The start of the line holding off.                           % off -- off
     /lineBegin {
         { 1 sub dup 0 lt { 0 max exit } if Value 1 index get 10 eq { 1 add exit } if } loop
     } def
+
+    % The newline ending the line holding off (or the end).        % off -- off
     /lineEnd {
         { dup Value length ge { exit } if Value 1 index get 10 eq { exit } if 1 add } loop
     } def
+
+    % The start of the next line.                                   % off -- off
     /lineNext { lineEnd dup Value length lt { 1 add } if } def
+
+    % switch (level): widen f..t to words (2), lines (3), all (4).  % f t -- f t
     /selText$s9 3 dict dup begin
         4 { pop pop 0 Value length } def
         3 { exch lineBegin exch lineNext } def
         2 { exch wordBegin exch wordEnd } def
     end
     def
+
+    % Select f..t (either order, held to the text) widened by the  % f t level --
+    % click level, inverting only what changes. The two branches
+    % leave `bool {proc}` for the one if after them.
     /selText {
         2 index 2 index gt { 3 -1 roll exch } if
         0 Value length 5 -1 roll min max 3 1 roll 0 Value length 4 -1 roll min max exch //selText$s9 exch 2 copy known {
@@ -626,6 +971,9 @@ The currently selected line of text.") documentq /SelectedLine {
             /selStart 3 -1 roll promote /selEnd exch promote selStart selEnd eq { DrawCursor } if
         } if
     } def
+
+    % Select f..t from a program: drawn if the selection shows,     % from to --
+    % else just stored.
     /SelectText ("from to --
 Select a portion of the text.") documentq /SelectText {
         0 Value length 4 -1 roll min max exch 1 index Value length 3 -1 roll min max 1 index selStart eq {
@@ -640,12 +988,17 @@ Select a portion of the text.") documentq /SelectText {
             } ifelse
         } if
     } def
+
+    % Select text line n (counting newlines, not screen lines).     % n --
     /SelectLine ("n --
 Select a line of the text.") documentq /SelectLine {
         Value 1 index txtoffset Value 3 -1 roll 1 add txtoffset SelectText FocusCursor
     } def
+
     /SelectAll ("--
 Select all of the text.") documentq /SelectAll { 0 Value length SelectText } def
+
+    % Move the caret m screen lines up, keeping its x.               % m --
     /selectUp {
         gsave
         initdraw 0 {
@@ -658,6 +1011,8 @@ Select all of the text.") documentq /SelectAll { 0 Value length SelectText } def
     } def
     /SelectUp ("--
 Move the cursor up a line.") documentq /SelectUp { 1 selectUp } def
+
+    % Move the caret m screen lines down, keeping its x.             % m --
     /selectDown {
         gsave
         initdraw 0 {
@@ -678,6 +1033,12 @@ Move the cursor right.") documentq /SelectRight {
 Move the cursor left.") documentq /SelectLeft {
         selStart 1 sub selStart 1 sub SelectText FocusCursor
     } def
+
+    % ------------------------------------------------------------------
+    % The mouse.
+
+    % A double-clicked word: WordAction, or Shift-, Meta- or         % word --
+    % ControlWordAction with that modifier down.
     /ExecWordAction {
         LastEvent /Shift /modifierdown? ClassKeyboard send
         exch pop { [ exch ] /ShiftWordAction } {
@@ -689,7 +1050,12 @@ Move the cursor left.") documentq /SelectLeft {
         } ifelse
         Self Send
     } def
+
     /selBegin null def
+
+    % Called by track_time while dragging: on the timer, scroll if  % --
+    % the mouse is above or below; select from selBegin to the mouse
+    % at the click level (words, lines, all).
     /SelectTrack {
         EditTrans? not { true } { Editable? } ifelse
         {
@@ -705,6 +1071,13 @@ Move the cursor left.") documentq /SelectLeft {
         } if
         trackx tracky xy2off selBegin exch mouselevel selText
     } def
+
+    % A click: the scroll bar takes it if it is on the bar. In      % --
+    % editable text the first click takes the focus and puts the
+    % caret there; later ones start a selection, or with Shift extend
+    % it from its far end; then track; a double click sends the word.
+    % Static text sends the double-clicked word, and passes other
+    % clicks to its parent.
     /OnMouse {
         NeedsDraw? {
             gsave
@@ -712,6 +1085,8 @@ Move the cursor left.") documentq /SelectLeft {
             not {
                 Editable? {
                     Focus? not {
+
+                        % First click: take the focus, caret here.
                         /Focus? true promote gsave
                         initclip
                         //nullarray /AcceptAscii MyStack Send
@@ -719,6 +1094,8 @@ Move the cursor left.") documentq /SelectLeft {
                         /selStart LastX LastY xy2off /selBegin 1 index promote /selEnd 1 index
                             promote promote DrawCursor
                     } {
+
+                        % Shift: anchor at the far end. Else at the click.
                         LastEvent /Shift /modifierdown? ClassKeyboard send
                         exch pop {
                             LastX LastY xy2off selEnd 1 index lt { pop /selBegin selStart } {
@@ -735,6 +1112,8 @@ Move the cursor left.") documentq /SelectLeft {
                         selStart selEnd lt { Selection ExecWordAction } if
                     } if
                 } {
+
+                    % Static: a double click on a word sends it.
                     mouselevel 2 eq {
                         LastX LastY xy2off wordBegin dup wordEnd 2 copy lt {
                             selectedText ExecWordAction
@@ -745,6 +1124,17 @@ Move the cursor left.") documentq /SelectLeft {
             grestore
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Editing.
+
+    % Delete the selection. Not drawable: just change Value. Else  % --
+    % move the tail of the text down (putinterval) and shorten it,
+    % collapse the line map entries inside the deleted range and shift
+    % the ones after it; then, when the edit stays within one line
+    % that starts a paragraph and ends at a newline (or the end), in
+    % left or unadjusted text, and the line still breaks at the same
+    % place, redraw just that line from selStart; otherwise reformat.
     /Clear ("--
 Clear the current selection.") documentq /Clear {
         Editable? {
@@ -755,20 +1145,33 @@ Clear the current selection.") documentq /Clear {
                         length exch sub 0 max getinterval promote /selEnd selStart promote
                 } {
                     gsave
-                    initdraw Value selStart Value selEnd 1 index length min 1 index length 1 index sub getinterval putinterval /Value Value selEnd selStart sub 0 exch 2 index length exch sub 0 max getinterval promote 0 {
+
+                    % Value = head(selStart) + tail(selEnd).
+                    initdraw Value selStart Value selEnd 1 index length min 1 index length 1 index sub
+                    getinterval putinterval /Value Value selEnd selStart sub 0 exch 2 index length exch
+                    sub 0 max getinterval promote
+
+                    % n: the first line ending after selStart.
+                    0 {
                         dup lnmap length 1 sub ge { exit } if
                         selStart lnmap 2 index 1 add get lt { exit } if
                         1 add
                     } loop
+
+                    % Lines starting inside the deletion start at selStart.
                     dup 1 add exch {
                         1 index lnmap length 1 sub ge { exit } if
                         selEnd lnmap 3 index get le { exit } if
                         lnmap 2 index selStart put
                         exch 1 add exch
                     } loop
+
+                    % The lines after shift down by the deleted length.
                     1 index 1 sub 3 -1 roll 1 lnmap length 2 sub {
                         3 1 roll lnmap 4 -1 roll 2 copy get selEnd neg selStart add add put
-                    } for
+                    } for                                              % n m
+
+                    % Redraw one line, or reformat.
                     /selEnd selStart promote 1 index eq {
                         lnmap 1 index get 0 eq { true } {
                             Value lnmap 2 index get 1 sub get 10 eq
@@ -796,6 +1199,13 @@ Clear the current selection.") documentq /Clear {
             } ifelse
         } if
     } def
+
+    % Typing one character at the end of a line, in left or         % str -- bool
+    % unadjusted text: insert it, shift the line map, and if the
+    % line still breaks at the same place just show the character
+    % (moving the caret); otherwise reformat. False if it does not
+    % apply (more than one character, a newline, centred or right
+    % text, or not at the end of a line).
     /InsertOptimized {
         dup length 1 gt { pop false } {
             Adjust /Center eq { pop false } {
@@ -806,14 +1216,25 @@ Clear the current selection.") documentq /Clear {
                             Value selStart get 10 ne { pop false false } { true } ifelse
                         } { true } ifelse
                         {
-                            Value length 1 add string dup 0 Value selStart 1 index length min 0 exch getinterval putinterval dup selStart 3 index putinterval dup selStart 1 add Value selStart 1 index length min 1 index length 1 index sub getinterval putinterval /Value exch promote 0 {
+                            % Value = head(selStart) + str + tail(selStart).
+                            Value length 1 add string dup 0 Value selStart 1 index length min 0 exch getinterval putinterval
+                            dup selStart 3 index putinterval
+                            dup selStart 1 add Value selStart 1 index length min 1 index length 1 index sub getinterval putinterval
+                            /Value exch promote
+
+                            % n: the line; later line starts move up by one.
+                            0 {
                                 dup lnmap length 1 sub ge { exit } if
                                 selStart lnmap 2 index 1 add get lt { exit } if
                                 1 add
                             } loop
                             selStart lnmap 2 index dup 5 1 roll get ge { 1 add } if
                             1 lnmap length 2 sub { lnmap exch 2 copy get 1 add put } for
-                            /selEnd selStart 1 add /selStart 1 index promote promote lnmap 1 index get dup breakln add lnmap 2 index 1 add get eq {
+
+                            % The caret moves on; show the character if
+                            % the line breaks where it did.
+                            /selEnd selStart 1 add /selStart 1 index promote promote
+                            lnmap 1 index get dup breakln add lnmap 2 index 1 add get eq {
                                 dup EditTopLn ge {
                                     dup EditBotLn lt {
                                         dup selStart 1 sub selStart 1 sub drawlnsel dup selStart 1
@@ -832,6 +1253,10 @@ Clear the current selection.") documentq /Clear {
             } ifelse
         } ifelse
     } def
+
+    % Insert a string in place of the selection. Not drawable: just % str --
+    % change Value. Else try InsertOptimized; failing that insert,
+    % shift the line starts after selStart and reformat from there.
     /Insert ("str --
 Insert a string in the text.") documentq /Insert {
         selStart selEnd lt { Clear } if
@@ -845,12 +1270,22 @@ Insert a string in the text.") documentq /Insert {
             } {
                 gsave
                 initdraw dup InsertOptimized not {
-                    Value length 1 index length add string dup 0 Value selStart 1 index length min 0 exch getinterval putinterval dup selStart 3 index putinterval dup selStart 3 index length add Value selStart 1 index length min 1 index length 1 index sub getinterval putinterval /Value exch promote 0 1 lnmap length 1 sub {
+
+                    % Value = head(selStart) + str + tail(selStart).
+                    Value length 1 index length add string dup 0 Value selStart 1 index length min 0 exch getinterval putinterval
+                    dup selStart 3 index putinterval
+                    dup selStart 3 index length add Value selStart 1 index length min 1 index length 1 index sub getinterval putinterval
+                    /Value exch promote
+
+                    % Shift the line starts after selStart (to EOT).
+                    0 1 lnmap length 1 sub {
                         lnmap 1 index get 65536 eq { pop exit } if
                         selStart lnmap 2 index get lt {
                             lnmap exch 2 copy get 3 index length add put
                         } { pop } ifelse
                     } for
+
+                    % The caret after the string; reformat from its start.
                     /selEnd selStart 2 index length add /selStart 1 index promote promote selStart
                         exch length sub txtreformat
                 } { pop } ifelse
@@ -860,8 +1295,12 @@ Insert a string in the text.") documentq /Insert {
             } ifelse
         } ifelse
     } def
-    /Copy { [ Selection Str2Text ] /PutText /Clipboard Send } def
-    /Cut { Editable? { Copy Clear } if } def
+
+    /Copy { [ Selection Str2Text ] /PutText /Clipboard Send } def      % --
+    /Cut { Editable? { Copy Clear } if } def                          % --
+
+    % Ask the clipboard for text (it answers ClipboardTextData);    % --
+    % static text passes Paste to the card.
     /Paste ("--
 Paste text from the clipboard into the text.") documentq /Paste {
         Editable? { [ /Text ] /Get /Clipboard } {
@@ -869,13 +1308,18 @@ Paste text from the clipboard into the text.") documentq /Paste {
         } ifelse
         Send
     } def
-    /ClipboardTextData { Text2Str Insert } def
+    /ClipboardTextData { Text2Str Insert } def                         % text --
+
+    % The indent to insert: if the caret is just after a newline   % -- str
+    % in left or unadjusted text, the leading spaces and tabs of the
+    % line before; else "".
     /EditAutoIndentStr {
         selStart selEnd ne { //nullstring } {
             selStart 0 eq { //nullstring } {
                 Adjust /Center eq { //nullstring } {
                     Adjust /Right eq { //nullstring } {
                         Value selStart 1 sub get 10 ne { //nullstring } {
+                            % The start of the line before, then past its blanks.
                             Value Value selStart 1 index length min 0 exch getinterval txtlength 1 sub txtoffset dup {
                                 Value 1 index get 32 eq { true } { Value 1 index get 9 eq } ifelse
                                 not { exit } if
@@ -889,18 +1333,39 @@ Paste text from the clipboard into the text.") documentq /Paste {
             } ifelse
         } ifelse
     } def
+
     /EditAutoIndent ("--
 Indent the cursor according to
 the previous line.") documentq /EditAutoIndent {
         EditAutoIndentStr Insert
     } def
+
+    % ------------------------------------------------------------------
+    % The keyboard.
+
     /OnAsciiUp { pop } def
+
+    % The switch of OnAscii (Text.pdb). Each case gets the key and
+    % leaves a boolean that OnAscii drops.
+    %   ^A ^E  line start, end     ^S ^Z  text start, end
+    %   ^B ^F  left, right         ^P ^N  up, down a line
+    %   ^Q ^V  up, down a page     ^R ^G  back, on a word
+    %   ^D     delete right        ^H DEL delete left
+    %   ^W     delete word back    ^U ^K  delete to line start, end
+    %   ^C     delete the line     ^O     open a line
+    %   ^L     redraw              ^T     next object
+    %   Tab    a tab, or with auto indent at a line start, the
+    %          previous line's indent in place of this one's
+    %   Return, LF  a newline, then the indent
+    %   Escape Action [a copy of Value]
+    %   other  insert the character
     /OnAscii$s10 28 dict dup begin
         /$dEfAUlT { cvis Insert true } def
-        32 { pop ( ) Insert true } def
-        9 {
+        32 { pop ( ) Insert true } def                                     % space
+        9 {                                                                % Tab
             pop EditAutoIndent? {
                 EditAutoIndentStr dup length 0 ne {
+                    % Select this line's blanks, to be replaced.
                     selEnd {
                         dup Value length lt {
                             Value 1 index get 32 eq { true } { Value 1 index get 9 eq } ifelse
@@ -914,9 +1379,9 @@ the previous line.") documentq /EditAutoIndent {
             Insert true
         } def
         10 { pop (
-) Insert EditAutoIndent? { EditAutoIndent } if true } def
-        13 currentdict 10 get def
-        127 {
+) Insert EditAutoIndent? { EditAutoIndent } if true } def          % LF
+        13 currentdict 10 get def                                          % Return
+        127 {                                                              % DEL
             pop selStart selEnd eq {
                 selStart 0 le { false } {
                     /selEnd selStart promote /selStart selStart 1 sub promote true
@@ -924,35 +1389,35 @@ the previous line.") documentq /EditAutoIndent {
             } { true } ifelse
             { Clear true } { false } ifelse
         } def
-        8 currentdict 127 get def
-        27 { pop [ Value Value length string copy ] /Action Self Send true } def
-        26 { pop Value length dup SelectText FocusCursor true } def
-        23 {
+        8 currentdict 127 get def                                          % ^H
+        27 { pop [ Value Value length string copy ] /Action Self Send true } def   % Escape
+        26 { pop Value length dup SelectText FocusCursor true } def        % ^Z
+        23 {                                                               % ^W
             pop selStart selEnd eq { /selStart selStart spaceBegin wordBegin promote } if
             Clear true
         } def
-        22 { pop VScrollPageSize cvi selectDown true } def
-        20 { pop FocusForward true } def
-        19 { pop 0 0 SelectText FocusCursor true } def
-        18 { pop selStart spaceBegin wordBegin dup SelectText FocusCursor true } def
-        21 { pop selStart selEnd eq { /selStart selStart lineBegin promote } if Clear true } def
-        17 { pop VScrollPageSize cvi selectUp true } def
-        16 { pop SelectUp true } def
+        22 { pop VScrollPageSize cvi selectDown true } def                 % ^V
+        20 { pop FocusForward true } def                                   % ^T
+        19 { pop 0 0 SelectText FocusCursor true } def                     % ^S
+        18 { pop selStart spaceBegin wordBegin dup SelectText FocusCursor true } def   % ^R
+        21 { pop selStart selEnd eq { /selStart selStart lineBegin promote } if Clear true } def   % ^U
+        17 { pop VScrollPageSize cvi selectUp true } def                   % ^Q
+        16 { pop SelectUp true } def                                       % ^P
         15 { pop (
-) Insert SelectLeft true } def
-        14 { pop SelectDown true } def
-        12 { pop Draw true } def
-        11 { pop selStart selEnd eq { /selEnd selEnd lineEnd promote } if Clear true } def
-        7 { pop selStart spaceEnd wordEnd spaceEnd dup SelectText FocusCursor true } def
-        6 { pop SelectRight true } def
-        5 { pop selEnd lineEnd dup SelectText FocusCursor true } def
-        4 {
+) Insert SelectLeft true } def                                     % ^O
+        14 { pop SelectDown true } def                                     % ^N
+        12 { pop Draw true } def                                           % ^L
+        11 { pop selStart selEnd eq { /selEnd selEnd lineEnd promote } if Clear true } def   % ^K
+        7 { pop selStart spaceEnd wordEnd spaceEnd dup SelectText FocusCursor true } def    % ^G
+        6 { pop SelectRight true } def                                     % ^F
+        5 { pop selEnd lineEnd dup SelectText FocusCursor true } def       % ^E
+        4 {                                                                % ^D
             pop selStart selEnd eq {
                 selEnd Value length ge { false } { /selEnd selStart 1 add promote true } ifelse
             } { true } ifelse
             { Clear true } { false } ifelse
         } def
-        3 {
+        3 {                                                                % ^C
             pop selStart selEnd eq {
                 /selStart selStart lineBegin promote /selEnd selEnd lineNext promote selStart 0 ne {
                     selStart Value length eq { /selStart selStart 1 sub promote } if
@@ -960,16 +1425,25 @@ the previous line.") documentq /EditAutoIndent {
             } if
             Clear true
         } def
-        2 { pop SelectLeft true } def
-        1 { pop selStart lineBegin dup SelectText FocusCursor true } def
+        2 { pop SelectLeft true } def                                      % ^B
+        1 { pop selStart lineBegin dup SelectText FocusCursor true } def   % ^A
     end
     def
+
+    % A key: editable text runs its case; the pop drops the case's   % ch --
+    % boolean (or the key, in static text).
     /OnAscii {
         Editable? { //OnAscii$s10 1 index 2 copy known not { pop /$dEfAUlT } if get exec } if
         pop
     } def
+
+    % ------------------------------------------------------------------
+    % Size and focus.
+
     /OnSize { formatinvalidate } def
     /FocusRank { Editable? { FocusNr } { -1 } ifelse } def
+
+    % Take the focus: tell the stack, show the selection.           % --
     /AcceptFocus {
         Focus? not {
             /Focus? true promote gsave
@@ -979,6 +1453,8 @@ the previous line.") documentq /EditAutoIndent {
             NeedsDraw? { gsave initdraw DrawCursor grestore } if
         } if
     } def
+
+    % Lose the focus: hide the selection, tell the stack.           % --
     /RejectAscii {
         Focus? {
             gsave
@@ -987,11 +1463,18 @@ the previous line.") documentq /EditAutoIndent {
             grestore
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Settings.
+
+    % A tab is eight spaces wide in the object's font.              % -- width
     /DefaultTabWidth ("-- width
 Compute the width of a tab.") documentq /DefaultTabWidth {
         gsave
         SetFont (        ) stringwidth pop grestore
     } def
+
+    % switch (type): anything to a string.                          % any -- string
     /SetValue ("string --
 Set the value of the text.") documentq /SetValue$s11 4 dict dup begin
         /$dEfAUlT { pop //nullstring } def
@@ -1000,17 +1483,24 @@ Set the value of the text.") documentq /SetValue$s11 4 dict dup begin
         /nametype { 256 string cvs } def
     end
     def
+
+    % Set the text (a string, a name, or lines of text): a copy,    % string --
+    % scrolled to the top, caret at the start, formatted and drawn.
     /SetValue {
         /Changed? unpromote //SetValue$s11 1 index type 2 copy known not { pop /$dEfAUlT } if
         get exec
         dup Value eq { pop } {
             gsave
-            /Value exch dup length string copy promote /EditTopLn 0 promote /selEnd 0 /selStart 0 promote promote formatinvalidate Showing? {
+            /Value exch dup length string copy promote /EditTopLn 0 promote
+            /selEnd 0 /selStart 0 promote promote formatinvalidate Showing? {
                 txtformat EditTrans? { Damage } { reDraw } ifelse
             } if
             grestore
         } ifelse
     } def
+
+    % Turning scrolling off goes back to the top; turning it on    % bool --
+    % makes the text opaque.
     /SetScroll ("bool --
 Make the text scrollable or not.") documentq /SetScroll {
         Scroll? 1 index ne {
@@ -1018,6 +1508,7 @@ Make the text scrollable or not.") documentq /SetScroll {
             promote formatinvalidate Showing? { txtformat EditTrans? { Update } { Draw } ifelse } if
         } { pop } ifelse
     } def
+
     /SetAdjust ("name --
 Change the adjustment of the text,
 /None, /Wrap, /Left, /Center, /Right.") documentq /SetAdjust {
@@ -1027,6 +1518,8 @@ Change the adjustment of the text,
             } if
         } ifelse
     } def
+
+    % A new font: reformat, and the tab width follows the font.     % --
     /FontChange {
         formatinvalid not {
             formatinvalidate /tabWidth DefaultTabWidth cvi promote Showing? {
@@ -1034,6 +1527,7 @@ Change the adjustment of the text,
             } if
         } if
     } def
+
     /SetTabWidth ("float --
 Set the width of a tab.") documentq /SetTabWidth {
         tabWidth 1 index eq { pop } {
@@ -1042,6 +1536,9 @@ Set the width of a tab.") documentq /SetTabWidth {
             } if
         } ifelse
     } def
+
+    % Static drops the focus and hides the selection; editable     % bool --
+    % makes transparent text opaque.
     /SetEditable ("bool --
 Make the text editable or not.") documentq /SetEditable {
         Editable? ne {
@@ -1056,6 +1553,8 @@ Make the text editable or not.") documentq /SetEditable {
             } ifelse
         } if
     } def
+
+    % Transparent text is static and does not scroll.               % bool --
     /SetTransparent ("bool --
 Make the text transparent or not.") documentq /SetTransparent {
         EditTrans? ne {
@@ -1064,6 +1563,7 @@ Make the text transparent or not.") documentq /SetTransparent {
             /EditTrans? EditTrans? not promote Showing? { txtformat Damage } if
         } if
     } def
+
     /SetBoxed ("bool --
 Make the text boxed or not.") documentq /SetBoxed {
         EditBox? ne {
@@ -1072,6 +1572,7 @@ Make the text boxed or not.") documentq /SetBoxed {
             } if
         } if
     } def
+
     /SetAutoIndent ("bool --
 Make the text autoindented or not.") documentq /SetAutoIndent {
         /EditAutoIndent? exch promote

@@ -2,6 +2,39 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/hyperlook.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   init.ps runs this file once per NeWS server, the first time any client asks for HyperLook.
+%   It builds HyperLook and leaves the HyperLook dictionary on the operand stack for init.ps:
+%
+%   1. Picks the frame buffer (the first colour screen, else the default) into shareddict
+%      /hlframebuffer, and records the VM in use in shareddict /VMStatus.
+%
+%   2. Makes shareddict /HyperLook, a NeWS class (ClassObject subclass) that is at once the
+%      dictionary holding all of HyperLook's code and data and the root class of every HyperLook
+%      class, so every object, card and stack inherits all of it. Here it gets the documentation
+%      words: document, documentq and doc, which hang a description on each name in the class's
+%      Documentation dictionary (the DocBrowser stack reads them), and the instance variables
+%      every object has: MyStack, ObjectParent, Self.
+%
+%   3. Inside the HyperLook dictionary, finds the source files on HLLoadDirs (~/HyperLook first,
+%      so a user can override a source, then $HLHOME/src/HyperLook) and:
+%        - makes autoloads for code that is seldom needed (capture, the colour menu, EPS,
+%          saving stacks and drawings, the scroll bars): the file loads when the name is first used
+%        - loads the rest in order: globals, fixes, util, color, load15, track, tntcanvas,
+%          tntmenu, loaddraw, drawdef, class, client, stackio
+%
+%   4. Sets up the resource directories where stacks, classes and binaries are found
+%      (AddResourceDir, util.ps): src/HyperLook, bin, every directory under $HLHOME/stacks except
+%      mono, all as system resources; then the user's own, from the saved parameters (LoadParam)
+%      and from ~/stacks and its subdirectories.
+%
+%   5. Loads menu.ps (which needs the rest), and removes the loader's own names.
+%
+%   Documentation strings are kept unless shareddict /LoadDocumentation? is false.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,22 +52,43 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop shareddict /hlframebuffer framebuffer rootcanvases {
+pop     % the copyright notice is only a string; throw it away
+
+% The screen HyperLook uses: the first colour root canvas, else the default frame buffer.
+% (?put leaves a value already in shareddict alone.)
+shareddict /hlframebuffer framebuffer rootcanvases {
     dup /Color get { exch pop exit } if
     pop
 } forall
-?put shareddict /VMStatus vmstatus pop exch pop put
+?put
+
+% Remember how much VM was in use before HyperLook loaded.
+shareddict /VMStatus vmstatus pop exch pop put
+
+% ---- The HyperLook class: the root of every HyperLook class ----
+
 shareddict /HyperLook ClassObject [ ] classbegin
+
     /LoadDocumentation? shareddict /LoadDocumentation? { true } ?get def
     /Documentation growabledict def
+
+    % key str --
+    % Store a description of key in this class's (or instance's) Documentation dictionary.
     /document {
         LoadDocumentation? {
             currentdict /Documentation known not { /Documentation growabledict def } if
             Documentation 3 1 roll put
         } { pop pop } ifelse
     } def
+
+    % key "str" --   the same, for PdB's documentation strings, which keep their quotes
     /documentq { 1 1 index length 2 sub getinterval document } def
+
+    % str name val -- name val
+    % Document name and leave name and value for def: (text) /Name { ... } doc def
     /doc { 1 index 4 -1 roll document } def
+
+    % The documentation of the documentation words themselves.
     /Documentation (A dictionary containing class documentation.
 Each key is a name in the class. Its
 value is a string describing the name.) document /LoadDocumentation? (Flag that if false, causes documentation
@@ -62,20 +116,34 @@ environment. It is also a class, the root
 of all HyperLook classes. This means
 that all HyperLook instances can directly 
 inherit the HyperLook functionality.) /HyperLook currentdict doc def
+
+    % Every object has these.
     (The stack containing the current object.) /MyStack null doc def
     (The parent of the object.) /ObjectParent null doc def
     (The current object) /Self null doc def
+
     (--
 Returns a string, describing the type
 and name of the object.)
     /ObjectString (class\(HyperLook\)) doc def
+
     (A string briefly describing the class.) /ClassDocumentation (This is the HyperLook class, which contains
 all the functionality inherited by the other
 HyperLook objects.) doc def
+
 classend
-put
+put                                     % shareddict /HyperLook <the class>
+
+% ---- Load the sources, inside the HyperLook dictionary ----
+
 shareddict /HyperLook get begin
+
+    % Where the sources are: a user's ~/HyperLook first, then the installed ones.
     /HLLoadDirs [ (HOME) getenv (/HyperLook) append (HLHOME) getenv (/src/HyperLook) append ] def
+
+    % filename -- path file
+    % Open a source file on HLLoadDirs. If it isn't there, say so on the console, forget the
+    % half-loaded HyperLook, and raise undefinedfilename.
     /HLFindFile {
         //HLLoadDirs (r) filepathopen not {
             console (HyperLook: directory %/src/HyperLook
@@ -85,41 +153,91 @@ shareddict /HyperLook get begin
             beep beep false /undefinedfilename assert
         } if
     } def
+
+    % filename --          run a source file now
     /HLLoadFile { HLFindFile exch pop cvx exec } def
+
+    % name filename --     make name load the file the first time it is used
     /HLAutoLoadFile { HLFindFile closefile autoload } def
-    /Capture (capture.ps) HLAutoLoadFile /ColorMenu (colormenu.ps) HLAutoLoadFile /EPSReadFile
-        (eps.ps) HLAutoLoadFile /EPSDrawCode (eps.ps) HLAutoLoadFile /EPSDrawPage (eps.ps)
-        HLAutoLoadFile /EPSDraw (eps.ps) HLAutoLoadFile /HLSave (save15.ps) HLAutoLoadFile
-        /WriteDrawObj (savedraw.ps) HLAutoLoadFile /WriteDraw (savedraw.ps) HLAutoLoadFile
-        /WriteDrawing (savedraw.ps) HLAutoLoadFile /HScrollBar (hscroll.ps) HLAutoLoadFile
-        /VScrollBar (vscroll.ps) HLAutoLoadFile (globals.ps) HLLoadFile (fixes.ps) HLLoadFile
-        (util.ps) HLLoadFile (color.ps) HLLoadFile (load15.ps) HLLoadFile (track.ps) HLLoadFile
-        (tntcanvas.ps) HLLoadFile (tntmenu.ps) HLLoadFile (loaddraw.ps) HLLoadFile (drawdef.ps)
-        HLLoadFile (class.ps) HLLoadFile (client.ps) HLLoadFile (stackio.ps) HLLoadFile (Use this to see how much HyperLook has 
+
+    % Seldom used: loaded when first needed.
+    /Capture (capture.ps) HLAutoLoadFile
+    /ColorMenu (colormenu.ps) HLAutoLoadFile
+    /EPSReadFile (eps.ps) HLAutoLoadFile
+    /EPSDrawCode (eps.ps) HLAutoLoadFile
+    /EPSDrawPage (eps.ps) HLAutoLoadFile
+    /EPSDraw (eps.ps) HLAutoLoadFile
+    /HLSave (save15.ps) HLAutoLoadFile
+    /WriteDrawObj (savedraw.ps) HLAutoLoadFile
+    /WriteDraw (savedraw.ps) HLAutoLoadFile
+    /WriteDrawing (savedraw.ps) HLAutoLoadFile
+    /HScrollBar (hscroll.ps) HLAutoLoadFile
+    /VScrollBar (vscroll.ps) HLAutoLoadFile
+
+    % The system, in order.
+    (globals.ps) HLLoadFile
+    (fixes.ps) HLLoadFile
+    (util.ps) HLLoadFile
+    (color.ps) HLLoadFile
+    (load15.ps) HLLoadFile
+    (track.ps) HLLoadFile
+    (tntcanvas.ps) HLLoadFile
+    (tntmenu.ps) HLLoadFile
+    (loaddraw.ps) HLLoadFile
+    (drawdef.ps) HLLoadFile
+    (class.ps) HLLoadFile
+    (client.ps) HLLoadFile
+    (stackio.ps) HLLoadFile
+
+    (Use this to see how much HyperLook has 
 grown since startup.) /VMStatus shareddict /VMStatus get doc def
+
+    % Dictionaries scripts must not change (NeWS 3 adds the toolkit packages).
     /ProtectedDicts [ systemdict HyperLook V2? not {
         /NeWS 3 0 findpackage /TNTCore 3 0 findpackage /TNT 3 0 findpackage
     } if
     ] def
-    HLHome (/src/HyperLook) append AddResourceDir HLHome (/bin) append AddResourceDir [ HLHome (find %/stacks/* \\\( -type d -o -type l \\\)  ! -name mono -print) sprintf pipe pop {
+
+    % ---- Resource directories ----
+
+    % The system's: src/HyperLook, bin, and every directory (or link) under $HLHOME/stacks except
+    % the mono ones (AddResourceDir adds mono itself on a monochrome screen). AddResourceDir puts
+    % each new one first, so the list from find is reversed to keep its order.
+    HLHome (/src/HyperLook) append AddResourceDir
+    HLHome (/bin) append AddResourceDir
+    [ HLHome (find %/stacks/* \\\( -type d -o -type l \\\)  ! -name mono -print) sprintf pipe pop {
         dup 100 string readline { exch } { pop pop exit } ifelse
     } loop
     ] arrayreverse { AddResourceDir } forall
+
+    % Everything so far is a system resource.
     /SystemResources UserResources SystemResources append store
     /UserResources nullarray store
+
+    % The user's saved parameters (util.ps LoadParam); then drop the documentation if asked.
     LoadParam LoadDocumentation? not { Documentation cleanoutdict } if
+
+    % The saved UserResources are only names: add them again properly, through AddResourceDir.
     UserResources /UserResources nullarray store
     arrayreverse { AddResourceDir } forall
+
+    % The user's ~/stacks and every directory under it.
     (~/stacks) NeWSFileReadable {
         [ (HOME) getenv (find %/stacks \\\( -type d -o -type l \\\) -print) sprintf pipe pop {
             dup 100 string readline { exch } { pop pop exit } ifelse
         } loop
         ] arrayreverse { AddResourceDir } forall
     } if
+
+    % Forget recent directories that are gone.
     /RecentDirs [ RecentDirs { dup DirExists not { pop } if } forall
     ] def
-    (menu.ps) HLLoadFile currentdict /HLLoadDirs undef
+
+    % The menus, last; then remove the loader.
+    (menu.ps) HLLoadFile
+    currentdict /HLLoadDirs undef
     currentdict /HLFindFile undef
     currentdict /HLLoadFile undef
     currentdict /HLAutoLoadFile undef
-    currentdict end
+
+    currentdict end                     % -- HyperLook, for init.ps

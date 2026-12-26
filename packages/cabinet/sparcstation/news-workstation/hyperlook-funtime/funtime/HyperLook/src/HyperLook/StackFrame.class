@@ -2,6 +2,72 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/StackFrame.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% StackFrame is the part of a stack that does not depend on its window: the
+% list of cards and the current card and background, the dictionary of
+% named objects, input dispatch (which object a click or a key goes to),
+% the keyboard focus, saving and reverting, going from card to card, naming
+% objects, copying and printing the stack as a drawing, and the eleven
+% messages to the stack editor. Stack (Stack.class) is its only subclass
+% and adds the canvas, the shape, moving, resizing and icons.
+%
+%   GraphObject -> BackGround -> StackFrame -> Stack
+%
+% A StackFrame is a BackGround: its own Objects are the stack's layer,
+% drawn behind the current background and card. Its ObjectParent is the
+% client (a file) connected to it, or null, so messages nobody on the
+% stack answers go to the client program.
+%
+% Drawing order, back to front:
+%
+%   DrawStackBackground, then the stack's Objects, CurrentBack's Objects,
+%   CurrentCard's Objects, then DrawSelect (the editor's selection)
+%
+% Input: Stack.class's InitStack maps the canvas's events to the StackOn...
+% methods here. Each finds its object with FindTargetObject (the topmost
+% visible object under the mouse, from the card, the background and the
+% stack, in that order) and sends it OnMouse, OnMouse2, OnAdjust, OnMenu,
+% OnHelp or OnProps. Keys go to the object holding the focus
+% (CurrentAscii), or to the current card.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   MyCanvas        the stack window's canvas
+%   CardList        saved: the cards in order; the first is the home card
+%   ObjectDict      every object of the stack by name (#StackEditor too)
+%   Creator Cdate   saved: who made the stack and when
+%   Mdate           when it was changed
+%   CurrentAscii    the object with the keyboard focus, or null
+%   Showing?        the stack is on the screen
+%   Updated?        changed since it was saved
+%   Untitled?       never saved under a name
+%   CurrentBack     the current background
+%   CurrentCard     the current card
+%   ObjectNr        counter for new names (#1, #2, ...)
+%   LoadFileName    the file it was loaded from
+%   TrashDelay      saved: minutes in the trash before it is zapped
+%
+% Every Instance name is put in persistentdict, so ReInit (after a script
+% change) keeps the stack's state.
+%
+% THE STACK EDITOR (EDITOR.md, sections 1 and 2)
+%
+% In 1.5 the editor is not part of the stack: it is the object named
+% #StackEditor in ObjectDict, a CardObject on the stack's layer. StackEditor
+% finds it; StartEditMode and StopEditMode send it EditModeOn and
+% EditModeOff; SelectObject, DeSelectObject, HideHilite, ShowHilite,
+% DrawSelect, WaitCursor and SelectCursor (from NormalCursor) are passed
+% to it. If there is none, StartEditMode says "No stack editor installed!".
+% The editor's Edit and Card menus use CopyCard, NewCard, DeleteCard,
+% PasteObj, NewObjName and NameObject here. Info opens StackFrameProps,
+% one of the property sheets the runtime left out.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/stack.ps, where the editing
+% state (EditMode?, EditGrid) and the edit-mode input lived in the stack.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,7 +85,14 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /BackGround FindBaseClass [ ] classbegin
+pop
+
+% StackFrame is a subclass of BackGround.
+/BackGround FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Slots.
+
     (The canvas of the stack window. This canvas
 is created as soon as the stack is loaded.)
     /MyCanvas null doc inst def
@@ -49,24 +122,47 @@ for characters typed in the stack.)
 automatically zapped from the thrash. The stack
 is never zapped if this is less than 0.)
     /TrashDelay 30 doc inst pers def
+
     /ClassHelpText (This is a stack in edit mode.) def
     /ClassDocumentation (This is the stack frame class.) def
+
+    % ReInit keeps every name in persistentdict: add all the
+    % instance variables, so a script change keeps the stack's state.
     persistentdict begin
         Instance { dup def } forall
     end
+
+    % ------------------------------------------------------------------
+    % Destroying.
+
+    % Hide, then destroy.                                       % --
     (--
 Hide the stack and destroy the canvas.)
     /destroyobj { Hide /destroy self send } doc def
+
+    % Destroy every named object, then the stack itself.        % --
     /destroy {
         ObjectDict null ne { ObjectDict { /destroy exch send pop } forall } if
         /destroy super send
     } def
+
+    % ------------------------------------------------------------------
+    % Function keys and the mouse. The StackOn... methods are the
+    % canvas's event handlers (Stack.class, InitStack); each finds the
+    % target object and sends it the matching On... message. The On...
+    % methods here are the stack's own answers when the message reaches
+    % it up the ObjectParent chain.
+
     (--
 Copy the current card to the clipboard.)
     /CopyCard { //NIL /CopyCard CurrentCard Send } doc def
+
     (--
 Called when the Help key is pressed.)
     /StackOnHelp { NIL /OnHelp FindTargetObject Send } doc def
+
+    % The stack's help, or its class help run in the target    % --
+    % object (so ClassHelpText is the target's).
     (--
 Handle the Help key pressed over this stack.)
     /OnHelp {
@@ -74,6 +170,7 @@ Handle the Help key pressed over this stack.)
             pop [ { [ ClassHelpText ] /Init /Help Send } ] /DoIt FindTargetObject Send
         } { [ exch ] /Init /Help Send } ifelse
     } doc def
+
     (--
 Called when the Props key is pressed.)
     /StackOnProps { NIL /OnProps FindTargetObject Send } doc def
@@ -89,12 +186,16 @@ Handle the mouse entering the stack.)
     (--
 Handle the mouse exiting the stack.)
     /OnMouseExit nullproc doc def
+
+    % Left button: OnMouse, or OnMouse2 on a double click.      % --
     (--
 Called when the left mouse button is clicked.)
     /StackOnLeft {
         mouselevel 2 ge { /OnMouse2 } { /OnMouse } ifelse
         NIL exch FindTargetObject Send
     } doc def
+
+    % Middle button: OnAdjust.                                   % --
     (--
 Called when the middle mouse button is clicked.)
     /StackOnMiddle { NIL /OnAdjust FindTargetObject Send } doc def
@@ -102,6 +203,9 @@ Called when the middle mouse button is clicked.)
 Handle the middle mouse button clicking on 
 the stack.)
     /OnAdjust { } doc def
+
+    % Right button: OnMenu; the stack's answer is the browse   % --
+    % menu (menu.ps), which has Edit Mode in it.
     (--
 Called when the right mouse button is clicked.)
     /StackOnRight { NIL /OnMenu FindTargetObject Send } doc def
@@ -109,26 +213,38 @@ Called when the right mouse button is clicked.)
 Handle the right mouse button clicking on 
 the stack.)
     /OnMenu { Self /Show BrowseMenu send } doc def
+
+    % Meta keys: OnMeta with the key code.                       % --
     (--
 Called when a meta key is typed.)
     /StackOnMeta { [ LastEvent /ClientData get ] /OnMeta FindTargetObject Send } doc def
+
+    % A meta key is a shortcut in the browse menu. If no item   % key --
+    % takes it, the function keys R7, R9, R15 and R13 go to the
+    % home, previous, next and last card; anything else beeps.
     (--
 Handle a meta key menu shortcut.)
     /OnMeta {
         Self 1 index /MetaKey BrowseMenu send
         not {
             {
-                /FunctionR7 { NIL /GoHomeCard Self Send } /FunctionR9 {
-                    NIL /GoPreviousCard Self Send
-                } /FunctionR15 { NIL /GoNextCard Self Send } /FunctionR13 {
-                    NIL /GoLastCard Self Send
-                } /Default { beep }
+                /FunctionR7 { NIL /GoHomeCard Self Send }
+                /FunctionR9 { NIL /GoPreviousCard Self Send }
+                /FunctionR15 { NIL /GoNextCard Self Send }
+                /FunctionR13 { NIL /GoLastCard Self Send }
+                /Default { beep }
             } case
         } { pop } ifelse
     } doc def
+
+    % Damage: redraw.                                            % --
     (--
 Called when the stack canvas is damaged.)
     /StackOnUpdate { Showing? { Draw } if } doc def
+
+    % ------------------------------------------------------------------
+    % Keys: to the focus object if it is showing, else the card.
+
     (--
 Called when a key is pressed.)
     /StackOnAscii {
@@ -147,11 +263,22 @@ Called when a key is released.)
         } { CurrentCard } ifelse
         Send
     } doc def
+
+    % ------------------------------------------------------------------
+    % Finding the object under the mouse.
+
+    % Is the last event inside the object's rectangle, in its  % obj -- bool
+    % own coordinates? The current matrix is kept and restored.
     /InObject? {
         begin
-            matrix currentmatrix Matrix SetMatrix LastX LastY 0 0 Width Height pointinrect? end
-            exch setmatrix
+            matrix currentmatrix Matrix SetMatrix LastX LastY 0 0 Width Height pointinrect?
+        end
+        exch setmatrix
     } def
+
+    % Every object under the last event, topmost first: the    % -- array
+    % card's objects front to back, then the background's, then the
+    % stack's. Each loop leaves the hits under the layer's array.
     /FindClickObjects {
         [ CurrentCard /Objects get dup length 1 sub -1 0 {
             1 index exch get dup InObject? not { pop } { exch } ifelse
@@ -164,6 +291,8 @@ Called when a key is released.)
         } for
         pop ]
     } def
+
+    % The first visible object under the event, else the card. % -- obj
     (-- obj
 Returns the topmost visible object under the 
 last event, or the stack, if iconic.)
@@ -171,21 +300,40 @@ last event, or the stack, if iconic.)
         FindClickObjects true exch { dup /Visible? get { exch not exit } { pop } ifelse } forall
         { CurrentCard } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Saving and reverting.
+
+    % Save under a file name. The stack's name is the base of  % filename -- boolean
+    % the file name without ".stack". Fails, with the reason in
+    % SaveError, if the directory does not exist, another stack has
+    % that name, a different file of that name exists, or the file
+    % can't be created. A new name renames the stack in StackDict.
+    % After saving, the object named StackName (if any) is told.
     (filename -- boolean
 Save the stack and give it a new name.
 Nothing happens if the name is invalid.)
     /SaveStackToFile {
+
+        % filename -> /name dir
         BaseName (.stack) search { 3 1 roll pop pop } if
         cvn exch dup DirExists {
+
+            % Another stack already has the new name?
             1 index ObjectName ne //StackDict 3 index known and {
                 /SaveError (Duplicate name) store
                 pop pop false
             } {
+
+                % dir/name.stack; refuse to overwrite a file that is
+                % not the one the stack came from.
                 1 index exch (%/%.stack) sprintf dup LoadFileName ne { dup FileExists } {
                     false
                 } ifelse
                 { /SaveError (File exists) store pop pop false } {
                     dup FileCreatable {
+
+                        % Rename the stack if the name is new.
                         1 index ObjectName ne {
                             //StackDict ObjectName undef
                             //StackDict 2 index Self put
@@ -193,6 +341,8 @@ Nothing happens if the name is invalid.)
                             /Untitled? false store
                             StackDictChanged
                         } { exch pop } ifelse
+
+                        % Write it (stackio.ps), then tell StackName.
                         WaitCursor /SaveError //nullstring store
                         Self exch SaveStackInFile NormalCursor ObjectDict /StackName known {
                             NIL /OnStack ObjectDict /StackName get Send
@@ -202,6 +352,8 @@ Nothing happens if the name is invalid.)
             } ifelse
         } { /SaveError (no such directory) store pop pop false } ifelse
     } doc def
+
+    % Save to the file a stack, name or file name stands for.  % stack|name|filename --
     (stack|name|filename --
 Save the stack, giving it an appropriate 
 new name. Nothing happens when the name 
@@ -209,6 +361,10 @@ is invalid.)
     /SaveStack {
         StackSaveFileName SaveStackToFile not { [ (Failed to save stack!) SaveError ] ShowError } if
     } doc def
+
+    % Save to the file it came from. Untitled stacks go to      % --
+    % SaveAs; a stack in the HyperLook home (system stacks) can't be
+    % saved there; otherwise save if the file can be created.
     (--
 Save the stack using its current name.)
     /Save {
@@ -227,10 +383,14 @@ Save the stack using its current name.)
             } ifelse
         } ifelse
     } doc def
+
+    % Ask for a name with the SaveStack dialog stack.           % --
     (--
 Ask the user for a new name for the stack
 and save it.)
     /SaveAs { NIL /Init /SaveStack Send } doc def
+
+    % Revert, asking first (Confirm stack) if there are changes. % --
     (--
 Revert the stack to the last version saved.)
     /Revert {
@@ -243,6 +403,11 @@ Revert the stack to the last version saved.)
             } { ReallyRevert } ifelse
         } ifelse
     } doc def
+
+    % Load the stack again from its file. Take this one out of  % --
+    % StackDict so FindStack loads a fresh copy; if that works, move
+    % the client over, show the new one, drop this one from the modal
+    % dictionary, hide it and destroy it. If not, put it back.
     (--
 Revert the stack without asking for confirmation.)
     /ReallyRevert {
@@ -256,9 +421,17 @@ Revert the stack without asking for confirmation.)
             [ (Failed to revert this stack!) ObjectName 100 string cvs ] ShowError
         } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % Stack.class draws the stack's shape here.                % --
     (--
 Draw the background of the stack.)
     /DrawStackBackground { } doc def
+
+    % Draw everything, back to front, clipped to the canvas,     % --
+    % then the editor's selection on top.
     (--
 Draw the stack and its contents.)
     /Draw {
@@ -270,7 +443,12 @@ Draw the stack and its contents.)
             DrawSelect initclip
         } if
     } doc def
+
+    % The editor draws its selection handles.                    % --
     /DrawSelect { StackEditor dup null eq { pop } { NIL exch /DrawSelect exch Send } ifelse } def
+
+    % OnOpen to each object of a list; in a nested array, only  % array --
+    % to the visible ones (the layers themselves always).
     /OnOpenAll {
         {
             dup type /arraytype eq {
@@ -278,6 +456,8 @@ Draw the stack and its contents.)
             } { /OnOpen exch send } ifelse
         } forall
     } def
+
+    % The same with OnClose.                                    % array --
     /OnCloseAll {
         {
             dup type /arraytype eq {
@@ -285,7 +465,16 @@ Draw the stack and its contents.)
             } { /OnClose exch send } ifelse
         } forall
     } def
+
+    % ------------------------------------------------------------------
+    % Showing, hiding, closing, connecting.
+
     /ShowNow nullproc def
+
+    % Show: leave edit mode, go home if there is no current     % --
+    % card, set the focus, open the stack, background and card and
+    % their visible objects, tell CardNr, mark them showing, and map
+    % the window (ShowNow, in Stack). If it is showing, bring it up.
     (--
 Show the stack, deiconifying it if iconified.)
     /Show {
@@ -300,8 +489,13 @@ Show the stack, deiconifying it if iconified.)
             ShowNow
         } ifelse
     } doc def
+
     /ReplaceModal { Self HideStack ShowModalStack } def
     /HideNow nullproc def
+
+    % Hide: let the modal stacks drop it, leave edit mode, mark % --
+    % it hidden, unmap (HideNow), close everything, and make the
+    % home card current again for next time.
     (--
 Hide the stack. Send /OnClose to all objects 
 that were showing.)
@@ -317,6 +511,8 @@ that were showing.)
             /CurrentBack CurrentCard /ObjectParent get def
         } if
     } doc def
+
+    % Close (to the trash), asking first if there are changes.   % --
     (--
 Hide the stack. If the stack has been 
 updated the user will be asked for 
@@ -326,6 +522,8 @@ confirmation.)
             [ ObjectName (Throw away changes to %?) sprintf { Self ZapStack } null ] /InitResponse /Confirm Send
         } { Self ZapStack } ifelse
     } doc def
+
+    % The client sending this becomes the stack's parent.       % --
     (--
 Connect a client to the stack. This should only
 be sent from a client to a stack.)
@@ -335,19 +533,33 @@ be sent from a client to a stack.)
             NIL /Connected Self Send
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Cards.
+
+    % Go to a card (an index, clamped; a name; or the card).    % card/cardname/cardnumber --
     (card/cardname/cardnumber --
 Go to the indicated card.)
     /GotoCard {
         gsave
         newpath
+
+        % Find the card.
         dup type /integertype eq { CardList dup length 1 sub 3 -1 roll min get } {
             dup type /dicttype ne { Self exch FindObject } if
         } ifelse
+
         dup null ne 1 index CurrentCard ne and {
+
+            % Deselect in the editor and drop the focus.
             null SelectObject CurrentAscii null ne { NIL /RejectAscii CurrentAscii Send } if
             5 dict begin
                 /NewCard exch def
                 /NewBack NewCard /ObjectParent get def
+
+                % Close the old card (and its background if it changes)
+                % and, if showing, repaint the stack's background where
+                % their objects were.
                 CurrentCard null ne {
                     CurrentCard /Showing? false put
                     [ [ CurrentCard dup /Objects get exch NewBack CurrentBack ne {
@@ -366,6 +578,8 @@ Go to the indicated card.)
                         Clip DrawStackBackground grestore
                     } if
                 } if
+
+                % Switch, and open the new card (and background).
                 /OldBack CurrentBack def
                 /CurrentCard NewCard store
                 [ [ CurrentBack NewBack ne {
@@ -374,6 +588,9 @@ Go to the indicated card.)
                 } if
                 CurrentCard dup /Objects get ] ] /OnOpenAll Self Send
                 ObjectDict /CardNr known { [ CurrentCard ] /OnCard ObjectDict /CardNr get Send } if
+
+                % Draw: the stack's objects, the background if it
+                % changed, then the card.
                 Showing? {
                     CurrentCard /Showing? true put
                     CurrentBack /Showing? true put
@@ -389,21 +606,29 @@ Go to the indicated card.)
         } { pop } ifelse
         grestore
     } doc def
+
     (--
 Go to the home \(first\) card of the stack.)
     /GoHomeCard { 0 GotoCard } doc def
     (--
 Go to the last card of the stack.)
     /GoLastCard { CardList length 1 sub GotoCard } doc def
+
+    % Next, wrapping round to the first.                       % --
     (--
 Go to the next card of the stack.)
     /GoNextCard { CurrentCard IndexCard 1 add CardList length mod GotoCard } doc def
+
+    % Previous, wrapping round to the last.                     % --
     (--
 Go to the previous card of this stack.)
     /GoPreviousCard {
         CurrentCard IndexCard 1 sub dup 0 lt { pop CardList length 1 sub } if
         GotoCard
     } doc def
+
+    % A new Card on the current background, named, with the     % --
+    % current card's script, inserted after the current card.
     (--
 Insert a new card just after the current card,
 and make it the current card.)
@@ -412,10 +637,16 @@ and make it the current card.)
         dup /MyStack Self put
         dup NewObjName dup /Script CurrentCard /Script //nullstring ?get put
         /ReInit 1 index send
+
+        % CardList = head ++ [card] ++ tail
         CardList 0 CurrentCard IndexCard 1 add getinterval exch [ exch ] append CardList CurrentCard
             IndexCard 1 add tailinterval append /CardList exch store
         GoNextCard
     } doc def
+
+    % Delete the current card (never the last one): build the  % --
+    % list without it, go to the next card (or the previous, at the
+    % end), destroy it, store the list and tell CardNr.
     (--
 Delete the current card. You can't delete
 all cards in a stack.)
@@ -429,10 +660,18 @@ all cards in a stack.)
             ObjectDict /CardNr known { [ CurrentCard ] /OnCard ObjectDict /CardNr get Send } if
         } { [ (You cannot delete all cards of a stack!) ] ShowError } ifelse
     } doc def
+
+    % Ask the clipboard for an HLObject; it answers with        % --
+    % ClipboardHLObjectData.
     (--
 Paste the clipboard contents into the
 stack if it is a card.)
     /PasteObj { [ /HLObject ] /Get /Clipboard Send } doc def
+
+    % A card from the clipboard: clone it onto the current       % HLObject --
+    % background, name it and its objects, ReInit them, fit them to
+    % the stack's size, insert it after the current card and go there.
+    % Anything else is ignored.
     (HLObject --
 Called by the clipboard to paste an HLObject.
 If it's a Card, paste it into the stack.)
@@ -456,32 +695,56 @@ If it's a Card, paste it into the stack.)
             GoNextCard
         } { pop } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % The stack editor component (EDITOR.md). Everything here goes to
+    % the object named #StackEditor; Send to null is ignored, so a
+    % stack without one just does nothing.
+
+    % The editor object, or null.                                % -- obj|null
     /StackEditor { ObjectDict /#StackEditor null ?get } def
+
+    % Edit Mode (browse menu, Meta-E): EditModeOn to the editor. % --
     /StartEditMode {
         StackEditor dup null eq {
             pop [ (No stack editor installed!) ] /Init /Message Send
         } { NIL exch /EditModeOn exch Send } ifelse
     } def
-    /StopEditMode { NIL /EditModeOff StackEditor Send } def
-    /SelectObject { [ exch ] /SelectObject StackEditor Send } def
-    /DeSelectObject { [ exch ] /DeSelectObject StackEditor Send } def
-    /HideHilite { NIL /HideHilite StackEditor Send } def
-    /ShowHilite { NIL /ShowHilite StackEditor Send } def
+
+    /StopEditMode { NIL /EditModeOff StackEditor Send } def    % --
+    /SelectObject { [ exch ] /SelectObject StackEditor Send } def    % obj|null --
+    /DeSelectObject { [ exch ] /DeSelectObject StackEditor Send } def    % obj --
+    /HideHilite { NIL /HideHilite StackEditor Send } def      % --
+    /ShowHilite { NIL /ShowHilite StackEditor Send } def      % --
+
+    % ------------------------------------------------------------------
+    % The keyboard focus. CurrentAscii is the object that has it;
+    % objects ask with AcceptAscii and give it up with RejectAscii.
+
+    % The Sender gives up the focus.                             % --
     (--
 Disable the current focus \(if any\).)
     /RejectAscii { CurrentAscii Sender eq { /CurrentAscii null store } if } doc def
+
+    % The Sender takes the focus from whoever has it.            % --
     (--
 Give the focus to the sender of this message.)
     /AcceptAscii {
         CurrentAscii null ne { CurrentAscii Sender ne { NIL /RejectAscii CurrentAscii Send } if } if
         /CurrentAscii Sender store
     } doc def
+
+    % The object after obj in focus order (or the first, if obj  % obj|null -- obj|null
+    % is null or last): every object with FocusRank >= 0 on the stack,
+    % background and card, sorted by rank.
     /FindNextFocus {
         Objects CurrentBack /Objects get append CurrentCard /Objects get append [ exch {
             /FocusRank 1 index send
             0 lt { pop } if
         } forall
         ] { /FocusRank 3 -1 roll send /FocusRank 3 -1 roll send gt } bubblesort 1 index null ne {
+
+            % Keep only the objects after obj in the sorted list.
             2 copy exch arrayindex {
                 2 copy exch length 1 sub ne {
                     1 add 1 index length 1 index sub getinterval
@@ -490,6 +753,8 @@ Give the focus to the sender of this message.)
         } if
         exch pop dup length 0 gt { 0 get } { pop null } ifelse
     } def
+
+    % Give the focus to the first object in focus order.         % --
     (--
 Initialize the focus to the first appropriate
 object.)
@@ -498,6 +763,8 @@ object.)
             CurrentAscii 1 index ne { [ ] /AcceptFocus 3 -1 roll Send } { pop } ifelse
         } { pop } ifelse
     } doc def
+
+    % Tab: give the focus to the next object in order.           % --
     (--
 Change the focus to the next object in order
 after the Sender of this message.)
@@ -506,16 +773,28 @@ after the Sender of this message.)
             CurrentAscii 1 index ne { [ ] /AcceptFocus 3 -1 roll Send } { pop } ifelse
         } { pop } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % Menu handlers (menu.ps): where a menu item's message goes.
+
     (args menuchoice --
 Menu handler that sends a message to the stack.)
     /OnStackMenu { MyStack Send } doc def
+
+    % To the focus object if it is showing, else the card.       % args menuchoice --
     /OnFocusMenu {
         SetCanvas initgraphics CurrentAscii null ne {
             /Showing? CurrentAscii send
             { CurrentAscii Send } { OnSelectMenu } ifelse
         } { OnSelectMenu } ifelse
     } def
+
+    % To the current card.                                       % args menuchoice --
     /OnSelectMenu { SetCanvas initgraphics CurrentCard Send } def
+
+    % ------------------------------------------------------------------
+    % Cursors. The editor sets its own first.
+
     (--
 Select the appropriate cursor.)
     /SelectCursor { /hand2 MyCanvas SetCursor } doc def
@@ -531,6 +810,13 @@ Set the cursor back to normal.)
         StackEditor dup null eq { pop } { NIL exch /SelectCursor exch Send } ifelse
         SelectCursor
     } doc def
+
+    % ------------------------------------------------------------------
+    % Object names. Every object is in ObjectDict under its name;
+    % names made up here are #1, #2, ... The client is told of every
+    % name with NameChange.
+
+    % Give obj the next unused #n name and register it.          % obj --
     (obj --
 Find a new name for an object.)
     /NewObjName {
@@ -539,6 +825,9 @@ Find a new name for an object.)
         dup /ObjectName ObjectNr (#%) sprintf cvn put
         [ 1 index ] /NameChange ClientSend ObjectDict exch dup /ObjectName get exch put
     } doc def
+
+    % Register obj under its own name; a missing or empty name,  % obj --
+    % or one another object has, gets a new #n name.
     (obj --
 Define an object under its name. If the name 
 is in use, then choose another name.)
@@ -553,6 +842,10 @@ is in use, then choose another name.)
             } { exch [ 1 index ] /NameChange ClientSend ObjectDict 3 1 roll put } ifelse
         } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % The stack as a drawing: copy, save, print.
+
     (--
 Create a drawing of the stack and put
 it on the clipboard, giving feedback.)
@@ -573,6 +866,8 @@ to a file.)
         } { GenDraw TheDrawing exch WriteDraw } ifelse
         NormalCursor
     } doc def
+
+    % Pipe the drawing to PrintCmd.                              % --
     (--
 Print the current card of the stack 
 on the default printer)
@@ -583,7 +878,18 @@ on the default printer)
         } stopped { [ (Printing Failed) PrinterCmd ] ShowError } if
         NormalCursor
     } doc def
+
+    % Stack.class puts the stack's shape here.                   % -- [drawings]
     /GenDrawBackground { } def
+
+    % A drawing group of everything visible on the stack (each   % --
+    % object's GenDraw), sized to their bounding box, in TheDrawing.
+    % The 10-entry dictionary gives NewGroup a zero size and
+    % default colours.
+    % Possible bug (Claude): `10 dict begin` has no matching `end`
+    % (the two ends close Drawing and the NewGroup dictionary), so
+    % the dictionary is left on the dictionary stack, unless the
+    % method call puts the dictionary stack back.
     /GenDraw {
         gsave
         10 dict begin
@@ -593,6 +899,9 @@ on the default printer)
             /FillColor 1 1 1 rgbcolor def
             /Color 0 0 0 rgbcolor def
             NewGroup begin
+
+                % The members: the background shape, then the stack's,
+                % the background's and the card's visible objects.
                 /Members [ GenDrawBackground Objects {
                     dup /Visible? get { NIL /GenDraw 3 -1 roll Send TheDrawing } { pop } ifelse
                 } forall
@@ -603,16 +912,24 @@ on the default printer)
                     dup /Visible? get { NIL /GenDraw 3 -1 roll Send TheDrawing } { pop } ifelse
                 } forall
                 ] def
+
+                % The group's size is the members' bounding box.
                 Drawing begin
                     newpath
                     Members { /Path ObjectSend } forall
-                    PathBBox points2rect end
-                    currentdict /h 3 -1 roll put
-                    currentdict /w 3 -1 roll put
-                    pop pop currentdict end
-                    grestore
-                    /TheDrawing exch store
+                    PathBBox points2rect
+                end
+                currentdict /h 3 -1 roll put
+                currentdict /w 3 -1 roll put
+                pop pop currentdict
+            end
+            grestore
+            /TheDrawing exch store
     } def
+
+    % ------------------------------------------------------------------
+    % Property sheet.
+
     (-- stack|null
 The property stack of the stack.)
     /PropStack null doc def
@@ -629,5 +946,7 @@ Show the script for this stack.)
 Show the information on this stack's
 current background.)
     /BackInfo { /BackInfo CurrentBack Send } doc def
+
+    % A PostScript error in the stack: show it if asked to.      % error --
     /Error { ReportErrors? { [ exch ] /Init /PostScriptError Send } { pop } ifelse } def
 classend

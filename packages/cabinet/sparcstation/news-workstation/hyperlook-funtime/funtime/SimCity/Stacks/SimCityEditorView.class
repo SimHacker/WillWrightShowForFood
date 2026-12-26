@@ -2,14 +2,85 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditorView.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a view of sim's /SimCityEditor model, the whole city drawn 16 pixels a tile
+% (120 by 100 tiles, 1920 by 1600 pixels), that you can pan, zoom, rotate and shake, and
+% the city editing tools. It does three jobs:
+%   - Viewing. PaintView images the model through ViewTransform (centre, Mag, Rot, pan).
+%     Whenever what the view covers changes, ClipChanged works out the tiles it shows,
+%     ViewClip, and sends the stack ClipToRects with every editor view's ViewClip, so sim
+%     only draws the tiles somebody can see; it also repaints the map views, whose yellow
+%     rectangles show ViewRect.
+%   - Panning. Dragging with a non-point button drags the city (MyDoDrag); with inertia a
+%     watcher process measures the speed, and the view keeps sliding (DynaPan, PanDX PanDY
+%     pixels a second, Skid sound when it is fast) and bounces off the city's edges (Boing).
+%   - Tools. The point button runs MouseTool: it sends the stack ToolMoveTo at the start,
+%     ToolDragTo for each new tile, ToolStop at the end, and StartBulldozer/StopBulldozer
+%     for the bulldozer; Control constrains the drag to one axis; near the view's edge it
+%     scrolls (AutoDX AutoDY). The tool's outline (ToolW ToolH tiles) follows the mouse.
+%
+% Superclass: SharedView (SharedView.class) -> CardObject. Its class dictionary adds
+% ViewClip and ViewRect (read by the map view and other editor views with ?get).
+%
+% Used by: SimCityEditorView EditorView in SimCityEditor.stack; FullView, ThirdView1,
+% ThirdView2 and ThirdView3 in SimCitySurveyor.stack.
+%
+% Methods:
+%   ConnectModel    --         find the model; centre the pan the first time; force a
+%                              new clip
+%   destroy         --         let go of /Sim, then destroy
+%   MapModel        -- entry|null   sim's /SimCityMap model, kept once found
+%   ChangeMagnification  factor --  Mag times factor, between 0.01 and 10
+%   SetMagnification, SetRotation   n --
+%   OnOpen, OnClose, OnSize   --  open (and connect), close, resize: new clip
+%   ViewTransform   --         model pixels to the view's
+%   TileTransform   --         tiles to the view's (y flipped: tile row 0 at the top)
+%   Draw            --         paint, or FillColor while there is no model
+%   UpdateModel     x y w h -- from the model: repaint (all of it)
+%   PaintView       --         pan on (DynaPan), image the model, black out what is off the
+%                              city, draw the tool outline at the mouse
+%   ClipChanged     --         recompute ViewRect and ViewClip; if the tiles changed, tell
+%                              the stack ClipToRects (for sim) and repaint the map views
+%   LastPanTime     -- time    the time of the last DynaPan step
+%   DynaPan         --         while DynaPanning?, pan by the speed times the time since
+%   BigPad, SmallPad  --       clip with 5 tiles or 1 tile to spare (5 while dragging)
+%   Boing, Skid     --         sounds 20 and 21 (SimCity.script's MakeSound)
+%   PanTo           x y --     pan there, bouncing off the city's edges
+%   RPanTo          dx dy --   pan by dx dy
+%   SetPanSpeed     dx dy --   start or stop sliding; a fast stop skids
+%   PanPush         dx dy --   add to the speed
+%   PanStop         --         stop sliding
+%   SetQuaking, SetQuakeScale  bool --, n --   the earthquake shake (SimCityEditor.script)
+%   OnMouse         --         point button: MouseTool; others: MouseDrag
+%   MouseDrag       --         drag the city without inertia
+%   DoDragInertia, DoDrag  --  drag with or without inertia (also sent by the map view)
+%   MyDoDrag        --         the drag itself
+%   SizeTool        xoff yoff w h --   the tool outline, in tiles, from the tile clicked
+%   ToolSize        -- xoff yoff w h
+%   MoveTool        x y --,  ToolLocation -- x y
+%   SetConstrained  bool --    constrain every drag to one axis (Control flips it)
+%   JustSetWandStateToo  tool -- tool   remember the tool and size its outline: 1 tile for
+%                              query, bulldozer, roads, wires, rails and parks; 3 for zones,
+%                              police, fire (and 16); 4 for stadium, power, seaport (and 15);
+%                              6 for the airport
+%   MouseTool       --         use the tool (see above)
+%
+% Messages to sim (sent to the stack, MyStack, which passes them to its client): ClipToRects,
+% ToolMoveTo, ToolDragTo, ToolStop, StartBulldozer, StopBulldozer (all in sim's strings).
+% Also MakeSound to the SimCity stack.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /SharedView FindBaseClass dictbegin
     /ViewClip [ -10 -10 0 0 ] readonly def
     /ViewRect [ -10 -10 0 0 ] readonly def
 dictend
 classbegin
+
     /MyView /SimCityEditor def
     /Model null def
+
+    % The view: clip padding (tiles), magnification, rotation, and the tiles last clipped to.
     /Pad 1 def
     /Mag 1 def
     /Rot 0 def
@@ -17,6 +88,8 @@ classbegin
     /CY0 0 def
     /CX1 120 def
     /CY1 100 def
+
+    % Sliding: the speed, how far ahead to clip in the direction of travel, the last pan.
     /PanDX 0 def
     /PanDY 0 def
     /PanAhead 5 def
@@ -26,8 +99,12 @@ classbegin
     /PanSpeedThreshold 3 def
     /SkidSpeed 500 def
     /MaxPanSpeed 1100 def
+
+    % The earthquake.
     /Quaking? false def
     /QuakeScale 16 def
+
+    % The tool: where its outline is, its offset and size in tiles, the wand state.
     /ToolX 0 def
     /ToolY 0 def
     /ToolW 0 def
@@ -38,66 +115,96 @@ classbegin
     /WandState 0 def
     /Constrained? false def
     /KeyConstrained? false def
+
+    % Scrolling while a tool is dragged near the edge.
     /AutoDX 0 def
     /AutoDY 0 def
     /AutoPad 16 def
     /AutoScrollSpeed [ 0 250000 ] def
+
+    % -- : find sim's model; the first time, look at the middle of the view; reset the
+    % clip so ClipChanged reports it.
     /ConnectModel {
         shareddict /SharedModels get MyView null ?get /Model exch promote /PanX promoted? not {
             /PanX Width 2 div def
             /PanY Height 2 div def
         } if
+
         /PanDX 0 def
         /PanDY 0 def
         /CX0 -1000 def
         /CY0 -1000 def
         /CX1 1000 def
         /CY1 1000 def
+
         SmallPad ClipChanged
     } def
+
     /destroy { /Sim unpromote /destroy super send } def
+
+    % -- entry|null : the map model; promoted once found.
     /MapModel {
         shareddict /SharedModels get /SimCityMap null ?get dup null ne {
             /MapModel 1 index promote
         } if
     } def
+
     /ChangeMagnification { Mag mul 0.01e0 max 10 min SetMagnification } def
     /SetMagnification { /Mag exch def } def
     /SetRotation { /Rot exch def } def
+
     /OnOpen { /OnOpen super send ConnectModel } def
     /OnClose { /OnClose super send ClipChanged } def
     /OnSize { ClipChanged } def
+
+    % -- : the view's centre is the point PanX PanY of the model, magnified and rotated.
     /ViewTransform {
         Width 2 div Height 2 div translate
         Mag dup scale
         Rot rotate
         PanX neg PanY neg translate
     } def
+
+    % -- : tiles, 16 pixels each, row 0 at the top.
     /TileTransform { ViewTransform 16 16 scale 0 100 translate 1 -1 scale } def
+
+    % -- : the city, or a blank.
     /Draw {
         newpath
         NeedsDraw? Opened and {
             Model null eq { 0 0 Width Height rectpath FillColor setcolor fill } { PaintView } ifelse
         } if
     } def
+
+    % x y w h -- : repaint all of it.
     /UpdateModel { pop pop pop pop Opened { PaintView } if } def
+
+    % -- : one frame.
     /PaintView {
         Model dup null eq { pop } {
             DynaPan gsave
             SetCanvas 0 0 Width Height rectpath clip
             newpath
+
+            % Shake by up to QuakeScale pixels each way in an earthquake.
             ViewTransform Quaking? {
                 2 { random 0.5e0 sub 2 mul QuakeScale mul } repeat
                 translate
             } if
+
             begin
-                canvas width height end
+                canvas width height end                    % canvas w h
                 scale
                 dup null eq { pop clippath FillColor setcolor fill } {
                     imagecanvas
+
+                    % Black out everything outside the city (the even-odd fill of the view
+                    % with the city's square, 0 0 to 1 1, less a pixel).
                     clippath
                     0 1 1 -1 1 1 idtransform xyadd rectpath 0 setgray
                     eofill
+
+                    % The tool's outline, in white, at the tile under the mouse.
                     ToolW 0 ne {
                         InitMatrix TileTransform currentcursorlocation cvi exch cvi exch 2 copy
                             /ToolY exch def
@@ -110,28 +217,42 @@ classbegin
                 pause grestore
         } ifelse
     } def
+
+    % -- : what the view shows has changed. ViewRect is the view's bounds in tiles (for the
+    % map); ViewClip is the tiles to draw, padded by Pad and, while sliding, PanAhead tiles
+    % further in the direction of travel. If they differ from CX0 CY0 CX1 CY1, sim is told
+    % the union of every editor view's ViewClip.
     /ClipChanged {
         gsave
         SetCanvas newpath
         0 0 Width Height rectpath TileTransform [ pathbbox points2rect ] /ViewRect exch def
         0 100 translate
         1 -1 scale
-        pathbbox newpath
+        pathbbox newpath                                   % x0 y0 x1 y1, in tiles
+
+        % Reach ahead in the direction of the slide.
         DynaPanning? {
             PanDX 0 ne {
                 PanDX 0 gt { 4 -1 roll PanAhead sub 4 1 roll } { exch PanAhead add exch } ifelse
             } if
             PanDY 0 ne { PanDY 0 gt { 3 -1 roll PanAhead sub 3 1 roll } { PanAhead add } ifelse } if
         } if
+
+        % Pad and round out to whole tiles; then compare with the last clip.
         exch Pad add ceiling exch Pad add ceiling 4 2 roll exch Pad sub floor exch Pad sub floor 4 2 roll false 1 index CY1 eq {
             2 index CX1 eq { pop 3 index 3 index CY0 eq exch CX0 eq and } if
-        } if
+        } if                                               % x0 y0 x1 y1 same?
+
         { pop pop pop pop } {
+            % New: remember it, and make ViewClip (x y w h, y counted down from row 100).
             4 copy /CY1 exch def
             /CX1 exch def
             /CY0 exch def
             /CX0 exch def
             points2rect 100 4 -1 roll sub 1 index sub 3 1 roll 4 array astore /ViewClip exch def
+
+            % Tell sim every view's clip, as a list of rectangles taken from the path of
+            % them all; then the map views redraw their rectangles.
             Model dup null eq { pop } {
                 newpath
                 /views get { /ViewClip get aload pop rectpath } forall
@@ -144,17 +265,26 @@ classbegin
         } ifelse
         grestore
     } def
+
+    % -- time : now, remembered as the last pan.
     /LastPanTime { currenttime /LastPanTime 1 index promote } def
+
+    % -- : slide: pan by the speed times the seconds since the last step.
     /DynaPan {
         DynaPanning? {
             currenttime dup LastPanTime timeval subtimeval exch /LastPanTime exch def
             aload pop 1e+06 div add dup PanDX mul exch PanDY mul RPanTo
         } if
     } def
+
     /BigPad { /Pad 5 def } def
     /SmallPad { /Pad 1 def } def
+
+    % Sounds: a bounce off the edge while sliding, and a skid.
     /Boing { PanDX 0 ne PanDY 0 ne or DynaPanning? and { [ 20 ] /MakeSound /SimCity Send } if } def
     /Skid { [ 21 ] /MakeSound /SimCity Send } def
+
+    % x y -- : pan to x y, kept on the city; hitting an edge reverses the slide that way.
     /PanTo {
         1 index 0 lt { /PanDX PanDX abs def exch pop 0 exch Boing } if
         dup 0 lt { /PanDY PanDY abs def pop 0 Boing } if
@@ -163,11 +293,16 @@ classbegin
             exch pop Model /width get exch Boing
         } if
         dup Model /height get gt { /PanDY PanDY abs neg def pop Model /height get Boing } if
+
         /PanY exch def
         /PanX exch def
         ClipChanged
     } def
+
+    % dx dy -- : pan by dx dy.
     /RPanTo { PanX PanY xyadd PanTo } def
+
+    % dx dy -- : slide at this speed; 0 0 stops (with a skid if it was going fast).
     /SetPanSpeed {
         2 copy 0 eq exch 0 eq and {
             PanDX dup mul PanDY dup mul add sqrt SkidSpeed ge { Skid } if
@@ -176,15 +311,24 @@ classbegin
         /PanDY exch def
         /PanDX exch def
     } def
+
     /PanPush { /PanDY exch PanDY add def /PanDX exch PanDX add def } def
     /PanStop { 0 0 SetPanSpeed } def
+
     /SetQuaking { /Quaking? exch def } def
     /SetQuakeScale { /QuakeScale exch def } def
+
+    % -- : the point button uses the tool; the others drag the city.
     /OnMouse { LastEvent /Name get PointButton eq { MouseTool } { MouseDrag } ifelse } def
     /MouseDrag { gsave SetCanvas ViewTransform DoDrag grestore } def
+
     /DoInertia? false def
     /DoDragInertia { /DoInertia? true def MyDoDrag } def
     /DoDrag { /DoInertia? false def MyDoDrag } def
+
+    % -- : drag the city with the mouse, in the current coordinates (the caller's: this
+    % view's ViewTransform, or the map's). With inertia, a process measures how far the pan
+    % moved each tenth of a second, and that is the slide's speed when the button comes up.
     /MyDoDrag {
         PanStop BigPad DoInertia? not { nullprocess } {
             {
@@ -195,36 +339,55 @@ classbegin
                     /PanDX exch MaxPanSpeed min store
                 } loop
             } fork
-        } ifelse
+        } ifelse                                           % watcher
+
+        % Track the mouse: the pan follows it (pointer minus where it started, from the pan
+        % at the start), painting as it goes.
         currentcursorlocation PanX PanY xyadd {
             DragX DragY 4 2 roll xysub PanTo PaintView
         } GetAnimated waitprocess pop killprocess
+
+        % Let go: slide on if it was moving fast enough, else stop.
         SmallPad ClipChanged DoInertia? {
             PanDX dup mul PanDY dup mul add sqrt PanSpeedThreshold lt { PanStop } {
                 /DynaPanning? true def
             } ifelse
         } { PanStop } ifelse
     } def
+
+    % The tool's outline and place.
     /SizeTool { /ToolH exch def /ToolW exch def /ToolYOffset exch def /ToolXOffset exch def } def
     /ToolSize { ToolXOffset ToolYOffset ToolW ToolH } def
     /MoveTool { /ToolY exch def /ToolX exch def } def
     /ToolLocation { ToolX ToolY } def
     /SetConstrained { /Constrained? exch def } def
+
+    % tool -- tool : remember the tool, and size its outline (offset, width, height in tiles).
     /JustSetWandStateToo {
         /WandState 1 index def
         {
-            0 1 2 3 4 5 { 0 0 1 1 SizeTool } 6 7 8 9 10 16 { -1 -1 3 3 SizeTool } 11 12 13 15 {
+            0 1 2 3 4 5 { 0 0 1 1 SizeTool }
+            6 7 8 9 10 16 { -1 -1 3 3 SizeTool }
+            11 12 13 15 {
                 -1 -1 4 4 SizeTool
-            } 14 { -1 -1 6 6 SizeTool } /Default { 0 0 0 0 SizeTool }
+            }
+            14 { -1 -1 6 6 SizeTool }
+            /Default { 0 0 0 0 SizeTool }
         } case
     } def
+
+    % -- : use the tool, from the press to the release.
     /MouseTool {
         PanStop WandState 1 eq { NIL /StartBulldozer MyStack Send } if
         /KeyConstrained? false def
         /Axis null def
         /AutoDX 0 def
         /AutoDY 0 def
+
         gsave
+
+        % The auto-scroll watcher: while the mouse is near an edge, pan a little four
+        % times a second and send a MouseDragged so the tool follows.
         SetCanvas {
             currentprocess /ProcessName (Auto Scroll Watcher) put
             {
@@ -238,9 +401,15 @@ classbegin
                     AutoDX AutoDY RPanTo
                 } if
             } loop
-        } fork TileTransform currentcursorlocation cvi exch cvi exch 2 copy 2 array astore /ToolMoveTo MyStack Send
+        } fork                                              % watcher
+
+        % The tile pressed on: tell sim, and start tracking from it.
+        TileTransform currentcursorlocation cvi exch cvi exch 2 copy 2 array astore /ToolMoveTo MyStack Send
         {
-            pop pop SetCanvas trackx AutoPad lt {
+            pop pop
+
+            % Near an edge (AutoPad pixels): set the scroll speed and keep the event inside.
+            SetCanvas trackx AutoPad lt {
                 /AutoDX trackx AutoPad dup add sub def
                 track_event /XLocation AutoPad put
             } {
@@ -258,6 +427,8 @@ classbegin
                     track_event /YLocation Height AutoPad sub 1 sub put
                 } { /AutoDY 0 def } ifelse
             } ifelse
+
+            % The tile under the mouse; Control pressed or released changes the constraint.
             TileTransform trackx cvi tracky cvi track_event /Control /modifierdown? ClassKeyboard
                 send
             exch pop {
@@ -273,7 +444,9 @@ classbegin
                     2 copy /DragY0 exch def
                     /DragX0 exch def
                 } if
-            } ifelse
+            } ifelse                                        % x y
+
+            % Constrained: pick the axis by the first move, then hold the other coordinate.
             KeyConstrained? Constrained? xor {
                 Axis null eq {
                     2 copy ConstrainX ConstrainY xysub abs exch abs 2 copy eq { pop pop } {
@@ -285,14 +458,19 @@ classbegin
                     /x eq { pop ConstrainY } { exch pop ConstrainX exch } ifelse
                 } ifelse
             } if
+
+            % A new tile: tell sim.
             2 copy DragY0 eq exch DragX0 eq and { pop pop } {
                 2 copy 2 array astore /ToolDragTo MyStack Send
                 /DragY0 exch def
                 /DragX0 exch def
             } ifelse
         } GetAnimated waitprocess pop killprocess
+
+        % Released: stop the watcher (killprocess above) and tell sim.
         NIL /ToolStop MyStack Send
         grestore
         WandState 1 eq { NIL /StopBulldozer MyStack Send } if
     } def
+
 classend

@@ -2,6 +2,43 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/save15.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HLSave  file object --  writes a HyperLook object (normally a whole stack) to a file as the
+%   PostScript program that load15.ps reads back:
+%
+%       % HyperLook stack (c)1992 Turing Institute
+%       % Creator: <user>
+%       1.5 HLBEGIN
+%       /Type (Name) (script) BO  ...DG  ...DC  /var value def ...  DO
+%        HLEND
+%
+%   It is loaded on demand: hyperlook.ps makes HLSave an autoload of this file. The Save item of
+%   the editor and the stack's Save message come here.
+%
+% How it works
+%
+%   Writing dispatches on type, like `writeobj` in util.ps: SAVEDICT starts as a copy of util's
+%   WriteDict (one writer per type, each `file value --`) and replaces two of them:
+%
+%     stringtype   WriteString, which splits long strings into pieces
+%     dicttype     every dictionary is numbered in OL the first time it is written; later
+%                  references write `n #g`, so shared dictionaries stay shared when read back.
+%                  A dictionary is then written as a drawing (BD ... ED, savedraw.ps), as a
+%                  HyperLook object (objecttype: BO ... DO), or as a plain dictionary
+%                  (n Bd /key value def ... Ed), keys sorted (SortAll)
+%
+%   objecttype writes the type, name and script and BO; copies the current values of any
+%   local instance variables into LocalDict so they are kept; writes the graphic variables (DG)
+%   and, for card objects, the card variables (DC); then every other persistent variable as
+%   `/name value def`, and DO. The DG and DC variables are listed in GRAPHDICT and CARDDICT so
+%   they are not written twice.
+%
+%   The order of GRAPHVARS and CARDVARS here is the reverse of load15.ps's, because DG and DC
+%   pop the values off the stack.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,20 +56,34 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /STR 128 string def
+pop     % the copyright notice is only a string; throw it away
+
+/STR 128 string def                     % scratch string for cvs
+
 /SAVEDICT dictbegin
+
+    % Start from util.ps's writers, one per type.
     WriteDict { def } forall
+
+    % Long strings are written in pieces.
     /stringtype //WriteString def
+
+    % file dict --
     /dicttype {
-        OL 1 index known { 1 index exch OL exch get writeobject ( #g) writestring } {
+        OL 1 index known {
+            % Written before: refer to it by number.
+            1 index exch OL exch get writeobject ( #g) writestring
+        } {
+            % New: give it the next number, then write it by kind.
             OL 1 index OC put
             /OC OC 1 add store
             dup IsDrawing? { drawingtype } {
                 dup IsObject? { objecttype } {
+                    % A plain dictionary: "n Bd /key value def ... Ed".
                     2 copy maxlength writeobject 1 index ( Bd
 ) writestring {
-                        exch 2 index exch dup type cvx exec
-                        1 index 32 write 1 index exch dup type cvx exec
+                        exch 2 index exch dup type cvx exec         % write the key
+                        1 index 32 write 1 index exch dup type cvx exec  % a space, the value
                         dup ( def
 ) writestring
                     } SortAll (Ed) writestring
@@ -40,35 +91,58 @@ pop /STR 128 string def
             } ifelse
         } ifelse
     } def
+
+    % file drawing --
+    % A drawing: "BD <the drawing's objects> ED" (WriteDrawObj, savedraw.ps).
     /drawingtype { 1 index (BD
 ) writestring 2 copy WriteDrawObj pop ( ED) writestring } def
+
+    % The graphic object variables DG reads, in writing order, and a set of their names.
     /GRAPHVARS [ /Matrix /Width /Height /ObjectParent /LocalDict ] def
     /GRAPHDICT dictbegin
         GRAPHVARS { dup def } forall
     dictend
     def
+
+    % file object --
+    % Write "Matrix Width Height ObjectParent LocalDict DG" (null for any it doesn't have).
     /graphobject {
         //GRAPHVARS {
-            1 index exch null ?get 2 index exch dup type cvx exec
+            1 index exch null ?get 2 index exch dup type cvx exec      % write the value
             1 index 32 write
         } forall
         pop (DG
 ) writestring
     } def
+
+    % The card object variables DC reads, in writing order, and a set of graphic and card names.
     /CARDVARS [ /FontName /FontSize /Color /FillColor /Visible? /Focus? /Value /Label ] def
     /CARDDICT dictbegin
         GRAPHVARS { dup def } forall
         CARDVARS { dup def } forall
     dictend
     def
+
+    % file object --
+    % Write "FontName FontSize Color FillColor Visible? Focus? Value Label DC".
     /cardobject {
         //CARDVARS { 1 index exch null ?get 2 index exch dup type cvx exec 1 index 32 write } forall
         pop (DC
 ) writestring
     } def
+
+    % file object --
+    % A HyperLook object: "/Type (Name) (script) BO", its variables, "DO".
     /objecttype {
-        2 copy /ObjectType get writeobject 2 copy /ObjectName get //STR cvs writeobject 2 copy /Script //nullstring ?get WriteScript 1 index (BO
-) writestring dup /LocalInstances known {
+        % Type, name and script, then BO.
+        2 copy /ObjectType get writeobject
+        2 copy /ObjectName get //STR cvs writeobject
+        2 copy /Script //nullstring ?get WriteScript
+        1 index (BO
+) writestring
+
+        % Keep the current values of its local instance variables in its LocalDict.
+        dup /LocalInstances known {
             dup /LocalDict known {
                 dup /LocalInstances get {
                     pop 2 copy known { 1 index /LocalDict get 1 index 3 index 3 index get put } if
@@ -76,41 +150,56 @@ pop /STR 128 string def
                 } forall
             } if
         } if
+
+        % DG, and DC for card objects; keep the set of names already written.
         2 copy graphobject dup IsCardObject? { 2 copy cardobject //CARDDICT } { //GRAPHDICT } ifelse
-        3 1 roll /persistent 1 index send
+        3 1 roll /persistent 1 index send                   % written file object names
+
+        % Every other persistent variable it has: "/name value def".
         {
             3 index 1 index known not {
                 2 copy known {
-                    3 copy exch pop dup type cvx exec
-                    2 index 32 write 3 copy get dup type cvx exec
+                    3 copy exch pop dup type cvx exec       % the name
+                    2 index 32 write 3 copy get dup type cvx exec   % a space, the value
                     2 index ( def
 ) writestring
                 } if
             } if
             pop
         } forall
+
         pop (DO) writestring pop
     } def
+
+    % The name lists are compiled in where they are used.
     currentdict /GRAPHVARS undef
     currentdict /GRAPHDICT undef
     currentdict /CARDVARS undef
     currentdict /CARDDICT undef
 dictend
 def
+
+% file object --
 (file object --
 Write a HyperLook object out
 to a file.)
 /HLSave {
     //SAVEDICT begin
-        /OL growabledict def
+        /OL growabledict def            % dictionary -> number, for #g
         /OC 0 def
+
+        % The header comments, and "1.5 HLBEGIN".
         1 index (% HyperLook stack \(c\)1992 Turing Institute
 ) writestring 1 index (% Creator: ) writestring 1 index (USER) getenv writestring 1 index (
 ) writestring 1 index HLVersion //STR cvs writestring 1 index ( HLBEGIN
-) writestring 2 copy dup type cvx exec
+) writestring
+
+        % The object, then " HLEND".
+        2 copy dup type cvx exec
         1 index ( HLEND
 ) writestring pop pop currentdict /OL undef
     end
 } doc def
+
 currentdict /STR undef
 currentdict /SAVEDICT undef

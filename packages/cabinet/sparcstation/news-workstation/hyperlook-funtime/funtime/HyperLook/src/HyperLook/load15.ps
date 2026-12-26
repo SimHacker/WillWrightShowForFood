@@ -2,6 +2,41 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/load15.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   A HyperLook stack file is a PostScript program: running it rebuilds the stack. This file
+%   defines the words that program uses. hyperlook.ps loads it at startup; save15.ps writes
+%   files in the same form, and loaddraw.ps defines the words for drawings inside them.
+%
+%   A stack file looks like this (see any file in HyperLook/stacks/):
+%
+%       1.5 HLBEGIN                                 % version; begin LOADDICT
+%           /Stack (Confirm) (...script...) BO      % class, name, script: begin the object
+%               [ 1 0 0 1 0 0 ] 353 134 null null DG    % Matrix Width Height ObjectParent LocalDict
+%               font size colours ... value label DC  % card objects only: FontName ... Label
+%               /HelpText (...) def                 % any other persistent variables
+%               /Objects [ ... BO ... DO ... ] def  % the objects inside, the same way
+%           DO                                      % define the object: give it its class
+%       HLEND                                       % end LOADDICT; the stack is on the stack
+%
+%   BO opens a fresh dictionary for the object (dictbegin) and the following defs fill it. DO
+%   ends it, makes it an instance of its class by setting ParentDictArray to the class found by
+%   FindBaseClass (class.ps), points MyStack at the stack, and sends it /ReInit, which compiles
+%   its script. The first object read is the stack itself; it gets ObjectDict, in which every
+%   later object is registered by name, so FindObject can find it.
+%
+%   Every dictionary read (objects with BO, plain dictionaries with Bd, drawings with BD) is
+%   numbered in OL in the order read; `n #g` refers back to number n. That is how a dictionary
+%   shared by several objects is written once and stays shared (save15.ps writes the #g).
+%
+%   HyperNeWS 1.4 stacks start with HNBEGIN and end with HNEND (fixes.ps), which call these.
+%   A 1.4 EditText object is turned into a Field, a List or a Text as it is read.
+%
+%   LOADDICT is built once and compiled into HLBEGIN (//LOADDICT); its name also stays defined
+%   in the HyperLook dictionary.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,23 +54,38 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /LOADDICT dictbegin
-    /OL null def
-    /OC 0 def
-    /LoadVersion 1.5 def
-    /#Stack null def
+pop     % the copyright notice is only a string; throw it away
+
+/LOADDICT dictbegin
+
+    /OL null def                        % number -> dictionary, for #g (a growabledict per load)
+    /OC 0 def                           % the next number to give out
+    /LoadVersion 1.5 def                % the version HLBEGIN was given
+    /#Stack null def                    % the stack being read: the first object
+
+    % type name script -- type name script
+    % Begin an object: open its dictionary, number it, and register it with the stack by name.
+    % The first object is the stack itself, which gets the ObjectDict the others go in.
     /BO {
         dictbegin
             OL OC currentdict put
             /OC OC 1 add store
             #Stack null eq { /#Stack currentdict store /ObjectDict growabledict def } {
-                #Stack /ObjectDict get 2 index currentdict put
+                #Stack /ObjectDict get 2 index currentdict put     % ObjectDict[name] = this object
             } ifelse
     } def
+
+    % type name script -- object
+    % Define the object: store the three values BO left, make it an instance of its class,
+    % close its dictionary, and send it /ReInit. A class that can't be found, or a script that
+    % doesn't compile, sets LoadError; a missing class also stops the load.
     /DO {
         /Script exch def
         /ObjectName exch cvn def
         /ObjectType exch def
+
+        % HyperNeWS 1.4's EditText became three classes in 1.5:
+        %   one line, editable -> Field; one line, not editable -> List; several lines -> Text.
         ObjectType /EditText eq {
             currentdict /EditOneLine? false ?get {
                 currentdict /Editable? true ?get {
@@ -44,14 +94,19 @@ pop /LOADDICT dictbegin
                 } { /Value Value def /ObjectType /List def } ifelse
             } { /Value Value Text2Str def /ObjectType /Text def } ifelse
         } if
+
+        % The class, loaded from its .class file if need be.
         ObjectType FindBaseClass dup null eq {
             pop ObjectType (Cannot load class %) sprintf dup LogString
             /LoadError exch store
             stop
         } if
-        /ParentDictArray exch def
-        /MyStack #Stack soften def
-    dictend
+
+        /ParentDictArray exch def           % now it inherits from its class
+        /MyStack #Stack soften def          % a soft reference, so the stack can be collected
+    dictend                                 % -- object
+
+    % Initialize it; ReInit compiles the script and reports errors in ScriptError.
     /ScriptError //nullstring store
     /ReInit 1 index send
     ScriptError //nullstring ne {
@@ -61,22 +116,45 @@ pop /LOADDICT dictbegin
             /LoadError exch store
     } if
     } def
+
+    % Matrix Width Height ObjectParent LocalDict --
+    % Define the graphic object variables, skipping any that are null.
     /GRAPHVARS [ /LocalDict /ObjectParent /Height /Width /Matrix ] def
     /DG { //GRAPHVARS { 1 index null ne { exch def } { pop pop } ifelse } forall } def
+
+    % FontName FontSize Color FillColor Visible? Focus? Value Label --
+    % Define the card object variables, skipping any that are null.
     /CARDVARS [ /Label /Value /Focus? /Visible? /FillColor /Color /FontSize /FontName ] def
     /DC { //CARDVARS { 1 index null ne { exch def } { pop pop } ifelse } forall } def
+
+    % The name lists are compiled into DG and DC; drop the names.
     currentdict /GRAPHVARS undef
     currentdict /CARDVARS undef
+
+    % n -- dict : a dictionary read earlier, by number.
     /#g { OL exch get } def
+
+    % n -- : begin a plain dictionary of size n, numbered like the objects.
     /Bd { dict OL OC 2 index put /OC OC 1 add store begin } def
+
+    % -- dict : end it, leaving it on the stack.
     /Ed { currentdict end } def
+
+    % Drawings (loaddraw.ps).
     /BD { BeginDraw } def
     /ED { EndDraw } def
+
+    % Shorthand for the two commonest colours.
     /Wh 1 1 1 rgbcolor def
     /Bl 0 0 0 rgbcolor def
+
+    % stack -- stack : the end of the file. Forget the load's state and leave LOADDICT.
     /HLEND { /#Stack null store /OL null store end } def
 dictend
 def
+
+% version --
+% Start reading a stack: begin LOADDICT with a fresh numbering.
 (versionnr --
 Begin loading a HyperLook object,
 which follows on the input stream.)

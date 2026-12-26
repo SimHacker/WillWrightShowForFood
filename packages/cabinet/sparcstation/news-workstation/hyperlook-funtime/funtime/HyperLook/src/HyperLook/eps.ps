@@ -2,6 +2,39 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/eps.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   Lets a drawing hold an Encapsulated PostScript file (DrawEPS, drawdef.ps) and draw it.
+%   hyperlook.ps makes EPSReadFile, EPSDrawCode, EPSDrawPage and EPSDraw autoloads of this file.
+%
+%     EPSReadFile   file -- false | epsdict true
+%         Reads an EPS file line by line. Lines are code or DSC comments (%%Title:, %%Page:,
+%         %%BoundingBox: ...). The comments in EPSComs fill in the EPS dictionary (BoundingBox,
+%         Title, Creator, CreationDate, DocumentFonts) and split the code into Prolog, Pages
+%         and Trailer, each an array of strings.
+%     EPSDrawPage   w h epsdict page --   draws a page scaled so its bounding box fills w by h
+%     EPSDraw       w h epsdict --        draws the first page
+%
+% Two unusual things
+%
+%   Buffering through a socket. A file can be longer than a PostScript string, so EPSReadFile
+%   collects the code by writing it into a local socket (port 3313): $BEGINBUF forks a process
+%   that accepts the connection and reads everything into an array of strings, and $ENDBUF
+%   closes the connection and takes the array from the reader with waitprocess.
+%
+%   Running the code in a sandbox. EPSDrawCode forks a process with a clean graphics state
+%   clipped like the caller's, empties its dictionary stack, and begins EPSDrawDict, which
+%   overrides the operators an EPS file must not really use (initgraphics, initmatrix,
+%   initclip, grestoreall, erasepage, showpage) so they work relative to where the drawing is.
+%   That process reads the code as a file from another local socket (port 2311), which the
+%   caller writes. On NeWS 3 EPSDrawDict is installed as the process's OverrideDict, which
+%   takes precedence even over systemdict; on NeWS 2 BindOverride does the same job.
+%
+%   When the drawing is being captured as PostScript (capture.ps, for printing or Copy Stack as
+%   Drawing), EPSDrawPage passes the code to the capture ($FNT, $EPS) instead of running it.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,12 +52,20 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /STR 512 string def
+pop     % the copyright notice is only a string; throw it away
+
+/STR 512 string def                     % one line of the file
+
+% ---- What each DSC comment does, run inside the EPS dictionary being built ----
+% COM is the comment's name, ARGS the rest of its line.
+
 /EPSComs dictbegin
     /BoundingBox { /BoundingBox [ ARGS cvx exec ] def } def
     /Title { /Title ARGS def } def
     /Creator { /Creator ARGS def } def
     /CreationDate { /CreationDate ARGS def } def
+
+    % Add each space-separated font name to DocumentFonts.
     /DocumentFonts {
         /DocumentFonts DocumentFonts [ ARGS {
             ( ) search { exch pop } { //nullstring exch } ifelse
@@ -34,25 +75,41 @@ pop /STR 512 string def
         ] append def
     } def
     /PageFonts /DocumentFonts load def
+
+    % The header ends: throw away what was buffered so far (the comments' own lines).
     /EndComments { $GETBUF pop } def
     /BeginSetup //EndComments def
+
+    % What was buffered is the prolog; setup code is added to it.
     /EndProlog { /Prolog $GETBUF def } def
     /EndSetup { $GETBUF Prolog null ne { Prolog exch append } if /Prolog exch def } def
+
+    % %%Page: the first ends the prolog (if no %%EndProlog did), each later one ends a page.
     /Page {
         Prolog null eq //EndProlog {
             PAGE? { Pages [ $GETBUF ] append /Pages exch def } //EndComments ifelse
         } ifelse
         /PAGE? true store
     } def
+
+    % %%Trailer: ends the last page; what follows is the trailer.
     /Trailer {
         Prolog null eq //EndProlog { /PAGE? true store //Page exec } ifelse
         /TRAIL? true store
     } def
 dictend
 def
+
+% ---- Reading ----
+
 /EPSLoadDict dictbegin
-    /$PROC null def
-    /$FILE null def
+
+    /$PROC null def                     % the process reading the buffer socket
+    /$FILE null def                     % our end of the buffer socket
+
+    % --
+    % Start a buffer: fork a reader that accepts a connection on port 3313 and reads it all
+    % into an array of strings, then connect to it.
     /$BEGINBUF {
         /$PROC {
             clear (%socketl3313) (r) file acceptconnection {
@@ -66,10 +123,19 @@ def
         } fork store
         pause pause { /$FILE (%socketc3313) (w) file store } stopped { pop pop killprocess } if
     } def
+
+    % -- [string ...] : close the buffer and take what the reader collected.
     /$ENDBUF { $FILE flushfile $FILE closefile $PROC waitprocess } def
+
+    % -- [string ...] : take the buffer and start another.
     /$GETBUF { $ENDBUF $BEGINBUF } def
+
+    % line -- : a line of code into the buffer.
     /DataLine { $FILE exch writestring $FILE (
 ) writestring } def
+
+    % line -- : a %% comment (without the %%). %%+ continues the last one's arguments; any
+    % other first runs the comment before it, then splits "Name: args" into COM and ARGS.
     /CommentLine {
         (+) anchorsearch { pop ARGS ( ) append exch append /ARGS exch store } {
             ExecComment (:) search { exch pop } {
@@ -79,6 +145,8 @@ def
             /ARGS exch dup length string copy store
         } ifelse
     } def
+
+    % -- : run the pending comment, unless its value is (atend), meaning it comes in the trailer.
     /ExecComment {
         COM null ne {
             ARGS (\(atend\)) search { pop pop pop } {
@@ -90,6 +158,8 @@ def
     } def
 dictend
 def
+
+% file -- false | epsdict true
 (file -- false | EPSDict? true
 Read an Encapsulated PostScript file,
 and returns false if not successful,
@@ -101,6 +171,8 @@ successful.)
         /ARGS nullstring def
         /TRAIL? false def
         /PAGE? false def
+
+        % The EPS dictionary, with defaults.
         dictbegin
             /BoundingBox [ 0 0 600 840 ] def
             /DocumentFonts //nullarray def
@@ -110,6 +182,9 @@ successful.)
             /Creator (USER) getenv def
             /CreationDate //nullstring def
             /Title (HyperLook EPSF file) def
+
+            % It must start with %!PS. Then each line: %% and %! lines are comments,
+            % other % lines and everything else are code.
             $BEGINBUF dup //STR readline pop (%!PS) anchorsearch {
                 pop pop {
                     dup //STR readline not { ExecComment pop true exit } if
@@ -122,6 +197,8 @@ successful.)
                     } { ExecComment DataLine } ifelse
                 } loop
             } { pop false } ifelse
+
+            % What is left in the buffer is the trailer, or the last page.
             exch closefile {
                 TRAIL? { /Trailer $ENDBUF def } { /Pages Pages [ $ENDBUF ] append def } ifelse
             dictend
@@ -129,7 +206,13 @@ successful.)
             } { end $ENDBUF pop false } ifelse
         end
 } doc def
+
+% ---- Drawing ----
+
+% The sandbox the EPS code runs in.
 /EPSDrawDict dictbegin
+
+    % name -- : run the real systemdict operator, past the overrides.
     V2? {
         /$EXEC {
             currentprocess /BindOverride false put
@@ -138,6 +221,8 @@ successful.)
         } def
         /userdict { 100 array dictstack 2 get } def
     } { /$EXEC { systemdict exch get exec } def } ifelse
+
+    % The "initial" state is the one EPSDrawCode set up (InitState), not the canvas's.
     /initgraphics { currentprocess /InitState get setstate } def
     /initmatrix {
         gsave
@@ -154,18 +239,28 @@ successful.)
         setpath
     } def
     /grestoreall currentdict /initgraphics get def
+
+    % A drawing never erases or ejects a page.
     /erasepage nullproc def
     /showpage nullproc def
+
+    % Shorthand that HyperLook's own captured drawings use.
     /SC { rgbcolor /SetColor //shareddict /HyperLook get send } def
     /EF { /ISOLatin1Encoding encodefont } def
 dictend
 def
+
 /EPSMon createmonitor def
+
+% code --
+% Run EPS code (a string or an array of strings and objects) in a forked sandbox process that
+% reads it from socket 2311, and wait for it to finish. One at a time.
 /EPSDrawCode {
     //EPSMon {
         dup type /stringtype eq { [ exch ] } if
         {
             {
+                % In the child: clip like the caller, then make that the initial state.
                 clear newpath
                 clippath
                 currentpath matrix currentmatrix initgraphics setmatrix
@@ -173,6 +268,8 @@ def
                 newpath
                 currentprocess /ErrorDetailLevel 2 put
                 currentprocess /InitState currentstate put
+
+                % Wait for the code, install the sandbox, and run the connection as a file.
                 (%socketl2311) (r) file acceptconnection V2? {
                     currentprocess /BindOverride true put
                     clearsendcontexts
@@ -186,6 +283,7 @@ def
                         cvx exec
             } stopped pop
         } fork pause pause { (%socketc2311) (w) file } stopped { pop pop killprocess pop } {
+            % In the parent: write each piece of code to the child, then wait for it.
             3 -1 roll {
                 dup type /stringtype eq { 2 copy writestring pop } {
                     { 2 copy writeobj pop dup 32 write } forall
@@ -195,6 +293,10 @@ def
         } ifelse
     } monitor
 } def
+
+% w h epsdict page --
+% Clip to w by h, put together prolog, the page (clamped to those there are) and trailer,
+% scale the bounding box to w by h with its corner at the origin, and run or capture it.
 (w h EPSdict pagenr --
 Draw a page of Encapsulated PostScript,
 given a size, an EPS dict, and a page
@@ -225,11 +327,16 @@ number.)
     end
     grestore
 } doc def
+
+% w h epsdict --
 (w h EPSdict --
 Draw the first page of an Encapsulated
 PostScript file, given a size and an 
 EPS dict.)
 /EPSDraw { 0 EPSDrawPage } doc def
+
+% The private dictionaries are compiled in; drop their names. (EPSDrawDict is undefined twice;
+% the second does nothing.)
 currentdict /EPSDrawDict undef
 currentdict /EPSMon undef
 currentdict /STR undef

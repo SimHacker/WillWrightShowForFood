@@ -2,6 +2,43 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/drawdef.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   A drawing object (loaddraw.ps reads them, savedraw.ps writes them) is a plain dictionary with
+%   a Type, a Matrix, a size w h, stroke and fill flags and colours, a LineWidth, and fields of
+%   its own. It has no methods. The methods are here: for each Type there is a dictionary of the
+%   same name in the HyperLook dictionary (DrawLine, DrawPoly, DrawSpline, DrawRect, DrawRRect,
+%   DrawPie, DrawArc, DrawOval, DrawText, DrawPict, DrawEPS, and Drawing for groups), holding:
+%
+%     Path          --              the object's outline, in its own coordinates (0 0 to w h)
+%     Draw          --              draw it: fill and stroke as its flags say
+%     ConnectPath   bool -- bool    add its outline to a path being built for a filled group;
+%                                   the bool in says a path is open (lines join it), the bool
+%                                   out says whether this object left one open
+%     GetFillColor  -- color true | false
+%
+%   ObjectSend  drawing method --  runs a method on an object: begins the object's dictionary,
+%   concatenates its Matrix, begins its type's method dictionary, runs the method, and restores
+%   the matrix. The saved matrix is rolled to the bottom of the operand stack while the method
+%   runs, so methods may leave results (GetFillColor, ConnectPath) without disturbing it.
+%
+%   Surprising but deliberate: the shared helpers (DefaultPath, DefaultConnectPath, DrawDefault,
+%   DefaultStroke, NeedsDraw?) are defined only in the Drawing dictionary. Every object is inside
+%   a group, and a group draws its members with ObjectSend while its own Drawing dictionary is on
+%   the dictionary stack, so the members find the helpers there.
+%
+%   Groups (Drawing) draw in one of three ways:
+%     filled        the members' outlines are joined into one path (ConnectPath), compiled once and
+%                   cached in the group as CompiledPath, filled even-odd, and stroked
+%     stroked only  the last member is a clipping shape: the others are drawn clipped to it
+%     neither       the members are drawn in turn
+%
+%   DrawObject and DrawDrawing are what the rest of HyperLook calls (Button, DrawTool, Card ...).
+%
+% Compare HyperNeWS 1.4's drawdef.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/drawdef.ps).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,15 +56,27 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /DrawLine dictbegin
+pop     % the copyright notice is only a string; throw it away
+
+% ---- Lines: from 0 0 to w h, with an arrowhead at the start (Arrow bit 1) and/or end (bit 2) ----
+
+/DrawLine dictbegin
+
     /GetFillColor { false } def
+
+    % bool -- true : join the path (lineto) or start it (moveto), and leave it open.
     /ConnectPath { 0 0 3 -1 roll { lineto } { moveto } ifelse w h lineto true } def
+
     /Path { 0 0 moveto w h lineto } def
+
     /Draw {
         Stroke? {
             gsave
             StrokeColor SetColor newpath
             matrix currentmatrix LineWidth setlinewidth
+
+            % Arrowhead at the start: turn along the line, fill a wedge, and start the line
+            % a little way in so its end is hidden under the head.
             Arrow 1 and 0 ne {
                 h 0 ne w 0 ne or { h w atan rotate } if
                 gsave
@@ -40,6 +89,8 @@ pop /DrawLine dictbegin
                 setmatrix
                 matrix currentmatrix
             } { 0 0 moveto } ifelse
+
+            % Arrowhead at the end, the same way round from w h.
             Arrow 2 and 0 ne {
                 w h translate
                 h 0 ne w 0 ne or { h w atan 180 add rotate } if
@@ -51,6 +102,7 @@ pop /DrawLine dictbegin
                 grestore
                 10 LineWidth 2 mul add 0 lineto
             } { w h lineto } ifelse
+
             setmatrix
             stroke
             grestore
@@ -58,8 +110,14 @@ pop /DrawLine dictbegin
     } def
 dictend
 def
+
+% ---- Polygons: Points is a flat array x0 y0 x1 y1 ...; closed when filled ----
+
 /DrawPoly dictbegin
+
     /GetFillColor { Fill? dup { FillColor exch } if } def
+
+    % bool -- bool : a filled polygon is a closed shape; an open one joins the path.
     /ConnectPath {
         Fill? { DefaultConnectPath } {
             Points aload length 3 1 roll 2 index 2 add -1 roll { lineto } { moveto } ifelse
@@ -67,18 +125,25 @@ def
             true
         } ifelse
     } def
+
     /Path {
         Points length 0 gt {
-            Points aload length 3 1 roll moveto
-            2 idiv 1 sub { lineto } repeat
+            Points aload length 3 1 roll moveto     % first point
+            2 idiv 1 sub { lineto } repeat          % the rest
             Fill? { closepath } if
         } if
     } def
+
     /Draw { Path DrawDefault } def
 dictend
 def
+
+% ---- Splines: a smooth curve through the midpoints of the Points (InBetweenPoint) ----
+
 /DrawSpline dictbegin
+
     /GetFillColor { Fill? dup { FillColor exch } if } def
+
     /ConnectPath {
         Fill? { DefaultConnectPath } {
             Points aload length 3 1 roll 2 copy 4 index 4 add -1 roll { lineto } { moveto } ifelse
@@ -88,6 +153,10 @@ def
             true
         } ifelse
     } def
+
+    % Open: start at the first point, straight to the first midpoint, curves through the
+    % control points from midpoint to midpoint, straight to the last point.
+    % Filled: start at the midpoint of the last and first points and go all the way round.
     /Path {
         Points length 2 gt {
             Points aload length Fill? {
@@ -97,9 +166,13 @@ def
             Fill? { closepath pop pop } { lineto } ifelse
         } if
     } def
+
     /Draw { Path DrawDefault } def
 dictend
 def
+
+% ---- Rectangles ----
+
 /DrawRect dictbegin
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /ConnectPath { DefaultConnectPath } def
@@ -107,6 +180,9 @@ def
     /Draw { DefaultPath DrawDefault } def
 dictend
 def
+
+% ---- Rounded rectangles: corner radius Corner (rrectpath, fixes.ps) ----
+
 /DrawRRect dictbegin
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /ConnectPath { DefaultConnectPath } def
@@ -114,30 +190,47 @@ def
     /Draw { Path DrawDefault } def
 dictend
 def
+
+% ---- Pies: a wedge of the oval from angle d1 to d2; the whole oval if they are equal ----
+
 /DrawPie dictbegin
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /ConnectPath { DefaultConnectPath } def
+
     /Path {
         d1 d2 ne {
-            matrix currentmatrix w h scale
+            matrix currentmatrix w h scale      % in a unit square
             0.5 0.5 moveto
             0.5 0.5 0.5 d1 d2 arc
             closepath
             setmatrix
         } { 0 0 w h ovalpath } ifelse
     } def
+
     /Draw { Path DrawDefault } def
     /WidePath { Path } def
 dictend
 def
+
+% ---- Arcs: a quarter of an ellipse from 0 0 to w h, with optional arrowheads ----
+
 /DrawArc dictbegin
+
     /GetFillColor { false } def
+
+    % bool -- true : join or start the path at 0 0, add the arc, leave it open.
     /ConnectPath { 0 0 3 -1 roll { lineto } { moveto } ifelse Path true } def
+
+    % The quarter circle centred at 0 1 from -90 to 0 degrees, scaled to w by h.
     /Path { matrix currentmatrix w h scale 0 1 1 -90 0 arc setmatrix } def
+
     /Draw {
         Stroke? {
             gsave
             StrokeColor SetColor newpath
+
+            % Arrowhead at the start: a wedge at 0 0, pointing the way the arc leaves;
+            % leaves the x where the arc should start.
             matrix currentmatrix Arrow 1 and 0 ne {
                 0 0 moveto
                 0 0 10 LineWidth 3 mul add dup LineWidth sub w 0 gt { 4 1 roll -20 20 arc } {
@@ -145,7 +238,9 @@ def
                 } ifelse
                 closepath
                 0
-            } { 0 0 } ifelse
+            } { 0 0 } ifelse                                % matrix x0 y0
+
+            % Arrowhead at the end: a wedge at w h; leaves where the arc should end.
             Arrow 2 and 0 ne {
                 w h moveto
                 w h 10 LineWidth 3 mul add LineWidth sub h 1 index h 0 gt {
@@ -153,8 +248,11 @@ def
                 } { add 4 1 roll 70 110 arc } ifelse
                 closepath
                 w exch
-            } { w h } ifelse
+            } { w h } ifelse                                % matrix x0 y0 x1 y1
+
             Arrow 0 ne { pathbbox pop pop pop pop fill } if
+
+            % The arc between the shortened ends.
             3 index 3 index xysub 4 2 roll translate
             scale
             0 1 1 -90 0 arc
@@ -166,9 +264,13 @@ def
     } def
 dictend
 def
+
+% ---- Ovals, filling the w by h box ----
+
 /DrawOval dictbegin
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /ConnectPath { DefaultConnectPath } def
+
     /Path {
         matrix currentmatrix w h scale
         1 0.5 moveto
@@ -177,12 +279,22 @@ def
         setmatrix
         closepath
     } def
+
     /Draw { Path DrawDefault } def
 dictend
 def
+
+% ---- Text: lines of Text in FontName, sized and squeezed to fill the w by h box ----
+
 /DrawText dictbegin
+
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /Path { DefaultPath } def
+
+    % --
+    % Choose the size from the height and the number of lines (Times-Roman if the font is not
+    % known), re-encode a standard font as ISO Latin 1, scale horizontally so the widest line
+    % fills w (ObjectTmp1 keeps that width), flip if h is negative, and move to the first line.
     /SetFont {
         FontName //FontDirectory 1 index known not { pop /Times-Roman } if
         findfont h abs Text length 0.2 add div 4 sub round cvi scalefont dup /Encoding get StandardEncoding eq {
@@ -195,11 +307,15 @@ def
         scale
         0 h abs dup Text length 0.2 add div 2 sub sub moveto
     } def
+
     /Draw {
         NeedsDraw? {
             gsave
             Fill? { gsave FillColor SetColor 0 0 w h rectpath fill grestore } if
-            StrokeColor SetColor SetFont Text {
+            StrokeColor SetColor SetFont
+
+            % Each line, aligned Left, Center or Right within the widest, then down a line.
+            Text {
                 currentpoint 3 -1 roll Align dup /Center eq {
                     pop ObjectTmp1 1 index stringwidth pop sub 2 div 0 rmoveto
                 } { /Right eq { ObjectTmp1 1 index stringwidth pop sub 0 rmoveto } if } ifelse
@@ -210,13 +326,18 @@ def
             grestore
         } if
     } def
+
     /ConnectPath { DefaultConnectPath } def
 dictend
 def
+
+% ---- Pictures: a canvas (Image) scaled to w by h ----
+
 /DrawPict dictbegin
     /GetFillColor { false } def
     /ConnectPath { DefaultConnectPath } def
     /Path { DefaultPath } def
+
     /Draw {
         NeedsDraw? {
             matrix currentmatrix w h scale
@@ -226,10 +347,16 @@ def
     } def
 dictend
 def
+
+% ---- Encapsulated PostScript (eps.ps runs it) ----
+
 /DrawEPS dictbegin
     /GetFillColor { Fill? dup { FillColor exch } if } def
     /ConnectPath { DefaultConnectPath } def
     /Path { DefaultPath } def
+
+    % Filled: the EPS is drawn once, over the fill colour, into an 8-bit image kept in the
+    % object as CV, and that image is shown from then on. Not filled: it is drawn every time.
     /Draw {
         NeedsDraw? {
             Fill? {
@@ -252,14 +379,25 @@ def
     } def
 dictend
 def
+
+% ---- Groups, and the helpers every object uses ----
+
 /Drawing 100 dict begin
+
     /DefaultGetFillColor { Fill? dup { FillColor exch } if } def
+
+    % -- color true | false : the group's fill colour, else the first member's.
     /GetFillColor {
         Fill? { FillColor true } {
             false Members { /GetFillColor ObjectSend { exch not exit } if } forall
         } ifelse
     } def
+
+    % bool -- false : close what is open, add this closed shape.
     /DefaultConnectPath { { closepath } if Path closepath false } def
+
+    % bool -- false : the members' outlines, from the cached CompiledPath if there is one.
+    % (/FillColor where finds the group's own dictionary: every object has a FillColor.)
     /ConnectPath {
         { closepath } if
         /FillColor where {
@@ -270,11 +408,15 @@ def
         { closepath } if
         false
     } def
+
+    % -- : the box 0 0 w h.
     /DefaultPath { 0 0 moveto 0 h lineto w h lineto w 0 lineto closepath } def
     /Path //DefaultPath def
+
     /Draw {
         NeedsDraw? {
             Fill? {
+                % Filled: one path of all the members, compiled once and kept, filled even-odd.
                 newpath
                 /FillColor where {
                     dup /CompiledPath known { /CompiledPath get exec } {
@@ -291,6 +433,7 @@ def
                 DefaultStroke
             } {
                 Stroke? {
+                    % Stroked but not filled: clip to the last member, draw the others in it.
                     Members length 2 ge {
                         gsave
                         newpath
@@ -302,14 +445,20 @@ def
                         } forall
                         grestore
                     } if
-                } { Members { newpath /Draw ObjectSend } forall } ifelse
+                } { Members { newpath /Draw ObjectSend } forall } ifelse   % a plain group
             } ifelse
         } if
     } def
+
+    % -- : stroke the current path if Stroke?.
     /DefaultStroke {
         Stroke? { gsave LineWidth setlinewidth StrokeColor SetColor stroke grestore } if
     } def
+
+    % -- : fill the current path if Fill?, then stroke it if Stroke?.
     /DrawDefault { Fill? { gsave FillColor SetColor fill grestore } if DefaultStroke } def
+
+    % -- bool : does the w by h box touch the clipping area at all? (Skip drawing if not.)
     /NeedsDraw? {
         gsave
         clippath
@@ -321,22 +470,30 @@ def
     } def
 dictend
 def
+
+% ---- Operations on drawing objects ----
+
+% drawing method --
 (drawing method --
 Sends a message \(the name method\) to a 
 drawing object.)
 /ObjectSend {
-    exch begin
-        matrix currentmatrix count 1 roll Matrix concat
-        Type cvx exec
+    exch begin                                      % the object's fields are names now
+        matrix currentmatrix count 1 roll Matrix concat     % save the CTM at the bottom of the stack
+        Type cvx exec                               % the type's method dictionary
         begin
-            cvx exec
+            cvx exec                                % run the method
         end
-        count -1 roll setmatrix
+        count -1 roll setmatrix                     % fetch the CTM back from the bottom
     end
 } doc def
+
+% drawing --
 (drawing --
 Draw a drawing object.)
 /DrawObject { /Draw ObjectSend } doc def
+
+% drawing --
 (drawing --
 Draw a drawing object, preserving
 the graphics state and catching 

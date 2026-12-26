@@ -2,6 +2,31 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/colormenu.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   ColorMenu  x y color|null -- color|null  pops up a palette of HyperLook's colours under the
+%   point x y, puts the cursor on the colour given (if it is in the palette), tracks the mouse
+%   while the button is down, and returns the colour chosen, null for the "none" cell, or the
+%   colour given if the button is let go outside the palette. The property sheets use it for
+%   every colour setting.
+%
+%   It is not loaded at startup: hyperlook.ps makes ColorMenu an autoload of this file, so the
+%   first call loads it.
+%
+% How it works
+%
+%   Everything lives in ColorMenuDict, a private dictionary; the global ColorMenu just begins it
+%   and calls the private ColorMenu. The palette is a grid of W x W pixel cells, COLS wide and
+%   ROWS high: 4 rows of 16 on a colour screen (the "none" cell then all 63 of AllColors, see
+%   color.ps), 1 row of 16 on a monochrome one (none, white, black and greys). Cell 0 is "none",
+%   drawn hatched; cell n is AllColors n-1.
+%
+%   The menu is its own canvas on the frame buffer, with SaveBehind so the screen comes back
+%   when it goes. The constants are compiled into the procedures with //, and their names are
+%   taken out of the dictionary at the end.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,16 +44,30 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /ColorMenuDict dictbegin
+pop     % the copyright notice is only a string; throw it away
+
+/ColorMenuDict dictbegin
+
+    % The grid: 4 x 16 on colour, 1 x 16 on monochrome, cells W pixels square.
     ColorDisplay? { /ROWS 4 def /COLS 16 def } { /ROWS 1 def /COLS 16 def } ifelse
-    /CV null def
-    /COL null def
-    /FIRST false def
+
+    /CV null def                        % the menu's canvas while it is up
+    /COL null def                       % the colour passed in
+    /FIRST false def                    % true until the first tracking event has been seen
     /W 16 def
-    /NR ROWS COLS mul def
+    /NR ROWS COLS mul def               % number of cells
     /WIDTH W COLS mul def
     /HEIGHT W ROWS mul def
-    /CellXY { dup //COLS mod //W mul exch //COLS idiv //ROWS 1 sub exch sub //W mul } def
+
+    % cell -- x y
+    % The lower left corner of a cell; cell 0 is at the top left.
+    /CellXY {
+        dup //COLS mod //W mul                          % cell x
+        exch //COLS idiv //ROWS 1 sub exch sub //W mul  % x y
+    } def
+
+    % cell --
+    % Draw a cell: 0 is "none", hatched with diagonal lines; n is filled with AllColors n-1.
     /DrawCell {
         dup 0 eq {
             CellXY 2 copy //W 1 sub dup rectpath clip
@@ -40,6 +79,10 @@ pop /ColorMenuDict dictbegin
             initclip
         } { dup CellXY //W 1 sub dup rectpath AllColors exch 1 sub get SetColor fill } ifelse
     } def
+
+    % cell --
+    % Frame a cell: black if it is the selection SEL, white (erasing the frame) if not.
+    % A negative cell (outside the palette) draws nothing.
     /DrawSel {
         dup 0 ge {
             dup CellXY 1 0 xysub //W dup rectpath SEL eq { 0 } { 1 } ifelse
@@ -47,25 +90,41 @@ pop /ColorMenuDict dictbegin
             stroke
         } { pop } ifelse
     } def
+
+    % x y color|null -- color|null
     /ColorMenu {
-        currentcursorlocation 5 2 roll gsave
+        % Keep the cursor position, to put the cursor back after a choice.
+        currentcursorlocation 5 2 roll gsave       % cx cy x y color
         /COL exch store
         /FIRST true store
+
+        % SEL is the cell of the colour given: 0 for null, -1 if it is not in the palette.
         COL null eq { 0 } { AllColors COL arrayindex not { -1 } { 1 add } ifelse } ifelse
         /SEL exch def
+
+        % x y in the current canvas to x y on the screen.
         transform initmatrix itransform currentcanvas hlframebuffer setcanvas
-        getcanvaslocation xyadd 2 -2 xyadd /CV hlframebuffer SystemCM dup null ne {
+        getcanvaslocation xyadd 2 -2 xyadd         % cx cy sx sy
+
+        % The menu canvas, on the frame buffer, in the system colour map.
+        /CV hlframebuffer SystemCM dup null ne {
             V2? { dup /Visual get exch } if
         } { pop } ifelse
         /new ClassCanvas send
         dup /Transparent false put
         store
+
+        % Hang the palette below the point, kept on the screen, and move there.
         //HEIGHT sub //WIDTH //HEIGHT 0 0 ScreenWidth ScreenHeight 8 4 roll EnsureRectInRect pop pop
             translate
+
+        % Shape, cursor and map the canvas, with a 2 pixel margin round the cells.
         -2 -2 //WIDTH 3 add //HEIGHT 3 add rectpath CV reshapecanvas
         /hand2 CV SetCursor CV /SaveBehind true put
         CV /Mapped true put
         CV /Colormap get dup /Installed get { pop } { installcolormap } ifelse
+
+        % Draw: a white ground with a black frame, then every cell.
         CV setcanvas
         -2 -1 //WIDTH 2 add //HEIGHT 2 add rectpath gsave
         1 setgray
@@ -74,26 +133,41 @@ pop /ColorMenuDict dictbegin
         0 setgray
         stroke
         0 1 //NR 1 sub { DrawCell } for
+
+        % Put the cursor on the current colour and frame it.
         SEL 0 ge { SEL dup CellXY 2 2 xyadd setcursorlocation DrawSel } {
             /FIRST false store
         } ifelse
+
+        % Track the mouse: the cell under it (or -1 outside) becomes the selection.
         {
             CV /Colormap get dup /Installed get { pop } { installcolormap } ifelse
             trackx tracky -2 -2 //WIDTH 4 add //HEIGHT 4 add pointinrect? {
                 tracky //W div cvi //ROWS 1 sub exch sub //COLS mul trackx //W div cvi add
-            } { -1 } ifelse
-            dup SEL ne FIRST not and { SEL /SEL 2 index store DrawSel DrawSel } { pop } ifelse
+            } { -1 } ifelse                                     % cell
+            dup SEL ne FIRST not and {
+                SEL /SEL 2 index store DrawSel DrawSel          % unframe the old, frame the new
+            } { pop } ifelse
             /FIRST false store
         } track pop CV /Mapped false put
+
         /CV null store
         grestore
+
+        % A cell chosen: put the cursor back and return its colour (null for "none").
+        % Let go outside: return the colour we were given.
         SEL 0 ge { setcursorlocation SEL 0 ne { AllColors SEL 1 sub get } { null } ifelse } {
             pop pop COL
         } ifelse
     } def
+
+    % The constants are compiled in; drop their names.
+    % (/DRAWSEL is not defined anywhere; undefining it does nothing.)
     [ /W /COLS /ROWS /WIDTH /HEIGHT /NR /DRAWSEL ] { currentdict exch undef } forall
 dictend
 def
+
+% x y color|null -- color|null
 (x y color|null -- color|null
 Pops up a color pallet menu at
 \(x, y\) on the screen, moving the
@@ -103,4 +177,5 @@ is in the pallet. Allows you to
 select a color, or cancel the menu,
 and returns the color or null.)
 /ColorMenu { //ColorMenuDict begin ColorMenu end } doc def
+
 currentdict /ColorMenuDict undef

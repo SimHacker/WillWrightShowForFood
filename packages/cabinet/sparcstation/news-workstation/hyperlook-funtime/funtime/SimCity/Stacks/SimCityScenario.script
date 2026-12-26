@@ -2,21 +2,59 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityScenario.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a card script for the scenario chooser: while the card is open it plays random
+% city sounds every few seconds ("obnoxious noises"), and stops when the card closes.
+%
+% Used by: no stack includes this file. SimCityMap.stack's SelectScenario card carries its own
+% copy of this code in its script, a later version: there OnOpen only sets the SoundCover
+% button and does not start the noises (StartNoises is commented out), and the procedures are
+% named StartNoises and StopNoises. This file is the earlier form, kept as it shipped.
+%
+% Handlers:
+%   OnOpen              --   start the noises, if Obnoxious?
+%   OnClose             --   stop them
+%   MakeAnnoyingSounds  --   (re)start the noise process
+%   ShutUpDammit        --   kill the noise process, if any
+%   RandomSound         -- n     a sound number from Sounds, never the same twice running
+%   MakeObnoxiousNoises --   up to 100 sounds, SleepMin to SleepMin+SleepInterval seconds
+%                            apart, while the client is connected
+% Variables:
+%   Obnoxious?        true: make the noises
+%   ObnoxiousProcess  the noise process, or null
+%   LastSound         the last sound played
+%   Sounds            the sounds to choose from (WAVE.n.au numbers)
+%   SleepInterval, SleepMin   the random pause, in seconds
+%
+% Sends: MakeSound to the SimCity stack (SimCity.script), which plays WAVE.n.au.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /Obnoxious? true def
 /ObnoxiousProcess null def
+
+% The card opens and closes.
 /OnOpen { Obnoxious? { MakeAnnoyingSounds } if } def
 /OnClose { ShutUpDammit } def
+
+% -- : stop any noise process and fork a new one.
 /MakeAnnoyingSounds { ShutUpDammit /ObnoxiousProcess { MakeObnoxiousNoises } fork def } def
+
+% -- : kill the noise process.
 /ShutUpDammit { ObnoxiousProcess dup null eq { pop } { killprocess } ifelse } def
+
 /LastSound 0 def
 /Sounds [ 2 9 3 4 8 9 20 ] def
 /SleepInterval 2 def
 /SleepMin 1 def
+
+% -- n : a random sound from Sounds, trying again if it is the last one played.
 /RandomSound {
     Sounds dup length random mul cvi get dup LastSound eq { pop RandomSound } if
     /LastSound 1 index def
 } def
+
+% -- : the noise process: a sound, a random sleep, a hundred times, until sim goes away.
 /MakeObnoxiousNoises {
     100 {
         ClientStatus not { exit } if

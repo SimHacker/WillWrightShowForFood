@@ -2,20 +2,55 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTTextField.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: TNT's ClassTextField made "numb" the way SimTNTPanel is: while Control is held,
+% or while the stack is iconized, it refuses the mouse, selections and keys, so they go on to
+% HyperLook (EDITOR.md, "SimCity's TNT objects go numb").
+%
+% Superclass: ClassTextField (TNT, tnt2.0/ClassTextField.h).
+%
+% Used by: SimCityTextField.class, whose PanelClass this is; SimCityNotice.stack's
+% CityNameField, PrinterCommand and Key fields are SimCityTextFields.
+%
+% Methods (NeWS methods, called by TNT):
+%   Numb?           event -- bool
+%   TrackStart      event -- bool            false when numb
+%   SelectionStart  event selection -- bool  when numb: no focus, and the event is sent
+%                                            again to the parent canvas (the stack)
+%   KeyStart        event -- ...             false when numb
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 ClassTextField [ ] classbegin
+
+    % event -- bool
+    % Control down, or the HyperLook object (Parent's /Target) says its stack is iconized.
     /Numb? {
-        /Control /modifierdown? ClassKeyboard send
+        /Control /modifierdown? ClassKeyboard send     % event bool
         { pop true } { pop /Iconized? Parent /Target get send } ifelse
     } def
+
+    % event -- bool
     /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+
+    % event selection -- bool
+    % When numb: don't take the focus, readdress the event to the parent canvas and send it
+    % again, so the stack under the field gets the click.
+    % Possible bug (Claude): the numb branch leaves the event under its false (event false),
+    % where TNT's SelectionStart answers a boolean only; it looks like one extra operand.
     /SelectionStart {
         1 index Numb? {
-            pop false /inhibitfocus ClassFocus send
+            pop false /inhibitfocus ClassFocus send          % event
             dup /Canvas Parent put
             dup sendevent
             false
         } { /SelectionStart super send } ifelse
     } def
+
+    % event -- ...
+    % Keys: refuse when numb. Numb? looks at the keyboard state through a null event.
     /KeyStart { nullevent Numb? { pop false } { /KeyStart super send } ifelse } def
+
 classend

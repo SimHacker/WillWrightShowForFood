@@ -2,11 +2,44 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityFundSlider.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a SimCityPanel holding two TNT widgets side by side, a numeric field (0 to
+% Max, Helvetica-Bold 14) and a horizontal slider (0 to 100 percent of Max). Either one moves
+% the other; the value goes to the object's Action (when let go) or Preview (while
+% dragging), which the stack's script defines.
+%
+% Superclass: SimCityPanel (SimCityPanel.class) -> CardObject.
+%
+% Used by: SimCityFundSlider TaxRateSlider, FireFund, PoliceFund and TransFund in
+% SimCityBudget.stack. SimCityBudget.script's SetBudget and SetMaxFunds (from sim) send them
+% SetValue and SetMax; their Action scripts send the new figures to sim.
+%
+% Methods:
+%   InitPanel       --         make the field (NumField) and the slider (Slider) in MyPanel
+%   NumFieldNotify  value field --   the field changed: move the slider, Action
+%   SliderNotify    percent slider --  the slider let go: set the field, Action
+%   SliderPreview   percent slider --  the slider moving: set the field, Preview
+%   DoAction, DoPreview  value --   remember Value and send Action or Preview to Self
+%   GetValue        -- n       the field's value
+%   SetValue        n --       set the value (as an integer if it is whole)
+%   SetMax          n --       a new Max; the value is clipped to it and notified
+%   SetSlider       --         the slider to Value's percentage of Max
+%   EnforceSize     w h -- w' h'   the panel's minimum size
+%   Validate        --         lay out both widgets, then the panel; Value and Max again
+%   Action, Preview value --   defaults that do nothing
+% Variables:
+%   Max (saved, own)  20 at first; Value 0
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /SimCityPanel FindBaseClass [ ] classbegin
+
     /Max 20 pers inst def
     /Value 0 def
+
+    % -- : the field at the bottom left, the slider to its right.
     /InitPanel {
+        % The numeric field.
         /NumField MyPanel /new ClassNumericField send
         def
         0 0 /setrange NumField send
@@ -18,6 +51,8 @@
         self /settarget NumField send
         /NumFieldNotify /setnotifier NumField send
         /NumField NumField [ /SouthWest { /SouthWest PARENT POSITION } ] /addclient MyPanel send
+
+        % The slider, 0 to 100 percent, with end boxes and no tick marks.
         /Slider MyPanel /new ClassHSlider send
         def
         self /settarget Slider send
@@ -26,20 +61,30 @@
         10 /setdelta Slider send
         true /setendboxes Slider send
         0 /settickmarks Slider send
+        % Possible bug (Claude): SliderDelay is promoted into NumField, not Slider, so the
+        % slider keeps its own delay; Slider was probably meant.
         /SliderDelay [ 0 300000 ] /promote NumField send
         /SliderNotify /setnotifier Slider send
         /SliderPreview /setpreviewer Slider send
         /Slider Slider [ /SouthWest { /SouthEast /NumField POSITION 4 2 xyadd } ] /addclient MyPanel send
     } def
+
+    % value field -- : typed into the field.
     /NumFieldNotify { pop /Value exch def SetSlider Value DoAction } def
+
+    % percent slider -- : the slider was let go: the field gets percent of its range's top.
     /SliderNotify {
         pop { 100 div /range self send exch pop mul round cvi dup /setvalue self send } NumField send
         DoAction
     } def
+
+    % percent slider -- : the slider is moving.
     /SliderPreview {
         pop { 100 div /range self send exch pop mul round cvi dup /setvalue self send } NumField send
         DoPreview
     } def
+
+    % value -- : Action or Preview to the object, in its stack's canvas.
     /DoAction {
         gsave
         MyCanvas setcanvas
@@ -47,6 +92,7 @@
         [ exch ] /Action Self Send
         grestore
     } def
+
     /DoPreview {
         gsave
         MyCanvas setcanvas
@@ -54,24 +100,36 @@
         [ exch ] /Preview Self Send
         grestore
     } def
+
     /GetValue { ?Validate /value NumField send } def
+
+    % n -- : show n (an integer if it has no fraction) in the field and the slider.
     /SetValue {
         ?Validate cvr dup dup cvi eq { cvi } if
         /Value exch def
         Value /setvalue NumField send
         SetSlider
     } def
+
+    % n -- : a new top. If the value was at (or over) the old top it moves to the new one;
+    % either way the field's range changes and the value is notified as if typed.
     /SetMax {
-        ?Validate Value Max ge { dup } { Value } ifelse
+        ?Validate Value Max ge { dup } { Value } ifelse   % max value'
         exch /Max exch def
         0 Max /setrange NumField send
         dup SetValue NumField NumFieldNotify
     } def
+
+    % -- : the slider at Value's share of Max.
     /SetSlider {
         Max 0 eq { 0 } { Value Max div 100 mul round cvi } ifelse
         /setvalue Slider send
     } def
+
     /EnforceSize { pop pop /minsize MyPanel send } def
+
+    % -- : each widget sized and placed again in the panel, then the panel; then the
+    % value and the top set again.
     /Validate {
         MyPanel pop gsave
         {
@@ -91,6 +149,8 @@
         /Validate super send
         Value SetValue Max SetMax
     } def
+
     /Action { pop } def
     /Preview { pop } def
+
 classend

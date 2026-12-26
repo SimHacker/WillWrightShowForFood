@@ -2,6 +2,63 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Button.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% Button is a CardObject that does something when it is clicked: it sends
+% itself the HyperLook message Action with its value, and the button's
+% script (or, up the ObjectParent chain, its card, background, stack or
+% client) answers it. One class covers four kinds, chosen by ButtonType:
+%
+%   /Push         a rounded rectangle with a centred label; inverts while
+%                 pressed; Action [0]
+%   /Check        a check box with the label to its right; Value 0 or 1
+%                 flips on each click; Action [Value]
+%   /Drawing      shows DrawingData (a drawing); with Alternating? each
+%                 click shows the next member of the drawing and Value is
+%                 its index; Action [Value]
+%   /Transparent  draws nothing; a hot spot over a picture; Action [0]
+%
+%   RootObject -> GraphObject -> CardObject -> Button
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   Round         saved: corner radius of a push button
+%   ButtonWidth   saved: size of the check box square
+%   Value         0 or 1 for a check box, the member index for an
+%                 alternating drawing button
+%   Label         the text (class default "Button")
+%   ButtonType    saved: /Push, /Drawing, /Check or /Transparent
+%   DrawingData   saved: the drawing of a drawing button
+%   Alternating?  saved: a drawing button that steps through its members
+%   Changed?      true after the user changed the value
+%
+% A new button is 100 by 25 at 100 50, visible.
+%
+% MESSAGES
+%
+%   ClassHelpText     the help for each kind
+%   Path              the button's outline (rounded for push buttons)
+%   DrawHilite        value --   draw the check box, crossed if on
+%   DrawPushButton    bool --    a push button, normal or inverted
+%   Draw              draw it
+%   TrackMouse        proc -- bool   follow the mouse while pressed
+%   OnMouse           a click: track, then Action
+%   Press             press it from a program
+%   SetValue          nr|bool -- set the value (not for push buttons)
+%   GetBestSize BestSize   fit to the label or the drawing
+%   SetDrawing        drawing -- make it a drawing button
+%
+% THE EDITOR AND PROPERTY SHEETS
+%
+% Info finds ButtonProps (CardObject's Info), the sheet for ButtonType,
+% Label, Round, Alternating? and the drawing; it sets them and calls
+% BestSize and SetDrawing. Pasting a drawing onto a button in the editor
+% uses SetDrawing. ButtonProps is one of the sheets the runtime left out.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/button.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,11 +76,19 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass [ ] classbegin
+pop
+
+% Button is a subclass of CardObject.
+/CardObject FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Defaults for a new button, and the button's own slots.
+
     /Matrix [ 1 0 0 1 100 50 ] def
     /Width 100 def
     /Height 25 def
     /Visible? true def
+
     (Rounding of push buttons.) /Round 10 doc inst pers def
     (Size of the checkbox button.) /ButtonWidth 14 doc inst pers def
     (State of the button.) /Value 0 doc def
@@ -36,10 +101,13 @@ it is a drawing button.)
     /DrawingData null doc inst pers def
     /Alternating? false pers def
     (True if the button's value has been changed.) /Changed? false doc def
+
     /ClassDocumentation (This is the button class, implementing
 push buttons, buttons with single and
 multiple drawings, check boxes, and
 transparent buttons.) def
+
+    % The help for each kind of button.                         % -- string
     /ClassHelpText {
         ButtonType /Drawing eq {
             Alternating? {
@@ -55,6 +123,12 @@ transparent buttons.) def
             } ifelse
         } ifelse
     } def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % A rounded rectangle for push buttons (the radius at most  % --
+    % half the smaller side), a plain one for the others.
     (--
 Set the path to the shape of the button.)
     /Path {
@@ -63,26 +137,32 @@ Set the path to the shape of the button.)
             Round Height Width min 2 div min 0 1 Width 1 sub Height 1 sub rrectpath
         } { 0 1 Width 1 sub Height 1 sub rectpath } ifelse
     } doc def
+
+    % The check box: a filled, outlined square at the left,     % value --
+    % vertically centred, with an X across it if value is not 0.
     (value --
 Draw the hilite of the button. This applies
 only to check boxes.)
     /DrawHilite {
         NeedsDraw? {
-            0 ne newpath
-            2 Height ButtonWidth sub 2 div 2 copy ButtonWidth dup rectpath gsave
+            0 ne newpath                                       % on?
+            2 Height ButtonWidth sub 2 div 2 copy ButtonWidth dup rectpath gsave   % on? x y
             FillColor SetColor fill
             grestore
             Color SetColor stroke
-            3 -1 roll {
-                2 1 index ButtonWidth add moveto
+            3 -1 roll {                                        % x y
+                2 1 index ButtonWidth add moveto               % top left
                 ButtonWidth dup neg rlineto
                 stroke
-                moveto
+                moveto                                         % bottom left
                 ButtonWidth dup rlineto
                 stroke
             } { pop pop } ifelse
         } { pop } ifelse
     } doc def
+
+    % A push button: filled with FillColor and outlined and     % boolean --
+    % lettered in Color, or the other way round when pressed (false).
     (boolean --
 Draws a push button. It the boolean argument is 
 false the button is drawn inverted.)
@@ -99,6 +179,11 @@ false the button is drawn inverted.)
         Clip SetFont Width 2 div Height 2 div FontSize 2 div sub currentfont fontdescent add moveto
         Label cshow grestore
     } doc def
+
+    % Draw by kind. An alternating drawing button shows only     % --
+    % member number Value (at most the last) of its drawing: the
+    % Members array is swapped for a one-member array while it draws,
+    % then put back. A transparent button draws nothing.
     (--
 Draw the button.)
     /Draw {
@@ -127,6 +212,14 @@ Draw the button.)
             grestore
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % The mouse.
+
+    % Follow the mouse while the button is held. proc is run    % proc -- bool
+    % with true at once, then with true or false each time the mouse
+    % goes in or out of the current path. Returns whether the button
+    % was released inside.
     (proc -- bool
 Track the mouse after pressing over a button.
 Executes proc when the mouse enters or leaves
@@ -139,14 +232,19 @@ or false if outside.)
             gsave
             true 1 index cvx exec
             grestore
-            /TP exch def
-            /IP true def
+            /TP exch def                                       % the proc
+            /IP true def                                       % inside now?
             currentcursorlocation {
                 gsave
                 pointinpath IP ne { /IP IP not store gsave IP /TP load cvx exec grestore } if
                 grestore
-            } GetAnimated waitprocess pop IP end
+            } GetAnimated waitprocess pop IP
+        end
     } doc def
+
+    % A click with the left button. Each kind tracks the mouse, % --
+    % showing what a release would do, and sends Action if the
+    % button is released inside.
     (--
 Called when the user clicks the left mouse
 button in this button. An 'Action' message
@@ -154,6 +252,8 @@ is send to the button if the mouse button
 is released inside the button path.)
     /OnMouse {
         SetCanvas ButtonType /Push eq {
+
+            % Push: inverted while inside; Action [0].
             Path { not DrawPushButton } TrackMouse {
                 true DrawPushButton gsave
                 newpath
@@ -162,6 +262,9 @@ is released inside the button path.)
             } if
         } {
             ButtonType /Check eq {
+
+                % Check: the box shows the flipped value while inside;
+                % released inside, the value flips and Action [Value].
                 newpath
                 Path { { Value 1 min 1 add 2 mod } { Value } ifelse DrawHilite } TrackMouse dup {
                     Value 1 min 1 add 2 mod
@@ -175,6 +278,10 @@ is released inside the button path.)
                 } if
             } {
                 ButtonType /Drawing eq {
+
+                    % Drawing: an alternating one steps to its next
+                    % member; then Action [Value]. With no drawing,
+                    % Action at once.
                     DrawingData null ne {
                         Path { } TrackMouse {
                             Alternating? {
@@ -191,6 +298,8 @@ is released inside the button path.)
                         } if
                     } { gsave newpath [ Value ] /Action Self Send grestore } ifelse
                 } {
+
+                    % Transparent: Action [0].
                     ButtonType /Transparent eq {
                         Path { } TrackMouse { gsave newpath [ 0 ] /Action Self Send grestore } if
                     } { } ifelse
@@ -198,6 +307,9 @@ is released inside the button path.)
             } ifelse
         } ifelse
     } doc def
+
+    % Press from a program: a push button flashes and sends      % --
+    % Action [0]; the others step their value and send Action [Value].
     (--
 Press the button and execute the action.)
     /Press {
@@ -210,6 +322,12 @@ Press the button and execute the action.)
             SetValue /Changed? true promote [ Value ] /Action Self Send
         } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % Value, size and drawing.
+
+    % Set the value (true and false become 1 and 0) and redraw. % nr/boolean --
+    % Push and transparent buttons have no value to set.
     (nr/boolean --
 Change the value of the button. This does
 not apply to push-buttons. A boolean value
@@ -226,6 +344,13 @@ is translated into 0 or 1.)
         } ifelse
         grestore
     } doc def
+
+    % The size that fits: a drawing plus 4 points; a push        % -- width height
+    % button's label plus 20 by the font size plus 10; a check
+    % box's label, box and 10 more. Rounded down to multiples of 5.
+    % Possible bug (Claude): the check box case uses ButtonSize,
+    % which nothing defines (the slot is ButtonWidth), so BestSize on
+    % a check box fails with undefined.
     (-- width height
 Returns the buttons preferred size.
 See also: BestSize.)
@@ -246,11 +371,15 @@ See also: BestSize.)
         } ifelse
         grestore
     } doc def
+
+    % Resize to the best size.                                   % --
     (--
 Change the size of the button to fit the
 drawing. This only applies to drawing-type
 buttons. See also: GetBestSize.)
     /BestSize { GetBestSize Size } doc def
+
+    % Make it a drawing button showing a copy of the drawing.    % drawing --
     (drawing --
 Set the drawing of the Button. It also
 changes the ButtonType to Drawing.)

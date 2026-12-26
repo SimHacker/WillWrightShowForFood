@@ -2,14 +2,59 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPieMenu.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the editor's tool pie menu. A SimCityPanel whose panel is a SimTNTPieCanvas, a
+% transparent TNT canvas over the editor view that pops up a pie menu (pie.ps's
+% ClassPreviewPieMenu, "spiffy": thrown open with an animation, items previewed as you move)
+% on the right button. Its items are pictures, PICT.<name>.img from the resources (LI loads
+% them; a missing picture leaves the name as text). Choosing an item sets the editor's tool
+% (MenuSetWand: DoSetWandState to the stack). Moving over items plays sounds: 100 plus the
+% item number in the top menu, 200 plus in Zone, 300 plus in Build, 99 at the centre.
+%
+% The menu, with the wand state each item sets (see SimCityEditor.script's WandDict):
+%   (Zone)  -> Res 6, Ind 8, Com 7
+%   Road 2, Rail 4, Query 0
+%   (Build) -> Power 12, Airport 14, Seaport 13, Stadium 11, Police 9, Fire 10
+%              (its first item straight to the right: initial angle 0)
+%   Park 5, Wire 3, Dozer 1
+% PieMenu.class is this class with the menu as data (ItemList) instead of code, editable in
+% PieMenuProps.stack.
+%
+% Loading this class first includes pie.ps, which defines the pie menu classes.
+%
+% Superclass: SimCityPanel (SimCityPanel.class) -> CardObject.
+%
+% Used by: the SimCityPieMenu over the editor view in SimCityEditor.stack.
+%
+% Methods:
+%   Reshape          x y w h --  as SimCityPanel's, without enforcing a size or damage
+%   Show, Hide, OnOpen, OnClose  --  as SimCityPanel's, without damage
+%   Draw             --        nothing to draw: only on or off the screen with the icon
+%   OnStackIconify, OnStackDeIconify, OffScreen, OnScreen  --  unmap and map the canvas
+%   NewArgs          --        nothing: a pie canvas's /new takes only its parent
+%   Validate         --        just the cursor
+%   LI               name -- name | [image]   the item's picture if PICT.name.img loads
+%   InitPanel        --        build the menus and give them to the canvas
+%   MenuSetWand      tool --   DoSetWandState to the stack (SimCityEditor.script)
+% Variables: PanelClass /SimTNTPieCanvas, OffScreen?
+%
+% Sends: DoSetWandState to the stack (which tells sim SetWandState); MakeSound to the SimCity
+% stack.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(pie.ps) IncludeScript /SimCityPanel FindBaseClass [ ] classbegin
+(pie.ps) IncludeScript
+
+/SimCityPanel FindBaseClass [ ] classbegin
+
+    % x y w h -- : new bounds (no minimum size: the pie canvas has none).
     /Reshape {
         ?Validate /Height exch store
         /Width exch store
         Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
         NIL /OnSize Self Send
     } def
+
     /Show { [ ] /OnOpen Self Send /Visible? true store } def
     /Hide {
         MyPanel null ne {
@@ -18,71 +63,112 @@
             [ ] /OnClose Self Send
         } if
     } def
+
     /OnOpen { ?Validate Activate /map MyPanel send } def
     /OnClose { Visible? { /unmap MyPanel send DeActivate } if Invalidate } def
+
+    % -- : the canvas is transparent; drawing only takes it off the screen when iconized.
     /Draw {
         Iconized? { OffScreen? not { OffScreen } if } { OffScreen? { OnScreen } if } ifelse
     } def
+
     /OnStackIconify { Showing? { OffScreen } if } def
     /OnStackDeIconify { Showing? { OnScreen } if } def
     /OffScreen? false def
     /OffScreen { /OffScreen? true def MyPanel /Mapped false put } def
     /OnScreen { /OffScreen? false def MyPanel /Mapped true put } def
+
     /PanelClass /SimTNTPieCanvas def
     /NewArgs { } def
     /Validate { /Valid? true def Cursor { /setcursor self send } MyPanel send } def
+
+    % name -- name | [image] : a picture for the item, if there is one.
     /LI { dup (PICT.%.img) sprintf LoadImage dup null eq { pop } { exch pop [ exch ] } ifelse } def
+
+    % -- : the menus. Each leaf item is [display notify]; the notifier, run by TNT's
+    % ExecuteNotifier, has the menu at 3 index and sends the menu's target (this object)
+    % MenuSetWand with the tool, then pops its two arguments.
+    % Each menu's PieMotion is replaced to play a sound when the item under the mouse changes.
     /InitPanel {
+        % The top menu: spiffy, black on light grey, notifying this object.
         /Pie /framebufferof MyPanel send
         /new ClassPreviewPieMenu send
         dup /Spiffy? true put
         def
         0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors Pie send
         self /settarget Pie send
-        [ [ (\(Zone\)) /framebufferof MyPanel send
-        /new ClassPreviewPieMenu send
-        dup /Spiffy? true put
-        0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
-        [ [ (Res) LI { 6 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Ind) LI {
-            8 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] [ (Com) LI { 7 /MenuSetWand /sendtarget 3 index send pop pop } ] ] /setitemlist 2 index send
-        /PieMotion {
-            CurrentValue exch /PieMotion super send
-            CurrentValue ne {
-                CurrentValue dup null eq { 99 } { 200 add } ifelse
-                [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
-            } if
-        } /installmethod 3 index send
-        ] [ (Road) LI { 2 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Rail) LI {
-            4 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] [ (Query) LI { 0 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (\(Build\)) /framebufferof MyPanel send
-        /new ClassPreviewPieMenu send
-        dup /Spiffy? true put
-        0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
-        0 /setinitialangle 2 index send
-        [ [ (Power) LI { 12 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Airport) LI {
-            14 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] [ (Seaport) LI { 13 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Stadium) LI {
-            11 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] [ (Police) LI { 9 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Fire) LI {
-            10 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] ] /setitemlist 2 index send
-        /PieMotion {
-            CurrentValue exch /PieMotion super send
-            CurrentValue ne {
-                CurrentValue dup null eq { 99 } { 300 add } ifelse
-                [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
-            } if
-        } /installmethod 3 index send
-        ] [ (Park) LI { 5 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Wire) LI {
-            3 /MenuSetWand /sendtarget 3 index send
-            pop pop
-        } ] [ (Dozer) LI { 1 /MenuSetWand /sendtarget 3 index send pop pop } ] ] /setitemlist Pie send
+
+        [
+            % (Zone): a submenu of the three zones.
+            [ (\(Zone\)) /framebufferof MyPanel send
+                /new ClassPreviewPieMenu send
+                dup /Spiffy? true put
+                0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
+                [
+                    [ (Res) LI { 6 /MenuSetWand /sendtarget 3 index send pop pop } ]
+                    [ (Ind) LI {
+                        8 /MenuSetWand /sendtarget 3 index send
+                        pop pop
+                    } ]
+                    [ (Com) LI { 7 /MenuSetWand /sendtarget 3 index send pop pop } ]
+                ] /setitemlist 2 index send
+                /PieMotion {
+                    CurrentValue exch /PieMotion super send
+                    CurrentValue ne {
+                        CurrentValue dup null eq { 99 } { 200 add } ifelse
+                        [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
+                    } if
+                } /installmethod 3 index send
+            ]
+
+            [ (Road) LI { 2 /MenuSetWand /sendtarget 3 index send pop pop } ]
+            [ (Rail) LI {
+                4 /MenuSetWand /sendtarget 3 index send
+                pop pop
+            } ]
+            [ (Query) LI { 0 /MenuSetWand /sendtarget 3 index send pop pop } ]
+
+            % (Build): a submenu of the buildings, its first item at the right.
+            [ (\(Build\)) /framebufferof MyPanel send
+                /new ClassPreviewPieMenu send
+                dup /Spiffy? true put
+                0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
+                0 /setinitialangle 2 index send
+                [
+                    [ (Power) LI { 12 /MenuSetWand /sendtarget 3 index send pop pop } ]
+                    [ (Airport) LI {
+                        14 /MenuSetWand /sendtarget 3 index send
+                        pop pop
+                    } ]
+                    [ (Seaport) LI { 13 /MenuSetWand /sendtarget 3 index send pop pop } ]
+                    [ (Stadium) LI {
+                        11 /MenuSetWand /sendtarget 3 index send
+                        pop pop
+                    } ]
+                    [ (Police) LI { 9 /MenuSetWand /sendtarget 3 index send pop pop } ]
+                    [ (Fire) LI {
+                        10 /MenuSetWand /sendtarget 3 index send
+                        pop pop
+                    } ]
+                ] /setitemlist 2 index send
+                /PieMotion {
+                    CurrentValue exch /PieMotion super send
+                    CurrentValue ne {
+                        CurrentValue dup null eq { 99 } { 300 add } ifelse
+                        [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
+                    } if
+                } /installmethod 3 index send
+            ]
+
+            [ (Park) LI { 5 /MenuSetWand /sendtarget 3 index send pop pop } ]
+            [ (Wire) LI {
+                3 /MenuSetWand /sendtarget 3 index send
+                pop pop
+            } ]
+            [ (Dozer) LI { 1 /MenuSetWand /sendtarget 3 index send pop pop } ]
+        ] /setitemlist Pie send
+
+        % The top menu's sounds: 100 plus the item.
         /PieMotion {
             CurrentValue exch /PieMotion super send
             CurrentValue ne {
@@ -90,7 +176,11 @@
                 [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
             } if
         } /installmethod Pie send
+
         Pie /setpiemenu MyPanel send
     } def
+
+    % tool -- : the chosen tool, to the stack.
     /MenuSetWand { [ exch ] /DoSetWandState MyStack Send } def
+
 classend

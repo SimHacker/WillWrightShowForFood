@@ -2,31 +2,68 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityDemandGauge.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the RCI demand gauge in the editor window: its drawing (the R C I
+% frame) with three bars over it, green for residential, blue for commercial, yellow for
+% industrial, going up for demand and down for a glut, at most 15 pixels each way.
+%
+% Used by: Button DemandGauge in SimCityEditor.stack.
+%
+% Handlers:
+%   DrawBar    value color [x y up] [x y down] --  draw one bar (value in pixels, signed)
+%   DrawBars   --        draw all three bars from RValue, CValue, IValue
+%   Draw       --        draw the gauge's drawing and the bars
+%   SetDemand  r c i --  from sim: new demands; redraw the bars at once
+% Variables:
+%   RValue CValue IValue   the last demands from sim (in sim's units; 100 to a pixel)
+%
+% Messages from sim: SetDemand (sim's strings list it). The SimCityEditor stack has no
+% SetDemand of its own, so sim's SetDemand must be sent to this object by name.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
+% value color upxy downxy -- : one bar. A negative value draws down from the lower origin,
+% flipped; a positive one up from the upper origin. The bar is 6 wide; the white boxes
+% above and below cover what is left of last time's bar.
 /DrawBar {
     gsave
+
+    % Pick the origin by the value's sign, and flip for a glut.
     3 index 0 lt { aload pop translate pop 1 -1 scale } { pop aload pop translate } ifelse
+
+    % The bar in its colour.
     setcolor
     abs 0 0 6 3 index rectpath fill
+
+    % White over the rest of the 15 pixels, and over the other side.
     1 1 1 setrgbcolor
     0 exch 6 15 2 index sub rectpath 0 -11 6 -15 rectpath fill
+
     grestore
 } def
+
 /RValue 0 def
 /CValue 0 def
 /IValue 0 def
+
+% -- : the three bars: R green at x 8, C blue at 17, I yellow at 26.
 /DrawBars {
-    RValue 100 div 15 min 0 0.9e0 0 rgbcolor [ 8 29 ] [ 8 18 ] DrawBar CValue 100 div 15 min 0 0 1
-        rgbcolor [ 17 29 ] [ 17 18 ] DrawBar IValue 100 div 15 min 1 1 0 rgbcolor [ 26 29 ] [ 26 18
-        ] DrawBar
+    RValue 100 div 15 min 0 0.9e0 0 rgbcolor [ 8 29 ] [ 8 18 ] DrawBar
+    CValue 100 div 15 min 0 0 1 rgbcolor [ 17 29 ] [ 17 18 ] DrawBar
+    IValue 100 div 15 min 1 1 0 rgbcolor [ 26 29 ] [ 26 18 ] DrawBar
 } def
+
+% -- : the gauge's drawing, then the bars on top.
 /Draw {
     NeedsDraw? { gsave Path Clip 0 2 translate DrawingData DrawDrawing grestore DrawBars } if
 } def
+
+% r c i -- : from sim: remember the demands and draw the bars now.
 /SetDemand {
     /IValue exch def
     /CValue exch def
     /RValue exch def
+
     gsave
     SetCanvas DrawBars grestore
 } def

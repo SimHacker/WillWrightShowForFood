@@ -2,6 +2,65 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Stack.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% Stack is the class of every HyperLook stack. Its superclass StackFrame
+% holds the cards, the named objects, input dispatch, the focus, saving
+% and the hooks to the stack editor; Stack adds the window: the NeWS
+% canvas, its shape (a drawing, StackShape, so a stack can be any shape),
+% its place on the screen, dragging and resizing it, and turning it into
+% an icon and back.
+%
+%   RootObject -> GraphObject -> BackGround -> StackFrame -> Stack
+%
+% A stack is the top of the ObjectParent chain inside HyperLook: card
+% objects -> card -> background -> stack -> client. Its MyStack is itself.
+% Its own Objects are the stack layer, drawn behind every card; the
+% invisible #StackEditor object lives there.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   StackShape      saved: a drawing whose first member is the outline
+%   StackPath       saved: a procedure for the outline path, made from
+%                   StackShape and kept until the shape or size changes
+%   SaveBehind      saved: the canvas saves what is under it
+%   Retained        saved: the canvas keeps its own image
+%   Drag            saved: the user may drag the stack with the left button
+%   Resizable?      saved: the stack can be resized
+%   ScreenX ScreenY saved: where the stack is on the screen
+%   MinWidth MinHeight  saved: the smallest size when resizing
+%   Iconized?       it is an icon now
+%   IconX IconY     where the icon is (-1 until placed)
+%   IconScale       how small the icon is drawn (0 until worked out)
+%
+% MESSAGES
+%
+%   InitStack           make the canvas and map its events to StackOn...
+%   StackColorMap IsIconized? InitStackCanvas    hooks for subclasses
+%   StackCanvasPath ReshapeStackCanvas SetShape  the outline and the canvas
+%   StackColor DrawStackBackground GenDrawBackground   drawing the shape
+%   DrawSelect          the editor's selection, not on an icon
+%   ToBack ToFront ToFrontBack    the window's stacking order
+%   Move Reshape Size   place and size on the screen
+%   OnMouse OnMoveObj MoveStackCanvas OnSizeObj   dragging and resizing
+%   Redisplay ShowNow HideNow Show StackOnEnter StackOnExit
+%   StackOn{Left,Middle,Right,Meta,Ascii,AsciiUp} FindTargetObject
+%                       as StackFrame's, except on an icon
+%   FlipIconifyStack IconifyStack DeIconifyStack SelectCursor
+%   PropStack           the StackProps sheet
+%
+% THE EDITOR AND PROPERTY SHEETS
+%
+% ReshapeStackCanvas tells the editor StackReshaped after every object has
+% had OnStackSize, and DrawSelect only reaches the editor when the stack is
+% not an icon (EDITOR.md, section 2). PropStack is StackProps, the sheet
+% for a stack's name, shape, size, drag and resize settings and trash
+% delay; it is one of the sheets the runtime left out.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/stack.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,7 +78,14 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /StackFrame FindBaseClass [ ] classbegin
+pop
+
+% Stack is a subclass of StackFrame.
+/StackFrame FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Slots: the shape, the canvas modes, the place and the icon.
+
     (A drawing which describes the shape and
 background of the stack.)
     /StackShape null doc inst pers def
@@ -57,7 +123,11 @@ screen. It is -1 when it is not yet
 initialized.)
     /IconY -1 doc inst def
     /IconScale 0 inst def
+
     /ClassDocumentation (This is the stack class.) def
+
+    % The help for a stack: its name, and whether it can be     % -- string
+    % moved and resized; for an icon, how to open it.
     /ClassHelpText {
         Iconized? {
             ObjectName (This is the icon of the stack called %. Double click to open the stack.)
@@ -73,7 +143,20 @@ Use the left mouse button to move it.) append } ifelse
 It can not be resized.) append } if
         } ifelse
     } def
+
+    % Destroy the stack, then its canvas (kept on the stack     % --
+    % across the super send).
     /destroy { MyCanvas /destroy super send dup null ne { DestroyCanvas } { pop } ifelse } def
+
+    % ------------------------------------------------------------------
+    % The canvas.
+
+    % Make the canvas on the frame buffer (with the stack's      % --
+    % colormap, and on NeWS 2 its visual), and map its events to the
+    % stack's methods: the mouse buttons, damage, keys, the mouse
+    % entering and leaving, and the Sun function keys (Undo, Copy,
+    % Paste and Cut become Meta-Z, C, V and X). Then shape it, make
+    % the home card current and set the cursor.
     (--
 Create and initialize the stack canvas.)
     /InitStack {
@@ -93,19 +176,20 @@ Create and initialize the stack canvas.)
             /OnExit /StackOnExit def
             /OnAgain /Redisplay def
             /OnProps /StackOnProps def
-            /OnUndo { LastEvent /ClientData 90 put StackOnMeta } def
+            /OnUndo { LastEvent /ClientData 90 put StackOnMeta } def    % Meta-Z
             /OnFront /ToFrontBack def
-            /OnCopy { LastEvent /ClientData 67 put StackOnMeta } def
+            /OnCopy { LastEvent /ClientData 67 put StackOnMeta } def    % Meta-C
             /OnOpen /FlipIconifyStack def
-            /OnPaste { LastEvent /ClientData 86 put StackOnMeta } def
+            /OnPaste { LastEvent /ClientData 86 put StackOnMeta } def   % Meta-V
             /OnFind /StackOnFind def
-            /OnCut { LastEvent /ClientData 88 put StackOnMeta } def
+            /OnCut { LastEvent /ClientData 88 put StackOnMeta } def     % Meta-X
             /OnHelp /StackOnHelp def
         end
         ReshapeStackCanvas /CurrentCard CardList 0 get store
         /CurrentBack CurrentCard /ObjectParent get store
         InitStackCanvas SelectCursor
     } doc def
+
     (-- colormap
 Returns the colormap to use in
 creating the stack canvas.)
@@ -114,12 +198,18 @@ creating the stack canvas.)
 Returns true if the stack is in 
 the iconic state.)
     /IsIconized? { Iconized? } doc def
+
+    % An icon is always retained.                               % --
     (--
 A hook called after the stack canvas is created.)
     /InitStackCanvas {
         MyCanvas /SaveBehind SaveBehind put
         MyCanvas /Retained Retained Iconized? or put
     } doc def
+
+    % The outline as a path procedure: if there is none, trace % -- proc
+    % the shape's first member and take its boundingpath, one point
+    % down (the y flip of InitMatrix).
     /StackCanvasPath {
         /StackPath load null eq {
             Drawing begin
@@ -132,12 +222,21 @@ A hook called after the stack canvas is created.)
         } if
         StackPath
     } def
+
+    % Shape the canvas: at its place on the screen (or the       % --
+    % icon's), with the outline path (scaled for an icon), and take
+    % Width and Height from the path. If the outline was rebuilt
+    % (the size changed), every object gets OnStackSize (with the old
+    % size in &OldStackWidth and &OldStackHeight) and the client
+    % Reshape. Last the editor is told StackReshaped.
     (--
 Reshape the canvas of this stack.)
     /ReshapeStackCanvas {
         /&OldStackWidth Width gdef /&OldStackHeight Height gdef hlframebuffer setcanvas
         Iconized? { IconX IconY } { ScreenX ScreenY } ifelse
         translate
+
+        % Rebuild the outline if needed; leaves true if rebuilt.
         /StackPath load null eq {
             Drawing begin
                 newpath
@@ -148,20 +247,26 @@ Reshape the canvas of this stack.)
             end
             true
         } { false } ifelse
+
+        % Shape the canvas and read back the size.
         Iconized? { IconScale dup scale } if
         StackPath MyCanvas reshapecanvas
         SetCanvas initclip
         clippath
         PathBBox /Height exch store
-        /Width exch store
+        /Width exch store                                   % rebuilt? x y
         Iconized? { true } { Retained } ifelse
         currentcanvas /Retained 3 -1 roll put
-        pop pop {
+        pop pop {                                           % rebuilt?
             ObjectDict { NIL /OnStackSize 3 -1 roll Send pop } forall
             [ ScreenX ScreenY Width Height ] /Reshape ClientSend
         } if
         StackEditor dup null eq { pop } { NIL exch /StackReshaped exch Send } ifelse
     } doc def
+
+    % A new shape drawing: copy it, forget the outline, reshape. % drawing --
+    % A member drawn with a negative size is turned round so its
+    % width and height are positive.
     (drawing --
 Change the shape of the stack)
     /SetShape {
@@ -172,9 +277,13 @@ Change the shape of the stack)
             w 0 lt { /w w neg def Matrix dup 4 get w sub 4 exch put } if
         end
     } doc def
+
+    % The shape's fill colour, white if it has none.             % -- color
     /StackColor {
         1 1 1 rgbcolor StackShape null ne { StackShape /GetFillColor ObjectSend { exch pop } if } if
     } def
+
+    % Draw the shape; an icon also gets a black outline.         % --
     (--
 Draw the stack shape.)
     /DrawStackBackground {
@@ -186,34 +295,48 @@ Draw the stack shape.)
         } if
         grestore
     } doc def
+
+    % No selection handles on an icon.                           % --
     /DrawSelect { IsIconized? not { /DrawSelect super send } if } def
+
+    % ------------------------------------------------------------------
+    % Stacking order, place and size on the screen.
+
     (--
 Send the stack to the bottom of the pile.)
     /ToBack { MyCanvas null ne { MyCanvas canvastobottom } if } doc def
     (--
 Send the stack to the top of the pile.)
     /ToFront { MyCanvas null ne { MyCanvas canvastotop } if } doc def
+
+    % The Front key: up if covered, else down.                   % --
     (--
 Send the stack to the top or bottom
 of the pile.)
     /ToFrontBack {
         MyCanvas null ne { /Obscured? MyCanvas send { ToFront } { ToBack } ifelse } if
     } doc def
+
+    % Move the window (or the icon) if the place changed.        % x y --
     (x y --
 Move the stack to a new location.)
     /Move {
         cvi exch cvi exch Iconized? { /IconX /IconY } { /ScreenX /ScreenY } ifelse
-        1 index load 4 index ne 1 index load 4 index ne or {
-            2 index promote 2 index promote MyCanvas setcanvas
+        1 index load 4 index ne 1 index load 4 index ne or {   % x y /X /Y changed?
+            2 index promote 2 index promote MyCanvas setcanvas  % store y, then x
             MoveCanvas
         } { pop pop pop pop } ifelse
     } doc def
+
+    % Move and size the window (not an icon). The shape's first  % x y width height --
+    % member and the shape are scaled to the new size, the outline
+    % is forgotten and the canvas reshaped.
     (x y width height --
 Change the size and location of the stack.)
     /Reshape {
         Iconized? { pop pop pop pop } {
             /&OldStackWidth Width gdef /&OldStackHeight Height gdef StackShape /Members get 0 get
-                begin
+            begin
                 Height div h mul /h exch round cvi store
                 Width div w mul /w exch round cvi store
                 StackShape dup /h h put
@@ -225,16 +348,28 @@ Change the size and location of the stack.)
             ReshapeStackCanvas
         } ifelse
     } doc def
+
+    % Resize keeping the place.                                  % width height --
     (width height --
 Change the size of the stack.)
     /Size { ScreenX ScreenY 4 2 roll Reshape } doc def
+
+    % A click on the stack itself: a drag moves it, a click      % --
+    % brings it to the front.
     (--
 Send the stack to the top of the pile, or move
 the stack. See also: ToFront, OnMoveObj.)
     /OnMouse { track_state /mouse_drag eq { OnMoveObj } { ToFront } ifelse } doc def
+
+    % Damage the whole canvas so it is all drawn again.          % --
     (--
 Redisplay the entire stack.)
     /Redisplay { gsave MyCanvas setcanvas clippath extenddamageall grestore } doc def
+
+    % ------------------------------------------------------------------
+    % The mouse entering and leaving, showing and hiding.
+
+    % Install the stack's colormap; tell the card.               % --
     (--
 Called when the cursor enters the stack.)
     /StackOnEnter {
@@ -246,9 +381,17 @@ Called when the cursor enters the stack.)
     (--
 Called when the cursor exits the stack.)
     /StackOnExit { Iconized? not { NIL /OnMouseExit CurrentCard Send } if } doc def
+
+    % StackFrame's Show and Hide call these to map the window.
     /ShowNow { MyCanvas canvastotop MyCanvas MapCanvas } def
     /Show { Showing? Iconized? and { DeIconifyStack } { /Show super send } ifelse } def
     /HideNow { MyCanvas UnMapCanvas } def
+
+    % ------------------------------------------------------------------
+    % Input on an icon. A showing stack does as StackFrame does; an
+    % icon opens on a double click, moves on a drag, comes to the
+    % front on a click, and has its own menu (IconMenu).
+
     /StackOnLeft {
         Iconized? {
             mouselevel 2 ge { DeIconifyStack } {
@@ -256,6 +399,10 @@ Called when the cursor exits the stack.)
             } ifelse
         } { /StackOnLeft super send } ifelse
     } def
+
+    % Possible bug (Claude): StackOnMiddle pushes LastEvent before
+    % `mouselevel 2 ge`; StackOnLeft calls mouselevel with nothing,
+    % so on an icon the event is probably left on the operand stack.
     /StackOnMiddle {
         Iconized? { LastEvent mouselevel 2 ge { DeIconifyStack } { ToFront } ifelse } {
             /StackOnMiddle super send
@@ -269,7 +416,16 @@ Called when the cursor exits the stack.)
     } def
     /StackOnAscii { Iconized? not { /StackOnAscii super send } if } def
     /StackOnAsciiUp { Iconized? not { /StackOnAsciiUp super send } if } def
+
+    % On an icon everything is aimed at the stack.               % -- obj
     /FindTargetObject { Iconized? { Self } { /FindTargetObject super send } ifelse } def
+
+    % ------------------------------------------------------------------
+    % Dragging and resizing.
+
+    % Drag the outline of the stack (or icon) on an overlay     % --
+    % canvas, then Move it there. Only icons and stacks with Drag
+    % set move; the others come to the front.
     (--
 Interactively move the stack window, if possible.
 Otherwise, bring it to the front.)
@@ -277,9 +433,14 @@ Otherwise, bring it to the front.)
         Iconized? Drag or {
             MyCanvas setcanvas
             10 dict begin
+
+                % Offset: from the pointer to the stack's corner.
                 LastX LastY neg exch neg exch 2 array astore /Offset exch def
+
+                % An overlay on the parent canvas, in the stack's
+                % coordinates; DragBound is its extent.
                 matrix currentmatrix currentcanvas dup /Parent get createoverlay setcanvas
-                1 index setmatrix
+                1 index setmatrix                           % matrix canvas
                 0 -1 translate
                 initclip
                 gsave
@@ -287,26 +448,39 @@ Otherwise, bring it to the front.)
                 clippath
                 PathBBox points2rect grestore
                 4 array astore /DragBound exch def
+
+                % Track the pointer, drawing the outline at each step.
                 LastX LastY {
                     erasepage gsave
                     Offset aload pop xyadd translate
                     StackCanvasPath stroke
                     grestore
                 } GetAnimated waitprocess aload pop erasepage Offset aload pop xyadd 4 2 roll setcanvas
-                setmatrix
+                setmatrix                                   % x y, in the stack's coordinates
+
+                % Convert to a screen position: down by the height,
+                % scaled for an icon or less the shape's offset, and
+                % up from the bottom of the screen.
                 Height sub Iconized? { IconScale mul exch IconScale mul exch } {
                     gsave
                     newpath
                     Drawing begin
                         StackShape /Members get 0 get /Path ObjectSend pathbbox xymin pop 0 xysub
-                            end
-                        grestore
+                    end
+                    grestore
                 } ifelse
-                ScreenHeight add end
-                [ 3 1 roll ] /Move Self Send
+                ScreenHeight add
+            end
+            [ 3 1 roll ] /Move Self Send
         } { ToFront } ifelse
     } doc def
+
     /MoveStackCanvas { OnMoveObj } def
+
+    % Resize by the corner nearest the pointer: the opposite     % --
+    % corner stays put, the rubber band is held to MinWidth and
+    % MinHeight (Cx, Cy with max or min), and the stack is reshaped
+    % to the rectangle. Not on an icon.
     (--
 Interactively resize the stack window
 if 'Resizable?' is true.  The user will
@@ -315,16 +489,24 @@ resize the stack by its nearest corner.)
         Iconized? not {
             Resizable? {
                 SetCanvas 10 dict begin
+
+                    % Horizontal: the fixed edge, the limit and the
+                    % operator that holds the moving edge to it.
                     Width 2 div LastX lt { 0 /max ScreenX MinWidth add } {
                         Width /min ScreenX Width add MinWidth sub
                     } ifelse
                     /Cx exch def
                     /Mx exch load def
+
+                    % Vertical, the same.
                     Height 2 div LastY lt { 0 /max ScreenY MinHeight add } {
                         Height /min ScreenY Height add MinHeight sub
                     } ifelse
                     /Cy exch def
                     /My exch load def
+
+                    % Track on an overlay of the parent, in screen
+                    % coordinates, from the fixed corner.
                     MyCanvas /Parent get setcanvas
                     MyCanvas getcanvaslocation xyadd currentcanvas dup createoverlay setcanvas
                     3 1 roll 2 copy {
@@ -335,10 +517,20 @@ resize the stack by its nearest corner.)
             } { [ (This stack is not resizable!) ] ShowError } ifelse
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Icons.
+
+    % The Open key.                                              % --
     (--
 Iconify the stack if it's an icon, or
 DeIconify it if not.)
     /FlipIconifyStack { IsIconized? { DeIconifyStack } { IconifyStack } ifelse } doc def
+
+    % Become an icon. The first time, work out the scale (about  % --
+    % 64 points high, at most a quarter, in steps of 1/20, at least
+    % 1/20) and a place (IconPosition). Reshape, tell every object
+    % OnStackIconify, and show it if it was hidden.
     (--
 Iconify the stack.)
     /IconifyStack {
@@ -359,6 +551,9 @@ Iconify the stack.)
             Showing? not { ShowNow } if
         } if
     } doc def
+
+    % Open from an icon, bring it up and tell every object       % --
+    % OnStackDeIconify. If it was not an icon, Show it.
     (--
 DeIconify the stack.)
     /DeIconifyStack {
@@ -370,13 +565,22 @@ DeIconify the stack.)
             } forall
         } { Show } ifelse
     } doc def
+
+    % An icon has the arrow pointer.                             % --
     /SelectCursor { Iconized? { /ptr MyCanvas SetCursor } { /SelectCursor super send } ifelse } def
+
+    % For StackFrame's GenDraw: a copy of the shape (members and % -- drawing
+    % matrix copied too), one point up.
     /GenDrawBackground {
         StackShape CopyDrawing dup /Members 2 copy get [ exch { CopyDrawing } forall
         ] put
         dup /Matrix 2 copy get matrix copy put
         dup /Matrix get 5 2 copy get 1 add put
     } def
+
+    % ------------------------------------------------------------------
+    % Property sheet.
+
     (-- stack|null
 The property stack of the stack.)
     /PropStack { /StackProps FindStack } doc def

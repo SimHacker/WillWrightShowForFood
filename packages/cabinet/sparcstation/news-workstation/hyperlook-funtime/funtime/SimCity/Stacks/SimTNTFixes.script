@@ -1,5 +1,36 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TNT Patches
+%
+% SimCity/Stacks/SimTNTFixes.script: fixes to TNT that SimCity needs
+%
+% Funtime source. Shipped as plain, commented PostScript in
+% distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTFixes.script; the comments
+% below the header are the original's, and so is the layout (tabs).
+%
+% What it is: patches to The NeWS Toolkit (TNT 2.0 on OpenWindows 2, TNT 3.0 on OpenWindows 3),
+% loaded into the toolkit's classes before SimCity makes any TNT widget. It is included by
+% SimCityPanel.class (`(SimTNTFixes.script) IncludeScript` at its top), so it runs once, when
+% HyperLook first loads that class, in the process loading it.
+%
+% What it patches:
+%   ClassLayout's LayoutByPlacement and MinsizeByPlacement procedures (Absolute, Calculated,
+%     Grid, Spaced) and its preferredsize; ClassItemGroup's setitemlist and itemlist;
+%     ClassPanel's CellSize: without the "gratuitous pauses" that slowed layout and let
+%     other processes see half-laid-out widgets, and without `self send`, since the method
+%     compiler does not touch these dictionaries.
+%   ClassMenu's Clone (one version for V2?, OpenWindows 2, one for 3): copy colours and 3D
+%     too, so a pinned menu looks like the menu; and set3D, passed on to the menu's clients.
+%   ClassSettings', ClassSettingsMenu's and ClassCheckBoxes' PaintItem: stipple the whole
+%     item when inactive, and draw a /Busy visual state.
+%   ClassDrawable's FBFindMenu, on OpenWindows 3 only: build the menu with a clean graphics
+%     state, and validate it there.
+%
+% Who uses what it fixes: every SimCityPanel (menu buttons, push buttons, settings, fund
+% sliders, text fields) is made of these TNT widgets.
+%
+% Sends nothing to sim.
+%
+% Header added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 % Get rid of gratuitous pauses (which really slow things down and cause
 % race conditions), and "self send"'s, since method compiler

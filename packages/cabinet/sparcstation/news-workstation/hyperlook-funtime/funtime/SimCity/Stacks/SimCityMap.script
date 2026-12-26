@@ -2,8 +2,32 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMap.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCityMap.stack, the small overall map of the city (with the
+% map-mode pallet, the legend, and the cards for choosing a scenario and generating a city).
+%
+% Used by: Stack SimCityMap in SimCityMap.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle  --   the right and middle buttons do what the left does
+%                                     (StackOnLeft: drag the window), not HyperLook's menus
+%   OnOpen    --   connect the MapView (a SimCityMapView) to sim's shared map canvas
+%   InitGame  --   reset the map pallet (sent by SimCity.script's NewGame)
+%
+% Messages from sim that reach this stack go through its objects: SetMapState, SetZoneType,
+% SetPopNRate and SetPoliceRadius are sent by the MapPallet (SimCityMapPallet.script) up to
+% the stack and on to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% -- : when the stack opens, the map view finds sim's shared map model.
 /OnOpen { NIL /ConnectModel /MapView Send } def
+
+% -- : a new game: put the map pallet back to its first mode.
 /InitGame { NIL /InitGame /MapPallet Send } def

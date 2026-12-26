@@ -2,6 +2,94 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/RootObject.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% RootObject is the class every HyperLook object descends from. Its superclass
+% is the HyperLook class (hyperlook.ps), which holds the system-wide utilities
+% (Send, ParentSend, FindBaseClass, New, colours, fonts) and is itself a
+% subclass of the NeWS ClassObject. The tree under it:
+%
+%   HyperLook (hyperlook.ps)
+%     RootObject                persistence, instance slots, scripts, clone
+%       GraphObject             matrix, size, MyStack, help text, SetScript
+%         BackGround            a list of Objects drawn under the card
+%           Card                one card of a stack; ObjectParent its background
+%           StackFrame          the stack's own layer and its window
+%             Stack             the stack: cards, file, canvas, client
+%         CardObject            what you put on a card: Button, Field, Text, ...
+%
+% RootObject knows nothing about drawing. It gives the subclasses three things:
+%
+%   - Persistence. A class declares which of its variables are saved with the
+%     object in a stack file: `/Name value pers def` (or `persist`). The names
+%     go in `persistent` (an array, in order) and `persistentdict` (for quick
+%     lookup). save15.ps writes every persistent value of an object; ReInit
+%     keeps them when it cleans out the instance.
+%   - Instance variables. `/Name value inst def` (or `instance`) lists a name
+%     in `Instance`, so NewInit copies the class's value into every new object
+%     and each object gets its own copy (a Matrix array, say, that must not be
+%     shared between objects).
+%   - Scripts. Each object has a `Script`, PostScript text that defines the
+%     user's own methods and handlers in the object's dictionary. ReInit runs
+%     it; GraphObject's SetScript changes it.
+%
+% HOW A CLASS FILE IS LOADED
+%
+% FindBaseClass (class.ps) runs a class file in a forked process with the
+% class's name already on the operand stack. Each class file starts by
+% pushing the Turing copyright string and popping it, then does
+%
+%   superclass [ ] classbegin ... classend
+%
+% (the NeWS class system: classbegin takes the name, the superclass and an
+% array of instance variable names; classend leaves the name and the new
+% class). FindBaseClass checks that exactly those two are left, and puts the
+% class in ClassDict.
+%
+% THE OBJECT MODEL
+%
+% HyperLook messages go through `Send` (`[args] /Message target Send`). If the
+% target does not define the message, `deliver` (class.ps) passes it to the
+% object's ObjectParent: a card object's parent is its card or background,
+% a card's is its background, a background's is the stack, and a stack's is
+% its client (a file). `ParentSend` sends straight to the parent. NeWS methods
+% (`args /method object send`) go through the NeWS class system instead.
+%
+% INSTANCE VARIABLES (slots; "saved" means persistent, "own" means per instance)
+%
+%   persistent      array of the persistent names
+%   persistentdict  dictionary of the persistent names; starts with ObjectName,
+%                   ObjectType, ParentDictArray, Script and MyStack
+%   Instance        array of the names copied into each instance
+%   ObjectName      own: the object's name, unique in its stack
+%   ObjectParent    own, saved: where messages it does not answer go
+%   Script          own: the object's script text
+%   ForeignScript   saved: a script in another language, compiled to Script
+%   LocalDict       saved: the user's own saved variables
+%   LocalInstances  names promoted into each object from LocalDict by ReInit
+%
+% MESSAGES
+%
+%   persist pers instance inst   declare saved and per-instance variables
+%   cleanoutclass                remove a class from ClassDict and empty it
+%   ReInit                       clean out an instance and run its script
+%   NewInit                      NeWS initialisation of a new instance
+%   clone                        copy the object (its persistent values)
+%   destroy obsolete             throw the object away
+%   Self                         the object itself (scripts use it)
+%   DoIt                         run a procedure in the object
+%   ObjectString                 "Type(Name)", for messages and logs
+%
+% The stack editor does not talk to RootObject directly; it edits objects
+% through GraphObject and CardObject (see EDITOR.md). ScriptProps, the
+% script property sheet, ends up here: SetScript stores Script and calls
+% ReInit.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/class.ps and graphobj.ps, where
+% the same jobs were done with idef, mdef and cdef.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,10 +107,24 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop HyperLook [ ] classbegin
+pop
+
+% RootObject is a subclass of the HyperLook class, with no NeWS instance
+% variables of its own (HyperLook's slots are declared with inst and pers).
+HyperLook [ ] classbegin
+
     /ClassDocumentation (This is the RootObject class,
 that supports HyperLook objects.) def
+
+    % ------------------------------------------------------------------
+    % Persistence: the names whose values are saved with an object.
+
+    % The names in order, as save15.ps writes them. Subclasses append.
     (An array of persistent variable names.) /persistent nullarray doc def
+
+    % The same names as a dictionary (name -> name), for a fast `known`.
+    % These five are always kept by ReInit, though only the subclasses'
+    % names go in the array.
     (A dictionary of persistent variable names.) /persistentdict dictbegin
         /ObjectName dup def
         /ObjectType dup def
@@ -31,6 +133,10 @@ that supports HyperLook objects.) def
         /MyStack dup def
     dictend
     doc def
+
+    % Make a name (or each name of an array) persistent.     % name|list --
+    % The first time a subclass does this it gets its own copy of
+    % persistentdict, so the superclass's dictionary is not changed.
     (name|list --
 Cause the named variable or list of variable
 names to be persistent, so the value is saved
@@ -38,19 +144,31 @@ with the object. See also: pers.)
     /persist {
         dup isarray? { { persist } forall } {
             persistentdict 1 index known { } {
+
+                % First persistent name of this class: copy the inherited dictionary.
                 currentdict /persistentdict known not {
                     /persistentdict persistentdict growabledict copy def
                 } if
+
+                % Add the name to the dictionary and to the end of the array.
                 persistentdict 1 index dup put
                 persistent [ 3 -1 roll ] append /persistent exch def
             } ifelse
         } ifelse
     } doc def
+
+    % Used inline in a definition: `/Name value pers def`.   % name val -- name val
     (name val -- name val
 Declare the name as a persistent variable. 
 See also: persist.)
     /pers { 1 index persist } doc def
+
+    % ------------------------------------------------------------------
+    % Instance variables: names each new object gets its own copy of.
+
     /Instance nullarray def
+
+    % Add a name (or each name of an array) to Instance.     % name|list --
     (name|list --
 Cause the named variable or list of variable
 names to be stored in the instance instead of
@@ -63,10 +181,15 @@ copy. See also: inst.)
             } ifelse
         } ifelse
     } doc def
+
+    % Used inline in a definition: `/Name value inst def`.   % name val -- name val
     (name val -- name val
 Declare the name as an instance variable.
 See also: instance.)
     /inst { 1 index instance } doc def
+
+    % Throw a class away: take it out of ClassDict if it is   % --
+    % the class registered there, and empty its dictionary.
     /cleanoutclass {
         ClassName (destroy class %) sprintf ShowStatus
         //ClassDict ClassName known {
@@ -74,6 +197,10 @@ See also: instance.)
         } if
         self cleanoutdict
     } def
+
+    % ------------------------------------------------------------------
+    % The slots every object has.
+
     (The name of the object.) /ObjectName null inst doc def
     (The parent of the object.) /ObjectParent null inst pers doc def
     (The script of the object. A textual version
@@ -83,21 +210,41 @@ of user-defined methods.)
 script. If not null it should be compiled to
 produce the PostScript script.)
     /ForeignScript null doc pers def
+
+    % The user's saved variables, and the names ReInit promotes from it.
     /LocalDict nulldict pers def
     /LocalInstances nulldict def
+
+    % ------------------------------------------------------------------
+    % Initialisation.
+
+    % Rebuild an instance from its class, its script and its   % --
+    % saved values. Called by NewInit and by SetScript after the script
+    % has changed.
     (--
 Reinitialize an instance by cleaning it out,
 executing the script, and installing persistent, 
 instance, and local variables.)
     /ReInit {
+
+        % Point the instance at its class again (the class may have been
+        % reloaded). The old ParentDictArray is pushed first and dropped
+        % after the def.
         ObjectType FindBaseClass dup null ne {
             ParentDictArray /ParentDictArray 3 -1 roll def
             pop
         } { pop } ifelse
+
+        % Keep a copy of everything in the instance, then undefine every
+        % name except the always-kept ones (ObjectName, ObjectType,
+        % ParentDictArray, Script, MyStack). The copy stays on the stack.
         currentdict growabledict copy [ currentdict {
             pop //persistentdict 1 index known { pop } if
         } forall
         ] { currentdict exch undef } forall
+
+        % Run the script in its own process, so an error in it is caught
+        % and kept in ScriptError rather than breaking the caller.
         Script length 0 gt {
             {
                 currentprocess /ProcessName (Exec Script) put
@@ -108,11 +255,30 @@ instance, and local variables.)
                 } if
             } fork waitprocess pop
         } if
+
+        % Put the saved values back from the copy (copy name -- copy).
         persistentdict { pop 2 copy known { 2 copy get def } { pop } ifelse } forall
-        pop Instance { currentdict 1 index known { pop } { dup load def } ifelse } forall
+        pop                                    % drop the copy
+
+        % Give the instance its own copy of every Instance variable the
+        % script did not define.
+        Instance { currentdict 1 index known { pop } { dup load def } ifelse } forall
+
+        % Promote the local instances, taking saved values from LocalDict.
         LocalInstances { LocalDict 2 index known { pop LocalDict 1 index get } if promote } forall
     } doc def
+
+    % NeWS calls NewInit on a new instance: record its type     % --
+    % (the class name) and build it with ReInit.
     /NewInit { /NewInit super send /ObjectType ClassName promote /ReInit self send } def
+
+    % ------------------------------------------------------------------
+    % Copying and destroying.
+
+    % Copy the object: a new dictionary with deep copies of    % -- clone
+    % its persistent values (drawings with CopyDrawing), a fresh copy of
+    % the script, and the same type, name and parent dictionaries. The
+    % copy has no ObjectParent; whoever pastes it sets one.
     (-- clone
 Make a copy of the object.)
     /clone {
@@ -126,14 +292,24 @@ Make a copy of the object.)
             /ParentDictArray ParentDictArray def
         dictend
     } doc def
+
+    % Empty the object's dictionary.                          % --
     (--
 Murder the object.)
     /destroy { self cleanoutdict } doc def
+
     /obsolete nullproc def
+
+    % The object itself; scripts say Self rather than self.     % -- obj
     /Self { self } def
+
+    % Run a procedure in the object (sent as a message, the    % ... args proc --
+    % object's dictionary is on the dictionary stack).
     (... args proc --
 Execute the procedure in the context
 of the object.)
     /DoIt { cvx exec } doc def
+
+    % "Type(Name)", used in status and error messages.         % -- string
     /ObjectString { (%\(%\)) [ ObjectType ObjectName ] sprintf } def
 classend

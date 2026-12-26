@@ -2,6 +2,64 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/PullDown.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% PullDown is a CardObject drawn as a box with a drop shadow and a centred
+% label. Pressing the mouse on it pops up a menu (an HLMenu, tntmenu.ps)
+% built from Value, a list of strings:
+%
+%   - each string is an item; "-" is a separator line;
+%   - an item indented (spaces or tabs) more than the one before it starts
+%     a submenu of that item, so a whole tree is written as an indented
+%     list;
+%   - choosing an item sends Action [string] to the object, where the
+%     string is the path of the item, "parent:child"; with SetLabel? the
+%     label becomes the last part of the path.
+%
+%   RootObject -> GraphObject -> CardObject -> PullDown
+%
+% The menu is built once and cached: TheMenu stores the menu in the
+% instance under its own name, so later calls get the menu instead of the
+% method. OnSize and SetMenu remove it again, and the next TheMenu builds
+% a new one.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   ShadowSize      saved: the drop shadow's size
+%   ShadowColor     saved: its colour
+%   MenuFillColor   saved: the menu's background
+%   SetLabel?       saved: a choice becomes the label
+%   Value           the list of items (default a small example)
+%   Label           the text in the box (default "pulldown")
+%   Changed?        true after the user chose an item
+%   MenuFontName MenuFontSize   saved: the menu's font
+%
+% A new pulldown is 140 by 25 at 100 50, visible.
+%
+% MESSAGES
+%
+%   DrawValue Draw            the label; the box and shadow
+%   MenuItemString n -- str   item n without its indent ("" past the end)
+%   MenuItemIndent n -- int   item n's indent (-1 past the end)
+%   CreateMenu list -- menu   an HLMenu in the pulldown's font and colours
+%   MakeMenu -- menu          the menu for items from I at one indent
+%   TheMenu  -- menu          the cached menu, built if needed
+%   DoSelect str --           a choice: maybe set the label; Action
+%   OnMouse  --               pop up the menu under the box
+%   OnSize   --               forget the menu
+%   SetMenu  text --          new items (a string is split into lines)
+%   SetValue name|str|list -- a label, or new items
+%
+% THE PROPERTY SHEETS
+%
+% PullDownProps (left out of the runtime) edits the items as text, one per
+% line, and sends SetMenu; it sets SetLabel?, the shadow and the menu font.
+% The property sheets themselves use pulldowns for choices such as fonts.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/pulldown.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,17 +77,27 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass [ ] classbegin
+pop
+
+% PullDown is a subclass of CardObject.
+/CardObject FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Defaults for a new pulldown, and its slots.
+
     /Matrix [ 1 0 0 1 100 50 ] def
     /Width 140 def
     /Height 25 def
     /Visible? true def
+
     (The size of the shadow.) /ShadowSize 3 doc inst pers def
     (The color of the shadow.) /ShadowColor 0.6 0.6 0.6 rgbcolor doc inst pers def
     (The color of the menu.) /MenuFillColor 1 1 1 rgbcolor doc pers def
     (True if the label is to be changed
 when the user makes a selection.)
     /SetLabel? true doc inst pers def
+
+    % The example items: five and six (tab-indented) are a submenu of four.
     (A list of menu items. A single '-'
 will appear as a horizontal line.)
     /Value [ (one) (two) (three) (-) (four) (	five) (	six) (seven) ] doc def
@@ -41,8 +109,15 @@ to display text in the menu.)
     (The size of the font \(in points\) which
 is used to display text in the menu.)
     /MenuFontSize 14 doc pers def
+
     /ClassDocumentation (This is the pulldown menu class.) def
     /ClassHelpText (This is a pulldown menu. Hold down the mouse to see the menu.) def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % The box (above and left of the shadow), filled, with the   % --
+    % label centred in it.
     (--
 Draw the label of the object. Usually
 called after a 'SetValue'.)
@@ -57,19 +132,29 @@ called after a 'SetValue'.)
             Label cshow grestore
         } if
     } doc def
+
+    % The shadow (a strip along the bottom and one down the      % --
+    % right), the box's outline, then the label.
     (--
 Draw the object.)
     /Draw {
         NeedsDraw? {
             gsave
             ShadowSize 0 gt {
-                ShadowSize 0 Width ShadowSize sub ShadowSize 1 sub rectpath Width ShadowSize sub 1
-                    add 0 ShadowSize 1 sub Height ShadowSize sub rectpath ShadowColor SetColor fill
+                ShadowSize 0 Width ShadowSize sub ShadowSize 1 sub rectpath
+                Width ShadowSize sub 1 add 0 ShadowSize 1 sub Height ShadowSize sub rectpath
+                ShadowColor SetColor fill
             } if
             0 ShadowSize Width ShadowSize sub Height ShadowSize sub rectpath Color SetColor stroke
             DrawValue grestore
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Building the menu from the item list.
+
+    % Item n with its leading spaces and tabs removed, or ""   % n -- string
+    % past the end of the list.
     /MenuItemString {
         dup Value length lt {
             Value exch get {
@@ -79,15 +164,22 @@ Draw the object.)
             } loop
         } { pop () } ifelse
     } def
+
+    % How many spaces and tabs item n starts with, or -1 past   % n -- int
+    % the end of the list.
     /MenuItemIndent {
         dup Value length lt {
-            Value exch get 0 {
+            Value exch get 0 {                                  % string count
                 exch 2 copy length ge { pop exit } if
                 2 copy exch get dup 32 ne exch 9 ne and { pop exit } if
                 exch 1 add
             } loop
         } { pop -1 } ifelse
     } def
+
+    % An HLMenu from a list of items (string flag proc|menu      % menulist -- menu
+    % triples), in the bold of the menu font and the pulldown's
+    % colours.
     (menulist -- menu
 Creates a real live menu from the
 list of strings. Indented items
@@ -102,6 +194,13 @@ the appropriate depths.)
         dup /MenuShadowColor ShadowColor put
         dup /MenuShadowWidth ShadowSize 1 sub 0 max put
     } doc def
+
+    % The menu for the items from I on at I's indent, I and S    % -- menu
+    % (the path so far) being variables of the caller's dictionary.
+    % An item more indented than this level turns the item before it
+    % into a submenu, made by calling MakeMenu again with S extended
+    % by "item:". The loop ends at the end of the list or at an item
+    % less indented than this level.
     (-- menu
 Makes a nested set of menus from the 
 pulldown's list of strings.)
@@ -110,11 +209,15 @@ pulldown's list of strings.)
             10 dict begin
                 /INDENT I MenuItemIndent def
                 {
+                    % This item: a line, or (string flag {S+string DoSelect}).
                     I MenuItemString dup (-) eq { pop MenuLine } {
                         MenuActive [ S 3 index append /DoSelect cvx ] cvx
                     } ifelse
                     /I I 1 add store
                     I Value length ge { exit } if
+
+                    % Next item more indented: replace this item's proc
+                    % with a submenu of the items under it.
                     I MenuItemIndent INDENT gt {
                         pop S 2 index append (:) append /S exch def
                         MakeMenu currentdict /S undef
@@ -126,6 +229,10 @@ pulldown's list of strings.)
         } if
         ] CreateMenu
     } doc def
+
+    % The menu: "no choices" (inactive) if every item is empty,   % -- menu
+    % else built from the items and at least the box's width (50 to
+    % 200). The menu is cached in the instance as TheMenu.
     (-- menu
 Returns the pulldown menu.)
     /TheMenu {
@@ -134,11 +241,18 @@ Returns the pulldown menu.)
             10 dict begin
                 /S nullstring def
                 /I 0 def
-                MakeMenu end
-                dup /MenuMinWidth Width ShadowSize sub 1 add 50 max 200 min put
+                MakeMenu
+            end
+            dup /MenuMinWidth Width ShadowSize sub 1 add 50 max 200 min put
         } ifelse
         Self /TheMenu 2 index put
     } doc def
+
+    % ------------------------------------------------------------------
+    % Choosing.
+
+    % An item was chosen (its path, "a:b:c"). With SetLabel? the  % string --
+    % label becomes the last part. Then Action [path].
     (string --
 Called when a menu item is selected.)
     /DoSelect {
@@ -149,6 +263,9 @@ Called when a menu item is selected.)
         } if
         /Changed? true promote [ exch ] /Action Self Send
     } doc def
+
+    % Pop the menu up under the box, at the object's place on    % --
+    % the screen.
     (--
 Called when the user clicks the left mouse
 button in this pulldown. Pop up a menu.)
@@ -158,16 +275,24 @@ button in this pulldown. Pop up a menu.)
             roll send
         SetCanvas initgraphics pause
     } doc def
+
+    % Forget the cached menu (its width depends on the size).    % --
     (--
 Called when the pulldown is resized.
 Throw away the menu.)
     /OnSize { Self /TheMenu undef } doc def
+
+    % New items: a string is split into lines (Str2Text), empty  % text --
+    % lines are dropped (at least one empty item stays). If the list
+    % differs from Value it is stored and the menu forgotten.
     (text --
 Set the menu of the object.)
     /SetMenu {
         dup type /stringtype eq { Str2Text } if
         [ exch { dup () eq { pop } if } forall
         ] dup length 0 eq { pop [ () ] } if
+
+        % Same as Value? (same length and every string equal)
         dup length Value length eq {
             true 0 1 3 index length 1 sub {
                 2 index 1 index get Value 3 -1 roll get ne { not exit } if
@@ -175,6 +300,8 @@ Set the menu of the object.)
         } { false } ifelse
         not { /Value exch store Self /TheMenu undef } { pop } ifelse
     } doc def
+
+    % A name or string sets the label; a list sets the items.    % name/string/list --
     (name/string/list --
 If the argument is a name or a string the
 label of the object is changed. If the

@@ -2,6 +2,43 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/tntcanvas.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HyperLook draws in canvases made by TNT, The NeWS Toolkit (OpenWindows' OPEN LOOK toolkit
+%   for NeWS). ClassHLCanvas, a subclass of ClassTrackingCanvas (track.ps), is the canvas of
+%   every stack and of objects with a canvas of their own. It turns TNT's callbacks into
+%   HyperLook messages to its Target, the object that owns it (a soft reference set by
+%   MapCanvas):
+%
+%       slot        TNT callback                         slot        TNT callback
+%       OnLeft      onpoint (left button)                OnUpdate    Paint (damage)
+%       OnMiddle    onadjust (middle button)             OnEnter     KeyStart (gets the focus)
+%       OnRight     onmenu (right button)                OnExit      KeyStop (loses the focus)
+%       OnAscii     a key down                           OnAsciiUp   a key up
+%       OnMeta      a function or meta key               OnHelp ...  Help, Again, Props, Undo,
+%                                                                    Front, Copy, Open, Paste,
+%                                                                    Find, Cut keys
+%
+%   Each slot holds a message name, sent as `NIL name Target Send`, or a procedure, sent as
+%   `[proc] /DoIt Target Send`, or null (ignored). The event is kept in LastEvent while the
+%   message runs, with the key's name in its ClientData. A right click with no OnRight shows
+%   the canvas's CanvasMenu, if it has one.
+%
+%   Changes to TNT, made as this file loads:
+%     - ClassUI's selectionpaste, selectioncopy, selectioncut and selectionprops (the OPEN LOOK
+%       Paste, Copy, Cut and Props keys) go to the focused HyperLook canvas when there is one;
+%       the original methods are kept as $selectionpaste etc. for other canvases.
+%     - CopyKey and PropsKey don't pass those keys on to X when a HyperLook canvas has the focus.
+%     - A shared track interest for the MENU button (shareddict /TrackRightService), so
+%       HyperLook canvases see right-button presses instead of TNT taking them for its menus.
+%
+%   Procedures for the rest of HyperLook: ValidCanvas?, NewCanvas, MapCanvas (which gives each
+%   mapped canvas its own event manager process, ClassEventMgr: a stack's events run there),
+%   UnMapCanvas, DestroyCanvas, ReshapeCanvas, MoveCanvas, and GetAnimated for rubber-band
+%   feedback while dragging.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,8 +56,13 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop (The last event processed by HyperLook.) /LastEvent null doc def
+pop     % the copyright notice is only a string; throw it away
+
+(The last event processed by HyperLook.) /LastEvent null doc def
+
 /ClassHLCanvas ClassTrackingCanvas [ /HLCanvas ] classbegin
+
+    % TNT canvas settings.
     /Transparent false def
     /Retained false def
     /Frontable? true def
@@ -28,8 +70,12 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
     /Helpable? true def
     /Keyable? true def
     /ClassDocumentation (This is a canvas that handles HyperLook callbacks.) def
+
+    % The object that gets the messages, and its menu.
     /Target null def
     /CanvasMenu null def
+
+    % The messages (names or procedures) for each callback; null means none.
     /OnUpdate null def
     /OnAscii null def
     /OnAsciiUp null def
@@ -49,6 +95,10 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
     /OnPaste null def
     /OnFind null def
     /OnCut null def
+
+    % ---- The OPEN LOOK Paste, Copy, Cut and Props keys ----
+
+    % Keep TNT's own methods (once, even if this file loads again).
     ClassUI /$selectionpaste known not {
         ClassUI /$selectionpaste ClassUI /selectionpaste get put
     } if
@@ -57,6 +107,10 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
     ClassUI /$selectionprops known not {
         ClassUI /$selectionprops ClassUI /selectionprops get put
     } if
+
+    % event original-method handler --   (installed in ClassUI)
+    % If a HyperLook canvas has the keyboard focus, hand the key to that canvas's handler
+    % (SendCanvasHandler); otherwise run TNT's original method.
     /HLKey {
         /currentfocus ClassFocus send
         dup type /canvastype eq { /HLCanvas known } { pop false } ifelse
@@ -64,16 +118,21 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
             pop cvx exec
         } ifelse
     } /installmethod ClassUI send
+
     /selectionpaste { /$selectionpaste /HandlePaste /HLKey self send } /installmethod ClassUI send
     /selectioncopy { /$selectioncopy /HandleCopy /HLKey self send } /installmethod ClassUI send
     /selectioncut { /$selectioncut /HandleCut /HLKey self send } /installmethod ClassUI send
     /selectionprops { /$selectionprops /HandleProps /HLKey self send } /installmethod ClassUI send
+
+    % -- bool : don't pass Copy and Props to X while a HyperLook canvas has the focus.
     /SendToX? {
         /currentfocus ClassFocus send
         dup type /canvastype eq { /HLCanvas known } { pop false } ifelse
         { false } { /SendToX? super send } ifelse
     } 2 copy /installmethod CopyKey send
     /installmethod PropsKey send
+
+    % The handlers those keys reach: each sends the matching message to the Target.
     /HandleHelp { /OnHelp sendtarget } def
     /HandleAgain { /OnAgain sendtarget } def
     /HandleProps { /OnProps sendtarget } def
@@ -84,14 +143,25 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
     /HandlePaste { /OnPaste sendtarget } def
     /HandleFind { /OnFind sendtarget } def
     /HandleCut { /OnCut sendtarget } def
+
+    % ---- The keyboard ----
+
+    % event -- keytypes true
+    % The canvas gets the focus: send OnEnter, and ask for these kinds of key events.
     /KeyStart {
         /OnEnter sendtarget [ V2? not { /ComposedChar } if
         /MetaKey /StandardKey V2? not { /StandardKeyUp } if
         /FunctionKey ] true
     } def
+
     /KeyStop { /OnExit sendtarget } def
+
+    % event -- : a key, with its name in ClientData.
     /StandardKey { dup /ClientData 1 index /Name get put /OnAscii sendtarget } def
     /StandardKeyUp { dup /ClientData 1 index /Name get put /OnAsciiUp sendtarget } def
+
+    % event -- : a function or meta key; the bare Left and Right (the meta keys themselves)
+    % are ignored.
     /FunctionKey {
         dup /Name get dup /FunctionLeft eq exch /FunctionRight eq or { pop } {
             dup /ClientData 1 index /Name get put
@@ -99,25 +169,34 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
         } ifelse
     } def
     /MetaKey //FunctionKey def
+
+    % ---- The right (MENU) button ----
+
+    % One track interest for the MENU button, shared by every HyperLook canvas in the server.
     shareddict /TrackRightService known not {
         shareddict /TrackRightService growabledict /Default [ MenuButton ] /new ClassTrackInterest
             send
         put
         shareddict /TrackRightService get /addclient GlobalEventMgr send
     } if
+
     /HyperLookTrackRight? true def
+
+    % Joining and leaving the focus and tracking services with the canvas.
     /activate {
         self /addnoticer ClassFocus send
         self /addforwarder ClassFocus send
         /activate super send
         HyperLookTrackRight? { self /addclient shareddict /TrackRightService get send } if
     } def
+
     /deactivate {
         self /removenoticer ClassFocus send
         self /removeforwarder ClassFocus send
         HyperLookTrackRight? { self /removeclient shareddict /TrackRightService get send } if
         /deactivate super send
     } def
+
     /settrackable {
         EventMgr null ne HyperLookTrackRight? and {
             self 1 index { /addclient } { /removeclient } ifelse
@@ -125,12 +204,20 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
         } if
         /settrackable super send
     } def
+
     /HandleFocusNotice { pop } def
+
+    % ---- The mouse ----
+
+    % -- event : the event being tracked (track.ps keeps it in track_evt), or a new one.
     /mouseevent {
         currentprocess /track_evt 2 copy known { get } { pop pop createevent } ifelse
     } def
+
     /onadjust { mouseevent /OnMiddle sendtarget } def
     /onpoint { mouseevent /OnLeft sendtarget } def
+
+    % The right button: OnRight if set, else show CanvasMenu.
     /onmenu {
         /OnRight load null ne { mouseevent /OnRight sendtarget } {
             /CanvasMenu load null ne {
@@ -138,9 +225,18 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
             } if
         } ifelse
     } def
+
+    % ---- Painting, and sending ----
+
     /Paint { createevent /OnUpdate sendtarget } def
     /CanvasPaint { /Paint super send } def
+
+    % event slotname -- : send the slot's message to the Target.
     /sendtarget { load Target sendit } def
+
+    % event message target --
+    % Remember the event, and send: a name as `NIL name target Send`, anything else (a
+    % procedure) as `[it] /DoIt target Send`; with the canvas current.
     /sendit {
         /LastEvent 4 -1 roll store
         exch dup null ne {
@@ -152,7 +248,10 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
             grestore
         } { pop pop } ifelse
     } def
+
     /path { pop pop pop pop } def
+
+    % -- bool : is another canvas on top of part of this one?
     /Obscured? {
         gsave
         self setcanvas
@@ -167,10 +266,18 @@ pop (The last event processed by HyperLook.) /LastEvent null doc def
     } def
 classend
 def
+
+% ---- Procedures on HyperLook canvases ----
+
+% canvas -- bool
 (canvas -- bool
 Returns true if given a valid
 HyperLook canvas.)
 /ValidCanvas? { dup type /canvastype eq { /HLCanvas known } { pop false } ifelse } doc def
+
+% canvas --
+% In a process of its own (a new process group): unmap and deactivate it, destroy its menu,
+% forget its Target, and destroy its children the same way.
 (canvas --
 Destroy a HyperLook canvas.)
 /DestroyCanvas {
@@ -193,6 +300,10 @@ Destroy a HyperLook canvas.)
         } ClassHLCanvas send
     } fork waitprocess pop pop
 } doc def
+
+% canvas --
+% Point it at Self, give it an event manager process of its own (robust, so an error doesn't
+% kill it, with output to the console), activate it, paint it, and map it.
 (canvas --
 Map a HyperLook canvas onto 
 the screen, activating it.)
@@ -211,29 +322,44 @@ the screen, activating it.)
     grestore
     /map exch send
 } doc def
+
+% canvas --
 (canvas --
 Unmap a HyperLook canvas from
 the screen, deactivating it.)
 /UnMapCanvas { /unmap 1 index send /deactivate exch send pause } doc def
+
+% parent [colormap [visual]] -- canvas
 (parent [cm [vis]] -- canvas
 Make a new HyperLook canvas,
 given its parent, and optional
 colormap \(with visual in V2\).)
 /NewCanvas { /new ClassHLCanvas send /basic 1 index SetCursor pause } doc def
+
+% canvas|null --
 (canvas --
 Reshape a HyperLook canvas to
 the current path.)
 /ReshapeCanvas { dup null eq { pop } { 0 0 0 0 /reshape 6 -1 roll send } ifelse } doc def
+
+% x y --
 (x y --
 Move a HyperLook canvas to the
 given position in its parent's
 coordinate system.)
 /MoveCanvas { gsave currentcanvas dup /Parent get setcanvas /move exch send grestore } doc def
+
+% ---- Dragging with feedback ----
+
 /DragProc null def
 /DragBound [ ] def
 /DragData [ ] def
 /DragX 0 def
 /DragY 0 def
+
+% x y proc -- process
+% Track the mouse, calling proc with the pointer's x y at each move to draw the feedback; when
+% the button comes up, return a process whose result (waitprocess) is [ x y ] where it ended.
 (x y proc -- process
 Track mouse input providing animated
 feedback. Takes an initial \(x,y\)

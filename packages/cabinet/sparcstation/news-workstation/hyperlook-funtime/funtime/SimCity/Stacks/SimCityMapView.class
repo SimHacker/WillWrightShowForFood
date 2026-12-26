@@ -2,34 +2,81 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapView.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the small map of the whole city in the map window: a SharedView of sim's
+% /SimCityMap model (3 pixels a tile, 120 by 100 tiles), with a yellow rectangle over it for
+% each editor view, showing where that view is looking. Dragging a rectangle pans that
+% editor view; the left (point) button drags with inertia (DoDragInertia: let go while
+% moving and the view keeps sliding), the others without (DoDrag). A drag outside every
+% rectangle stops them all.
+%
+% Superclass: SharedView (SharedView.class) -> CardObject.
+%
+% Used by: SimCityMapView MapView in SimCityMap.stack (connected by SimCityMap.script's OnOpen).
+%
+% Methods:
+%   ConnectModel   --          find sim's /SimCityMap model (Model, null if not there yet)
+%   destroy        --          let go of /Sim (see SimCitySim.class), then destroy
+%   EditorModel    -- entry|null   sim's /SimCityEditor model entry, kept once found: its
+%                              views are the editor views whose rectangles are drawn
+%   OnOpen         --          SharedView's OnOpen, then ConnectModel
+%   Draw           --          paint the map, or FillColor if there is no model
+%   UpdateModel    x y w h --  from the model: repaint all of it (the rectangles too)
+%   PaintView      --          the map, then each editor view's ViewRect in yellow
+%   ViewTransform  --          the HyperLook object's own matrix (InitMatrix)
+%   TileTransform  --          tile coordinates: 3 pixels a tile, y up from the bottom row
+%   OnMouse        --          inertia with the PointButton (DoInertia? true), else not
+%   FreezeAll      --          stop every editor view panning
+%   MouseDrag      --          find the editor view whose rectangle is under the mouse, and
+%                              let it drag (at -3/16 scale: map pixels to editor pixels,
+%                              the other way round); none: FreezeAll
+%
+% Sends nothing to sim; the editor views it moves tell sim themselves.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /SharedView FindBaseClass [ ] classbegin
+
     /MyView /SimCityMap def
     /Model null def
+
+    % -- : the model's registry entry, or null.
     /ConnectModel { shareddict /SharedModels get MyView null ?get /Model exch def } def
+
     /destroy { /Sim unpromote /destroy super send } def
+
+    % -- entry|null : the editor model's entry; once found it is promoted, so this method
+    % is only called until then.
     /EditorModel {
         shareddict /SharedModels get /SimCityEditor null ?get dup null ne {
             /EditorModel 1 index promote
         } if
     } def
+
     /OnOpen { /OnOpen super send ConnectModel } def
+
+    % -- : the map, or a blank.
     /Draw {
         NeedsDraw? {
             Model null eq { 0 0 Width Height rectpath FillColor setcolor fill } { PaintView } ifelse
         } if
     } def
+
+    % x y w h -- : repaint the whole map whatever changed (the rectangles must be redrawn).
     /UpdateModel { pop pop pop pop Opened { PaintView } if } def
+
+    % -- : the map, then the editor views' rectangles in yellow.
     /PaintView {
         Model dup null eq { pop } {
             gsave
             SetCanvas 0 0 Width Height rectpath clip
             newpath
             begin
-                canvas width height end
+                canvas width height end                   % canvas w h
                 scale
                 dup null eq { pop clippath FillColor setcolor fill } {
                     imagecanvas
+
                     TileTransform 0 setlinewidth
                     1 1 0 setrgbcolor
                     EditorModel dup null eq { pop } {
@@ -40,29 +87,42 @@
                 grestore
         } ifelse
     } def
+
     /ViewTransform { InitMatrix } def
+
+    % -- : tiles: 3 pixels each, row 0 at the top (y flipped round the 100 rows).
     /TileTransform { ViewTransform 3 3 scale 0 100 translate 1 -1 scale } def
+
     /DoInertia? false def
+
+    % -- : the PointButton drags with inertia; any other button without.
     /OnMouse { /DoInertia? LastEvent /Name get PointButton eq def MouseDrag } def
+
+    % -- : every editor view stops panning.
     /FreezeAll {
         EditorModel dup null eq { pop } { /views get { /PanStop exch send } forall } ifelse
     } def
+
+    % -- : hand the drag to the first editor view whose rectangle holds the mouse.
     /MouseDrag {
         EditorModel dup null eq { pop } {
             gsave
             SetCanvas TileTransform true LastEvent begin
-                XLocation YLocation end
+                XLocation YLocation end                   % entry true x y
                 4 -1 roll /views get {
                     2 index 2 index /ViewRect 3 index send
                     aload pop pointinrect? {
+                        % Found: the drag in editor pixels, 16 a tile against our 3,
+                        % and the other way, since dragging the map moves the view.
                         ViewTransform -3 16 div dup scale
                         DoInertia? { /DoDragInertia } { /DoDrag } ifelse
                         exch send
-                        3 -1 roll pop false 3 1 roll exit
+                        3 -1 roll pop false 3 1 roll exit     % false x y: found one
                     } { pop } ifelse
                 } forall
                 pop pop { FreezeAll } if
                 grestore
         } ifelse
     } def
+
 classend

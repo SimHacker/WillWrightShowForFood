@@ -1,3 +1,24 @@
+% SimCity/Stacks/SimTNTPieCanvas.class: the TNT pie menu canvas, as a class HyperLook can find
+%
+% Funtime source. Shipped as plain PostScript in distribution/openlook-cdrom/SimCity.tar.Z,
+% SimCity/Stacks/SimTNTPieCanvas.class, with no comments; this header is new.
+%
+% What it is: an empty subclass of ClassPieMenuCanvas, defined in pie.ps (Don Hopkins's pie
+% menus for TNT). A ClassPieMenuCanvas pops up its pie menu on the right (menu) button. The
+% subclass exists so that HyperLook's FindBaseClass can load it by name from
+% SimTNTPieCanvas.class, the way SimCityPanel finds its PanelClass.
+%
+% Superclass: ClassPieMenuCanvas (pie.ps), and through it ClassCanvas (TNT).
+%
+% Used by: SimCityPieMenu.class and PieMenu.class, as their PanelClass; both include pie.ps
+% first, so ClassPieMenuCanvas exists when this file loads. SimCityEditor.stack's
+% SimCityPieMenu (the tool pie menu over the editor view) is one.
+%
+% No methods of its own. Unlike the other SimTNT classes it does not go numb: with Control
+% held the editor still gets the pie menu.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 ClassPieMenuCanvas
 [
 ]

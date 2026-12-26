@@ -2,6 +2,63 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Slider.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% Slider is a CardObject that holds a whole number between MinValue and
+% MaxValue. It comes in two types:
+%
+%   /Bar        a bar filled in ValueColor up to the value, the rest in
+%               FillColor, with the number written at the edge; dragging
+%               sets the value to where the mouse is
+%   /ScrollBar  a scroll bar, horizontal or vertical, drawn and tracked by
+%               the shared scroll bar code in hscroll.ps and vscroll.ps
+%
+% When the user changes the value it sends Action [Value] to itself.
+%
+%   RootObject -> GraphObject -> CardObject -> Slider
+%
+% The scroll bar code is shared with List and Text: HScrollBar and
+% VScrollBar (hscroll.ps, vscroll.ps) are dictionaries of procedures that
+% are copied into the class here, and they call back the HScroll... and
+% VScroll... names defined below for the bar's place, size, value, range,
+% page size and colours, and to jump.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   SliderType      saved: /Bar or /ScrollBar
+%   Box?            saved: a bar has an outline
+%   ShowValue?      saved: a bar shows its number
+%   Vertical?       saved: runs up and down
+%   Editable?       saved: the user can change it
+%   MinValue MaxValue  saved: the range
+%   Value           the value (whole number)
+%   ValueColor      saved: the filled part of a bar, the thumb of a scroll bar
+%   Changed?        true after the user changed it
+%
+% A new slider is a scroll bar, 130 by 20 at 100 80, range 10 to 100,
+% value 80.
+%
+% MESSAGES
+%
+%   ClassHelpText            the type, the range and the value
+%   Active? -- bool          range not empty and value inside it
+%   RelValue -- 0..1         the value as a fraction of the range
+%   ValuePos -- pos          where the value is, in points along the bar
+%   DrawActiveBar DrawInActiveBar  the two looks of a bar
+%   ConvertValue n -- str    the number as shown (redefine for units)
+%   Draw OnMouse OnMouseBar  draw; track the mouse
+%   SetValue n --            set the value, held to the range
+%   SetRange min val max --  set the range and the value
+%
+% THE PROPERTY SHEETS
+%
+% SliderProps (left out of the runtime) sets the type, Box?, ShowValue?,
+% Vertical?, Editable?, the range (SetRange) and ValueColor.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/slider.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,11 +76,19 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass [ ] classbegin
+pop
+
+% Slider is a subclass of CardObject.
+/CardObject FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Defaults for a new slider, and its slots.
+
     /Matrix [ 1 0 0 1 100 80 ] def
     /Width 130 def
     /Height 20 def
     /Visible? true def
+
     (The type of the slider: /Bar, or /ScrollBar.) /SliderType /ScrollBar doc inst pers def
     (True if there is a box around the slider.) /Box? true doc inst pers def
     (True if the value of the slider is shown.) /ShowValue? true doc inst pers def
@@ -36,8 +101,11 @@ than its width.)
     (The value of the slider.) /Value 80 doc def
     (The color of the slider's value part.) /ValueColor 0.5 0.5 0.8 rgbcolor doc inst pers def
     (True if the slider's value has been changed.) /Changed? false doc def
+
     /ClassDocumentation (This is the slider class.
 It supports two types: /Bar and /ScrollBar.) def
+
+    % The help: what kind it is, its range and value.            % -- string
     /ClassHelpText {
         SliderType /Bar eq {
             (This is a value slider.) Editable? {
@@ -47,15 +115,26 @@ It supports two types: /Bar and /ScrollBar.) def
         Value MaxValue MinValue ( It ranges currently from % to %. The current value is %) sprintf
             append
     } def
+
+    % ------------------------------------------------------------------
+    % The shared scroll bar code and the hooks it calls.
+
+    % Copy the scroll bar procedures (hscroll.ps, vscroll.ps) in.
     HScrollBar { def } forall
     VScrollBar { def } forall
+
+    % Horizontal: the bar fills the object; the scroll value is
+    % the value from MinValue; a page is a tenth of the range (at
+    % least 2); a jump adds to the value.
     /HScrollX 0 def
     /HScrollY 0 def
     /HScrollW { Width } def
     /HScrollValue { Value MinValue sub } def
     /HScrollMax { MaxValue MinValue sub } def
     /HScrollPageSize { MaxValue MinValue sub 10 div cvi 2 max } def
-    /HScrollJump { /Value exch Value add store } def
+    /HScrollJump { /Value exch Value add store } def          % delta --
+
+    % Vertical: the same, with the height.
     /VScrollX 0 def
     /VScrollY 0 def
     /VScrollH { Height } def
@@ -63,10 +142,16 @@ It supports two types: /Bar and /ScrollBar.) def
     /VScrollMax //HScrollMax def
     /VScrollPageSize //HScrollPageSize def
     /VScrollJump //HScrollJump def
+
+    % Colours.
     /ScrollColor { ValueColor } def
     /ScrollStroke { Color } def
     /ScrollFill { FillColor } def
     /ScrollPreview 0 def
+
+    % ------------------------------------------------------------------
+    % The value as a position.
+
     (-- boolean
 Returns true when the slider is active.)
     /Active? { MinValue MaxValue lt Value MinValue ge and Value MaxValue le and } doc def
@@ -74,6 +159,8 @@ Returns true when the slider is active.)
 Returns the relative value position
 \(relative number between 0 and 1\).)
     /RelValue { Value MinValue sub MaxValue MinValue sub div } doc def
+
+    % Inside the one-point border.
     (-- pos
 Returns the absolute value position.)
     /ValuePos {
@@ -81,11 +168,21 @@ Returns the absolute value position.)
             RelValue Width 2 sub mul 1 add cvi
         } ifelse
     } doc def
+
+    % ------------------------------------------------------------------
+    % Drawing a bar.
+
+    % The outline, the value part in ValueColor, the rest in    % --
+    % FillColor, and the number at the edge between them: past the
+    % middle of the range it goes inside the value part (in
+    % FillColor), else outside it (in ValueColor).
     /DrawActiveBar {
         gsave
         0 0 Width Height rectpath clip
         newpath
         Box? { Color SetColor 0 1 Width 1 sub Height 1 sub rectpath stroke } if
+
+        % The two parts.
         Vertical? {
             1 1 Width 2 sub ValuePos 1 sub rectpath ValueColor SetColor fill
             1 ValuePos Width 2 sub Height ValuePos sub 1 sub rectpath
@@ -94,6 +191,8 @@ Returns the absolute value position.)
             ValuePos 1 Width ValuePos sub 1 sub Height 2 sub rectpath
         } ifelse
         FillColor SetColor fill
+
+        % The number.
         ShowValue? {
             SetFont Vertical? {
                 Width 2 div ValuePos moveto
@@ -111,18 +210,24 @@ Returns the absolute value position.)
         } if
         grestore
     } def
+
+    % An empty bar, when the value is outside the range.          % --
     /DrawInActiveBar {
         gsave
         Box? { 0 1 Width 1 sub Height 1 sub rectpath Color SetColor stroke } if
         1 1 Width 2 sub Height 2 sub rectpath FillColor SetColor fill
         grestore
     } def
+
+    % The number as text, in a buffer compiled into the procedure.
     /STR 64 string def
     (value -- string
 Convert the integer value to
 a string for display.)
     /ConvertValue { //STR cvs } doc def
     currentdict /STR undef
+
+    % A bar or a scroll bar.                                      % --
     (--
 Draw the slider.)
     /Draw {
@@ -135,12 +240,21 @@ Draw the slider.)
             grestore
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % The mouse.
+
+    % Drag on a bar: the value follows the mouse, as the         % --
+    % fraction of the length times the range, plus MinValue.
     /OnMouseBar {
         LastX LastY {
-            Vertical? { exch pop Height } { pop Width } ifelse
+            Vertical? { exch pop Height } { pop Width } ifelse     % pos length
             exch MaxValue MinValue sub mul exch div MinValue add SetValue
         } GetAnimated waitprocess pop
     } def
+
+    % Track a bar or a scroll bar; if the value changed, send    % --
+    % Action [Value]. The old value stays on the stack meanwhile.
     (--
 Called when the user clicks the left mouse
 button in this slider. Track the slider.)
@@ -157,6 +271,12 @@ button in this slider. Track the slider.)
             grestore
         } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Value and range.
+
+    % Round, hold to the range, store and redraw (a scroll bar   % value --
+    % only moves its thumb).
     (value --
 Change the value of the slider. The
 value must lie between the minvalue
@@ -172,6 +292,9 @@ and maxvalue of the slider. See
         } { pop } ifelse
         grestore
     } doc def
+
+    % Set all three, rounded, min held at or below max and the   % minvalue value maxvalue --
+    % value between them; redraw if anything changed.
     (minvalue value maxvalue --
 Change the range of the slider. The
 minvalue must be less or equal to the

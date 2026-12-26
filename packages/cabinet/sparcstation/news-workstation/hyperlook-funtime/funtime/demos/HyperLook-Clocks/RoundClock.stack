@@ -2,31 +2,91 @@
 %
 % Funtime source. Shipped plain in distribution/openlook-cdrom/HyperLook-Clocks.tar.Z, RoundClock.stack;
 % decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+%
+% A round clock you can resize: one Clock object (Clock.class), the Roman face, filling a round
+% window. The window's shape is a circle (StackShape and StackPath). A transparent button over the
+% whole window, ResizeCircle, resizes the window when pressed near its rim and passes other
+% presses on; the clock sends its own presses to that button. Point at the clock and press Props
+% to edit it in ClockEditor.stack.
+%
+% Objects: the stack editor object (the stack's own); card #5 with ResizeCircle and the clock.
+% Classes: StackEditor, Button, Clock (loaded from Clock.class when the stack is read).
+%
+% How to read a stack file. HyperLook/src/HyperLook/load15.ps reads it (and loaddraw.ps the drawings):
+%   1.5e0 HLBEGIN ... HLEND        the stack, for version 1.5 of the loader
+%   /Class (name) (script) BO      begin an object: a new dictionary, taking the next number in load order.
+%                                  The script is a string of PostScript, run when the object is defined;
+%                                  "(X.script) IncludeScript" reads a shared script file from the stack's
+%                                  folder. Names like #6 are the editor's names for unnamed objects
+%   matrix w h parent local DG     its graphics: Matrix, Width, Height, ObjectParent (N #g is the Nth object
+%                                  loaded; null for the stack), LocalDict
+%   font size color fill visible? focus? value label DC
+%                                  its card-object variables: FontName, FontSize, Color, FillColor,
+%                                  Visible?, Focus?, Value, Label (a null leaves one unset)
+%   /Key value def                 its other properties
+%   DO                             define it: find the class (FindBaseClass), run the script, ReInit
+%   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
+%                                  every card. /CardList [ ... ] def holds the stack's cards
+%   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
+%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
+%                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
+%                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
+%                                  black and white. Drawing elements take load numbers too, so a drawing can
+%                                  use an element again as N #g
+%   [ (...) (...) ] MS             a long string written in pieces, joined when loaded
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 % HyperLook stack (c)1992 Turing Institute
 % Creator: hopkins
 1.5 HLBEGIN
+
+    % The stack: the round clock, 115 by 114. No script.
     /Stack (RoundClock) () BO
         [ 1 0 0 1 0 0 ] 115 114 null null DG
         /HelpText null def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /SelectColor 1 0 0 rgbcolor def
-            /ResizeColor 0 0 0 rgbcolor def
-            /CenterColor 0 0 0 rgbcolor def
-            /DragColor 1 0 0 rgbcolor def
-            /EditInvisible? true def
-            /EditorGrid 1 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (ResizeCircle) (/OnMouse {	% --
+
+        % The stack's own object: the stack editor, which StackFrame talks to in Edit Mode.
+        /Objects [
+
+            % #StackEditor: the stack editor object, which StackFrame talks to in Edit Mode: its
+            % colours for selecting, resizing, the centre and dragging, invisible objects shown
+            % while editing, a grid of 1, the border, and where pasted objects go.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /SelectColor 1 0 0 rgbcolor def
+                /ResizeColor 0 0 0 rgbcolor def
+                /CenterColor 0 0 0 rgbcolor def
+                /DragColor 1 0 0 rgbcolor def
+                /EditInvisible? true def
+                /EditorGrid 1 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        % The one card.
+        /CardList [
+
+            % Card #5: the only card. Its background (#0) is built inline in its DG line and is
+            % empty.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                    /Objects [ ] def
+                DO null DG
+
+                % The resize button and, on top of it, the clock.
+                /Objects [
+
+                    % ResizeCircle (Button): a transparent button over the whole window, glued on
+                    % all sides. OnMouse measures how far the press is from the centre, in a square
+                    % of side 1: from 0.4 out (the rim) it resizes the stack (OnSizeObj); nearer the
+                    % middle it passes the press to its parent (ParentSend), which moves the window.
+                    /Button (ResizeCircle) (/OnMouse {	% --
 	gsave
 		SetCanvas
 		Width Height scale
@@ -40,60 +100,81 @@
 		NIL /OnMouse ParentSend
 	} ifelse
 } def) BO
-                [ 1 0 0 1 0 0 ] 114 112 2 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
-                /HelpText (This is the resize button.) def
-                /GlueN true def
-                /GlueE true def
-                /GlueS true def
-                /GlueW true def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Transparent def
-                /DrawingData null def
-            DO /Clock (Roman) (/OnMouse {
+                        [ 1 0 0 1 0 0 ] 114 112 2 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+
+                        /HelpText (This is the resize button.) def
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW true def
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Transparent def
+                        /DrawingData null def
+                    DO
+
+                    % Roman (Clock): the clock, with a face of Roman numerals and its two hands as
+                    % drawings (Clock.class scales the face to fit and turns the hands; a timer
+                    % redraws it when the minute changes). Its OnMouse sends the press to
+                    % ResizeCircle, or to the stack if there is none.
+                    /Clock (Roman) (/OnMouse {
   NIL /OnMouse
   MyStack /ResizeCircle FindObject
   dup null eq { pop MyStack } if
   Send
 } def) BO
-                [ 1 0 0 1 8 9 ] 98 96 2 #g null DG
-                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
-                    () DC
-                /GlueN true def
-                /GlueE true def
-                /GlueS true def
-                /GlueW true def
-                /FaceDrawing BD MX 0 0 200 200 false Bl false Wh 9 DR [ MX 0 0 200 200 false Bl
-                    false Wh 5 DR [ MX 0 200 200 -200 false Bl true 1 1 0.75 5 OV MX 84 164 35.9993
-                    33.6 true Bl false Wh 5 /Times-Bold /Left [ (XII) ] TE MX 140 152 9.33582 33.6
-                    true Bl false Wh 5 /Times-Bold /Left [ (I) ] TE MX 160 120 18.6716 33.6 true Bl
-                    false Wh 5 /Times-Bold /Left [ (II) ] TE MX 164 84 28.0074 33.6 true Bl false Wh
-                    5 /Times-Bold /Left [ (III) ] TE MX 156 48 26.6635 33.6 true Bl false Wh 5
-                    /Times-Bold /Left [ (IV) ] TE MX 136 16 17.3276 33.6 true Bl false Wh 5
-                    /Times-Bold /Left [ (V) ] TE MX 88 0 26.6635 33.6 true Bl false Wh 5 /Times-Bold
-                    /Left [ (VI) ] TE MX 40 16 35.9993 33.6 true Bl false Wh 5 /Times-Bold /Left [
-                    (VII) ] TE MX 16 48 45.3351 33.6 true Bl false Wh 5 /Times-Bold /Left [ (VIII) ]
-                    TE MX 8 84 26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (IX) ] TE MX 20
-                    120 17.3276 33.6 true Bl false Wh 5 /Times-Bold /Left [ (X) ] TE MX 44 152
-                    26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (XI) ] TE ] ME ] 236 304 ME
-                    ED def
-                /HourHandDrawing BD MX 0 0 192 156 false Bl false Wh 9 DR [ MX 0 0 192 156 false Bl
-                    false Wh 1 DR [ 3.43 0 0 3.46 18 22 40.2332 32 true Bl false Wh 9 [ 32 32
-                    40.2332 15.6069 32 0 0 8 0 24 32 32 40.2332 15.6069 ] PO 3.43 0 0 3.46 18 22
-                    40.2332 32 true Wh false Wh 1 [ 32 32 40.2332 15.6069 32 0 0 8 0 24 32 32
-                    40.2332 15.6069 ] PO MX 0 0 192 156 false Bl false Wh 1 DR [ MX 0 156 192 -156
-                    false Bl false Wh 1 RE ] ME ] ME ] 376 420 ME ED def
-                /MinuteHandDrawing BD MX 0 0 320 164 false Bl false Wh 9 DR [ MX 0 0 320 164 false
-                    Bl false Wh 9 DR [ MX 0 100 244 -36 false Bl true Bl 9 RE MX 212 0 108 164 false
-                    Bl true Bl 9 [ 20 84 0 0 108 84 0 164 ] PO ] ME ] 344 516 ME ED def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 8 9 ] 98 96 2 #g null DG
+                        /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
+                            () DC
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW true def
+
+                        % The face: a group of an oval and the twelve numerals I to XII as text.
+                        /FaceDrawing BD MX 0 0 200 200 false Bl false Wh 9 DR [ MX 0 0 200 200 false Bl
+                            false Wh 5 DR [ MX 0 200 200 -200 false Bl true 1 1 0.75 5 OV MX 84 164 35.9993
+                            33.6 true Bl false Wh 5 /Times-Bold /Left [ (XII) ] TE MX 140 152 9.33582 33.6
+                            true Bl false Wh 5 /Times-Bold /Left [ (I) ] TE MX 160 120 18.6716 33.6 true Bl
+                            false Wh 5 /Times-Bold /Left [ (II) ] TE MX 164 84 28.0074 33.6 true Bl false Wh
+                            5 /Times-Bold /Left [ (III) ] TE MX 156 48 26.6635 33.6 true Bl false Wh 5
+                            /Times-Bold /Left [ (IV) ] TE MX 136 16 17.3276 33.6 true Bl false Wh 5
+                            /Times-Bold /Left [ (V) ] TE MX 88 0 26.6635 33.6 true Bl false Wh 5 /Times-Bold
+                            /Left [ (VI) ] TE MX 40 16 35.9993 33.6 true Bl false Wh 5 /Times-Bold /Left [
+                            (VII) ] TE MX 16 48 45.3351 33.6 true Bl false Wh 5 /Times-Bold /Left [ (VIII) ]
+                            TE MX 8 84 26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (IX) ] TE MX 20
+                            120 17.3276 33.6 true Bl false Wh 5 /Times-Bold /Left [ (X) ] TE MX 44 152
+                            26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (XI) ] TE ] ME ] 236 304 ME
+                            ED def
+
+                        % The hour hand: polygons and a rectangle, pointing right; Clock.class turns
+                        % it.
+                        /HourHandDrawing BD MX 0 0 192 156 false Bl false Wh 9 DR [ MX 0 0 192 156 false Bl
+                            false Wh 1 DR [ 3.43 0 0 3.46 18 22 40.2332 32 true Bl false Wh 9 [ 32 32
+                            40.2332 15.6069 32 0 0 8 0 24 32 32 40.2332 15.6069 ] PO 3.43 0 0 3.46 18 22
+                            40.2332 32 true Wh false Wh 1 [ 32 32 40.2332 15.6069 32 0 0 8 0 24 32 32
+                            40.2332 15.6069 ] PO MX 0 0 192 156 false Bl false Wh 1 DR [ MX 0 156 192 -156
+                            false Bl false Wh 1 RE ] ME ] ME ] 376 420 ME ED def
+
+                        % The minute hand: a rectangle and a polygon.
+                        /MinuteHandDrawing BD MX 0 0 320 164 false Bl false Wh 9 DR [ MX 0 0 320 164 false
+                            Bl false Wh 9 DR [ MX 0 100 244 -36 false Bl true Bl 9 RE MX 212 0 108 164 false
+                            Bl true Bl 9 [ 20 84 0 0 108 84 0 164 ] PO ] ME ] 344 516 ME ED def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (hopkins) def
         /Cdate (Tue 14 Jul 1992 20:16) def
         /TrashDelay 10 def
+
+        % StackShape: the window's shape, an oval the size of the window.
         /StackShape BD MX 0 0 113 112 false Bl false Wh 1 DR [ MX 0 0 113 112 true Bl true Bl 1 OV ]
             144 352 ME ED def
+
         /StackPath {
             114 57 moveto
             114 57 lineto
@@ -111,4 +192,5 @@
         /ScreenY 783 def
         /MinWidth 48 def
         /MinHeight 48 def
-    DO HLEND
+    DO
+HLEND

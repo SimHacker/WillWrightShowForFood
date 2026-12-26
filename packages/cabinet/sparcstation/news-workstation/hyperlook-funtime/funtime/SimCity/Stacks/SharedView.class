@@ -2,8 +2,43 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedView.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a HyperLook card object that shows a SharedModel (SharedModel.class), the
+% canvas sim draws the city into, panned by PanX PanY and magnified by Mag. While it is open
+% it is listed in the model's registry entry (shareddict /SharedModels, under MyView), so the
+% model's `update` reaches it as UpdateModel; it paints just the rectangle that changed. It
+% can also copy what it shows as a HyperDraw drawing (GenDraw).
+%
+% Superclass: CardObject (HyperLook), found with FindBaseClass.
+%
+% Used by: SimCityEditorView.class and SimCityMapView.class, its subclasses; no stack uses
+% it directly.
+%
+% Methods (HyperLook messages and procedures):
+%   ViewTransform  --          model coordinates to the view's: pan, then magnify
+%   PaintView      x y w h --  image that rectangle of the model (0 w or h: all of it), or
+%                              fill with FillColor if there is no canvas yet
+%   UpdateModel    x y w h --  from the model: paint, if open
+%   Draw           --          paint everything
+%   GenDraw        --          make TheDrawing: a HyperDraw Drawing holding one DrawPict, a
+%                              copy of what the view shows (SimCity.script's
+%                              HyperDrawCityView pastes it into HyperDraw)
+%   OnMouse        --          CopyAsDrawing
+%   AddView        --          list this view in the model's entry (making the entry if
+%                              the model is not there yet)
+%   RemoveView     --          take it out again
+%   OnOpen, OnClose  --        Opened true and AddView; Opened false and RemoveView
+% Variables:
+%   MyView     the model's title (/SharedMemory here; the subclasses set theirs)
+%   Opened     true while open
+%   Width Height PanX PanY Mag   the view's size, pan and magnification
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /CardObject FindBaseClass { } classbegin
+
     /MyView /SharedMemory def
     /Visible? true def
     /Opened false def
@@ -12,34 +47,53 @@
     /PanX 0 def
     /PanY 0 def
     /Mag 1 def
+
+    % -- : model coordinates to the view's.
     /ViewTransform { PanX neg PanY neg translate Mag Mag scale } def
+
+    % x y w h -- : paint that rectangle of the model.
     /PaintView {
+        % The model's canvas and size; a 0 width or height means the model's.
         shareddict /SharedModels get MyView get dup /canvas get 1 index /width get 3 -1 roll /height get 4 index 0 eq {
-            5 -1 roll pop 1 index 5 1 roll
+            5 -1 roll pop 1 index 5 1 roll                % x y mw h canvas mw mh
         } if
-        3 index 0 eq { 4 -1 roll pop dup 4 1 roll } if
+        3 index 0 eq { 4 -1 roll pop dup 4 1 roll } if    % x y w h canvas mw mh
+
+        % Clip to the view, then to the rectangle in model coordinates; image the canvas
+        % scaled to the model's size.
         gsave
         SetCanvas 0 0 Width Height rectpath clip
         newpath
-        ViewTransform 7 3 roll rectpath clip
+        ViewTransform 7 3 roll rectpath clip              % canvas mw mh
         newpath
         scale
         dup null ne { imagecanvas } { pop clippath FillColor setcolor fill } ifelse
         grestore
     } def
+
+    % x y w h -- : from the model's update.
     /UpdateModel { Opened { PaintView } { pop pop pop pop } ifelse } def
+
+    % -- : all of it.
     /Draw { NeedsDraw? { 0 0 0 0 UpdateModel } if } def
+
+    % -- : what the view shows, as a HyperDraw drawing in TheDrawing.
     /GenDraw {
+        % Two dictionaries (the Drawing and its DrawPict member) and the model's entry.
         25 dict 25 dict shareddict /SharedModels get MyView get dup null eq { beep } if
-        dup /width get 1 index /height get gsave
+        dup /width get 1 index /height get gsave         % drawing pict entry mw mh
+
+        % An image canvas the view's size, in the model's colours, painted as the view is.
         Width Height 8 [ Width 0 0 Height neg 0 Height ] null 7 index /canvas get /Colormap get
             buildimage dup setcanvas
         clippath
         0 SetColor fill
         1 Width div 1 Height div scale
         ViewTransform 3 1 roll scale
-        exch /canvas get imagecanvas
+        exch /canvas get imagecanvas                     % drawing pict image
         grestore
+
+        % The DrawPict: the image at the view's size.
         2 index /Type /DrawPict put
         2 index /Matrix [ 1 0 0 1 0 0 ] put
         2 index /Fill? false put
@@ -49,7 +103,9 @@
         2 index /LineWidth 1 put
         2 index /Image 3 -1 roll put
         1 index /w Width put
-        1 index /h Height put
+        1 index /h Height put                            % drawing pict
+
+        % The Drawing that holds it.
         dup /Type /Drawing put
         dup /Matrix [ 1 0 0 1 0 0 ] put
         dup /Fill? false put
@@ -60,13 +116,19 @@
         dup /Members [ 5 -1 roll ] put
         dup /w Width put
         dup /h Height put
+
         /TheDrawing exch promote
     } def
+
     /OnMouse { CopyAsDrawing } def
+
+    % -- : put Self in the model's views, making the model's entry if there is none yet
+    % (title only, no canvas, size 1 by 1), so the model finds the view when sim makes it.
     /AddView {
         shareddict /SharedModels known not {
             shareddict /SharedModels growabledict dup 4 1 roll put
-        } { shareddict /SharedModels get } ifelse
+        } { shareddict /SharedModels get } ifelse         % models
+
         dup MyView known not {
             MyView growabledict dup 4 1 roll put
             dup /title MyView put
@@ -83,6 +145,8 @@
             } { pop } ifelse
         } ifelse
     } def
+
+    % -- : take Self out of the model's views (a copy of the array without it).
     /RemoveView {
         shareddict /SharedModels get MyView get dup /views get Self arrayindex not { -1 } if
         dup 0 ge {
@@ -90,6 +154,8 @@
                 arraydelete put
         } { pop pop } ifelse
     } def
+
     /OnOpen { /Opened true promote AddView } def
     /OnClose { /Opened false promote RemoveView } def
+
 classend

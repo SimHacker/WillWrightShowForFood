@@ -2,13 +2,55 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapPallet.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the map window's column of overlay buttons (see
+% SimCityPallet.script, which it includes). Its Value is the map state:
+%   0 zones (all, or residential, commercial, industrial: the menu)
+%   1 power grid           2 transportation
+%   3 population density or rate of growth (the menu)
+%   4 traffic density      5 pollution        6 crime rate     7 land value
+%   8 fire or police radius (the menu)
+% Picking one tells sim (SetMapState, through the stack), and updates the map's title and
+% legend.
+%
+% Used by: Button MapPallet in SimCityMap.stack.
+%
+% Handlers:
+%   InitGame         --        a new game: all zones, population density, fire radius,
+%                              and the zone map
+%   Action           state --  update the title, and tell the stack SetMapState
+%   JustSetMapState  state --  select a state without telling sim
+%   UpdateMapTitle   --        set MapTitle's text, and MapLegend's Value: 2 for maps 0 to 2,
+%                              1 for the rate of growth, 0 for the other maps
+%   DoZoneType       n --      the zones menu: mark item n, tell the stack SetZoneType
+%   DoPopNRate       n --      the population menu: SetPopNRate
+%   DoPoliceRadius   n --      the radius menu: SetPoliceRadius
+% Variables:
+%   ZoneType PopNRate PoliceRadius   the choices in the three menus
+%   Rects   the nine button rectangles, in Value order from the top
+%   Menus   the menus of states 0, 3 and 8
+%
+% Messages that reach sim: SetMapState, SetZoneType, SetPopNRate and SetPoliceRadius, sent to
+% the SimCityMap stack, which passes them to its client, sim (all four are in sim's strings).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityPallet.script) IncludeScript /ZoneType 0 def
+(SimCityPallet.script) IncludeScript
+
+/ZoneType 0 def
 /PopNRate 0 def
 /PoliceRadius 0 def
+
+% -- : a new game: every menu to its first item, and the zone map.
 /InitGame { 0 DoZoneType 0 DoPopNRate 0 DoPoliceRadius 0 JustSetMapState 0 Action } def
+
+% state -- : the player picked a map.
 /Action { UpdateMapTitle [ exch ] /SetMapState MyStack Send } def
+
+% state -- : show a map as picked, without telling sim.
 /JustSetMapState { cvi SetValue UpdateMapTitle } def
+
+% -- : the map's title from Value and the menus, then the legend.
 /UpdateMapTitle {
     Value {
         0 {
@@ -16,19 +58,36 @@
                 (City Map: Comprehensive) (City Map: Residential) (City Map: Commercial)
                     (City Map: Industrial)
             } ZoneType get
-        } 1 { (City Map: Power Grid) } 2 { (City Map: Transportation) } 3 {
+        }
+        1 { (City Map: Power Grid) }
+        2 { (City Map: Transportation) }
+        3 {
             { (City Map: Population Density) (City Map: Rate of Growth) } PopNRate get
-        } 4 { (City Map: Traffic Density) } 5 { (City Map: Pollution Density) } 6 {
+        }
+        4 { (City Map: Traffic Density) }
+        5 { (City Map: Pollution Density) }
+        6 {
             (City Map: Crime Rate)
-        } 7 { (City Map: Land Value) } 8 {
+        }
+        7 { (City Map: Land Value) }
+        8 {
             { (City Map: Fire Radius) (City Map: Police Radius) } PoliceRadius get
-        } /Default { (City Map) }
+        }
+        /Default { (City Map) }
     } case [ exch ] /SetValue /MapTitle Send
+
+    % The legend: 2 for the zone, power and road maps, 1 for rate of growth, else 0.
     Value 2 le { [ 2 ] } { Value 3 eq PopNRate 1 eq and { [ 1 ] } { [ 0 ] } ifelse } ifelse
     /SetValue /MapLegend Send
 } def
-/Rects [ [ 0 177 21 19 ] [ 0 155 21 19 ] [ 0 133 21 19 ] [ 0 111 21 19 ] [ 0 89 21 19 ] [ 0 66 21 20
-    ] [ 0 45 21 19 ] [ 0 22 21 20 ] [ 0 1 21 19 ] ] def
+
+% The nine buttons, from the top.
+/Rects [
+    [ 0 177 21 19 ] [ 0 155 21 19 ] [ 0 133 21 19 ] [ 0 111 21 19 ] [ 0 89 21 19 ]
+    [ 0 66 21 20 ] [ 0 45 21 19 ] [ 0 22 21 20 ] [ 0 1 21 19 ]
+] def
+
+% Menus for state 0 (zones), 3 (population) and 8 (radius); the first item of each marked.
 /Menus [ [ (All Zones) MenuActive MenuMarked or { 0 DoZoneType } (Residential Zones) MenuActive {
     1 DoZoneType
 } (Commercial Zones) MenuActive { 2 DoZoneType } (Industrial Zones) MenuActive {
@@ -41,18 +100,23 @@ null null null null [ (Fire Radius) MenuActive MenuMarked or { 0 DoPoliceRadius 
     1 DoPoliceRadius
 } ] /new HLMenu send
 ] def
+
+% n -- : each menu marks its item n (HLMenu counts from 1), remembers it, tells sim through
+% the stack, and retitles the map.
 /DoZoneType {
     dup 1 add { unmarkall markitem } Menus 0 get send
     /ZoneType 1 index def
     [ exch ] /SetZoneType MyStack Send
     UpdateMapTitle
 } def
+
 /DoPopNRate {
     dup 1 add { unmarkall markitem } Menus 3 get send
     /PopNRate 1 index def
     [ exch ] /SetPopNRate MyStack Send
     UpdateMapTitle
 } def
+
 /DoPoliceRadius {
     dup 1 add { unmarkall markitem } Menus 8 get send
     /PoliceRadius 1 index def

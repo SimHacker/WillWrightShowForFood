@@ -2,14 +2,45 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySettings.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a SimCityPanel holding TNT settings (ClassSettings): a group of choices from
+% ItemList, one at a time (ChoiceMode /Exclusive or /ExclusiveVariation) or any number
+% (/NonExclusive, whose value is a bit mask). A change sends Action to the object with the
+% value (GetVal).
+%
+% Superclass: SimCityPanel (SimCityPanel.class) -> CardObject.
+%
+% Used by: SimCitySettings GameLevelSettings (easy, medium, hard), PrintColor and NodeLocked
+% in SimCityNotice.stack. SimCity.script sets GameLevelSettings for a new city and reads
+% PrintColor's Value when printing.
+%
+% Methods:
+%   InitPanel       --          make Settings in MyPanel
+%   EnforceSize     w h -- w' h'   the panel's minimum size, less 2 each way
+%   Validate        --          Value cleaned (in range; one item unless NonExclusive),
+%                               then everything into Settings; Reshape
+%   SelectedItems   -- [items]  the chosen items themselves
+%   GetVal          -- value    an index or null, or a bit mask; also stored in Value
+%   SetVal          value --    set from an index, null or a bit mask
+%   SetValue        [indices] --   set Settings' value directly
+%   SettingsNotify  ... --      a change: Action with GetVal, in the stack's canvas
+%   Action          value --    a default that does nothing
+% Variables:
+%   FillColor ChoiceMode ItemList, Value (an array of indices), LayoutParameters (one row
+%   of all the items), Justification
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /SimCityPanel FindBaseClass [ ] classbegin
+
     /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def
     /ChoiceMode /Exclusive def
     /ItemList [ (Foo) (Bar) (Baz) ] def
     /Value [ 0 ] def
     /LayoutParameters [ false { List length } 1 ] def
     /Justification /Left def
+
+    % -- : the settings, one pixel below the panel's bottom left, notifying this object.
     /InitPanel {
         /Settings /Grid MyPanel /new ClassSettings send
         def
@@ -17,17 +48,25 @@
         /SettingsNotify /setnotifier Settings send
         /Settings Settings [ /SouthWest { /SouthWest PARENT POSITION 1 sub } ] /addclient MyPanel send
     } def
+
     /EnforceSize { pop pop /minsize MyPanel send 2 2 xysub } def
+
+    % -- : clean Value, then put everything into the settings and fit the object to them.
     /Validate {
         MyPanel pop gsave
+
+        % At least one item; only indices that exist.
         ItemList length 0 eq { /ItemList [ (Void) ] def } if
         /Value [ Value { dup ItemList length ge { pop } if } forall
         ] def
+
+        % Only NonExclusive may have more than one; Exclusive must have one.
         ChoiceMode /NonExclusive ne {
             Value length 1 gt { /Value Value 0 1 getinterval def } {
                 ChoiceMode /Exclusive eq { /Value [ 0 ] def } if
             } ifelse
         } if
+
         Color FillColor SetFont currentfont Value LayoutParameters Justification ChoiceMode ItemList {
             Parent setcanvas
             /invalidate self send
@@ -42,11 +81,15 @@
             /preferredsize self send
             /reshape self send
         } Settings send
+
         grestore
         /Validate super send
         x y Width Height Reshape
     } def
+
     /SelectedItems { { [ /value self send { /item self send } forall ] } Settings send } def
+
+    % -- value : an index or null (Exclusive), a bit mask (NonExclusive); also Value.
     /GetVal {
         {
             /choicemode self send
@@ -54,11 +97,14 @@
                 /Exclusive /ExclusiveVariation {
                     /value self send
                     dup length 0 eq { pop null } { 0 get } ifelse
-                } /NonExclusive { 0 /value self send { 1 exch bitshift or } forall }
+                }
+                /NonExclusive { 0 /value self send { 1 exch bitshift or } forall }
             } case /value self send
         } Settings send
         /Value exch def
     } def
+
+    % value -- : set from an index or null, or a bit mask of up to 32 items.
     /SetVal {
         ?Validate {
             /choicemode self send
@@ -66,7 +112,9 @@
                 /Exclusive /ExclusiveVariation {
                     dup null eq { nullarray } { [ exch ] } ifelse
                     /setvalue self send
-                } /NonExclusive {
+                }
+                /NonExclusive {
+                    % The indices of the mask's set bits.
                     [ exch 0 1 31 /itemcount self send
                     min { 1 1 index bitshift 2 index and 0 ne { exch } { pop } ifelse } for
                     pop ] /setvalue self send
@@ -75,12 +123,18 @@
         } Settings send
         /Value exch def
     } def
+
+    % [indices] -- : straight into the settings.
     /SetValue { ?Validate /Value 1 index def /setvalue Settings send } def
+
+    % ... -- : the player changed the settings.
     /SettingsNotify {
         gsave
         MyCanvas setcanvas
         initgraphics pop pop GetVal [ exch ] /Action Self Send
         grestore
     } def
+
     /Action { pop } def
+
 classend

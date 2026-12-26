@@ -2,6 +2,57 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/BackGround.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% A background is a layer of objects that several cards share. A HyperLook
+% stack draws three layers, back to front: the stack's own objects (the
+% StackFrame layer), the current card's background, and the current card.
+% BackGround is the class that holds a list of objects, and it is the
+% superclass of both Card and StackFrame, so cards and stacks are
+% "backgrounds" too, with more on top:
+%
+%   GraphObject -> BackGround -> Card                 (ObjectParent: its background)
+%                             -> StackFrame -> Stack  (ObjectParent: the client)
+%
+% The ObjectParent chain is how messages travel: a card object's parent is
+% the layer it sits on, a card's parent is its background, a background's
+% parent is the stack, a stack's parent is its client. A message a layer
+% does not answer goes to the next one up (class.ps, deliver).
+%
+% INSTANCE VARIABLES
+%
+%   Objects     own, saved: the objects on this layer, front-most last
+%   Showing?    own: true while the background is on the stack's canvas
+%
+% MESSAGES (the ones the objects on it send are HyperLook messages, and
+% the Sender is the object)
+%
+%   Show Hide OnOpen OnClose   hooks; Hide is ignored
+%   SetScript    str -- bool   change the script, closing and reopening
+%   Draw         --            draw every object (DrawAll walks the list)
+%   WidePath     --            a path round every object (WidePathAll)
+%   ClearObj PutObj            the Sender leaves or joins this layer
+%   ObjectToFront ObjectToBack the Sender moves to the front or back
+%   PasteObject  obj --        paste an object, kept inside the stack, and
+%                              select it
+%   InsertNewObject obj --     put a new object on the layer
+%   destroyobj   --            destroy the background when one card uses it
+%   Info BackInfo PropStack    open BackGroundProps on it
+%   OnHelp       --            help text, or pass the Help key up
+%
+% THE EDITOR AND PROPERTY SHEETS
+%
+% The stack editor pastes and creates objects through PasteObject and
+% InsertNewObject, moves them in the stacking order with ObjectToFront and
+% ObjectToBack, and selects the pasted object with SelectObject sent to the
+% stack (which forwards it to the #StackEditor object, EDITOR.md). Info
+% finds the BackGroundProps stack, one of the property sheets the runtime
+% left out, and sends it Init.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/background.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,15 +70,27 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /GraphObject FindBaseClass [ ] classbegin
+pop
+
+% BackGround is a subclass of GraphObject.
+/GraphObject FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Slots.
+
     (A list of objects. The front-most object
 appears last in the list.)
     /Objects NIL doc inst pers def
     (A flag indicating whether the background is
 currently visible on the stack.)
     /Showing? false doc inst def
+
     /ClassDocumentation (This is the background class.) def
     /ClassHelpText (This is a stack background.) def
+
+    % ------------------------------------------------------------------
+    % Hooks. Scripts redefine OnOpen and OnClose.
+
     /Show nullproc def
     (--
 Hide the background. Ignored.)
@@ -38,6 +101,10 @@ Called when the background is opened.)
     (--
 Called when the backgroun is closed.)
     /OnClose nullproc doc def
+
+    % Change the script. If the background is showing it is    % string -- boolean
+    % sent OnClose before, so the old script can clean up, and OnOpen
+    % after, so the new one can set up.
     (string -- boolean
 Change the script of the background, sending
 an /OnClose message to all contained objects
@@ -48,21 +115,39 @@ Returns true if successful.)
         /SetScript super send
         Showing? { NIL /OnOpen Self Send } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % Draw every object, back to front.                        % --
     (--
 Draw all the objects contained in
 the background.)
     /Draw { [ Objects ] /DrawAll Self Send } doc def
+
+    % Walk a tree of objects and arrays of objects, sending    % obj|array --
+    % Draw to each object. Objects of type /Canvas are NeWS canvases
+    % that draw themselves, so they are skipped.
     /DrawAll {
         dup IsObject? { dup /ObjectType get /Canvas ne { /Draw exch send } { pop } ifelse } {
             { DrawAll } forall
         } ifelse
     } def
+
+    % A path round every object (each object's WidePath).      % --
     (--
 Put a path around all the objects 
 contained in the background, slightly
 larger than their bounding boxes.)
     /WidePath { [ Objects ] /WidePathAll Self Send } doc def
+
+    % Walk the tree adding each object's wide path.            % obj|array --
     /WidePathAll { dup IsObject? { /WidePath exch send } { { WidePathAll } forall } ifelse } def
+
+    % ------------------------------------------------------------------
+    % Objects joining and leaving the layer. The Sender is the object.
+
+    % Take the Sender out of Objects; it has no parent now.    % --
     (--
 Clear an object from the background.
 The object that sent the message is removed.)
@@ -71,6 +156,8 @@ The object that sent the message is removed.)
         ] /Objects exch store
         Sender /ObjectParent null put
     } doc def
+
+    % Put the Sender at the front of this layer and draw it.   % --
     (--
 Put an object on the background.
 The object that sent the message is added.)
@@ -79,6 +166,9 @@ The object that sent the message is added.)
         Sender /ObjectParent Self put
         NIL /Damage Sender Send
     } doc def
+
+    % Destroy the background and its objects, but only if the  % --
+    % card being destroyed is the last one using it.
     (--
 Destroy the background, only when there are
 no more cards using it.)
@@ -89,36 +179,62 @@ no more cards using it.)
             /destroy self send
         } if
     } doc def
+
+    % Move the Sender to the end of Objects (the front).       % --
     /ObjectToFront {
         [ Objects { Sender 1 index eq { pop } if } forall
         Sender ] /Objects exch store
         NIL /Update Sender Send
     } def
+
+    % Move the Sender to the start of Objects (the back).      % --
     /ObjectToBack {
         [ Sender Objects { Sender 1 index eq { pop } if } forall
         ] /Objects exch store
         NIL /Update Sender Send
     } def
+
+    % ------------------------------------------------------------------
+    % Pasting and inserting.
+
+    % Paste an object (from the clipboard or the Warehouse):   % object --
+    % adopt it, give it a unique name in the stack, ReInit it, tell
+    % it the stack's size, move it inside the stack, add it at the
+    % front, open and draw it, and select it in the editor.
     (object --
 Paste a given object into the 
 background.)
     /PasteObject {
+
+        % Adopt the object and name it in this stack.
         dup /ObjectParent Self put
         dup /MyStack MyStack put
         dup /NameObject MyStack send
         /ReInit 1 index send
+
+        % Let it fit itself to this stack: OnStackSize, with the
+        % stack's size in the globals it reads as the old size.
         /&OldStackWidth MyStack /Width get gdef /&OldStackHeight MyStack /Height get gdef NIL
             /OnStackSize 2 index Send
+
+        % Hide it while it moves (vis obj), keep it inside the stack's
+        % rectangle and Move it to the corrected x y.
         dup /Visible? get exch dup /Visible? false put
-        0 0 { Width Height } MyStack send
-        { x y Width Height } 5 index send
+        0 0 { Width Height } MyStack send                  % vis obj 0 0 W H
+        { x y Width Height } 5 index send                  % ... x y w h
         EnsureRectInRect pop pop [ 3 1 roll ] /Move 2 index Send
-        dup /Visible? 4 -1 roll put
+        dup /Visible? 4 -1 roll put                        % restore Visible?
+
+        % Add it at the front, open it, draw it and select it.
         Objects [ 2 index ] append /Objects exch store
         dup /Visible? get { NIL /OnOpen 2 index Send } if
         NIL /Update 2 index Send
         [ exch ] /SelectObject MyStack Send
     } doc def
+
+    % Put a new object (made by the editor's New menu) on the  % obj --
+    % layer: adopt and name it, ReInit it, add it at the front,
+    % move it inside the stack, and open and draw it.
     (obj --
 Insert a new object onto the background.)
     /InsertNewObject {
@@ -127,22 +243,36 @@ Insert a new object onto the background.)
         dup /NameObject MyStack send
         /ReInit 1 index send
         Objects [ 2 index ] append /Objects exch store
+
+        % In the object, clamp its position to the stack and store it
+        % back in its Matrix (ty first, then tx).
         dup begin
             0 0 MyStack /Width get MyStack /Height get Matrix 4 get Matrix 5 get Width Height
                 EnsureRectInRect pop pop Matrix 5 3 -1 roll put
             Matrix 4 3 -1 roll put
         end
+
         dup /Visible? get { NIL /OnOpen 2 index Send NIL /Damage 2 index Send } if
     } doc def
+
+    % ------------------------------------------------------------------
+    % Property sheet and help.
+
+    % Open the property sheet (BackGroundProps) on this.       % --
     (--
 Show information about this background.)
     /Info { NIL /Init PropStack Send } doc def
     (--
 Show information about this background. See /Info.)
     /BackInfo { NIL /Info Self Send } doc def
+
+    % FindStack loads the stack by name, or returns null.      % -- stack|null
     (-- stack|null
 The property stack of the background.)
     /PropStack { /BackGroundProps FindStack } doc def
+
+    % Show the help text in the Help stack, or pass the key    % --
+    % up the ObjectParent chain if there is none.
     (--
 Handle the Help key.)
     /OnHelp {

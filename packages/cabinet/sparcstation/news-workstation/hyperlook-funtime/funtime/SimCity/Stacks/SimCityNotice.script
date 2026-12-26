@@ -2,68 +2,155 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityNotice.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCityNotice.stack, the window that shows SimCity's notices
+% and dialogs, one card each: Welcome, the scenario intros, disaster and milestone pictures,
+% the zone status, the new city, print, key and quit dialogs, "are you sure?". A notice comes
+% up with a wiggle: the window jumps to the front and bulges twice.
+%
+% Used by: Stack SimCityNotice in SimCityNotice.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle   --   the right and middle buttons drag the window
+%   InitGame        --          a new game: the earthquake's Richter scale slider to 30
+%   ShowNotice      card --     show the stack at card, then wiggle it after a second
+%   Wiggle          --          in a new process: to the front, then Bulge twice
+%   Bulge           --          zoom a snapshot of the window out by BulgeInset pixels on a
+%                               canvas over it, then take it away (a quick "pop")
+%   ShowPicture     n --        from sim: the notice for picture n (pollution, crime,
+%                               traffic, monster, meltdown, riot, town to megalopolis
+%                               milestones, winning, impeachment); others ignored
+%   ShowZoneStatus  status type --  from sim: the query tool's report, on StatusNotice
+%   AreYouSure?     action --   remember the sender and action, go to AreYouSureDialog
+%   Respond         target action|null --  do the action: a name is sent as a message, else
+%                               the procedure is sent as DoIt
+%   Yes, No         --          the dialog's buttons (ParentSend from the card's buttons):
+%                               Yes does the action, No goes back to the last card
+% Variables:
+%   BulgeInset 5, TARGET, ConfirmYes, TheLastCard
+%
+% SimCity.script has its own ShowNotice, Wiggle and Bulge (BulgeInset 10) for the SimCity
+% stack. The two Bulges are the same code.
+%
+% Messages from sim: ShowPicture and ShowZoneStatus (both in sim's strings).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% -- : a new game: the default earthquake strength.
 /InitGame { [ 30 ] /SetValue /RichterScaleSlider Send } def
+
+% card -- : show the notice, wait a second, then get the player's attention.
 /ShowNotice { Show GotoCard [ 1 0 ] sleep Wiggle } def
+
+% -- : to the front, let it draw, then bulge twice, in a process of its own.
 /Wiggle { { ToFront 10 { pause } repeat 2 { Bulge } repeat } fork /ProcessName (Wiggle) put } def
+
 /BulgeInset 5 def
+
+% -- : one bulge. Make a canvas BulgeInset pixels bigger all round, over the window, image
+% the window into it stretched to that size, then unmap it; damage the window so it
+% redraws whatever needs it.
 /Bulge {
     gsave
     10 dict begin
+
+        % A retained snapshot of the window, and a new canvas on the framebuffer.
         MyCanvas /Retained true put
         /framebufferof MyCanvas send
         setcanvas
         /c currentcanvas /new ClassCanvas send
         def
+
+        % The new canvas: opaque, the window's bbox outset by BulgeInset, on top, saving
+        % what is under it, mapped.
         c /Transparent false put
         BulgeInset neg /bbox MyCanvas send
         insetrect /reshape c send
         /totop c send
         c /SaveBehind true put
         c /Mapped true put
+
+        % Image the window into it, scaled to fill it.
         c setcanvas
-        /size c send
-        /size MyCanvas send
-        1 exch div exch 1 exch div exch scale
+        /size c send                                        % cw ch
+        /size MyCanvas send                                 % cw ch w h
+        1 exch div exch 1 exch div exch scale               % cw ch
         scale
         MyCanvas imagecanvas
+
+        % Take the bulge away, and repair any damage to the window.
         /unmap c send
         MyCanvas /Retained false put
         MyCanvas setcanvas
         damagepath emptypath not clipcanvas newpath
         clipcanvas { /damage MyCanvas send } if
         grestore
+    % Possible bug (Claude): the 10 dict begun above is never ended, so each Bulge leaves a
+    % dictionary on the Wiggle process's dictionary stack (harmless, as that process ends).
 } def
+
+% n -- : from sim: the picture notice for event n, if there is one.
+% Possible bug (Claude): two names here match no card in SimCityNotice.stack: /Riot (the card
+% is Riots) and /MetalopolisNotice (the card is MegalopolisNotice). GotoCard finds no card
+% for them, so a riot and reaching megalopolis show the window but not their notice.
 /ShowPicture {
     {
-        10 { /PollutionAlert } 11 { /CrimeAlert } 12 { /TrafficWarning } 21 {
+        10 { /PollutionAlert }
+        11 { /CrimeAlert }
+        12 { /TrafficWarning }
+        21 {
             /MonsterAttack
-        } 43 { /MeltDown } 44 { /Riot } 35 { /TownNotice } 36 { /CityNotice } 37 {
+        }
+        43 { /MeltDown }
+        44 { /Riot }
+        35 { /TownNotice }
+        36 { /CityNotice }
+        37 {
             /CapitalNotice
-        } 38 { /MetropolisNotice } 39 { /MetalopolisNotice } 100 { /WinnerNotice } 200 {
+        }
+        38 { /MetropolisNotice }
+        39 { /MetalopolisNotice }
+        100 { /WinnerNotice }
+        200 {
             /ImpeachmentNotice
-        } /Default { null }
+        }
+        /Default { null }
     } case dup null eq { pop } { ShowNotice } ifelse
 } def
+
+% status type -- : from sim: what the query tool found, on the StatusNotice card.
 /ShowZoneStatus {
     [ exch ] /SetValue /ZoneStatusField Send
     [ exch ] /SetValue /ZoneTypeField Send
     /StatusNotice GotoCard
 } def
+
 /TARGET null def
 /ConfirmYes null def
+
+% action -- : ask "are you sure?"; Yes sends the action to whoever asked.
 /AreYouSure? {
     /TARGET Sender def
     /TheLastCard CurrentCard def
     /ConfirmYes exch def
     /AreYouSureDialog GotoCard
 } def
+
+% target action|null -- : a name is sent to the target as a message with no arguments;
+% anything else (a procedure) is sent to it as DoIt.
 /Respond {
     dup null eq { pop } {
         dup type /nametype eq { NIL exch 3 -1 roll Send } { [ exch ] /DoIt 3 -1 roll Send } ifelse
     } ifelse
 } def
+
+% The dialog's answers.
+% Possible bug (Claude): No pushes TARGET and never uses it, leaving it on the stack.
 /Yes { TARGET /ConfirmYes load Respond } def
 /No { TARGET TheLastCard GotoCard } def

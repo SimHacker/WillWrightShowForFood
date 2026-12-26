@@ -2,14 +2,54 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTPanel.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a subclass of TNT's ClassPanel (a NeWS class, not a HyperLook one). It is the
+% default PanelClass of SimCityPanel.class: every SimCityPanel object (SimCityMenuButton,
+% SimCityPushButton, SimCitySettings, SimCityFundSlider) makes one of these as its MyPanel, a
+% real TNT canvas laid over the HyperLook stack, and puts its TNT widgets in it.
+%
+% Superclass: ClassPanel (TNT 2.0/3.0, see tnt2.0/ClassPanel.h).
+%
+% Why: a TNT widget grabs the mouse for itself, so HyperLook would never see a click on it.
+% This class makes the panel go "numb" (EDITOR.md, "SimCity's TNT objects go numb"):
+%   - while the Control key is held, so HyperLook (and the stack editor) can take the click;
+%   - while the stack it is in is iconized, so the icon can be moved and opened.
+% When numb, TrackStart and MenuStart refuse the event and TNT passes it up the canvas tree.
+%
+% Methods (NeWS methods, called by TNT with `send`):
+%   Numb?       event -- bool        Control held, or the stack iconized
+%   TrackStart  event -- bool        TNT's mouse-down hook; false when numb
+%   MenuStart   invoker posname event -- ... false | (as ClassPanel)
+%                                    TNT's menu-button hook; false when numb
+% Variables:
+%   FocusNoticeable? false, FocusForwardable? false: the panel neither shows nor passes on
+%   keyboard focus, so it never steals the keys from the stack.
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 ClassPanel [ ] classbegin
+
+    % Keep the keyboard focus away from the panel.
     /FocusNoticeable? false def
     /FocusForwardable? false def
+
+    % event -- bool
+    % True if the panel should ignore this event: Control is down, or the stack is iconized.
+    % Parent is the stack's canvas; its /Target is the HyperLook object (the SimCityPanel)
+    % that owns this TNT panel.
     /Numb? {
-        /Control /modifierdown? ClassKeyboard send
+        /Control /modifierdown? ClassKeyboard send     % event bool
         { pop true } { pop /Iconized? Parent /Target get send } ifelse
     } def
+
+    % event -- bool
+    % Refuse to track the mouse when numb; else track as a panel does.
     /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+
+    % invoker posname event -- invoker posname event false | ...
+    % Refuse to pop up a menu when numb (leaving the arguments, as TNT's protocol wants).
     /MenuStart { dup Numb? { false } { /MenuStart super send } ifelse } def
+
 classend

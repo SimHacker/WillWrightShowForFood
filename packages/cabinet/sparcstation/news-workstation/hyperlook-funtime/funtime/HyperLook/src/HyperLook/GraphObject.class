@@ -2,6 +2,57 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/GraphObject.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% GraphObject is the superclass of everything that has a place on a stack:
+% BackGround (and so Card, StackFrame and Stack) and CardObject (Button,
+% Field, Text, List, Slider, PullDown, ColorSelect, DrawTool and the user's
+% classes). Its superclass is RootObject, which gives it persistence,
+% instance variables and scripts.
+%
+%   RootObject -> GraphObject -> BackGround -> Card | StackFrame -> Stack
+%                             -> CardObject -> Button, Field, Text, ...
+%
+% Every graphical object has a coordinate system (Matrix, concatenated to
+% the stack's), a Width and Height in that system, and a reference to the
+% stack it belongs to (MyStack; a stack's MyStack is itself). It draws on
+% the stack's canvas: SetCanvas makes that canvas current and sets the
+% matrix, InitMatrix flips y (0 -1 translate) so the object's origin is its
+% top left corner as HyperLook stores it.
+%
+% INSTANCE VARIABLES
+%
+%   Matrix          own, saved: [a b c d tx ty], tx ty the position (x and y)
+%   Width Height    own, saved: the size in the object's own coordinates
+%   MyStack         own: the stack the object belongs to
+%   ClassHelpText   the class's help text (a string or a procedure)
+%   HelpText        saved: the object's own help text, or null
+%
+% MESSAGES
+%
+%   GetHelpText     -- str|null   HelpText and ClassHelpText together
+%   HelpInfo        --            open HelpProps on this object
+%   x y             -- num        the position on the stack
+%   InitMatrix SetCanvas          get ready to draw the object
+%   MyCanvas        -- canvas     the stack's canvas
+%   SetScript       str -- bool   change the script (ScriptProps sends it)
+%   ScriptInfo      --            open ScriptProps on this object
+%   NewGroup        -- dict       an empty drawing the size of the object
+%   OnMouse2 OnStackSize OnStackIconify OnStackDeIconify
+%                                 event hooks the subclasses redefine
+%
+% The stack editor and the property sheets: Info menus send HelpInfo and
+% ScriptInfo to open the HelpProps and ScriptProps stacks on the object
+% (they are among the sheets the runtime left out, EDITOR.md). ScriptProps
+% calls SetScript with the edited text and shows ScriptError when it
+% fails. The editor moves and sizes objects by changing Matrix, Width and
+% Height.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/graphobj.ps, where SetScript
+% sent its errors to the ScriptInfo stack itself.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,7 +70,14 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /RootObject FindBaseClass [ ] classbegin
+pop
+
+% GraphObject is a subclass of RootObject.
+/RootObject FindBaseClass [ ] classbegin
+
+    % ------------------------------------------------------------------
+    % Geometry and the stack, saved per object.
+
     (The matrix which defines the coordinate
 system in which the object is displayed.)
     /Matrix [ 1 0 0 1 0 0 ] doc inst pers def
@@ -33,9 +91,16 @@ coordinate system.)
 object belongs. For stacks, this is identical
 to 'Self'.)
     /MyStack null doc inst def
+
+    % ------------------------------------------------------------------
+    % Documentation and help.
+
     /ClassDocumentation (This is the graphical object class.) def
     (The default help text for this object.) /ClassHelpText (This is a graphical object.) doc def
     (Help text describing the object.) /HelpText null doc pers def
+
+    % The help the Help menu shows: the object's HelpText,     % -- str|null
+    % a separator, and the class's help. null if no HelpText.
     (-- str|null
 Return some help text fordescribing the object.
 Redefine this in your script if you want to
@@ -47,37 +112,72 @@ provide help for an object.)
 ) append ClassHelpText append (
 ) append } if
     } doc def
+
+    % Open the HelpProps sheet on this object.                 % --
     (--
 Show the help text properties for this object.)
     /HelpInfo { NIL /Init /HelpProps Send } doc def
+
+    % ------------------------------------------------------------------
+    % Coordinates and the canvas.
+
+    % The translation part of the matrix.                      % -- x
     (-- x
 The x coordinate of the object, on the stack.)
     /x { Matrix 4 get } doc def
     (-- x
 The y coordinate of the object, on the stack.)
     /y { Matrix 5 get } doc def
+
+    % Concatenate the object's matrix (SetMatrix, drawdef.ps)  % --
+    % and flip y so the origin is at the object's top edge.
     (--
 Set the current transformation matrix to
 the object's coordinate system.)
     /InitMatrix { Matrix SetMatrix 0 -1 translate } doc def
+
+    % The stack's canvas: every object draws on it.            % -- canvas
     (-- canvas
 Return the canvas on which the object draws.)
     /MyCanvas { MyStack /MyCanvas get } doc def
+
+    % Make the stack's canvas current if it is not, then set   % --
+    % the object's coordinate system.
     (--
 Set the current canvas to the object's canvas,
 and initialize the coordinate system.)
     /SetCanvas { currentcanvas MyCanvas ne { MyCanvas setcanvas } if InitMatrix } doc def
+
+    % ------------------------------------------------------------------
+    % Scripts.
+
+    % Change the script. Strip leading newlines, install the   % string -- boolean
+    % new text and ReInit. Then refuse names the script defines that
+    % belong to a protected dictionary (one listed in ProtectedDicts
+    % and not defined by a class above this one). On failure put the
+    % old script back, ReInit again and keep the error in ScriptError.
     (string -- boolean
 Change the script of the object. Returns 
 true if successful.)
     /SetScript {
+
+        % Copy the text and drop leading newlines.
         dup length string copy { (
 ) anchorsearch { pop } { exit } ifelse } loop
+
+        % Install it, keeping the old script under it on the stack.
         Script /Script 3 -1 roll promote /ScriptError //nullstring store
-        ReInit ScriptError //nullstring eq dup {
+        ReInit ScriptError //nullstring eq dup {           % old ok ok
+
+            % Collect the names the script must not define. A script
+            % may set ProtectedDicts itself; it is undefined and named.
             Self /ProtectedDicts known { Self /ProtectedDicts undef ( ProtectedDicts) } {
                 //nullstring
             } ifelse
+
+            % For each name in the object, look in each protected
+            % dictionary; if one has it and no superclass below the root
+            % defines it, append " name" to the list.
             Self {
                 pop ProtectedDicts {
                     1 index known {
@@ -88,19 +188,32 @@ true if successful.)
                 } forall
                 pop
             } forall
+
+            % Any names found make the script fail.
             dup length 0 gt {
                 (Invalid names in script: ) exch append /ScriptError exch def
                 not
             } { pop } ifelse
         } if
+
+        % Failed: restore the old script, ReInit, and keep the error.
+        % Succeeded: drop the old script.
         dup not {
             /Script 3 -1 roll promote ScriptError /ScriptError //nullstring store
             ReInit /ScriptError exch store
         } { exch pop } ifelse
     } doc def
+
+    % Open the ScriptProps sheet on this object.               % --
     (--
 Show the script for this object.)
     /ScriptInfo { NIL /Init /ScriptProps Send } doc def
+
+    % ------------------------------------------------------------------
+    % A drawing for the object.
+
+    % An empty drawing group at the object's position and      % -- dict
+    % size, in its colours, for drawing tools to fill in.
     /NewGroup {
         dictbegin
             /Type /Drawing def
@@ -114,6 +227,11 @@ Show the script for this object.)
             /LineWidth 1 def
         dictend
     } def
+
+    % ------------------------------------------------------------------
+    % Event hooks. Subclasses and scripts redefine these.
+
+    % A double click acts as a single click by default.         % --
     (--
 Called on a mouse double click.)
     /OnMouse2 { NIL /OnMouse Self Send } doc def

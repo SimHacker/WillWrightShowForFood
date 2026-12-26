@@ -2,6 +2,48 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/Card.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% A card is one page of a stack: a list of objects drawn in front of its
+% background. Card is a subclass of BackGround, so it inherits the Objects
+% list and everything that manages it (PutObj, ClearObj, PasteObject,
+% ObjectToFront, ...). Its ObjectParent is its background, whose parent is
+% the stack, so a message a card does not answer goes to the background
+% and then to the stack:
+%
+%   card object -> Card -> BackGround -> Stack -> client
+%
+% The stack keeps its cards in order (Stack.class: Cards, CurrentCard,
+% CurrentBack); several cards can share one background.
+%
+% INSTANCE VARIABLES
+%
+% None of its own: Objects and Showing? come from BackGround, Matrix,
+% Width, Height and MyStack from GraphObject.
+%
+% MESSAGES
+%
+%   ClassHelpText  -- str      the stack's help, then "This is card n of m."
+%   clone          -- card     copy the card and clone each of its objects
+%   CopyCard       --          put a copy of the card on the clipboard
+%   NewBack        --          give this card a new, empty background
+%   destroyobj     --          destroy the card, its objects and, if no other
+%                              card uses it, its background
+%   Info CardInfo  --          open the CardProps sheet on the card
+%   PropStack      -- stack    the CardProps stack, or null
+%   BackInfo       --          pass BackInfo to the background
+%
+% THE EDITOR AND PROPERTY SHEETS
+%
+% The editor's Card menu sends CopyCard and NewBack; Info opens CardProps, a
+% sheet the runtime left out (EDITOR.md lists it). destroyobj first sends
+% CheckDelete to CardProps and ScriptProps if they are loaded, so a sheet
+% that is showing this card lets it go.
+%
+% Compare HyperNeWS 1.4's src/etc/HyperNeWS/card.ps.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,38 +61,68 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /BackGround FindBaseClass [ ] classbegin
+pop
+
+% Card is a subclass of BackGround.
+/BackGround FindBaseClass [ ] classbegin
+
     /ClassDocumentation (This is the card class.) def
+
+    % The help for a card: the stack's help, then where the     % -- string
+    % card is in the stack (IndexCard counts from 0).
     /ClassHelpText {
         /ClassHelpText MyStack send
         MyStack StackCountCards Self IndexCard 1 add (This is card % of %.
 
 %) sprintf
     } def
+
+    % Copy the card. The object list is emptied for the plain   % -- card
+    % copy (so the objects are not copied as values), put back, and
+    % the copy gets a clone of each object.
     /clone {
         Objects /Objects //nullarray def
         /clone super send
-        /Objects 3 -1 roll def
+        /Objects 3 -1 roll def                  % put our own list back
         dup /Objects [ Objects { /clone exch send } forall
         ] put
     } def
+
+    % ------------------------------------------------------------------
+    % The editor's Card menu.
+
+    % Put a copy of the card on the clipboard.                 % --
     (--
 Copy this card to the clipboard.)
     /CopyCard { [ clone ] /PutHLObject /Clipboard Send } doc def
+
+    % Replace the card's background with a new, empty one.     % --
+    % Hide and deselect, destroy the old background (it goes only if
+    % no other card uses it), make a BackGround whose parent and stack
+    % are the stack, name it, make it current and redraw.
     (--
 Create a new background for this card.)
     /NewBack {
         ObjectParent /Showing? false put
         [ null ] /SelectObject MyStack Send
         NIL /destroyobj ObjectParent Send
+
         /ObjectParent /BackGround New store
         ObjectParent /ObjectParent MyStack put
         ObjectParent /MyStack MyStack put
         [ ObjectParent ] /NewObjName MyStack Send
+
         MyStack /CurrentBack ObjectParent put
         ObjectParent /Showing? true put
         NIL /Draw MyStack Send
     } doc def
+
+    % ------------------------------------------------------------------
+    % Destroying.
+
+    % Let the property sheets drop the card, destroy its        % --
+    % objects, forget its name, destroy the background (if this is its
+    % last card), and empty the card.
     (--
 Destroy this card, its background
 and the objects on it.)
@@ -62,6 +134,11 @@ and the objects on it.)
         /destroyobj ObjectParent send
         /destroy self send
     } doc def
+
+    % ------------------------------------------------------------------
+    % Property sheet.
+
+    % Open CardProps on this card.                              % --
     (--
 Show information about this card.)
     /Info { NIL /Init PropStack Send } doc def
@@ -71,6 +148,8 @@ Show information about this card. See /Info.)
     (-- stack|null
 The property stack of the card.)
     /PropStack { /CardProps FindStack } doc def
+
+    % The background answers BackInfo by opening its sheet.     % --
     (--
 Show information on this card's background.)
     /BackInfo { NIL /BackInfo ParentSend } doc def

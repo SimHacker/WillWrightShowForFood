@@ -2,10 +2,59 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditor.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCityEditor.stack, the main window: the city editor view
+% (EditorView, a SimCityEditorView on sim's shared canvas), the tool pallet (EditorPallet),
+% the tool pie menu (a SimCityPieMenu), the demand gauge, the message field, and the File,
+% Options, Disasters, Speed, Priority and Windows menus (SimCityMenuButtons). It passes keys
+% to sim, pans the view, shakes it in an earthquake, and keeps the tool ("wand state") the
+% same in the pallet, the view and sim.
+%
+% Used by: Stack SimCityEditor in SimCityEditor.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle   --   the right and middle buttons drag the window
+%   OnOpen            --        connect the editor view to sim's shared canvas
+%   InitGame          --        a new game: pallet, bulldozer, options, priority, delay,
+%                               magnification 1, empty message field
+%   OnAscii           char --   a key went down: tell sim KeyDown, once until it comes up
+%   OnAsciiUp         char --   a key came up: tell sim KeyUp
+%   SendMotionEvent   --        send a MouseDragged event at the pointer, so a tool being
+%                               dragged follows the view as it pans
+%   SelectUp, SelectDown, SelectLeft, SelectRight  --  the arrow keys: pan by PanStep
+%                               (three tiles)
+%   RPanTo            dx dy --  pan the editor view by dx dy
+%   PanTo             x y --    pan the editor view to x y
+%   PanStop           --        stop the view's inertial panning
+%   DoEarthQuake      --        from sim: shake the view for five seconds
+%   StopQuaking       --        stop shaking, and repaint
+%   DoSetWandState    tool --   a tool by number or WandDict name: set it here and tell sim
+%                               (SetWandState, sent to the stack, which passes it to sim)
+%   JustSetWandState  tool --   set the tool in the pallet and the view, not in sim
+%   SetMessage        string -- show a message in MessageField
+% Variables:
+%   KeysDown   the keys down now (sim gets one KeyDown per press, not the auto-repeats)
+%   PanStep    48 pixels
+%   Quaker     the earthquake process, or null
+%   WandDict   tool names to numbers (the pallet's order)
+%
+% Messages to sim (ClientSend, or sent to the stack and passed on to its client): KeyDown,
+% KeyUp, SetDelay, SetWandState. The editor view sends ToolMoveTo, ToolDragTo, ToolStop,
+% StartBulldozer, StopBulldozer and ClipToRects to the stack for sim; the pallet sends
+% SetPowerType. Messages from sim: DoEarthQuake, JustSetWandState (all in sim's strings).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% -- : the view finds sim's shared editor canvas when the stack opens.
 /OnOpen { NIL /ConnectModel /EditorView Send } def
+
+% -- : a new game: everything in the window back to its start.
 /InitGame {
     NIL /InitGame /EditorPallet Send
     1 JustSetWandState [ 30 ] /SetVal /OptionsMenu Send
@@ -13,14 +62,24 @@
     [ 25 ] /SetDelay ClientSend [ 1 ] /SetMagnification /EditorView Send
     [ () ] /SetValue /MessageField Send
 } def
+
+% Keys go to sim, one KeyDown for each press and one KeyUp for each release.
 /KeysDown growabledict def
+
+% char -- : a key went down; ignore the repeats while it is held.
 /OnAscii {
     KeysDown 1 index known { pop } { KeysDown 1 index true put [ exch ] /KeyDown ClientSend } ifelse
 } def
+
+% char -- : a key came up.
 /OnAsciiUp {
     KeysDown 1 index known not { pop } { KeysDown 1 index undef [ exch ] /KeyUp ClientSend } ifelse
 } def
+
+% Three tiles of 16 pixels.
 /PanStep 16 3 mul def
+
+% -- : a MouseDragged event where the pointer is, so a tool in use sees the view move.
 /SendMotionEvent {
     createevent dup begin
         /Name /MouseDragged def
@@ -29,26 +88,38 @@
     end
     sendevent
 } def
+
+% The arrow keys pan the view (the view moves, so the city scrolls the other way).
 /SelectUp { [ 0 PanStep neg ] /RPanTo Self Send SendMotionEvent } def
 /SelectDown { [ 0 PanStep ] /RPanTo Self Send SendMotionEvent } def
 /SelectLeft { [ PanStep 0 ] /RPanTo Self Send SendMotionEvent } def
 /SelectRight { [ PanStep neg 0 ] /RPanTo Self Send SendMotionEvent } def
+
+% dx dy -- , x y -- , -- : panning, handed on to the editor view.
 /RPanTo { 2 array astore /RPanTo /EditorView Send } def
 /PanTo { 2 array astore /PanTo /EditorView Send } def
 /PanStop { NIL /PanStop /EditorView Send } def
+
 /Quaker null def
+
+% -- : from sim: an earthquake. A waiter process turns on the view's shaking, forks a
+% process that repaints the view a hundred times, kills it after five seconds, and stops.
 /DoEarthQuake {
     StopQuaking /Quaker {
         currentprocess /ProcessName (Earth Quake Waiter) put
         framebuffer setcanvas
         [ true ] /SetQuaking /EditorView Send
+
         {
             currentprocess /ProcessName (Earth Quaker) put
             MyStack /EditorView FindObject 100 { NIL /Paint 2 index Send pause pause pause } repeat
         } fork [ 5 0 ] sleep killprocess
+
         StopQuaking
     } fork def
 } def
+
+% -- : stop shaking: the view steady and repainted, and the waiter killed.
 /StopQuaking {
     Quaker dup null eq { pop } {
         [ false ] /SetQuaking /EditorView Send
@@ -57,6 +128,8 @@
     } ifelse
     /Quaker null def
 } def
+
+% The tools, by name, as sim and the pallet number them.
 /WandDict dictbegin
     /Query 0 def
     /Doze 1 def
@@ -75,12 +148,18 @@
     /Airport 14 def
 dictend
 def
+
+% tool -- : a tool, by number or by name, chosen by the player: show it, and tell sim.
 /DoSetWandState {
     WandDict 1 index known { WandDict exch get } if
     cvi dup JustSetWandState [ exch ] /SetWandState MyStack Send
 } def
+
+% tool -- : show the tool in the pallet and give it to the editor view (its outline size).
 /JustSetWandState {
     [ exch cvi ] dup /SetValue /EditorPallet Send
     /JustSetWandStateToo /EditorView Send
 } def
+
+% string -- : a message under the view.
 /SetMessage { [ exch ] /SetValue /MessageField Send } def

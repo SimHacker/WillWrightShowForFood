@@ -2,6 +2,42 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/init.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   This is the front door of HyperLook. Every program that wants HyperLook runs it first:
+%
+%       (HLHOME) getenv (/src/HyperLook/init.ps) append run
+%
+%   The C client interface does exactly that in hlps_start (hyperlook-1.5-src/intf/hlps.cps),
+%   and so do the shell scripts in bin/ (hyperlook, showstack, hlsend, hlpsh ...) through psh.
+%
+%   HyperLook lives once in the NeWS server, in the dictionary shareddict /HyperLook, and every
+%   client process shares it. init.ps makes sure it is loaded exactly once, even when several
+%   clients start at the same moment. The state is kept in shareddict /HLStatus:
+%
+%       /notloaded   (no HLStatus yet)  this process loads it: sets /loading, runs hyperlook.ps,
+%                                       which loads every other source, then sets /loaded
+%       /loading                        another process is loading it: sleep a moment, ask again
+%       /exiting                        exithyperlook is tearing it down: sleep, ask again (when it
+%                                       is gone HLStatus is undefined, so this process loads it anew)
+%       /loaded                         it is there: push shareddict /HyperLook and stop
+%       anything else                   quit
+%
+%   Either way the loop leaves the HyperLook dictionary on the operand stack, and the last lines
+%   put it on the dictionary stack, so the rest of the client's file sees all of HyperLook.
+%
+% NeWS 2 against NeWS 3
+%
+%   `version cvi 2 eq` tells OpenWindows 2 (NeWS 2.0) from OpenWindows 3 (NeWS 3). NeWS 2 has no
+%   shareddict, so it is made an alias of systemdict, and its sleep takes seconds as a real
+%   (0.01). NeWS 3 keeps the NeWS, TNTCore and TNT toolkits in packages, which are opened here
+%   unless something already did, and its sleep takes [ seconds microseconds ].
+%
+% Compare HyperNeWS 1.4's init.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/init.ps), which
+% did the same with a monitor on InteractionLock and the flag HNStarting?.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,37 +55,75 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop version cvi 2 eq {
+pop     % the copyright notice is only a string; throw it away
+
+version cvi 2 eq {
+
+    % ---- NeWS 2 (OpenWindows 2) ----
+
+    % No shareddict in NeWS 2: make it another name for systemdict.
     systemdict /shareddict known not { systemdict /shareddict { systemdict } put } if
+
+    % Load HyperLook, or wait for whoever is loading it, until it is there.
     {
         shareddict /HLStatus /notloaded ?get {
+
+            % Nobody has loaded it: we do. hyperlook.ps loads all the other sources.
             /notloaded {
                 shareddict /HLStatus /loading put
-                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run shareddict /HLStatus
-                    /loaded put
+                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run    % -- HyperLook
+                shareddict /HLStatus /loaded put
                 exit
-            } /loading { 0.01 sleep } /exiting { 0.01 sleep } /loaded {
-                shareddict /HyperLook get exit
-            } /Default { quit }
+            }
+
+            % Someone else is loading it, or exithyperlook is unloading it: wait and ask again.
+            /loading { 0.01 sleep }
+            /exiting { 0.01 sleep }
+
+            % Already loaded: push it.
+            /loaded {
+                shareddict /HyperLook get exit                                % -- HyperLook
+            }
+
+            /Default { quit }
         } case
     } loop
+
 } {
+
+    % ---- NeWS 3 (OpenWindows 3) ----
+
+    % Open the NeWS, TNTCore and TNT packages, unless they are open already.
     /newcanvas where { pop } { /NeWS 3 0 findpackage beginpackage } ifelse
     /ClassCanvas where { pop } { /TNTCore 3 0 findpackage beginpackage } ifelse
     /ClassButtons where { pop } { /TNT 3 0 findpackage beginpackage } ifelse
+
+    % The same loop as above; NeWS 3's sleep takes [ seconds microseconds ].
     {
         shareddict /HLStatus /notloaded ?get {
+
             /notloaded {
                 shareddict /HLStatus /loading put
-                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run shareddict /HLStatus
-                    /loaded put
+                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run    % -- HyperLook
+                shareddict /HLStatus /loaded put
                 exit
-            } /loading { [ 0 100000 ] sleep } /exiting { [ 0 100000 ] sleep } /loaded {
-                shareddict /HyperLook get exit
-            } /Default { quit }
+            }
+
+            /loading { [ 0 100000 ] sleep }
+            /exiting { [ 0 100000 ] sleep }
+
+            /loaded {
+                shareddict /HyperLook get exit                                % -- HyperLook
+            }
+
+            /Default { quit }
         } case
     } loop
+
 } ifelse
+
+% HyperLook -- : take the current dictionary off and put it back (no net change), then begin
+% the HyperLook dictionary on top of it, so the caller sees every HyperLook name.
 currentdict end
 begin
     begin

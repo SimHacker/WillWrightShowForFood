@@ -2,6 +2,78 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/List.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% WHAT IT IS
+%
+% List is a CardObject showing a list of strings (Value), one per line,
+% with a scroll bar down the right side (19 points wide). The user selects
+% items with the mouse or the keyboard; the selection is Selection, a
+% sorted list of item numbers. With Exclusive? at most one item is
+% selected, with Required? at least one. A click sends Action [selected
+% strings]; a double click or Return sends Action2.
+%
+%   RootObject -> GraphObject -> CardObject -> List
+%
+% This class was written in PdB, Arthur van Hoff's C-like language that
+% compiles to PostScript; the source is hyperlook-1.5-src/pdb/src/List.pdb
+% and its comments and names are used here. That is why the code looks
+% different from the hand-written classes: `documentq` instead of `doc`,
+% persist and instance as separate statements, a dictionary for the
+% switch in OnAscii ($dEfAUlT is its default case), and branches that
+% leave `bool {then} {else}` on the stack for one ifelse, or `0 1 n
+% {proc}` for one for, written after them (look for a lone ifelse or for).
+%
+% The geometry, from List.pdb's macros: MARGIN 4; the text area is
+% WIDTH = Width-19 wide; the lines are drawn inside WD = WIDTH-8 by
+% HT = Height-8; line i is at y = (Height-4) - ((i-Top)+1)*LineHeight.
+%
+% Lines and LineHeight are worked out lazily: invalidate defines them as
+% procedures that call layout, and layout replaces them with numbers.
+% OnSize and OnOpen invalidate.
+%
+% The vertical scroll bar is the shared code of vscroll.ps (VScrollBar,
+% copied into the class), with the VScroll... hooks defined here.
+%
+% INSTANCE VARIABLES (saved where marked)
+%
+%   Lines LineHeight   visible lines and their height (from layout)
+%   Top                the number of the top visible item
+%   Value              the items (strings)
+%   Selection          saved, own: the selected item numbers, sorted
+%   Changed?           true if the selection changed since SetValue
+%   Exclusive?         saved: at most one selected
+%   Required?          saved: at least one selected
+%   Boxed?             saved: a box round the list
+%   Editable?          saved: the user can change the selection
+%   ScrollColor ScrollFill  saved: the scroll bar's colours
+%   SelectionColor     saved: the colour behind selected items
+%
+% A new list is 120 by 150 at 50 40, black on light grey.
+%
+% MESSAGES
+%
+%   DrawLine str --          draw one item's text (redefine to draw icons)
+%   DrawLn i --              draw line i if visible
+%   reDraw Draw              the lines; the whole list
+%   SetTopLine n --          scroll so item n is at the top (copyarea)
+%   Focus                    scroll the first selected item into view
+%   Selected -- [strings]    the selected items
+%   Flip i|str --            toggle one item
+%   Select sel --            set the selection (numbers or strings)
+%   SetValueSelection items sel --   set both
+%   SetValue items --        set the items, clearing the selection
+%   SelectUp SelectDown      the arrow keys (^P, ^N)
+%   FocusRank OnAscii OnAsciiUp   the keyboard
+%   TrackMouse OnMouse       select with the mouse
+%   layout invalidate OnSize OnOpen   the layout
+%
+% THE PROPERTY SHEETS
+%
+% ListProps (left out of the runtime) edits the items as text and sets
+% Exclusive?, Required?, Boxed?, Editable? and the colours. The property
+% sheets themselves use lists, for example for fonts.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,37 +91,62 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /CardObject FindBaseClass nulldict classbegin
+pop
+
+% List is a subclass of CardObject.
+/CardObject FindBaseClass nulldict classbegin
+
     /ClassDocumentation (This is the scrolling list class.) def
-    /Lines ("The number of visible lines.") documentq /LineHeight ("The Height of the lines.")
-        documentq /Top ("The number of the top item.") documentq /Top 0 def
+
+    % ------------------------------------------------------------------
+    % Variables. Lines and LineHeight are documented here and defined
+    % by invalidate and layout below.
+
+    /Lines ("The number of visible lines.") documentq
+    /LineHeight ("The Height of the lines.") documentq
+    /Top ("The number of the top item.") documentq /Top 0 def
     /Value ("A list of strings, the items of the list.") documentq /Value [ (one) (two) (three) ]
         def
     /Selection ("A sorted list of numbers,
 the items which are selected.") documentq /Selection [ 0 ] def
-    /Selection persist /Selection instance /Changed? ("True if the selection has changed
+    /Selection persist /Selection instance
+    /Changed? ("True if the selection has changed
 since the last SetValue.") documentq /Changed? true def
     /Exclusive? ("True if at most one item can
 be selected at any time.") documentq /Exclusive? true def
-    /Exclusive? persist /Required? ("True if at least one item must
+    /Exclusive? persist
+    /Required? ("True if at least one item must
 be selected at any time.") documentq /Required? true def
-    /Required? persist /Boxed? ("True if a box should be drawn
+    /Required? persist
+    /Boxed? ("True if a box should be drawn
 around the list.") documentq /Boxed? true def
-    /Boxed? persist /Editable? ("True if the selection can
+    /Boxed? persist
+    /Editable? ("True if the selection can
 be changed.") documentq /Editable? true def
-    /Editable? persist /Focus? false def
+    /Editable? persist
+
+    % CardObject's slots, with the list's defaults.
+    /Focus? false def
     /Visible? true def
     /Color 0 0 0 rgbcolor def
     /FillColor 0.9 0.9 0.9 rgbcolor def
+
     /ScrollColor ("The stroke color of the scrollbar.") documentq /ScrollColor 0.6 0.6 0.6 rgbcolor
         def
-    /ScrollColor persist /ScrollFill ("The fill color of the scrollbar.") documentq /ScrollFill 1 1
+    /ScrollColor persist
+    /ScrollFill ("The fill color of the scrollbar.") documentq /ScrollFill 1 1
         1 rgbcolor def
-    /ScrollFill persist /SelectionColor ("The color of the selected items.") documentq
+    /ScrollFill persist
+    /SelectionColor ("The color of the selected items.") documentq
         /SelectionColor 0 0 0 rgbcolor def
-    /SelectionColor persist /Width 120 def
+    /SelectionColor persist
+
+    /Width 120 def
     /Height 150 def
     /Matrix [ 1 0 0 1 50 40 ] def
+
+    % The help: the kind of list, and how many items are         % -- string
+    % selected. Each branch opens the sprintf argument array.
     /ClassHelpText {
         Editable? not { (This is a scrolling list.) } {
             Exclusive? { (This is an exclusive scrolling list.) } {
@@ -64,6 +161,11 @@ be changed.") documentq /Editable? true def
         } ifelse
         Value length ] sprintf append
     } def
+
+    % ------------------------------------------------------------------
+    % The scroll bar (vscroll.ps), down the right edge. Its value is
+    % Top, its range the items that don't fit, a page is Lines-1.
+
     VScrollBar { def } forall
     /VScrollX { Width 19 sub } def
     /VScrollY 0 def
@@ -72,29 +174,44 @@ be changed.") documentq /Editable? true def
     /VScrollMax { Value length Lines sub } def
     /VScrollPageSize { Lines 1 sub 1 max } def
     /ScrollStroke { Color } def
-    /VScrollJump { Top add SetTopLine } def
+    /VScrollJump { Top add SetTopLine } def                  % delta --
+
+    % ------------------------------------------------------------------
+    % Drawing.
+
+    % Draw one item's text at the current point.                 % str --
     /DrawLine ("str --
 Draw a single item at the
 currentpoint.") documentq /DrawLine { show } def
+
+    % Draw line i if it is visible: its band in SelectionColor  % i --
+    % (text in FillColor) if selected, else in FillColor (text in
+    % Color); past the last item just the background.
     /DrawLn {
         dup Top ge {
             dup Top Lines add lt {
-                Height 1 index Top sub 1 add LineHeight neg mul add 4 sub cvi 4 1 index Width 27 sub LineHeight rectpath 1 index Value length lt {
+                Height 1 index Top sub 1 add LineHeight neg mul add 4 sub cvi   % i v = LNY(i)
+                4 1 index Width 27 sub LineHeight rectpath                       % MARGIN v WD LineHeight
+                1 index Value length lt {
                     Selection 2 index arraycontains? {
                         SelectionColor SetColor fill
                         FillColor
                     } { FillColor SetColor fill Color } ifelse
-                    SetColor 8 exch currentfont fontdescent add 2 add moveto
+                    SetColor 8 exch currentfont fontdescent add 2 add moveto     % i
                     Value exch get DrawLine
                 } { pop pop FillColor SetColor fill } ifelse
             } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % Draw every visible line, clipped to the text area.         % --
     /reDraw {
         4 4 Width 27 sub Height 8 sub rectpath clip
         newpath
         0 1 Lines 1 sub { Top add DrawLn } for
     } def
+
+    % The background, the box, the scroll bar and the lines.     % --
     /Draw {
         NeedsDraw? {
             gsave
@@ -103,20 +220,41 @@ currentpoint.") documentq /DrawLine { show } def
             VScrollDraw reDraw grestore
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Scrolling.
+
+    % Scroll so item n (held to 0 .. items-Lines) is at the top. % n --
+    % A jump of a screenful or more redraws everything; a smaller one
+    % moves the lines that stay with copyarea and draws only the new
+    % ones. Each of those two branches leaves `0 1 k {proc}` for the
+    % one `for` after them.
     /SetTopLine {
         0 Value length Lines sub 3 -1 roll min max dup Top ne {
             NeedsDraw? {
                 gsave
                 SetFont Lines 1 index Top sub abs le { /Top exch promote reDraw } {
                     dup Top lt {
+
+                        % Scroll up: move the lines down, draw Top-n new
+                        % lines at the top.
                         4 4 Width 27 sub Height 8 sub rectpath clip
                         newpath
-                        4 Height 2 index Lines add Top sub LineHeight neg mul add 4 sub Width 27 sub Lines Top sub 4 index add LineHeight mul rectpath 0 1 index Top sub LineHeight mul copyarea Top 1 index sub /Top 3 -1 roll promote 0 1 3 -1 roll 1 sub {
+                        4 Height 2 index Lines add Top sub LineHeight neg mul add 4 sub
+                        Width 27 sub Lines Top sub 4 index add LineHeight mul rectpath
+                        0 1 index Top sub LineHeight mul copyarea
+                        Top 1 index sub /Top 3 -1 roll promote             % i = Top-n; Top = n
+                        0 1 3 -1 roll 1 sub {
                             Top add DrawLn
                         }
                     } {
+
+                        % Scroll down: move the lines up, draw the new
+                        % lines at the bottom.
                         4 4 Width 27 sub Height 8 sub rectpath clip
-                        0 1 index Top sub LineHeight mul copyarea Lines 1 index sub Top add /Top 3 -1 roll promote 1 Lines 1 sub {
+                        0 1 index Top sub LineHeight mul copyarea
+                        Lines 1 index sub Top add /Top 3 -1 roll promote   % i = Lines-(n-Top); Top = n
+                        1 Lines 1 sub {
                             Top add DrawLn
                         }
                     } ifelse
@@ -127,23 +265,39 @@ currentpoint.") documentq /DrawLine { show } def
             } { /Top exch promote } ifelse
         } { pop } ifelse
     } def
+
+    % If the first selected item is out of view, scroll so it    % --
+    % is a third of the way down.
     /Focus {
         Selection length 0 ne {
             Selection 0 get dup Top lt { true } { dup Top Lines add ge } ifelse
             { Lines neg 3 div add cvi SetTopLine } { pop } ifelse
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % The selection.
+
+    % The selected items' strings.                               % -- selected
     /Selected ("-- selected
 Return an array with
 the selected items.") documentq /Selected {
         //nullarray Selection { exch [ Value 4 -1 roll get ] append } forall
     } def
+
+    % Toggle item i (or the item equal to a string). Switching   % i|string --
+    % off is refused if Required? and it is the last one; switching
+    % on in an Exclusive? list replaces the selection and redraws the
+    % old one. Each inner branch leaves `bool {then} {else}` for the
+    % lone ifelse after them.
     /Flip {
         dup type /stringtype eq { Value exch arrayindex not { -1 } if } if
         dup 0 ge {
             dup Value length lt {
-                Selection 1 index arrayindex not { -1 } if
+                Selection 1 index arrayindex not { -1 } if                  % i j
                 dup 0 ge {
+
+                    % Switch it off: v = Selection without j.
                     Selection dup length array copy exch arraydelete Required? not {
                         /Selection exch promote NeedsDraw? { gsave SetFont DrawLn grestore } { pop }
                     } {
@@ -155,6 +309,9 @@ the selected items.") documentq /Selected {
                         } { pop pop }
                     } ifelse
                 } {
+
+                    % Switch it on: the old selection stays on the stack
+                    % to be redrawn.
                     pop Selection Exclusive? { /Selection [ 3 index ] } {
                         /Selection Selection [ 4 index ] append { gt } quicksort
                     } ifelse
@@ -168,10 +325,16 @@ the selected items.") documentq /Selected {
             } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % Set the selection from a number, a string, or a list of   % selection --
+    % them; out of range numbers are held to the items, unknown
+    % strings dropped. Sort, apply Required? and Exclusive?, and
+    % redraw only the lines whose state changed (the old selection
+    % stays on the stack for that).
     /Select ("selection --
 Set the selection, to either a list of
 numbers or a list of strings.") documentq /Select {
-        Selection 1 index type /arraytype ne { [ 3 -1 roll ] } { exch } ifelse
+        Selection 1 index type /arraytype ne { [ 3 -1 roll ] } { exch } ifelse   % org val
         /Selection //nullarray promote {
             dup type /stringtype eq {
                 Value exch arrayindex not { -1 } if
@@ -183,10 +346,12 @@ numbers or a list of strings.") documentq /Select {
             } ifelse
             ifelse
         } forall
+
         /Selection Selection { gt } quicksort promote Required? {
             Selection length 0 eq { /Selection [ 0 ] promote } if
         } if
         Exclusive? { Selection length 1 gt { /Selection [ Selection 0 get ] promote } if } if
+
         NeedsDraw? {
             gsave
             SetFont 4 4 Width 27 sub Height 8 sub rectpath clip
@@ -199,13 +364,21 @@ numbers or a list of strings.") documentq /Select {
             pop grestore
         } { pop } ifelse
     } def
+
+    % Set the items (a list, or a string split into lines) and  % items selection --
+    % the selection, lay out, scroll the first selected item to a
+    % third of the way down if it is past the first screenful, and
+    % redraw.
     /SetValueSelection ("items selection--
 Set the value and the selection,
 the items is a list of strings, the selection
 is either a list of numbers or a list of strings.") documentq /SetValueSelection {
         /Changed? unpromote dup type /arraytype ne { [ exch ] } if
         1 index type /arraytype eq { /Value 3 -1 roll } { /Value 3 -1 roll Str2Text } ifelse
-        promote /Selection //nullarray promote {
+        promote
+
+        % The selection, as in Select.
+        /Selection //nullarray promote {
             dup type /stringtype eq {
                 Value exch arrayindex not { -1 } if
                 dup 0 ge { /Selection Selection [ 4 -1 roll ] append promote } { pop }
@@ -216,18 +389,29 @@ is either a list of numbers or a list of strings.") documentq /SetValueSelection
             } ifelse
             ifelse
         } forall
-        /Selection Selection { gt } quicksort promote layout Selection length 0 ne {
+        /Selection Selection { gt } quicksort promote layout
+
+        % Top: each branch leaves /Top and a value for the promote.
+        Selection length 0 ne {
             Lines Selection 0 get le { /Top Selection 0 get Lines neg 3 div add cvi } {
                 /Top 0
             } ifelse
         } { /Top 0 } ifelse
         promote NeedsDraw? { gsave SetFont reDraw VScrollUpdate grestore } if
     } def
+
+    % New items, nothing selected.                                % items --
     /SetValue ("items --
 Set the value to a list of strings,
  clearing the selection.") documentq /SetValue {
         //nullarray SetValueSelection
     } def
+
+    % ------------------------------------------------------------------
+    % The keyboard.
+
+    % Up: in an editable exclusive list with a selection, select the % --
+    % item above (Action) and keep it in view; otherwise scroll a line.
     /SelectUp ("--
 Select the item above.") documentq /SelectUp {
         Editable? {
@@ -242,6 +426,8 @@ Select the item above.") documentq /SelectUp {
             } { Top 1 sub SetTopLine } ifelse
         } { Top 1 sub SetTopLine } ifelse
     } def
+
+    % Down: the same, the item below.                             % --
     /SelectDown ("--
 Select the item below.") documentq /SelectDown {
         Editable? {
@@ -256,17 +442,35 @@ Select the item below.") documentq /SelectDown {
             } { Top 1 add SetTopLine } ifelse
         } { Top 1 add SetTopLine } ifelse
     } def
+
+    % Only an editable list takes the focus.                      % -- nr
     /FocusRank { Editable? { FocusNr } { -1 } ifelse } def
-    /OnAsciiUp { pop } def
+    /OnAsciiUp { pop } def                                       % ch --
+
+    % The switch of OnAscii (List.pdb), a dictionary from key code
+    % to procedure, each called with the key on the stack:
+    %   Tab, ^T        the focus to the next object
+    %   ^N, ^P         SelectDown, SelectUp
+    %   ^A, ^Z         select the first, the last item
+    %   Return, LF     Action2 with the selection
+    %   anything else  select the next item starting with that
+    %                  character (after the selection, then from the
+    %                  top), else the first item after it in order;
+    %                  then Action
     /OnAscii$s1 9 dict dup begin
         /$dEfAUlT {
+            % sel = -1; i = the item after the selection, or 0.
             -1 Selection length 0 ne { Selection 0 get 1 add } { 0 } ifelse
+
+            % From i on: the first item starting with ch.
             1 Value length 1 sub {
                 exch Value 2 index get length 0 ne {
                     Value 2 index get 0 get 3 index eq { pop exit } if
                 } if
                 exch pop
             } for
+
+            % Not found: from the top.
             dup -1 eq {
                 0 1 Value length 1 sub {
                     exch Value 2 index get length 0 ne {
@@ -275,6 +479,8 @@ Select the item below.") documentq /SelectDown {
                     exch pop
                 } for
             } if
+
+            % Still not found: the first item starting after ch.
             dup -1 eq {
                 0 1 Value length 1 sub {
                     exch Value 2 index get length 0 ne {
@@ -283,35 +489,56 @@ Select the item below.") documentq /SelectDown {
                     exch pop
                 } for
             } if
+
+            % Select it, show it and send Action.
             exch pop dup -1 ne {
                 [ exch ] Select Focus /Changed? true promote [ Selected ] /Action Self Send
             } { pop } ifelse
         } def
-        20 { pop FocusForward } def
-        9 currentdict 20 get def
-        14 { pop SelectDown } def
-        16 { pop SelectUp } def
-        26 { pop [ 0 Value length 1 sub max ] Select } def
-        1 { pop [ 0 ] Select } def
-        10 {
+        20 { pop FocusForward } def                               % ^T
+        9 currentdict 20 get def                                  % Tab
+        14 { pop SelectDown } def                                 % ^N
+        16 { pop SelectUp } def                                   % ^P
+        26 { pop [ 0 Value length 1 sub max ] Select } def        % ^Z
+        1 { pop [ 0 ] Select } def                                % ^A
+        10 {                                                      % newline
             pop Selection length 0 ne { /Changed? true promote [ Selected ] /Action2 Self Send } if
         } def
-        13 currentdict 10 get def
+        13 currentdict 10 get def                                 % Return
     end
     def
+
+    % A key: look it up in the switch, else the default case.     % ch --
     /OnAscii { //OnAscii$s1 1 index 2 copy known not { pop /$dEfAUlT } if get exec } def
+
+    % ------------------------------------------------------------------
+    % The mouse.
+
+    % The line the mouse was last over, -1 at the start of a drag.
     /PrevLn null def
+
+    % Called by track_time on every move and on a timer. Above or % --
+    % below the list (on the timer) it scrolls a line. The item under
+    % the mouse is flipped, and the one it left flipped back, so a
+    % drag in an exclusive list moves the selection.
     /TrackMouse {
         track_is_timed {
             tracky Height 4 add gt { Top 1 sub SetTopLine } {
                 tracky -4 lt { Top 1 add SetTopLine } if
             } ifelse
         } if
-        Value length 1 sub Top 0 Lines 1 sub Height tracky sub 4 sub LineHeight div min max add min cvi PrevLn 1 index ne {
+        % i = min(items-1, Top + max(0, min(Lines-1, ((Height-4) - tracky) / LineHeight)))
+        Value length 1 sub Top 0 Lines 1 sub Height tracky sub 4 sub LineHeight div min max add min cvi
+        PrevLn 1 index ne {
             PrevLn -1 ne { PrevLn Flip } if
             dup Flip /PrevLn exch promote
         } { pop } ifelse
     } def
+
+    % A click: the scroll bar takes it if it is on the bar.       % --
+    % Otherwise, in an editable list, take the focus, track the
+    % mouse (TrackMouse, with auto-scroll timing), then send Action
+    % (Action2 on a double click) with the selected strings.
     /OnMouse {
         NeedsDraw? {
             VScrollOnMouse not {
@@ -333,10 +560,26 @@ Select the item below.") documentq /SelectDown {
             } if
         } if
     } def
+
+    % ------------------------------------------------------------------
+    % Layout.
+
+    % Make the list consistent: at least one item if Required?,  % --
+    % no selected numbers past the end, Required? and Exclusive?
+    % applied, then LineHeight (font height + 4), Lines (that fit in
+    % Height-8) and Top held in range.
+    % Possible bug (Claude): Top is held to `Selection length -
+    % Lines`; List.pdb says the same (length(Selection)), but the
+    % scroll range everywhere else is `Value length - Lines`, so a
+    % layout can scroll a long list back to the top. Also the loop
+    % keeps a selected number equal to `Value length` (one past the
+    % last item): the test is `gt` where `ge` was probably meant.
     /layout ("--
 Validate the list.") documentq /layout {
         gsave
         SetFont Required? { Value length 0 eq { /Value [ //nullstring ] promote } if } if
+
+        % Drop selected numbers past the end (the list is sorted).
         {
             Selection length 0 ne { Selection Selection length 1 sub get Value length gt } {
                 false
@@ -344,16 +587,27 @@ Validate the list.") documentq /layout {
             not { exit } if
             /Selection Selection 0 Selection length 1 sub getinterval promote
         } loop
+
         Required? { Selection length 0 eq { /Selection [ 0 ] promote } if } if
         Exclusive? { Selection length 1 gt { /Selection [ Selection 0 get ] promote } if } if
-        /LineHeight currentfont fontheight 4 add cvi promote /Lines Height 8 sub LineHeight div cvi
-            promote /Top 0 Selection length Lines sub Top min max promote grestore
+
+        /LineHeight currentfont fontheight 4 add cvi promote
+        /Lines Height 8 sub LineHeight div cvi promote
+        /Top 0 Selection length Lines sub Top min max promote
+        grestore
     } def
+
+    % Make Lines and LineHeight procedures that lay the list out  % --
+    % first: the next use computes them (layout promotes numbers in
+    % their place).
     /invalidate ("--
 Invalidate the list.") documentq /invalidate {
         /Lines { layout Lines } def
         /LineHeight { layout LineHeight } def
     } def
-    invalidate /OnSize { invalidate } def
+
+    % Start invalid; resizing or opening invalidates again.
+    invalidate
+    /OnSize { invalidate } def
     /OnOpen { OnSize } def
 classend

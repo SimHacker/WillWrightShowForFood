@@ -17,7 +17,39 @@
 % interface and algorithms may be freely copied and improved upon. 
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SimCity/Stacks/pie.ps, in the HyperLook Funtime
+%
+% Shipped as this plain, commented source in distribution/openlook-cdrom/SimCity.tar.Z,
+% SimCity/Stacks/pie.ps. Everything above and Don's comments below are the original's.
+%
+% In SimCity: SimCityPieMenu.class and PieMenu.class each start with
+% `(pie.ps) IncludeScript`, so this file is loaded (into the TNT package on OpenWindows 3)
+% before either class, and SimTNTPieCanvas.class subclasses its ClassPieMenuCanvas. The
+% editor's tool menu (SimCityEditor.stack's SimCityPieMenu) is a ClassPreviewPieMenu with
+% submenus, on a SimTNTPieCanvas.
+%
+% What it defines:
+%   ClassPieMenu         the pie menu: a round canvas of items laid out in slices around
+%                        the centre; selection by direction, not distance; submenus;
+%                        "spiffy" menus are thrown open with an animation (ThrowPie), and a
+%                        menu not yet shown is drawn as an overlay preview while you mouse
+%                        ahead (OverlayPreview), mapped only after RevealDelay
+%   ClassPreviewPieMenu  a pie menu whose preview is the item itself, drawn on a small
+%                        canvas at the mouse, instead of a label in the overlay
+%   ClassPieMenuService  the interest that tracks a pie menu from button down to up: click
+%                        and release, or press, drag and release; submenus; one instance,
+%                        PieMenuService, made here unless it exists
+%   ClassPieMenuCanvas   a canvas that pops up its PieMenu on the menu (right) button
+%   ClassPieMenuBag      a bag that lets its region clients have pie menus
+%   PieMenuStart and PieMenuStop on ClassRegion: no menu
+%
+% Layout and the comments marked "(Claude)" added by Claude Opus 5.5 (medium effort),
+% 26 December 2026; the code is as shipped (tools/funtime.py check).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% (Claude) Open the toolkit's packages on OpenWindows 3 (openwinversion 51 is 3.x), or
+% systemdict on 2, and define the two time words that differ: CVSEC turns a time into
+% seconds, SUBTIMEVAL subtracts two times. Closed again at the end of the file.
 openwinversion 0 get 51 eq { % XXX: V3
     /NeWS 3 0 findpackage beginpackage
     /TNTCore 3 0 findpackage beginpackage
@@ -621,10 +653,13 @@ openwinversion 0 get 51 eq { % XXX: V3
 	pop
     } def
 
+    % (Claude) Show the menu if it is not showing yet.
     /?Reveal {
         Mapped not { /Reveal self send } if
     } def
 
+    % (Claude) Show the menu: move it onto the screen if it hangs off an edge (and the
+    % cursor with it, if it is the menu being tracked), then throw it open or just map it.
     /Reveal { % - => -
 	/SkipNextDamage? true promote
 	/ClearOverlay self send
@@ -675,6 +710,10 @@ openwinversion 0 get 51 eq { % XXX: V3
 	grestore
     } def
 
+    % (Claude) The spiffy reveal: paint the menu into a retained offscreen copy, c, then for
+    % ThrowSec seconds image c into the menu growing from a sliver to full size, spinning
+    % out from the direction of the cursor (a full turn if the cursor is in the centre),
+    % in its own process with the input queue blocked. Then paint the current item.
     /ThrowPie { % - => -
 	null blockinputqueue
 	{ 100 dict begin gsave
@@ -817,6 +856,7 @@ openwinversion 0 get 51 eq { % XXX: V3
         pop /ClearOverlay self send
     } def
 
+    % (Claude) The overlay canvas on the parent, for previews; made on demand.
     /Overlay { % - => can
         Parent createoverlay
 	/Overlay 1 index promote
@@ -829,6 +869,7 @@ openwinversion 0 get 51 eq { % XXX: V3
 	} if
     } def
 
+    % (Claude) Default item procedures: an item without its own does nothing.
     /Notifier {pop pop} def
 
     /Previewer {pop pop} def
@@ -847,6 +888,9 @@ openwinversion 0 get 51 eq { % XXX: V3
 	} ifelse
     } def
 
+    % (Claude) From the cursor's offset from the centre: Distance, Direction (degrees,
+    % counted the way the items go), and CurrentValue, the item whose slice that is, or
+    % null inside InactiveRadius.
     /SetCurrentValue { % dx dy => -
 	/Distance
 	    2 index cvr dup mul 2 index cvr dup mul add sqrt def
@@ -862,6 +906,7 @@ openwinversion 0 get 51 eq { % XXX: V3
 	def
     } def
 
+    % (Claude) The submenu of the item under the event, if it has one.
     /submenu { % event => false | menu true
         gsave
 	    self setcanvas
@@ -953,8 +998,13 @@ classend def
 % ClassPreviewPieMenu
 %
 
+% (Claude) A pie menu whose overlay preview shows the item itself: while the mouse
+% moves ahead of a menu that is not mapped yet, the item under the direction is
+% painted, in a 3D box, on a small saved-behind canvas centred on the item's place.
+
 /ClassPreviewPieMenu ClassPieMenu []
 classbegin
+    % (Claude) The preview canvas, made on first use and then promoted.
     /PreviewCanvas {
 	/framebufferof self send /new ClassCanvas send
 	/PreviewCanvas exch promote
@@ -964,8 +1014,9 @@ classbegin
 	PreviewCanvas
     } def
 
-    /PreviewValue null def
+    /PreviewValue null def	% (Claude) the item the preview canvas shows
 
+    % (Claude) Clearing the overlay hides the preview canvas too.
     /ClearOverlay {
         /ClearOverlay super send
 	PreviewCanvas /Mapped false put
@@ -1348,6 +1399,7 @@ classbegin
 
 classend def
 
+% (Claude) The one PieMenuService, made unless one is already defined here.
 currentdict /PieMenuService 2 copy known {	% dict name
     2 copy get type /eventtype ne		% dict name buildIt?
 } { true } ifelse				% dict name buildIt?
@@ -1461,6 +1513,8 @@ classbegin
     } def
 classend def
 
+% (Claude) Plain regions have no pie menu: ClassPieMenuBag asks them, and gets false.
+
 /PieMenuStart { % invoker posname event => invoker posname event menu true
     false
 } /installmethod ClassRegion send
@@ -1471,6 +1525,7 @@ classend def
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% (Claude) Close what the top of the file opened.
 openwinversion 0 get 51 eq { % XXX: V3
     currentdict endautoload end % TNT
     endpackage endpackage endpackage

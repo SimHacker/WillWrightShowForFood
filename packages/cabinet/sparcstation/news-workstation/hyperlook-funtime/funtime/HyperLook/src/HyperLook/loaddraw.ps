@@ -2,6 +2,39 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/loaddraw.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HyperLook drawings (the pictures on buttons, the backgrounds of cards, HyperDraw's documents)
+%   are trees of graphic objects, each a dictionary that drawdef.ps knows how to draw. On file a
+%   drawing is PostScript in a compact form, and these are its words. hyperlook.ps loads this
+%   file at startup; savedraw.ps writes the same form.
+%
+%   Every object is written as its common fields followed by its own and a two-letter code:
+%
+%       a b c d tx ty  w h  Stroke? r g b [grey]  Fill? r g b [grey]  LineWidth  <own fields> CODE
+%
+%   for example `MX 0 16 6 -6 true Bl false Wh 1 0 LI` is a line from 0,16 of size 6,-6, stroked
+%   black, not filled, width 1, no arrow. MX (1 0 0 1), BL/WH (0 0 0 0, 1 1 1 1) and Bl/Wh
+%   (0 0 0, 1 1 1) are shorthand. A colour may have a fourth number, the grey for monochrome;
+%   it is read and dropped (LoadObject tells by looking for the boolean three places down).
+%
+%     DR   a drawing (a group), then `[ members ] [PaperX PaperY] ME` gives its members
+%     LI   line  (Arrow)                AR  arc (Arrow)
+%     PO   polygon  (Points)            SP  spline (Points)
+%     RE   rectangle                    RR  rounded rectangle (Corner)
+%     OV   oval                         PI  pie (d1 d2: start and end angles)
+%     TE   text  (FontName Align Text)  IM  image (an image name, or a raster read by RC)
+%     EPS, EPS2   Encapsulated PostScript (old and new forms; see eps.ps)
+%     RC   `currentfile readcanvas`: a Sun raster follows in the file (in Funtime's sources a
+%          %%raster line names the .ras file beside it instead)
+%     #g   `n #g`: an object read earlier, by number (each object gets the next number in OL)
+%
+%   BeginDraw (from BD in a stack file, load15.ps) begins the dictionary inside a stack load,
+%   sharing the stack's numbering; BeginDrawing begins it for a drawing file of its own, with
+%   its own numbering. EndDraw and EndDrawing end them.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,32 +52,61 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /LoadDrawDict dictbegin
+pop     % the copyright notice is only a string; throw it away
+
+/LoadDrawDict dictbegin
+
+    % a b c d tx ty w h Stroke? sr sg sb [sgrey] Fill? fr fg fb [fgrey] LineWidth type -- object
+    % Read the fields every drawing object has into the dictionary the caller's dictbegin opened,
+    % close it, and number it in OL.
     /LoadObject {
         /Type exch def
         /LineWidth exch def
+
+        % The fill colour, dropping its grey if there is one.
         3 index type /booleantype ne { pop } if
         rgbcolor /FillColor exch def
         /Fill? exch def
+
+        % The stroke colour. For a group (Drawing) that has a grey, Stroke? is also anded with
+        % Fill? (an older form of the flags).
         3 index type /booleantype ne { pop Type /Drawing eq { 4 -1 roll Fill? and 4 1 roll } if } if
         rgbcolor /StrokeColor exch def
         /Stroke? exch def
+
+        % Size and matrix.
         /h exch def
         /w exch def
         6 array astore /Matrix exch def
+
         OL OC currentdict put
         /OC OC 1 add store
     dictend
     } def
+
+    % n -- object : an object read earlier.
     /#g { OL exch get } def
+
+    % -- canvas : read a Sun raster from the file, and number it.
     /RC { currentfile readcanvas OL OC 2 index put /OC OC 1 add store } def
+
+    % ... -- drawing : a group; ME then gives its members.
     /DR { dictbegin /Drawing LoadObject } def
+
+    % drawing members [PaperX PaperY] -- drawing   (the paper size is optional)
     /ME {
         dup type /arraytype ne { 3 index /PaperY 3 -1 roll put 2 index /PaperX 3 -1 roll put } if
         1 index exch /Members exch put
     } def
+
+    % The object kinds: each opens the object's dictionary, takes its own fields, and LoadObject
+    % does the rest.
+
     /LI { dictbegin /Arrow exch def /DrawLine LoadObject } def
     /AR { dictbegin /Arrow exch def /DrawArc LoadObject } def
+
+    % Points may be a flat array of numbers or (older) an array of [x y] pairs, in reverse; the
+    % pairs are flattened.
     /PO {
         dictbegin
             dup length 0 gt {
@@ -53,6 +115,7 @@ pop /LoadDrawDict dictbegin
             /Points exch def
             /DrawPoly LoadObject
     } def
+
     /SP {
         dictbegin
             dup length 0 gt {
@@ -61,11 +124,14 @@ pop /LoadDrawDict dictbegin
             /Points exch def
             /DrawSpline LoadObject
     } def
+
     /RE { dictbegin /DrawRect LoadObject } def
     /RR { dictbegin /Corner exch def /DrawRRect LoadObject } def
     /OV { dictbegin /DrawOval LoadObject } def
     /PI { dictbegin /d2 exch def /d1 exch def /DrawPie LoadObject } def
     /TE { dictbegin /Text exch def /Align exch def /FontName exch def /DrawText LoadObject } def
+
+    % An image: a canvas, or the name of an image file to load (LoadImage, util.ps).
     /IM {
         dictbegin
             dup type /stringtype eq {
@@ -78,8 +144,14 @@ pop /LoadDrawDict dictbegin
             /Image exch def
             /DrawPict LoadObject
     } def
+
+    % object image -- object : set an object's image afterwards.
     /IMG { 1 index exch /Image exch put } def
+
     /EPSS nullproc def
+
+    % Creator Title CreationDate unused BoundingBox page -- ...
+    % Encapsulated PostScript, the old form: one page, no prolog or trailer.
     /EPS {
         dictbegin
             dictbegin
@@ -95,6 +167,9 @@ pop /LoadDrawDict dictbegin
             /EPSData exch def
             /DrawEPS LoadObject
     } def
+
+    % Creator Title CreationDate BoundingBox Prolog Pages Trailer DocumentFonts -- ...
+    % Encapsulated PostScript, the new form.
     /EPS2 {
         dictbegin
             dictbegin
@@ -110,21 +185,29 @@ pop /LoadDrawDict dictbegin
             /EPSData exch def
             /DrawEPS LoadObject
     } def
-    /BL { 0 0 0 0 } def
-    /WH { 1 1 1 1 } def
-    /MX { 1 0 0 1 } def
+
+    % Shorthand.
+    /BL { 0 0 0 0 } def                 % black, with its grey
+    /WH { 1 1 1 1 } def                 % white, with its grey
+    /MX { 1 0 0 1 } def                 % the identity part of a matrix
     /Bl { 0 0 0 } def
     /Wh { 1 1 1 } def
+
     /EndDrawing { currentdict /OL undef currentdict /OC undef end } def
     /EndDraw { end } def
 dictend
 def
+
+% --
 (--
 Begin loading a HyperLook drawing
 object, which follows on the
 input stream.)
 /BeginDrawing { //LoadDrawDict begin /OL 2000 array def /OC 0 def } doc def
+
+% --
 (--
 Push the LoadDrawDict onto the dictstack.)
 /BeginDraw { //LoadDrawDict begin } doc def
+
 currentdict /LoadDrawDict undef

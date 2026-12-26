@@ -2,18 +2,51 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySim.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: a plain NeWS object (not a HyperLook object) that keeps a list of the editor
+% views and map views showing the simulator's city, and destroys them with itself. When a view
+% is added, the Sim object promotes itself into the view as /Sim, so the view can reach it;
+% SimCityEditorView and SimCityMapView unpromote /Sim again in their destroy.
+% (MACHINE-ROOM.md, "A port into SimCity's client": "SimCitySim.class is only the Sim object,
+% which keeps the editor and map views and promotes itself into them as /Sim".)
+%
+% Superclass: ClassObject (NeWS).
+%
+% Used by: no stack names it; the sim client is the one that would make it (its strings name
+% no SimCitySim, so in 1.5 it may be unused). Its counterpart in the stacks is the client's
+% connection file, MyClient, that ClientSend writes to.
+%
+% Methods (NeWS methods, `send`):
+%   destroy     --        destroy every editor and map view, then itself
+%   addeditor   view --   add an editor view and promote /Sim into it
+%   addmap      view --   add a map view and promote /Sim into it
+% Variables:
+%   Editors     array of editor views
+%   Maps        array of map views
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 ClassObject [ ] classbegin
+
+    % -- : destroy the views first, then the object.
     /destroy {
         Editors { /destroy exch send } forall
         Maps { /destroy exch send } forall
         /destroy super send
     } def
+
     /Editors nullarray def
+
+    % view -- : remember an editor view, and give it /Sim (soft, so the view does not keep
+    % the Sim object alive).
     /addeditor {
-        /Editors [ 2 index ] Editors append def
+        /Editors [ 2 index ] Editors append def             % view
         /Sim self soften /promote 4 -1 roll send
     } def
+
     /Maps nullarray def
+
+    % view -- : the same for a map view.
     /addmap { /Maps [ 2 index ] Maps append def /Sim self soften /promote 4 -1 roll send } def
+
 classend

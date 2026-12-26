@@ -2,6 +2,62 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/menu.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   Defines the pop-up menus every stack shares in browse mode. hyperlook.ps loads it last of
+%   all the sources, after the resource directories are set up (`(menu.ps) HLLoadFile`), so the
+%   menus are made once, as HLMenu instances (tntmenu.ps), and live in the HyperLook dictionary.
+%
+%     GotoSubMenu   "Look": Home, Next, Previous card; Refresh, Front/Back; Close (iconify); Zap
+%     EditSubMenu   "Edit": Cut, Copy, Paste, Clear, Copy Stack as Drawing, the Select items,
+%                   and, when RunTime? is false, a line and Edit Mode (Meta-E)
+%     BrowseMenu    the menu the right button brings up on a stack: Look and Edit
+%     IconMenu      the menu on an iconified stack: Open, Refresh, Front/Back, Zap
+%     AddToEditorNewMenu  name menu --  the hook the Warehouse's Install button calls
+%
+%   StackFrame.class shows BrowseMenu (OnMenu) and passes Meta keys to it (MetaKey); Stack.class
+%   shows IconMenu when the stack is an icon.
+%
+% Building a menu
+%
+%   Each menu is an array of label, flags, action triples given to `/new HLMenu send`:
+%
+%       (Label) MenuActive { action }        an ordinary item
+%       (Label) (X) MenuKey { action }       an item with the keyboard accelerator Meta-X
+%       (Label) /FunctionR8 MenuKey { ... }  an item on a function key
+%       MenuLine                             a separator (pushes its own label, flags and action)
+%       (Label) MenuActive SubMenu           an item that opens a submenu
+%
+%   An action is called with the menu choice as `args menuchoice --` and sends a message:
+%
+%       NIL /Msg OnSelectMenu   to the current card (SetCanvas, initgraphics first)
+%       NIL /Msg OnFocusMenu    to the object with the keyboard focus if it is showing (a text
+%                               field, so Cut and Paste go to its text), else to the current card
+%       NIL /Msg OnStackMenu    to the stack (MyStack)
+%
+%   NIL is the empty argument list. All three are defined in StackFrame.class.
+%
+% Edit Mode
+%
+%   The Edit Mode item exists only when RunTime? is false at the moment this file loads: the
+%   `RunTime? not { ... } if` runs inside the array brackets, so it either adds the six
+%   elements (MenuLine's three and the item's three) or adds nothing. The shipped runtime had
+%   RunTime? true, so its menus had no Edit Mode; Funtime's globals.ps sets it false. Choosing
+%   it sends /StartEditMode to the current card, which the stack frame hands to the stack's
+%   #StackEditor object.
+%
+% AddToEditorNewMenu
+%
+%   In the runtime there is no editor New menu, so this version throws the menu away (/destroy)
+%   and drops the name. The authoring version added the menu to the editor's New menu under
+%   the name; see EDITOR.md.
+%
+% Compare HyperNeWS 1.4's menu.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/menu.ps), which
+% had four global GNMenu menus: browse, edit with nothing selected, edit with a selection, and
+% a stack that may not be edited.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,35 +75,61 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /GotoSubMenu [ (Home) (H) MenuKey { NIL /GoHomeCard OnSelectMenu } (Next) (N) MenuKey {
-    NIL /GoNextCard OnSelectMenu
-} (Previous) (P) MenuKey { NIL /GoPreviousCard OnSelectMenu } MenuLine (Refresh) MenuActive {
-    NIL /Redisplay OnStackMenu
-} (Front/Back) MenuActive { NIL /ToFrontBack OnStackMenu } (Close) MenuActive {
-    NIL /IconifyStack OnSelectMenu
-} MenuLine (Zap) MenuActive { NIL /CloseStack OnSelectMenu } ] /new HLMenu send
-def
-/EditSubMenu [ (Cut) (X) MenuKey { NIL /Cut OnFocusMenu } (Copy) (C) MenuKey {
-    NIL /Copy OnFocusMenu
-} (Paste) (V) MenuKey { NIL /Paste OnFocusMenu } (Clear) MenuActive {
-    NIL /Clear OnFocusMenu
-} (Copy Stack as Drawing) MenuActive { NIL /CopyAsDrawing OnStackMenu } MenuLine (Select All) (A) MenuKey {
-    NIL /SelectAll OnFocusMenu
-} (Select Up) /FunctionR8 MenuKey { NIL /SelectUp OnFocusMenu } (Select Down) /FunctionR14 MenuKey {
-    NIL /SelectDown OnFocusMenu
-} (Select Left) /FunctionR10 MenuKey { NIL /SelectLeft OnFocusMenu } (Select Right) /FunctionR12 MenuKey {
-    NIL /SelectRight OnFocusMenu
-} RunTime? not { MenuLine (Edit Mode) (E) MenuKey { NIL /StartEditMode OnSelectMenu } } if
+pop     % the copyright notice is only a string; throw it away
+
+% The "Look" submenu: moving between cards, and the stack's window.
+/GotoSubMenu [
+    (Home)          (H) MenuKey     { NIL /GoHomeCard OnSelectMenu }
+    (Next)          (N) MenuKey     { NIL /GoNextCard OnSelectMenu }
+    (Previous)      (P) MenuKey     { NIL /GoPreviousCard OnSelectMenu }
+    MenuLine
+    (Refresh)       MenuActive      { NIL /Redisplay OnStackMenu }
+    (Front/Back)    MenuActive      { NIL /ToFrontBack OnStackMenu }
+    (Close)         MenuActive      { NIL /IconifyStack OnSelectMenu }
+    MenuLine
+    (Zap)           MenuActive      { NIL /CloseStack OnSelectMenu }
 ] /new HLMenu send
 def
-/BrowseMenu [ (Look) MenuActive GotoSubMenu (Edit) MenuActive EditSubMenu ] /new HLMenu send
+
+% The "Edit" submenu: the clipboard and selection go to the focus (a text field) or the card.
+/EditSubMenu [
+    (Cut)                   (X) MenuKey         { NIL /Cut OnFocusMenu }
+    (Copy)                  (C) MenuKey         { NIL /Copy OnFocusMenu }
+    (Paste)                 (V) MenuKey         { NIL /Paste OnFocusMenu }
+    (Clear)                 MenuActive          { NIL /Clear OnFocusMenu }
+    (Copy Stack as Drawing) MenuActive          { NIL /CopyAsDrawing OnStackMenu }
+    MenuLine
+    (Select All)            (A) MenuKey         { NIL /SelectAll OnFocusMenu }
+    (Select Up)             /FunctionR8 MenuKey { NIL /SelectUp OnFocusMenu }
+    (Select Down)           /FunctionR14 MenuKey { NIL /SelectDown OnFocusMenu }
+    (Select Left)           /FunctionR10 MenuKey { NIL /SelectLeft OnFocusMenu }
+    (Select Right)          /FunctionR12 MenuKey { NIL /SelectRight OnFocusMenu }
+
+    % Edit Mode, only when the editor is in (RunTime? false); decided once, as this file loads.
+    RunTime? not { MenuLine (Edit Mode) (E) MenuKey { NIL /StartEditMode OnSelectMenu } } if
+] /new HLMenu send
 def
-/IconMenu [ (Open) MenuActive { NIL /DeIconifyStack OnSelectMenu } MenuLine (Refresh) MenuActive {
-    NIL /Redisplay OnStackMenu
-} (Front/Back) MenuActive { NIL /ToFrontBack OnStackMenu } MenuLine (Zap) MenuActive {
-    NIL /CloseStack OnSelectMenu
-} ] /new HLMenu send
+
+% The right-button menu on a stack in browse mode.
+/BrowseMenu [
+    (Look)  MenuActive  GotoSubMenu
+    (Edit)  MenuActive  EditSubMenu
+] /new HLMenu send
 def
+
+% The right-button menu on an iconified stack.
+/IconMenu [
+    (Open)          MenuActive      { NIL /DeIconifyStack OnSelectMenu }
+    MenuLine
+    (Refresh)       MenuActive      { NIL /Redisplay OnStackMenu }
+    (Front/Back)    MenuActive      { NIL /ToFrontBack OnStackMenu }
+    MenuLine
+    (Zap)           MenuActive      { NIL /CloseStack OnSelectMenu }
+] /new HLMenu send
+def
+
+% name menu --
+% The runtime has no editor New menu: destroy the menu and drop its name.
 (name menu --
 Add a named menu to the editor
 "New" menu. See the Warehouse

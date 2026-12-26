@@ -5,10 +5,63 @@
 % sheet to the preview, a PieMenu of its own, so the menu can be tried before Apply. The
 % components answer ResetValue, CurrentValue, Check and Apply. Authoring only: the runtime
 % build leaves it out.
+%
+% How it works. HyperLook's Info on a PieMenu object finds this stack by the class name and sends
+% it Init; the sheet then edits that menu, TARGET. Each named component of the card (the names
+% not starting with #, collected by Props) is one property and answers four messages, with the
+% target as argument:
+%   ResetValue   target -- value    read the property from the target, to show it
+%   CurrentValue -- value           the value as edited
+%   Check        target -- bool     can it be applied?
+%   Apply        target --          put it in the target
+% The stack's script is the controller, the same as ClockEditor.stack's: Init, Done, Reset, Apply
+% and AskUser (which asks HyperLook's Confirm stack before throwing changes away). Try, added
+% here, applies the sheet to #Preview, a PieMenu of the sheet's own, so the menu can be tried with
+% the right button before Apply changes the real one.
+%
+% Components: Items (the outline of items, read with ItemOutline and set with SetItemOutline on
+% PieMenu.class), Angle (InitialAngle), Images (ImageFormat), Spiffy (Spiffy?, the 3D look), Fill
+% (PieFillColor). Buttons: Try, Reset, Apply, Done.
+%
+% How to read a stack file. HyperLook/src/HyperLook/load15.ps reads it (and loaddraw.ps the drawings):
+%   1.5e0 HLBEGIN ... HLEND        the stack, for version 1.5 of the loader
+%   /Class (name) (script) BO      begin an object: a new dictionary, taking the next number in load order.
+%                                  The script is a string of PostScript, run when the object is defined;
+%                                  "(X.script) IncludeScript" reads a shared script file from the stack's
+%                                  folder. Names like #6 are the editor's names for unnamed objects
+%   matrix w h parent local DG     its graphics: Matrix, Width, Height, ObjectParent (N #g is the Nth object
+%                                  loaded; null for the stack), LocalDict
+%   font size color fill visible? focus? value label DC
+%                                  its card-object variables: FontName, FontSize, Color, FillColor,
+%                                  Visible?, Focus?, Value, Label (a null leaves one unset)
+%   /Key value def                 its other properties
+%   DO                             define it: find the class (FindBaseClass), run the script, ReInit
+%   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
+%                                  every card. /CardList [ ... ] def holds the stack's cards
+%   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
+%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
+%                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
+%                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
+%                                  black and white. Drawing elements take load numbers too, so a drawing can
+%                                  use an element again as N #g
+%   [ (...) (...) ] MS             a long string written in pieces, joined when loaded
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as restored (this stack did not ship, so tools/funtime.py check lists it as new; its tokens are unchanged).
 
 % HyperLook stack (c)1992 Turing Institute
 % Creator: hopkins
 1.5 HLBEGIN
+
+    % The stack: the pie menu property sheet, 553 by 482. Its script is the controller (see the
+    % header). Props lists the card's objects whose names do not start with #; Changed? asks each
+    % whether it has changed; ReallyReset reads every property from TARGET (ResetValue, SetValue)
+    % and tries the result in the preview; Init takes the sender as TARGET and shows the sheet as
+    % the modal Properties stack; Apply checks every property, closes and damages the target,
+    % applies them, resizes and reopens it, and marks its stack Updated?; ReplaceModal and
+    % CheckDelete follow HyperLook's protocol for modal stacks and deleted targets.
+    % Possible bug (Claude): Reset shows the stack as modal type /Property where Init and
+    % ReplaceModal use /Properties; ClockEditor.stack, which this copies, does the same.
     /Stack (PieMenuProps) (/TARGET null def
 /SENDER null def
 
@@ -121,36 +174,62 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 553 482 null null DG
         /HelpText (This stack lets you edit a pie menu: its items, as an outline, and how it looks.) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Field (#9) () BO
-                [ 1 0 0 1 10 420 ] 100 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Items:) () DC
-                /FocusNr 100 def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /Text (Items) (/ResetValue {/ItemOutline exch send} def
+
+        % The stack's own object: the stack editor object, which StackFrame talks to in Edit Mode.
+        /Objects [
+
+            % #StackEditor: the stack editor object, which StackFrame talks to in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        % The one card, the sheet.
+        /CardList [
+
+            % Card #5: the sheet. Its background (#0) is built inline in its DG line and is empty.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                    /Objects [ ] def
+                DO null DG
+
+                % The sheet: labels (#9 to #12), the property components (named), the preview and
+                % what it chose, and the four buttons.
+                /Objects [
+
+                    % Field #9: the label "Items:".
+                    /Field (#9) () BO
+                        [ 1 0 0 1 10 420 ] 100 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Items:) () DC
+
+                        /FocusNr 100 def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % Items (Text): the menu's items as an indented outline, one to a line: a label,
+                    % "= value" for what it sends, an indented block under an item for a submenu, "@
+                    % angle" for a submenu's first angle. ResetValue asks the target for its
+                    % ItemOutline, Check asks it OutlineOK?, Apply sends SetItemOutline.
+                    /Text (Items) (/ResetValue {/ItemOutline exch send} def
 /CurrentValue {Value} def
 /Check {CurrentValue exch /OutlineOK? exch send} def
 /Apply {CurrentValue exch /SetItemOutline exch send} def) BO
-                [ 1 0 0 1 10 130 ] 330 290 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
-                /HelpText (The menu's items, one to a line:
+                        [ 1 0 0 1 10 130 ] 330 290 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
+
+                        /HelpText (The menu's items, one to a line:
 
 Dozer = 1
 \(Zone\)
@@ -162,162 +241,230 @@ Dozer = 1
 Indent under an item to make it a submenu. "= value" is what the
 item sends Action: a number, /name, \(string\) or true; without it,
 the label. "@ angle" is a submenu's first direction, in degrees.) def
-                /FocusNr 100 def
-                /EditLines 5 def
-                /Scroll? true def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#10) () BO
-                [ 1 0 0 1 350 420 ] 190 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Try it, right button:) () DC
-                /FocusNr 100 def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /PieMenu (#Preview) (/Action {	% value --
+                        /FocusNr 100 def
+                        /EditLines 5 def
+                        /Scroll? true def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Field #10: the label "Try it, right button:".
+                    /Field (#10) () BO
+                        [ 1 0 0 1 350 420 ] 190 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Try it, right button:) () DC
+
+                        /FocusNr 100 def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % #Preview (PieMenu): the preview, a pie menu of the sheet's own. Try copies the
+                    % sheet into it; the right button pops it up. Its Action shows the value of the
+                    % item chosen in #Chosen.
+                    /PieMenu (#Preview) (/Action {	% value --
 	Value2Str [exch] /SetValue MyStack /#Chosen FindObject Send
 } def) BO
-                [ 1 0 0 1 350 165 ] 190 255 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
-                /HelpText (Press the right button here to try the menu. Try puts the changes in it first.) def
-                /Cursor /ptr def
-            DO /Field (#Chosen) () BO
-                [ 1 0 0 1 350 135 ] 190 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
-                /HelpText (What the last item you chose would send.) def
-                /FocusNr 100 def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /Field (#11) () BO
-                [ 1 0 0 1 10 95 ] 105 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (First angle:) () DC
-                /FocusNr 100 def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /Field (Angle) (/ResetValue {/InitialAngle get 10 string cvs} def
+                        [ 1 0 0 1 350 165 ] 190 255 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+
+                        /HelpText (Press the right button here to try the menu. Try puts the changes in it first.) def
+                        /Cursor /ptr def
+                    DO
+
+                    % #Chosen (Field): what the last item chosen in the preview sends (Value2Str of
+                    % its value).
+                    /Field (#Chosen) () BO
+                        [ 1 0 0 1 350 135 ] 190 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+
+                        /HelpText (What the last item you chose would send.) def
+                        /FocusNr 100 def
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % Field #11: the label "First angle:".
+                    /Field (#11) () BO
+                        [ 1 0 0 1 10 95 ] 105 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (First angle:) () DC
+
+                        /FocusNr 100 def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % Angle (Field): InitialAngle, the direction of the first item in degrees (90
+                    % up, 0 right). Check: not empty.
+                    /Field (Angle) (/ResetValue {/InitialAngle get 10 string cvs} def
 /CurrentValue {Value cvi} def
 /Check {pop Value length 0 gt} def
 /Apply {/InitialAngle CurrentValue put} def) BO
-                [ 1 0 0 1 115 95 ] 50 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (90) () DC
-                /HelpText (The direction of the first item, in degrees: 90 is up, 0 is right.) def
-                /FocusNr 100 def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? true def
-                /MaxLength 4 def
-                /Adjust /Left def
-            DO /Field (#12) () BO
-                [ 1 0 0 1 180 95 ] 70 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Images:) () DC
-                /FocusNr 100 def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /Field (Images) (/ResetValue {/ImageFormat get dup null eq {pop \(\)} if} def
+                        [ 1 0 0 1 115 95 ] 50 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (90) () DC
+
+                        /HelpText (The direction of the first item, in degrees: 90 is up, 0 is right.) def
+                        /FocusNr 100 def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? true def
+                        /MaxLength 4 def
+                        /Adjust /Left def
+                    DO
+
+                    % Field #12: the label "Images:".
+                    /Field (#12) () BO
+                        [ 1 0 0 1 180 95 ] 70 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Images:) () DC
+
+                        /FocusNr 100 def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % Images (Field): ImageFormat, the image files for the labels, % standing for
+                    % the label (SimCity's are PICT.%.img); empty for text only, which Apply stores
+                    % as null.
+                    /Field (Images) (/ResetValue {/ImageFormat get dup null eq {pop \(\)} if} def
 /CurrentValue {Value length 0 eq {null} {Value} ifelse} def
 /Check {pop true} def
 /Apply {/ImageFormat CurrentValue put} def) BO
-                [ 1 0 0 1 250 95 ] 120 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
-                /HelpText (Image files for the labels: % is the label. SimCity's are PICT.%.img. Empty for text only.) def
-                /FocusNr 100 def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-            DO /Button (Spiffy) (/ResetValue {/Spiffy? get {1} {0} ifelse} def
+                        [ 1 0 0 1 250 95 ] 120 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+
+                        /HelpText (Image files for the labels: % is the label. SimCity's are PICT.%.img. Empty for text only.) def
+                        /FocusNr 100 def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                    DO
+
+                    % Spiffy (Button): a check box for Spiffy?, the 3D look.
+                    /Button (Spiffy) (/ResetValue {/Spiffy? get {1} {0} ifelse} def
 /CurrentValue {Value 1 eq} def
 /Check {pop true} def
 /Apply {/Spiffy? CurrentValue put} def) BO
-                [ 1 0 0 1 385 95 ] 155 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 1 (3D look) DC
-                /HelpText (Draw the menu with a 3D look.) def
-                /Round 10 def
-                /ButtonWidth 15 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /ColorSelect (Fill) (/ResetValue {/PieFillColor get} def
+                        [ 1 0 0 1 385 95 ] 155 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 1 (3D look) DC
+
+                        /HelpText (Draw the menu with a 3D look.) def
+                        /Round 10 def
+                        /ButtonWidth 15 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % Fill (ColorSelect): PieFillColor, the colour the pie is filled with.
+                    /ColorSelect (Fill) (/ResetValue {/PieFillColor get} def
 /CurrentValue {Value} def
 /Check {pop true} def
 /Apply {/PieFillColor CurrentValue put} def) BO
-                [ 1 0 0 1 10 55 ] 155 30 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.75 0.75 0.75 rgbcolor
-                    (Pie Color:) DC
-                /HelpText (The colour the pie is filled with.) def
-            DO /Button (#1) (/Action {	% --
+                        [ 1 0 0 1 10 55 ] 155 30 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.75 0.75 0.75 rgbcolor
+                            (Pie Color:) DC
+
+                        /HelpText (The colour the pie is filled with.) def
+                    DO
+
+                    % Button #1: "Try": sends Try to the stack: put the changes in the preview
+                    % without touching the menu.
+                    /Button (#1) (/Action {	% --
 	NIL /Try MyStack Send
 } def) BO
-                [ 1 0 0 1 220 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Try) DC
-                /HelpText (Put the changes in the preview, without applying them to the menu.) def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#2) (/Action {	% --
+                        [ 1 0 0 1 220 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Try) DC
+
+                        /HelpText (Put the changes in the preview, without applying them to the menu.) def
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Button #2: "Reset": sends Reset: read the properties from the menu again,
+                    % asking first if there are changes.
+                    /Button (#2) (/Action {	% --
 	NIL /Reset MyStack Send
 } def) BO
-                [ 1 0 0 1 300 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
-                /HelpText (Reset the properties to what they were before you made any changes.) def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#3) (/Action {	% --
+                        [ 1 0 0 1 300 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+
+                        /HelpText (Reset the properties to what they were before you made any changes.) def
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Button #3: "Apply": sends Apply: put the properties in the menu.
+                    /Button (#3) (/Action {	% --
 	NIL /Apply MyStack Send
 } def) BO
-                [ 1 0 0 1 380 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
-                /HelpText (Apply the properties to the menu.) def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#4) (/Action {	% --
+                        [ 1 0 0 1 380 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+
+                        /HelpText (Apply the properties to the menu.) def
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Button #4: "Done": sends Done: hide the sheet, asking first if there are
+                    % changes.
+                    /Button (#4) (/Action {	% --
 	NIL /Done MyStack Send
 } def) BO
-                [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-                /HelpText (Dismiss the properties window.) def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                        /HelpText (Dismiss the properties window.) def
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (hopkins) def
         /Cdate (Sat 12 Dec 2026 00:30) def
         /TrashDelay 10 def
+
+        % StackShape: the window's shape, a grey rectangle the size of the window. DrawStackShape
+        % draws it, then the marble image over it when it loaded (SimCityMarble.script).
         /StackShape BD MX 0 0 552 480 false Bl false Wh 1 DR [ MX 0 0 552 480 true Bl true 1 0.87
             0.75 1 RE MX 6 451 140 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
             (Pie Menu Editor) ] TE MX 8 452.2 140 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
             [ (Pie Menu Editor) ] TE MX 8 452 536 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI ] 64 -40 ME
             ED def
+
         /StackPath { 0 0 moveto 0 481 lineto 553 481 lineto 553 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -327,4 +474,5 @@ the label. "@ angle" is a submenu's first direction, in degrees.) def
         /ScreenY 20 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

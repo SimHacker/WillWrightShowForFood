@@ -2,6 +2,37 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/globals.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   The first source hyperlook.ps loads with HLLoadFile, inside the HyperLook dictionary (which
+%   is also the root class every HyperLook object inherits from), so everything defined here is
+%   seen by every object and every script. It sets:
+%
+%     V2?             true on NeWS 2 (OpenWindows 2), false on NeWS 3; used all through HyperLook
+%     HLVersion, HLComment, HLDistribution, and the Turing Institute's address, phone and email,
+%                     shown by the About stack
+%     RunTime?        true in the shipped runtime, which left the stack editor out; Funtime sets it
+%                     false (the one deliberate change in this file, listed in CHANGED in
+%                     tools/funtime.py), so menu.ps adds Edit Mode to every stack's Edit menu
+%     HLHome          the HyperLook home directory, from $HLHOME
+%     LogFile, DebugFile, Log?, InError?, ReportErrors?  message logging and error reporting
+%     ScriptError, LoadError, SaveError  the text of the last error of each kind
+%     StackDict, TrashDict, ModalDict  the loaded stacks by name, the trashed ones (stackio.ps
+%                     zaps them later), and the stacks shown modally
+%     UserParam, Param  user parameters, and the names saved across sessions (SaveParam, LoadParam)
+%     PrinterCmd, RecentDirs, LastDir, FontList  printing, the file browser, the font menus
+%     ScrollDelay, ScrollThresh  scroll bar auto-repeat timing, in the form each NeWS wants
+%     MultiClickThresh  the double-click time, from the user's profile
+%     hlframebuffer, ColorDisplay?, ScreenWidth, ScreenHeight  the screen HyperLook uses
+%     same, NIL, gdef   small helpers: a magic name, the empty argument array, a global def
+%
+%   Names given with `(doc string) /Name value doc def` carry documentation that the DocBrowser
+%   stack shows (see `doc` in hyperlook.ps).
+%
+% Compare HyperNeWS 1.4's globals.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/globals.ps).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,11 +50,19 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /V2? version cvi 2 eq def
+pop     % the copyright notice is only a string; throw it away
+
+% ---- Version and identity ----
+
+/V2? version cvi 2 eq def                   % true on NeWS 2 (OpenWindows 2)
 /HLVersion 1.5 def
 /HLComment (Free at Last 10 July 1992) def
 /HLDistribution (Turing Network Release) def
+
+% The editor switch. The runtime shipped with true; Funtime has false, so stacks have Edit Mode.
 (True if this version of HyperLook is runtime only) /RunTime? false doc def
+
+% How to reach the Turing Institute (shown on the About stack).
 /TIemail (hyperlook@turing.com) def
 /HLphone (+44 41 552 8858) def
 /TIphone (+44 41 552 6400) def
@@ -31,86 +70,146 @@ pop /V2? version cvi 2 eq def
 /TIaddress (The Turing Institute Limited
 36 North Hanover Street,
 Glasgow G1 2AD, Scotland) def
+
+% -- string
 (-- string
 Returns the name of the HyperLook
 home directory.)
 /HLHome { (HLHOME) getenv } doc def
+
 /TheDrawing null def
+
+% ---- Logging and errors ----
+
 (The file for logging messages.) /LogFile console doc def
 (The file for logging debugging.) /DebugFile console doc def
+
 (A flag that enables message
 logging when true.)
 /Log? false doc def
+
 (A flag that's true when an error
 is happening.)
 /InError? false doc def
+
 (A flag that enables error 
 reporting when true.)
 /ReportErrors? true doc def
+
+% The text of the last script, load and save errors.
 /ScriptError nullstring def
 /LoadError nullstring def
 /SaveError nullstring def
-/Introduced? false def
+
+/Introduced? false def                      % set once the introduction has been shown
+
+% ---- Stacks ----
+
 (A dictionary containing all the
 loaded stacks, by name.)
 /StackDict growabledict doc def
+
 (A dictionary containing all the
 loaded but trashed stacks, by 
 name.)
 /TrashDict growabledict doc def
+
 /ModalDict growabledict def
-/TrashProc null def
+/TrashProc null def                         % the garbage man process that zaps trashed stacks (stackio.ps)
 /SoundTypes growabledict def
+
+% ---- User parameters, printing, directories ----
+
 (A dictionary of user parameters,
 saved across sessions.)
 /UserParam growabledict doc def
+
+% "lpr -Plw", or the printer named in $PRINTER.
 (A string, containing the command to 
 queue a file to the printer.)
 /PrinterCmd (PRINTER) (lw) ?getenv (lpr -P%) sprintf doc def
+
 (An array containing the names of
 recently visited directories.)
 /RecentDirs [ (HOME) getenv HLHome ] doc def
+
 (A string containing the name of
 the last visited directory.)
 /LastDir (HOME) getenv doc def
+
+% ---- Timing ----
+
+% Scroll bar auto-repeat: the delay between repeats, and the wait before repeating starts,
+% in milliseconds. NeWS 2 takes milliseconds; NeWS 3 takes a timeval.
 /ScrollDelayMS 100 def
 /ScrollThreshMS 300 def
-V2? { /ScrollDelay { ScrollDelayMS } def /ScrollThresh { ScrollThreshMS } def } {
-    /ScrollDelay { 0 ScrollDelayMS 1000 mul timeval storetimeval } def
-    /ScrollThresh { 0 ScrollThreshMS 1000 mul timeval storetimeval } def
+V2? {
+    /ScrollDelay { ScrollDelayMS } def
+    /ScrollThresh { ScrollThreshMS } def
+} {
+    /ScrollDelay { 0 ScrollDelayMS 1000 mul timeval storetimeval } def      % -- timeval
+    /ScrollThresh { 0 ScrollThreshMS 1000 mul timeval storetimeval } def    % -- timeval
 } ifelse
+
+% The double-click time comes from the user's NeWS profile.
 /MultiClickThresh { //UserProfile /MultiClickThresh get } def
+
+% ---- The screen ----
+
+% -- canvas
+% The frame buffer hyperlook.ps chose (the first colour one), else the default framebuffer.
 (-- canvas
 Returns the official HyperLook
 framebuffer.)
 /hlframebuffer { shareddict /hlframebuffer { framebuffer } ?get } doc def
+
+% -- bool
 (-- bool
 True if the screen is 
 color or gray scale.)
 /ColorDisplay? { hlframebuffer /Color get } doc def
+
 (An array of strings, the
 names of fonts, used by
 system menus.)
-/FontList [ (Times-Roman) (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman)
+/FontList [
+    (Times-Roman) (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman)
     (Charter) (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk) (Palatino)
-    (Rockwell) (Screen) (ZapfDingbats) ] doc def
+    (Rockwell) (Screen) (ZapfDingbats)
+] doc def
+
+% The names SaveParam writes out on exit and LoadParam reads back at startup.
 (An array of names of system
 parameters saved on exit.)
-/Param [ /ReportErrors? /PrinterCmd /ScrollDelayMS /ScrollThreshMS /UserColors /UserParam
-    /SoundTypes /RecentDirs /UserResources /FontList ] doc def
+/Param [
+    /ReportErrors? /PrinterCmd /ScrollDelayMS /ScrollThreshMS /UserColors /UserParam
+    /SoundTypes /RecentDirs /UserResources /FontList
+] doc def
+
+% The screen size, from the frame buffer's clipping path: llx lly urx ury.
+% Possible bug (Claude): the two documentation strings are swapped. The first, "The width of
+% the screen.", ends up on ScreenHeight (ury), and "The height of the screen." on ScreenWidth
+% (urx). The values themselves are right.
 gsave
 hlframebuffer setcanvas
 clippath
-pathbbox (The width of the screen.) exch /ScreenHeight exch doc def
-(The height of the screen.) exch /ScreenWidth exch doc def
+pathbbox                                                % llx lly urx ury
+(The width of the screen.) exch /ScreenHeight exch doc def      % llx lly urx
+(The height of the screen.) exch /ScreenWidth exch doc def      % llx lly
 pop pop grestore
+
+% ---- Small helpers ----
+
 (The name /same has the value
 /same, and is used as a magic 
 word by CardObject's Position.)
 /same /same doc def
+
 (NIL is the equivalent of [],
 used to Send with no arguments.)
 /NIL nullarray doc def
+
+% name value --
 (name value --
 Globally define \(in the HyperLook 
 dictionary\) name to be value.)

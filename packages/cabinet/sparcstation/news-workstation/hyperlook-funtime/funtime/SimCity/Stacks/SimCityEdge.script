@@ -2,5 +2,22 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEdge.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the four edge buttons of every SimCity window. SimCity's windows
+% have no window manager frame; they draw their own marble border, and these invisible
+% buttons along its sides let you drag the window around. The corners use
+% SimCityCorner.script, which resizes instead.
+%
+% Used by: Button #6, #9, #33 and #47 (or #32) in SimCity.stack, SimCityBudget.stack,
+% SimCityEditor.stack, SimCityEvaluation.stack, SimCityGraph.stack, SimCityMap.stack,
+% SimCityNotice.stack and SimCitySurveyor.stack, each as `(SimCityEdge.script) IncludeScript`.
+%
+% Handlers:
+%   OnMouse  --   bring the stack to the front and drag its canvas with the mouse
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
+% -- : a press on the edge moves the whole window.
 /OnMouse { MyCanvas setcanvas NIL /ToFront MyStack Send NIL /MoveStackCanvas MyStack Send } def

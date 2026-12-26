@@ -2,6 +2,27 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/hscroll.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HScrollBar is the horizontal twin of VScrollBar (vscroll.ps; read its header first): a
+%   dictionary of procedures and settings for a scroll bar 19 pixels high, which a class copies
+%   into itself and drives by setting HScrollX, HScrollY, HScrollW, HScrollValue, HScrollMax and
+%   the page and line sizes, and redefining HScrollJump. hyperlook.ps makes HScrollBar an
+%   autoload of this file.
+%
+%     HScrollDraw, HScrollUpdate, HScrollOnMouse -- bool, HScrollJump n --,
+%     HScrollLeft and HScrollRight n --
+%
+%   Value 0 is the left end. The bar has a thumb only when it is wider than 57 pixels and
+%   HScrollMax is positive. ScrollColor, ScrollStroke, ScrollFill and ScrollPreview are the same
+%   settings as the vertical bar's.
+%
+%   Source: hyperlook-1.5-src/pdb/src/hscroll.pdb, compiled by PdB. As in vscroll.ps, PdB
+%   factors a shared `ifelse` out of both arms, so some procedures leave `bool {a} {b}` for an
+%   `ifelse` after the enclosing one.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,7 +40,11 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /HScrollBar dictbegin
+pop     % the copyright notice is only a string; throw it away
+
+/HScrollBar dictbegin
+
+    % Settings a class redefines.
     /HScrollX 0 def
     /HScrollY 0 def
     /HScrollW 100 def
@@ -27,11 +52,17 @@ pop /HScrollBar dictbegin
     /HScrollMax 100 def
     /HScrollPageSize 25 def
     /HScrollLineSize 1 def
-    /ScrollColor 0.5 0.5 0.5 rgbcolor def
-    /ScrollStroke 0 0 0 rgbcolor def
-    /ScrollFill 0.95 0.95 0.95 rgbcolor def
+
+    % Shared with the vertical scroll bar.
+    /ScrollColor 0.5 0.5 0.5 rgbcolor def           % the trough
+    /ScrollStroke 0 0 0 rgbcolor def                % outlines and pressed arrows
+    /ScrollFill 0.95 0.95 0.95 rgbcolor def         % the thumb and the arrow cells
     /ScrollPreview 2 def
+
+    % Where the thumb is drawn, in pixels from the left; -1 when there is none.
     /HScrollPos -2 def
+
+    % -- : the left arrow, in the left cell.
     /HScrollLeftArrowPath {
         4 9.5 moveto
         6 6 rlineto
@@ -42,6 +73,8 @@ pop /HScrollBar dictbegin
         0 -3 rlineto
         -6 6 rlineto
     } def
+
+    % -- : the right arrow, in the right cell.
     /HScrollRightArrowPath {
         HScrollW 5 sub 9.5 moveto
         -6 6 rlineto
@@ -52,6 +85,9 @@ pop /HScrollBar dictbegin
         0 -3 rlineto
         6 6 rlineto
     } def
+
+    % value -- pos
+    % ACTIVE ? 20 + clamp(val) * (HScrollW - 55) / HScrollMax : -1
     /HScrollVal2Pos {
         HScrollW 57 gt { HScrollMax 0 gt } { false } ifelse
         { 0 HScrollMax 3 -1 roll min max HScrollW 55 sub mul HScrollMax div 20 add } {
@@ -59,28 +95,41 @@ pop /HScrollBar dictbegin
         } ifelse
         cvi
     } def
+
+    % pos -- value
+    % HScrollMax - clamp(round((HScrollW - pos - 35) * HScrollMax / (HScrollW - 55)))
     /HScrollPos2Val {
         HScrollMax 0 HScrollMax HScrollW 5 -1 roll sub 35 sub HScrollMax mul HScrollW 55 sub div
             round min max sub cvi
     } def
+
+    % --
+    % Draw the whole bar: arrow cells and trough if it is wide enough, the outline, the thumb.
     /HScrollDraw {
         gsave
         HScrollX HScrollY translate
         newpath
+
         HScrollW 38 gt {
+            % Active: light arrow cells and a grey trough. Inactive: all light.
             HScrollW 57 gt { HScrollMax 0 gt } { false } ifelse
             {
                 1 1 17 17 rectpath HScrollW 1 sub 1 -17 17 rectpath ScrollFill SetColor fill
                 19 1 HScrollW 38 sub 17 rectpath ScrollColor
             } { 0 1 HScrollW 1 sub 18 rectpath ScrollFill } ifelse
             SetColor fill
+
+            % The lines between the cells and the trough, and the two arrows (stroked below).
             18 1 moveto
             0 17 rlineto
             HScrollW 19 sub 1 moveto
             0 17 rlineto
             HScrollLeftArrowPath HScrollRightArrowPath
-        } { 0 0 HScrollW 19 rectpath ScrollFill SetColor fill } ifelse
+        } { 0 0 HScrollW 19 rectpath ScrollFill SetColor fill } ifelse   % too narrow: blank
+
         0 1 HScrollW 1 sub 18 rectpath ScrollStroke SetColor stroke
+
+        % The thumb, where HScrollValue puts it.
         HScrollW 57 gt {
             HScrollMax 0 gt {
                 /HScrollPos HScrollValue HScrollVal2Pos promote HScrollPos 1 sub 2 16 16 rectpath
@@ -92,6 +141,10 @@ pop /HScrollBar dictbegin
         } { /HScrollPos -1 promote } ifelse
         grestore
     } def
+
+    % pos --
+    % Move the thumb to pos: repaint the trough where it was, draw it at pos; a negative pos
+    % clears the trough.
     /HScrollUpd {
         dup 0 lt { 19 1 HScrollW 38 sub 17 rectpath ScrollFill SetColor fill } {
             HScrollPos 0 lt { 19 1 HScrollW 38 sub } { HScrollPos 1 sub 1 17 } ifelse
@@ -103,6 +156,9 @@ pop /HScrollBar dictbegin
         } ifelse
         /HScrollPos exch promote
     } def
+
+    % --
+    % Move the thumb if HScrollValue has changed where it goes.
     /HScrollUpdate {
         HScrollValue HScrollVal2Pos dup HScrollPos ne {
             gsave
@@ -111,8 +167,16 @@ pop /HScrollBar dictbegin
             HScrollUpd grestore
         } { pop } ifelse
     } def
+
+    % ---- Tracking ----
+
+    % The offset from the pointer to the thumb while it is dragged.
     /HScrollDx null def
+
+    % n -- : HScrollValue += n. Classes redefine it to scroll their contents too.
     /HScrollJump { /HScrollValue HScrollValue 3 -1 roll add promote } def
+
+    % n -- : scroll left by up to n, and move the thumb.
     /HScrollLeft {
         HScrollValue min cvi dup 0 ne {
             gsave
@@ -120,6 +184,8 @@ pop /HScrollBar dictbegin
             HScrollValue HScrollVal2Pos dup HScrollPos ne { HScrollUpd } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % n -- : scroll right by up to n, and move the thumb.
     /HScrollRight {
         HScrollMax HScrollValue sub min cvi dup 0 ne {
             gsave
@@ -127,6 +193,10 @@ pop /HScrollBar dictbegin
             HScrollValue HScrollVal2Pos dup HScrollPos ne { HScrollUpd } { pop } ifelse
         } { pop } ifelse
     } def
+
+    % --
+    % Called by track while the thumb is dragged: with preview, scroll to the value under the
+    % pointer; without, only move the thumb.
     /HScrollThumbTrack {
         trackx HScrollDx add HScrollPos2Val ScrollPreview 1 ge {
             HScrollValue neg cvi add dup 0 ne {
@@ -135,14 +205,19 @@ pop /HScrollBar dictbegin
                 HScrollValue HScrollVal2Pos dup HScrollPos ne { HScrollUpd } { pop } ifelse
             } { pop }
         } { HScrollVal2Pos dup HScrollPos ne { HScrollUpd } { pop } } ifelse
-        ifelse
+        ifelse                                  % runs the bool {a} {b} the chosen arm left
     } def
+
+    % -- bool
+    % A mouse press at LastX LastY: false if it is not on the bar; else handle it and true.
     /HScrollOnMouse {
         gsave
         initclip
         HScrollX HScrollY translate
         LastX LastY 0 0 HScrollW 19 pointinrect? not { grestore false } {
+
             LastX 19 lt {
+                % The left arrow: show it pressed, scroll a line at a time while held.
                 newpath
                 HScrollLeftArrowPath ScrollStroke SetColor fill
                 gsave
@@ -155,6 +230,7 @@ pop /HScrollBar dictbegin
                 ScrollStroke SetColor stroke
             } {
                 LastX HScrollW 19 sub gt {
+                    % The right arrow, the same way.
                     newpath
                     HScrollRightArrowPath ScrollStroke SetColor fill
                     gsave
@@ -169,6 +245,7 @@ pop /HScrollBar dictbegin
                     HScrollW 57 gt {
                         HScrollMax 0 gt {
                             LastX HScrollPos lt {
+                                % Left of the thumb: a page left (line by line with preview 2).
                                 ScrollPreview 2 ge {
                                     0 HScrollPageSize 1 sub exch sub 1 add 0 max {
                                         1 HScrollLeft
@@ -176,12 +253,14 @@ pop /HScrollBar dictbegin
                                 } { HScrollPageSize cvi HScrollLeft }
                             } {
                                 LastX HScrollPos 16 add gt {
+                                    % Right of the thumb: a page right.
                                     ScrollPreview 2 ge {
                                         0 HScrollPageSize 1 sub exch sub 1 add 0 max {
                                             1 HScrollRight
                                         } repeat
                                     } { HScrollPageSize cvi HScrollRight } ifelse
                                 } {
+                                    % On the thumb: drag it; without preview, scroll when let go.
                                     /HScrollDx HScrollPos LastX sub promote /HScrollThumbTrack track pop ScrollPreview 1 lt {
                                         HScrollPos HScrollPos2Val HScrollValue sub cvi dup 0 ne {
                                             gsave
@@ -193,7 +272,7 @@ pop /HScrollBar dictbegin
                                     } if
                                 }
                             } ifelse
-                            ifelse
+                            ifelse                  % runs the bool {a} {b} the chosen arm left
                         } if
                     } if
                 } ifelse

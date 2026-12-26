@@ -2,17 +2,63 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditorPallet.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the script of the editor window's tool pallet, two columns of tool buttons drawn
+% as one drawing (see SimCityPallet.script, which it includes). Its Value is the tool, the
+% editor's "wand state", numbered as SimCityEditor.script's WandDict:
+%    0 Query      1 Bulldozer  2 Road        3 Wire        4 Rail
+%    5 Park       6 Residential 7 Commercial 8 Industrial  9 Police
+%   10 Fire      11 Stadium   12 Power      13 Seaport    14 Airport
+% The power plant tool (12) has a menu: Coal or Nuclear.
+%
+% Used by: Button EditorPallet in SimCityEditor.stack.
+%
+% Handlers:
+%   InitGame     --         a new game: the bulldozer, and coal power
+%   SetValue     index --   select a tool (nothing if it is selected already)
+%   Action       index --   tell the stack: DoSetWandState (SimCityEditor.script), which
+%                           tells the editor view and sim
+%   DoPowerType  n --       mark item n of the power menu and tell the stack SetPowerType
+%                           (0 coal, 1 nuclear), which goes on to sim
+% Variables:
+%   Rects   the fifteen tool rectangles, in Value order (the bulldozer is the wide one on top)
+%   Menus   null for each tool but the power plant's
+%
+% Messages that reach sim: SetWandState (from DoSetWandState) and SetPowerType, both sent to
+% the stack, which has no handler for SetPowerType and so passes it to its client, sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityPallet.script) IncludeScript /InitGame { 1 SetValue 1 Action 0 DoPowerType } def
+(SimCityPallet.script) IncludeScript
+
+% -- : a new game: select the bulldozer and coal power.
+/InitGame { 1 SetValue 1 Action 0 DoPowerType } def
+
+% index -- : select a tool, unless it is already the one.
 /SetValue { dup Value eq { pop } { /SetValue SuperDo } ifelse } def
+
+% index -- : the player picked a tool.
 /Action { [ exch ] /DoSetWandState MyStack Send } def
-/Rects [ [ 0 170 42 21 ] [ 0 145 19 21 ] [ 22 145 19 21 ] [ 0 121 19 21 ] [ 22 121 19 21 ] [ 0 97 19
-    21 ] [ 22 97 19 21 ] [ 0 73 19 21 ] [ 22 73 19 21 ] [ 0 49 19 21 ] [ 22 49 19 21 ] [ 0 25 19 21
-    ] [ 22 25 19 21 ] [ 0 1 19 21 ] [ 22 1 19 21 ] ] def
+
+% The tool rectangles: [x y w h], the bulldozer across the top, then pairs from the top.
+/Rects [
+    [ 0 170 42 21 ]
+    [ 0 145 19 21 ] [ 22 145 19 21 ]
+    [ 0 121 19 21 ] [ 22 121 19 21 ]
+    [ 0 97 19 21 ] [ 22 97 19 21 ]
+    [ 0 73 19 21 ] [ 22 73 19 21 ]
+    [ 0 49 19 21 ] [ 22 49 19 21 ]
+    [ 0 25 19 21 ] [ 22 25 19 21 ]
+    [ 0 1 19 21 ] [ 22 1 19 21 ]
+] def
+
+% Only the power plant (12) has a menu: Coal (marked at first) or Nuclear.
 /Menus [ null null null null null null null null null null null null [ (Coal) MenuActive MenuMarked or {
     0 DoPowerType
 } (Nuclear) MenuActive { 1 DoPowerType } ] /new HLMenu send
 null null ] def
+
+% n -- : mark menu item n (items count from 1 in HLMenu) and tell sim, through the stack.
 /DoPowerType {
     dup 1 add { unmarkall markitem } Menus 12 get send
     [ exch ] /SetPowerType MyStack Send

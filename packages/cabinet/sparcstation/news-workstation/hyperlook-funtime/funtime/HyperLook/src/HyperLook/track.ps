@@ -2,6 +2,48 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/track.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HyperLook scripts follow the mouse in a simple, synchronous style:
+%
+%       { trackx tracky ... draw feedback ... } track     % -- /mouse_up | /mouse_click | /mouse_cancel
+%
+%   This file makes that work on top of TNT's tracking service, which delivers button presses,
+%   motion and releases to a canvas's TrackStart, TrackMotion and TrackStop methods.
+%
+%   ClassTrackingCanvas (superclasses ClassCanvas and HyperLook, so its methods see all of
+%   HyperLook) does it like this:
+%
+%   - TrackStart, on a button press, counts multi-clicks (track_lev: presses closer together
+%     than MultiClickThresh), then forks a "HyperLook tracker" process. That process keeps the
+%     press as track_evt, asks for the canvas's tRackEvent events, and, holding the canvas's
+%     TrackMon, calls onpoint, onadjust or onmenu for the left, middle or right button.
+%     ClassHLCanvas (tntcanvas.ps) turns those into the OnLeft, OnMiddle and OnRight messages,
+%     so a click's message, and any `track` it does, runs in this tracker process.
+%   - TrackMotion, TrackStop and TrackCancel send the tracker a tRackEvent whose ClientData is a
+%     procedure (track_send): on motion, run the tracking proc ($track_proc); on release, exit
+%     with /mouse_click (never moved) or /mouse_up; on cancel, exit with /mouse_cancel. Motion
+%     events more than half a second old are dropped, so a slow tracking proc doesn't fall
+%     behind.
+%
+%   The tracking words, for use in a click's message:
+%
+%     track          proc -- status        run proc at each motion until the button is let go
+%     track_timed    thresh delay proc -- status   run proc now, then after thresh, then every
+%                                          delay while the button is held (scroll arrows)
+%     track_time     the same, but proc also runs on motion
+%     track_once     proc -- /mouse_up     run proc once with the press event
+%     track_overlay  proc -- status        track, drawing on an overlay erased at each move
+%     track_state    -- status             poll: /mouse_drag while dragging, else /mouse_cancel
+%     trackx tracky trackdx trackdy        where the pointer is, and how far it has moved
+%     track_event track_first_event mouseevent mouselevel trackable track_is_timed
+%
+%   The current and first events are kept in shareddict (track_event, track_first_event).
+%   Times are milliseconds on NeWS 2 and timevals on NeWS 3, hence two versions of TrackStart,
+%   TrackMotion and track_time_select.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,55 +61,79 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop shareddict /track_first_event null put
+pop     % the copyright notice is only a string; throw it away
+
+% ---- The events being tracked ----
+
+shareddict /track_first_event null put
 shareddict /track_event null put
+
 (-- event
 The last event tracked.)
 /track_event { shareddict /track_event get } doc def
+
 (-- event
 The first event tracked.)
 /track_first_event { shareddict /track_first_event get } doc def
+
 (event --
 Remember this event as the
 first one tracked.)
 /track_start_event { shareddict /track_first_event 3 -1 roll put } doc def
+
 (-- x
 The x location of the last
 event tracked.)
 /trackx { track_event /XLocation get } doc def
+
 (-- y
 The y location of the last
 event tracked.)
 /tracky { track_event /YLocation get } doc def
+
 (-- dx
 The x distance from the last
 event tracked to the first 
 event tracked.)
 /trackdx { trackx track_first_event /XLocation get sub } doc def
+
 (-- dy
 The y distance from the last
 event tracked to the first 
 event tracked.)
 /trackdy { tracky track_first_event /YLocation get sub } doc def
+
 (-- bool
 Returns true if this tracking
 interaction has a timeout.)
 /track_is_timed { track_event /istimed 2 copy known { get } { pop pop false } ifelse } doc def
+
+% The tracking proc, and the timer state for timed tracking.
 /$track_proc nullproc def
 /$track_time null def
 /$track_delay V2? { 0 } { [ 0 0 ] } ifelse
 def
+
+% ---- ClassTrackingCanvas ----
+
 /ClassTrackingCanvas [ ClassCanvas HyperLook ] [ ] classbegin
+
     /Trackable? true def
-    /track_time V2? { 0 } { [ 0 0 ] } ifelse
+    /track_time V2? { 0 } { [ 0 0 ] } ifelse        % when the last press was
     def
-    /track_lev 0 def
+    /track_lev 0 def                                % how many presses in a row (multi-click)
     /ClassDocumentation (This is a canvas that handles HyperLook tracking.) def
-    /TrackMon null def
+    /TrackMon null def                              % one tracker at a time in a canvas
+
     /NewInit { /NewInit super send /TrackMon createmonitor promote } def
+
+    % What a press does; ClassHLCanvas defines them.
     /onpoint nullproc def
     /onadjust nullproc def
     /onmenu nullproc def
+
+    % event proc --
+    % Send the tracker an event carrying proc, which it runs when it gets it.
     /track_send {
         1 index begin
             /ClientData exch def
@@ -76,7 +142,11 @@ def
         end
         sendevent
     } def
-    /HyperLookTrack? true def
+
+    /HyperLookTrack? true def               % false: TNT's own tracking
+
+    % event -- /Default true
+    % A button press: count multi-clicks, and fork the tracker that runs the click.
     V2? {
         /TrackStart {
             HyperLookTrack? {
@@ -84,6 +154,7 @@ def
                     track_lev
                 } { 0 } ifelse
                 1 add /track_lev exch promote /track_time 1 index /TimeStampMS get promote {
+                    % The tracker: keep the press, listen for tRackEvents, run the click.
                     newprocessgroup currentprocess /ProcessName (HyperLook tracker) put
                     currentprocess /track_evt 3 -1 roll put
                     clear createevent dup begin
@@ -110,6 +181,7 @@ def
                     track_lev
                 } { 0 } ifelse
                 1 add /track_lev exch promote /track_time 1 index /TimeStamp get promote {
+                    % The tracker, as above.
                     newprocessgroup currentprocess /ProcessName (HyperLook tracker) put
                     currentprocess /track_evt 3 -1 roll put
                     clear createevent dup begin
@@ -130,17 +202,25 @@ def
             } { /TrackStart super send } ifelse
         } def
     } ifelse
+
+    % event -- : the button is let go: the tracker's track exits with /mouse_up, or /mouse_click
+    % if the mouse never moved.
     /TrackStop {
         HyperLookTrack? {
             { currentprocess /track_mvd known { /mouse_up } { /mouse_click } ifelse exit } track_send /tracker unpromote
         } { /TrackStop super send } ifelse
     } def
+
     /Canceled? false def
+
+    % -- : tracking cancelled: the tracker's track exits with /mouse_cancel.
     /TrackCancel {
         HyperLookTrack? {
             /Canceled? true promote pop createevent { /mouse_cancel exit } track_send /tracker unpromote
         } { /TrackCancel super send } ifelse
     } def
+
+    % event -- : the mouse moved: unless the event is stale, the tracker runs $track_proc.
     V2? {
         /maxmotiondelay 500 def
         /TrackMotion {
@@ -162,12 +242,16 @@ def
     } ifelse
 classend
 def
+
+% ---- Tracking words, for the tracker process ----
+
 (-- event
 Returns the last track event
 handled by this process.)
 /mouseevent {
     currentprocess /track_evt 2 copy known { get } { pop pop createevent } ifelse
 } doc def
+
 (-- multi-click-level
 Return the number of
 consecutive multi clicks.)
@@ -176,10 +260,16 @@ consecutive multi clicks.)
         /track_lev 2 copy known { get } { pop pop 0 } ifelse
     } { pop 0 } ifelse
 } doc def
+
 (-- boolean
 Returns true if the current
 process is tracking.)
 /trackable { currentprocess dup /track_evt known exch /track_state known and } doc def
+
+% -- status
+% The first call waits for the next tracking event: motion stores it as the process's
+% track_state and answers /mouse_drag; release or cancel answer what they say. Later calls
+% answer /mouse_drag. Not in a tracker: /mouse_cancel.
 (-- status
 Returns the tracking state of
 the current process, either
@@ -194,6 +284,10 @@ the current process, either
         } { /mouse_drag } ifelse
     } { /mouse_cancel } ifelse
 } doc def
+
+% proc|name -- status
+% Run proc for the press (and for a motion event track_state already took), then for each
+% motion until the release or a cancel, which give the status.
 (proc -- status
 Track mouse motion, given a
 proc to execute every time
@@ -214,6 +308,11 @@ See track_state.)
         { awaitevent shareddict /track_event 2 index put /ClientData get exec } loop
     } { pop /mouse_cancel } ifelse
 } doc def
+
+% proc --
+% The wrapper round a timed tracking proc: when the event is due (the first time, or a timer
+% event), schedule the next timer event $track_delay later, sending ourselves a tRackEvent
+% marked istimed. Then run proc.
 V2? {
     /track_time_select {
         $track_time null eq { track_event /istimed false put /$track_time 0 store } if
@@ -245,15 +344,19 @@ V2? {
         exec
     } def
 } ifelse
+
+% thresh delay proc|name -- status
+% Run proc now; the first timer event comes after thresh, the rest every delay. Timer events
+% carry the pointer's current position.
 /track_time {
     trackable {
         dup type /nametype eq { load } if
         cvx /$track_proc [ 3 -1 roll //track_time_select /exec load ] cvx store
-        /$track_delay 3 -1 roll store
+        /$track_delay 3 -1 roll store                   % the first wait is thresh ...
         /$track_time null store
         shareddict /track_event currentprocess /track_evt get put
         [ $track_proc cleartomark
-        /$track_delay exch store
+        /$track_delay exch store                        % ... then every delay
         currentprocess /track_state undef
         {
             awaitevent shareddict /track_event 2 index put
@@ -267,13 +370,21 @@ V2? {
         } loop
     } { pop pop pop /mouse_cancel } ifelse
 } def
+
 currentdict /track_time_select undef
+
+% thresh delay proc|name -- status
+% track_time, but proc runs only for the press and the timer events, not for plain motion
+% (only they have istimed).
 /track_timed {
     trackable {
         dup type /nametype eq { load } if
         cvx [ /track_event cvx /istimed /known cvx 5 -1 roll /if load ] cvx track_time
     } { pop pop pop /mouse_cancel } ifelse
 } def
+
+% proc|name -- /mouse_up
+% Run proc once with the press as the tracked event, and stop tracking.
 /track_once {
     trackable {
         dup type /nametype eq { load } if
@@ -284,6 +395,9 @@ currentdict /track_time_select undef
         /mouse_up
     } { pop /mouse_cancel } ifelse
 } def
+
+% proc|name -- status
+% track, drawing on an overlay of the current canvas, erased before each call and at the end.
 /track_overlay {
     dup type /nametype eq { load } if
     cvx [ /erasepage load 3 -1 roll /exec load ] cvx matrix currentmatrix currentcanvas dup

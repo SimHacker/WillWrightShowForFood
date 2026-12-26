@@ -2,12 +2,39 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTScrollList.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: TNT's ClassScrollList made "numb" the way SimTNTPanel is: while Control is held,
+% or while the stack is iconized, it refuses mouse and menu events so they go on to HyperLook
+% (EDITOR.md, "SimCity's TNT objects go numb").
+%
+% Superclass: ClassScrollList (TNT, tnt2.0/ClassScrollList.h).
+%
+% Used by: no SimCity stack or class names it in what shipped; it is the scrolling-list
+% counterpart of SimTNTPanel, ready to be a SimCityPanel's PanelClass. A scroll list sits one
+% canvas deeper than a panel, so the HyperLook object is found at Parent's Parent.
+%
+% Methods (NeWS methods, called by TNT):
+%   Numb?       event -- bool
+%   TrackStart  event -- bool                false when numb
+%   MenuStart   invoker posname event -- ...  false when numb
+%
+% Sends nothing to sim.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 ClassScrollList [ ] classbegin
+
+    % event -- bool
+    % Control down, or the HyperLook object two canvases up says its stack is iconized.
     /Numb? {
-        /Control /modifierdown? ClassKeyboard send
+        /Control /modifierdown? ClassKeyboard send     % event bool
         { pop true } { pop /Iconized? Parent /Parent get /Target get send } ifelse
     } def
+
+    % event -- bool
     /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+
+    % invoker posname event -- invoker posname event false | ...
     /MenuStart { dup Numb? { false } { /MenuStart super send } ifelse } def
+
 classend

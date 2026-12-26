@@ -2,6 +2,38 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/capture.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   Capture  code -- codestring fontsarray  runs code (normally: draw a stack or a drawing) and,
+%   instead of painting, records the graphics it does as a PostScript program, with the list of
+%   fonts it used. Copy Stack as Drawing (Stack.class) and printing use it to turn anything
+%   HyperLook can draw into PostScript for a printer or an EPS drawing. hyperlook.ps makes
+%   Capture an autoload of this file.
+%
+% How it works
+%
+%   The code runs in a forked process with CaptureDict on the dictionary stack and BindOverride
+%   on (NeWS 2's way of letting a dictionary override even bound operators), so the graphics
+%   operators it calls are the ones in CaptureDict. Each writes its own call as text ($NUM,
+%   $STR, $OP ...) and then, where the state matters for what follows (the path, the matrix,
+%   the current point), also runs the real operator ($EXEC). Painting operators (fill, stroke,
+%   show, erasepage) are written only when the raster op is the normal copy (12), so XOR
+%   highlighting and the like are left out. Trivial calls (a zero rmoveto, a unit scale) are
+%   dropped. Canvases drawn with imagecanvas are converted to PostScript image data by the
+%   ras2ps program in HyperLook's bin.
+%
+%   The text goes through a local socket (port 2312) to a reader process that collects it into
+%   an array of strings ($BEGINBUF, as in eps.ps), since it can be longer than one string.
+%
+%   The program it produces expects two helpers its user supplies: SC (r g b -- set the colour,
+%   eps.ps defines it as SetColor) and EF (re-encode a font as ISO Latin 1). It begins with
+%   `10 dict begin /MX matrix currentmatrix def` and ends with `MX setmatrix end`.
+%
+%   Capturing? is set in the process so code can tell: EPS drawings (eps.ps) hand their code
+%   straight to the capture ($EPS) and their fonts to the font list ($FNT).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,11 +51,19 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /STR 128 string def
-/CAPMON createmonitor def
+pop     % the copyright notice is only a string; throw it away
+
+/STR 128 string def
+/CAPMON createmonitor def               % one capture at a time
+
 /CaptureDict dictbegin
-    /$FILE null def
-    /$PROC null def
+
+    /$FILE null def                     % our end of the socket
+    /$PROC null def                     % the reader at the other end
+
+    % --
+    % Fork a reader that accepts a connection on port 2312 and reads it all into an array of
+    % strings, and connect to it.
     /$BEGINBUF {
         /$PROC {
             (%socketl2312) (r) file acceptconnection [ exch {
@@ -33,28 +73,44 @@ pop /STR 128 string def
         } fork store
         pause pause { /$FILE (%socketc2312) (w) file store } stopped { pop pop killprocess } if
     } def
-    /$CODE { $FILE exch writestring } def
-    /$FONTS nullarray def
+
+    % ---- Writing values ----
+
+    /$CODE { $FILE exch writestring } def           % string --
+    /$FONTS nullarray def                           % the font names used
+
+    % num -- (writes it, as an integer if it is one; leaves nothing)
     /$NUM { dup dup cvi eq { cvi } if $FILE exch writeobject ( ) $CODE } def
+
+    % a b -- a b   /   a b c -- a b c   ...   write the top 2, 3, 5 or 6 numbers, keeping them
     /$NUM2 { 1 index $NUM dup $NUM } def
     /$NUM3 { 2 index $NUM 1 index $NUM dup $NUM } def
     /$NUM5 { 4 index $NUM 3 index $NUM $NUM3 } def
     /$NUM6 { 5 index $NUM $NUM5 } def
+
+    % r g b -- : three colour components, to two decimals.
     /$COL3 {
         3 -1 roll 100 mul round 100 div $NUM exch 100 mul round 100 div $NUM 100 mul round 100 div
             $NUM
     } def
-    /$STR { litstring $CODE } def
-    /$BOOL { { (true ) } { (false ) } ifelse $CODE } def
-    /$MX { ([) $CODE //$NUM forall (]) $CODE } def
+
+    /$STR { litstring $CODE } def                       % string -- : as a (literal)
+    /$BOOL { { (true ) } { (false ) } ifelse $CODE } def    % bool --
+    /$MX { ([) $CODE //$NUM forall (]) $CODE } def      % matrix --
+
+    % matrix -- matrix : NeWS 3 font matrices are in units of 1/1000; scale them up for printing.
     version cvi 3 lt { /$FMX nullproc def } {
         /$FMX { aload pop 4 { 6 -1 roll 1000 mul } repeat 6 -2 roll matrix astore } def
     } ifelse
+
+    % name -- : note a font used.
     /$FNT {
         $FONTS 1 index arraycontains? not {
             $FONTS [ 3 -1 roll ] append /$FONTS exch store
         } { pop } ifelse
     } def
+
+    % font -- : "/Name findfont [EF] size scalefont" or "[matrix] makefont".
     /$FONT {
         (/) $CODE dup /FontName get dup $FNT //STR cvs $CODE ( findfont ) $CODE dup /Encoding get //EncodingDirectory /ISOLatin1Encoding get eq {
             (EF ) $CODE
@@ -63,6 +119,10 @@ pop /STR 128 string def
             0 get $NUM (scalefont ) $CODE
         } { $MX (makefont ) $CODE } ifelse
     } def
+
+    % ---- Running the real operators ----
+
+    % name -- : run the real operator (HyperLook's view of it), past CaptureDict.
     V2? {
         /$EXEC {
             currentprocess /BindOverride false put
@@ -71,17 +131,27 @@ pop /STR 128 string def
             currentprocess /BindOverride true put
         } def
     } { /$EXEC { /load HyperLook send exec } def } ifelse
+
+    % name -- : write the operator's name, then run it (with a newline after, for $OPNL).
     /$OP { dup //STR cvs $CODE ( ) $CODE $EXEC } def
     /$OPNL { dup //STR cvs $CODE (
 ) $CODE $EXEC } def
+
     /$ARRAY { ([) $CODE //$NUM forall (]) $CODE } def
+
+    % string -- : write it only when painting normally (raster op 12, copy).
     /$RENDER { currentrasteropcode 12 eq { $CODE } { pop } ifelse } def
+
+    % code -- : EPS code, written as it is (strings, or arrays of tokens).
     /$EPS {
         { dup type /stringtype eq { $CODE } { { $CODE ( ) $CODE } forall } ifelse } forall
         (
 )
         $CODE
     } def
+
+    % ---- Painting ----
+
     /eofill { (eofill
 ) $RENDER /newpath $EXEC } def
     /fill { (fill
@@ -92,11 +162,18 @@ pop /STR 128 string def
 ) $RENDER stringwidth pop 0 /rmoveto $EXEC } def
     /erasepage { (erasepage
 ) $RENDER } def
+
+    % Images other than canvases are not captured.
     /image { pop pop pop pop pop } def
     /imagemask { pop pop pop pop pop pop } def
     /imagemaskcanvas { pop pop } def
+
     /$CVCODE { (%) anchorsearch { pop pop } { $CODE (
 ) $CODE } ifelse } def
+
+    % canvas --
+    % Scale to the canvas's size, and pipe the canvas through ras2ps for the image's PostScript
+    % (dropping its comment lines).
     /imagecanvas {
         currentprocess /BindOverride false put
         gsave
@@ -114,7 +191,10 @@ pop /STR 128 string def
         pop grestore
         currentprocess /BindOverride true put
     } def
+
     /copyarea { pop pop } def
+
+    % The show variants, in terms of show and rmoveto, so the captured text is plain show.
     /widthshow {
         { dup cvis show 4 copy eq { rmoveto } { pop pop } ifelse pop } forall
         pop pop pop
@@ -124,6 +204,8 @@ pop /STR 128 string def
         { dup cvis show 3 index eq { 4 index 4 index rmoveto } if 2 copy rmoveto } forall
         pop pop pop pop pop
     } def
+
+    % proc string -- : kshow, one character at a time, running proc between characters.
     /&kshc 1 string def
     /&kshp { 0 exec } def
     /kshow {
@@ -138,9 +220,16 @@ pop /STR 128 string def
     } def
     currentdict /&kshc undef
     currentdict /&kshp undef
+
+    % ---- Graphics state and paths: write, then run ----
+
     /gsave { /gsave $OPNL } def
     /grestore { /grestore $OPNL } def
+
+    % Possible bug (Claude): this runs grestoreall (which finds this same procedure again, so it
+    % recurses) and then gives $OPNL no name; `/grestoreall $OPNL` was surely meant.
     /grestoreall { grestoreall $OPNL } def
+
     /initclip { /initclip $EXEC } def
     /clip { /clip $OPNL } def
     /eoclip { /eoclip $OPNL } def
@@ -151,12 +240,16 @@ pop /STR 128 string def
     /newpath { /newpath $OPNL } def
     /closepath { /closepath $OP } def
     /charpath { 1 index $STR dup $BOOL /charpath $OP } def
+
+    % Moves and lines of zero length are dropped.
     /rmoveto { 2 copy 0 ne exch 0 ne or { $NUM2 /rmoveto $OPNL } { pop pop } ifelse } def
     /moveto { $NUM2 /moveto $OPNL } def
     /rlineto { 2 copy 0 ne exch 0 ne or { $NUM2 /rlineto $OPNL } { pop pop } ifelse } def
     /lineto {
         currentpoint 2 index ne exch 3 index ne or { $NUM2 /lineto $OPNL } { pop pop } ifelse
     } def
+
+    % Arcs of radius 0 are dropped; arcto of radius 0 becomes two linetos.
     /arc { 2 index 0 ne { $NUM5 /arc $OPNL } { pop pop pop pop pop } ifelse } def
     /arcn { 2 index 0 ne { $NUM5 /arcn $OPNL } { pop pop pop pop pop } ifelse } def
     /arcto {
@@ -168,6 +261,9 @@ pop /STR 128 string def
     } def
     /curveto { $NUM6 /curveto $OPNL } def
     /rcurveto { $NUM6 /rcurveto $OPNL } def
+
+    % Transformations: the matrix forms (transforming a matrix operand) are run, not written;
+    % identities are dropped.
     /translate {
         dup isarray? { /translate $EXEC } {
             2 copy 0 ne exch 0 ne or { $NUM2 /translate $OPNL } { pop pop } ifelse
@@ -183,18 +279,26 @@ pop /STR 128 string def
     } def
     /concat {
         dup aload pop pop pop 1 eq exch 0 eq and exch 0 eq and exch 1 eq and {
-            dup 4 get exch 5 get translate
+            dup 4 get exch 5 get translate              % only a translation
         } { dup $MX /concat $OPNL } ifelse
     } def
+
+    % The "initial" matrix of the captured program is MX, the one it started with.
     /initmatrix { /initmatrix $EXEC (MX setmatrix
 ) $CODE } def
     /currentmatrix { (matrix currentmatrix
 ) $CODE /currentmatrix $EXEC } def
     /setmatrix { /setmatrix $OPNL } def
+
+    % Possible bug (Claude): /initgrahics is a misspelling of /initgraphics, so $EXEC looks up a
+    % name that doesn't exist and initgraphics fails while capturing.
     /initgraphics { /initgrahics $EXEC (MX setmatrix 0 setgray 1 setlinewidth ) $CODE } def
+
+    % ---- Colour and line settings ----
+
     /sethsbcolor { $NUM3 /sethsbcolor $OP } def
     /setrgbcolor {
-        3 copy eq exch 2 index eq and { pop pop setgray } { $COL3 (SC ) $CODE } ifelse
+        3 copy eq exch 2 index eq and { pop pop setgray } { $COL3 (SC ) $CODE } ifelse     % grey: setgray
     } def
     /setcolor { /setcolor $EXEC currentrgbcolor $COL3 (SC ) $CODE } def
     /setgray { dup $NUM /setgray $OP } def
@@ -205,8 +309,12 @@ pop /STR 128 string def
     /setdash { 1 index $ARRAY dup $NUM /setdash $OP } def
     /setmiterlimit { dup $NUM /setmiterlimit $OP } def
     /setfont { dup $FONT /setfont $OPNL } def
+
+    % Device settings are not captured.
     /setscreen { pop pop pop } def
     /settransfer { pop } def
+
+    % HyperLook's Send and InitMatrix, run with the overrides off.
     /Send {
         currentprocess /BindOverride false put
         HyperLook /Send get exec
@@ -218,7 +326,13 @@ pop /STR 128 string def
     } def
 dictend
 def
+
 /TM null def
+
+% code -- codestring fontsarray
+% In a forked process with CaptureDict over the caller's dictionary: open the buffer, write the
+% prologue, run the code, write the epilogue, and collect [ text fonts ] (or an empty string
+% and no fonts if the code failed).
 (code -- codestring fontsarray
 Capture the graphics rendered by the code as a 
 PostScript program, and a list of fonts used.)
@@ -246,6 +360,7 @@ PostScript program, and a list of fonts used.)
         } fork waitprocess exch pop aload pop
     } monitor
 } doc def
+
 currentdict /STR undef
 currentdict /CAPMON undef
 currentdict /CaptureDict undef

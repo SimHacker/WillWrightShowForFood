@@ -2,6 +2,35 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/color.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   Loaded by hyperlook.ps after util.ps, into the HyperLook dictionary. It defines HyperLook's
+%   colour palette and SetColor, the one procedure every object draws its colours with.
+%
+%   The palette is 63 colours, which is what the colour menu (colormenu.ps) and the property
+%   sheets offer, with "none" as a 64th cell:
+%
+%     SysColors     31 fixed colours: white, black, 13 greys, 16 system colours
+%     SystemGrays   SysColors 2..14, the greys
+%     SystemColors  SysColors 15..30, the colours
+%     UserColors    32 colours the user may change (ChangeColor, index 31..62 of AllColors);
+%                   saved across sessions, as it is in Param (globals.ps)
+%     AllColors     -- array  SysColors followed by UserColors
+%
+%   Colour maps. On an 8-bit PseudoColor screen HyperLook allocates the 16 system colours in
+%   SystemCM, the frame buffer's colour map ("the politically correct colormap", one that other
+%   applications share), and remembers the colour cell for each in CMAP, so SetColor on NeWS 3
+%   draws with the allocated cell rather than the nearest match. NeWS 2 lacks indexcolor,
+%   installcolormap, alloccolor and matchvisual, so simple versions are defined for it here.
+%
+%   SetColor  array|color|number|name --  sets the current colour from any of HyperLook's ways of
+%   writing one: a NeWS colour, an array [r g b gray] (the grey is used on a monochrome screen),
+%   a grey level, or the name of a colour in NeWS's ColorDict. It dispatches on the type through
+%   the dictionary CTYPES, which is inlined into SetColor (//CTYPES) and then removed from the
+%   HyperLook dictionary along with CMAP.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,75 +48,137 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop (An array of all the HyperLook system 
+pop     % the copyright notice is only a string; throw it away
+
+% ---- The palette ----
+
+(An array of all the HyperLook system 
 colors. Contains white, black, 13 grays, 
-and 16 system colors.) /SysColors [ 1 1 1 rgbcolor 0 0 0 rgbcolor 0.12 0.12 0.12 rgbcolor 0.24 0.24
-    0.24 rgbcolor 0.35 0.35 0.35 rgbcolor 0.45 0.45 0.45 rgbcolor 0.5 0.5 0.5 rgbcolor 0.55 0.55
-    0.55 rgbcolor 0.6 0.6 0.6 rgbcolor 0.65 0.65 0.65 rgbcolor 0.69 0.69 0.69 rgbcolor 0.75 0.75
-    0.75 rgbcolor 0.81 0.81 0.81 rgbcolor 0.87 0.87 0.87 rgbcolor 0.94 0.94 0.94 rgbcolor 1 0 0
-    rgbcolor 1 0.5 0.55 rgbcolor 1 0.75 0.75 rgbcolor 1 0.87 0.75 rgbcolor 1 1 0.75 rgbcolor 1 1 0
-    rgbcolor 1 0.87 0.5 rgbcolor 1 0.75 0.5 rgbcolor 0 1 0 rgbcolor 0.5 0.87 0.75 rgbcolor 0 0.75
-    0.5 rgbcolor 1 0 1 rgbcolor 0.75 0 1 rgbcolor 0 0 1 rgbcolor 0.5 0.62 1 rgbcolor 0.5 0.5 0.75
-    rgbcolor ] doc def
+and 16 system colors.) /SysColors [
+    % white and black
+    1 1 1 rgbcolor 0 0 0 rgbcolor
+
+    % 13 greys, dark to light
+    0.12 0.12 0.12 rgbcolor 0.24 0.24 0.24 rgbcolor 0.35 0.35 0.35 rgbcolor
+    0.45 0.45 0.45 rgbcolor 0.5 0.5 0.5 rgbcolor 0.55 0.55 0.55 rgbcolor
+    0.6 0.6 0.6 rgbcolor 0.65 0.65 0.65 rgbcolor 0.69 0.69 0.69 rgbcolor
+    0.75 0.75 0.75 rgbcolor 0.81 0.81 0.81 rgbcolor 0.87 0.87 0.87 rgbcolor
+    0.94 0.94 0.94 rgbcolor
+
+    % 16 system colours: reds, yellows and oranges, greens, magentas, blues
+    1 0 0 rgbcolor 1 0.5 0.55 rgbcolor 1 0.75 0.75 rgbcolor 1 0.87 0.75 rgbcolor
+    1 1 0.75 rgbcolor 1 1 0 rgbcolor 1 0.87 0.5 rgbcolor 1 0.75 0.5 rgbcolor
+    0 1 0 rgbcolor 0.5 0.87 0.75 rgbcolor 0 0.75 0.5 rgbcolor 1 0 1 rgbcolor
+    0.75 0 1 rgbcolor 0 0 1 rgbcolor 0.5 0.62 1 rgbcolor 0.5 0.5 0.75 rgbcolor
+] doc def
+
 (An array of the HyperLook user 
 colors. Contains 32 colors.)
-/UserColors [ 1 0.37 0 rgbcolor 0.74 0.24 0 rgbcolor 0.49 0.24 0 rgbcolor 0.49 0 0 rgbcolor 1 0.74 1
-    rgbcolor 1 0.74 0 rgbcolor 0.74 1 0.74 rgbcolor 0 1 0.74 rgbcolor 0 1 1 rgbcolor 0.24 0.74 0.49
-    rgbcolor 0 0.62 0.49 rgbcolor 0 0.62 0 rgbcolor 0 0.62 0.74 rgbcolor 0 0.49 0 rgbcolor 0.49 0.49
-    0 rgbcolor 0.74 0.74 0 rgbcolor 0.74 0.87 1 rgbcolor 0.74 0.74 1 rgbcolor 0.74 0 0.74 rgbcolor
-    0.49 0 0.74 rgbcolor 0.49 0 0.49 rgbcolor 0 0 0.74 rgbcolor 0.24 0 0.49 rgbcolor 0 0.37 0.49
-    rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5
-    0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor ] doc def
+/UserColors [
+    1 0.37 0 rgbcolor 0.74 0.24 0 rgbcolor 0.49 0.24 0 rgbcolor 0.49 0 0 rgbcolor
+    1 0.74 1 rgbcolor 1 0.74 0 rgbcolor 0.74 1 0.74 rgbcolor 0 1 0.74 rgbcolor
+    0 1 1 rgbcolor 0.24 0.74 0.49 rgbcolor 0 0.62 0.49 rgbcolor 0 0.62 0 rgbcolor
+    0 0.62 0.74 rgbcolor 0 0.49 0 rgbcolor 0.49 0.49 0 rgbcolor 0.74 0.74 0 rgbcolor
+    0.74 0.87 1 rgbcolor 0.74 0.74 1 rgbcolor 0.74 0 0.74 rgbcolor 0.49 0 0.74 rgbcolor
+    0.49 0 0.49 rgbcolor 0 0 0.74 rgbcolor 0.24 0 0.49 rgbcolor 0 0.37 0.49 rgbcolor
+
+    % the last eight start as mid grey, free for the user
+    0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor
+    0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor
+] doc def
+
 (An array of the HyperLook gray
 colors. Contains 13 colors.)
 /SystemGrays SysColors 2 13 getinterval doc def
+
 (An array of the HyperLook system
 colors. Contains 16 colors.)
 /SystemColors SysColors 15 16 getinterval doc def
+
+% -- array
 (-- [color ...]
 Returns an array of all the HyperNeWS
 system and user colors. Contains 63 colors.)
 /AllColors { SysColors UserColors append } doc def
+
+% ---- Colour maps, and NeWS 2 stand-ins for NeWS 3's colour operators ----
+
 V2? {
+    % index -- index : no indexed colours on NeWS 2; the cell number is used as it is.
     /indexcolor nullproc def
+
+    % colormap -- : just mark it installed.
     /installcolormap { /Installed true put } def
+
+    % colormap color -- slot : make a colour segment for the colour and return its slot.
     /alloccolor { dup 3 1 roll createcolorsegment 2 copy def exch pop /Slot get } def
+
+    % visuallist depth class -- visual|null : the first visual of that class (depth ignored).
     /matchvisual {
-        exch pop null exch 3 -1 roll {
-            2 copy /Class get eq { exch 3 -1 roll pop exit } if
+        exch pop null exch 3 -1 roll        % null class visuallist
+        {
+            2 copy /Class get eq { exch 3 -1 roll pop exit } if      % found: visual class
             pop
         } forall
-        pop
+        pop                                 % visual|null
     } def
-    /PseudoColor 3 def
-} { /PseudoColor dup def } ifelse
+
+    /PseudoColor 3 def                      % NeWS 2's number for the PseudoColor class
+} { /PseudoColor dup def } ifelse           % NeWS 3 names the class /PseudoColor
+
+% Colour -> allocated colour cell, filled in below. Used by SetColor, then removed.
 /CMAP growabledict def
+
 (The politically correct colormap.) /SystemCM hlframebuffer /new ClassCanvas send
 /Colormap get doc def
+
+% On an 8-bit PseudoColor screen, allocate the system colours in SystemCM and remember each
+% one's cell in CMAP. Failures (a full colour map) are ignored.
 hlframebuffer /VisualList get 8 PseudoColor matchvisual null ne {
     [ { SystemColors { //CMAP exch SystemCM 1 index alloccolor indexcolor put } forall } stopped ] pop
 } if
+
 SystemCM null ne { SystemCM /Installed get not { SystemCM installcolormap } if } if
+
+% index color --
+% Set user colour index (31 to 62 in AllColors, clamped) to color.
 (index color --
 Change the color of a user color.
 The index can range from 31 to 62)
 /ChangeColor { UserColors 3 -1 roll 31 sub 0 max 31 min 3 -1 roll put } doc def
+
+% ---- SetColor ----
+
+% How to set each type of colour, keyed by type name.
 /CTYPES dictbegin
+
+    % A NeWS colour: on NeWS 3, use its allocated cell if it has one.
     /colortype V2? not {
         { //CMAP exch 2 copy known { get } { exch pop } ifelse setcolor }
     } { { setcolor } } ifelse
     def
+
+    % [r g b gray]: the RGB on a colour or grey-scale screen, the grey on a monochrome one.
     /arraytype ColorDisplay? { { aload pop pop rgbcolor SetColor } } { { 3 get setgray } } ifelse
     def
+
+    % A number: a grey level.
     /integertype /setgray load def
     /realtype /setgray load def
+
+    % A name: look it up in NeWS's ColorDict (black if it isn't there).
     /nametype { ColorDict exch { 0 0 0 rgbcolor } ?get SetColor } def
+
 dictend
 def
+
+% any --
 (array|colortype|number|name --
 Polymorphic function that sets the 
 current color to the given color
 representation.)
 /SetColor { //CTYPES 1 index type get exec } def
+
+% CMAP and CTYPES live on inside SetColor; take their names out of the HyperLook dictionary.
 currentdict /CMAP undef
 currentdict /CTYPES undef

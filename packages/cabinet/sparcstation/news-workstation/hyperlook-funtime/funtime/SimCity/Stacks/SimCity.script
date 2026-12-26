@@ -2,12 +2,109 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCity.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCity.stack, the title window and SimCity's centre. The
+% sim client connects to this stack, and most of what it says to the interface arrives here:
+% starting a game, loading and saving cities, scenarios, sounds, printing the map. The
+% script moves the other eight stacks (SimCityNotice, SimCityMap, SimCityEditor,
+% SimCitySurveyor, SimCityBudget, SimCityEvaluation, SimCityGraph) between their cards and
+% shows or hides them, and plays sounds through the Audio stack and its audiomixer.
+%
+% Used by: Stack SimCity in SimCity.stack. Other stacks send to /SimCity by name: MakeSound
+% (titles, scenarios, the editor view, the pie menus), ShowNotice and DoQuitSimCity (the
+% window menus).
+%
+% Includes SimCityMarble.script (the marble window border).
+%
+% Messages from sim (handlers here, all named in sim's strings): StartGame, ReallyStartGame,
+% StartLoad, StartScenario, DoStartNewCity, DoPlayNewCity, DoLoseGame, DidLoadScenario,
+% DidLoadCity, DidntLoadCity, DidSaveCity, DidntSaveCity, DoSaveCityAs, GeneratedCityImage,
+% InitializeSound, ShutDownSound, SetUserSound, MakeSound, StartSound, StopSound, SoundOff,
+% UckfayEthayOlicepay (the end of the demo).
+%
+% Messages to sim (ClientSend: MyClient Send, the stack's connection file): GameStarted,
+% InitGame, SetSpeed, SetHeatFlow, GenerateNewCity, LoadCity, CheckLicense, SaveCity,
+% SaveCityAs, MakeTornado, MakeMonster, MakeEarthquake, GenerateCityImage, ResumeSim.
+%
+% Handlers, in order:
+%   StackOnRight, StackOnMiddle   --       the right and middle buttons drag the window
+%   ShowNotice      card --              show this stack at card and wiggle it
+%   Wiggle, Bulge   --                   to the front and bulge twice (as SimCityNotice)
+%   StartGame       home res stacks keys --  from sim: remember the directories (also in
+%                                        shareddict), show this stack, load the other
+%                                        stacks hidden, and tell sim GameStarted
+%   ReallyStartGame --                   from sim: hide this, show Notice and Map, Welcome
+%   NewGame         --                   InitGame to the Notice, Editor and Map stacks
+%   StartLoad       --                   from sim: the windows for a loaded city
+%   StartScenario   n|(name) --          from sim: the windows for scenario n (1 to 8) and
+%                                        its intro card
+%   DoStartNewCity  --                   from sim: the new city dialog and generator
+%   DoPlayNewCity   --                   from sim: play the generated city
+%   DoLoseGame      --                   from sim: back to choosing a scenario
+%   DoLoadScenario  --                   the scenario chooser
+%   DidLoadScenario --                   from sim: show the map and editor
+%   DoLoadCity      --                   the file chooser (OpenFile stack), then HeyLoadCity
+%                                        or CancelLoadCity
+%   HeyLoadCity     (file) --            tell sim LoadCity
+%   CancelLoadCity  --                   the map back to the card it was on
+%   DidLoadCity     --                   from sim: show the map and editor, and say so
+%   DidntLoadCity   (why) --             from sim: the map back, and a message
+%   DoSaveCity      --                   check the licence, save under the old name
+%   DoSaveCityAs    --                   from sim or the menu: the SaveFile dialog
+%   HeySaveCityAs   (file) --            check the licence, tell sim SaveCityAs
+%   DidSaveCity     --                   from sim: say so in the editor
+%   DidntSaveCity   (why) --             from sim: a message
+%   DoGetKey        --                   the licence key dialog
+%   DoQuitSimCity   --                   the quit dialog
+%   InitializeSound --                   from sim: start the audiomixer if the Audio stack
+%                                        has no client
+%   ShutDownSound   --                   from sim: sounds off
+%   SetUserSound    bool --              sounds on or off
+%   MakeSound       n --                 play WAVE.n.au once
+%   StartSound      n --                 play WAVE.n.au over and over (1000 times)
+%   StopSound       n --                 stop WAVE.n.au
+%   SoundOff        --                   stop every sound
+%   EnsureEditor    --                   exit the enclosing loop if the editor is not showing
+%   YoMama          usec n count vol rate -- (see below) play WAVE.n.au after a delay
+%   UckfayEthayOlicepay --               from sim, the demo's finale (pig Latin for "Fuck
+%                                        the Police"): sounds, a tornado, a monster, heat,
+%                                        an earthquake; then the DemoDone notice and back
+%                                        to the scenarios and the key dialog
+%   PrintLargeMap, PrintSmallMap, HyperDrawLargeMap, HyperDrawSmallMap  --
+%                                        print the map, or paste it into HyperDraw
+%   HyperDrawCityView --                 paste the editor view into a HyperDraw copy
+%   DoPrintMap      dest size --         read the print dialog, ask sim GenerateCityImage
+%   GeneratedCityImage title date pop class score --  from sim: the map is ready (in the
+%                                        shared canvases); print or paste it; ResumeSim
+%   GenerateSmallMap, GenerateSmallMapPrinter, GenerateLargeMap, GenerateLargeMapPrinter,
+%   GenerateMapHyperDraw  --             the map as Sun rasters through ras2ps to the
+%                                        printer (12 pages for the large one), or as a
+%                                        HyperDraw picture
+%   DrawHeader0, DrawHeader1, DrawHeader1.5, DrawHeader2  --  the printed page's captions
+%   DoPrintCity     --                   the print dialog
+%   StartElmd       --                   start the licence daemon, then CheckLicense
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% ---------------------------------------------------------------- notices
+
+% card -- : show this stack at card, and after a second get the player's attention.
 /ShowNotice { Show GotoCard [ 1 0 ] sleep Wiggle } def
+
+% -- : in a new process: to the front, let it draw, bulge twice.
 /Wiggle { { ToFront 10 { pause } repeat 2 { Bulge } repeat } fork /ProcessName (Wiggle) put } def
+
 /BulgeInset 10 def
+
+% -- : zoom a snapshot of the window out by BulgeInset pixels for a moment (the same code
+% as SimCityNotice.script's Bulge, which comments it step by step).
+% Possible bug (Claude): the 10 dict begun here is never ended (no `end` before `} def`).
 /Bulge {
     gsave
     10 dict begin
@@ -16,18 +113,21 @@
         setcanvas
         /c currentcanvas /new ClassCanvas send
         def
+
         c /Transparent false put
         BulgeInset neg /bbox MyCanvas send
         insetrect /reshape c send
         /totop c send
         c /SaveBehind true put
         c /Mapped true put
+
         c setcanvas
         /size c send
         /size MyCanvas send
         1 exch div exch 1 exch div exch scale
         scale
         MyCanvas imagecanvas
+
         /unmap c send
         MyCanvas /Retained false put
         MyCanvas setcanvas
@@ -35,35 +135,53 @@
         clipcanvas { /damage MyCanvas send } if
         grestore
 } def
+
+% ---------------------------------------------------------------- starting a game
+
+% The directories, kept in shareddict so a stack loaded again finds them.
 /HomeDir shareddict /SimCityHomeDir null ?get def
 /ResourceDir shareddict /SimCityResourceDir null ?get def
 /StackDir shareddict /SimCityStackDir null ?get def
 /KeyDir shareddict /SimCityKeyDir null ?get def
+
+% home resources stacks keys -- : from sim, when it has connected.
 /StartGame {
     /KeyDir exch def
     /StackDir exch def
     /ResourceDir exch def
     /HomeDir exch def
+
     shareddict /SimCityHomeDir HomeDir put
     shareddict /SimCityResourceDir ResourceDir put
     shareddict /SimCityStackDir StackDir put
     shareddict /SimCityKeyDir KeyDir put
+
     NIL /Show Self Send
+
+    % Load every other stack named in the StackNames object, by hiding it, in a process
+    % of its own while the title shows.
     NIL /Hide {
         [ /Value /SimCity /StackNames FindObject send
         { cvn dup /SimCity eq { pop } if } forall
         ] Send
     } fork /ProcessName (SimCity Stack Loader) put
+
     [ 3 0 ] sleep NIL /GameStarted ClientSend
 } def
+
+% -- : from sim: the title goes, the welcome notice and the map come up, a new game.
 /ReallyStartGame {
     Hide NIL /Show [ /SimCityNotice /SimCityMap ] Send
     [ /Welcome ] /ShowNotice /SimCityNotice Send
     NewGame
 } def
+
+% -- : every stack that has an InitGame, back to the start.
 /NewGame {
     [ /SimCityNotice /SimCityEditor /SimCityMap ] { NIL /InitGame 3 -1 roll Send } forall
 } def
+
+% -- : from sim: a city was loaded; the windows for playing it, speed 3.
 /StartLoad {
     NIL /Hide [ /SimCity /SimCitySurveyor /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
     NIL /Show /SimCityNotice Send
@@ -73,19 +191,27 @@
     NIL /Show /SimCityEditor Send
     NIL /InitGame ClientSend [ 3 ] /SetSpeed ClientSend NewGame
 } def
+
+% n|(name) -- : from sim: start scenario n (1 to 8) or the named one: the windows, its
+% intro card ((name)Intro on the notice), no heat, speed 3.
 /StartScenario {
     dup type /stringtype ne {
         { (Dullsville) (SanFrancisco) (Hamburg) (Bern) (Tokyo) (Detroit) (Boston) (Rio) } exch 1 sub get
     } if
+
     NIL /Hide [ /SimCity /SimCitySurveyor /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
     NIL /Show /SimCityNotice Send
     [ /Welcome ] /GotoCard /SimCityNotice Send
     NIL /Show /SimCityMap Send
     [ /CityMap ] /GotoCard /SimCityMap Send
     NIL /Show /SimCityEditor Send
+
     [ exch (%Intro) sprintf ] /GotoCard /SimCityNotice Send
     [ 0 ] /SetHeatFlow ClientSend [ 3 ] /SetSpeed ClientSend NewGame
 } def
+
+% -- : from sim: make a new city: the name and level dialog, and the generator on the map,
+% the simulation stopped (speed 0).
 /DoStartNewCity {
     NIL /Hide [ /SimCity /SimCityEditor /SimCitySurveyor /SimCityBudget /SimCityEvaluation
         /SimCityGraph ] Send
@@ -97,6 +223,8 @@
     [ /GenerateDialog ] /GotoCard /SimCityMap Send
     [ 0 250000 ] sleep [ 0 ] /SetHeatFlow ClientSend [ 0 ] /SetSpeed ClientSend NewGame
 } def
+
+% -- : from sim: play a newly generated city at speed 3.
 /DoPlayNewCity {
     NIL /Hide [ /SimCity /SimCityEditor /SimCitySurveyor /SimCityBudget /SimCityEvaluation
         /SimCityGraph ] Send
@@ -107,12 +235,16 @@
     NIL /Show /SimCityEditor Send
     [ 0 ] /SetHeatFlow ClientSend [ 3 ] /SetSpeed ClientSend NewGame
 } def
+
+% -- : from sim: the game is lost (or a scenario failed): back to choosing a scenario.
 /DoLoseGame {
     NIL /InitGame ClientSend NIL /Hide [ /SimCityEditor /SimCitySurveyor /SimCityBudget
         /SimCityEvaluation /SimCityGraph ] Send
     NIL /Show /SimCityMap Send
     [ /SelectScenario ] /GotoCard /SimCityMap Send
 } def
+
+% -- : choose a scenario: the chooser on the map, the welcome notice.
 /DoLoadScenario {
     NIL /InitGame ClientSend NIL /Hide [ /SimCityEditor /SimCitySurveyor /SimCityBudget
         /SimCityEvaluation /SimCityGraph ] Send
@@ -120,86 +252,156 @@
     [ /SelectScenario ] /GotoCard /SimCityMap Send
     [ /Welcome ] /GotoCard /SimCityNotice Send
 } def
+
+% -- : from sim: the scenario is loaded.
 /DidLoadScenario {
     NIL /Show /SimCityMap Send
     [ /CityMap ] /GotoCard /SimCityMap Send
     NIL /Show /SimCityEditor Send
 } def
+
+% ---------------------------------------------------------------- loading and saving
+
 /LastMapCard null def
+
+% -- : ask for a city file (HyperLook's OpenFile dialog), in HomeDir/Cities, *.city;
+% it answers HeyLoadCity or CancelLoadCity here.
 /DoLoadCity {
     /LastMapCard /SimCityMap FindStack /CurrentCard get /ObjectName get def
     [ /Welcome ] /GotoCard /SimCityNotice Send
     [ (Load City) HomeDir (/Cities/) append [ (.city) ] /HeyLoadCity /CancelLoadCity ] /InitResponse
         /OpenFile Send
 } def
+
+% (file) -- : the player chose a file: tell sim.
 /HeyLoadCity { [ exch ] /LoadCity ClientSend } def
+
+% -- : the player cancelled: the map back to the card it was on.
 /CancelLoadCity { [ LastMapCard ] /GotoCard /SimCityMap Send } def
+
+% -- : from sim: loaded.
 /DidLoadCity {
     NIL /Show /SimCityMap Send
     [ /CityMap ] /GotoCard /SimCityMap Send
     NIL /Show /SimCityEditor Send
     [ (Successfully loaded city!) ] /SetValue /MessageField Send
 } def
+
+% (why) -- : from sim: not loaded; the map back, and the reason in the Message stack.
 /DidntLoadCity { CancelLoadCity [ exch ] /Init /Message Send } def
+
+% -- : save under the city's name (sim checks the licence first).
 /DoSaveCity { NIL /CheckLicense ClientSend NIL /SaveCity ClientSend } def
+
+% -- : ask for a file name (the SaveFile dialog); it answers HeySaveCityAs.
 /DoSaveCityAs {
     [ (Save City) null [ (.city) ] /HeySaveCityAs null ] /InitResponse /SaveFile Send
 } def
+
+% (file) -- : tell sim.
 /HeySaveCityAs { NIL /CheckLicense ClientSend [ exch ] /SaveCityAs ClientSend } def
+
+% -- : from sim: saved; say so under the editor view.
 /DidSaveCity {
     [ (Successfully saved city!) ] /SetValue /SimCityEditor /MessageField FindObject Send
 } def
+
+% (why) -- : from sim: not saved.
 /DidntSaveCity { [ exch ] /Init /Message Send } def
+
+% The licence key and quit dialogs.
 /DoGetKey { /SimCityNotice ShowStack [ /GetKeyDialog ] /ShowNotice /SimCityNotice Send } def
 /DoQuitSimCity { [ /QuitDialog ] /ShowNotice /SimCityNotice Send } def
+
+% ---------------------------------------------------------------- sound
+
 /UserSoundOn true def
+
+% -- : from sim: sound on, and start Resources/audiomixer unless the Audio stack already
+% has its client.
 /InitializeSound {
     /UserSoundOn true def
     StackDict /Audio known { /Audio FindStack /ClientStatus exch send not } { true } ifelse
     { ResourceDir (%/audiomixer) sprintf { runprogram } stopped { pop } if } if
 } def
+
+% -- : from sim, and bool -- : sound off, or on and off.
 /ShutDownSound { false SetUserSound } def
 /SetUserSound { /UserSoundOn exch def } def
+
 /Volume 1e0 def
+
+% n -- : play Resources/WAVE.n.au once. PlaySound goes to the Audio stack, which passes it
+% to its client, the audiomixer, with the arguments [file] repeat volume false (owner).
 /MakeSound {
     UserSoundOn {
         ResourceDir (%/WAVE.%.au) sprintf [ exch ] [ exch 1 Volume false (SimCity) ] /PlaySound
             /Audio Send
     } { pop } ifelse
 } def
+
+% n -- : play it 1000 times over (a looping sound, such as the bulldozer).
 /StartSound {
     UserSoundOn {
         ResourceDir (%/WAVE.%.au) sprintf [ exch ] [ exch 1000 Volume false (SimCity) ] /PlaySound
             /Audio Send
     } { pop } ifelse
 } def
+
+% n -- : stop it.
 /StopSound {
     UserSoundOn { ResourceDir (%/WAVE.%.au) sprintf [ exch ] /StopSound /Audio Send } { pop } ifelse
 } def
+
+% -- : stop every sound.
 /SoundOff { NIL /ShutUp /Audio Send } def
+
+% ---------------------------------------------------------------- the end of the demo
+
+% -- : leave the enclosing loop if the player closed the editor.
 /EnsureEditor { /Showing? /SimCityEditor FindStack send not { exit } if } def
+
+% usec n repeat volume rate -- : sleep usec microseconds, then play WAVE.n.au repeat times
+% at volume and rate: PlaySound with [file] repeat volume rate false (SimCity).
 /YoMama {
     [ 0 7 -1 roll ] sleep [ 5 -1 roll ResourceDir (%/WAVE.%.au) sprintf [ exch ] 5 -3 roll false
         (SimCity) ] /PlaySound /Audio Send
 } def
+
+% -- : from sim, to end a demo. Two processes: one plays sound 16 four times at rising
+% rates, then a crowd of fading sounds, then sends a tornado, a monster,
+% a heat wave (heat flow 4, then 0) and an earthquake; the other shows the DemoDone notice,
+% waits a minute, then stops the game, shows the scenario chooser and the key dialog.
+% EnsureEditor stops either the moment the editor is closed.
 /UckfayEthayOlicepay {
     {
         {
-            EnsureEditor 100000 16 5 0.9e0 0.8e0 YoMama 100000 16 5 0.9e0 0.6e0 YoMama 100000 16 5
+            EnsureEditor
+
+            % Sound 16, four times, each faster.
+            100000 16 5 0.9e0 0.8e0 YoMama 100000 16 5 0.9e0 0.6e0 YoMama 100000 16 5
                 0.9e0 1e0 YoMama 100000 16 5 0.9e0 1.2e0 YoMama [ 5 0 ] sleep /S random 0.8e0 mul
                 0.6e0 add def
+
+            % Sound 12 at a random rate S, fading out.
             0 12 1 1e0 S YoMama 10000 12 1 0.4e0 S YoMama 100000 12 1 0.3e0 S YoMama 100000 12 1
                 0.2e0 S YoMama 300000 12 1 0.1e0 S YoMama 300000 12 1 0.1e0 S YoMama 300000 12 1
-                0.1e0 S YoMama 300000 12 1 0.1e0 S YoMama [ 15 0 ] sleep EnsureEditor NIL
+                0.1e0 S YoMama 300000 12 1 0.1e0 S YoMama
+
+            % The disasters, while the editor is showing.
+            [ 15 0 ] sleep EnsureEditor NIL
                 /MakeTornado ClientSend [ 5 0 ] sleep EnsureEditor NIL /MakeMonster ClientSend [ 4 0
                 ] sleep [ 4 ] /SetHeatFlow ClientSend [ 6 0 ] sleep EnsureEditor [ 0 ] /SetHeatFlow
                 ClientSend [ 5 0 ] sleep EnsureEditor NIL /MakeEarthquake ClientSend exit
         } loop
     } fork /ProcessName (SimCity Foobar) put
+
     {
         {
             EnsureEditor [ /DemoDone ] /ShowNotice /SimCityNotice Send
             6 { [ 10 0 ] sleep EnsureEditor } repeat
+
+            % The demo is over: stop, and offer the scenarios and the key dialog.
             NIL /InitGame ClientSend EnsureEditor NIL /Hide [ /SimCityEditor /SimCitySurveyor
                 /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
             NIL /Show /SimCityMap Send
@@ -210,31 +412,50 @@
         } loop
     } fork /ProcessName (SimCity Mumble) put
 } def
+
+% ---------------------------------------------------------------- printing the map
+
+% The print dialog's settings.
 /PrintSize /Large def
 /PrintDest /Printer def
 /PrintColor false def
 /PrinterCommand PrinterCmd def
+
+% -- : the print dialog's buttons.
 /PrintLargeMap { /Printer /Large DoPrintMap } def
 /PrintSmallMap { /Printer /Small DoPrintMap } def
 /HyperDrawLargeMap { /HyperDraw /Large DoPrintMap } def
 /HyperDrawSmallMap { /HyperDraw /Small DoPrintMap } def
+
+% -- : the editor view as a drawing (its GenDraw), pasted into a new copy of HyperDraw.
 /HyperDrawCityView {
     /SimCityEditor /EditorView FindObject NIL /GenDraw 2 index Send
     [ exch /TheDrawing get ] /d exch def
+
     /HyperDraw NewStackCopy {
         dup /tool FindObject d exch /PasteObject exch Send
         ShowStack
     } { pop beep } ifelse
 } def
+
+% dest size -- : remember where and how big, read colour and the printer command from the
+% print dialog, and ask sim to draw the city into the shared canvases; sim answers
+% GeneratedCityImage.
 /DoPrintMap {
     /PrintSize exch def
     /PrintDest exch def
+
     /Value /SimCityNotice /PrintColor FindObject send
     0 get 0 ne /PrintColor exch def
+
     /Value /SimCityNotice /PrinterCommand FindObject send
     /PrinterCommand exch def
+
     NIL /GenerateCityImage ClientSend
 } def
+
+% title date population class score -- : from sim: the city image is ready. The page is
+% 640 by 432 points (landscape); print or paste the small or large map, then let sim go on.
 /GeneratedCityImage {
     100 dict begin
         gsave
@@ -245,30 +466,41 @@
         /CityTitle exch def
         /pageW 640 def
         /pageH 432 def
+
         PrintSize /Small eq { GenerateSmallMap } { GenerateLargeMap } ifelse
+
         grestore
     end
     NIL /ResumeSim ClientSend
 } def
+
+% -- : the small map is sim's shared SimCityMap canvas: its canvas, width and height.
 /GenerateSmallMap {
-    shareddict /SharedModels get /SimCityMap get begin
-        canvas width height end
-        /mapH exch def
-        /mapW exch def
-        /mapCan exch def
-        PrintDest { /Printer { GenerateSmallMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
+    shareddict /SharedModels get /SimCityMap get begin canvas width height end
+    /mapH exch def
+    /mapW exch def
+    /mapCan exch def
+    PrintDest { /Printer { GenerateSmallMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
 } def
+
+% -- : one page: the map at twice size beside the captions, on a raster Fluff times the
+% page, written to /tmp and sent through ras2ps to the printer command.
 /GenerateSmallMapPrinter {
     /Fluff 2 def
     /FW pageW Fluff mul def
     /FH pageH Fluff mul def
+
+    % An 8-bit raster the page's size, in the map's colours if printing colour.
     /tempCan FW FH 8 [ FW 0 0 FH neg 0 FH ] null PrintColor { mapCan /Colormap get } if
     buildimage def
     /FileName (/tmp/#SimCity-Map.can) def
     [ (Printing page 1 of 1 ...) ] /SetValue /SimCityNotice /PrintStatus FindObject Send
+
     gsave
     tempCan setcanvas
     erasepage 1 FW div 1 FH div scale
+
+    % The map, twice size, at the right of the page, centred up and down.
     /Mag 2 def
     /MW mapW Mag mul def
     /MH mapH Mag mul def
@@ -277,34 +509,43 @@
     Mag dup scale
     gsave
     mapW mapH scale
-    PrintColor not { { sqrt } settransfer } if
+    PrintColor not { { sqrt } settransfer } if          % lighter greys for black and white
     mapCan imagecanvas
     grestore
+
+    % The captions, turned to run up the left of the page.
     90 rotate
     0.165e0 0.165e0 scale
     DrawHeader0 pageW 0 translate
     DrawHeader1 DrawHeader1.5 pageW 0 translate
     DrawHeader2 newpath
+
+    % Write the raster and print it: ras2ps file -x -y -X -Y -r90 [-C] | command ; rm file
     FileName writecanvas FileName PrinterCommand 1 index 1.25e0 Fluff div PrintColor {
         (-C)
     } { () } ifelse
     (ras2ps % -x7.875 -y0.277778 -X% -Y% -r90 "%" | % ; rm "%") sprintf runprogram [ 5 0 ] sleep
         grestore
+
     [ () ] /SetValue /SimCityNotice /PrintStatus FindObject Send
 } def
+
+% -- : the large map is sim's shared SimCityEditor canvas, the whole city at full size.
 /GenerateLargeMap {
-    shareddict /SharedModels get /SimCityEditor get begin
-        canvas width height end
-        /mapH exch def
-        /mapW exch def
-        /mapCan exch def
-        PrintDest { /Printer { GenerateLargeMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
+    shareddict /SharedModels get /SimCityEditor get begin canvas width height end
+    /mapH exch def
+    /mapW exch def
+    /mapCan exch def
+    PrintDest { /Printer { GenerateLargeMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
 } def
+
+% -- : twelve pages, four rows of three; the bottom row carries the captions.
 /GenerateLargeMapPrinter {
     /tempCan pageW pageH 8 [ pageW 0 0 pageH neg 0 pageH ] null PrintColor {
         mapCan /Colormap get
     } if
     buildimage def
+
     0 1 3 {
         /pageRow exch def
         0 1 2 {
@@ -314,30 +555,43 @@
             /FileName FileNumber (/tmp/#SimCity-Map%.can) sprintf def
             [ FileNumber (Printing page % of 12 ...) sprintf ] /SetValue /SimCityNotice /PrintStatus
                 FindObject Send
+
+            % This page's piece of the map.
             tempCan setcanvas
             erasepage pageCol neg pageRow neg translate
             mapW pageW div mapH pageH div scale
             PrintColor not { { sqrt } settransfer } if
             mapCan imagecanvas
+
+            % The captions on the last row: one header for each column.
             tempCan setcanvas
             1 pageW div 1 pageH div scale
             pageRow 3 eq { { DrawHeader0 DrawHeader1 DrawHeader2 } pageCol get exec } if
             newpath
+
+            % Write and print the page.
             FileName writecanvas FileName PrinterCommand 1 index PrintColor { (-C) } { () } ifelse
             (ras2ps % -x7.875 -y0.277778 -X1.25 -Y1.25 -r90 % | % ; rm %) sprintf runprogram [ 5 0 ]
                 sleep grestore
         } for
     } for
+
     [ () ] /SetValue /SimCityNotice /PrintStatus FindObject Send
 } def
+
+% -- : the map copied into a raster, wrapped in a HyperDraw drawing (a Drawing holding one
+% DrawPict), and pasted into a new copy of the HyperDraw stack.
 /GenerateMapHyperDraw {
     /tempCan mapW mapH 8 [ mapW 0 0 mapH neg 0 mapH ] null PrintColor { mapCan /Colormap get } if
     buildimage def
+
     gsave
     tempCan setcanvas
     PrintColor not { { sqrt } settransfer } if
     mapCan imagecanvas
     grestore
+
+    % The drawing, as HyperDraw's objects are stored.
     dictbegin
         /Type /Drawing def
         /Matrix matrix def
@@ -363,11 +617,15 @@
         /h mapH def
     dictend
     [ exch ] /d exch def
+
     /HyperDraw NewStackCopy {
         dup /tool FindObject d exch /PasteObject exch Send
         ShowStack
     } { pop beep } ifelse
 } def
+
+% -- : the printed captions, one for each third of the page's width.
+% The title and date and population.
 /DrawHeader0 {
     0 setgray
     /LucidaSans-Italic findfont 32 scalefont setfont
@@ -379,12 +637,16 @@
     150 320 moveto
     CityPop (Population: %) sprintf show
 } def
+
+% The city's name, centred, in quotes.
 /DrawHeader1 {
     0 setgray
     /LucidaSans-Bold findfont 45 scalefont setfont
     320 350 moveto
     CityTitle ("%") sprintf cshow
 } def
+
+% The map window's title (which overlay), under the name.
 /DrawHeader1.5 {
     0 setgray
     /LucidaSans-Bold findfont 45 scalefont setfont
@@ -392,6 +654,8 @@
     /Value /SimCityMap /MapTitle FindObject send
     cshow
 } def
+
+% The credit, the class and the score.
 /DrawHeader2 {
     0 setgray
     /LucidaSans-Italic findfont 32 scalefont setfont
@@ -403,7 +667,14 @@
     150 320 moveto
     CityScore (Score: %) sprintf show
 } def
+
+% -- : the print dialog.
 /DoPrintCity { /SimCityNotice ShowStack [ /PrintDialog ] /GotoCard /SimCityNotice Send } def
+
+% ---------------------------------------------------------------- the licence
+
+% -- : start the licence daemon (Resources/SimCity_elmd, with the keys directory, a log in
+% /tmp), and a second later ask sim to check the licence.
 /StartElmd {
     {
         KeyDir ResourceDir (%/SimCity_elmd -e % -l /tmp/SimCity.log -m 10k) sprintf runprogram [ 1 0

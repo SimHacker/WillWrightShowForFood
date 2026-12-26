@@ -2,24 +2,58 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySurveyor.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCitySurveyor.stack, a window of extra views of the city:
+% one large view (FullView) and three small ones (ThirdView1 to 3), all SimCityEditorView
+% objects on sim's shared editor canvas. When sim reports an event somewhere in the city (a
+% fire, a crash, a monster), AutoGoto pans the view there and titles it with the message.
+%
+% Used by: Stack SimCitySurveyor in SimCitySurveyor.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle   --   the right and middle buttons drag the window
+%   OnOpen         --   connect the four views to sim's shared editor canvas
+%   AutoGoto       x y (message) --   from sim: pan AutoView to tile x y (map coordinates,
+%                       0 to 119 by 0 to 99; turned into pixels, 16 to a tile, y flipped) and
+%                       show the message as the title
+%   AutoGotoClick  --   pan the editor's main view to where the sender view is looking
+% Variables:
+%   AutoView       the view AutoGoto pans: /FullView
+%   AutoGotoMessage, AutoGotoX, AutoGotoY   the last AutoGoto
+%
+% Messages from sim: AutoGoto (in sim's strings).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def
+
+% -- : the views find sim's shared model when the stack opens.
 /OnOpen { NIL /ConnectModel [ /FullView /ThirdView1 /ThirdView2 /ThirdView3 ] Send } def
+
 /AutoView /FullView def
 /AutoGotoMessage () def
 /AutoGotoX 0 def
 /AutoGotoY 0 def
+
+% x y (message) -- : from sim: look at tile x y, titled with the message.
 /AutoGoto {
     /AutoGotoMessage exch def
-    /AutoGotoY exch 1 add 100 exch sub 16 mul def
-    /AutoGotoX exch 1 add 16 mul def
+    /AutoGotoY exch 1 add 100 exch sub 16 mul def      % tile row to pixels, flipped
+    /AutoGotoX exch 1 add 16 mul def                   % tile column to pixels
+
+    % In a process of its own, so sim is not kept waiting while the view pans.
     {
         [ AutoGotoMessage ] /SetValue /ViewTitle Send
         NIL /PanStop AutoView Send
         Show [ AutoGotoX AutoGotoY ] /PanTo AutoView Send
     } fork /ProcessName (SimCity AutoGoto) put
 } def
+
+% -- : a click on a view: the editor's view pans to where that view (the Sender) looks.
 /AutoGotoClick {
     [ { PanX PanY } Sender send
     ] /PanTo /SimCityEditor /EditorView FindObject Send

@@ -2,6 +2,21 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityGraph.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the stack script of SimCityGraph.stack, the history graphs (residential,
+% commercial, industrial, cash flow, crime, pollution over 10 or 120 years). The graph itself
+% is the GraphPlot button, scripted by SimCityGraphPlot.script, which answers sim's InitGraph
+% and SetGraph.
+%
+% Used by: Stack SimCityGraph in SimCityGraph.stack.
+%
+% Includes SimCityMarble.script (the marble window border). Handlers:
+%   StackOnRight, StackOnMiddle  --   the right and middle buttons drag the window like the left
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+(SimCityMarble.script) IncludeScript
+
+% The right and middle buttons drag the window too.
+/StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def

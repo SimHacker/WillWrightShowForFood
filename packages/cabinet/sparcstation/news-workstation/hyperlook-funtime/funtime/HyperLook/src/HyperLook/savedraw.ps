@@ -2,6 +2,35 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/savedraw.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   Writes drawing objects in the compact form loaddraw.ps reads (see its header for the format):
+%
+%     WriteDrawObj  file object --         one drawing inside a stack file (save15.ps calls it
+%                                          between BD and ED, sharing the stack's numbering)
+%     WriteDraw     object file --         a drawing file of its own: header comments,
+%                                          BeginDrawing, the drawing, EndDrawing; closes the file
+%     WriteDrawing  object filename --     the same, opening the named file
+%
+%   All three are autoloads made by hyperlook.ps, so this file loads when one is first used.
+%
+% How it works
+%
+%   SaveDrawDict starts as a copy of util.ps's WriteDict (a writer per type, `file value --`)
+%   and adds a writer per drawing object type, named after the object's Type (Drawing,
+%   DrawLine, DrawArc, ... DrawEPS). To write an object, its dictionary is begun (so its fields
+%   are plain names: Matrix, w, h, Stroke? ...) and its Type is executed with the file on the
+%   stack. DefaultParameters writes the fields every object has, then each writer adds its own
+%   fields and its two-letter code.
+%
+%   Shared objects: Save? numbers each object (and image canvas) in OL the first time; the
+%   second time it writes `n #g` instead and answers false. Images are written inline after RC
+%   with writecanvas.
+%
+%   Colours are written to two decimals, or as Wh and Bl; the identity part of a matrix as MX.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,9 +48,18 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /STR 128 string def
+pop     % the copyright notice is only a string; throw it away
+
+/STR 128 string def
+
 /SaveDrawDict dictbegin
+
+    % Start from util.ps's writers, one per type.
     WriteDict { def } forall
+
+    % file object -- bool
+    % True if the object is new (it is numbered now); if written before, write "n #g" and
+    % answer false.
     /Save? {
         OL 1 index known { 2 copy OL exch get writeobject pop ( #g) writestring false } {
             OL 1 index OC put
@@ -29,6 +67,9 @@ pop /STR 128 string def
             pop pop true
         } ifelse
     } def
+
+    % file color --
+    % "Wh", "Bl", or r g b rounded to two decimals.
     /SaveColor {
         colorrgb 3 copy add add dup 3 eq { pop pop pop pop (Wh) writestring } {
             0 eq { pop pop pop (Bl) writestring } {
@@ -37,6 +78,9 @@ pop /STR 128 string def
             } ifelse
         } ifelse
     } def
+
+    % file matrix --
+    % The six numbers of a matrix, with "MX" for an identity a b c d.
     /SaveMx {
         dup 0 get 1 eq 1 index 1 get 0 eq and 1 index 2 get 0 eq and 1 index 3 get 1 eq and {
             1 index (MX ) writestring
@@ -47,9 +91,13 @@ pop /STR 128 string def
             1 index 32 write 2 copy 3 get dup type cvx exec
             1 index 32 write
         } ifelse
-        2 copy 4 get dup type cvx exec
-        1 index 32 write 5 get dup type cvx exec
+        2 copy 4 get dup type cvx exec          % tx
+        1 index 32 write 5 get dup type cvx exec    % ty
     } def
+
+    % file --
+    % The fields every object has: matrix, w h, Stroke? and colour, Fill? and colour, LineWidth.
+    % A colour that isn't used is written as Bl (stroke) or Wh (fill).
     /DefaultParameters {
         dup Matrix SaveMx dup 32 write dup w dup type cvx exec
         dup 32 write dup h dup type cvx exec
@@ -61,10 +109,14 @@ pop /STR 128 string def
         } ifelse
         currentdict /LineWidth known { LineWidth dup type cvx exec } { 1 writeobject } ifelse
     } def
+
+    % ---- One writer per object type, each file -- ----
+
+    % A group: "... DR [ member ... ] [PaperX PaperY] ME"
     /Drawing {
         dup DefaultParameters dup ( DR [
 ) writestring Members {
-            2 copy Save? { 2 copy begin Type cvx exec end } if
+            2 copy Save? { 2 copy begin Type cvx exec end } if      % write each new member
             pop dup (
 ) writestring
         } forall
@@ -75,27 +127,36 @@ pop /STR 128 string def
         } if
         (ME) writestring
     } def
+
     /DrawLine { dup DefaultParameters dup 32 write dup Arrow writeobject ( LI) writestring } def
     /DrawArc { dup DefaultParameters dup 32 write dup Arrow writeobject ( AR) writestring } def
+
     /DrawPoly {
         dup DefaultParameters dup 32 write dup Points dup type cvx exec
         ( PO) writestring
     } def
+
     /DrawSpline {
         dup DefaultParameters dup 32 write dup Points dup type cvx exec
         ( SP) writestring
     } def
+
     /DrawRect { dup DefaultParameters ( RE) writestring } def
+
     /DrawRRect {
         dup DefaultParameters dup 32 write dup Corner dup type cvx exec
         ( RR) writestring
     } def
+
     /DrawOval { dup DefaultParameters ( OV) writestring } def
+
     /DrawPie {
         dup DefaultParameters dup 32 write dup d1 dup type cvx exec
         dup 32 write dup d2 dup type cvx exec
         ( PI) writestring
     } def
+
+    % Text: FontName Align, then the lines in brackets, one per line.
     /DrawText {
         dup DefaultParameters dup 32 write dup FontName writeobject dup 32 write dup Align writeobject dup (
 [) writestring Text {
@@ -104,6 +165,9 @@ pop /STR 128 string def
         } forall
         (] TE) writestring
     } def
+
+    % An image: "... null IM", then the raster after RC (or "n #g" if it was written before),
+    % then IMG to put it in the object.
     /DrawPict {
         dup DefaultParameters dup ( null IM ) writestring dup Image Save? {
             dup (RC
@@ -113,6 +177,9 @@ pop /STR 128 string def
         } if
         ( IMG) writestring
     } def
+
+    % file code --
+    % A piece of EPS code: a string as text, an array of strings as [ text ... ], else as usual.
     /EPScode {
         dup type /stringtype eq { WriteText } {
             dup type /arraytype eq 1 index xcheck not and {
@@ -121,6 +188,10 @@ pop /STR 128 string def
             } { dup type cvx exec } ifelse
         } ifelse
     } def
+
+    % Encapsulated PostScript, always in the new form:
+    % "... Creator Title CreationDate BoundingBox EPSS Prolog [ page ... ] Trailer [fonts] EPS2"
+    % (EPSS does nothing when read; it only separates the header from the code.)
     /DrawEPS {
         dup DefaultParameters dup 32 write EPSData begin
             dup Creator writeobject dup 32 write dup Title writeobject dup 32 write dup CreationDate writeobject dup 32 write dup BoundingBox writeobject dup ( EPSS ) writestring dup /Prolog load EPScode dup ([) writestring Pages {
@@ -129,13 +200,19 @@ pop /STR 128 string def
             dup (]) writestring dup /Trailer load EPScode dup DocumentFonts arraytype end
             ( EPS2) writestring
     } def
+
+    % Long strings are written in pieces.
     /stringtype //WriteString def
 dictend
 def
+
+% file object --
 (file object --
 Write a drawing object to a
 HyperLook object file.)
 /WriteDrawObj { //SaveDrawDict begin begin Type cvx exec end end } doc def
+
+% object file --
 (object file --
 Write a drawing object to an
 opened file.)
@@ -143,14 +220,21 @@ opened file.)
     exch //SaveDrawDict begin
         /OL growabledict def
         /OC 0 def
+
+        % Header comments and BeginDrawing.
         1 index (% HyperLook drawing \(c\)1992 Turing Institute
 ) writestring 1 index (% Creator: ) writestring 1 index (USER) getenv writestring 1 index (
 ) writestring 1 index (BeginDrawing
-) writestring 2 copy Save? {
+) writestring
+
+        % The drawing.
+        2 copy Save? {
             begin
                 dup Type cvx exec
             end
         } if
+
+        % EndDrawing, and close the file.
         dup (
 EndDrawing
 ) writestring dup { flushfile } stopped { pop } if
@@ -158,9 +242,12 @@ EndDrawing
         currentdict /OL undef
     end
 } doc def
+
+% object filename --
 (drawobject filename --
 Write a drawing object to the
 named file.)
 /WriteDrawing { exch (w) file WriteDraw } doc def
+
 currentdict /SaveDrawDict undef
 currentdict /STR undef

@@ -2,6 +2,42 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/client.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   A HyperLook application can be a C program (SimCity's `sim` is one) that talks to its
+%   stacks through the HyperLook C library (hyperlook-1.5-src/intf/). Its connection to the
+%   NeWS server is a file in NeWS; hlps_start in hlps.cps runs init.ps, begins ClientUtil, and
+%   calls ConnectClient. A stack that the client shows gets the client's file as its
+%   ObjectParent, so a message no object in the stack handles goes on to the client (see
+%   deliverparent in class.ps), and the client sends messages back with Send.
+%
+%   Messages to the client travel as typed values over the client's file, each preceded by the
+%   client's tag (tagprint, then typedprint). The type codes, read by hl_read0 in io.c:
+%
+%       0 null   1 true   2 false   3 name   4 string (length, chars)   5 integer   6 real
+%       7 a stack (its name)
+%       8 an object (stack name, type number, [type name if Dynamic], object name)
+%       9 an array (length, elements)
+%      10 a message (name, args, target)    11 quit    12 sync
+%
+%   Object type numbers are the HyperNeWS ones the C library knows (Stack 1 ... Canvas 9);
+%   any other class goes as Dynamic (10) with its type name.
+%
+%     ClientDict        client file -> [ program-name pid tag ]
+%     TellClient        file proc --   run proc (which prints) inside the client I/O monitor,
+%                       with the client's tag first; nothing if the file is closed
+%     ClientUtil        the words hlps.cps calls in the client's own process: ConnectClient,
+%                       DisconnectClient, PrintClient (reply to a query), clienterror
+%     MyClient, ClientStatus, DisconnectStack, KillClient, KillClients, CleanupClients
+%     printclient       send any value to the current object's client
+%     clientmessage     pass the current message (SendMeth, SendArgs, Target) to a client
+%     StartClient       run a client program for this stack and wait (up to a minute) for it
+%                       to connect
+%
+% Compare HyperNeWS 1.4's client.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/client.ps).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,13 +55,23 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop (A dictionary of HyperLook clients.
+pop     % the copyright notice is only a string; throw it away
+
+(A dictionary of HyperLook clients.
 The keys are files, whose values are
 arrays containing a program name, a
 process id, and a tag.) /ClientDict growabledict doc def
+
 /STR 128 string def
+
+% ---- Printing values to a client, by type: each file value -- ----
+
 /PrintDict dictbegin
+
+    % One client writes at a time.
     /ClientIOMon createmonitor def
+
+    % The object types the C library knows by number; others are Dynamic.
     /ObjectTypeNr dictbegin
         /Stack 1 def
         /BackGround 2 def
@@ -39,13 +85,19 @@ process id, and a tag.) /ClientDict growabledict doc def
         /Dynamic 10 def
     dictend
     def
+
     /nulltype { pop 0 exch typedprint } def
+
+    % Anything: by its type if there's a printer for it, else as null.
     /anytype { dup type dup where { exch get } { pop //nulltype } ifelse exec } def
+
     /realtype { 6 2 index typedprint exch typedprint } def
     /nametype { 3 2 index typedprint //STR cvs exch typedprint } def
     /booleantype { { 1 } { 2 } ifelse exch typedprint } def
     /stringtype { 4 2 index typedprint dup length 2 index typedprint exch typedprint } def
     /integertype { 5 2 index typedprint exch typedprint } def
+
+    % A literal array: 9, the length, the elements. A procedure goes as null.
     /arraytype {
         dup xcheck { nulltype } {
             9 2 index typedprint dup length 2 index typedprint {
@@ -56,6 +108,9 @@ process id, and a tag.) /ClientDict growabledict doc def
         } ifelse
     } def
     /packedarraytype //arraytype def
+
+    % A HyperLook object: a stack as 7 and its name; anything else as 8, its stack's name, its
+    % type number (or Dynamic and its type name), and its name. Other dictionaries go as null.
     /dicttype {
         dup IsObject? {
             dup /ObjectType get /Stack eq {
@@ -71,9 +126,14 @@ process id, and a tag.) /ClientDict growabledict doc def
             } ifelse
         } { nulltype } ifelse
     } def
+
     currentdict /ObjectTypeNr undef
 dictend
 def
+
+% file proc --
+% If the client is alive, run proc with the printers, under the I/O monitor, after the
+% client's tag; then flush.
 /TellClient {
     1 index status {
         //PrintDict begin
@@ -83,11 +143,20 @@ def
             } monitor end
     } { pop pop } ifelse
 } def
+
+% ---- Called from the client's own process (hlps.cps) ----
+
 (A dictionary of HyperLook client utilities.) /ClientUtil dictbegin
+
+    % program pid tag --
+    % Register the client reading currentfile: ClientDict[currentfile] = [ basename pid tag ].
     /ConnectClient {
         3 -1 roll BaseName exch pop 3 1 roll 3 array astore //ClientDict exch currentfile exch put
         CleanupClients
     } def
+
+    % --
+    % The client is going: tell each of its stacks /Disconnected and cut it off, then forget it.
     /DisconnectClient {
         //StackDict {
             exch pop /ObjectParent 2 copy get currentfile eq {
@@ -98,11 +167,18 @@ def
         //ClientDict currentfile undef
         CleanupClients
     } def
+
+    % any --
+    % Answer a query from the client: sync (12), then the value.
     /PrintClient {
         currentfile dup { 12 1 index typedprint } TellClient {
             2 copy exch dup type cvx exec
         } TellClient pop
     } def
+
+    % message errorname --
+    % Report a PostScript error in the client's file to the client, as the message /cpserror
+    % with the two strings as arguments.
     /clienterror {
         2 array astore currentfile {
             10 1 index typedprint (cpserror) 1 index typedprint dup 2 index arraytype dup null
@@ -111,15 +187,23 @@ def
     } def
 dictend
 doc def
+
+% ---- Clients of stacks ----
+
+% -- file|null
 (-- client|null
 Returns the client of the current object,
 a file or null.)
 /MyClient {
     MyStack dup null ne { /ObjectParent get dup null ne { dup status not { pop null } if } if } if
 } doc def
+
+% -- bool
 (-- boolean
 Check if a client is still alive.)
 /ClientStatus { MyClient null ne } doc def
+
+% stack --
 (stack --
 Disconnect a stack from its client.)
 /DisconnectStack {
@@ -130,14 +214,22 @@ Disconnect a stack from its client.)
         /ObjectParent null put
     } ifelse
 } doc def
+
+% file --
+% Tell the client to quit (11) and forget it.
 /JustKillClient { dup { 11 1 index typedprint } TellClient //ClientDict exch undef } def
+
+% file|null --
 (client --
 Kills the given HyperLook client, 
 which is a file object.)
 /KillClient { dup null eq { pop } { JustKillClient ClientDictChanged } ifelse } doc def
+
 (--
 Called by ExitHyperLook to kill all clients.)
 /KillClients { [ //ClientDict { pop } forall ] { JustKillClient } forall ClientDictChanged } doc def
+
+% Forget clients whose connections have closed.
 (--
 Clear dead clients from the client dict.)
 /CleanupClients {
@@ -145,10 +237,16 @@ Clear dead clients from the client dict.)
     ] { dup status { pop } { JustKillClient } ifelse } forall
     ClientDictChanged
 } doc def
+
+% any --
 (any --
 Send any PostScript object to the 
 client of the current object.)
 /printclient { MyClient { 2 copy exch dup type cvx exec } TellClient pop } doc def
+
+% file --
+% Send the current message to a client: 10, the message name, the arguments, and the target
+% (the Sender instead if the target is not an object, such as the client's file itself).
 /clientmessage {
     dup IsClient? {
         {
@@ -159,7 +257,14 @@ client of the current object.)
         } TellClient
     } { pop } ifelse
 } def
+
+% ---- Starting a client ----
+
 /StartClientMonitor createmonitor def
+
+% program -- bool
+% Run the program unless the stack has a client; then poll until it connects, for up to a
+% minute (NeWS 2's currenttime counts minutes; NeWS 3's is a timeval, compared in seconds).
 (programname -- flag
 Try to start a HyperLook client program, 
 which will connect to this stack.
@@ -185,6 +290,7 @@ if the client won't run or never shows up.)
         } ifelse
     } monitor
 } doc def
+
 currentdict /StartClientMonitor undef
 currentdict /PrintDict undef
 currentdict /STR undef

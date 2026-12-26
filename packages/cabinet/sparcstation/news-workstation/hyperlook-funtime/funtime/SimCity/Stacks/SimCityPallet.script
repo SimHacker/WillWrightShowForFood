@@ -2,54 +2,109 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPallet.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: the common part of SimCity's two pallets, scripts for a drawing Button whose
+% DrawingData holds two drawings of the whole pallet, one with every tool up (member 0) and
+% one with every tool pressed (member 1). Rects lists each tool's rectangle; the button's
+% Value is the selected tool's index. It draws the "up" drawing clipped to every tool, then
+% the "pressed" drawing clipped to the selected one. A press selects the tool under the mouse
+% and runs Action; if that tool has a menu in Menus, the menu pops up beside it.
+%
+% Used by: included by SimCityEditorPallet.script (Button EditorPallet in
+% SimCityEditor.stack) and SimCityMapPallet.script (Button MapPallet in SimCityMap.stack),
+% which give Rects, Menus, SetValue and Action.
+%
+% Handlers:
+%   Draw          --         draw the pallet, the selected tool pressed
+%   DrawMember    member --  draw one member of the drawing at its own origin
+%   ClipNormal    --         clip to all the tool rectangles
+%   ClipSelected  --         clip to the selected tool's rectangle
+%   SelectedRect  x y -- index|null   the tool at x y
+%   OnMouse       --         select the tool under the mouse, Action, and pop up its menu
+% Variables (set by the including script):
+%   Rects   [ [x y w h] ... ]  each tool's rectangle, in the button's coordinates
+%   Menus   [ menu|null ... ]  each tool's HLMenu, or null
+%
+% Sends nothing to sim itself; the including scripts' Action does.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 /Rects [ ] def
 /Menus [ ] def
+
+% -- : the up drawing in every tool, then the pressed drawing in the selected one.
 /Draw {
     NeedsDraw? {
         DrawingData null ne {
             gsave
-            Path Clip DrawingData /Members get gsave
-            dup 0 get ClipNormal DrawMember grestore
+            Path Clip DrawingData /Members get              % members
+
+            gsave
+            dup 0 get ClipNormal DrawMember grestore        % members
+
             gsave
             1 get ClipSelected DrawMember grestore
+
             grestore
         } if
     } if
 } def
+
+% member -- : draw a drawing member with its lower-left corner at the button's origin.
 /DrawMember {
     dup begin
+        % Find where the member's own box lands, and move it back to 0 0.
         matrix currentmatrix Matrix concat
         0 0 w h rectpath setmatrix
-        PathBBox pop pop end
+        PathBBox pop pop end                                % member x y
         neg exch neg exch 1 add translate
+
         Drawing begin
             DrawDrawing end
 } def
+
+% -- : clip to the union of every tool's rectangle.
 /ClipNormal { newpath Rects { aload pop rectpath } forall clip newpath } def
+
+% -- : clip to the selected tool's rectangle.
 /ClipSelected { Rects Value get aload pop newpath rectpath clip newpath } def
+
+% x y -- index|null : the first tool whose rectangle holds the point.
 /SelectedRect {
     10 dict begin
         /y exch def
         /x exch def
         /r null def
+
         0 1 Rects length 1 sub {
             /i exch def
             x y Rects i get aload pop pointinrect? { /r i def exit } if
         } for
+
         r end
 } def
+
+% -- : a press: select the tool under the mouse (or keep the old one if none), tell
+% Action, and if the tool has a menu, show it at the tool's top right, on the framebuffer.
 /OnMouse {
     gsave
     SetCanvas /OldValue Value def
+
     LastX LastY SelectedRect dup null eq { pop OldValue } if
-    SetValue Value Action Menus Value get dup null eq { pop } {
+    SetValue Value Action
+
+    Menus Value get dup null eq { pop } {
         gsave
         Self exch SetCanvas initgraphics framebuffer setcanvas
+
+        % The screen point: the stack canvas's location, plus the button's offset (its
+        % Matrix translation), plus the tool's corner and size, less a pixel.
         MyCanvas getcanvaslocation Matrix 4 get Matrix 5 get xyadd Rects Value get aload pop xyadd
             xyadd 1 sub /showxy 4 -1 roll send
+
         grestore
     } ifelse
+
     currentdict /OldValue undef
     grestore
 } def

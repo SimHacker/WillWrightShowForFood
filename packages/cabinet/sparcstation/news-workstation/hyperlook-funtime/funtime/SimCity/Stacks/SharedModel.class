@@ -2,16 +2,62 @@
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedModel.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it is: an offscreen canvas that sim draws the city into, made a NeWS shared memory
+% canvas by giving it a /SharedFile: the C client maps the same file and writes the pixels
+% straight into it, then sends `update` to say which rectangle changed. Every SharedModel is
+% registered by title in shareddict /SharedModels, a dictionary of dictionaries, one per
+% model, holding:
+%   /title /filename /client /canvas   the model's name, its shared file, the process
+%                                      that made it, and the canvas itself
+%   /width /height /depth              its size and depth
+%   /views                             the SharedView objects showing it
+% SharedView.class reads that registry: a view can be opened before its model exists (it
+% makes the entry with views only), and finds the canvas when sim makes it.
+%
+% Superclass: ClassCanvas (NeWS); instance variables Width Height Depth Lock Waiting Grabbed?.
+%
+% Used by: sim, which makes two models by name (sim's strings list SharedModel and
+% /SharedFile): /SimCityEditor, the whole city at 16 pixels a tile, shown by every
+% SimCityEditorView (SimCityEditor.stack's EditorView, SimCitySurveyor.stack's views), and
+% /SimCityMap, the small map, shown by SimCityMapView (SimCityMap.stack's MapView).
+% SimCity.script prints them both.
+%
+% Methods (NeWS methods, `send`):
+%   new / NewObject  title filename w h depth -- model
+%                    reuse the registered canvas if its file, size, depth all match, else
+%                    build a new image canvas; then make it an instance (NewMagic)
+%   NewInit     title filename w h depth --   set the shared file (errors ignored), register
+%                    the model, drop empty entries from its views, make the lock
+%   grab        --   take the model for drawing; wait (suspended) while another process has
+%                    it, trying up to 100 times
+%   ungrab      --   let it go
+%   kick        --   wake the processes waiting for it
+%   getimage    --   write the canvas to currentfile (to the client)
+%   putimage    x y w h --  read a canvas from currentfile and image it into that rectangle
+%   reset       --   wake and forget every waiting process, and let go
+%   destroy     --   unshare the file, then destroy the canvas
+%   mymodel     -- dict   the model's registry entry
+%   update      x y w h --  sim drew into that rectangle (0 w or h: the whole width or
+%                    height); every view gets UpdateModel x y w h
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
+
+    % title filename w h depth -- model
+    % Find or build the canvas, then turn it into an instance of this class.
     /NewObject {
         shareddict /SharedModels known not { shareddict /SharedModels growabledict put } if
+
         growabledict begin
             /D exch def
             /H exch def
             /W exch def
             /FN exch def
             /T exch def
+
+            % Is there a registered canvas with this title, file, size and depth?
             shareddict /SharedModels get T known {
                 shareddict /SharedModels get T get dup /filename known 1 index /width known and 1 index /height known and 1 index /depth known and 1 index /canvas known and {
                     begin
@@ -19,6 +65,9 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
                             /canvastype eq and end
                 } { pop false } ifelse
             } { false } ifelse
+
+            % Yes: use it. No: a new W by H image canvas, D bits deep, upside down as
+            % rasters are; at the framebuffer's depth, give it the framebuffer's colormap.
             { shareddict /SharedModels get T get /canvas get } {
                 W H D [ W 0 0 H neg 0 H ] null framebuffer /Visual get /Depth get D eq {
                     framebuffer /new ClassCanvas send
@@ -26,16 +75,24 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
                 } if
                 buildimage
             } ifelse
-            T FN W H D 6 -1 roll end
+
+            T FN W H D 6 -1 roll end                          % T FN W H D canvas
             /NewMagic self send
     } def
+
+    % title filename w h depth --
+    % The instance's own setup: the shared file, the registry entry, the lock.
     /NewInit {
         /Depth exch def
         /Height exch def
         /Width exch def
         /SharedFileName exch def
         /Title exch def
+
+        % Share the canvas's memory through the file; ignore a server that can't.
         { /SharedFile SharedFileName def } stopped { pop pop } if
+
+        % Register (or update) the entry under Title, keeping the views that are still there.
         shareddict /SharedModels get dup Title known not { dup Title growabledict put } if
         Title get begin
             /title Title def
@@ -50,12 +107,17 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
             /height Height def
             /depth Depth def
         end
+
         /Grabbed? false def
         /NewInit super send
         /Lock createmonitor def
         /Waiting growabledict def
     } def
+
     /Grabbed? false def
+
+    % -- : take the model. If another process has it, put this one in Waiting and suspend
+    % (outside the monitor), and try again when kicked; at most 100 times.
     /grab {
         Grabbed? {
             100 {
@@ -68,9 +130,13 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
             } repeat
         } { /Grabbed? true def } ifelse
     } def
+
+    % -- : let the model go (under the lock if anyone waits).
     /ungrab {
         Waiting length 0 eq { /Grabbed? unpromote } { Lock { /Grabbed? unpromote } monitor } ifelse
     } def
+
+    % -- : wake every waiting process, until none waits (at most 100 rounds).
     /kick {
         100 {
             Waiting length 0 eq { exit } if
@@ -78,7 +144,11 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
             pause pause
         } repeat
     } def
+
+    % -- : the canvas, written to the client's connection.
     /getimage { gsave self setcanvas currentfile writecanvas grestore } def
+
+    % x y w h -- : a canvas read from the client, imaged into that rectangle.
     /putimage {
         gsave
         self setcanvas
@@ -88,6 +158,8 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
         currentfile readcanvas imagecanvas
         grestore
     } def
+
+    % -- : wake and forget every waiter, and let go.
     /reset {
         100 {
             Waiting length 0 eq { exit } if
@@ -98,14 +170,23 @@ ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
         } repeat
         /Grabbed? unpromote
     } def
+
+    % -- : stop sharing, then go.
     /destroy { /SharedFile () def /destroy super send } def
+
+    % -- dict : the registry entry.
     /mymodel { shareddict /SharedModels get Title get } def
+
+    % x y w h -- : sim drew into this rectangle; a 0 width or height means all of it.
+    % Every view gets UpdateModel with the rectangle.
     /update {
         1 index 0 eq { exch pop Width exch } if
         dup 0 eq { pop Height } if
+
         /mymodel self send
         begin
-            views { 5 copy /UpdateModel exch send pop } forall
+            views { 5 copy /UpdateModel exch send pop } forall   % x y w h
             pop pop pop pop end
     } def
+
 classend
