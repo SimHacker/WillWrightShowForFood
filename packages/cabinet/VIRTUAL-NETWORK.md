@@ -362,7 +362,8 @@ they are reached.
   from the browser, and is listed on Titan's web. Plain text is set in Courier by Titan itself
   (a PDF writer in TypeScript). PostScript goes by one of three ways, by the queue named:
   - `pdf`: Ghostscript's `ps2pdf`, a PDF with the text and lines as they were; in Node the
-    host's `gs`, in the browser Ghostscript compiled to WASM, loaded at the first print;
+    host's `gs`, in the browser Ghostscript compiled to WASM in a worker of its own, loaded at
+    the first print;
   - `newsprint`, as Sun's NeWSprint did for printers with no PostScript of their own (the
     SPARCprinter): Titan connects to a Sun's NeWS server (port 2000) as a client, sends the
     job, and that NeWS renders each page on a canvas off the screen; the raster comes back
@@ -373,6 +374,12 @@ they are reached.
     page setup it needs is small: Don's
     [newsprint.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/newsprint.ps), the
     NeWS compatibility header for the LaserWriter, is the same idea run the other way;
+  - `newsprint` on a print server of its own: a second SPARCstation in the room, by default a
+    copy of the workstation's own disks, or Solaris 2.x running Sun's NeWSprint 2.5 once Solaris
+    boots, that only renders. In the page it runs in its own worker, as every machine does, so a
+    long job (SimCity's twelve map pages) renders on another core while the workstation's
+    desktop goes on; Titan passes it the job, and it sends the pages back. In Node it is a
+    peer on the switch, as recipes have now;
   - `distill`: Glenn Reid's Distillery (`still.ps`) run in NeWS first, which unrolls a program
     into the plain PostScript PDF was made from, then `pdf`
     (`repo-shows/postscript-distillery-to-pdf`).
