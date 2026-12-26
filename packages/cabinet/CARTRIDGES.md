@@ -795,6 +795,12 @@ this for a recipe (`machine.cdrom`, `event: [cdrom, insert, IMAGE]`), which is h
 installed from Sun's CDs onto a disk image; the first CDs are NeWSprint 2.5 and The Printer's
 Palette, volume 1, which wait to be published until their packs exist.
 
+**Cassettes.** The Apple ]['s cassette port reads and writes audio: a tape is a sound file (WAV),
+played into the port for `LOAD` and recorded from it for `SAVE`, so a tape pack holds sound files
+as a CD pack holds ISOs, and old tapes captured as audio load as they did. Once a person signs in
+and has storage of their own, `SAVE` records to a new tape in it, named and described like any
+medium, and a tape can be shared with others, as a link or into a cart's pack.
+
 ## 7b. Programs from other sites: framed, or mounted
 
 A program that already runs in the browser on its own site can be an entry without being

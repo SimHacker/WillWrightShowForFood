@@ -46,7 +46,7 @@ export function unusedSectors(disk: SunDisk, o: UnusedOptions = {}): { set: Sect
 	const notes: string[] = [];
 	const mounted = new Set(disk.filesystems.filter((m) => m.mount.startsWith("/")).map((m) => m.letter));
 	for (const letter of o.swap ?? ["b"]) {
-		const p = disk.label.partitions["abcdefgh".indexOf(letter)];
+		const p = disk.label?.partitions["abcdefgh".indexOf(letter)];
 		if (!p) continue;
 		if (mounted.has(letter)) {
 			notes.push(`partition ${letter} holds a file system in the fstab, so it is not swap`);
@@ -68,7 +68,7 @@ export function unusedSectors(disk: SunDisk, o: UnusedOptions = {}): { set: Sect
 				notes.push(`${m.mount}: fsck finds problems, so its free space is kept: ${r.problems[0]!.message}`);
 				continue;
 			}
-			const start = disk.label.partitions["abcdefgh".indexOf(m.letter)]!.start;
+			const start = disk.label ? disk.label.partitions["abcdefgh".indexOf(m.letter)]!.start : 0;
 			const before = set.count;
 			for (let c = 0; c < fs.ncg; c++) {
 				const g = fs.cg(c);
@@ -135,13 +135,13 @@ export function packDisk(src: SunDisk, out: BlockDevice, o: PackOptions = {}): P
 	}
 	const skip = unusedSectors(src, { free: false, ...(o.swap ? { swap: o.swap } : {}) }).set;
 	for (const m of targets) {
-		const p = src.label.partitions["abcdefgh".indexOf(m.letter)]!;
+		const p = src.label ? src.label.partitions["abcdefgh".indexOf(m.letter)]! : { start: 0, blocks: src.dev.blocks };
 		skip.add(p.start + 16, p.blocks - 16);
 	}
 	const copied = copyImage(src.dev, out, skip);
 	const report: PackReport = { filesystems: [], written: copied.written, last: copied.last };
 	for (const m of targets) {
-		const p = src.label.partitions["abcdefgh".indexOf(m.letter)]!;
+		const p = src.label ? src.label.partitions["abcdefgh".indexOf(m.letter)]! : { start: 0, blocks: src.dev.blocks };
 		const dev = new SliceBlocks(out, p.start, p.blocks);
 		const dst = formatLike(dev, m.fs, { fresh: true, ...(o.time === undefined ? {} : { time: o.time }) });
 		const pins = new Map<number, Placement>();

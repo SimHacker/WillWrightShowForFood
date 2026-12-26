@@ -1245,7 +1245,13 @@ Not built:
     probes, so a recipe that uses it starts from power on or from a snapshot made with a drive.
     Next: the page's worker with a CD from a URL or a dropped `.iso`, and the cart's CD packs
     ([CARTRIDGES.md](CARTRIDGES.md)). Then Sun's own CDs install as they shipped: The Printer's
-    Palette on SunOS 4.1, and NeWSprint 2.5 on Solaris 2.1 or later.
+    Palette on SunOS 4.1, and NeWSprint 2.5 on Solaris 2.1 or later. The NeWSprint CD is no
+    ISO: it is one UFS file system from its first block, with no label, written on Solaris 2 in
+    June 1993, so SunOS mounts it with `mount -r -t 4.2 /dev/sr0 /cdrom` and
+    [sunos-ufs](../sunos-ufs/) reads it on the Mac (`sunos-ufs ls newsprint-2.5.iso /`). Its
+    software is SVR4 packages (SUNWabNPT, SUNWsteNP, printer sets for the SPARCprinter, the
+    NeWSprinter 20, HP and PostScript printers) installed by `npcdm` or `npcdmanager`, so it
+    waits for Solaris (step 8).
 
 ## To check
 

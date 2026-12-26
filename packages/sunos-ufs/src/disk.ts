@@ -1,5 +1,7 @@
 // A whole Sun disk: its label, and the file systems on it found by their superblocks and named by
-// where SunOS last mounted them, so "/usr/local/bin" goes to the partition mounted on /usr.
+// where SunOS last mounted them, so "/usr/local/bin" goes to the partition mounted on /usr. A
+// device with no label and a file system from its first block, as Sun's UFS CDs are (NeWSprint
+// 2.5), is one file system on partition c, mounted on /.
 
 import type { BlockDevice } from "./blocks.js";
 import { LETTERS, type SunLabel, partitionDevice, readLabel } from "./label.js";
@@ -13,13 +15,28 @@ export interface Mounted {
 }
 
 export class SunDisk {
-	readonly label: SunLabel;
+	/** The disk's label, or null for a bare file system. */
+	readonly label: SunLabel | null;
 	readonly filesystems: Mounted[] = [];
 	constructor(
 		readonly dev: BlockDevice,
 		readonly writable = false,
 	) {
-		this.label = readLabel(dev);
+		let label: SunLabel | null = null;
+		try {
+			label = readLabel(dev);
+		} catch (e) {
+			let fs: Ufs;
+			try {
+				fs = new Ufs(dev, writable);
+			} catch {
+				throw e;
+			}
+			this.label = null;
+			this.filesystems.push({ letter: "c", mount: "/", fs });
+			return;
+		}
+		this.label = label;
 		const starts = new Set<number>();
 		for (const p of this.label.partitions) {
 			if (!p || starts.has(p.start) || p.letter === "c") continue;

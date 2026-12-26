@@ -92,6 +92,10 @@ ${IMAGE_USAGE}`);
 	switch (cmd) {
 		case "label": {
 			const l = disk.label;
+			if (!l) {
+				console.log(`no label: one file system on the whole device, ${disk.dev.blocks} sectors (${(disk.dev.blocks / 2048).toFixed(1)} MB)`);
+				break;
+			}
 			console.log(`${l.ascii}\n${l.ncyl} cylinders, ${l.acyl} alternates, ${l.nhead} heads, ${l.nsect} sectors, ${l.rpm} rpm`);
 			for (const p of l.partitions) if (p) console.log(`  ${p.letter}  cylinder ${p.startCylinder}, sector ${p.start}, ${p.blocks} sectors (${(p.blocks / 2048).toFixed(1)} MB)`);
 			break;
