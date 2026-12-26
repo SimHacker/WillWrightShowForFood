@@ -384,9 +384,13 @@ they are reached.
     `ras_handler.ps`, which writes Sun rasters. The rest is eight small Solaris programs in
     `np/bin` (`np_filter`, the spooler's filter into the server, `ping_xnews`, `blt`, `fl`,
     `pv`, `cimghelper`, `eehelper`, `ras_handler`), which can't run on SunOS 4. So the plan is
-    real NeWSprint PostScript in the workstation's own xnews (a second xnews with no screen, as
-    `npcomm` ran it), with `np_filter`'s part done by Titan or a small script: read what it sends
-    from its strings and from the PostScript that answers it. The Printer's Palette's handlers
+    real NeWSprint PostScript in the xnews the person is already running, as OpenWindows 3's
+    own previewer, `pageview`, renders PostScript in the running server: NeWSprint's package
+    loaded once into that server, each job run in a process of its own on a canvas off the
+    screen, with `np_filter`'s part done by Titan or a small script (what it sends is read from
+    its strings and from the PostScript that answers it). A second xnews with no screen, as
+    `npcomm` ran it, is for when nobody has OpenWindows up, or for long jobs on a print server
+    of its own (below). The Printer's Palette's handlers
     (`descrip_*.ps`, `banner.ps`, `separator.ps`, `errorprint.ps`, `trailer.ps`, per printer)
     show the other end, a printer's resolution, paper and banner pages.
   - `newsprint` on a print server of its own: a second SPARCstation in the room, by default a
