@@ -593,11 +593,14 @@ folders:
   - **The machine first**, as people called it: "PDP-7", "PDP-10", "Apple ][", "SPARCstation",
     and later "Macintosh" and the rest. It is the title of the machine's saved filter here,
     `machines/<slug>`, which is what the `machine` tag's value reads as.
-  - **Then the system, when the reader cares which**: "PDP-10 ITS Zork", "PDP-10 TOPS-10 MUD",
-    "SPARCstation SunOS 4.1.4 Self 4.0"; on the Apple, for the system disks and the
-    environments ("Apple ][ DOS 3.3", "Apple ][ ProDOS 8", "Apple ][ Pascal", "Apple ][ Don
-    Hopkins's ProDOS Forth"), not for a game that only boots it ("Apple ][ Zork I, II and III").
-    A program on the bare machine has none ("PDP-7 DUEL").
+  - **Then the program, without its system or versions** (Don, 27 December 2026): "PDP-10
+    Zork", "PDP-10 MUD", "SPARCstation Self", "SPARCstation HyperLook". The system and the
+    versions are in the description. The system is in the title only when the entry is the
+    system ("PDP-10 ITS", "SPARCstation Solaris 2.1"; on the Apple its system disks and
+    environments, "Apple ][ DOS 3.3", "Apple ][ ProDOS 8", "Apple ][ Pascal"), and a version
+    only when two entries would otherwise share a title ("SPARCstation Netscape 1.0" and
+    "SPARCstation Netscape Navigator 4.61"), or a window system tells two apart ("SPARCstation
+    NeMACS" and "SPARCstation NeMACS on NeWS 1.1").
   - **Then the thing, by its own historic name and spelling**: DUEL, MACSYMA, "SimCity,
     HyperLook Edition".
   - **How it starts is a glyph, not a word.** The catalog's lists, the page's heading and the

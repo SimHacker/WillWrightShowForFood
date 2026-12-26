@@ -43,7 +43,7 @@ folders:
     description: "Play starts a game; Add Player in its SimCity menu puts another player's windows on another X display. Join is the page a game's invite link opens for the player it invites: its SimCity windows come from the host's game. You can open Join yourself, and it waits for a host to add it."
 entries:
   - id: news-workstation-snapshotted
-    title: SPARCstation SunOS 4.1.4 NeWS Workstation
+    title: SPARCstation NeWS Workstation
     path: systems/news-workstation/desktop
     name: "Desktop"
     order: 4
@@ -54,7 +54,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news-workstation-snapshotted.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/news-workstation-snapshotted.png?5a382ac3
   - id: news-workstation-booted
-    title: SPARCstation SunOS 4.1.4 NeWS Workstation
+    title: SPARCstation NeWS Workstation
     path: systems/news-workstation/booted
     name: "Booted from power on"
     order: 1
@@ -65,7 +65,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree] }
     picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?28495b57 # where it boots to: the login prompt
   - id: news-workstation-login
-    title: SPARCstation SunOS 4.1.4 NeWS Workstation Login
+    title: SPARCstation NeWS Workstation Login
     path: systems/news-workstation/login
     name: "Login prompt"
     order: 2
@@ -75,7 +75,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-login.zip }
     picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?6c079bec
   - id: news-workstation-console
-    title: SPARCstation SunOS 4.1.4 NeWS Workstation Console
+    title: SPARCstation NeWS Workstation Console
     path: systems/news-workstation/console
     name: "Console"
     order: 3
@@ -86,7 +86,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
     picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?d3da6714
   - id: simcitynet-x11
-    title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
+    title: SPARCstation Multi Player SimCity for X11
     path: systems/news-workstation/simcity-x11/play
     name: "Play: start a game here"
     order: 1
@@ -98,7 +98,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join, input: [simcity-x11] }
     picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?b23e0d33
   - id: simcity-x11-two
-    title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
+    title: SPARCstation Multi Player SimCity for X11 on Two Screens
     path: systems/news-workstation/simcity-x11/two-screens
     name: "Play on two screens"
     order: 2
@@ -110,7 +110,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join, input: [simcity-x11] }
     picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?9b6f4119
   - id: simcitynet-x11-guest
-    title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
+    title: SPARCstation Multi Player SimCity for X11, Joining a Game
     path: systems/news-workstation/simcity-x11/join
     name: "Join: opened by a game's invite link"
     order: 3
@@ -122,7 +122,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11-guest.zip, host: systems/news-workstation/simcity-x11/play, input: [simcity-x11] }
     picture: /packs/sparc/snaps/news-workstation/simcitynet-x11-guest.png?c5d95f40
   - id: simcity-hyperlook
-    title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition
+    title: SPARCstation SimCity, HyperLook Edition
     path: systems/news-workstation/simcity-hyperlook
     name: "SimCity, HyperLook Edition"
     also: [games]
@@ -134,7 +134,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip, input: [simcity-hyperlook] }
     picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?61b12694
   - id: simcity-hyperlook-detroit
-    title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition, Detroit 1972
+    title: SPARCstation SimCity, HyperLook Edition, Detroit 1972
     path: systems/news-workstation/simcity-hyperlook/detroit
     name: "Detroit 1972: Crime"
     also: [games]
@@ -145,7 +145,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip, input: [simcity-hyperlook] }
     picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?661bacb0
   - id: sunview-sdi
-    title: SPARCstation SunOS 4.1.4 Mark Weiser's SDI
+    title: SPARCstation Mark Weiser's SDI
     path: systems/news-workstation/sdi
     name: "Mark Weiser's SDI"
     also: [games]
@@ -156,7 +156,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip, input: [sunview] }
     picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?e6ed44f3
   - id: psiber
-    title: SPARCstation SunOS 4.1.4 PSIBER
+    title: SPARCstation PSIBER
     path: systems/news-workstation/psiber
     name: "PSIBER"
     also: [languages]
@@ -167,7 +167,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/psiber.zip, input: [openwindows, tnt, psiber] }
     picture: /packs/sparc/snaps/news-workstation/psiber.png?baaabfe1
   - id: pizzatool
-    title: SPARCstation SunOS 4.1.4 PizzaTool
+    title: SPARCstation PizzaTool
     path: systems/news-workstation/pizzatool
     name: "PizzaTool"
     also: [applications]
@@ -177,7 +177,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/pizzatool.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/pizzatool.png?279d509b
   - id: nemacs
-    title: SPARCstation SunOS 4.1.4 NeMACS
+    title: SPARCstation NeMACS
     path: systems/news-workstation/nemacs
     name: "NeMACS"
     also: [applications]
@@ -188,7 +188,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/nemacs.zip, input: [openwindows, tnt, nemacs] }
     picture: /packs/sparc/snaps/news-workstation/nemacs.png?2dd788cc
   - id: emacs18
-    title: SPARCstation SunOS 4.1.4 GNU Emacs 18
+    title: SPARCstation GNU Emacs 18
     path: systems/news-workstation/emacs18
     name: "GNU Emacs 18"
     also: [applications]
@@ -198,7 +198,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/emacs18.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/emacs18.png?3170c0ca
   - id: news11
-    title: SPARCstation SunOS 4.1.4 NeWS Workstation NeWS 1.1
+    title: SPARCstation NeWS 1.1
     path: systems/news-workstation/news11/desktop
     name: "Desktop"
     order: 1
@@ -208,7 +208,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11.zip, input: [news-1.1] }
     picture: /packs/sparc/snaps/news-workstation/news11.png?f1b91a80
   - id: news11-nemacs
-    title: SPARCstation SunOS 4.1.4 NeMACS NeWS 1.1
+    title: SPARCstation NeMACS on NeWS 1.1
     path: systems/news-workstation/news11/nemacs
     name: "NeMACS"
     order: 2
@@ -219,7 +219,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11-nemacs.zip, input: [news-1.1, nemacs] }
     picture: /packs/sparc/snaps/news-workstation/news11-nemacs.png?e03e5e62
   - id: news11-psiber
-    title: SPARCstation SunOS 4.1.4 PSIBER NeWS 1.1
+    title: SPARCstation PSIBER on NeWS 1.1
     path: systems/news-workstation/news11/psiber
     name: "PSIBER"
     order: 3
@@ -230,7 +230,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11-psiber.zip, input: [news-1.1, psiber] }
     picture: /packs/sparc/snaps/news-workstation/news11-psiber.png?18d9258d
   - id: goodnews
-    title: SPARCstation SunOS 4.1.4 GoodNeWS 1.2 NeWS 1.1
+    title: SPARCstation GoodNeWS on NeWS 1.1
     path: systems/news-workstation/news11/goodnews
     name: "GoodNeWS 1.2"
     order: 4
@@ -241,7 +241,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/goodnews.zip, input: [goodnews] }
     picture: /packs/sparc/snaps/news-workstation/goodnews.png?8b607a1d
   - id: self-4
-    title: SPARCstation SunOS 4.1.4 Self 4.0
+    title: SPARCstation Self
     path: systems/news-workstation/self-4
     name: "Self 4.0"
     also: [languages]
@@ -252,7 +252,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], layout: stacked, snapshot: snaps/news-workstation/self-4.zip, joiner: systems/news-workstation/self-4/join, input: [self-4] }
     picture: /packs/sparc/snaps/news-workstation/self-4.png?939ed998
   - id: self-4-guest
-    title: SPARCstation SunOS 4.1.4 Self 4.0, Joining a World
+    title: SPARCstation Self, Joining a World
     path: systems/news-workstation/self-4/join
     name: "Join: opened by a world's invite link"
     also: [languages]
@@ -276,7 +276,7 @@ entries:
   # published disks (build.sh finish): FrameMaker, Virtuoso, the Netscapes and Mosaic are on the
   # work disk only. Until then, not listed.
   - id: framemaker
-    title: SPARCstation SunOS 4.1.4 FrameMaker 2.1.1
+    title: SPARCstation FrameMaker
     path: systems/news-workstation/framemaker
     name: "FrameMaker 2.1.1"
     also: [applications]
@@ -287,7 +287,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/framemaker.zip, input: [framemaker] }
     picture: /packs/sparc/snaps/news-workstation/framemaker.png?425ac929
   - id: virtuoso
-    title: SPARCstation SunOS 4.1.4 Virtuoso 1.0
+    title: SPARCstation Virtuoso
     path: systems/news-workstation/virtuoso
     name: "Virtuoso 1.0"
     also: [applications]
@@ -298,7 +298,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/virtuoso.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/virtuoso.png?14b46fd5
   - id: garnet
-    title: SPARCstation SunOS 4.1.4 Brad Myers' Garnet 3.0
+    title: SPARCstation Brad Myers' Garnet
     path: systems/news-workstation/garnet
     name: "Brad Myers' Garnet 3.0"
     also: [applications]
@@ -307,7 +307,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/garnet.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/garnet.png?5814edde
   - id: netscape-1
-    title: SPARCstation SunOS 4.1.4 Netscape 1.0
+    title: SPARCstation Netscape 1.0
     path: systems/news-workstation/netscape-1
     name: "Netscape 1.0"
     also: [applications]
@@ -318,7 +318,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-1.zip, input: [openwindows] }
     picture: /packs/sparc/snaps/news-workstation/netscape-1.png?08e5f00a
   - id: netscape-4-61
-    title: SPARCstation SunOS 4.1.4 Netscape Navigator 4.61
+    title: SPARCstation Netscape Navigator 4.61
     path: systems/news-workstation/netscape-4-61
     name: "Netscape Navigator 4.61"
     also: [applications]
@@ -329,7 +329,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-4-61.zip, input: [openwindows] }
     picture: /packs/sparc/snaps/news-workstation/netscape-4-61.png?db7d1edf
   - id: mosaic
-    title: SPARCstation SunOS 4.1.4 NCSA Mosaic 2.7b4
+    title: SPARCstation NCSA Mosaic
     path: systems/news-workstation/mosaic
     name: "NCSA Mosaic 2.7b4"
     also: [applications]
@@ -340,7 +340,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/mosaic.zip, input: [openwindows] }
     picture: /packs/sparc/snaps/news-workstation/mosaic.png?1f3f364f
   - id: hyperlook
-    title: SPARCstation SunOS 4.1.4 HyperLook 1.5
+    title: SPARCstation HyperLook
     path: systems/news-workstation/hyperlook
     name: "HyperLook 1.5"
     also: [applications]
@@ -351,7 +351,7 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook.zip, input: [hyperlook] }
     picture: /packs/sparc/snaps/news-workstation/hyperlook.png?496ce68c
   - id: cam
-    title: SPARCstation SunOS 4.1.4 Cellular Automata Machine
+    title: SPARCstation Cellular Automata Machine
     path: systems/news-workstation/cam
     name: "Cellular Automata Machine"
     also: [applications]

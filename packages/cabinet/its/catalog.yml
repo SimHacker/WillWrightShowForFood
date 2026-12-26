@@ -23,7 +23,7 @@ entries:
     runs: { program: ddt, snapshot: snaps/its.zip }
     shot: { from: paper, steps: [{ start: true }, { type: ":peek\r" }, { wait: "Null time" }, { run: 1 }] }
   - id: macsyma
-    title: PDP-10 ITS MACSYMA
+    title: PDP-10 MACSYMA
     path: languages/macsyma
     description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads it in an instant, logged in as GUEST at its (C1) prompt; another login boots ITS and types :macsym."
     picture: /pictures/shots/macsyma.svg?9bdc9f9c
@@ -31,7 +31,7 @@ entries:
     runs: { program: macsyma, snapshot: snaps/macsyma.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "diff(x^3,x);\r" }, { wait: "(C2)" }, { type: "expand((x+1)^5);\r" }, { wait: "(C3)" }, { type: "integrate(1/(1+x^2),x);\r" }, { wait: "(C4)" }] }
   - id: zork
-    title: PDP-10 ITS Zork
+    title: PDP-10 Zork
     path: games/zork
     description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads ITS in an instant, logged in as GUEST, and the page types :zork, so Zork's opening prints and is read aloud; another login boots ITS and types :zork."
     picture: /pictures/shots/zork.svg?c69ba4eb
@@ -39,7 +39,7 @@ entries:
     runs: { program: zork, snapshot: snaps/zork.zip, snapshotAt: ddt }
     shot: { from: paper, steps: [{ type: ":zork\r" }, { wait: "West of House" }, { run: 2 }, { start: true }, { type: "look\r" }, { wait: "mailbox" }, { type: "open mailbox\r" }, { wait: "leaflet" }, { type: "read leaflet\r" }, { wait: "contained within" }] }
   - id: adventure
-    title: PDP-10 ITS Adventure
+    title: PDP-10 Adventure
     path: games/adventure
     description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads it in an instant, logged in as GUEST and standing at the end of a road; another login boots ITS and types :adventure."
     picture: /pictures/shots/adventure.svg?974f50a1
@@ -47,7 +47,7 @@ entries:
     runs: { program: adventure, snapshot: snaps/adventure.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "IN\r" }, { wait: "BUILDING" }, { type: "TAKE LAMP\r" }, { wait: "OK" }] }
   - id: haunt
-    title: PDP-10 ITS Haunt
+    title: PDP-10 Haunt
     path: games/haunt
     description: "Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, written as rules in OPS4, a production system in MacLisp, on ITS on a KA10 PDP-10: find the treasures of CHEZ MOOSE, a haunted mansion, and get off the estate alive. A snapshot loads it in an instant, logged in as GUEST and standing at the bus stop where it starts; another login boots ITS and types :haunt."
     picture: /pictures/shots/haunt.svg?ceb965d7
@@ -55,7 +55,7 @@ entries:
     runs: { program: haunt, snapshot: snaps/haunt.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "wait\r" }, { wait: "stopped in front" }, { type: "enter bus\r" }, { wait: "END OF THE LINE" }, { type: "get off\r" }, { wait: "CHEZ MOOSE" }] }
   - id: mud
-    title: PDP-10 TOPS-10 MUD
+    title: PDP-10 MUD
     path: games/mud
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     picture: /pictures/shots/mud.svg?40008d23
@@ -95,7 +95,7 @@ entries:
         - type: "run hello\r"
         - run: 10
   - id: maclisp
-    title: PDP-10 ITS MacLisp
+    title: PDP-10 MacLisp
     path: languages/maclisp
     description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and counting in decimal; another login boots ITS and types :lisp."
     picture: /pictures/shots/maclisp.svg?f52a43e5
@@ -103,7 +103,7 @@ entries:
     runs: { program: lisp, snapshot: snaps/maclisp.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "(defun fact (n) (cond ((zerop n) 1) (t (times n (fact (sub1 n))))))\r" }, { wait: "FACT" }, { type: "(fact 30)\r" }, { wait: "2652528598" }] }
   - id: logo
-    title: PDP-10 ITS Logo
+    title: PDP-10 Logo
     path: languages/logo
     description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS and types :clogo."
     picture: /pictures/shots/logo.svg?612d78f1
