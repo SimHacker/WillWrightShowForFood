@@ -364,7 +364,8 @@ they are reached.
   - `pdf`: Ghostscript's `ps2pdf`, a PDF with the text and lines as they were; in Node the
     host's `gs`, in the browser Ghostscript compiled to WASM, loaded at the first print;
   - `newsprint`, as Sun's NeWSprint did for printers with no PostScript of their own (the
-    SPARCprinter): the guest's own NeWS renders each page on a canvas, and the raster comes back
+    SPARCprinter): Titan connects to a Sun's NeWS server (port 2000) as a client, sends the
+    job, and that NeWS renders each page on a canvas off the screen; the raster comes back
     (`writecanvas`) to be the PDF's page image. Period correct, and needs nothing but the guest.
     NeWSprint itself is not on the workstation's disks, and no copy is online; the Computer
     History Museum holds a boxed one
@@ -392,17 +393,33 @@ they are reached.
   microm8's Apple II printer is the model: it reads a program's Epson ESC/P codes and draws the
   text and dots into a PDF (`core/hardware/common/escp_pdf.go`, with gopdf). Ported, the Apple's
   pages come out of the same printer.
-- **Every machine's printer, one service [proposed] (Don, 26 December 2026).** Titan's printing
-  takes jobs from any machine, not only by lpd:
-  - **the Apple II's printer card**: microM8's emulated card hands its Epson output to Titan's
-    service instead of writing its own PDF, so the Apple's pages are listed and downloaded with
-    the Sun's;
-  - **the PDP-7's and the PDP-10s' line printers and consoles**: a listing as it came off the
-    printer, either as **a continuous roll** (one long page, the way fanfold looked unfolded) or
-    as **pages**, through a paging wrapper that breaks it at form feeds and every 66 lines and
-    puts each page on a background: green bar, blue bar, plain white, or the faint pattern of
-    the paper of the time, with a header (the machine, the job, the date), a footer and the page
-    number, all chosen per queue.
+- **Every machine's printer, one service [proposed] (Don, 26 December 2026).** The print
+  server is Tiny Titan, on its own address in the room, not a spooler on any guest. The Sun runs
+  no NeWSprint and no printer of its own: its printcap names Titan as the remote host, so `lpr`
+  hands each job to the local lpd, which passes it straight on to Titan's port 515, and `lpq`
+  and `lprm` ask Titan's queue. Titan takes jobs from every other machine by whatever channel
+  that machine had, and all of them are listed, rendered and kept the same way:
+  - **lpd on 515**, for the Suns and any other Unix in the room;
+  - **the PDP-7's and the PDP-10s' paper consoles and line printers**: a listing as it came
+    off the Teletype or the printer, either as **a continuous roll** (one long page, the way
+    fanfold looked unfolded) or as **pages**, through a paging wrapper that breaks it at form
+    feeds and every 66 lines and puts each page on a background: green bar, blue bar, plain
+    white, or the faint pattern of the paper of the time, with a header (the machine, the job,
+    the date), a footer and the page number, all chosen per queue;
+  - **ITS's XGP and Dover**: XGP files from the spooler that `xgp11` prints from, and Press
+    files meant for the Dover, both turned into page images
+    ([PDP10-NEIGHBOURS.md](PDP10-NEIGHBOURS.md); the ITS project's
+    [doc/printing.md](https://github.com/PDP-10/its/blob/master/doc/printing.md) does XGP and
+    scan files to PBM or PDF);
+  - **the Apple II**: the printer card's Epson output (microM8's emulated card hands it to Titan
+    instead of writing its own PDF), and prints of the screen itself: hires and lores graphics as
+    images, and the text screen as text, 40 or 80 columns, as [APPLE2.md](APPLE2.md) plans for
+    copying;
+  - **Micropolis**: the city map, the graphs, the evaluation and the newspaper, printed from the
+    browser's Micropolis to the same queue, so a city printed from 2026 sits in the list beside
+    one printed from SimCity on the Sun in 1992;
+  - **any emulator added later**: a channel is a small adapter that hands Titan a job (a name,
+    the machine, the user, a kind: text, PostScript, Epson, XGP, Press or image) and the bytes.
   - **HyperLook and SimCity**: Print Card in any stack pipes the card's drawing as PostScript
     to the printer command, and SimCity's Print City dialog prints the small map on one page or
     the large map on twelve, each page a raster written with `writecanvas` and turned into
