@@ -1,0 +1,10 @@
+This directory contains the source to some general purpose
+utillity routines:
+
+util.h		-- standard include file
+qlalloc.h
+qlalloc.c	-- quick list allocation (replacement for malloc)
+name.h
+name.c		-- hashed names and name dictionaries
+error.h
+error.c		-- error reporting code

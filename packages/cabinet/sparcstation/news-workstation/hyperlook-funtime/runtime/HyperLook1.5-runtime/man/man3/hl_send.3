@@ -1,0 +1,130 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_send.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_send 3 "May 1992"
+.SH NAME
+hl_send, hl_send0
+\- send messages to HyperLook objects.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.LP
+.nf
+.ft B
+int hl_send(target,message,args)
+char *target, *message;
+hl_any *args;
+.ft
+.fi
+.LP
+.nf
+.ft B
+int hl_send0(target,message,arg0,....,NULL)
+char *target, *message;
+hl_any *arg0, ...;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+The 
+.BR hl_send ()
+and
+.BR hl_send0 ()
+routines send a message to a HyperLook object.
+The 
+.I message 
+argument is the name of the message.
+The
+.I target
+argument is the name of the object to which the message should be sent.
+For example:
+.LP
+.nf
+.ft B
+	"x"		- a stack called "x"
+	"x:y"	- an object "y" on stack "x"
+.ft
+.fi
+.LP
+The arguments to 
+.BR hl_send ()
+are specified in 
+.I args
+as an
+.B hl_any
+array. The array can be allocated using
+.BR hl_new_array (3). 
+The argument array must be deallocated, after sending the message, using
+.BR hl_free (3).
+.LP
+The arguments to
+.BR hl_send0 ()
+are specified in the argument list which must be NULL terminated.
+The arguments are deallocated by 
+.BR hl_send0 ()
+using
+.BR hl_free().
+.LP
+Usually you should use
+.BR hl_send0 ()
+to send messages to objects.
+It uses a more compact notation and it requires no explicit
+freeing of data structures. If you want to send the same message
+frequently, or if you want to avoid repeated memory allocations,
+the you should use
+.BR hl_send ().
+.SH RETURN VALUES
+.LP
+Both
+.BR hl_send ()
+and
+.BR hl_send0 ()
+return 1 if the message is sent successfully. They return 0 if
+HyperLook was not started or if the target is invalid.
+.SH EXAMPLES
+Set the value of a text object called "name" on stack "entry":
+.LP
+.nf
+.ft B
+	hl_any *a = hl_new_array(
+			hl_new_string("Some text"),
+			NULL);
+	hl_send("entry:name","SetValue",a);
+	hl_free(a);
+.ft
+.fi
+.LP
+The same message can be sent using
+.BR hl_send0
+as follows (note that the argument string is deallocated automatically):
+.LP
+.nf
+.ft B
+	hl_send0("entry:name","SetValue",
+		hl_new_string("Some text"),
+		NULL);
+.ft
+.fi
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_any (3),
+.RI "the " "HyperLook Manual" .

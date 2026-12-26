@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityTitle.script: a window title
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTitle.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTitle.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /OnStackSize { Showing? { [ 15 ] /MakeSound /SimCity Send } if /OnStackSize SuperDo } def
 /OnMouse { NIL /ToFront MyStack Send } def

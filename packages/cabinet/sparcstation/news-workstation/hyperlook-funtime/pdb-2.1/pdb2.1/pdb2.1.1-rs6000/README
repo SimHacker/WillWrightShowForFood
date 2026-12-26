@@ -1,0 +1,82 @@
+**** COPYRIGHTS 
+PdB is the copyright of the Turing Institute Limited.
+Please read the COPYING file for more information.
+
+Author: Arthur van Hoff (arthur@turing.com)
+Many thanks to: Tim Niblett, Cathy Waite and Rafael Bracho.
+
+NOTE: For comments, bug reports and queries
+      email pdb@turing.com
+
+**** INTRO
+This is the demo directory for PdB. It contains the binaries
+of PdB.
+
+All tests and examples must compile 
+and run without warnings and/or errors.
+
+4) cd test ; make
+5) cd examples/pdb ; make
+
+Documentation can be found in the 'man' directory.
+The "PdB Language Reference Manual" can be found in man/pdb.ps.
+
+	cd man; lpr -Plw pdb.ps (print the manual)
+
+**** NeWS support
+Only the sun4 release of PdB contains the include files, examples
+and documentation for NeWS. All other versions can be used in
+combination with GhostScript.
+
+**** INSTALLATION
+Once PdB requires 3 directories to run:
+	./bin/arch	-- binaries for your machine
+	./include/pdb	-- include files
+	./lib		-- resources
+
+These directories should be part of the release directory. You may
+need to change some of the directory names in ./Makefile.param if
+you are compiling any of the examples and/or tests.
+
+You can compiler a program by typing (on a sun4):
+
+	$PDBHOME/bin/sun4/pdb <myprog.pdb>
+
+This will produce <myprog.psh>. Instead of using the PDBHOME
+variable you can also type in the full path name (or put
+the bin/arch directory in your path).
+
+You may have to change the file Makefile.pdb if you want to
+compile the test programs and/or the examples.
+
+**** ACHITECTURES
+PdB has been compiled for the SPARC and RS/6000 machines. It has
+only been tested on the SPARC. 
+
+**** SUPPORT
+The PdB header files currently support PostScript level 1, 
+NeWS to version 3.1 and TNT to version 3.1.
+
+**** FILES
+man			-- nroff and PostScript manuals
+
+examples/pdb		-- Generic PdB examples
+examples/NeWS		-- NeWS specific examples
+
+examples/NeWS/class	-- NeWS classes example (NeWS only)
+examples/NeWS/colors	-- TNT example (NeWS only)
+examples/NeWS/demo	-- TNT example (NeWS only)
+examples/NeWS/cps      	-- CPS example (NeWS only)
+examples/NeWS/lunar	-- NeWS example (NeWS only)
+examples/NeWS/perf	-- CPS example (NeWS only)
+examples/NeWS/wire_demo	-- Wire example (NeWS only)
+
+include/pdb		-- standard include directory
+include/pdb/tnt		-- TNT header files (NeWS only)
+
+test			-- compiler test programs
+test/fail		-- compiler failure tests programs
+
+bin/arch		-- binaries
+lib			-- resource strings
+

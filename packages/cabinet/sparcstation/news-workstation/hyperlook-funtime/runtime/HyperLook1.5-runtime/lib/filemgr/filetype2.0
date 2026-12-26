@@ -1,0 +1,6 @@
+hyperlook,,,ICONHOME/hyperlook.icon,254 254 254,lpr,0,HyperLook Application,
+hyperdraw,,,ICONHOME/hyperdraw.icon,254 254 254,lpr,0,HyperDraw Application,
+*.stack,,HLHOME/bin/showstack $FILE,ICONHOME/stack.icon,254 254 254,lpr,0,HyperLook Stack,
+*.draw,,HLHOME/bin/hyperdraw $FILE,ICONHOME/draw.icon,254 254 254,HLHOME/bin/drawps $FILE | lpr,0,HyperLook Drawing,
+*.class,,,ICONHOME/class.icon,254 254 254,lpr,0,HyperLook Class,
+*.script,,,ICONHOME/script.icon,254 254 254,lpr,0,HyperLook Script,

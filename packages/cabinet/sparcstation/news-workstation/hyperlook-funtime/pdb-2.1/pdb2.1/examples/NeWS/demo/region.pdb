@@ -1,0 +1,65 @@
+/****************************************************************************
+ * File:   region.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt  ClassRegion demo
+ */
+
+#include <tnt.h>
+
+class DemoRegion : ClassRegion{
+	boolean	Toggle = false;
+
+	void	TrackStart(eventtype *)
+	{
+		self->promote(/Toggle,not(Toggle));
+		self->Paint();
+	}
+
+	void	TrackCancel(eventtype *)
+	{
+		self->promote(/Toggle, false);
+		self->Paint();
+	}
+
+	void	Paint()
+	{
+		Paint3DBox(0,0,Width,Height,Toggle);
+	}
+};
+
+
+ClassBaseWindow *win;
+void	main()
+{
+	ClassMenu	*mn;
+	DemoRegion	*region1, *region2;
+	ClassPanel  *panel = new ClassPanel(/Absolute, framebuffer);
+
+	region1 = new DemoRegion(framebuffer);
+	region1->reshape(0,0,100,100);
+	region1->setcolors(hsbcolor(0,0,0),hsbcolor(0.2,0.6,0.9));
+
+	mn = new ClassMenu(/Grid, framebuffer);
+	mn->setitemlist(["Hello"]);
+	mn->setlabel("Region Menu");
+	region1->setmenu(mn);
+	panel->addclient(/region1,region1,[10,10]);
+
+	region2 = new DemoRegion(framebuffer);
+	region2->reshape(0,0,40,40);
+	region2->setcolors(hsbcolor(0,0,0),hsbcolor(0.4,0.6,0.9));
+	panel->addclient(/region2, region2, [120, 35]);
+	
+	panel->promote(/preferredsize,cvx([180,120]));
+
+	win = new ClassBaseWindow(panel, framebuffer);
+	win->setlabel("Demo of 2 Regions");
+	win->setattribute(/Footer?,false);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

@@ -1,0 +1,64 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_ps.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_ps 3 "May 1992"
+.SH NAME
+hl_ps \- execute raw PostScript in HyperLook.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.ft 
+.fi 
+.LP
+.nf
+.ft B
+int hl_ps(code)
+char *code;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+.BR hl_ps () 
+sends a string containing PostScript commands to
+HyperLook to be executed in the server. You need to
+call 
+.BR hl_flush (3)
+to flush the output stream after calling
+.BR hl_ps ().
+.SH EXAMPLES
+The following PostScript example shows the system stack using
+PostScript only (you can also use
+.BR hl_show (3)).
+.LP
+.nf
+.ft B
+	hl_ps("/system FindStack ShowStack");
+.ft
+.fi
+.SH RETURN VALUES
+.LP
+.BR hl_ps ()
+returns 1 on success, 0 if the connection to HyperLook is lost.
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_flush (3),
+.RI "the " "HyperLook Manual" .

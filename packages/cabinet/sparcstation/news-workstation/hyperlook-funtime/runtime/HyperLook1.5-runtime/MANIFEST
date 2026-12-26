@@ -1,0 +1,251 @@
+total 32
+drwxr-sr-x  4 dug           512 Jul 10 17:08 .
+drwxrwsr-x 11 dug           512 Jul 10 10:15 ..
+-rw-r--r--  1 dug          1490 Jul  8 11:24 COPYING
+-rw-r--r--  1 dug          8646 Jul 10 17:08 INSTALL
+-rw-rw-r--  1 dug         11930 Jul 10 17:08 MANIFEST
+-rw-r--r--  1 dug           856 Jun 17 12:10 README
+drwxr-xr-x  2 dug           512 Jul 10 10:16 bin
+drwxr-xr-x  2 dug           512 Jun 29 16:41 draw
+drwxr-sr-x  2 dug           512 Jun 17 11:51 lib
+drwxr-sr-x  4 dug           512 May 15 16:50 man
+drwxr-xr-x  3 dug           512 May  8 13:46 src
+drwxr-sr-x  2 dug           512 Jun 17 12:42 stacks
+
+bin:
+total 336
+drwxr-xr-x  2 dug           512 Jul 10 10:16 .
+drwxrwsr-x 11 dug           512 Jul 10 10:15 ..
+-rwxr-xr-x  1 dug        270336 Jun 18 11:59 drawps
+-rwxr-xr-x  1 dug          2725 Jul 10 10:16 exithyperlook
+-rwxr-xr-x  1 dug          1584 Jul 10 10:16 hidestack
+-rwxr-xr-x  1 dug          1827 Jul 10 10:16 hlpath
+-rwxr-xr-x  1 dug          2076 Jul 10 10:15 hlpsh
+-rwxr-xr-x  1 dug          1648 Jul 10 10:15 hlsend
+-rwxr-xr-x  1 dug          1897 Jul 10 10:15 hyperdraw
+-rwxr-xr-x  1 dug          7588 Jul 10 10:16 hyperlook
+-rwxr-xr-x  1 dug          5624 Jul 10 10:16 install_hyperlook
+-rwxr-xr-x  1 dug         32768 May  8 14:26 ras2ps
+-rwxr-xr-x  1 dug          1799 Jul 10 10:16 showstack
+
+draw:
+total 49
+drwxr-xr-x  2 dug           512 Jun 29 16:41 .
+drwxrwsr-x 11 dug           512 Jul 10 10:15 ..
+-rw-r--r--  1 dug          1687 Apr 15 16:08 apple.draw
+-rw-r--r--  1 dug         13095 Apr 15 16:08 arrows.draw
+-rw-r--r--  1 dug         12715 May 21 14:42 chessboard.draw
+-rw-r--r--  1 dug           275 Apr 15 16:08 example.draw
+-rw-r--r--  1 dug          1408 Jun  7 14:18 gulden.draw
+-rw-r--r--  1 dug          4278 Apr 15 16:08 news2.draw
+-rw-r--r--  1 dug          1631 Jul  8 11:56 pine.draw
+-rw-r--r--  1 dug          5952 Apr 15 16:08 puma1.draw
+-rw-r--r--  1 dug          1244 Jul  8 11:59 sun.draw
+-rw-r--r--  1 dug           939 Jul  8 12:01 turing.draw
+
+lib:
+total 6
+drwxr-sr-x  2 dug           512 Jun 17 11:51 .
+drwxr-sr-x  4 dug           512 Jul 10 17:08 ..
+drwxr-xr-x  2 dug           512 May 15 16:50 filemgr
+drwxr-xr-x  2 dug           512 May 15 16:50 fonts
+-rwxr-xr-x  1 dug            64 May 15 16:50 hyperlook-init
+drwxr-xr-x  2 dug           512 May 15 16:50 ps
+
+lib/filemgr:
+total 18
+drwxr-xr-x  2 dug           512 May 15 16:50 .
+drwxr-xr-x  5 dug           512 Jul 10 17:08 ..
+-rw-r--r--  1 dug           622 May 15 16:50 class.icon
+-rw-r--r--  1 dug           622 May 15 16:50 class_mask.icon
+-rw-r--r--  1 dug           622 May 15 16:50 draw.icon
+-rw-r--r--  1 dug           622 May 15 16:50 draw_mask.icon
+-rw-r--r--  1 dug           495 May 15 16:50 filetype2.0
+-rw-r--r--  1 dug          2051 May 15 16:50 filetype3.0
+-rw-r--r--  1 dug           622 May 15 16:50 hyperdraw.icon
+-rw-r--r--  1 dug           590 May 15 16:50 hyperdraw_mask.icon
+-rw-r--r--  1 dug           622 May 15 16:50 hyperlook.icon
+-rw-r--r--  1 dug           622 May 15 16:50 hyperlook_mask.icon
+-rw-r--r--  1 dug           541 May 15 16:50 script.icon
+-rw-r--r--  1 dug           541 May 15 16:50 script_mask.icon
+-rw-r--r--  1 dug           622 May 15 16:50 stack.icon
+-rw-r--r--  1 dug           622 May 15 16:50 stack_mask.icon
+
+lib/fonts:
+total 4
+drwxr-xr-x  2 dug           512 May 15 16:50 .
+drwxr-xr-x  5 dug           512 Jul 10 17:08 ..
+-rw-r--r--  1 dug           565 May 15 16:50 HyperLookCursor.ff
+-rw-r--r--  1 dug           756 May 15 16:50 HyperLookCursor12.fb
+
+lib/ps:
+total 12
+drwxr-xr-x  2 dug           512 May 15 16:50 .
+drwxr-xr-x  5 dug           512 Jul 10 17:08 ..
+-rw-r--r--  1 dug          4207 Jun 18 14:15 drawlib.ps
+-rw-r--r--  1 dug          4573 May 15 16:50 lib.ps
+
+man:
+total 4
+drwxr-sr-x  4 dug           512 May 15 16:50 .
+drwxrwsr-x 11 dug           512 Jul 10 10:15 ..
+drwxr-sr-x  2 dug           512 Jul 10 10:24 man1
+drwxr-sr-x  2 dug          1024 Jul 10 10:26 man3
+
+man/man1:
+total 24
+drwxr-sr-x  2 dug           512 Jul 10 10:24 .
+drwxr-sr-x  4 dug           512 May 15 16:50 ..
+-rw-r--r--  1 dug          2318 Jul 10 10:24 drawps.1
+-rw-r--r--  1 dug          1538 Jul 10 10:24 exithyperlook.1
+-rw-r--r--  1 dug           999 Jul 10 10:24 hidestack.1
+-rw-r--r--  1 dug          2237 Jul 10 10:24 hlpath.1
+-rw-r--r--  1 dug          1930 Jul 10 10:23 hlpsh.1
+-rw-r--r--  1 dug          1715 Jul 10 10:24 hlsend.1
+-rw-r--r--  1 dug          1557 Jul 10 10:23 hyperdraw.1
+-rw-r--r--  1 dug          3435 Jul 10 10:23 hyperlook.1
+-rw-r--r--  1 dug          1007 Jul 10 10:24 install_hyperlook.1
+-rw-r--r--  1 dug          1954 Jul 10 10:24 showstack.1
+
+man/man3:
+total 64
+drwxr-sr-x  2 dug          1024 Jul 10 10:26 .
+drwxr-sr-x  4 dug           512 May 15 16:50 ..
+-rw-r--r--  1 dug          2042 Jul 10 10:25 hl_alloc.3
+-rw-r--r--  1 dug          4163 Jul 10 10:25 hl_any.3
+-rw-r--r--  1 dug           998 Jul 10 10:26 hl_connect.3
+-rw-r--r--  1 dug          1000 Jul 10 10:25 hl_constant.3
+-rw-r--r--  1 dug           999 Jul 10 10:25 hl_destroy.3
+-rw-r--r--  1 dug          1736 Jul 10 10:26 hl_exists.3
+-rw-r--r--  1 dug          1543 Jul 10 10:24 hl_flush.3
+-rw-r--r--  1 dug          1003 Jul 10 10:24 hl_flush_input.3
+-rw-r--r--  1 dug           996 Jul 10 10:25 hl_free.3
+-rw-r--r--  1 dug          2870 Jul 10 10:26 hl_get.3
+-rw-r--r--  1 dug           995 Jul 10 10:26 hl_hide.3
+-rw-r--r--  1 dug          5093 Jul 10 10:24 hl_listen.3
+-rw-r--r--  1 dug           999 Jul 10 10:25 hl_new_array.3
+-rw-r--r--  1 dug          1004 Jul 10 10:25 hl_new_array_body.3
+-rw-r--r--  1 dug          1001 Jul 10 10:25 hl_new_boolean.3
+-rw-r--r--  1 dug           998 Jul 10 10:25 hl_new_name.3
+-rw-r--r--  1 dug           998 Jul 10 10:25 hl_new_null.3
+-rw-r--r--  1 dug          1000 Jul 10 10:25 hl_new_number.3
+-rw-r--r--  1 dug          1000 Jul 10 10:25 hl_new_string.3
+-rw-r--r--  1 dug          1005 Jul 10 10:26 hl_new_string_body.3
+-rw-r--r--  1 dug          1945 Jul 10 10:26 hl_path.3
+-rw-r--r--  1 dug          1466 Jul 10 10:24 hl_print.3
+-rw-r--r--  1 dug          1746 Jul 10 10:26 hl_ps.3
+-rw-r--r--  1 dug           993 Jul 10 10:26 hl_put.3
+-rw-r--r--  1 dug          1001 Jul 10 10:24 hl_register.3
+-rw-r--r--  1 dug          1005 Jul 10 10:24 hl_register_any.3
+-rw-r--r--  1 dug          1009 Jul 10 10:26 hl_register_ioerror.3
+-rw-r--r--  1 dug          1006 Jul 10 10:24 hl_register_quit.3
+-rw-r--r--  1 dug          1009 Jul 10 10:24 hl_register_timeout.3
+-rw-r--r--  1 dug          3066 Jul 10 10:25 hl_send.3
+-rw-r--r--  1 dug           996 Jul 10 10:25 hl_send0.3
+-rw-r--r--  1 dug          2660 Jul 10 10:25 hl_show.3
+-rw-r--r--  1 dug          2781 Jul 10 10:24 hl_start.3
+-rw-r--r--  1 dug           996 Jul 10 10:24 hl_stop.3
+-rw-r--r--  1 dug           995 Jul 10 10:25 hl_use.3
+-rw-r--r--  1 dug           999 Jul 10 10:25 hl_verbose.3
+-rw-r--r--  1 dug           993 Jul 10 10:26 libhl.3
+-rw-r--r--  1 dug          2146 Jul 10 10:26 libhl.a.3
+
+src:
+total 3
+drwxr-xr-x  3 dug           512 May  8 13:46 .
+drwxrwsr-x 11 dug           512 Jul 10 10:15 ..
+drwxr-xr-x  2 dug          1024 Jul 10 17:08 HyperLook
+
+src/HyperLook:
+total 300
+drwxr-xr-x  2 dug          1024 Jul 10 17:08 .
+drwxr-xr-x  3 dug           512 May  8 13:46 ..
+-rw-rw-r--  1 dug          4130 Jul 10 10:36 BackGround.class
+-rw-rw-r--  1 dug          5643 Jul 10 10:36 Button.class
+-rw-rw-r--  1 dug          2319 Jul 10 10:36 Card.class
+-rw-rw-r--  1 dug         10690 Jul 10 10:36 CardObject.class
+-rw-rw-r--  1 dug          1951 Jul 10 10:36 ColorSelect.class
+-rw-rw-r--  1 dug         49021 Jul 10 10:36 DrawTool.class
+-rw-rw-r--  1 dug         15200 Jul 10 10:36 Field.class
+-rw-rw-r--  1 dug          3428 Jul 10 10:36 GraphObject.class
+-rw-rw-r--  1 dug          8800 Jul 10 10:36 List.class
+-rw-rw-r--  1 dug          4560 Jul 10 10:36 PullDown.class
+-rw-rw-r--  1 dug          3850 Jul 10 10:36 RootObject.class
+-rw-rw-r--  1 dug          5210 Jul 10 10:36 Slider.class
+-rw-rw-r--  1 dug          9364 Jul 10 10:36 Stack.class
+-rw-rw-r--  1 dug          1543 Jul 10 10:36 StackEditor.class
+-rw-rw-r--  1 dug         16077 Jul 10 10:36 StackFrame.class
+-rw-rw-r--  1 dug         23322 Jul 10 10:36 Text.class
+-rw-rw-r--  1 dug          5610 Jul 10 10:36 capture.ps
+-rw-rw-r--  1 dug          5073 Jul 10 10:36 class.ps
+-rw-rw-r--  1 dug          4136 Jul 10 10:36 client.ps
+-rw-rw-r--  1 dug          3143 Jul 10 10:36 color.ps
+-rw-rw-r--  1 dug          2608 Jul 10 10:36 colormenu.ps
+-rw-rw-r--  1 dug          5747 Jul 10 10:36 drawdef.ps
+-rw-rw-r--  1 dug          4405 Jul 10 10:36 eps.ps
+-rw-rw-r--  1 dug          2222 Jul 10 10:36 fixes.ps
+-rw-rw-r--  1 dug          3714 Jul 10 17:08 globals.ps
+-rw-rw-r--  1 dug          4005 Jul 10 10:36 hscroll.ps
+-rw-rw-r--  1 dug          4854 Jul 10 10:36 hyperlook.ps
+-rw-rw-r--  1 dug          1680 Jul 10 10:36 init.ps
+-rw-rw-r--  1 dug          2140 Jul 10 10:36 load15.ps
+-rw-rw-r--  1 dug          2693 Jul 10 10:36 loaddraw.ps
+-rw-rw-r--  1 dug          2389 Jul 10 10:36 menu.ps
+-rw-rw-r--  1 dug          2368 Jul 10 10:36 save15.ps
+-rw-rw-r--  1 dug          3385 Jul 10 10:36 savedraw.ps
+-rw-rw-r--  1 dug         10942 Jul 10 10:36 stackio.ps
+-rw-rw-r--  1 dug          6520 Jul 10 10:36 tntcanvas.ps
+-rw-rw-r--  1 dug         10269 Jul 10 10:36 tntmenu.ps
+-rw-rw-r--  1 dug          6713 Jul 10 10:36 track.ps
+-rw-rw-r--  1 dug         21072 Jul 10 10:36 util.ps
+-rw-rw-r--  1 dug          3985 Jul 10 10:36 vscroll.ps
+
+stacks:
+total 4
+drwxr-sr-x  2 dug           512 Jun 17 12:42 .
+drwxr-sr-x  4 dug           512 Jul 10 17:08 ..
+drwxr-xr-x  2 dug           512 Jul  8 11:47 misc
+drwxr-xr-x  2 dug          1024 Jul 10 10:38 system
+
+stacks/misc:
+total 420
+drwxr-xr-x  2 dug           512 Jul  8 11:47 .
+drwxr-xr-x  5 dug           512 May 24 12:27 ..
+-rw-r--r--  1 dug         29721 Jun 17 16:27 ButtonIdeas.stack
+-rw-r--r--  1 dug         10652 Jun 22 10:45 Clocks.stack
+-rw-r--r--  1 dug        136885 Jul  8 11:30 HyperLookInfo.stack
+-rw-r--r--  1 dug          9017 Jul  7 17:00 Notepad.stack
+-rw-r--r--  1 dug          9363 Jun 18 14:24 PrinterQueue.stack
+-rw-r--r--  1 dug        110781 Jul  8 11:45 TuringInfo.stack
+-rw-r--r--  1 dug         25044 May 22 17:25 UserRequest.stack
+-rw-r--r--  1 dug         70112 Jun 22 14:35 gaz.imgs
+
+stacks/system:
+total 175
+drwxr-xr-x  2 dug          1024 Jul 10 10:38 .
+drwxr-xr-x  5 dug           512 May 24 12:27 ..
+-rw-rw-r--  1 dug         10693 Jul 10 10:37 Clipboard.stack
+-rw-rw-r--  1 dug          5159 Jul 10 10:37 ColorPallet.stack
+-rw-rw-r--  1 dug          2456 Jul 10 10:37 Confirm.stack
+-rw-rw-r--  1 dug          3515 Jul 10 10:38 DocBrowser.script
+-rw-rw-r--  1 dug         12892 Jul 10 10:38 DocBrowser.stack
+-rw-rw-r--  1 dug          4242 Jul 10 10:37 ExitHyperLook.stack
+-rw-rw-r--  1 dug          5306 Jul 10 10:37 Help.stack
+-rw-rw-r--  1 dug          5088 Jul 10 10:37 HyperDraw.stack
+-rw-rw-r--  1 dug          2839 Jul 10 10:37 Input.stack
+-rw-rw-r--  1 dug          8579 Jul 10 10:37 Introduction.stack
+-rw-rw-r--  1 dug          1594 Jul 10 10:37 Message.stack
+-rw-rw-r--  1 dug          9136 Jul 10 10:37 OpenDir.stack
+-rw-rw-r--  1 dug          8851 Jul 10 10:37 OpenFile.stack
+-rw-rw-r--  1 dug          5438 Jul 10 10:37 OpenStack.stack
+-rw-rw-r--  1 dug          9559 Jul 10 10:37 PostScriptError.stack
+-rw-rw-r--  1 dug         18727 Jul 10 10:38 ResourceMgr.stack
+-rw-rw-r--  1 dug          9076 Jul 10 10:37 SaveFile.stack
+-rw-rw-r--  1 dug          4728 Jul 10 10:37 SaveStack.stack
+-rw-rw-r--  1 dug          5448 Jul 10 10:37 StackMgr.stack
+-rw-rw-r--  1 dug          7690 Jul 10 10:38 SystemProps.stack
+-rw-rw-r--  1 dug          3579 Jul 10 10:37 SystemStatus.stack
+-rw-rw-r--  1 dug          4077 Jul 10 10:38 Untitled.stack
+-rw-rw-r--  1 dug         11056 Jul 10 10:38 Warehouse.stack
+-rwxr-xr-x  1 dug           898 Jul 10 10:32 Z2img
+-rw-rw-r--  1 dug          4745 Jul 10 10:37 system.stack

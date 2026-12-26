@@ -1,0 +1,164 @@
+#include <postscript.h>
+#include <graphics.h>
+
+/****************************************************************************
+ * File:   sun.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Draw the SUN logo.
+ */
+
+operator float min(float,float);
+
+#define DIM	25
+#define A	((1-(D/E))/2)
+#define B	(A/5)
+#define C	((A-B)/2)
+
+#define D	0.03
+#define E	((1-D)/2)
+
+/* a single U of the SUN logo */
+void Upath()
+{
+	moveto(0,0);
+	arc(1 - A/2,A/2,A/2,-90,90);
+	lineto(0,A);
+	lineto(0,A-C);
+	arcn(1 - A/2,A/2,B/2,90,-90);
+	lineto(0,C);
+	closepath();
+}
+
+/* 2 Us to form an S */
+void Spath()
+{
+	matrixtype mx = currentmatrix(matrix);
+	Upath();
+	translate(1,1);
+	scale(-1,-1);
+	Upath();
+	setmatrix(mx);
+}
+
+/* The SUN logo */
+void SUNpath()
+{
+	matrixtype mx;
+	int i;
+
+	mx = currentmatrix(matrix);
+	scale(E,E);
+	translate(1 + D/E,0);
+
+	translate(0.01,0.01);
+	scale(0.98,0.98);
+
+	for (i = 0 ; i < 4 ; i++) {
+		Spath();
+		translate(1,1 + D/E);
+		rotate(90);
+	}
+}
+
+/* divide a triangle into a square and 2 triangles */
+void filltriangle2(float w)
+{
+	if (w < DIM) return;
+	gsave();
+	scale(w/2,w/2);
+	SUNpath();
+	fill(1 - min(1,sqrt(w)/30));
+	grestore();
+
+	gsave();
+	translate(w/2,0);
+	filltriangle2(w/2);
+	grestore();
+
+	gsave();
+	translate(0,w/2);
+	filltriangle2(w/2);
+	grestore();
+}
+
+/* divide a triangle into a square and 3 triangles */
+void filltriangle1(float w)
+{
+	if (w < DIM) return;
+	gsave();
+	translate(w/3,0);
+	rotate(45);
+
+	scale(w/3 * 1.4142,w/3 * 1.4142);
+	SUNpath();
+	fill(1 - min(1,sqrt(w)/30));
+	grestore();
+
+	filltriangle1(w/3);
+
+	gsave();
+	translate(w*2/3,w/3);
+	rotate(-135);
+	filltriangle2(w/3 * 1.4142);
+	grestore();
+
+	gsave();
+	translate(w/3,w*2/3);
+	rotate(135);
+	filltriangle2(w/3 * 1.4142);
+	grestore();
+}
+
+/* fill a square with a square and 4 triangles */
+void fillsquare(float w)
+{
+	int i;
+
+	if (w < DIM) return;
+	gsave();
+	gsave();
+	translate(w/2,0);
+	rotate(45);
+	scale(w/2 * 1.4142, w/2 * 1.4142);
+	SUNpath();
+	fill(0);
+	grestore();
+	for (i = 0 ; i < 4 ; i++) {
+		filltriangle1(w/2);
+		translate(w,0);
+		rotate(90);
+	}
+}
+
+/* fill a rectangle with a squares */
+void fillrect(float w, float h)
+{
+	if ((w*h) > 100) {
+		if (w >= h) {
+			fillsquare(h);
+			translate(h,0);
+			fillrect(w-h,h);
+		} else {
+			translate(w,0);
+			rotate(90);
+			fillrect(h,w);
+		}
+	}
+}
+
+void main()
+{
+	BBox b;
+
+	gsave();
+	clippath();
+	b = pathbbox;
+	fill(0.9);
+
+	fillrect(b.x2,b.y2);
+	grestore();
+}
+
+extern "PostScript" {executive main};

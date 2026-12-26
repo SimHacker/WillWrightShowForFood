@@ -1,0 +1,61 @@
+#include <news.h>
+#include <tnt/ClassObject.h>
+
+/****************************************************************************
+ * File:   array.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * A simple array class.
+ */
+
+class ClassArray : ClassObject {
+	any	*data = [];
+
+	int Length()
+	{
+		return length(data);
+	}
+
+	any Member(int x)
+	{
+		return data[x];
+	}
+
+	boolean Contains(any x)
+	{
+		int i;
+
+		for (i = 0 ; i < Length() ; i++)
+			if (Member(i) == x)
+				return true;
+		return false;
+	}
+
+	void Append(any x)
+	{
+		data = append(data,[x]);
+	}
+
+};
+
+
+void main()
+{
+	any v;
+	ClassArray *a = new ClassArray();
+
+	a->Append(3);
+	a->Append(5);
+	a->Append(7);
+	a->Append(9);
+	a->Append(11);
+	PRINT(a->data);
+
+	forall (; v ; [1,3,4,5])
+		if (a->Contains(v))
+			printf("it contains %\n",[v]);
+		else
+			printf("it does not contains %\n",[v]);
+}
+extern "PostScript" {executive main};

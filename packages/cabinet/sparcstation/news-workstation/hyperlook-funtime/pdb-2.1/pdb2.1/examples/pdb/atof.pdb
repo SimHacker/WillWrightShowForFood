@@ -1,0 +1,44 @@
+#include <postscript.h>
+
+/****************************************************************************
+ * File:   atof.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * atof (page 69)
+ * From: The C programming language
+ *       B.W. Kernighan, D.M. Richie
+ * Note that it only works for "\0" terminated strings.
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+double atof(char *s)
+{
+	double val, power;
+	int i, sign;
+
+	for (i = 0 ; s[i] == ' ' || s[i] == '\n' || s[i] == '\t' ; i++)
+		;	/* skip white space */
+	sign = 1;
+	if (s[i] == '+' || s[i] == '-')	/* sign */
+		sign = (s[i++] == '+') ? 1 : -1;
+	for (val = 0 ; s[i] >= '0' && s[i] <= '9' ; i++)
+		val = 10 * val + s[i] - '0';
+	if (s[i] == '.')	
+		i++;
+	for (power = 1 ; s[i] >= '0' && s[i] <= '9' ; i++) {
+		val = 10 * val + s[i] - '0';
+		power *= 10;
+	}
+	return(sign * val / power);
+}
+
+void main()
+{
+	print([123.456," -- ",atof("123.456\0"),"\n"]);
+	print([-1.0001," -- ",atof("-1.0001\0"),"\n"]);
+	print([10000," -- ",atof("+10000\0"),"\n"]);
+}
+
+extern "PostScript" {executive main};

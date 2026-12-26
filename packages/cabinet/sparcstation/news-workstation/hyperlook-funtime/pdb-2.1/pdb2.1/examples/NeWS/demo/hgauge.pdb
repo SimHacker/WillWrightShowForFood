@@ -1,0 +1,63 @@
+/****************************************************************************
+ * File:   hgauge.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassHGauge demo
+ */
+
+#include <tnt.h>
+
+Dim ClassPanel::pan_minsize()
+{
+	Dim tmp = super->minsize();
+
+	tmp.w = cvi(ceiling(tmp.w));
+	tmp.h = cvi(ceiling(tmp.h));
+	return tmp;
+}
+
+void ClassBaseWindow::win_reshape(Rect r)
+{
+	Dim winsize, fbsize;
+	float percentage;
+	ClassPanel *panel;
+	ClassHGauge *gauge;
+
+	super->reshape(r);
+	winsize = self->size();
+	fbsize = ((ClassCanvas *)framebuffer)->size();
+	percentage = 100 * (winsize.w * winsize.h)/(fbsize.w * fbsize.h);
+	panel = (ClassPanel *)self->PdBclient(/Center);
+	gauge = (ClassHGauge *)panel->PdBclient(/gauge);
+	gauge->setvalue(percentage);
+	self->setfooter("", sprintf("%% of screenspace",
+					[cvi(round(percentage)), "%"]));
+}
+
+Point ClassPanel::client_position()
+{
+	return POSITION(/Center, PARENT());
+}
+
+ClassBaseWindow *win;
+
+void	main()
+{
+	ClassPanel  *pan   = new ClassPanel(/Calculated,framebuffer);
+	ClassHGauge *gauge = new ClassHGauge(framebuffer);
+
+	win = new ClassBaseWindow(pan,framebuffer);
+	win->setlabel("ClassHGauge Demo");
+	pan->installmethod(/minsize,load(/pan_minsize));
+	win->installmethod(/reshape,load(/win_reshape));
+	gauge->setvalue(37);
+	pan->addclient(/gauge,gauge,[/Center, load(/client_position)]);
+
+	win->setgaps(20,40,20,40);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityMenuButton.class: a button that pops up a pie or pull-down menu
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMenuButton.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMenuButton.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /SimCityPanel FindBaseClass [ ] classbegin
     /Label (Menu) def

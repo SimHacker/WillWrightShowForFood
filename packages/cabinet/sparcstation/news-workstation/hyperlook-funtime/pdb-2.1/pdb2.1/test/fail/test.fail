@@ -1,0 +1,13 @@
+command="$*"
+for file in `ls -t *.pdb`
+do
+	echo $command $file
+	if $command $file ; then
+		echo ERROR --- no errors in $file
+		rm -f *.psh
+		exit 1
+	fi
+done
+rm -f *.psh
+exit 0
+

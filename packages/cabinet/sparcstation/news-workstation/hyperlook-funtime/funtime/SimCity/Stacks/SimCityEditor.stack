@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityEditor.stack: the city editor window: the editor view, the tool pallet, the options and priority menus
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditor.stack;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditor.stack;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 1.5e0 HLBEGIN
     /Stack (SimCityEditor) (\(SimCityEditor.script\) IncludeScript) BO

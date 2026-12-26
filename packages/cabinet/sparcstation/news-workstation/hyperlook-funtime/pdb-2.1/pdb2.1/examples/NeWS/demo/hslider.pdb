@@ -1,0 +1,54 @@
+/****************************************************************************
+ * File:   hslider.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassHSlider demo
+ */
+
+#include <tnt.h>
+
+void	doNotify(any *value, ClassHSlider *item)
+{
+	item->PdBsendtarget(["Slider Notify", sprintf("%",[value])], 
+			    /setfooter);
+}
+
+void	doPreview(any *value, ClassHSlider *item)
+{
+	item->PdBsendtarget(["Slider Preview", sprintf("%",[value])], 
+			    /setfooter);
+}
+
+Point ClassPanel::slider_pos()
+{
+	return(POSITION(/Center,PARENT));
+}
+
+ClassBaseWindow	*win;
+
+void main()
+{
+	ClassPanel 	*pan = new ClassPanel(/Calculated, framebuffer);
+	ClassHSlider	*slider;
+	
+	win = new ClassBaseWindow(pan, framebuffer);
+	win->setlabel("ClassHSlider Demo");
+	win->setfooter("But I just","met 'er!");
+
+	slider = new ClassHSlider(framebuffer);
+	slider->setvalue(37);
+	slider->settarget(win);
+
+	slider->setnotifier(/doNotify);
+	slider->setpreviewer(/doPreview);
+
+	pan->addclient(/slider, slider,[/Center, load(/slider_pos)]);
+
+	win->setgaps(20,40,20,40);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

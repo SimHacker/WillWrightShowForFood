@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityGraphPlot.script: the script that plots the graphs
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityGraphPlot.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityGraphPlot.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /OnMouse nullproc def
 /Range 10 def

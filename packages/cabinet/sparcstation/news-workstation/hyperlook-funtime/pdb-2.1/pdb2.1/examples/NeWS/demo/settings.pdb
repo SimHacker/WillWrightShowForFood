@@ -1,0 +1,93 @@
+/****************************************************************************
+ * File:   settings.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassSettings demo
+ */
+
+#include <tnt.h>
+
+canvastype	**iconlist()
+{
+	canvastype	*can1,*can2;
+
+	gsave();
+		can1 = buildimage(32,32,8,(matrixtype)[],null);
+		setcanvas(can1);
+		imagecanvas(readcanvas("$OPENWINHOME/demo/images/mandrill.im8"));
+	grestore();
+	gsave();
+		can2 = buildimage(32,32,8,(matrixtype)[],null);
+		setcanvas(can2);
+		imagecanvas(readcanvas("$OPENWINHOME/demo/images/founders.im8"));
+	grestore();
+	return([can1,can2]);
+}
+
+void	doNotify(any *val, ClassSettings *settings)
+{
+	char	*left,*right;
+
+	left = sprintf("/%",[settings->choicemode()]);
+	right = sprintf("[% %]",val);
+	settings->PdBsendtarget([left,right],/setfooter);
+}
+
+void	setNotification(ClassSettings *from, ClassBaseWindow *target)
+{
+	from->settarget(target);
+	from->setnotifier(load(/doNotify));
+}
+
+Point	ClassPanel::Colors_pos()
+{
+	return(xyadd(POSITION(/SouthEast,PREVIOUS),10,0));
+}
+
+Point	ClassPanel::Icons_pos()
+{
+	return(xyadd(POSITION(/North,PREVIOUS),10,0));
+}
+ClassBaseWindow	*win;
+void main()
+{
+	ClassPanel	*panel = new ClassPanel(/Calculated, framebuffer);
+	ClassSettings	*Phone, *Colors, *Icons;
+
+	Phone = new ClassSettings(/Grid, framebuffer);
+	Phone->setitemlist(["1","2","3","4","5","6","7","8","9","*","0","#"]);
+	Phone->setlayoutparameters([true,4,3]);
+	Phone->setjustification(/Centered);
+
+	panel->addclient(/Phone,Phone,[/SouthWest,cvx([0,0])]);
+
+	Colors = new ClassSettings(/Spaced, framebuffer);
+	Colors->setitemlist(["Black",
+				["Red",rgbcolor(1,0,0)],
+				["Green",rgbcolor(0,1,0)],
+				["Blue",rgbcolor(0,0,1)]]);
+	Colors->setchoicemode(/NonExclusive);
+	Colors->settextfont(scalefont(findfont(/Helvetica-Bold),12));
+	Colors->setvalue([0,2]);
+
+	panel->addclient(/Colors,Colors,[/SouthWest, load(/Colors_pos)]);
+
+	Icons = new ClassSettings(/Grid, framebuffer);
+	Icons->setitemlist(iconlist());
+	Icons->setchoicemode(/ExclusiveVariation);
+
+	panel->addclient(/Icons, Icons, [/South, load(/Icons_pos)]);
+
+	win = new ClassBaseWindow(panel, framebuffer);
+	win->setgaps(5,25,5,25);
+	win->place();
+	win->setlabel("Settings Demo");
+	win->map();
+	win->activate(new ClassEventMgr());
+
+	setNotification(Phone,win);
+	setNotification(Colors,win);
+	setNotification(Icons,win);
+}
+extern "PostScript" {main newprocessgroup currentfile closefile};

@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCitySurveyor.stack: the surveyor: a view of part of the city
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySurveyor.stack;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySurveyor.stack;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 1.5e0 HLBEGIN
     /Stack (SimCitySurveyor) (\(SimCitySurveyor.script\) IncludeScript) BO

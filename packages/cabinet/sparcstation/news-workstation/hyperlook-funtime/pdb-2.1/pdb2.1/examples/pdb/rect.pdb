@@ -1,0 +1,11 @@
+#include <graphics.h>
+
+void rectpath(float x, float y, float w, float h)
+{
+        moveto(x,y);
+        rlineto(w,0);
+        rlineto(0,h);
+        rlineto(-w,0);
+        closepath();
+}
+

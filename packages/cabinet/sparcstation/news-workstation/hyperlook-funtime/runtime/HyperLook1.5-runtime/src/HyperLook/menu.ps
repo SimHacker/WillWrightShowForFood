@@ -1,0 +1,19 @@
+°T
+(C) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited ("The Institute") and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+Ω/GotoSubMenu [îHomeëHMenuKey { NIL /GoHomeCard OnSelectMenu }îNextëNMenuKey { NIL /GoNextCard OnSelectMenu }òPreviousëPMenuKey { NIL /GoPreviousCard OnSelectMenu } MenuLineóRefreshMenuActive { NIL /Redisplay OnStackMenu }öFront/BackMenuActive { NIL /ToFrontBack OnStackMenu }ïCloseMenuActive { NIL /IconifyStack OnSelectMenu } MenuLineìZapMenuActive { NIL /CloseStack OnSelectMenu } ] /new HLMenu send¥/EditSubMenu [ìCutëXMenuKey { NIL /Cut OnFocusMenu }îCopyëCMenuKey { NIL /Copy OnFocusMenu }ïPasteëVMenuKey { NIL /Paste OnFocusMenu }ïClearMenuActive { NIL /Clear OnFocusMenu }†Copy Stack as DrawingMenuActive { NIL /CopyAsDrawing OnStackMenu } MenuLineöSelect AllëAMenuKey { NIL /SelectAll OnFocusMenu }ôSelect Up/FunctionR8 MenuKey { NIL /SelectUp OnFocusMenu }õSelect Down/FunctionR14 MenuKey { NIL /SelectDown OnFocusMenu }õSelect Left/FunctionR10 MenuKey { NIL /SelectLeft OnFocusMenu }úSelect Right/FunctionR12 MenuKey { NIL /SelectRight OnFocusMenu } RunTime?¶è{ MenuLineôEdit ModeëEMenuKey { NIL /StartEditMode OnSelectMenu } }¶k] /new HLMenu send¥/BrowseMenu [îLookMenuActive GotoSubMenuîEditMenuActive EditSubMenu ] /new HLMenu send¥/IconMenu [îOpenMenuActive { NIL /DeIconifyStack OnSelectMenu } MenuLineóRefreshMenuActive { NIL /Redisplay OnStackMenu }öFront/BackMenuActive { NIL /ToFrontBack OnStackMenu } MenuLineìZapMenuActive { NIL /CloseStack OnSelectMenu } ] /new HLMenu send¥†[name menu --
+Add a named menu to the editor
+"New" menu. See the Warehouse
+"Install" button./AddToEditorNewMenu { /destroy∂sendΩ} doc¥

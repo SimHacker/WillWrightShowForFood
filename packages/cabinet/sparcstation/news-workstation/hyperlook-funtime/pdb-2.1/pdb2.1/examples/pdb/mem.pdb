@@ -1,0 +1,17 @@
+typedef struct elem elem;
+
+struct elem {
+        int     val;
+        elem    *next;
+};
+
+boolean member_list(elem *list, int val)
+{
+        elem *p;
+
+        for (p = list ; p ; p = p->next)
+                if (p->val == val)
+                        return true;
+        return false;
+}
+

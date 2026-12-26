@@ -1,0 +1,21 @@
+**** INTRO
+This directory contains the source for the PdB manuals.
+
+**** INSTALLATION
+If you have latex installed you can try to make it.
+We have left the PostScript file for those who don't have TeX.
+They can be previewed using pageview.
+
+
+**** FILES
+pdb.1		-- nroff manuals
+pdb-cpp.1
+pdb-comp.1
+pdb-opt.1
+
+pdb.tex		-- PdB Lanuage Reference Manual
+pdb.ps
+cps.tex		-- Programming CPS using PdB
+cps.ps
+tnt.tex		-- Programming TNT using PdB
+tnt.ps

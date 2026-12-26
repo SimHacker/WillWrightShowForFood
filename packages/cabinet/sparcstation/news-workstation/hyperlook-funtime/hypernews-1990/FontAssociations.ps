@@ -1,0 +1,219 @@
+%----------------------------------------------------
+%      HyperText Object Source
+%      (c), Her Majesty the Queen in Right of Canada
+%               as represented by the
+%           National Research Council Canada, 1992
+%      All Right Reserved.
+%----------------------------------------------------
+
+
+
+% Tim Taylor Febuary, 1992
+% define the avaiable fonts for the hypertext object
+% the font names stores in the following dicts must be present in the system's FontDict
+% to add a new font, the font must be added to all three dicts
+
+
+/available_fonts 100 dict begin
+	% create a dict for the FontMenu:  keys = font-category, values = list-of-font-names
+	/AvantGarde [/AvantGarde-Book /AvantGarde-BookOblique /AvantGarde-Demi /AvantGarde-DemiOblique] def
+	/Bembo [/Bembo /Bembo-Bold /Bembo-BoldItalic /Bembo-Italic] def
+	/Bookman [/Bookman-Demi /Bookman-DemiItalic /Bookman-Light /Bookman-LightItalic] def
+	/Charter [/Charter-Black /Charter-Black-Italic /Charter-Italic /Charter-Roman] def
+	/Circles [/Circles] def
+	/Courier [/Courier /Courier-Bold /Courier-BoldOblique /Courier-Oblique] def
+	/GFont [/GFont] def
+	/GillSans [/GillSans /GillSans-Bold /GillSans-BoldItalic /GillSans-Italic] def 
+	/Helvetica [/Helvetica /Helvetica-Bold /Helvetica-BoldOblique /Helvetica-Narrow /Helvetica-Narrow-Bold /Helvetica-Narrow-BoldOblique 
+	/Helvetica-Narrow-Oblique /Helvetica-Oblique] def
+	/HyperNeWSCursor [/HyperNeWSCursor] def
+	/Icon [/Icon] def
+	/Kanji [/Kanji] def
+	/Lucida [/Lucida-Bright /Lucida-BrightDemiBold /Lucida-BrightDemiBoldItalic /Lucida-BrightItalic /LucidaBright /LucidaBright-Demi 
+	/LucidaBright-DemiItalic /LucidaBright-Italic] def
+		/LucidaSans [/LucidaSans /LucidaSans-Bold /LucidaSans-BoldItalic /LucidaSans-Italic /LucidaSans-Typewriter 
+	/LucidaSans-TypewriterBold /LucidaSansTypewriter /LucidaSansTypewriter-Bold] def
+	/NeWSCursor [/NeWSCursor] def
+	/NewCenturySchlbk [/NewCenturySchlbk-Bold /NewCenturySchlbk-BoldItalic /NewCenturySchlbk-Italic /NewCenturySchlbk-Roman] def
+	/OLCursor [/OLCursor] def
+	/OLGlyph [/OLGlyph] def 
+	/Palatino [/Palatino-Bold /Palatino-BoldItalic /Palatino-Italic /Palatino-Roman] def
+	/Rockwell [/Rockwell /Rockwell-Bold /Rockwell-BoldItalic /Rockwell-Italic] def
+	/Screen [/Screen /Screen-Bold] def
+	/Symbol [/Symbol] def
+	/Terminal [/Terminal /Terminal-Bold /Terminal-Bold-Normal /Terminal-Normal] def
+	/Times [/Times-Bold /Times-BoldItalic /Times-Italic /Times-Roman] def
+	/ZapfChancery-MediumItalic [/ZapfChancery-MediumItalic] def
+	/ZapfDingbats [/ZapfDingbats] def
+currentdict end def
+
+/bold_face_associations 100 dict begin
+	% define for every installed font, the font name which should be substituted if the bold property were toggled
+				/AvantGarde-Book					/AvantGarde-Book def
+				/AvantGarde-BookOblique				/AvantGarde-BookOblique def
+				/AvantGarde-Demi					/AvantGarde-Demi def
+				/AvantGarde-DemiOblique				/AvantGarde-DemiOblique def
+				/Bembo							/Bembo-Bold def
+				/Bembo-Bold						/Bembo def
+				/Bembo-BoldItalic					/Bembo-Italic def
+				/Bembo-Italic						/Bembo-BoldItalic def
+				/Bookman-Demi						/Bookman-Demi def
+				/Bookman-DemiItalic					/Bookman-DemiItalic def
+				/Bookman-Light						/Bookman-Light def
+				/Bookman-LightItalic				/Bookman-LightItalic def
+				/Charter-Black 					/Charter-Black def
+				/Charter-Black-Italic				/Charter-Black-Italic def
+				/Charter-Italic					/Charter-Italic def
+				/Charter-Roman						/Charter-Roman def
+				/Circles							/Circles def
+				/Courier							/Courier-Bold def
+				/Courier-Bold						/Courier def
+				/Courier-BoldOblique				/Courier-Oblique def
+				/Courier-Oblique					/Courier-BoldOblique def
+				/GFont							/GFont def
+				/GillSans							/GillSans-Bold def
+				/GillSans-Bold						/GillSans def
+				/GillSans-BoldItalic				/GillSans-Italic def
+				/GillSans-Italic					/GillSans-BoldItalic def
+				/Helvetica						/Helvetica-Bold def
+				/Helvetica-Bold					/Helvetica def
+				/Helvetica-BoldOblique				/Helvetica-Oblique def
+				/Helvetica-Narrow					/Helvetica-Narrow-Bold def
+				/Helvetica-Narrow-Bold				/Helvetica-Narrow def
+				/Helvetica-Narrow-BoldOblique			/Helvetica-Narrow-Oblique def
+				/Helvetica-Narrow-Oblique			/Helvetica-Narrow-BoldOblique def
+				/Helvetica-Oblique					/Helvetica-BoldOblique def
+				/HyperNeWSCursor					/HyperNeWSCursor def
+				/Icon							/Icon def
+				/Kanji							/Kanji def
+				/Lucida-Bright						/Lucida-Bright def
+				/Lucida-BrightDemiBold				/LucidaBright-Demi def
+				/Lucida-BrightDemiBoldItalic			/LucidaBright-DemiItalic def
+				/Lucida-BrightItalic				/Lucida-BrightItalic def
+				/LucidaBright						/LucidaBright def
+				/LucidaBright-Demi					/Lucida-BrightDemiBold def
+				/LucidaBright-DemiItalic				/Lucida-BrightDemiBoldItalic def
+				/LucidaBright-Italic				/LucidaBright-Italic def
+				/LucidaSans						/LucidaSans-Bold def
+				/LucidaSans-Bold					/LucidaSans def
+				/LucidaSans-BoldItalic				/LucidaSans-Italic def
+				/LucidaSans-Italic					/LucidaSans-BoldItalic def
+				/LucidaSans-Typewriter				/LucidaSans-TypewriterBold def
+				/LucidaSans-TypewriterBold			/LucidaSans-Typewriter def
+				/LucidaSansTypewriter				/LucidaSansTypewriter-Bold def
+				/LucidaSansTypewriter-Bold			/LucidaSansTypewriter def
+				/NeWSCursor						/NeWSCursor def
+				/NewCenturySchlbk-Bold				/NewCenturySchlbk-Roman def
+				/NewCenturySchlbk-BoldItalic			/NewCenturySchlbk-Italic def
+				/NewCenturySchlbk-Italic				/NewCenturySchlbk-BoldItalic def
+				/NewCenturySchlbk-Roman				/NewCenturySchlbk-Bold def
+				/OLCursor							/OLCursor def
+				/OLGlyph							/OLGlyph def
+				/Palatino-Bold						/Palatino-Roman def
+				/Palatino-BoldItalic				/Palatino-Italic def
+				/Palatino-Italic					/Palatino-BoldItalic def
+				/Palatino-Roman					/Palatino-Bold def
+				/Rockwell							/Rockwell-Bold def
+				/Rockwell-Bold						/Rockwell def
+				/Rockwell-BoldItalic				/Rockwell-Italic def
+				/Rockwell-Italic					/Rockwell-BoldItalic def
+				/Screen							/Screen-Bold def
+				/Screen-Bold						/Screen def
+				/Symbol							/Symbol def
+				/Terminal							/Terminal-Bold def
+				/Terminal-Bold						/Terminal def
+				/Terminal-Bold-Normal				/Terminal-Normal def
+				/Terminal-Normal					/Terminal-Bold-Normal def
+				/Times-Bold						/Times-Roman def
+				/Times-BoldItalic					/Times-Italic def
+				/Times-Italic						/Times-BoldItalic def
+				/Times-Roman						/Times-Bold def
+				/ZapfChancery-MediumItalic			/ZapfChancery-MediumItalic def
+				/ZapfDingbats						/ZapfDingbats def
+currentdict end def
+ 
+ 
+/italic_face_associations 100 dict begin 
+	% define for every installed font, the font name which should be substituted if the italic property were toggled
+				/AvantGarde-Book					/AvantGarde-BookOblique def
+				/AvantGarde-BookOblique				/AvantGarde-Book def
+				/AvantGarde-Demi					/AvantGarde-DemiOblique def
+				/AvantGarde-DemiOblique				/AvantGarde-Demi def
+				/Bembo							/Bembo-Italic def
+				/Bembo-Bold						/Bembo-BoldItalic def
+				/Bembo-BoldItalic					/Bembo-Bold def
+				/Bembo-Italic						/Bembo def
+				/Bookman-Demi						/Bookman-DemiItalic def
+				/Bookman-DemiItalic					/Bookman-Demi def
+				/Bookman-Light						/Bookman-LightItalic def
+				/Bookman-LightItalic				/Bookman-Light def
+				/Charter-Black 					/Charter-Black-Italic def
+				/Charter-Black-Italic				/Charter-Black def
+				/Charter-Italic					/Charter-Roman def
+				/Charter-Roman						/Charter-Italic def
+				/Circles							/Circles def
+				/Courier							/Courier-Oblique def
+				/Courier-Bold						/Courier-BoldOblique def
+				/Courier-BoldOblique				/Courier-Bold def
+				/Courier-Oblique					/Courier def
+				/GFont							/GFont def
+				/GillSans							/GillSans-Italic def
+				/GillSans-Bold						/GillSans-BoldItalic def
+				/GillSans-BoldItalic				/GillSans-Bold def
+				/GillSans-Italic					/GillSans def
+				/Helvetica						/Helvetica-Oblique def
+				/Helvetica-Bold					/Helvetica-BoldOblique def
+				/Helvetica-BoldOblique				/Helvetica-Bold def
+				/Helvetica-Narrow					/Helvetica-Narrow-Oblique def
+				/Helvetica-Narrow-Bold				/Helvetica-Narrow-BoldOblique def
+				/Helvetica-Narrow-BoldOblique			/Helvetica-Narrow-Bold def
+				/Helvetica-Narrow-Oblique			/Helvetica-Narrow def
+				/Helvetica-Oblique					/Helvetica def
+				/HyperNeWSCursor					/HyperNeWSCursor def
+				/Icon							/Icon def
+				/Kanji							/Kanji def
+				/Lucida-Bright						/Lucida-BrightItalic def
+				/Lucida-BrightDemiBold				/Lucida-BrightDemiBoldItalic def
+				/Lucida-BrightDemiBoldItalic			/Lucida-BrightDemiBold def
+				/Lucida-BrightItalic				/Lucida-Bright def
+				/LucidaBright						/LucidaBright-Italic def
+				/LucidaBright-Demi					/LucidaBright-DemiItalic def
+				/LucidaBright-DemiItalic				/LucidaBright-Demi def
+				/LucidaBright-Italic				/LucidaBright def
+				/LucidaSans						/LucidaSans-Italic def
+				/LucidaSans-Bold					/LucidaSans-BoldItalic def
+				/LucidaSans-BoldItalic				/LucidaSans-Bold def
+				/LucidaSans-Italic					/LucidaSans def
+				/LucidaSans-Typewriter				/LucidaSans-Typewriter def
+				/LucidaSans-TypewriterBold			/LucidaSans-TypewriterBold def
+				/LucidaSansTypewriter				/LucidaSansTypewriter def
+				/LucidaSansTypewriter-Bold			/LucidaSansTypewriter-Bold def
+				/NeWSCursor						/NeWSCursor def
+				/NewCenturySchlbk-Bold				/NewCenturySchlbk-BoldItalic def
+				/NewCenturySchlbk-BoldItalic			/NewCenturySchlbk-Bold def
+				/NewCenturySchlbk-Italic				/NewCenturySchlbk-Roman def
+				/NewCenturySchlbk-Roman				/NewCenturySchlbk-Italic def
+				/OLCursor							/OLCursor def
+				/OLGlyph							/OLGlyph def
+				/Palatino-Bold						/Palatino-BoldItalic def
+				/Palatino-BoldItalic				/Palatino-Bold def
+				/Palatino-Italic					/Palatino-Roman def
+				/Palatino-Roman					/Palatino-Italic def
+				/Rockwell							/Rockwell-Italic def
+				/Rockwell-Bold						/Rockwell-BoldItalic def
+				/Rockwell-BoldItalic				/Rockwell-Bold def
+				/Rockwell-Italic					/Rockwell def
+				/Screen							/Screen def
+				/Screen-Bold						/Screen-Bold def
+				/Symbol							/Symbol def
+				/Terminal							/Terminal def
+				/Terminal-Bold						/Terminal-Bold def
+				/Terminal-Bold-Normal				/Terminal-Bold-Normal def
+				/Terminal-Normal					/Terminal-Normal def
+				/Times-Bold						/Times-BoldItalic def
+				/Times-BoldItalic					/Times-Bold def
+				/Times-Italic						/Times-Roman def
+				/Times-Roman						/Times-Italic def
+				/ZapfChancery-MediumItalic			/ZapfChancery-MediumItalic def
+				/ZapfDingbats						/ZapfDingbats def
+currentdict end def

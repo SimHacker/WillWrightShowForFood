@@ -1,0 +1,34 @@
+#include <postscript.h>
+
+/******************************************************
+ * Quick sort (page 79)
+ * From: Algorithms + Data Structures = Programs
+ *       Niklaus Wirth
+ */
+
+void qsort(int l, int r, int *a)
+{
+	int i, j, x, w;
+
+	i = l;
+	j = r;
+	x = a[(l+r)/2];
+	do {
+		while (a[i] < x) i++;
+		while (x < a[j]) j--;
+		if (i <= j) {
+			w = a[i];
+			a[i] = a[j];
+			a[j] = w;
+			i++;
+			j--;
+		}
+	} while (i <= j);
+	if (l < j) qsort(l,j,a);
+	if (i < r) qsort(i,r,a);
+}
+
+void quick_sort(int *a)
+{
+	qsort(0,length(a)-1,a);
+}

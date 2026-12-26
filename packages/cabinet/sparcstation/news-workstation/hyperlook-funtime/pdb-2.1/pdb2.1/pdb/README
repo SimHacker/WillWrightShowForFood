@@ -1,0 +1,19 @@
+**** INTRO
+pdb is a shell script which executes the 
+following programs:
+
+	pdb-cpp
+	pdb-comp
+	pdb-opt
+
+**** WARNING
+It uses the programs /bin/basename and
+/bin/dirname. These are not installed on
+all systems. An alternative must be found.
+
+**** INSTALLATION
+The Makefile knows the following targets:
+
+install 	-- install pdb
+all		--
+clean 		-- clean this directory

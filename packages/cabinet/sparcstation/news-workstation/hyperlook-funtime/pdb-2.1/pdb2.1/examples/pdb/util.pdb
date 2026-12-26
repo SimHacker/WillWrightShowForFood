@@ -1,0 +1,222 @@
+#include <graphics.h>
+operator float max(float,float);
+operator float min(float,float);
+operator void undef(dicttype,any);
+
+/****************************************************************
+ * Implementation of some of the PostScript utillities
+ * from $OPENWINHOME/etc/NeWS/util.
+ * In the NeWS system these routines are defined in systemdict.
+ */
+
+/****************************************************************
+ * Operations on rectangles.
+ */
+
+Rect points2rect(Point p1, Point p2)
+{
+	Rect r;
+
+	r.x = min(p1.x,p2.x);
+	r.y = min(p1.y,p2.y);
+	r.w = abs(p1.x - p2.x);
+	r.h = abs(p1.y - p2.y);
+	return r;
+}
+
+typedef struct {float x1,y1,x2,y2;} Points;
+Points rect2points(Rect r)
+{
+	Points pts;
+
+	pts.x1 = r.x;
+	pts.y1 = r.y;
+	pts.x2 = r.x + r.w;
+	pts.y2 = r.y + r.h;
+	return pts;
+}
+
+boolean rectsoverlap(Rect r1, Rect r2)
+{
+	return !(((r1.x + r1.w) < r2.x) ||
+		 ((r1.y + r1.h) < r2.y) ||
+		 ((r2.x + r2.w) < r1.x) ||
+		 ((r2.y + r2.h) < r1.y)
+		);
+}
+
+Rect insetrect(float delta, Rect r)
+{
+	r.x += delta;
+	r.y += delta;
+	r.w -= delta*2;
+	r.h -= delta*2;
+	return r;
+}
+
+void rect(float w, float h)
+{
+	rlineto(0,h);
+	rlineto(w,0);
+	rlineto(0,-h);
+	closepath;
+}
+
+void rectpath(Rect r)
+{
+	moveto(r.x,r.y);
+	rect(r.w,r.h);
+}
+
+void rectframe(float thickness, Rect r)
+{
+	rectpath(r);
+	rectpath(insetrect(thickness,r));
+}
+
+void strokebbox()
+{
+	rectpath(insetrect(-0.5,points2rect(pathbbox())));
+	stroke();
+}
+
+/****************************************************************
+ * Operations on ovals
+ */
+
+void ovalpath(Rect r)
+{
+	matrixtype mx = currentmatrix(matrix);
+	translate(r.x,r.y);
+	scale(r.w,r.h);
+	arc(0,0,0.5,0,360);
+	setmatrix(mx);
+}
+
+void ovalframe(float thickness, Rect r)
+{
+	ovalpath(r);
+	ovalpath(insetrect(thickness,r));
+}
+
+/****************************************************************
+ * Drawing strings
+ */
+
+void rshow(char *str)
+{
+	rmoveto(0,-stringwidth(str).w);
+	show(str);
+}
+
+void cshow(char *str)
+{
+	rmoveto(0,-stringwidth(str).w/2);
+	show(str);
+}
+
+/****************************************************************
+ * Conversions
+ */
+
+char *cvis(int i)
+{
+	char *str = string(1);
+	str[0] = i;
+	return str;
+}
+
+char *cvns(name n)
+{
+	return cvs(n,string(128));
+}
+
+char *cvas(int *a)
+{
+	char *str = string(length(a));
+	int k;
+	int v;
+
+	forall(k ; v ; a)
+		str[k] = v;
+	return str;
+}
+
+/****************************************************************
+ * Dictionary operations
+ */
+
+void nulloutdict(dicttype d)
+{
+	any k;
+
+	forall(k ; ; d)
+		d[k] = null;
+}
+
+void cleanoutdict(dicttype d)
+{
+	any k;
+
+	while (length(d))
+		forall(k ; ; d)
+			undef(d,k);
+}
+
+/****************************************************************
+ * Array operations
+ */
+
+boolean `arraycontains?`(any *a, any val)
+{
+	any v;
+
+	forall(; v ; a)
+		if (v == val)
+			return true;
+	return false;
+}
+
+boolean `arraysequal?`(any *a, any *b)
+{
+	int i;
+
+	if (length(a) != length(b))
+		return false;
+
+	for (i= 0 ; i < length(a) ; i++)
+		if (a[i] != b[i])
+			return false;
+	return true;
+		
+}
+
+int arrayindex(any *a, any val)
+{
+	int k;
+	any v;
+
+	forall (k ; v ; a)
+		if (v == val)
+			return k;
+	return -1;
+}
+
+void arrayreverse(any *a)
+{
+	int i, j;
+
+	for (i = 0, j = length(a)-1 ; i < j ; i++, j--) {
+		any v = a[i];
+		a[i] = a[j];
+		a[j] = v;
+	}
+}
+
+any *arraydelete(any *a, int i)
+{
+	int len = length(a)-1;
+	i = min(i,len);
+	putinterval(a,i,getinterval(a,i+1,len-i));
+	return getinterval(a,0,len);
+}

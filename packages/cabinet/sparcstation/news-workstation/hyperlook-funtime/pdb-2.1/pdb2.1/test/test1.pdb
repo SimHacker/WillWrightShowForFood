@@ -1,0 +1,353 @@
+#include "test.h"
+
+
+/**************************************************************
+ * The tests in this file may seem trivial, however they are
+ * essential for the correctness of the compiler. Most tests
+ * are related to the variable and stack management of the
+ * compiler.
+ */
+
+/* general tests */
+void test_general(int a, int b)
+{
+	int i = a + b;
+	int j = b + a;
+
+	print("test_general\n");
+
+	check(i == j,1);
+	check((a + b) == (b + a),2);
+	check((i + i) == ((a + b) * 2),3);
+}
+
+/* test parser */
+void test_parser()
+{
+	char *s;
+
+	print("test_parser\n");
+	check((0100 == 64) ,1);
+	check((0123 == 83) ,2);
+
+	s = "\123";
+	check((s[0] == 83) ,3);
+	s = "\100";
+	check((s[0] == 64) ,4);
+
+	s = "\0\t\n\f\r\"'()\100\123";
+	check(s[0] == '\0',6);
+	check(s[1] == '\t',7);
+	check(s[2] == '\n',8);
+	check(s[3] == '\f',9);
+	check(s[4] == '\r',10);
+	check(s[5] == '"',11);
+	check(s[6] == '\'',12);
+	check(s[7] == '(',13);
+	check(s[8] == ')',14);
+	check(s[9] == '\100',15);
+	check(s[10] == '\123',16);
+
+	check(0 == '\0',17);
+	check(9 == '\t',18);
+	check(10 == '\n',19);
+	check(12 == '\f',20);
+	check(13 == '\r',21);
+	check(34 == '"',22);
+	check(39 == '\'',23);
+	check(40 == '(',24);
+	check(41 == ')',25);
+	check(64 == '\100',26);
+
+	check(0xfF == 255,27);
+	check(0x100 == 256,28);
+	check(0X123 == 291,29);
+	check(0XABC == 2748,30);
+
+	s = "
+X";
+	check(s[0] == '\n',31);
+	s = "\
+	check(s[0] == 'X',32);
+X";
+	check(/@abc == cvn("@abc"),33);
+	check(/?a-bc == cvn("?a-bc"),34);
+}
+
+int `external call`(int x)
+{
+	return x;
+}
+
+/* test `quoted names` */
+void test_quoted_names(int `\n`, float ` \t\f\r\``)
+{
+	int `?q`, `abc`;
+
+	print("test_quoted_names\n");
+	`?q` = 4;
+	`abc` = `\n` + 4;
+	check((`abc` == (`?q` + `\n`)),1);
+	check(`external call`(123.9) == 123,2);
+	check(/`a` == /a,3);
+	check(/`a \t` == cvn("a \t"),4);
+}
+
+/* artihmetic tests */
+void test_arith(int a, int b)
+{
+	int i = a+b, j = a-b, k;
+
+	print("test_arith\n");
+	check((i*2) == (i+i),1);
+
+	j = 5;
+	j += i;
+	check((j == (i+5)),2);
+	j -= i;
+	check((j == 5),3);
+
+	j=1;
+	i = j<<3;
+	check((i == 8),4);
+	i = i>>1;
+	check((i == 4),5);
+
+	i = 5;
+	j = i+5;
+	k = i*j;
+	check((k == 50),6);
+	check(((i/j) == (5/10)),7);
+
+	k = 66;
+	i = k % 10;
+	check((i == 6),8);
+	j = k / 10;
+	check((j == 6),9);
+
+	k = 8;
+	i *= j;
+	check(i == 36,10);
+	i /= k;
+	check(i == 4,11);
+	i *= k;
+	check(i == 32,12);
+	i %= 10;
+	check(i == 2,13);
+	k <<= 2;
+	check(k == 32,14);
+	k >>= 1;
+	check(k == 16,15);
+	k <<= -1;
+	check(k == 8,16);
+	k &= 8|3;
+	check(k == 8,17);
+	k &= 3;
+	check(k == 0,18);
+	i ^= 3;
+	check(i == 1,19);
+	i |= 3;
+	check(i == 3,20);
+}
+
+
+/* test ?: operator */
+void test_cond(int a, int b)
+{
+	print("test_cond\n");
+
+	check((a == a) ? true : false,1);
+	check((a != a) ? false : true,2);
+	check((a == a) ? true : false,3);
+	check((a != a) ? false : true,4);
+}
+
+/* test ++, --, += and -= operators */
+void test_inc_dec(int a, int b)
+{
+	int i, j;
+
+	print("test_inc_dec\n");
+	i = a;
+	j = a++;
+	check((j == a - 1),1);
+	check((i == a - 1),2);
+
+	i = a;
+	j = ++a;
+	check((j == a), 3);
+	check((i == a - 1), 4);
+
+	i = a;
+	j = a--;
+	check((j == a + 1), 5);
+	check((i == a + 1), 6);
+
+	i = a;
+	j = --a;
+	check((j == a), 7);
+	check((i == a + 1), 8);
+
+	i = a;
+	i += b;
+	check((i == a + b), 9);
+
+	i = a;
+	i -= b;
+	check((i == a - b), 10);
+
+	i = a;
+	i += b++;
+	check((i == a + (b-1)), 11);
+
+	i = a;
+	i += ++b;
+	check((i == a + b), 12);
+}
+
+void test_array(int len, int *a)
+{
+	int i, j;
+
+	print("test_array\n");
+
+	check(a[0] == a[0],1);
+	check(a[len-1] == a[len-1],2);
+
+	i = len / 2;
+	check(a[i] != a[i+1],3);
+	a[i] = a[i+1];
+	check(a[i] == a[i+1],4);
+
+	a[i+1] = i;
+	check(a[a[i+1]] == a[i],5);
+
+	j = a[i]++;
+	check((j == a[i]-1),6);
+
+	j = ++a[i];
+	check((j == a[i]),7);
+
+	j = a[i]--;
+	check((j == a[i]+1),8);
+
+	j = --a[i];
+	check((j == a[i]),9);
+}
+
+void test_value_struct(Point p)
+{
+	Point q, r;
+
+	q = p;
+
+	print("test_value_struct\n");
+	check((q.x == p.x),1);
+	check((q.y == p.y),2);
+
+	r.x = p.x = 3;
+
+	r.x++;
+	check((p.x == 3),3);
+	check((r.x == 4),4);
+	check((r.x == (p.x + 1)),5);
+
+	r.y = 6;
+	q = r;
+
+	check(((r.x + r.y) == 10),6);
+	check(((q.x + r.y) == 10),7);
+	check(((q.x + q.y) == 10),8);
+	check((add(q) == 10), 9);
+
+	moveto(40,45);
+	r = currentpoint();
+	p.x = currentpoint().x;
+
+	check((r.x == p.x),10);
+	check((r.y == currentpoint().y),11);
+	check((cvi(r.x) == 40),12);
+}
+
+
+void test_operator()
+{
+	operator int test_op(any,any) = "pop pop 1";
+	operator int test_op(any) = "pop 2";
+	operator int test_op(float,float) = "pop pop 3";
+	operator int test_op(int,float) = "pop pop 4";
+	operator int test_op(float,int) = "pop pop 5";
+	operator int test_op(int,int) = "pop pop 6";
+
+	print("test_operator\n");
+
+	check((test_op(/a,/b) == 1),1);
+	check((test_op(null) == 2),2);
+	check((test_op(4.5,6.7) == 3),3);
+	check((test_op(4,6.7) == 4),4);
+	check((test_op(4.5,7) == 5),5);
+	check((test_op(4,7) == 6),6);
+}
+
+void test_cast()
+{
+	int i;
+	float f;
+	boolean b;
+	dicttype d = userdict();
+
+	print("test_cast\n");
+
+	b = 0;
+	check(!b,1);
+	b = 1;
+	check(b,2);
+
+	b = 0.0;
+	check(!b,3);
+
+	b = 1.3;
+	check(b,4);
+
+	f = i = 4;
+	check(type(f) == /integertype,5);
+	check(type(i) == /integertype,6);
+	f = i = 4.4;
+	check(type(f) == /integertype,7);
+	check(type(i) == /integertype,8);
+
+	i = f = 2;
+	check(type(f) == /integertype,9);
+	check(type(i) == /integertype,10);
+
+	i = f = 2.3;
+	check(type(f) == /realtype,11);
+	check(type(i) == /integertype,12);
+
+	check(type(b) == /booleantype,13);
+
+	check(type(d) == /dicttype,14);
+
+	b = true;
+	check(((int)b == 1), 15);
+	check(((int)!b == 0), 16);
+	check(2,16);
+	check(!0,17);
+	check(!null,18);
+	check(b = d,19);
+	check([],20);
+}
+
+void main()
+{
+	test_general(3,4);
+	test_parser();
+	test_quoted_names(3.4,5);
+	test_arith(100,43);
+	test_cond(5,3);
+	test_inc_dec(7,2);
+	test_array(6,[1,2,3,4,5,6]);
+	test_value_struct(6,10);
+	test_operator();
+	test_cast();
+}

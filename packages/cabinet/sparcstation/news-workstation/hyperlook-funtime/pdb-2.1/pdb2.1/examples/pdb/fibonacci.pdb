@@ -1,0 +1,22 @@
+#include "fib1.pdb"
+#include "fib2.pdb"
+
+/****************************************************************************
+ * File:   fibbonacci.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Compute fibbonacci numbers.
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+void main()
+{
+	int n;
+
+	for (n = 0 ; n <= 10 ; n++)
+		print(["fib ", n, " = ", fibr(n), " -- ",fibi(n), "\n"]);
+}
+
+extern "PostScript" {executive main};

@@ -1,0 +1,11 @@
+**** INTRO
+This directory contains the sources to the PdB compiler.
+Make sure that the parameters in ../Makefile.param
+are set to their correct values.
+
+**** INSTALLATION
+The Makefile knows the following targets:
+
+install 	-- install pdb-comp
+all		-- make pdb-comp
+clean 		-- clean this directory

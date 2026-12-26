@@ -1,0 +1,8 @@
+float array_sum(float *a)
+{
+        float sum = 0, val;
+
+        forall(; val ; a)
+                sum += val;
+        return sum;
+}

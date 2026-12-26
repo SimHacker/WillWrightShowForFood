@@ -1,0 +1,81 @@
+." File:   pdb.1
+." Author: Arthur van Hoff, Turing Institute
+." Date:   May 1991
+.TH pdb 1 "May 1991"
+.SH NAME
+pdb \- Ansi C to PostScript compiler
+.SH SYNOPSIS
+.B pdb
+[
+.BI \-I "dir"
+] [
+.BI \-D "macro"
+] [
+.B \-O
+] [
+.BI \-o " outputfile" .psh
+]
+.IB inputfile .pdb
+.SH DESCRIPTION
+.LP
+.B pdb
+is an Ansi C to PostScript compiler.
+It uses,
+.BR pdb-cpp (1)
+,
+.BR pdb-comp (1) 
+and
+.BR pdb-opt (1) 
+to compile the Ansi C input program to PostScript.
+Its name is derived from the expression
+.I 'Pure Dead Brilliant'
+or
+.I 'PostScript Done Better'
+.
+It compiles a subset of Ansi C into PostScript.
+.SH OPTIONS
+.TP
+.BI \-I "dir"
+Include directory. Passed to
+.BR pdb-cpp (1)
+.
+.TP
+.BI \-D "macro"
+Macro definition. Passed to
+.BR pdb-cpp (1)
+.
+.TP
+.BI \-o " outputfile" .psh
+Output to the specified file. 
+The output goes to
+.RB "a.out.psh"
+if not specified.
+.TP
+.B \-O
+Currently ignored. The output is always optimized.
+.SH FILES
+.RB "/usr/local/openwin/include/pdb/stpdb.h"
+.TP
+.RB "/usr/local/openwin/include/pdb/postscript.h"
+.TP
+.RB "/usr/local/openwin/include/pdb/graphics.h"
+.TP
+.RB "/usr/local/openwin/include/pdb/news.h"
+.TP
+.RB "/usr/local/openwin/bin/pdb-cpp"
+.TP
+.RB "/usr/local/openwin/bin/pdb-comp"
+.TP
+.RB "/usr/local/openwin/bin/pdb-opt"
+.TP
+.RB "a.out.psh"
+.SH SEE ALSO
+.I 'PdB Language Reference Manual'
+.
+.BR pdb-cpp (1)
+.BR pdb-comp (1)
+.BR pdb-opt (1)
+.SH DIAGNOSTICS
+.LP
+The exit status is 0 when no errors are found. It is non-zero
+if errors are found.

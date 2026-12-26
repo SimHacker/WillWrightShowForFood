@@ -1,0 +1,25 @@
+#
+# PdB definitions for NeWS
+#
+PDB=pdb
+PDBFLAGS=
+PDBINCL=
+PSRUN=psh -i
+PSDRAW=psh -i
+
+#
+# PdB definitions for GhostScript
+#
+#PDB=pdb
+#PDBFLAGS= -share
+#PDBINCL=
+#PSRUN=gs -dNODISPLAY -q -
+#PSDRAW=gs -q -
+
+#
+# rules to generated .psh from .pdb
+#
+.SUFFIXES: .pdb .psh
+.pdb.psh:
+	$(PDB) $(PDBFLAGS) $(PDBINCL) $<
+	@- /bin/mv $(*F).psh $*.psh 2> /dev/null

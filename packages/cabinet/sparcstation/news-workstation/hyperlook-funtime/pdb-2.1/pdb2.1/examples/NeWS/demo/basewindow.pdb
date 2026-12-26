@@ -1,0 +1,67 @@
+/****************************************************************************
+ * File:   basewindow.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassBaseWindow demo
+ */
+
+#include <tnt.h>
+
+class ClassMyCanvas : ClassCanvas
+{
+
+	char		*Label = "Hello World";
+	fonttype	TextFont = printermatchfont(scalefont
+					(findfont(/Helvetica-Bold),36),false);
+	colortype	FG = rgbcolor(0,0,1);
+
+	void	Paint()
+	{
+		Dim	tmp;
+
+		super->Paint();
+		setcolor(ForegroundColor());
+		setfont(TextFont);
+		tmp = self->size();
+		tmp.w = tmp.w/2;
+		tmp.h = tmp.h/2 - 10;
+		moveto(tmp);
+		cshow(Label);
+	}
+
+	Point minsize()
+	{
+		Rect	box;
+		Dim	dims;
+		gsave();
+			setfont(TextFont);
+			box = getbbox(Label, false);
+			dims.w = box.w;
+			dims.h = box.h;
+		grestore();
+		return(xyadd(dims,6,6));
+	}
+
+	Point preferredsize()
+	{
+		return(xyadd(self->minsize(),64,128));
+	}
+};
+
+ClassBaseWindow *win;
+
+void main()
+{
+	ClassMyCanvas *can = new ClassMyCanvas(framebuffer);
+
+	win = new ClassBaseWindow(can, framebuffer);
+	win->setlabel("ClassBaseWindow Demo");
+	win->setfooter(["Error Message!", rgbcolor(1,0,0)], "State Message");
+	win->seticonlabel("Hi");
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

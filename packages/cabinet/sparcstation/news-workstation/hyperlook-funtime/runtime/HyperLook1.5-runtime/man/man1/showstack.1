@@ -1,0 +1,60 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   showstack.1
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH showstack 1 "May 1992"
+.SH NAME
+.LP
+showstack, hidestack \- show and hide HyperLook stacks and objects.
+.SH SYNOPSIS
+.B showstack
+.I stack
+.LP
+.B hidestack
+.I stack
+.SH DESCRIPTION
+.LP
+The
+.B showstack
+command displays a HyperLook stack (window) and
+brings it to the front. If the stack is iconified, the icon is opened.
+The
+.B hidestack
+command hides a stack.
+.LP
+The stack is specified either by its name (without the 
+.B .stack
+file name extension) or by using its file name. 
+If the stack is specified as a name it must be accessible by the
+HyperLook resource manager.
+If the stack is specified as a file name its directory will be added
+to the user resource directory list.
+.LP
+The stack is loaded from a resource directory if it is not 
+already in memory. See
+.BR hlpath (1)
+on how to add a resource directory.
+.SH SEE ALSO
+.BR hlpath (1),
+.BR hyperlook (1),
+.RI "the " "HyperLook Manual" .
+.SH DIAGNOSTICS
+The
+.B hidestack
+command loads the stack before hiding it.

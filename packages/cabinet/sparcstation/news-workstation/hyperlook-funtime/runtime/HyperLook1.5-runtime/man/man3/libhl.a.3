@@ -1,0 +1,70 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   libhl.a.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH libhl.a 3 "May 1992"
+.SH NAME
+libhl.a \- HyperLook client interface library.
+.SH DESCRIPTION
+.LP
+The C library
+.B libhl.a
+can be linked with any C program to communicate with HyperLook.
+It contains library routines which are defined in the file
+.BR include/hyperlook.h .
+.LP
+See
+.BR hl_start (3)
+and 
+.BR hl_listen (3)
+for information on how to use the main functions in this library.
+.SH EXAMPLES
+.LP
+To compile a C program called
+.B try.c
+you need to specify some include flags and library flags in the 
+makefile:
+.LP
+.nf
+.ft B
+		CFLAGS= -I$(HLHOME)/include \\
+			-I$(OPENWINHOME)/include/wire \\
+			-I$(OPENWINHOME)/include/NeWS \\
+			-I$(OPENWINHOME)/include
+		LDFLAGS= -L$(HLHOME)/lib -lhl
+
+		cc -o try try.c $(CFLAGS) $(LDFLAGS)
+.ft R
+.fi
+.LP
+The three OpenWindows include directories are not all
+necessary. This combination is chosen because it works for
+all OpenWindows versions.
+.SH FILES
+.TP
+.B "include/hyperlook.h"
+The include file containing all the HyperLook client interface
+definitions.
+.TP
+.B "lib/libhl.a"
+The library file containing the HyperLook client interface.
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_start (3),
+.RI "the " "HyperLook Manual" .

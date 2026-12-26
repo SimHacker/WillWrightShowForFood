@@ -1,0 +1,53 @@
+#include <postscript.h>
+
+/****************************************************************************
+ * File:   sort.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Compare different sorting algorithms.
+ */
+
+operator void print(any *x) = "{256 string cvs print ( ) print} forall";
+
+#define LEN 	100
+
+#include "bubble.pdb"
+#include "quick.pdb"
+#include "shell.pdb"
+
+void main()
+{
+	int i, *a, *b, *c;
+	int r = 1237;
+
+	a = (int *)array(LEN);
+	b = (int *)array(LEN);
+	c = (int *)array(LEN);
+
+	for (i = 0 ; i < LEN ; i++) {
+		a[i] = b[i] = c[i] = r;
+		r = (r * 2341) % 2157;
+	}
+
+	print("unsorted = ");
+	print(a);
+	print("\n\n");
+
+	bubblesort(a);
+	print("bubblesort = ");
+	print(a);
+	print("\n\n");
+
+	shell(b,length(b));
+	print("\nbubblesort = ");
+	print(b);
+	print("\n\n");
+
+	quick_sort(c);
+	print("quicksort = ");
+	print(c);
+	print("\n\n");
+}
+
+extern "PostScript" {executive main};

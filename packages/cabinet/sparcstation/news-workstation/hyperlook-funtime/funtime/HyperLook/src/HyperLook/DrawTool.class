@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/src/HyperLook/DrawTool.class: the drawing editor object (HyperDraw), with its own selection, handles and menus
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/DrawTool.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/DrawTool.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED

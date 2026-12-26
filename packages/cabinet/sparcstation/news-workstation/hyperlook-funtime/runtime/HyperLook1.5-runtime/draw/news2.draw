@@ -1,0 +1,90 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: arthur
+BeginDrawing
+MX 0 0 925.1978 414.417 false Bl false Wh 1 DR [
+.983994 -.172989 .172989 .983994 0 73.5000 360 336 true Bl true 1 0.8745 0.498 1 DR [
+MX 0 0 128 0 true Bl false Wh 1 0 LI
+MX 128 8 0 -8 true Bl false Wh 1 0 LI
+MX 128 8 -55.999 48 true Bl false Wh 1 0 AR
+MX 72 56 0 192 true Bl false Wh 1 0 LI
+MX 72 248 216 -247.999 true Bl false Wh 1 0 LI
+MX 288 0 16 0 true Bl false Wh 1 0 LI
+MX 304 0 0 280 true Bl false Wh 1 0 LI
+0 1 -1 0 304 280 48 -55.999 true Bl false Wh 1 0 AR
+MX 360 336 0 -8 true Bl false Wh 1 0 LI
+MX 360 336 -127.999 0 true Bl false Wh 1 0 LI
+MX 232 336 0 -8 true Bl false Wh 1 0 LI
+MX 232 328 56 -47.999 true Bl false Wh 1 0 AR
+MX 288 280 0 -127.999 true Bl false Wh 1 0 LI
+MX 288 152 -159.999 184 true Bl false Wh 1 0 LI
+MX 128 336 -127.999 0 true Bl false Wh 1 0 LI
+MX 0 336 0 -8 true Bl false Wh 1 0 LI
+MX 0 328 8 0 true Bl false Wh 1 0 LI
+MX 6.5 326.5 48 -55.999 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 56 272 0 -215.999 true Bl false Wh 1 0 LI
+0 1 -1 0 56 56 -47.999 56 true Bl false Wh 1 0 AR
+MX 0 8 0 -8 true Bl false Wh 1 0 LI
+]ME
+.864990 -.498993 .498993 .864990 214.500 136 176 256 true Bl true 1 0.6235 0 1 DR [
+MX 88 256 88 -135.999 true Bl false Wh 1 0 AR
+MX 176 120 -127.999 0 true Bl false Wh 1 0 LI
+0 1 -1 0 48 120 -87.999 -55.999 true Bl false Wh 1 0 AR
+MX 104 32 56 24 true Bl false Wh 1 0 AR
+MX 160 56 8 0 true Bl false Wh 1 0 LI
+0 1 -1 0 168 56 -55.999 80 true Bl false Wh 1 0 AR
+MX 88 0 -87.999 128 true Bl false Wh 1 0 AR
+0 1 -1 0 0 128 128 -87.999 true Bl false Wh 1 0 AR
+MX 88 232 -39.999 -95.999 true Bl false Wh 1 0 AR
+MX 48 136 80 0 true Bl false Wh 1 0 LI
+0 1 -1 0 128 136 96 40 true Bl false Wh 1 0 AR
+]ME
+.982986 .172989 -.172989 .982986 406.500 0 424 328 true Bl true 1 0.3725 0.498 1 DR [
+MX 0 328 120 0 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 120 328 0 -8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 120 320 -32 -8 true Bl false Wh 1 0 AR
+MX 88 312 64 -215.999 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 152 96 48 128 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 200 224 -24 88 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+0 1 -1 0 176 312 8 24 true Bl false Wh 1 0 AR
+MX 152 320 0 8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 152 328 120 0 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 272 328 0 -8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 272 320 -32 -8 true Bl false Wh 1 0 AR
+MX 240 312 64 -215.999 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 304 96 80 208 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+0 1 -1 0 384 304 16 80 true Bl false Wh 1 0 AR
+MX 304 320 0 8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 304 328 120 0 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 424 328 0 -8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 424 320 -24 -8 true Bl false Wh 1 0 AR
+MX 400 312 -119.999 -311.999 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 280 0 -8 0 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 272 0 -63.999 208 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 208 208 -79.999 -207.999 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 128 0 -8 0 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+MX 120 0 -95.999 312 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+0 1 -1 0 24 312 8 24 true Bl false Wh 1 0 AR
+MX 0 320 0 8 true Bl true 0.2941 0.2941 0.2941 1 0 LI
+]ME
+.825989 .692993 -.656998 .782990 760 6.47000 200 344 true Bl true 1 0 0 1 DR [
+MX 88 328 -79.999 -71.999 true Bl false Wh 1 0 AR
+MX 8 88 144 168 true Bl false Wh 1 [144 0 144 32 120 64 40 104 8 128 0 168] SP
+0 -1 1 0 152 88 56 -47.999 true Bl false Wh 1 0 AR
+-1 0 0 -1 104 32 96 -87.999 true Bl false Wh 1 0 AR
+-1 0 0 -1 8 120 8 0 true Bl false Wh 1 0 LI
+-1 0 0 -1 0 120 0 120 true Bl false Wh 1 0 LI
+-1 0 0 -1 0 0 -8 0 true Bl false Wh 1 0 LI
+0 -1 1 0 8 0 -24 16 true Bl false Wh 1 0 AR
+-1 0 0 -1 24 24 -95.999 8 true Bl false Wh 1 0 LI
+-1 0 0 -1 120 16 -79.999 -71.999 true Bl false Wh 1 0 AR
+MX 56 88 144 168 true Bl false Wh 1 [0 168 8 128 40 104 120 64 144 32 144 0] SP
+0 1 -1 0 56 256 56 -47.999 true Bl false Wh 1 0 AR
+MX 104 312 64 -63.999 true Bl false Wh 1 0 AR
+MX 168 248 8 0 true Bl false Wh 1 0 LI
+MX 176 248 0 96 true Bl false Wh 1 0 LI
+MX 176 344 -8 0 true Bl false Wh 1 0 LI
+0 1 -1 0 168 344 -24 16 true Bl false Wh 1 0 AR
+MX 152 320 -63.999 8 true Bl false Wh 1 0 LI
+]ME
+]-112 272 ME
+EndDrawing

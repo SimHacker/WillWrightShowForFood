@@ -1,0 +1,78 @@
+#include <graphics.h>
+
+/****************************************************************************
+ * File:   hilbert.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Hilbert curves.
+ * From: Algorithms + Data Structures = Programs
+ *       Nicklaus Wirth
+ */
+
+#define COMPLEXITY	6	/* maximum is 8 (or it will take too long */
+#define SIZE		(1<<9)	/* power of 2 is nice */
+
+extern void a(int), b(int), c(int), d(int);
+
+int h = SIZE;
+
+void a(int i)
+{
+	if (i > 0) {
+		d(i-1); rlineto(-h,0);
+		a(i-1); rlineto(0,-h);
+		a(i-1); rlineto(h,0);
+		b(i-1); 
+	}
+}
+
+void b(int i)
+{
+	if (i > 0) {
+		c(i-1); rlineto(0,h);
+		b(i-1); rlineto(h,0);
+		b(i-1); rlineto(0,-h);
+		a(i-1); 
+	}
+}
+
+void c(int i)
+{
+	if (i > 0) {
+		b(i-1); rlineto(h,0);
+		c(i-1); rlineto(0,h);
+		c(i-1); rlineto(-h,0);
+		d(i-1); 
+	}
+}
+
+void d(int i)
+{
+	if (i > 0) {
+		a(i-1); rlineto(0,-h);
+		d(i-1); rlineto(-h,0);
+		d(i-1); rlineto(0,h);
+		c(i-1); 
+	}
+}
+
+void main()
+{
+	int i, x;
+
+	clippath();
+	fill(1);
+
+	x = h/2;
+
+	for (i = 1 ; i < COMPLEXITY ; i++) {
+		h = h/2;
+		x += h/2;
+		moveto(x,x);
+		a(i);
+		stroke(i/8);
+	}
+}
+
+extern "PostScript" {executive main};

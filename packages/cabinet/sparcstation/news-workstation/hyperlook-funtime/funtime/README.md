@@ -21,25 +21,32 @@ of the stack editor and the property sheets, and [MANUAL.md](../MANUAL.md) the t
 
 Each source starts with a comment naming what it is and where it shipped.
 
-## Encodings
+## Plain PostScript, the base of everything after
 
-A file that shipped as tokens starts `%%hlps-encoding` and the name of the writer whose rules
-encode it again:
+Funtime is the base of every HyperLook application from now on. It loads as plain PostScript,
+which NeWS reads as well as tokens, and nothing in it is encoded again. No build strips the
+editor: `globals.ps` sets `/RunTime? false`, so every stack has Edit Mode. The editor is each
+stack's `#StackEditor` object, so a stack can have another editor, or none, by changing that
+object ([EDITOR.md](../EDITOR.md#putting-it-in-the-stacks)).
+
+A source that shipped as tokens says so in its header, with the encoder that made it:
 
 - **`turing`**, the runtime: every system-token name encoded, literal names left in ASCII;
   integers in the fewest bytes; reals as 16.16 fixed point; negative numbers, integers over
   32767, radix numbers and reals under 0.05 left in ASCII.
 - **`every-number`**, SimCity's stacks and most classes: every number a token, reals as IEEE
-  floats, written here with an exponent (`0.75e0`) so they come back as floats.
+  floats, written here with an exponent (`0.75e0`) so they read back as floats.
 
-A file without the line shipped plain, and is copied as it is. Comments are left out when a
-file is encoded; anything else is kept, token for token.
+`check` reads each source as plain PostScript and compares it with what shipped, token for
+token: the test that decoding lost nothing.
 
 **Rasters.** Drawings carry Sun raster images inline after `RC` (`currentfile readcanvas`). The
 source has a line `%%raster NAME.ras` there instead, and the image beside it in `NAME.ras`.
 
-**Authoring blocks.** Lines from `%%authoring` to `%%end authoring` are left out of a hard
-build. `paste-editor` puts the stack editor object into a stack that way.
+**Added lines.** What Funtime adds to a file that shipped is marked, so `check` can leave it
+out: `%%authoring` to `%%end authoring` around the editor objects `paste-editor` puts in stacks,
+`%%funtime` to `%%end funtime` around new code in the system (`PostSend` in `class.ps`). Changed
+lines are listed in `CHANGED` in `tools/funtime.py` (`RunTime?` in `globals.ps`).
 
 **Inlined objects.** Code can contain objects with no text: `{ //Name ... }` puts the value of
 `Name` in the procedure when it is read. In the source it is the `//` name; when you see a
@@ -48,10 +55,8 @@ dictionary in a procedure where no text could have put it, it was probably made 
 ## Commands
 
 ```
-python3 tools/funtime.py check                 every source against what shipped
-python3 tools/funtime.py build OUT             the runtime images, the editor in them, locked
-python3 tools/funtime.py build OUT --hard      the editor left out, as Turing's runtime shipped
-python3 tools/funtime.py build OUT --authoring the editor in and unlocked (RunTime? false)
+python3 tools/funtime.py check                 every source against what shipped, token for token
+python3 tools/funtime.py build OUT             HyperLook, SimCity and the demos, plain PostScript, editor in
 python3 tools/funtime.py paste-editor STACK... a #StackEditor object in stacks that have none
 python3 tools/funtime.py files                 FILES.md again
 python3 tools/hlps.py pretty FILE              decode and lay out one file
@@ -81,12 +86,9 @@ New sources, not in what shipped, are listed as `new:`: SimCity's `PieMenu.class
 them and from `SimCityPieMenu.class`, which had SimCity's menu written into its code. Their
 outline code is tested in Ghostscript; the rest waits for a NeWS server.
 
-## What is authoring
+## The editor objects
 
-A runtime normally keeps the editor, locked, and a secret unlocks it ([EDITOR.md, the
-lock](../EDITOR.md#the-lock)). Each part's `authoring` list in [tools/funtime.py](../tools/funtime.py)
-names the files a hard build leaves out: so far `PieMenuProps.stack`. The editor's own files go there as they are written.
-SimCity's eight stacks that shipped without an editor object have one now, in an authoring
-block; `SimCitySurveyor.stack` kept its own.
+Every stack has its `#StackEditor` object. SimCity's eight stacks that shipped without one have
+it now, in an `%%authoring` block; `SimCitySurveyor.stack` kept its own.
 
 ↑ [README](../README.md)

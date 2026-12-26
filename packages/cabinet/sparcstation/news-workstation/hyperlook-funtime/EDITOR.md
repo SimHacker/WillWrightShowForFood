@@ -470,40 +470,21 @@ them out:
   instead of the dummy, they can be edited as they are.
 - **SimCity's stacks** need one, except the Surveyor's. `funtime.py paste-editor STACK` (next)
   puts the standard object, as above, first in the stack's `Objects` in its Funtime source.
-- **The runtime keeps the editor, locked.** Don, 2026-12-12: "editors can be fully disabled and
-  enabled, so we don't have to remove them for "soft" unlockable runtime. menu item or keyboard
-  shortcut enables editor. security through obscurity. still possible to make runtime without
-  editors though, but normally it's advisory, keep the disabled editor." So there are three
-  builds of the one source:
-
-  | Build | Editor, sheets, editor objects | `RunTime?` | For |
-  |---|---|---|---|
-  | `build OUT`, soft | in | `true`: locked | what we ship: a runtime anyone who knows the secret can edit |
-  | `build OUT --hard` | left out, the dummy class instead | `true` | what Turing shipped; `check` compares this one |
-  | `build OUT --authoring` | in | `false`: unlocked | working on stacks |
-
-### The lock
-
-`RunTime?` already is the switch: `menu.ps` puts Edit Mode and its Meta-E key in the stack menu
-only when it is false, and the editor reads it. Locked, the editor is all there but does
-nothing anyone can see:
-
-- no Edit Mode in the menus, no Meta-E;
-- `EditModeOn` refuses, as the dummy does, and `Info` (the Props key) opens no property sheets;
-- the editor draws nothing, takes no input and costs nothing but its memory.
-
-Unlocking sets `RunTime?` false and builds the stack menus again, so Edit Mode appears. Two ways,
-both hidden, neither documented in the stacks themselves:
-
-- **A key chord** on any stack, Control-Meta-E by default (`UnlockKey` in `globals.ps`), caught
-  where `StackFrame` handles Meta keys (`StackOnMeta`);
-- **A hidden menu item**: Unlock Editor at the end of the stack menu while Control is held as it
-  pops up.
-
-Locking again (the same chord, or Lock Editor) puts the menus back. Advisory, not security: the
-code is there to read, and anyone can set `RunTime?` from a PostScript shell. It keeps the
-editor out of the way of people playing, and a hard build is still there when the editor must
-not ship.
+- **Funtime is the base; no build strips the editor.** Don, 2026-12-26: "there is no need to
+  ever reencode, i want the funtime to be the base of all future apps. no need to go back to the
+  non editable runtime", and "make it so we can still remove the editor or plug in different
+  ones, just no need to ship stripped apps any more." There is one build, plain PostScript with
+  the editor, its sheets and the editor objects in, and `RunTime?` false, so `menu.ps` puts Edit
+  Mode and its Meta-E key in every stack menu.
+- **Each stack chooses its editor.** The editor is the `#StackEditor` object in the stack's
+  `Objects`, so removing or replacing it is an edit to that stack, not a different build:
+  - **another editor**: give the object another class (a novice editor, one that only edits
+    SimCity's palettes, PSIBER's views), any class that answers the eleven messages;
+  - **no editor**: take the object out, or give it the dummy class, which answers the messages
+    with nothing; `StackFrame` then says "No stack editor installed!" and the stack is used as
+    it is.
+  A stack can be finished and locked down that way while every other stack around it stays
+  editable.
 
 ### Testing it
 

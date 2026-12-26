@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % SimCity/Stacks/SimCityFundSlider.class: the budget's fund slider
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityFundSlider.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityFundSlider.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /SimCityPanel FindBaseClass [ ] classbegin
     /Max 20 pers inst def

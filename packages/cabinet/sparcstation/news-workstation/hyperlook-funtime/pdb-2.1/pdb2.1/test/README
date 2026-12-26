@@ -1,0 +1,15 @@
+**** INTRO
+This directory contains PdB test programs. Each of these
+programs must execute without errors. 
+
+For completeness counter examples can be found in the
+'fail' directory. Each of these files must fail to
+compile.
+
+**** INSTALLATION
+The Makefile knows the following targets:
+
+install 	-- 
+all		-- test
+clean 		-- clean this directory
+

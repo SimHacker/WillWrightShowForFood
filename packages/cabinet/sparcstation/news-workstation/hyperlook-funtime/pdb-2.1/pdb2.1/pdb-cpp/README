@@ -1,0 +1,11 @@
+**** INTRO
+
+pdb-cpp is copy of /usr/lib/cpp. This directory is only
+here for consitency.
+
+**** INSTALLATION
+The Makefile knows the following targets:
+
+install 	-- install pdb-cpp
+all		--
+clean 		-- clean this directory

@@ -1,0 +1,38 @@
+#include "test.h"
+
+int nrerrors = 0;
+
+/* checks */
+void check(boolean flag, int n)
+{
+	if (!flag) {
+		print("********* error in test ");
+		print(n);
+		print(" *********\n");
+		nrerrors++;
+	}
+}
+
+void checkhead()
+{
+}
+
+void checktail()
+{
+	if (count != 0) {
+		print("*** stack NOT empty ***\n");
+		stack();
+	}
+	if (nrerrors) {
+		print("*** ");
+		print(nrerrors);
+		print(" ERRORS ***\n");
+	}
+}
+
+extern "PostScript" {
+executive
+checkhead
+currentdict /main known {main} if
+checktail
+};

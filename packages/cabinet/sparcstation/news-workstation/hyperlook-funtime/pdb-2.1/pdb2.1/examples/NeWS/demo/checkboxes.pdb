@@ -1,0 +1,44 @@
+/****************************************************************************
+ * File:   checkboxes.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassCheckBoxes demo
+ */
+ 
+#include <tnt.h>
+
+void	doNotify(any *value, ClassCheckBoxes *item)
+{
+	item->PdBsendtarget(["Checkbox : ", sprintf("[% %]",value)],
+		   	    /setfooter);
+}
+
+ClassBaseWindow	*win;
+
+void main()
+{
+	ClassPanel *panel = new ClassPanel(/Absolute, framebuffer);
+	ClassCheckBoxes *Checks = new ClassCheckBoxes(/Grid, framebuffer);
+	char **checklist = (char **)array(16);
+	int	i;
+
+	win = new ClassBaseWindow(panel, framebuffer);
+	for(i=0;i<16;i++)
+		checklist[i] = cvs(i,string(2));
+
+	Checks->setitemlist(checklist);
+	Checks->setlayoutparameters([true,4,4]);
+	Checks->settarget(win);
+	Checks->setnotifier(load(/doNotify));
+	
+	panel->addclient(/Checks, Checks, [0,0]);
+	
+	win->setgaps(5,25,5,25);
+	win->place();
+	win->setlabel("Checkbox Demo");
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

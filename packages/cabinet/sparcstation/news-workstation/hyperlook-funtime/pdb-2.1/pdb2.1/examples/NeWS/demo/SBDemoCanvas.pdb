@@ -1,0 +1,58 @@
+/****************************************************************************
+ * File:   SBDemoCanvas.pdb
+ * Author: Cathy Waite, Turing Institute
+ * Date:   May 1991
+ */
+
+#include <tnt.h>
+
+class SBDemoCanvas : ClassCanvas {
+
+	char	*String = "";
+
+	fonttype	TextFont = scalefont(
+		findfont(/ZapfChancery-MediumItalic),100);
+	colortype	FG = rgbcolor(0,0,1);
+
+	void	ShowString()
+	{
+		Dim	tmp;
+			
+		tmp = self->size();
+		tmp.w = tmp.w/2;
+		tmp.h = tmp.h/2 - 25;
+		moveto(tmp);
+		cshow(String);
+	}
+
+	void	Paint()
+	{
+		setcolor(BackgroundColor());
+		rectpath(self->bbox());
+		fill();
+		setfont(TextFont);
+		setcolor(FG);
+		ShowString();
+	}
+
+	void	updatedemo(float	val, ClassVScrollbar *sbar)
+	{
+		gsave();
+			setcanvas((canvastype *)self);
+			setfont(TextFont);
+			setcolor(BackgroundColor());
+			ShowString();
+			String = cvs(cvi(val),string(3));
+			setcolor(FG);
+			ShowString();
+		grestore();
+	}
+
+	Dim	preferredsize()
+	{
+		Dim 	dim;
+		dim.w = 150;
+		dim.h = 125;
+		return(dim);
+	}
+};

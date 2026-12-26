@@ -1,0 +1,35 @@
+." File:   pdb-comp.1
+." Author: Arthur van Hoff, Turing Institute
+." Date:   May 1991
+.TH pdb-comp 1 "May 1991"
+.SH NAME
+pdb-comp \- Ansi C to PostScript compiler
+.SH SYNOPSIS
+.B pdb-comp
+[
+.BI \-o " outputfile"
+] [
+.I inputfile
+]
+.SH DESCRIPTION
+.LP
+.B pdb-comp
+is the PdB Ansi C to PostScript compiler.
+It is invoked as the second pass of
+any PdB compilation started with the
+.BR pdb (1)
+command.
+.LP
+If
+.B pdb-comp
+is invoked without arguments, it will read an Ansi C program from
+the standard input, compile it and output PostScript to standard output.
+Errors are reported on standard error.
+.SH SEE ALSO
+.BR pdb (1),
+.BR pdb-cpp (1)
+.BR pdb-opt (1)
+.SH DIAGNOSTICS
+.LP
+The exit status is 0 when no errors are found. It is non-zero
+if errors are found.

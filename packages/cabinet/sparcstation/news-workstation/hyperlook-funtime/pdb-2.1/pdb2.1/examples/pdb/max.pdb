@@ -1,0 +1,21 @@
+#include <postscript.h>
+
+operator int max(int,int);
+
+float array_max(int *a)
+{
+	int v, m = a[0];
+
+	forall ( ; v ; a)
+		m = max(v,m);
+	return m;
+}
+
+float array_max1(int *a)
+{
+	int i, m = a[0];
+
+	for (i = 0 ; i < length(a) ; i++)
+		m = max(a[i],m);
+	return m;
+}

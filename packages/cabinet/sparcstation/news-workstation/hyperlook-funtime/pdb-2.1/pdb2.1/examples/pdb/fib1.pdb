@@ -1,0 +1,7 @@
+int fibr(int n)
+{
+        if (n <= 1)
+                return n;
+        else
+                return fibr(n-1) + fibr(n-2);
+}

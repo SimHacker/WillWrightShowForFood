@@ -1,0 +1,464 @@
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+/Stack(UserRequest)()BO
+[1 0 0 1 0 0] 553 366 null null DG
+/HelpText [(This is the User Request stack.\nFill in the form if you want to )
+(be notified by email\nabout new HyperLook releases and stackware\n)
+(becoming available.)]MS def
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+DO] def
+/CardList [/Card(main)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [/Button(IconifyButton)(/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {
+    SetCanvas
+    DrawingData null eq {/OnMouse super send} {
+	Path {
+	    /Value 0 3 -1 roll {1 add} if store Draw
+	} TrackMouse {
+	    /Value 0 store Draw
+	    [Value] /Action Self Send
+	} if
+    } ifelse
+} def)BO
+[1 0 0 1 503 341] 20 20 3 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 17 16 false Bl false Wh 1 DR [
+MX 0 0 16 16 false Bl false Wh 1 DR [
+MX 4 4 8 8 true Bl false Wh 1 0 LI
+MX 8 0 8 8 true Bl false Wh 1 0 LI
+MX 4 0 12 12 true Bl false Wh 1 0 LI
+MX 0 4 12 12 true Bl false Wh 1 0 LI
+MX 0 8 8 8 true Bl false Wh 1 0 LI
+]ME
+MX 1 0 16 16 false Bl false Wh 1 DR [
+MX 1 5 4 2 true Bl true Wh 1 0 LI
+MX 11 9 4 2 true Bl true Wh 1 0 LI
+MX 11 7 4 -2 true Bl true Wh 1 0 LI
+MX 1 11 4 -2 true Bl true Wh 1 0 LI
+MX 2 8 3 0 true Bl true Wh 1 0 LI
+MX 11 8 3 0 true Bl true Wh 1 0 LI
+MX 8 5 0 -3 true Bl true Wh 1 0 LI
+MX 8 14 0 -3 true Bl true Wh 1 0 LI
+MX 11 15 -2 -4 true Bl true Wh 1 0 LI
+MX 7 5 -2 -4 true Bl true Wh 1 0 LI
+MX 9 5 2 -4 true Bl true Wh 1 0 LI
+MX 5 15 2 -4 true Bl true Wh 1 0 LI
+MX 7 9 2 -2 true Bl true Bl 1 OV
+MX 10 6 6 -6 true Bl false Wh 1 0 LI
+MX 0 16 6 -6 true Bl false Wh 1 0 LI
+MX 0 0 6 6 true Bl false Wh 1 0 LI
+MX 10 10 6 6 true Bl false Wh 1 0 LI
+]ME
+]336 472 ME ED def
+/Alternating? true def
+DO /Button(#Done)(/Action {MyStack HideStack} def)BO
+[1 0 0 1 375 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO null DG
+/Objects [/Text(#3)()BO
+[1 0 0 1 15 65] 355 255 2 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false [(This stack is designed to let you get more out of HyperLook.\n\nIt)
+( lets you request the latest information on HyperLook products. )
+(You will also receive advance notification of new releases.\n\nPre)
+(ss the Request button below and fill in the form.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap {txtformat lnmap} def
+/EditLines 15 def
+/Scroll? false def
+/Cursor? true def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/tabWidth 28 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#6)(/OnOpen {	% --
+	TIemail SetValue
+} def)BO
+[1 0 0 1 15 20] 285 30 2 #g null DG
+/LucidaSans-BoldItalic 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (hyperlook@turing.ac.uk) () DC
+/HelpText (A request will be mailed to this address.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap {txtformat lnmap} def
+/EditLines 1 def
+/Scroll? false def
+/Cursor? true def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/tabWidth 32 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#1)(/Action { 
+    [/register] /GotoCard ParentSend 
+} def)BO
+[1 0 0 1 460 10] 75 20 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Request) DC
+/HelpText (Press this button to fill in the request.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO /Card(register)()BO
+[1 0 0 1 0 0] 0 0 3 #g null DG
+/Objects [/Text(#18)()BO
+[1 0 0 1 5 -5] 215 45 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (N.B. Please fill out the form. Any field can be left blank if you like...) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 35 65536] def
+/EditLines 2 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/tabWidth 36 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#11)()BO
+[1 0 0 1 45 290] 95 25 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Name:) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#13)()BO
+[1 0 0 1 45 265] 95 25 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Address:) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#14)()BO
+[1 0 0 1 45 140] 95 25 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Phone:) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#15)()BO
+[1 0 0 1 330 140] 65 25 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (E-mail:) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#16)()BO
+[1 0 0 1 -5 110] 145 25 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Area of Interest:) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Name)(/OnOpen {\(USER\) getenv SetValue} def)BO
+[1 0 0 1 140 290] 240 25 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true null (arthur) () DC
+/HelpText (Fill in your first and last name here.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? true def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(Address)()BO
+[1 0 0 1 140 175] 240 110 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
+/HelpText (Fill in your full postal address here. Don't forget the postal code and country.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 65536] def
+/EditLines 7 def
+/Scroll? true def
+/Editable? true def
+/EditTrans? false def
+/EditBox? true def
+/EditAutoIndent? true def
+/Adjust /Left def
+/tabWidth 28 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Telephone)()BO
+[1 0 0 1 140 140] 200 25 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+/HelpText (Fill in your phone number here.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? true def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Email)()BO
+[1 0 0 1 395 140] 140 25 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+/HelpText (Fill in your email address here.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? true def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(Interest)()BO
+[1 0 0 1 140 60] 395 70 34 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+/HelpText (Fill in your areas of interest. For example:\n- Robotics\n- GIS systems\n- OpenLook user interfaces\n- etc.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 65536] def
+/EditLines 4 def
+/Scroll? true def
+/Cursor? true def
+/Editable? true def
+/EditTrans? false def
+/EditBox? true def
+/EditAutoIndent? true def
+/Adjust /Left def
+/tabWidth 28 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#10)(/getValue {	% name -- str
+	MyStack exch FindObject /Value get
+} def
+
+/Action {
+	MyStack HideStack
+	TIemail	\(mail -s "HyperLook Information Request" %\) sprintf
+	pipe exch pop
+	dup HLVersion \(HyperLook version %.\\n\) fprintf
+    	dup
+    	\(If this mail bounces please fix the address manually.\\n\)
+	fprintf
+    	dup
+    	TIemail \(The original address was: %\\n\\n\) fprintf
+    	dup
+    	TIaddress \(If all else fails use snail mail:\\n%\\n\\n\) fprintf
+    	dup
+    	\(Thank you for your request\\n\\n--Start of Form --\\n\)
+	fprintf
+	dup /Name getValue \(--Name\\n%\\n\) fprintf
+	dup /Email getValue \(--Email\\n%\\n\) fprintf
+	dup /Telephone getValue \(--Tel\\n%\\n\) fprintf
+	dup /Address getValue \(--Address\\n%\\n\) fprintf
+	dup /Interest getValue \(--Interest\\n%\\n\) fprintf
+	dup HLVersion \(--Version\\n%\\n\) fprintf
+	dup HLDistribution \(--Distribution\\n%\\n\) fprintf
+	dup HLComment \(--Comment\\n%\\n\) fprintf
+	dup SerialNr \(--SerialNr\\n%\\n\) fprintf
+	dup CustomerName \(--CustomerName\\n%\\n\) fprintf
+	dup RunTime? \(--RunTime\\n%\\n\) fprintf
+	dup \(-- End of Form --\\n\\n\) fprintf
+	closefile
+	[\(Mail sent to \) TIemail append
+	\(Thanks for your request.\)] ShowMessage
+} def)BO
+[1 0 0 1 460 10] 75 20 34 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Send) DC
+/HelpText [(Press this button when you filled in the appropriate fields in t)
+(he form. Mail will be send to The Turing Institute requesting mo)
+(re information.)]MS def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/Creator (dug) def
+/Cdate (Mon 23 Dec 1991 16:48) def
+/TrashDelay 10 def
+/StackShape BD
+MX 0 0 552 364 false Bl false Wh 4 DR [
+MX 0 0 552 364 true Bl true 1 0.87 0.75 1 RE
+MX 8 332 532 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI
+MX 272 0 280 172 false Bl true 1 0.75 0.75 1 [0 0 280 0 280 172] PO
+MX 364 0 188 112 false Bl true 1 0.5 0.5 1 [0 0 188 0 188 112] PO
+MX 9 331.800 147.4906 26.3992 true 1 0.75 0.75 false Wh 1 /Times-Italic /Left
+[(Request Information)
+] TE
+MX 10 333.800 147.4906 26.3992 true 1 0 0 false Wh 1 /Times-Italic /Left
+[(Request Information)
+] TE
+MX 392 176 143 138 false Bl false Wh 1 null IM RC
+Y¦j•      Š     /_        ,şïßÏ¿¾½¼»º¹¸·¶µ´³²±°¯®­¬«ª©¨§¦¥¤£¢¡ Ÿœ›š™˜—–•”“’‘Œ‹Š‰ˆ‡†…„ƒ‚€~}|{zyxwvutsrqponmlkjihgfeXRK?/şïßÏ¿¾½¼»º¹¸·¶µ´³²±°¯®­¬«ª©¨§¦¥¤£¢¡ Ÿœ›š™˜—–•”“’‘Œ‹Š‰ˆ‡†…„ƒ‚€~}|{zyxwvutsrqponmlkjihgfeXRK?/şïßÏ¿¾½¼»º¹¸·¶µ´³²±°¯®­¬«ª©¨§¦¥¤£¢¡ Ÿœ›š™˜—–•”“’‘Œ‹Š‰ˆ‡†…„ƒ‚€~}|{zyxwvutsrqponmlkjihgfeXRK?/baab€abaa_€abab€abaac^ac€a^a_ac€ababb€a^b^ab€a^a_acaaba^acab€abb^€ac€abaacb^€abc€abaab_abaabaa^bba_abaa_€a^bb€a _acab€a^a^ac€ab€ac€a^aba_ab€a^abab€a_a^€ab€ab€a_aa_€a^a_aa_aab€abaabba_aa_€a€baab€ab€aba_€abaab€a _^abb€abbab€aba^^€abaabb€a^cacb€ab€a^abc€a^€acab€ab€abb€a^bab€a^ba_b€ab€aba^a^a^aab€a^bb€aba^cc€a a_€ab€ac€ababc€abacab€ab€a_€ab€acacaab€ab_€aca_aabaa_^abb€aba^aa^acb^abaa_€abaa €ab€
+ab€abaa^aacab€a_€abaabb^€ab€acaac€a^aa^^€a^€abaab€ab^b€acaab€ab€abc€abb€a^€a^aabaa_€a aacaab_€ab€abaab€ab€abb€ab^€ac€a_aabb€ac€abaa^b€ab€a_aa^ab^aa_€aca_b_baba_ab€aba_^€ac€aba^aabcab€acbab€a c€a^ab€a^b€a^€ab€a^__^abc€abaabaabab€a^€a^_aab€abb€ab€aba_€ac€abab€aca^babaabaacab€abacaba a^a^ac_ac€abaabc^acac€ab€ab€a^€ab€a^^aba_acaaba_acabaac€a^aca^€ab€a^ba_€a^€abaab€ab€a_a^^b€a_ba^ab^aba €abaa^aba_a^ba_€ab_aabacaa_b€a^bcaa^a^cc^€ac€aba^€ab€a^abb€abb€abaab^€ababa^€a^€aca_€a^aaba^b_abaa_aa^€a €ab€ab€a_aa^€abab_^aa_aa^acaabaab^acb_€a^b€ac€aba^_aab_ac€b€ab€ac€a_aa_acbb^€abbaabac€ab€acab€	a^€a €a^ac^a_€a^aa_abaa^aa^€
+aba^b^ac€abbabab€a_abab€a^€ab€	ab€a_€a_ac€ac€ab_a_€a^^ac_^€ababaabacb€ac€a^aaba a_€ab_€abbaab€a^_ba_a_€ab€a^bc_€a^€abc€a^_€ab€ab€a_€ac^€	a^ababacb_c€a^€a^aacacaaba_abab^aca_ac€a_aa ^cb€a_€ab€a€bacb^abaabaabc€ab€abcab€ab€ab€aba^_ab_€acaca_€a^aacb€abb€a^bb€ab€a ab_aa^€a^€ab€ac€a_a^aacaa^ba^€acab^€a_aab^baa_€a_€acaabcaa_^€ab€a^_€ac^^€ab€abab€ab€a_cab€a a^b€a^baacac€ab€	ab^ab^abbab^aab€ab€a^€a^abbaa^a€c€abaa^€ab€ab€ab_a_€ac_b€aba_b€a_€a_^€a €abaac€a^aa_baa^acaab€a^aa^aaba_€abaab€abab^a^b€ac€acbaa_€a_a^€a_aabba^€ababaa^aa^caab€abac€a^aacaa^aa ba_^€abba^€a^€ab^€aba^bba^aaca_cb€a^ab€a^€a^^€ab€acbb€ab€a^€a^ab€a^__^€	ab€ab€a_baa_€a ^€abababa^€a^€acc€ab€ab€abaa^bc€a^^ba^€a_a^€abaab€aba^ac€a^€a^€a_b^€abab€abaa_b^€a ac€abb€a_€abaa^€a^b€a^aa^aa^aa^€a^a^abbaabcab_€abaab€a^€ac_€ac€a_c€a_acab€ab^€a_c€ab€abb^c€a €abaac€accabab^€a^a_a^aa^aaba^b€ab€	a^a^^aa^c€a^€abab€a_aac€a^aaba^€ab€a^aa_€acaabaaba_aa^€aca^€a b^a^ab€a_€ab€abbaa^^a^a_aabba_€a_a^€ab€	a^€a_+__^ab€a^b€a^ab€ab€a^€ac€ab€ab€abaab^aa^€a_a €abaa^ab€
+a^€	a^_b_^b^€a^€abaa^€a^a^bac€a_^^D^Q^__abb€a_aa^aab€abb€aca_€a_€	a_€ab^a ^abaab_aab€ab^€ab€a_a^_a^_a^a_^^€ab€a__aab€a_a^€a^8€8D+abacb€a_cbaab_ab€a_€a_c€acab€abaa^€ab€abaab€a ca^aac€abba^€aca_^_€a^_^a^Q__a^_^^€a__b€a^€a^^babaa_a^^D^a_aa^a^€	abaa_€a_aab^€abac€a^€ab€ab^aa^aa €a_€abaabaa^_^__a^Q_€^Q^a^_^_^a^^aab€a^a^ac_a^aa^b€a_a_aaba^Dbc€	acbca^€abac€ab€ab€a^€ab^€a_aab€a abaab€a_a^aab^€_^€_Q_€^a_^^a^^_^^DQ^^Q€ab€a^a^b^ac€acac_b^Q^ab€a^€a^€a_€aba^c€a^€acaa^a^€abaa_^€a^a^^a 8Da_a^ab€a^_€^_^^a__€^_€^aDD^Q^€Q^^Q€a_bbaabaab€a_€a^^bb€abaabcb_€ac€	abaa^€aba^abaac€aba^aab€a^a^aabba^babb€ab_^a €8aacaba^_^_a_^^_^_^_^Q€^QDQD8€D^Q€DQDD^QDaa_aab€a^€a_€a^caab€abaab€abaa^€abaa_€a_baabaab€a^bbaba_€a^aac€abaa +€8aa€_Q__€^_^^D^^€DQ^€D^€D^DDQbabb€a_€a_a^€acaabaa_ba^^baababaa_€a^b€a^b_€a_abca^€a_ac€	a_ba^€ab€a +€8^€_^a^_a€^_€^DD^DD€Q€	D88a€D^QQ€aba_a_€abaa^b€ab€abab€a^_^€a_€ac_aaba^aabbaa_^_^€a^a ++88+Q^aa€^€D^€QDQDQQDQDDQD€8D+_D8€DQ^^bbaab€ac^abaa^abab€a^a__€acaa^a^€abaab€a_€a_€ab€a_b€	a €++88+a__^a€^Q^€DQD^QDD^€DQ€8DD€8€DQQ8aabaa^^cb^aa_abba_ab€a^aabbaa^bab€abab€a_^€ab€a^_a^€a_aaba^^€abaa €€8D^Q€^€D^DQQD€QDQ€D8DD8DD++8+€8DD€8€D8€a^a_a_aabba_ab€abaa^€ab_€a^ab€a^a_c€ab€acaab€a^bb_€a^€a^aa_a €++8+^^€D€Q^Q€D€8DD8D€8D8+€8D+8Q8D8Qb^baa_€a€baa_b€
+a_^^babb€a_€a^aa^€a^€a_b€abb€a^a^€a €€+€D€QDQQ€DQ8D€8€D€8D88D8+8+8+8+_€8Q^8D__baa^bbaa_b€ab€a^€a__^€abbaa^aab^abab€abaab^€ab^€a 8+€€+88QDDQQ^^€D€8++€8€DQD€8++^Q8++€8a^€abba^ab€a^aa^a^cb€a_a€babaa^€a_a^€ac€ab€a^abaab€a a€€+88€D€8€D8DD8D€8++€8++8+++88D88aa^abba^ab€aba_€ababa^€ab€	a_c€a_baa^^€a_€ab€a^^a^€a €8€++88€D88D€8€D88€D88D88€+8+8€€8+88€8+aabba_abba^aa^€a^€a^aacaabaa^^b€a_ab_^€a_aab€a_aa ^€€€+88DD€8€D€8+8+€€+88+€8+€^8+abba__baa^_ac_€a^aa_€a^€ab€acaab€a_€abaab_aaba_€ab€a^_a €^€++8+€8€D8DD€8++€888+€8€€8+8bbaa_ba^aa_€abbaa^^aab^^_ab€aba^a^€a^^ab_^€a^€a_aa 8+€+€8€D€8+8+88+€8+++€_8b€a_bb^a_€a€_a^ac€aba_€a^€a_€ab_^aab€ab€a a€+€+88D8DD€8€+€888++€   ^88b€a^ab€aba^aabab€a^a^b€a^€abb€a_b€a__€a_ab€a^€a_a   +€+8++€D€8€€
+8€ +a88bbaa^ab€ab€a^aaba_€a^baa_€a_b_€a^a^€a^a_aa^€abaa   D€+++88++€	8+€€8a88bba_ab€abaa_ab__aa^a__€a_€a_€a^ba^aa_^€abaa^€a_aa €  a€€+^+€8+€€€€D_+bba__b€ab__baa^aabb^aab€aQa^aba^a_b€ab€a€_bba^ab€a^bba^a   €8+8^+€8€€€€€+D++_bbaa_ba^€a^€a_^^€a_€ab^b€a__€a_aa^a_€a^bb^_€a^aa_a €  a€€^+€8++ €+€8aD8bbaa^abaaba^baa_b€ab€a_€a_abb€a_€a^aa_aQ€a_€	a €€ D€^+€8 €€€8D8DDa8+8+bbaa^ab8€ab€a^a^aa_aa_aabab^a_a^€ab_a_€ababa__€a^a €€8^_€8+€++€8€D_8€+8+€ba^ab88^aab^€a_€a_€a_a^a^€a_^€abaa_b€a__€
+abaa €€_^Qa€8+€€ €+8+€8€D^€8Qbaa__b+8a^aa^€ab^€a_a__€ac^_aab€a^_a^_aa_ca_a_^€ab^b€a +€€€+DQ^+€ €++€8DD8DD8DDQDQDaaD€8bba__b^+8_^abaa_a^_€aba€^_€abaa_€a_€a_a_a_a^€a^€a +€+€€€€^_a8 €+8+€8€DQQ^^c_aD8DD88bba__bb88_€ab_aabb€abaa_^€a_ab€a_aa_a_baa_€a^_€a^abc€a €++88€€aababb^D8€D8€DQ^8QQD^a_^a€D88bbaa^ab8ab€a^a^^€aba_a_b€abb^bb€a_a_b€a^€a8€+88a a8++€€D^8+aab^D8+8^aDDQ€DQQQ8QQ€^a_b8€D8bbaa^ab+8€a^_aa^^€a_€a^a^b^€a_a_€a^8€+8+88a €8+++€€8€^Qab^8€+8DDQ^DQ^Q€^D^8€^QQ€Dbbaa^ab++8_€a__aa^aa_a^^aa^8++€	8D88€+€8a D€8+88+€DaaD_^ €ba^€€+8Q^^QQ€^D8D€^QQ€D€ba^_b++8aababb€a_aQaa_^8++€8€+a €D€8++€^^€a^^€^a^€€+++88+€^QD888^^QQDDQDbba__bb++__a_D++€8D€8€+a QD8D€8€^cQ€a_€a^8€€€++^€D888€^QQDDbba_^ab++€8D€8DD€8D€8€+€8a DQ€D€8+++^aac€a8€++^b8 €€€8^Q€D€8€8€^QDbbaa^ab+8D88DD8DD8€D88DD8€D€8a Q€D8D€88+^QQaacb_€€+a^a€€^^Q€D+€8€^Qbbaa^abaQ€D8DD88€DQQDD€8+8+8a QD8DDQ8€D€8Qa^_^aac€+_^€€€8^^8€D88+€8^^€ba^_ba8_8DQDQDDQQDD€8€D8€D€8a QDQ8€D8D88D^€ab_a^++8+8^€^++DQ€D+8€8^€ba__b^^8D+€D8D€8D€	8€D€a QQ€^€Q€D^c€accQ++€8_ba€ 8€€+Q€D88+€8^bba__bbD^D+€D€8+€8D8Da8a €Q^€Q€D^acc^aacb€+€8D8a^€€8++8€D88+€8bba_^aa^+8€D€#8€Daa€8a a^^Q^Q_€QDQ^baabD_^^8+88D€8a^+€^8+++8€D8+88bba_^aa+DQDDQ€D€8DQQD€8aa aD^QQ^Q_€Q^acbaabc^a€+€8DD8ba8+€8+€+€88Q++8QDD88+8bbaa^ab8+€D8DD€8DD€
+8aa €a^^a^Q^Q^€abbD_ac_8+88€DbQ€8+++€88€+€+8QDD88bbaa^_bD+€D8€D€8€D8€D€8a aaDaQQa^QD^ac€a^b_^_b€8D8€Da^€8+D8++8+Q88€Q€€+8QDD88€ba__ba8+8D88€D8DD€8+€8a€8a8aa ^aa^€aQ^^baacab_bb^_a8€Da^D8D€8+€8^88€Q €+€D8^Dbaa__ab8€8D88€D€8€a ^_^_^aa^^a_c__b€^bb_aDD8€DabD8€D88+€8+88€D€8€++88DQ88baa_^abQ8€D8€D€8DD88D€8€DaDDa ^_a€_^_a_a^c_aba€^baD8€D^^€D8€D€8DD€+8DDabbaa^_DQ+€8€D88D€8D8€D€8€Da €a€_€^a^aQb_^b€^ab€
+Da^€D8DD88€D€+++88^_^Q8DQ++€
+QQDQDQ8D€8€DQ€D€a _^€_€^DD_^a^^ba_aQDD8DD88€D+bDQ€	D€8€D88€€+€8b^D8DbQ8+€€8DD€8€Da €^_€^ab_aa__a8aa€D€8€D8a^^DDQ€	DQ€D€8€ 8D+a€ba_a_8+€€8+€8€a ^^__^__€^Db_^_baaba^€D88€D8€D8bb^€Q€DQ€D€8+€ +8+€ba^ab8+€€$8a __a_a€_^^D_bDb€abb€D8DDQDD8DD8a€^QD88€DQD^€DQ€D€8€ +a^bba^abD€€8+€8a _€a_aa€_Q8aaba^aab€DQDQD8€Da€^DD8D^DDQ€D8D88+Qbba^abD+€+€88+€8+€8a ^__a_€a€_^^+€a^€DQDQQ€DQDD88D€QD€^€D8DQ€D€8+++^_8a^abD+8€€8aa8€a€8aa ^^€_^€_^__€^Q€D€QDDQ€DQDDQD€QD€Q++€8^D^Q€D€8++8bb_abD++€€8€aDa€DaaD€a88a a^^__^€_^_^^€QDQQD€QD€QD€QDQDD€QD^bb^+^^D^Q€D€8+++b^+_^aa8€€8a88a88€a8a€8aa a€^_^^DDaa^^QQD^^€D€QD€QDDQQD€Q€Da^D8€+8^^Q^€Q€D88DQ^D+^aba8€DDQ€€€8€aDa€8a QD€a^QQ^€_Q+€DQDQDD€QDD€8€a8^+€88+€^QQ€DQ€8_8b^_+^ab^D^bb+€€^€
+++€8€a€8€a€8a €aQ^Q€^DD^^Q+€D8€D€88€a8QD€88QD88€^Q^€D8Q^DQa8ababb_+€^€
+++€8+8QDDaD€8€a8€a€8a €aD^D+88D8D€8++€aQ8++88DQD8++€^Q^^a^8_aQb+ +^€^^Q€8++8+€8€a8€a8a€8a €a^D€+€
+aD8€+8D8€a€8a^_^D_+bQ +^^+^^8€88+€8aa88aa8a8€a€8a €.aDD^aaD++8D8^Q8Q^aaaa^b^8 ++^+€^€Q^^€€8D€a€8a 8€$aDQ_€a_^D€88DDQ€aD€€8++ +b++€^D€Q^^€
+88aD€a€8a +8€aD^_€a^QD€	8Q+88D8Q88+8D^^D^D€8+8++€^D€^€
+8DD€aD€aD€aD€a€8a €+88€aD^_€a^QD€8_+88D8€D8D8DQD^€D88++^€€^€8€
+D8€D8aD€a €
+DQ^€a^QD€8a^^_8D8Q€8D^D^Q^DD88++DD^€^^Q€
+€D€a €8D€aD8€$8a€^aD+Q++88D^D^QDD8+8+ 8D^D_€,€^^Q€DQDQQ€DQDQ€
+Da Q€aD+€	€"8aQQ^D8+88D^D8^Q^DD+8+8^_D€^Q€8^^Q€€Q€D8€D€aDDa €7€8_aa^^Q888DDaa+88^Q€D88+^__D^
+	4
+
+A€Q^^8€QQ€	D€a8aa €,€8QQ€88Q888DQaa^^a8DQ^€D€8D_^€=€
+€^€
+€D8D8DaD€a8a €	-€8+QQD8€D88D+aa€^aaQ^^QQ8+DQ^DD€€C€€€^€€D8€D8D€8a €5€8Q888DD€a8DD+Daa^^a8D^a^€_^_a^D	9€
+D€€€^€€D8D€
+8a €€8^++8Da_€^aQDD+€D€aa€_a^^X€MOX€MO^^Q€€
+8€+8+a €5€8Q++DDQ^8€Q^^^+8^D8+b€a_bD€	^W€^^Q€€8a €%€8€_a8DQa€^aQ8+8DQ8^€b€0€?D^^D€€a8aa€8a €.€8€^aaD^aa__^D^8+8DQ8€_bb_aa$^€'L-Q^^€€aDDaDaa€8a €(€8a8^_^a^^D+88^_^8+8DD8bb_aa*^%€F€^€€^€DQQ€Daa88a €6€8a^^aa^^DD88Da^8+8DDQbba_a8/^[9B]^V 
+€€^€QDD8DDaa8€a €5€8D^^+DQ^8+8D_aDD€^QQ+bba^a_€)Z^^I€€^QQ€€Daa€Da €	$7€8DDQD_^88Qa_DD^QDQD8bba^ab€€9^\2€€^€€	a €-€8D88D_€^_aQDQQD^^^ba^ab€/U^EC€D^^Q€€8a €.€8_Q88D__a€^a_8QDD_€^Qba_ab€
+€L€€^8€€8+8a €,6€8a_+Q^^a^D^Qa€8DQ8€Qba^a^€ :€&O
+€€^€+8++88a € %3€8_aa_DQ8a8Q^^€8^DQ^D+b€0€^€€^€€+a €!/6€8aQ_^^€8Q8^D€b€;YLM$€€^€€+a €#$06€%8€8^88€
+€W€,P€^€8++a €$#,4€87€8++^^^€6€HI€8€^€88a €'*4€872*# €!+€8€Q++€$^7Z]-€€Q^^Q€8a €(	#(**)('	€€8+D€^+€O]€^W?€€€^+€a €,€	€€8+++€€"€€Q^^€a €E	+€
+8QDDQ€€^)€€^Q^€a €I!€8€D8_^^D€]^2=W\€€^€a €M€88€D+€^3	F€€+€^€a €P€aQD€&[%!	JC€Q^^Q€a €Q+D€€W35^^P€€^D€
+a €R	€€€	F€Q^Q€	a €S€€P€^]€^QQ€a €U€€Y€^[	€QQ^€a €V€€€2Q€+^Q^€a €W€€^H€D€^€a €_€€^^QQ€a €_€9€F€€^D€a €[€€J€	^5€^QQ€a €\€€L'€,*7 €€^€a €]€€@€€€Qa €v1€8€Qa €w&]0€Q^Qaa €x62€QQaQa €y:W€^G)€€a €z6^Y(++]*€^Qa €z\€T€aa €{8€D€a €n€"E€AI€a €a  IMG
+MX 392 314 142 -138 true 0.65 0.65 0.65 false Wh 4 RE
+]40 480 ME ED def
+/StackPath {0 0 moveto 0 365 lineto 553 365 lineto 553 0 lineto closepath} def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Resizable? false def
+/ScreenX 503 def
+/ScreenY 439 def
+/MinWidth 400 def
+/MinHeight 300 def
+DO HLEND

@@ -1,0 +1,73 @@
+{
+NS_NAME=Types
+NS_ATTR=((NS_MANAGER,string,<$CEPATH/tns_mgr.so>))
+NS_ENTRIES=(	(
+(TYPE_NAME,type-id,<stack>)
+(TYPE_OPEN,call,<HLHOME/bin/showstack $FILE>)
+(TYPE_ICON,icon-file,<ICONHOME/stack.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/stack_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+(TYPE_PRINT,string,<cat $FILE | mp -lo | lpr -h>)
+)	(
+(TYPE_NAME,type-id,<hyperlook>)
+(TYPE_OPEN,call,<$FILE>)
+(TYPE_ICON,icon-file,<ICONHOME/hyperlook.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/hyperlook_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+(TYPE_PRINT,string,<cat $FILE | mp -lo | lpr -h>)
+)	(
+(TYPE_NAME,type-id,<drawing>)
+(TYPE_OPEN,call,<HLHOME/bin/hyperdraw $FILE>)
+(TYPE_ICON,icon-file,<ICONHOME/draw.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/draw_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+(TYPE_PRINT,string,<HLHOME/bin/drawps $FILE | lpr>)
+)	(
+(TYPE_NAME,type-id,<class>)
+(TYPE_ICON,icon-file,<ICONHOME/class.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/class_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+)	(
+(TYPE_NAME,type-id,<script>)
+(TYPE_ICON,icon-file,<ICONHOME/script.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/script_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+)	(
+(TYPE_NAME,type-id,<hyperdraw>)
+(TYPE_OPEN,call,<$FILE>)
+(TYPE_ICON,icon-file,<ICONHOME/hyperdraw.icon>)
+(TYPE_ICON_MASK,icon-file,<ICONHOME/hyperdraw_mask.icon>)
+(TYPE_BGCOLOR,color,<207 207 207>)
+(TYPE_FGCOLOR,color,<0 0 0>)
+)
+)
+}
+{
+NS_NAME=Files
+NS_ATTR=((NS_MANAGER,junk,<$CEPATH/fns_mgr.so>))
+NS_ENTRIES=(	(
+(FNS_TYPE,refto-Types,<stack>)
+(FNS_FILENAME,str,<*.stack>)
+)	(
+(FNS_TYPE,refto-Types,<hyperlook>)
+(FNS_FILENAME,str,<hyperlook>)
+)	(
+(FNS_TYPE,refto-Types,<drawing>)
+(FNS_FILENAME,str,<*.draw>)
+)	(
+(FNS_TYPE,refto-Types,<class>)
+(FNS_FILENAME,str,<*.class>)
+)	(
+(FNS_TYPE,refto-Types,<script>)
+(FNS_FILENAME,str,<*.script>)
+)	(
+(FNS_TYPE,refto-Types,<hyperdraw>)
+(FNS_FILENAME,str,<hyperdraw>)
+)	
+)
+}

@@ -1,0 +1,37 @@
+/****************************************************************************
+ * File:   vscrollbar.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt  VScrollBar demo
+ */
+
+#include <tnt.h>
+ 
+#include "SBDemoCanvas.pdb"
+
+ClassBaseWindow	*win;
+
+void	main()
+{
+
+	ClassVScrollbar	*sb = new ClassVScrollbar(framebuffer);
+	SBDemoCanvas 	*can = new SBDemoCanvas(framebuffer);
+
+	sb->setparameters(0,10,101);
+	sb->settarget(can);
+	sb->setnotifier(/updatedemo);
+	sb->setpreviewer(/updatedemo);
+	sb->setvalue(37);
+
+	can->updatedemo(37,null);
+
+	win = new ClassBaseWindow(can, framebuffer);
+	win->addclient(/East,sb);
+	win->setattribute(/Footer?, false);
+	win->setlabel("ClassVScrollbar");
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+extern "PostScript" {main newprocessgroup currentfile closefile};

@@ -1,0 +1,79 @@
+#include <postscript.h>
+#include <graphics.h>
+
+#define NR	10
+
+/****************************************************************************
+ * File:   textpos.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Compute an index into a string given an x position.
+ * Two methods are used:
+ * 	1) textpos -- linear search
+ * 	2) textpos_binary -- binary search
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+int textpos(char *str, float x)
+{
+	int i, n;
+	float w;
+
+	for (i = 0, n = length(str) ; n > 0 ; n--, i++) {
+		w = stringwidth(getinterval(str,i,1)).w;
+		if (x < (w/2))
+			return i;
+		x -= w;
+	}
+	return i;
+}
+
+int textpos_binary(char *str, float x)
+{
+	int len, mid;
+	char *s;
+	float w;
+
+	if ((len = length(str)) == 0)
+		return 0;
+	if (len == 1)
+		return (x > (stringwidth(str).w/2)) ? 1 : 0;
+
+	mid = len/2;
+	s = getinterval(str,0,mid);
+	w = stringwidth(s).w;
+
+	if (x < w)	
+		return textpos_binary(s,x);
+	else
+		return mid + textpos_binary(getinterval(str,mid,len-mid),x-w);
+}
+
+void main()
+{
+	char *str = "Arthur van Hoff, Beltstraat 94a, 7512 AB Enschede, Holland";
+	int pos1 = 0, pos2 = 0, pos3 = 0;
+	int w;
+	int n;
+
+	setfont(/Helvetica,24);
+	w = stringwidth(str).w * 0.9;
+	for (n = 0 ; n < NR ; n++) {
+		pos1 = textpos(str,w/3);
+		pos2 = textpos(str,w/2);
+		pos3 = textpos(str,w);
+	}
+
+	print(["textpos = ",pos1,", ",pos2,", ",pos3,"\n"]);
+
+	for (n = 0 ; n < NR ; n++) {
+		pos1 = textpos_binary(str,w/3);
+		pos2 = textpos_binary(str,w/2);
+		pos3 = textpos_binary(str,w);
+	}
+	print(["textpos_binary = ",pos1,", ",pos2,", ",pos3,"\n"]);
+}
+
+extern "PostScript" {executive main};

@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityPanel.class: a panel holding SimCity's controls
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPanel.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPanel.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (SimTNTFixes.script) IncludeScript /CardObject FindBaseClass [ ] classbegin
     /Matrix [ 1 0 0 1 200 40 ] def

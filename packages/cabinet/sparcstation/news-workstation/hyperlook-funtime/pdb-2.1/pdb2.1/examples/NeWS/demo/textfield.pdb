@@ -1,0 +1,119 @@
+/****************************************************************************
+ * File:   textfield.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassTextField demo
+ */
+
+#include <tnt.h>
+
+void	notify1(char *value, ClassTextField *item)
+{
+	item->PdBsendtarget(["", sprintf("Field 1: %",[value])],/setfooter);
+}
+
+void	notify2(char *value, ClassTextField *item)
+{
+	item->PdBsendtarget(["", sprintf("Field 2: %",[value])],/setfooter);
+}
+
+void	notify3(char *value, ClassTextField *item)
+{
+	item->PdBsendtarget(["", sprintf("Field 3: %",[value])],/setfooter);
+}
+
+void	notify4(char *value, ClassTextField *item)
+{
+	item->PdBsendtarget(["", sprintf("Field 4: %",[value])],/setfooter);
+}
+
+void	notify5(char *value, ClassTextField *item)
+{
+	item->PdBsendtarget(["", sprintf("Field 5: %",[value])],/setfooter);
+}
+
+Point	ClassPanel::layout_pos()
+{
+	return(xysub(POSITION(/SouthWest,PREVIOUS),0,5));
+}
+
+Point	ClassPanel::text1_pos()
+{
+	return(POSITION(/NorthWest,PARENT));
+}
+
+
+Point	ClassPanel::text4_pos()
+{
+	return(xysub(POSITION(/SouthEast,PREVIOUS),0,20));
+}
+
+ClassBaseWindow	*win;
+void main()
+{
+	ClassPanel *panel = new ClassPanel(/Calculated, framebuffer);
+	ClassTextField	*text1, *text2, *text3, *text4, *text5;
+
+	win = new ClassBaseWindow(panel, framebuffer);
+	panel->setlayoutparameters([/NorthWest, load(/layout_pos)]);
+
+	text1 = new ClassTextField(panel);
+	text1->setnotifier(/notify1);
+	text1->setvalue("Sample Text");
+	text1->setminimumvisible(11);
+	text1->setcaret(6);
+	text1->settarget(win);
+
+	panel->addclient(/text1, text1, [/NorthWest, load(/text1_pos)]);
+
+	text2 = new ClassTextField(panel);
+	text2->setnotifier(/notify2);
+	text2->setvalue("More Sample Text");
+	text2->setminimumvisible(16);
+	text2->setcaret(11);
+	text2->settarget(win);
+
+	panel->addclient(/text2, text2, []);
+
+	text3 = new ClassTextField(panel);
+	text3->setnotifier(/notify3);
+	text3->setvalue("Still More Sample Text");
+	text3->setminimumvisible(21);
+	text3->setcaret(17);
+	text3->settarget(win);
+
+	panel->addclient(/text3, text3, []);
+
+	text4 = new ClassTextField(panel);
+	text4->setnotifier(/notify4);
+	text4->setvalue("Read Only");
+	text4->setminimumvisible(10);
+	text4->setcaret(0);
+	text4->setreadonly(true);
+	text4->settarget(win);
+
+	panel->addclient(/text4, text4, [/NorthEast, load(/text4_pos)]);
+
+	text5 = new ClassTextField(panel);
+	text5->setnotifier(/notify5);
+	text5->setvalue("Inactive Field");
+	text5->setminimumvisible(10);
+	text5->setcaret(0);
+	text5->setvisualstate(/Inactive);
+	text5->settarget(win);
+
+	panel->addclient(/text5, text5, []);
+
+	text1->setnextfocus(text2);
+	text2->setnextfocus(text3);
+	text3->setnextfocus(text1);
+
+	win->setlabel("ClassTextField Demo");
+	win->setgaps(10,20,0,20);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

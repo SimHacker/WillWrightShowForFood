@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/stacks/system/DocBrowser.script: the DocBrowser's script
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/DocBrowser.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/DocBrowser.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /MyPrinterCmd { PrinterCmd } def
 /CurrentClass /HyperLook def

@@ -1,0 +1,85 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   drawps.1
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH drawps 1 "May 1992"
+.SH NAME
+drawps \- convert HyperLook drawings to PostScript format.
+.SH SYNOPSIS
+.LP
+.B drawps
+[
+.B \-epsf
+] [
+.BI \-scale " f"
+] [
+.BI \-hdr " hdr"
+] [
+.I file
+]
+.SH DESCRIPTION
+.LP
+.B drawps
+is a filter to translate HyperLook drawings produced
+with the 
+.BR hyperdraw (1)
+graphics editor into PostScript or Encapsulated PostScript format.
+.LP
+Input is taken from the standard input, or from the
+specified file. The output is produced on the standard output.
+.SH OPTIONS
+.TP
+.B \-epsf
+Generate Encapsulated PostScript headers. These files can
+be imported by other programs.
+.TP
+.BI \-scale " f"
+Scale the drawing by the indicated factor. The factor must be a floating
+point number greater than 0.
+.TP
+.BI \-hdr " hdr"
+Use this header when generating Encapsulated PostScript files. Some
+programs insist on a particular header string. The default is:
+.BR "!PS-Adobe-2.0 EPSF-1.2"
+.SH EXAMPLES
+To print a drawing at 50% magnification use:
+.LP
+.nf
+.ft B
+		drawps -scale 0.5 logo.draw | lpr -Plw
+.ft
+.fi
+.SH ENVIRONMENT
+.LP
+.B drawps 
+requires that the
+.B HLHOME
+environment variable is set.
+.SH FILES
+.TP
+.B "$HLHOME/lib/ps/drawlib.ps"
+PostScript printer initialization file.
+.TP
+.B "$HLHOME/lib/ps/lib.ps"
+.B drawps 
+initialization file.
+.SH SEE ALSO
+.BR hyperdraw (1),
+.BR hyperlook (1),
+.RI "the " "HyperLook Manual" .

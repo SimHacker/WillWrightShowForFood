@@ -1,0 +1,217 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_any.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_any 3 "May 1992"
+.SH NAME
+hl_new_null, hl_new_boolean, hl_new_number,
+hl_new_string, hl_new_string_body, hl_new_name,
+hl_new_array, hl_new_array_body
+\- create 
+.B hl_any 
+data structures.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.LP
+.nf
+.ft B
+hl_any *hl_new_null()
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_boolean(flag)
+int flag;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_number(n)
+float n;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_string(str)
+char *str;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_string_body(len)
+int len;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_name(str)
+char *str;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_array(obj0, ..., NULL)
+hl_any *obj0, ...;
+.ft
+.fi
+.LP
+.nf
+.ft B
+hl_any *hl_new_array_body(len)
+int len;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+The 
+.I hl_new 
+routines allocate
+.B hl_any
+data structures which are used to represent data for
+communication with HyperLook. The
+.B hl_any
+data structure is defined in the file
+.I include/hyperlook.h
+in the HyperLook directory.
+.LP
+The
+.BR hl_new_null (), 
+.BR hl_new_boolean (), 
+.BR hl_new_number (), 
+.BR hl_new_name (), 
+.BR hl_new_string ()
+routines allocate a data structure containing the appropriate 
+data type.
+.LP
+.BR hl_new_string_body ()
+allocates a data structure containing a string of length
+.I len 
+containing 
+.B '\e0'
+characters.
+.LP 
+.BR hl_new_array ()
+allocates an array of
+.B hl_any
+objects. The members of the array are specified in the argument list which
+must be terminated by a NULL.
+.BR hl_new_array_body () 
+allocates an array of length
+.I len
+containing NULL pointers.
+.LP
+The
+.B hl_any
+data structure is defined as:
+.LP
+.nf
+.ft B
+	typedef struct hl_any {
+		hl_any_type     type;
+		short           len;
+		union   {
+			double                  number;
+			int                     boolean;
+			char                    *string;
+			char                    *name;
+			struct {
+				int             argc;
+				struct hl_any   **argv;
+			} array;
+		} u;
+	} hl_any;
+.ft
+.fi
+.LP
+The
+.I len
+field is the length of strings and names.
+The
+.I type
+field indicates how the other fields are used. It is of type
+.BR hl_any_type :
+.LP
+.nf
+.ft B
+	typedef enum {
+		hl_number_type,
+		hl_boolean_type,
+		hl_string_type,
+		hl_name_type,
+		hl_array_type,
+		hl_null_type,
+	} hl_any_type;
+.ft
+.fi
+.SH EXAMPLES
+.LP
+Create an array of objects which can be sent to HyperLook:
+.LP
+.nf
+.ft B
+	hl_any *a = hl_new_array(
+		hl_new_number(30), hl_new_number(40.5),
+		hl_new_name("Dug"), hl_new_string("Scoular"),
+		hl_new_array(hl_new_boolean(1),NULL),
+		NULL);
+.ft
+.fi
+.LP
+The PostScript version of the array is:
+.LP
+.nf
+.ft B
+	[30 40.5 /Dug (Scoular) [true]]
+.ft
+.fi
+.LP
+Elements of the array can be accessed using the 
+.B hl_any
+data structure:
+.LP
+.nf
+.ft B
+	printf("n = %d\en",a->u.array.argc);
+	printf("x = %g\en",a->u.array.argv[0]->u.number);
+	printf("y = %g\en",a->u.array.argv[1]->u.number);
+	printf("name = %s %s\en",a->u.array.argv[2]->u.name,
+				a->u.array.argv[3]->u.string);
+.ft
+.fi
+.SH FILES
+.TP
+.B "include/hyperlook.h"
+The include file containing all the HyperLook client interface
+definitions.
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_print (3),
+.BR hl_free (3),
+.BR hl_use (3),
+.BR hl_send (3),
+.RI "the " "HyperLook Manual" .

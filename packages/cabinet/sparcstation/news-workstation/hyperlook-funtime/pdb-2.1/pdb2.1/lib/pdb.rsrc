@@ -1,0 +1,220 @@
+%****************************************************************************
+% File:   lib/rsrc.pdb
+% Author: Arthur van Hoff, Turing Institute
+% Date:   May 1991
+%
+% This file contains the resources (strings) needed
+% by the PdB compiler.
+%
+% NOTE: lines string with SINGLE % are comments
+%       lines that contain #nr set the resource number
+%	empty lines are ignored
+% NOTE: The main.c files of the compiler and the
+%	optimizer still contain normal strings,
+%	this is because of bootstrapping
+%	
+
+% common resources
+#1
+fatal:
+error: 
+warning:
+fatal: too many errors
+#5
+%%s: at top level
+%%s: in function %s
+%%s:%d: 
+
+% compiler resources
+#100
+error: end of file in PostScript section
+error: end of file in cps section
+error: invalid escape character '%s'
+error: unmatched '
+error: invalid character '%s' in input
+#105
+error: invalid escape character '%s' in input
+error: invalid escape character '%s' in quoted name
+error: syntax error near '%s'
+error: syntax error
+
+#150
+error: divide by zero
+error: negative array index
+error: array index out of range
+error: string index out of range
+error: ?: operands have different types
+#155
+error: value computed but never used
+error: '[]' used on something not array, string, struct * or class *
+error: '->' applied to value struct %s, use '.' instead
+error: '->' index type check
+error: '->' applied to undefined struct %s
+#160
+error: struct %s has no field '%s'
+error: '->' applied to something not struct * or class * (%s)
+error: '.' applied to struct %s *, use '->' instead
+error: '.' applied to class %s *, use '->' instead
+error: '.' applied to something not struct
+#165
+error: '.' index type check
+error: '.' applied to undefined struct %s *
+error: '%s' invalid lvalue in assignment
+error: '%s' aplied to something not number
+error: '%s' aplied to something not integer
+#170
+error: cannot convert %s to int
+error: cannot convert %s to float
+error: cannot convert %s to boolean
+error: cannot convert %s to name
+error: cannot convert %s to string
+#175
+error: cannot convert %s to struct
+error: cannot convert %s to class
+error: cannot convert %s to array
+error: implicit cast of %s to %s (explicit cast needed)
+error: implicit cast of %s to %s
+#180
+error: implicit argument cast of %s to %s
+error: implicit argument cast of %s to %s (explicit cast needed)
+error: invalid cast to void
+error: invalid cast to struct %s
+error: invalid cast to class %s
+#185
+error: invalid explicit cast of %s to %s
+error: invalid arguments to operator '%s'
+error: call of non function '%s'
+error: call of non function
+error: call of value struct field, use '->' instead
+#190
+error: too %s arguments to '%s'
+error: argument %d of '%s' type conflict
+error: here is the declaration of '%s'
+error: invalid type in typedef '%s'
+
+#200
+error: operator 'array' not defined
+error: invalid array size specification for %s
+error: invalid initializer
+error: invalid extern section '%s' (treated as PostScript)
+error: break statement outside loop
+#205
+error: return with value from function returning void
+error: return without value from function returning non void
+error: non constant case label
+error: value computed but never used
+error: operator '%s' argument list missing
+#210
+error: '%s' not defined
+error: invalid return
+error: extern section '%s' not at top level
+
+#220
+error: '%s' wrong storage class
+error: '%s' type conflict
+error: '%s' wrong number of arguments
+error: '%s' argument type conflict
+error: '%s' result type conflict
+#225
+error: here is the previous declaration of '%s'
+error: '%s' invalid storage class
+error: illegal declaration of %s
+error: enum %s multiple defined
+error: enum value '%s' multiple defined
+#230
+error: struct %s multiple defined
+error: invalid storage class of struct field '%s' of struct %s
+error: multiple defined struct field '%s' of struct %s
+error: here is the previous declaration of struct field '%s'
+error: '%s' is invalid pointer data type
+#235
+error: invalid array data type
+error: multiple defined type '%s'
+error: '%s' may be used uninitialized
+warning: '%s' defined but never used
+error: control reaches end of function returning %s
+#240
+error: local stack frame (%d) is too large (max = %d)
+error: invalid use of undefined struct %s
+error: invalid argument %d
+error: '%s' declared as void
+error: '%s' declared as value struct %s
+#245
+error: attempt to redefine operator %s
+error: '%s' multiple defined
+error: here is the previous definition of '%s'
+
+#250
+warning: '%s' hides operator
+warning: '%s' hides global variable
+warning: '%s' hides global argument
+warning: '%s' hides global local variable
+warning: '%s' hides global class variable
+
+#260
+warning: statement not reached
+warning: empty loop (removed)
+warning: redundant loop
+error: '%s' must be local
+error: forall loop has identical key and value variable '%s'
+#265
+warning: empty forall loop (removed)
+error: '%s' must be of type int or float
+error: '%s' must be of type %s
+error: '%s' must be of type any
+error: forall type must be char *, any *, struct * or class *
+#270
+warning: empty switch statement (removed)
+error: multiple default branches in switch statement
+error: duplicate case value
+error: here is the previous one
+
+#280
+fatal: cannot find %s
+#290
+fatal: invalid static class for %s
+fatal: %s: invalid storage class
+fatal: cannot get value of '%s'
+fatal: output too complex
+fatal: oprintf invalid escape '%c'
+#295
+fatal: cast constant error
+fatal: cast code error
+fatal: remove_breaks: unkown statement type
+fatal: stat_flow: unkown statement type
+fatal: stat_score: unkown statement type
+
+#300
+error: class %d multiple defined
+error: here was the pevious definition of class %s
+error: invalid use of self
+error: undefined class %s
+error: invalid argument to classof
+#305
+error: invalid use of super
+error: invalid super class order for class %s
+error: super class %s of class %s specified more than once
+error: super class %s of class %s undefined
+error: super classes redefined for class %s
+#310
+error: here was the previous declaration of class %s
+error: '%s' declared as class %s, use class %s * instead
+error: '->' applied to undefined class %s
+error: super class of %s has no field '%s'
+error: only member functions can be accessed through the super class
+#315
+error: class %s has no field '%s'
+error: invalid method definition '%s'
+error: multiple super structures for class %s
+error: only one static class per file allowed, class %s
+error: static class %s and file %s, name mismatch
+
+#350
+warning: mixing class %s and class %s causes type conflict for member %s
+warning: here is the declaration of %s in class %s
+warning: '%s' subclassed to incompatible type
+warning: here is the previous declaration of %s
+
+
+% optimizer resources
+#1000

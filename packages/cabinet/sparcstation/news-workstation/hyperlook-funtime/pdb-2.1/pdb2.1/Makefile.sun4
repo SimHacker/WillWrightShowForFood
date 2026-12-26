@@ -1,0 +1,21 @@
+#
+# Compiler options
+#
+#CFLAGS=-O $(DFLAGS) $(INCL)
+#CC=acc
+#CPP=/usr/lib/cpp
+#LINT=alint -buv
+
+CFLAGS=-Wall -ansi $(DFLAGS) $(INCL)
+LDFLAGS=-static
+CC=gcc -Dgnu -O2
+CPP=/usr/local/lib/gcc-cpp
+LINT=echo
+
+#
+# Sun specific stuff
+#
+CPSINCL= -I$(CPSHOME)/include
+CPSLIB= -L$(CPSHOME)/lib -lcps
+WIREINCL= -I$(WIREHOME)/include
+WIRELIB= -L$(WIREHOME)/lib -lwire -lcps

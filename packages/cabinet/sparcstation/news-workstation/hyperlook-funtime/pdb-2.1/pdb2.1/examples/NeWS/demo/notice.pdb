@@ -1,0 +1,80 @@
+/****************************************************************************
+ * File:   notice.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassNotice demo
+ */
+
+#include <tnt.h>
+
+class MyBaseWindow : ClassBaseWindow {
+
+	ClassNotice	*TheDemoNotice;
+
+	void	destroy()
+	{
+		TheDemoNotice	= null;
+		super->destroy();
+	}
+
+	void	ShowNotice(int indx, ClassButtons *buttons)
+	{
+		self->setfooter("i'm frozen!","");
+		TheDemoNotice->open([indx,buttons]);
+	}
+
+	void	RespondToNotice(int indx, ClassButtons *buttons)
+	{
+		TheDemoNotice->close();
+		pause();
+		self->setfooter("Phew! I'm thawed again","");
+	}
+	
+};
+
+Point 	ClassButtons::button_pos()
+{
+	return(POSITION(/Center,PARENT));
+}
+
+ClassBaseWindow	*win;
+ClassNotice *notice;
+void main()
+{
+
+	ClassButtons 	*noticebuttons = new ClassButtons(/Spaced,framebuffer);
+	ClassButtons 	*winbutton = new ClassButtons(/Calculated,framebuffer);
+	ClassEventMgr *mgr = new ClassEventMgr();
+
+	notice = new ClassNotice(null, framebuffer);
+	win = new MyBaseWindow(null, framebuffer);
+	win[/TheDemoNotice] = soften(notice);
+
+	notice->settext("This is a test of the emergency boradcasting system. \
+			If this were an actual emergency, you would have \
+			been informed where to tune in.");
+	noticebuttons->setitemlist(["Save And Then Quit", "Quit", "Cancel"]);
+	noticebuttons->setdefault(2);
+	noticebuttons->setnotifier(/RespondToNotice);
+	noticebuttons->settarget(win);
+	noticebuttons->setgaps(10,0);
+
+	notice->setbuttons(noticebuttons);
+	notice->setbasewindow(win);
+
+	winbutton->setitemlist(["Show Notice",[/Center, load(/button_pos)]]);
+	winbutton->setnotifier(/ShowNotice);
+	winbutton->settarget(win);
+
+	win->addclient(/Center,winbutton);
+	win->setlabel("Notice Demo");
+	win->promote(/preferredsize,cvx([200, 200]));
+	win->place();
+
+	win->activate(mgr);
+	notice->activate(mgr);
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

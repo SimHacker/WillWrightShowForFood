@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/stacks/system/Message.stack: a message dialog
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Message.stack;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Message.stack;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 1.5 HLBEGIN
     /Stack (Message) (/Init {	% text|string --

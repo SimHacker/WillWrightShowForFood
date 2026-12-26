@@ -1,0 +1,493 @@
+
+% "@(#)extensions.ps 3.9 9/1/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	extensions.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Some useful extensions to NeWS PostScript routines.
+
+/GetInterval { % thing start len -- subthing
+	2 index length dup 4 -1 roll min 0 max
+	dup 4 1 roll sub min  0 max getinterval
+} def
+
+/Run {		% file --
+	ExtendFileName (r) file cvx exec
+} def
+
+/TermMonitor createmonitor def
+% if true windows cannot be parially outside the screen
+systemdict /DragInside?	false put	
+/FlashDisplay?	false def
+/PalletColor	[1 1 1 1] def
+/PalletStrokeColor	[0 0 0 0] def
+
+/cleanup {
+	CleanUpCanvasDict
+	CleanUpImageDict
+	framebuffer /TopChild get /BottomCanvas get
+	{
+		dup null eq {pop exit} if
+		/CanvasAbove get
+	} loop
+} def
+
+/DebugFile (/dev/console) (w) file def
+/ErrorFile (/dev/console) (w) file def
+
+/DEBUG { % msg --
+	DebugFile (DEBUG:\t%\n) 3 -1 roll
+	1 array astore fprintf
+	DebugFile flushfile
+} def
+
+/ErrorMsg { % msg --
+	ErrorFile dup (HyperNeWS error:\t%\n) 4 -1 roll
+	[exch] fprintf flushfile
+} def
+
+/BindObject null def
+/SELF /SELF def
+
+/BindProc { % object unboundproc -- boundproc
+	exch /BindObject exch store
+	aload length array astore dup 
+		{SELF eq {pop BindObject} if} arrayop cvx
+} def
+
+/TimerCount	0 def
+
+/StartTimer {	% proc delay -- timer
+	{
+		currentprocess /ProcessName (Timer) put
+		/TimerCount TimerCount 1 add store
+		(Timer%) [TimerCount] sprintf cvn
+		% proc delay name
+		createevent dup begin
+			/Name 2 index def
+		end expressinterest
+		createevent dup begin
+			/Name /Quit def
+			/Exclusivity true def
+		end expressinterest
+		{
+			pause pause
+			createevent dup begin
+				/Name 2 index def
+				/TimeStamp 3 index currenttime add def
+			end sendevent
+			awaitevent dup null ne {
+				/Name get /Quit eq {
+					exit
+				} if
+			} {pop} ifelse
+			2 index cvx exec
+		} loop
+	} fork
+	3 1 roll pop pop
+} def
+
+/StopTimer {	% timer --
+	createevent begin
+		/Process exch def
+		/Name /Quit def
+	currentdict end sendevent
+} def
+
+/ListenToPallet { % 	proc --	listner
+	{	
+		currentprocess /ProcessName (ListenToPallet) put
+		newprocessgroup
+		createevent dup begin
+			/Name /PalletChange def
+		end expressinterest
+		10 dict begin
+		/Stopped? true def
+		{{
+			pause pause
+			awaitevent pop
+			dup cvx exec
+		} loop} stopped pop
+		end
+	} fork exch pop 
+	% give it some time to startup
+	10 {pause} repeat
+} def
+
+/MakeGrayColor { %      col -- col'
+	aload pop pop add add 3 div
+	dup dup dup 4 array astore
+} def
+
+
+%
+%	Keep track of the last mouseup event
+%	And double clicks
+%
+
+/LastDoubleEvent createevent def
+/DoubleClickInterval	0.008 def
+
+/StillDown? { 	% Event -- bool
+	/KeyState get false exch {
+		dup PointButton eq exch
+		dup AdjustButton eq exch
+		MenuButton eq or or {pop true exit} if
+	} forall
+} def
+
+/DoubleClick? { % Event -- bool
+	dup /Action get DownTransition eq {
+		dup /Name get LastDoubleEvent /Name get eq {
+			dup /Canvas get LastDoubleEvent /Canvas get eq {
+				dup /TimeStamp get 
+				LastDoubleEvent /TimeStamp get sub
+				DoubleClickInterval le
+			} {false} ifelse
+		} {false} ifelse
+		/LastDoubleEvent 2 index store
+	} {false} ifelse
+	exch pop
+} def
+
+%
+%	Drag a shape inside the current canvas.
+%
+
+/DragProc 	null def
+/DragBound	[] def
+/DragData	[] def
+/DragX		0 def
+/DragY		0 def
+
+/GetAnimated { % x y proc -- process
+	/DragProc exch store 
+	/DragY exch store /DragX exch store
+	/DragY0 DragY store /DragX0 DragX store
+	0.02 blockinputqueue
+	{
+		currentprocess /ProcessName (GetAnimated) put
+		createevent begin
+			/Name 	/MouseDragged def
+			/Exclusivity true def
+		currentdict end expressinterest
+		createevent begin
+			/Action [/UpTransition /DownTransition] def
+			/Exclusivity true def
+		currentdict end expressinterest
+		unblockinputqueue
+		10 dict begin
+		/XLocation DragX def
+		/YLocation DragY def
+		{
+			XLocation YLocation /DragProc load cvx exec
+			end awaitevent begin
+			Action /UpTransition eq {XLocation YLocation exit} if
+		} loop
+		end 2 array astore
+	} fork 
+} def
+
+/Points2Rect { % x1 y1 x2 y2 -- rect
+	3 index 2 index gt {4 2 roll} if
+	2 index 1 index gt {exch 3 -1 roll} if
+	points2rect
+} def
+
+/OffsetRect { % rect1 dx dy -- rect2
+	exch 6 -1 roll add
+	exch 5 -1 roll add
+	4 2 roll
+} def
+
+/UnionRect {	% rect1 rect2 -- unionrect
+	rect2points 8 4 roll rect2points
+	5 -1 roll max exch 5 -1 roll max exch
+	4 2 roll
+	5 -1 roll min exch 5 -1 roll min exch
+	Points2Rect
+} def
+
+/SubPoints { % p1 p2 -- p3
+	4 -1 roll 3 -1 roll sub 3 1 roll sub
+} def
+
+/AddPoints { % p1 p2 -- p3
+	4 -1 roll 3 -1 roll add 3 1 roll add
+} def
+
+/InBetweenPoint {       % pt1 pt2 -- pt3
+	3 index 3 index SubPoints 2 div exch 2 div exch AddPoints
+} def
+
+/EnsurePointInRect { % rect x y -- x y
+	6 2 roll rect2points
+	exch 6 -1 roll min 4 -1 roll max 4 1 roll
+	3 -1 roll min max
+} def
+
+/EnsureRectInRect { % bounds rect -- rect
+	8 4 roll rect2points 
+	7 index 4 index lt {
+		8 4 roll 7 index 4 index sub 0 OffsetRect 8 4 roll
+	} {
+		7 index 6 index add 2 index gt {
+			8 4 roll 5 index 4 index 3 index add sub 0 
+			OffsetRect 8 4 roll
+		} if
+	} ifelse
+	6 index 3 index lt {
+		8 4 roll 6 index 3 index sub 0 exch OffsetRect 8 4 roll
+	} {
+		6 index 5 index add 1 index gt {
+			8 4 roll 4 index 3 index 2 index add sub 0 exch
+			OffsetRect 8 4 roll
+		} if
+	} ifelse
+	pop pop pop pop 
+} def
+
+/PointInRect {	% 	rect pt -- bool
+	6 2 roll rect2points 
+	4 index ge 5 -1 roll 4 -1 roll ge and
+	4 1 roll 2 index ge 3 1 roll ge and and
+} def
+
+/RectInRect {	%	rect1 rect2 -- bool % true when rect1 inside rect2
+	4 copy 12 -4 roll rect2points 
+	8 2 roll PointInRect 
+	7 1 roll PointInRect and
+} def
+
+/RubberRect { % topleftx toplefty -- rect
+	InteractionLock {
+		gsave clippath pathbbox points2rect grestore
+		4 array astore /DragBound exch store
+		currentcanvas dup createoverlay 
+		matrix currentmatrix exch setcanvas setmatrix
+		3 1 roll
+		% cv topleftx toplefty
+		2 copy {
+			erasepage 
+			DragBound aload pop 6 -2 roll EnsurePointInRect
+			DragX DragY points2rect rectpath stroke
+		} GetAnimated waitprocess aload pop
+		erasepage
+		DragBound aload pop 6 -2 roll EnsurePointInRect
+		Points2Rect 5 -1 roll 
+		matrix currentmatrix exch setcanvas setmatrix
+	} monitor
+} def
+
+/DragRectInRect { % rect bounds -- rect
+	InteractionLock {
+		4 array astore /DragBound exch store
+		currentcanvas dup createoverlay 
+		matrix currentmatrix exch setcanvas setmatrix 5 1 roll
+		currentcursorlocation neg exch neg exch OffsetRect 
+		4 array astore /DragData exch store
+		currentcursorlocation {
+			erasepage
+			DragData aload pop 6 -2 roll OffsetRect
+			DragBound aload pop 8 4 roll EnsureRectInRect
+			rectpath stroke
+		} GetAnimated waitprocess aload pop
+		erasepage
+		DragData aload pop 6 -2 roll OffsetRect 
+		DragBound aload pop 8 4 roll EnsureRectInRect
+		5 -1 roll matrix currentmatrix exch setcanvas setmatrix
+	} monitor
+} def
+
+/DragRect { % rect -- rect
+	gsave clippath pathbbox points2rect grestore DragRectInRect
+} def
+
+/DragCanvas { % --
+	InteractionLock {
+		currentcanvas dup /Parent get setcanvas 
+		gsave initclip clippath pathbbox points2rect grestore
+		4 array astore /DragBound exch store
+		setcanvas currentcursorlocation 2 copy
+		2 array astore /DragData exch store {
+			currentcanvas 3 1 roll
+			DragData aload pop SubPoints
+			currentcanvas /Parent get setcanvas
+			2 index getcanvaslocation AddPoints
+			3 -1 roll setcanvas 
+			clippath pathbbox points2rect 4 2 roll pop pop
+			DragBound aload pop 8 4 roll EnsureRectInRect
+			pop pop movecanvas
+		} GetAnimated waitprocess pop
+	} monitor
+} def
+
+/DragFrameCanvas {	% --
+	currentcanvas
+	gsave initclip clippath pathbbox points2rect grestore
+	4 index /Parent get setcanvas 
+	4 index getcanvaslocation OffsetRect 
+	DragInside? {DragRect} {-10000 -10000 50000 50000 DragRectInRect} ifelse
+	pop pop 
+	3 -1 roll setcanvas MoveCanvas
+} def
+
+/InteractiveMove { % --
+	dragframe? {DragFrameCanvas} {DragCanvas} ifelse
+} def
+
+%
+% Member of a list
+%
+
+/Member {	% thing array -- bool
+	false exch {2 index eq {pop true exit} if} forall
+	exch pop
+} def
+
+%
+% Fix some cursor handling things..
+%
+%
+
+/hypernewscursordict 300 dict def
+hypernewscursordict begin
+/hand1 0 def
+/hand1_m 1 def
+/hand2 2 def
+/hand2_m 3 def
+/hourg 4 def
+/hourg_m 5 def
+/ptr 6 def
+/ptr_m 7 def
+/xhair 8 def
+/xhair_m 9 def
+end
+
+/FindFileFont { % name -- font? bool
+	% Search for font in $FONTPATH env. var.
+	mark exch
+	fontpath filepathparse {
+		(/) append 1 index append dup
+		{(r) file closefile} stopped {pop pop pop} {exit} ifelse
+	} forall
+	% mark name path?
+	counttomark 1 eq {
+		pop pop false
+	} {
+		3 1 roll pop pop
+		findfilefont true
+	} ifelse
+} def
+
+(HpNWSCrr.ff) FindFileFont {
+	12 scalefont /hypernewscursorfont exch def
+} {
+	(extensions.ps: Cannot find HyperNeWS cursor font) ErrorMsg
+} ifelse
+
+/SetCursor { 	% shape canvas --
+	1 index 20 string Cvs (_m) append cvn exch
+	hypernewscursordict 2 index known {
+		gsave
+		setcanvas			% /shape /mask
+		hypernewscursordict begin
+		    hypernewscursorfont 3 1 roll % cursorfont /shape /mask
+		    load exch load exch		% cursorfont shape mask
+		end
+		setcanvascursor
+		grestore
+	} {
+		cursordict 2 index known {
+			setstandardcursor
+		} {pop pop pop} ifelse
+	} ifelse
+} def
+    
+%
+% Screen size
+%
+
+framebuffer setcanvas
+clippath pathbbox 
+/ScreenHeight exch def
+/ScreenWidth exch def pop pop
+
+%
+% Some key constants
+%
+
+/keypos ClassKeyboard /KeyTable get def
+
+/ControlKey	keypos /LeftControl 	get 0 get def
+/LeftShiftKey	keypos /LeftShift 	get 0 get def
+/RightShiftKey	keypos /RightShift 	get 0 get def
+/MetaKey	keypos /LeftMeta	get 0 get def
+/MetaKeys	[
+	keypos /LeftMeta	get 0 get
+	keypos /RightMeta	get 0 get
+] def
+
+/ShiftDown? { % keystate -- bool
+	LeftShiftKey 1 index Member {pop true} {
+		RightShiftKey exch Member
+	} ifelse
+} def
+
+/ControlDown? { % keystate -- bool
+	ControlKey exch Member
+} def
+
+%
+% Sort an array. This is not a hasty procedure.
+%
+
+/Sort {		% array -- 'array
+	dup length 1 gt {
+		dup dup length 2 Idiv get
+		[1 index 3 index {
+			2 copy gt {exch} {pop} ifelse
+		} forall pop] Sort
+		[2 index 4 index {2 copy ne {pop} if} forall pop] append
+		[ 4 2 roll exch {
+			2 copy lt {exch} {pop} ifelse
+		} forall pop] Sort append
+	} if
+} def
+
+% Similar to 'forall' except it only works on dicts, and it ensures
+% consistent order of processing based on alphanumeric sorting of keys.
+/SortAll { % dict proc --
+	% Create array with sorted keys
+	exch begin
+		[currentdict {pop 256 string cvs} forall] {gt} quicksort
+		[exch {dup cvx load [3 1 roll]} forall]
+	end
+	% Prepend a few things to 'proc'
+	exch {aload pop} {} modifyproc
+	forall
+} def
+
+% the following routine is to accomodate the HyperText object
+/NumberOfOccurencesInString { % string character_number -- number_of_occurences
+	% return the number of occurences of the character_number in the given string
+	0 3 2 roll {
+		2 index eq {
+			1 add
+		} if
+	} forall
+	exch pop
+} def
+
+% the following routine is to accomodate the HyperText object
+/WidthShowStringWidth { % cx cy char string -- wx wy
+	% return the width of the string (as in stringwidth) if the string
+	% were displayed using widthshow instead of show
+	dup 3 -1 roll NumberOfOccurencesInString % cx cy string n --
+	exch stringwidth 5 2 roll % wx1 wy1 cx cy n --
+	dup 4 -1 roll mul 3 1 roll mul
+	AddPoints
+} def
+

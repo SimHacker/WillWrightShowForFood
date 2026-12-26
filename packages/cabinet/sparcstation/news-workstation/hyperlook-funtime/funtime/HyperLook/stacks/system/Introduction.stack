@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/stacks/system/Introduction.stack: the introduction: version, customer and serial number, the COPYING file
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Introduction.stack;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Introduction.stack;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 1.5 HLBEGIN
     /Stack (Introduction) (/OnClose {	% --

@@ -1,0 +1,438 @@
+% "@(#)draw.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+%
+% Fixed bug at line 316 (spelling initmatrix)  RVB 4/9/91
+% A simple PostScript interpreter.
+% It is used to execute code which is compiled with autobind ON.
+% Every operator/name are searched for, this allows them to be
+% overwritten. The internal routines and variables used by the
+% program have been escaped using the '$' prefix.
+% It should execute programs which confirm to the following rules:
+%	- The recursion is not too deep.
+%	- The program uses no routines starting with '$'
+%	- The program does not clear the dictionary stack.
+%	- The program does not rely on the contents of the execution stack.
+%
+
+/$ExecDict 200 dict begin
+
+% some local variables needed which are needed.
+/$Exit? false def
+/$Stack 800 array def
+/$StackPtr -1 def
+/$Push {	% thing --
+	/$StackPtr $StackPtr 1 add store
+	$Stack $StackPtr 3 -1 roll put
+} def
+/$Pop {	% --
+	/$StackPtr $StackPtr 1 sub store
+} def
+/$Top {	% -- thing
+	$Stack $StackPtr get
+} def
+
+% The main control operators have to be redefined so that they use
+% $Execute instead of 'exec'.
+
+/ifelse load {	% bool x1 x2 --
+	3 -1 roll not {exch} if pop $Execute exec
+} def
+/if load {	% bool x1 --
+	exch {$Execute} {pop nullproc} ifelse exec
+} def
+/exit load {	% --
+	/$Exit? true store
+} def
+/loop load {	% x1 --
+	$Push {$Top $Execute exec $Exit? {exit} if} loop $Pop
+	/$Exit? false store
+} def
+/repeat load {	% x1 x2 --
+	$Push {$Top $Execute exec $Exit? {exit} if} repeat $Pop
+	/$Exit? false store
+} def
+/forall load {	% x1 x2 --
+	$Push {$Top $Execute exec $Exit? {exit} if} forall $Pop
+	/$Exit? false store
+} def
+/for load {	% x1 x2 x3 x4 --
+	$Push {$Top $Execute exec $Exit? {exit} if} for $Pop
+	/$Exit? false store
+} def
+/exec load {	% x1 --
+	$Execute exec
+} def
+/stopped load {	% x1 -- bool
+	{$Execute exec} stopped
+} def
+
+% This is the replacement of the 'exec' operator.
+/$Execute {	% ... any -- ...thing-to-execute
+	dup isarray? 1 index xcheck and {
+		{dup type cvx exec exec $Exit? {exit} if} 
+		systemdict /forall get
+	} {
+		dup type cvx exec 
+	} ifelse
+} def
+
+% The following definitions define which operations are needed when
+% an object of the indicated type is executed. They returns the thing
+% that actually needs the execution.
+
+/operatortype 	{ % ... operator -- ... thing
+	dup where {exch get} if
+} def
+/nametype 	{ % ... name -- ...
+	dup xcheck {
+		dup /execute eq  {pop} {load $Execute} ifelse
+	} if
+} def
+/filetype 	nullproc def
+/nulltype 	nullproc def
+/arraytype 	{
+	dup xcheck {nullproc} if
+} def
+/packedarraytype {
+	dup xcheck {nullproc} if
+} def
+/stringtype 	nullproc def
+/dicttype 	nullproc def
+/integertype 	nullproc def
+/realtype 	nullproc def
+/booleantype 	nullproc def
+/canvastype 	nullproc def
+/eventtype 	nullproc def
+/shapetype 	nullproc def
+/colortype 	nullproc def
+/graphicsstatetype nullproc def
+/fonttype 	nullproc def
+/colormapentrytype nullproc def
+/colormaptype	nullproc def
+/cursortype	nullproc def
+/environmenttype nullproc def
+/monitortype	nullproc def
+/pathtype	nullproc def
+/processtype	nullproc def
+/visualtype	nullproc def
+currentdict end def
+
+% This routine executes the using
+/Exec {	% thing --
+	$ExecDict begin /$StackPtr -1 store $Execute exec end
+} def
+
+%
+% Generate flat PostScript from a PostScript program
+%
+
+/$GraphDict 200 dict begin
+/$GraphMon createmonitor def
+
+/odef {	% operatorname array --
+	1 index load type /operatortype eq {
+		exch load exch def
+	} {
+		exch 32 string Cvs ($op) append cvn
+		systemdict 1 index known {
+			systemdict exch get exch def
+		} {pop pop} ifelse
+	} ifelse
+} def
+
+/$w 0 def
+/$h 0 def
+/$CStack nullarray def
+/$CStackPtr 0 def
+/$Render? false def
+
+/$AppendCode {	% array --
+	$CStack $CStackPtr 2 copy get 4 -1 roll append put
+} def
+
+/$Render {	% array --
+	currentrasteropcode 12 eq {
+		/$Render? true store
+		$AppendCode
+	} {pop} ifelse
+} def
+
+% The gsave and grestore operators are special cases.
+% Any code which between 'gsave' and 'grestore' which does
+% not render anything is ignored.
+/gsave {
+	pause
+	$CStack $CStackPtr 2 copy get [exch $Render?] put
+	/$Render? false store
+	/$CStackPtr $CStackPtr 1 add store
+	$CStack $CStackPtr nullarray put
+	gsave
+} odef
+/grestore {
+	$CStackPtr 0 gt {
+		$CStack $CStackPtr get $Render? 
+		/$CStackPtr $CStackPtr 1 sub store
+		$CStack $CStackPtr 2 copy get aload pop /$Render? exch store put
+		{
+			/$Render? true store
+			[/gsave] $AppendCode
+			$AppendCode 
+			[/grestore] $AppendCode
+		} {pop} ifelse
+		grestore
+	} if
+} odef
+/grestoreall {	
+	$CStackPtr {/grestore load load exec} repeat
+} odef
+
+% These two are special cases, a good program will only use
+% 'matrix currentmatrix' when it is matched with a 'setmatrix'.
+/currentmatrix {
+	currentmatrix
+	/$Render? true store
+	[/matrix /currentmatrix] $AppendCode
+} odef
+/setmatrix {
+	setmatrix
+	/$Render? true store
+	[/setmatrix] $AppendCode
+} odef
+
+% rendering operators
+% they should not output anything.
+
+/eofill {
+	[/eofill] $Render
+	newpath
+} odef
+/fill {
+	[/fill] $Render
+	newpath
+} odef
+/stroke {
+	[/stroke] $Render
+	newpath
+} odef
+/show {
+	dup stringwidth pop 0 rmoveto
+	[exch /show ] $Render
+} odef
+/widthshow { % cx cy char string --				% HyperText object modification
+	4 copy WidthShowStringWidth pop 0 rmoveto
+	[ 5 1 roll /widthshow ] $Render
+} odef
+
+% path construction operators
+% they should construct the paths anyway.
+/flattenpath {
+	flattenpath
+	[/flattenpath] $AppendCode
+} odef
+/strokepath {
+	strokepath
+	[/strokepath] $AppendCode
+} odef
+/clippath {
+	clippath
+	[/clippath] $AppendCode
+} odef
+/newpath {
+	newpath
+	[/newpath] $AppendCode
+} odef
+/closepath {
+	closepath
+	[/closepath] $AppendCode
+} odef
+/initclip {
+	initclip
+	[/initclip] $AppendCode
+} odef
+/clip {
+	clip
+	[/clip] $AppendCode
+} odef
+/eoclip {
+	eoclip
+	[/eoclip] $AppendCode
+} odef
+/charpath {
+	2 copy charpath
+	[3 1 roll /charpath] $AppendCode
+} odef
+/rmoveto {
+	2 copy rmoveto
+	[3 1 roll /rmoveto] $AppendCode
+} odef
+/moveto {
+	2 copy moveto
+	[3 1 roll /moveto] $AppendCode
+} odef
+/rlineto {
+	2 copy rlineto
+	[3 1 roll /rlineto] $AppendCode
+} odef
+/lineto {
+	2 copy lineto
+	[3 1 roll /lineto] $AppendCode
+} odef
+/arc {
+	5 copy arc
+	[6 1 roll /arc] $AppendCode
+} odef
+/arcn {
+	5 copy arcn
+	[6 1 roll /arcn] $AppendCode
+} odef
+/arcto {
+	5 copy arcto 9 4 roll
+	[6 1 roll /arcto /pop /pop /pop /pop] $AppendCode
+} odef
+/curveto {
+	6 copy curveto
+	[7 1 roll /curveto] $AppendCode
+} odef
+/rcurveto {
+	6 copy rcurveto
+	[7 1 roll /rcurveto] $AppendCode
+} odef
+
+% matrix operations
+% they should change the matrix anyway
+/translate {
+	2 copy translate
+	[3 1 roll /translate] $AppendCode
+} odef
+/scale {
+	2 copy scale
+	[3 1 roll /scale] $AppendCode
+} odef
+/rotate {
+	dup rotate
+	[exch /rotate] $AppendCode
+} odef
+/concat {
+	dup concat
+	[exch /concat] $AppendCode
+} odef
+/initmatrix {
+	initmatrix
+	[/initmatrix] $AppendCode
+} odef
+
+% Changing the graphics state.
+% they need to set the parameters anyway
+/sethsbcolor {
+	3 copy sethsbcolor
+	[4 1 roll /sethsbcolor] $AppendCode
+} odef
+/setrgbcolor {
+	3 copy setrgbcolor
+	[4 1 roll /setrgbcolor] $AppendCode
+} odef
+/setgray {
+	dup setgray
+	[exch /setgray] $AppendCode
+} odef
+/setlinewidth {
+	dup SetLineWidth
+	[exch /setlinewidth] $AppendCode
+} odef
+/setlinecap {
+	dup setlinecap
+	[exch /setlinecap] $AppendCode
+} odef
+/setlinejoin {
+	dup setlinejoin
+	[exch /setlinejoin] $AppendCode
+} odef
+/setdash {
+	2 copy setdash
+	[3 1 roll /setdash] $AppendCode
+} odef
+/setmiterlimit {
+	dup setmiterlimit
+	[exch /setmiterlimit] $AppendCode
+} odef
+/setfont { % font --
+	dup setfont
+	begin
+	[FontName 64 string Cvs /cvn /findfont FontMatrix /makefont /setfont]
+	end
+	$AppendCode
+} odef
+
+
+% hypernews primitives
+
+/Send {	% ... --
+	HyperNeWS /Send get execute
+} def
+/QuickSend {	% ... --
+	HyperNeWS /QuickSend get execute
+} def
+/ParentSend {	% ... --
+	HyperNeWS /ParentSend get execute
+} def
+/ClientSend {	% ... --
+	HyperNeWS /ClientSend get execute
+} def
+/InitMatrix {	% ... ---
+	{Matrix SetMatrix 0 -1 translate} execute
+} def
+
+currentdict /odef undef
+currentdict end def
+
+/MakeDraw {	% width height thing -- Drawing
+	$GraphDict begin 
+	$GraphMon {
+		gsave
+		exch /$h exch store
+		exch /$w exch store
+		/$CStack 1000 array store
+		$CStack 0 nullarray put
+		/$CStackPtr 0 store
+		currentdict /gsave load get exec
+		cvx Exec
+		currentdict /grestoreall load get exec
+		%[$CStack 0 get {dup type /nametype eq {cvx} if} forall] cvx
+		$CStack 0 get dup
+		{dup type /nametype eq {cvx} if} forallreplace cvx 
+		% generate an EPS-dict
+		20 dict begin
+		/Program exch def
+		/Creator (USER) getenv def
+		/Title (HyperNeWS drawing) def
+		/CreationDate (--) def
+		/BoundingBox [0 0 $w $h] def
+		/TemplateBox [0 0 $w $h] def
+		currentdict end
+
+		% generate an DrawEPS object
+		25 dict begin
+		/EPSData exch def
+		/Type /DrawEPS def
+		/w $w def
+		/h $h def
+		/Stroke? false def
+		/Fill? false def
+		/StrokeColor [0 0 0 0] def
+		/FillColor? [1 1 1 1] def
+		/Matrix [1 0 0 1 0 0] def
+		/LineWidth 1 def
+		currentdict end
+		grestore
+	} monitor
+	end
+} def
+
+% Special hack to make sure that we do not
+% overflow the operand stack when changing $Cstack[0] to be executable (TN)
+/forallreplace { % array proc -- array'
+	1 index length 1 sub 0 1 3 -1 roll {
+		dup 3 index exch get 2 index cvx exec
+		3 index 3 1 roll put
+	} for
+	pop pop
+} def

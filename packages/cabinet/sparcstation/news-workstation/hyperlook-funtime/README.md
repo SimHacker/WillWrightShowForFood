@@ -1,7 +1,7 @@
 # HyperLook Funtime, for the NeWS workstation
 
-Set aside on 23 December 2026, not installed yet. Everything needed to rebuild an editable
-HyperLook 1.5 for the emulated SPARCstation, gathered from Don's HyperLook repository.
+HyperLook development happens here: an editable HyperLook 1.5 for the emulated SPARCstation, and
+the base of every HyperLook application after it. Not installed on the workstation yet.
 
 HyperLook, the HyperCard-like system for NeWS, was made at the Turing Institute in Glasgow by
 Arthur van Hoff, with Douglas Scoular and Don Hopkins (1989 to 1992). The Turing Institute is
@@ -16,19 +16,22 @@ nothing) and SimCity's stacks shipped without their editor objects.
 
 The **Funtime** is HyperLook with the editing put back: the stack editor, the property sheets
 for every widget, and user-facing property sheets in the demos (the clock editor, which edits the
-face and hands). It is installed on the disk beside the runtime. You run it first, then SimCity,
-and SimCity uses it instead of the runtime. Its stacks are built from the readable PostScript
-here, not from the shipped binary token files.
+face and hands). It is the base of every HyperLook application from now on, SimCity first. It
+loads as plain PostScript, which NeWS reads as well as tokens; nothing is encoded again, and no
+build strips the editor. The editor is a component, each stack's `#StackEditor` object, so a
+stack can have a different editor, or none, by changing that object
+([EDITOR.md](EDITOR.md#putting-it-in-the-stacks)).
 
 The order:
 
 1. Reconstruct editable HyperLook sources from what is here, and build them with
-   `tools/funtime.py`.
+   `tools/funtime.py`. Done: all 133 sources, read as plain PostScript, give the tokens that
+   shipped (`python3 tools/funtime.py check`).
 2. Rebuild the stack editor and the property sheets (EDITOR.md: the eleven messages, the
    property sheet protocol, the list of what is missing).
-3. Install it on the disk next to the runtime; check it against the runtime with the demos.
-4. Once that works, swap SimCity's non-editable binary stacks for ones built from
-   `funtime/SimCity/`, with their editor objects back.
+3. Install it on the workstation's disk; check it against the shipped runtime with the demos.
+4. SimCity from `funtime/SimCity/`, with its editor objects back, in place of its shipped stacks.
+5. Then Micropolis behind it, in place of the `sim` binary ([GOALS.md](GOALS.md)).
 
 ## What is here
 
@@ -42,6 +45,9 @@ The order:
 | [hypernews-1.4/](hypernews-1.4/) | HyperNeWS 1.4 (1990), complete, plain commented PostScript and C, **with its editor and property stacks**: the main source for rebuilding the 1.5 editor |
 | [hyperlook-1.5-src/](hyperlook-1.5-src/) | HyperLook 1.5 classes in PdB (`Text`, `List`, `Field`, scroll bars), the class headers, the TNT headers, and the C client interface `hlps.cps` that `sim` uses. Its symbolic links to `/usr/...` are kept as found and point nowhere |
 | [manuals/](manuals/README.md) | The HyperLook manual (and its OCR as text), the HyperNeWS 1.4 reference manual and user's guide |
+| [runtime/](runtime/), [distribution/openlook-cdrom/](distribution/openlook-cdrom/) | What shipped: the HyperLook 1.5 runtime, and the SimCity, clocks, happy faces and CAM tar files from the OPEN LOOK CD-ROM. `funtime.py` takes the binaries, fonts, drawings, cities and sounds from them, and `check` compares the sources with them |
+| [pdb-2.1/](pdb-2.1/) | PdB 2.1, Arthur van Hoff's compiler from a C-like language to PostScript, complete with source, and the 2.1.1 SPARC and RS6000 binaries: the oracle for PdB in TypeScript |
+| [hypernews-1990/](hypernews-1990/) | HyperNeWS source of 1990 from Arthur's home directory on the Turing tapes |
 | [machine-room/](machine-room/) | `drive.ps` and `simcity-demo.ps`, PostScript that drives HyperLook SimCity from a `psh` |
 | [EDITOR.md](EDITOR.md) | The stack editor: what 1.5 had, what the runtime left out, and the rebuild |
 | [GOALS.md](GOALS.md) | The goals: the editor, SimCity with Micropolis behind it, sound, PdB in TypeScript, a tokenizer in Noticias |
@@ -49,9 +55,9 @@ The order:
 | [MACHINE-ROOM.md](MACHINE-ROOM.md) | HyperLook in the Machine Room: NeWS clients served by Noticias, a port into SimCity's client, SimCity's shared canvases across machines |
 | [VISION.md](VISION.md) | What comes after |
 
-Links in these files to `runtime/`, `distribution/` and `MANUAL.md` point at things not copied
-here: the shipped runtime is already on the workstation's disk, the distribution tar files stay
-in the HyperLook repository, and the manual is in `manuals/`.
+Some links in these files point at folders that are not here. GoodNeWS 1.2 is in Davide
+Ricco's [GoodNeWS repository](https://github.com/DVRC/GoodNeWS), and the manual is in
+`manuals/`; the others are not published.
 
 ## Related
 

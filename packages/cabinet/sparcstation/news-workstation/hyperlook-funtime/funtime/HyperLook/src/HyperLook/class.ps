@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/src/HyperLook/class.ps: the class system on NeWS classes: FindBaseClass, New, Destroy, and Send, which delivers a message to an object by name with Sender, Target and the arguments
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/class.ps;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/class.ps;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -126,6 +125,7 @@ current object. See also: Send.)
 Send a message to the client connected
 to the current stack.)
 /ClientSend { MyClient Send } doc def
+%%funtime PostManager and PostSend: added in Funtime (16 December 2026), not in what shipped
 (stack|null -- [canvas eventmgr]|null
 A showing stack's canvas and the event
 manager its events run in.)
@@ -180,6 +180,7 @@ Send.)
         } { Send } ifelse
     } ifelse
 } doc def
+%%end funtime
 currentdict /CTX undef
 currentdict /SENDDICT undef
 (errordict --

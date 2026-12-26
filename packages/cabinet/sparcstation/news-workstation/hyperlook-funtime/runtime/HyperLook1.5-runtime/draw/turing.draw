@@ -1,0 +1,22 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: arthur
+BeginDrawing
+MX 0 0 496 262.4 false Bl false Wh 3 DR [
+4 0 0 4 0 62.4 124 50 false Bl false Wh 3 DR [
+MX 0 50 124 -50 false Bl false Wh 9 RE
+0.35 0 0 0.35 4 46 331.429 -120.188 true 0.75 0.37 0.75 true 0.94 0.94 0.94 9 120 RR
+MX 52 41 12 -12 false Bl true 0.75 0.37 0.75 9 OV
+MX 30 32 20 8 false Bl true 0.75 0.37 0.75 9 [20 4 20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8] PO
+MX 52 4 48 42 false Bl true 0.75 0.37 0.75 9 [16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42] PO
+MX 52 4 68 42 false Bl true 0.75 0.37 0.75 1 DR [
+MX 0 0 48 42 true 1 0 0 false Wh 1 [48 0 0 0 0 6 12 6 12 20 16 20 16 42 48 42] PO
+MX 48 0 20 20 true 1 0 0 false Wh 1 0 AR
+0 -1 -1 0 68 20 -22 20 true 1 0 0 false Wh 1 0 AR
+]ME
+]ME
+MX 148 0 203.368 30.8 true Bl false Wh 3 /Helvetica-Bold /Center
+[(The Turing Institute Logo is a trademark of)
+(The Turing Institute Limited)
+] TE
+]116 611.6 ME
+EndDrawing

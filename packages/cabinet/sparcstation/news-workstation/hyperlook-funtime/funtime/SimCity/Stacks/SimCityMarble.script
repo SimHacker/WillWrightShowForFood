@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityMarble.script: the marble
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMarble.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMarble.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /MarbleFile (/tmp/HablienJewell.img.Z) def
 shareddict /Marble known not {

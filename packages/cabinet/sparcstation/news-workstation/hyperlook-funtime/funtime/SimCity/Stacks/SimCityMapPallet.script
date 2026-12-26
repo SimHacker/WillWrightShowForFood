@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % SimCity/Stacks/SimCityMapPallet.script: the map's pallet of overlays
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapPallet.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapPallet.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (SimCityPallet.script) IncludeScript /ZoneType 0 def
 /PopNRate 0 def

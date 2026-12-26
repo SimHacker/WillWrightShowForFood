@@ -1,0 +1,24 @@
+#include <news.h>
+
+void `$db`(char *str)
+{
+	any *ostack = currentprocess()->OperandStack;
+	char **s;
+	char *nr, *func, *fname;
+	int depth;
+
+	if (!(s = search(str," "))) return;
+	fname = s[2];
+	if (!(s = search(s[0]," "))) return;
+	nr = s[2]; 
+	if (!(s = search(s[0]," "))) return;
+	func = s[2];
+	if (!(s = search(s[0]," "))) return;
+	depth = length(ostack) - (cvi(s[2]) + 1); 
+
+	printf("%:%:%: ",[fname,func,nr]);
+	while (s = search(s[0]," "))
+		printf("%=% ",[s[2],ostack[depth++]]);
+	printf("\n",[]);
+}
+

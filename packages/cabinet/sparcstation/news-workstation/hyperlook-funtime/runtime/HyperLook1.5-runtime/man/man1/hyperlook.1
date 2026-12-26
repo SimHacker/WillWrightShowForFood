@@ -1,0 +1,131 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hyperlook.1
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hyperlook 1 "May 1992"
+.SH NAME
+hyperlook, install_hyperlook \- HyperLook startup script.
+.SH SYNOPSIS
+.LP
+.B hyperlook
+[
+.B \-c 
+] [
+.B \-fix
+]
+.LP
+.B install_hyperlook
+.SH DESCRIPTION
+.LP
+.B HyperLook
+is an object oriented PostScript based user interface development system. 
+It uses the stack and card model for the design of
+user interfaces by direct manipulation. 
+User interface components can be programmed using 
+.B PostScript 
+as a scripting language.
+.LP
+The
+.B hyperlook
+command starts HyperLook;
+no action is taken if HyperLook is already running.
+.I OpenWindows
+is started if it is not yet running.
+.LP
+Use
+.BR install_hyperlook (1)
+to install the HyperLook icons in the
+.BR filemgr (1)
+data base.
+.SH OPTIONS
+.TP
+.B \-c
+Startup quickly, not showing the introduction stack.
+.TP
+.B \-fix
+Restart and fix things when HyperLook has crashed (not that it has
+ever happened).
+.SH ENVIRONMENT
+.LP
+The
+.BR hyperlook (1)
+startup script recognizes the following shell variables. Some of these 
+are used when starting OpenWindows.
+.TP
+.B HLHOME
+The HyperLook home directory.
+.TP
+.B OPENWINHOME
+The OpenWindows home directory.
+.TP
+.B OPENWINOPTIONS
+Options passed to OpenWindows at startup.  See
+.BR openwin (1).
+.TP
+.B DISPLAY
+The display on which HyperLook should run. HyperLook will
+use the color framebuffer if one is available.
+.SH FILES
+.TP
+.B "~/stacks"
+The default directory where user resource files are saved. The most
+common resource file is a
+.I ".stack"
+file containing a HyperLook stack.
+.TP
+.B "~/stacks/.hyperlook"
+The file where the HyperLook user preferences are saved.
+.TP
+.B "~/stacks/.hyperlook-init"
+This file is executed at startup. It should only contain 
+.BR sh (1)
+commands to show stacks and perform initializations.
+.TP
+.B "~/stacks/HyperInit.ps"
+This 
+.I PostScript
+file is executed when the
+.B ~/stacks
+directory is added by the resource manager.
+See also
+.BR hlpath (1).
+.SH SEE ALSO
+.BR exithyperlook (1),
+.BR hidestack (1),
+.BR hlpath (1),
+.BR hlsend (1),
+.BR hlpsh (1),
+.BR hyperdraw (1),
+.BR install_hyperlook (1),
+.BR showstack (1),
+.RI "the " "HyperLook Manual" .
+.SH DIAGNOSTICS
+.LP
+Make sure that you don't have any dangerous files in your home
+directory when starting HyperLook. Remove
+.BR .xinitrc ,
+.BR .startup.ps ,
+.BR .user.ps ,
+.BR .init.ps ,
+if you have problems starting HyperLook.
+.LP
+Start OpenWindows first and start HyperLook using the
+.BR hyperlook (1)
+command from the console, if all else fails.
+

@@ -1,0 +1,47 @@
+#include <graphics.h>
+
+#define RADIUS		5		/* Radius of fovia */
+#define CIRCLES		100		/* The number of circles */
+#define FACTOR1		1.05		/* Scaling factor */
+
+void spiral(int arms, float slope)
+{
+    float r1, r2;
+    float a1, a2;
+    int n, i;
+
+    a1 = 360 / arms;
+    a2 = a1 * slope;
+    a1 -= a2;
+
+    r1 = 0;
+    r2 = RADIUS;
+
+    for (n = 0 ; n < CIRCLES ; n++) {
+
+	for (i = 0 ; i < arms ; i++) {
+	    moveto(0,r1);
+	    rotate(a2);
+	    lineto(0,r2);
+	    rotate(a1);
+	}
+	rotate(a1);
+	stroke();
+
+	r1 = r2;
+	r2 *= FACTOR1;
+    }
+}
+
+void main()
+{
+    clippath();
+    fill(1);
+    setgray(0);
+    translate(250,250);
+
+    spiral(64,1);
+    spiral(64,-1);
+}
+
+extern "PostScript" {main};

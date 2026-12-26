@@ -1,8 +1,7 @@
-%%hlps-encoding turing
-% HyperLook/src/HyperLook/globals.ps: global settings: HLHome, scroll and multi-click timing, the frame buffer, colour display, RunTime? (true: the editor is left out)
+% HyperLook/src/HyperLook/globals.ps: global settings: HLHome, scroll and multi-click timing, the frame buffer, colour display, RunTime? (false: Funtime, the editor in)
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/globals.ps;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/globals.ps;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -24,7 +23,7 @@ pop /V2? version cvi 2 eq def
 /HLVersion 1.5 def
 /HLComment (Free at Last 10 July 1992) def
 /HLDistribution (Turing Network Release) def
-(True if this version of HyperLook is runtime only) /RunTime? true doc def
+(True if this version of HyperLook is runtime only) /RunTime? false doc def
 /TIemail (hyperlook@turing.com) def
 /HLphone (+44 41 552 8858) def
 /TIphone (+44 41 552 6400) def

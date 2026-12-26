@@ -1,0 +1,13 @@
+#include <postscript.h>
+
+boolean simple_thing(any thing)
+{
+        switch(type(thing)) {
+        case /arraytype:
+        case /stringtype:
+        case /dicttype:
+                return false;
+        }
+        return true;
+}
+

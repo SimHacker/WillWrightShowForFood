@@ -1,0 +1,33 @@
+
+Installation
+------------
+Please read the INSTALL document in this directory on how to 
+install HyperLook. 
+
+- You don't have to compile anything if you are using a 
+  SPARC station. 
+- You don't have to be super user if you are installing 
+  HyperLook.  Just make sure that you have write permission 
+  in the directory where you want it installed.
+
+Running
+-------
+As a normal user just execute ./bin/hyperlook at the command line
+and everything should be self explanatory. If you have any problems,
+there are some hints in the INSTALL document.
+
+RunTime
+-------
+See the INSTALL file on how to create a runtime version of HyperLook
+which you can redistribute.
+
+Copyright
+---------
+Please read the COPYING file in this directory.
+
+
+Have fun,
+
+	Arthur van Hoff		-- arthur@turing.com
+	Douglas Scoular		-- dug@turing.com
+	Don Hopkins		-- hopkins@turing.com

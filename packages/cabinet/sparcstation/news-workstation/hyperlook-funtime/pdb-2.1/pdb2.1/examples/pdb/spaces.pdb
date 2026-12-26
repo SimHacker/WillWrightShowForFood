@@ -1,0 +1,69 @@
+#include <postscript.h>
+
+/****************************************************************************
+ * File:   spaces.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Break a string up into names seperated by spaces.
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+int i = 0;
+char *str = "This\t\nis     the input...!!\n";
+
+int readchar()
+{
+	if (i >= length(str))
+		return -1;
+	return str[i++];
+}
+
+void scanword(int c)
+{
+	char *s = string(1);
+
+	print("<");
+	s[0] = c;
+	print(s);
+
+	while (1) {
+		switch (c = readchar()) {
+		case -1:
+		case ' ':
+		case '\t':
+		case '\n':
+			print(">\n");
+			return;
+		default:
+			s[0] = c;
+			print(s);
+		}
+	}
+}
+
+void scanspaces()
+{
+	int c;
+
+	while (1) {
+		switch (c = readchar()) {
+		case -1:
+			return;
+		case ' ':
+		case '\t':
+		case '\n':
+			break;
+		default:
+			scanword(c);
+		}
+	}
+}
+
+void main()
+{
+	scanspaces();
+}
+
+extern "PostScript" {executive main};

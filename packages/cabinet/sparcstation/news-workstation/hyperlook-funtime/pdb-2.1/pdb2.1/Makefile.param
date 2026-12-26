@@ -1,0 +1,49 @@
+#
+# Directories
+#
+OPENWINHOME=/usr/src/openwin3
+CPSHOME=$(OPENWINHOME)
+WIREHOME=$(OPENWINHOME)
+PDBHOME=/usr/ui/work/pdb2.1
+PDBBIN=$(PDBHOME)/bin/$(HOSTTYPE)
+
+PDB=$(PDBBIN)/pdb
+PDBCPP=/usr/lib/cpp
+RSRCFILE=$(PDBHOME)/lib/pdb.rsrc
+
+#
+# Compiler flags
+#
+INCL= -Iutil -Iincl
+DFLAGS=
+#DFLAGS=-DDEBUG -g
+
+#
+# Programs
+#
+CPS=cps
+RM=/bin/rm -f
+LN=ln
+MV=/bin/mv
+INSTALL=install
+YACC=yacc
+LEX=lex
+STRIP=strip
+
+#
+# Generic temporary files which are removed from each
+# directory when doing a 'make clean'
+#
+TMPFILES=*.o *.ln *.out *.out.psh *.BAK *.bak *~ core
+
+#
+# Rules to generated .o from .c
+# NOTE: the .o file is moved into the same
+#       directory as the .c file.
+#
+.SUFFIXES: .c .o
+.c.o:
+	$(CC) $(CFLAGS) $(CINCL) -c $<
+	@- $(MV) $(*F).o $*.o 2> /dev/null
+
+.KEEP_STATE:

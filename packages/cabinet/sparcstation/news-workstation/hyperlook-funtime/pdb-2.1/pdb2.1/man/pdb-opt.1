@@ -1,0 +1,96 @@
+." File:   pdb-opt.1
+." Author: Arthur van Hoff, Turing Institute
+." Date:   May 1991
+.TH pdb-opt 1 "May 1991"
+.SH NAME
+pdb-opt \- PostScript peep-hole optimizer
+.SH SYNOPSIS
+.B pdb-opt
+[
+.BI \-nl " name"
+] [
+.B \-col " num"
+] [
+.B \-ind " num"
+] [
+.B \-raw
+] [
+.B \-hex
+] [
+.B \-com
+] [
+.B \-share
+] [
+.B \-opt
+] [
+.BI \-o " outputfile"
+] [
+.I inputfile
+]
+.SH DESCRIPTION
+.LP
+.B pdb-opt
+is the PdB PostScript peep-hole optimizer.
+It is invoked as the last pass of
+any PdB compilation started with the
+.BR pdb (1)
+command; however,
+.B pdb-opt
+can also be used as a processor of PostScript programs in general.
+.LP
+If
+.B pdb-opt
+is invoked without arguments, it will read a PostScript program from
+the standard input and output it to standard output after
+peep-hole optimization. The optimization algorithm examines
+the PostScript tokens as they are parsed and will attempt to
+optimize the program only if the optimization will
+not change the semantics.
+.LP
+The optimization is tailored to the needs of the
+.B pdb-comp
+compiler. 
+.B pdb-opt 
+is designed to optimize only the most inefficient code fragments
+produced by the compiler. The output is also pretty-printed to make
+it better readable.
+.SH OPTIONS
+.TP
+.BI \-nl " name"
+Output a newline character after
+.I name
+is encountered. More than one name may be specified.
+This feature is disabled by the
+.B \-raw
+flag.
+.TP
+.BI \-col " num"
+Break lines at the specified column. The output can still contain lines
+which are longer.
+.TP
+.BI \-ind " num"
+The increment used when indenting the PostScript code. The default is 2.
+.TP
+.B \-raw
+Do not pretty-print the output.
+.TP
+.B \-hex
+Output all PostScript strings in PostScript hexadecimal format.
+.TP
+.B \-com
+Strip the PostScript input of comments.
+.TP
+.B \-share
+Do not attempt to share empty arrays and strings.
+.TP
+.B \-opt
+Do not optimize. Useful for pretty-printing only.
+.SH SEE ALSO
+.BR pdb (1),
+.BR pdb-cpp (1)
+.BR pdb-comp (1)
+.SH DIAGNOSTICS
+.LP
+Errors in the input program are ignored.
+.B pdb-opt
+will always exit with exit status 0.

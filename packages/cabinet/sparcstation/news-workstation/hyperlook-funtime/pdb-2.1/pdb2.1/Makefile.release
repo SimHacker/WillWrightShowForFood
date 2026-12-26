@@ -1,0 +1,7 @@
+all:
+
+install: pdb
+
+clean:
+	cd examples ; make clean
+	cd test ; make clean

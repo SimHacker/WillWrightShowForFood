@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SharedView.class: a view of a shared model
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedView.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedView.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /CardObject FindBaseClass { } classbegin
     /MyView /SharedMemory def

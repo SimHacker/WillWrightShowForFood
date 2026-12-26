@@ -1,0 +1,8 @@
+#
+# Compiler options
+#
+CFLAGS=-O -Aa $(DFLAGS) $(INCL)
+LDFLAGS=
+CC=cc
+CPP=/usr/lib/cpp
+LINT=echo

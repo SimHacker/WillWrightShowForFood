@@ -1,0 +1,20 @@
+#include <postscript.h>
+
+/******************************************************
+ * Bubble sort (page 66)
+ * From: Algorithms + Data Structures = Programs
+ *       Niklaus Wirth
+ */
+
+void bubblesort(int *a)
+{
+	int i, j;
+
+	for (i = length(a)-1 ; i > 1 ; i--)
+		for (j = 0 ; j < i ; j++)
+			if (a[j] > a[j+1]) {
+				int x = a[j+1];
+				a[j+1] = a[j];
+				a[j] = x;
+			}
+}

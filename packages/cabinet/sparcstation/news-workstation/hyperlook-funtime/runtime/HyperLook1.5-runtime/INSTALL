@@ -1,0 +1,232 @@
+HyperLook Runtime Installation
+----------------------
+
+Contents
+--------
+	HyperLook Runtime Installation Instructions
+	Requirements
+	Before You Start
+	Installation From Floppy
+	Adding HyperLook Runtime Icons
+	Problems Running "install_hyperlook"
+	Trouble Shooting
+	Problems Starting HyperLook Runtime (OpenWindows 3.0)
+	Simple Fix (OpenWindows 3.0)
+	Brute Force Fix (OpenWindows 3.0)
+	Problems Starting HyperLook Runtime (OpenWindows 2.0)
+	Simple Fix (OpenWindows 2.0)
+	Brute Force Fix (OpenWindows 2.0)
+
+Hyperlook Runtime Installation Instructions
+-----------------------------------
+	This document describes how to install Hyperlook runtime onto your 
+	workstation.
+
+	This runtime version will not allow stack editing or the creation
+	of new stacks.  For information on obtaining the full version of
+	HyperLook contact:
+
+		The Turing Institute Limited
+		36 North Hanover Street
+		Glasgow G1 2AD
+		UK
+
+		Tel: +44 41 552 6400
+		Fax: +44 41 552 2985
+
+Requirements
+------------
+	HyperLook runtime runs under OpenWindows version 3.0 and OpenWindows 
+	version 2.0 on SPARC workstations running SunOS or Solaris. It 
+	requires less than 2 Mbytes of disk space.
+
+	A Color or Gray scale monitor is recommended.
+
+	To run HyperLook runtime under OpenWindows 2.0 you will also need to
+	install Sun's OpenLook toolkit for NeWS (TNT 2.0). TNT 2.0 is
+	available from Sun.
+
+	You must also have enough disk space (about 2 Mb) and permission to 
+	write to the directory you decide to install HyperLook runtime in.
+
+Before You Start
+----------------
+	You should know which version of OpenWindows you are running. 
+	You can find this out by running OpenWindows and noting the version 
+	number on the start up screen.
+
+Installation From Compressed "tar" File
+---------------------------------------
+	HyperLook runtime has been designed to be easy to install. You do not
+	need to	be "super-user" or compile a single line of code.
+
+1.	Make sure OpenWindows 3.0 (or 2.0) has been installed on the 
+	machine (it is usually found in /usr/openwin).  If you are using
+	OpenWindows 2.0 you must obtain TNT 2.0 from Sun or upgrade to 
+	OpenWindows 3.0.  To uncompress and extract HyperLook runtime type
+	the following command to install the software: 
+
+uncompress HyperLook1.5-runtime.tar.Z
+tar xvf HyperLook1.5-runtime.tar
+
+	This will take a couple of minutes and will create a directory
+	"HyperLook1.5-runtime"  in the current working directory.
+
+	To start HyperLook runtime issue the following command:
+
+./HyperLook1.5-runtime/bin/hyperlook
+
+Adding HyperLook Icons
+----------------------
+	If you want to use Sun's DeskSet tools with HyperLook runtime (e.g.
+	the File Manager and Mail tool) you should run "install_hyperlook".
+	For example, if HyperLook runtime was installed into /usr/src you
+	 would execute	this command to install the HyperLook runtime icons
+	and bindings:
+
+/usr/src/HyperLook1.5-runtime/bin/install_hyperlook
+
+	Restart the File Manager to get it to use the newly installed HyperLook
+	runtime icons and bindings.
+
+N.B. 	You must do this as the user that will be running HyperLook runtime.
+	The icon bindings are installed into a database in the user's home
+	directory. If more than one user is using HyperLook runtime, each
+	user should run "install_hyperlook" to get the correct icon bindings.
+
+Problems Running "install_hyperlook"
+------------------------------------
+	Occasionally running "install_hyperlook" fails. This is due to a
+	"design bug" in the way OpenWindows stores user's icons. When this
+	bug occurs "install_hyperlook" displays a message similar to this:
+
+ce_db_merge: could not allocate new entry: 7
+
+	If this happens try removing your ~/.cetables directory and running 
+	"install_hyperlook" again e.g.
+
+rm -r ~/.cetables
+/usr/src/HyperLook1.5-runtime/bin/install_hyperlook
+
+	Note that if you made any personalized icon bindings you will have to 
+	recreate them.
+
+Trouble Shooting
+----------------
+	Every attempt has been made to make the HyperLook runtime installation
+	as painless as possible. You should check that OpenWindows runs 
+	correctly on your machine. Most problems users experience are related
+	to old or inappropriate start-up files. Another problem that can occur
+	is that OpenWindows 2.0 users fail to load Sun's TNT 2.0 when running
+	under OpenWindows 2.0.
+
+Problems Starting HyperLook Runtime
+(OpenWindows 3.0)
+---------------------------
+	Users experiencing problems with OpenWindows 3.0 and HyperLook runtime
+	often have start-up files in their home directories which set 
+	incorrect environment variables or cause critical programs not to run. 
+
+Simple Fix (OpenWindows 3.0)
+----------------------------
+	The simplest fix is to exit your windowing system and when you have a
+	prompt on the console, execute the HyperLook runtime command e.g.
+
+/usr/src/HyperLook1.5-runtime/bin/hyperlook
+
+	(N.B. your path may be different, it should be the directory you
+	extracted HyperLook runtime into). This will usually start up
+	OpenWindows correctly.
+
+Brute Force Fix (OpenWindows 3.0)
+---------------------------------
+	This step should help you track down where the problem is. Exit the
+	windowing system and when you have a prompt on the console, execute
+	the following commands:
+
+cd
+mkdir startups
+mv -f .xinitrc .Xdefaults .startup.ps .user.ps startups
+
+	If you have a ~/NeWS file or directory move it into the "startups" 
+	directory too:
+
+mv NeWS startups
+
+	Logout and login again, this should give you a fairly untainted 
+	environment in which to run HyperLook runtime. Execute the HyperLook
+	runtime command e.g.
+
+/usr/src/HyperLook1.5-runtime/bin/hyperlook
+
+	(N.B. your path may be different, it should be the directory you
+	extracted the HyperLook runtime into). This should get HyperLook
+	runtime up and running. After you've verified that HyperLook runtime
+	works,	you'll need to find out which of your start-up files is causing
+	problems. You can move the files from the "startups" directory back
+	into your home directory one at a time to find which one is causing
+	the problem, use "ls -a" to see files that begin with a "."
+
+Problems Starting HyperLook Runtime
+(OpenWindows 2.0)
+---------------------------
+	Users should consider upgrading to OpenWindows 3.0, however, this 
+	may not always be convenient.
+
+	Users experiencing problems with OpenWindows 2.0 and HyperLook runtime
+	often have start-up files in their home directories which set
+	environment variables or cause critical programs not to run. It is 
+	also critical that you have TNT 2.0 installed. TNT 2.0 is available
+	from Sun. HyperLook runtime runs under OpenWindows 2.0 with the
+	"staticvis" and "-cubesize large" options to get colors to appear
+	correctly.  If you are not sure whether TNT 2.0 has been installed
+	or is being loaded, try running OpenWindows, the start up screen
+	will say whether TNT 2.0 is being loaded.
+
+Simple Fix (OpenWindows 2.0)
+----------------------------
+	The simplest fix is to exit your windowing system, make sure TNT 2.0
+	has been installed correctly and when you have a prompt on the
+	console execute the HyperLook runtime command e.g.
+
+/usr/src/HyperLook1.5-runtime/bin/hyperlook
+
+	(N.B. your path may be different, it should be the directory you
+	extracted HyperLook runtime into). This will usually start up
+	OpenWindows correctly, load TNT and set the "-cubesize
+	large" and "staticvis" options required.
+
+Brute Force Fix (OpenWindows 2.0)
+---------------------------------
+	This step should help you track down where the problem is. Exit the
+	windowing system and when you have a prompt on the console, execute
+	the following commands:
+
+cd
+mkdir startups
+mv -f .xinitrc .Xdefaults .startup.ps .user.ps startups
+
+	If you have a ~/NeWS file or directory (and you aren't using that as a 
+	mechanism to load Sun's full version of TNT 2.0) move it into the 
+	"startups" directory too:
+
+mv NeWS startups
+
+	If you are using the full version of TNT 2.0 from Sun you should
+	 ensure that it is correctly installed as per Sun's instructions.
+
+	Logout and login again, this should give you a fairly untainted 
+	environment in which to run HyperLook. Execute the HyperLook runtime
+	command e.g.
+
+/usr/src/HyperLook1.5-runtime/bin/hyperlook
+
+	(N.B. your path may be different, it should be the directory you
+	extracted the HyperLook runtime into). This should get HyperLook
+	runtime up and running. After you've verified that HyperLook runtime
+	works,	you'll need to find out which of your start-up files is causing
+	problems. You can move the files from the "startups" directory back
+	into your home directory one at a time to find which one is causing
+	the problem, use "ls -a" to see files that begin with a "."
+
+

@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCity.script: SimCity's main script: starting sim and audiomixer, shared canvases, the messages from sim
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCity.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCity.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def

@@ -1,0 +1,100 @@
+/****************************************************************************
+ * File:   vslider.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassVSlider demo
+ */
+
+#include <tnt.h>
+
+void	sliderNotify(float value, ClassVSlider *item)
+{
+	ClassNumericField *nm  = (ClassNumericField *)((ClassPanel *)
+				(item->Parent))->PdBclient(/num);
+	nm->setvalue(value);
+}
+
+void	numNotify(any *value, ClassNumericField *item)
+{
+	item->PdBsendtarget([value],/setvalue);
+}
+
+int	normalizer(int val)
+{
+	return(mul(div(val,5),5));
+}
+
+Point	ClassPanel::slider_pos()
+{
+	return(POSITION(/Center,PARENT));
+}
+
+
+Point	ClassPanel::num_pos()
+{
+	return(xyadd(POSITION(/MinEnd, /slider),0,-3));
+}
+Point	ClassPanel::min_pos()
+{
+	return(xyadd(POSITION(/MinTick, /slider),6,0));
+}
+Point	ClassPanel::max_pos()
+{
+	return(xyadd(POSITION(/MaxTick, /slider),6,0));
+}
+Point	ClassPanel::minsize()
+{
+	return(xyadd(super->minsize(),80,20));
+}
+
+ClassBaseWindow	*win;
+
+void main()
+{
+	ClassPanel 	*pan = new ClassPanel(/Calculated, framebuffer);
+	ClassVSlider	*slider;
+	ClassLabel 	*minlabel, *maxlabel;
+	ClassNumericField  *num;
+
+	win = new ClassBaseWindow(pan, framebuffer);
+	win->setlabel("ClassVSlider Demo");
+	win->setfooter("But I just","met 'er!");
+
+	slider = new ClassVSlider(framebuffer);
+	slider->setvalue(37);
+	slider->setendboxes(true);
+	slider->settickmarks(10);
+	slider->setdelta(5);
+	slider->setnormalizer(load(/normalizer));
+	slider->settarget(win);
+
+	slider->setnotifier(/sliderNotify);
+	slider->setpreviewer(/sliderNotify);
+
+	pan->addclient(/slider, slider,[/Center, load(/slider_pos)]);
+	
+	num = new ClassNumericField(framebuffer);
+	num->setrange(0,100);
+	num->setnormalizer(load(/normalizer));
+	num->setdelta(5);
+	num->settarget(slider);
+	num->setnotifier(/numNotify);
+	
+	slider->setvalue(0);
+	num->setvalue(0);
+	pan->addclient(/num, num,[/North, load(/num_pos)]);
+
+	minlabel = new ClassLabel("0",framebuffer);
+	pan->addclient(/minlabel, minlabel,[/West, load(/min_pos)]);
+
+	maxlabel = new ClassLabel("100",framebuffer);
+	pan->addclient(/maxlabel, maxlabel,[/West, load(/max_pos)]);
+
+	pan->installmethod(/minsize, load(/minsize));
+
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+extern "PostScript" {main newprocessgroup currentfile closefile};

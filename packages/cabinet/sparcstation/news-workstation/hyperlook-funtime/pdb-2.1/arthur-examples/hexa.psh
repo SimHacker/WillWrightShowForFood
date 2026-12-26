@@ -1,0 +1,15 @@
+/main {
+  % --
+  25 clippath 1 setgray fill 0 setgray 250 250 translate 30 {
+    dup 1.05 mul exch 1 index 1.04475 mul 3 1 roll 64 {
+      0 3 index moveto 0 2 index lineto 2.8125 rotate 0 1 index
+      lineto 2.8125 rotate 0 2 index lineto
+    } repeat
+    pop pop 2.8125 rotate stroke
+  } repeat
+  pop
+} def
+%begin postscript section
+main
+%end
+

@@ -1,0 +1,15 @@
+#include <graphics.h>
+ 
+void starpath(int ang)
+{
+        int i;
+
+        newpath();
+        moveto(100,100);
+        for (i = 1 ; i <= (int)(360 / ang) ; i++) {
+                rotate(180 + ang);
+                rlineto(100,0);
+        }
+        setgray(0);
+        stroke();
+}

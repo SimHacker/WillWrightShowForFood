@@ -1,0 +1,95 @@
+#include <news.h>
+#include <tnt/ClassObject.h>
+
+/****************************************************************************
+ * File:   draw.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Drawing data structure definition.
+ */
+
+class ClassDraw : ClassObject {
+	float x = 0, y = 0;
+	float w = 0, h = 0;
+	colortype fillc, strokec;
+
+	void NewInit(int W, int H)
+	{
+		w = W;
+		h = H;
+	}
+
+	void SetColors(colortype F, colortype S)
+	{
+		fillc = F;
+		strokec = S;
+	}
+
+	void RMove(float dx, float dy)
+	{
+		x += dx;
+		y += dy;
+	}
+
+	void path()
+	{
+		rectpath(0,0,w,h);
+	}
+
+	void Path()
+	{
+		matrixtype old = currentmatrix(matrix);
+		translate(x,y);
+		path();
+		setmatrix(old);
+	}
+
+	void Paint()
+	{
+		Path();
+		gsave();
+		fill(fillc);
+		grestore();
+		stroke(strokec);
+	}
+};
+
+class ClassRect : ClassDraw {
+};
+
+class ClassOval : ClassDraw {
+	void path()
+	{
+		ovalpath(0,0,w,h);
+	}
+};
+
+class ClassRRect : ClassDraw {
+	float r = 10;
+	void path()
+	{
+		rrectpath(r,0,0,w,h);
+	}
+};
+
+void main()
+{
+	ClassRect *r = new ClassRect(40, 50);
+	ClassOval *o = new ClassOval(60, 50);
+	ClassRRect *p = new ClassRRect(70, 70);
+
+	rectpath(0,0,250,250); fill(1);
+
+	r->SetColors(rgbcolor(1,0,0),rgbcolor(0,0,0));
+	r->RMove(40,40);
+	o->SetColors(rgbcolor(1,1,0),rgbcolor(0,0,0));
+	o->RMove(70,60);
+	p->SetColors(rgbcolor(1,0,1),rgbcolor(0,0,0));
+	p->RMove(50,95);
+	r->Paint();
+	o->Paint();
+	p->Paint();
+}
+
+extern "PostScript" {executive main};

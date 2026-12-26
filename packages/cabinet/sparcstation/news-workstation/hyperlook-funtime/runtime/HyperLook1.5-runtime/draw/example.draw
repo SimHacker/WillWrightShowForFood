@@ -1,0 +1,9 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: arthur
+BeginDrawing
+MX 0 0 160 96 false Bl false Wh 1 DR [
+MX 0 40 96 -40 true Bl true Wh 1 RE
+MX 16 96 80 -80 true Bl true 0.69 0.69 0.69 1 OV
+MX 72 56 88 -48 true Bl true 0.81 0.81 0.81 1 16 RR
+]264 456 ME
+EndDrawing

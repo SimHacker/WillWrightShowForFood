@@ -1,0 +1,95 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_alloc.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_alloc 3 "May 1992"
+.SH NAME
+hl_alloc, hl_destroy, hl_use, hl_free, hl_constant
+\- manage
+.B hl_any
+data structures.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.LP
+.nf
+.ft B
+void *hl_alloc(bytes)
+int bytes;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_destroy(ptr)
+void *ptr;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_use(any)
+hl_any *any;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_free(any)
+hl_any *any;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_constant(any)
+hl_any *any;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+The 
+.BR hl_alloc ()
+and
+.BR hl_destroy ()
+routines are used for low level memory management. You can
+redefine these routines in your program to use your own
+memory manager.
+.LP
+The 
+.BR hl_use ()
+increments the reference count of an
+.B hl_any
+data structure.
+.BR hl_free ()
+decrements the reference count of an 
+.B hl_any
+data structure. If it reaches 0 the data structure is actually
+deleted.
+.BR hl_constant ()
+freezes the reference count of an
+.B hl_any
+data structure so that it is never deleted.
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_any (3),
+.BR hl_send (3),
+.RI "the " "HyperLook Manual" .

@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityTextField.class: SimCity's text field
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTextField.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTextField.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 /SimCityPanel FindBaseClass [ ] classbegin
     /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def

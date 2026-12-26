@@ -1,0 +1,48 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: arthur
+BeginDrawing
+MX 0 0 373.345 403.745 false Bl false Wh 3 DR [
+0.707092 0.707092 -0.707092 0.707092 186.672 30.4 264 264 false Bl false Wh 1 DR [
+MX 0 0 264 264 false Bl false Wh 1 DR [
+MX 0 136 128 128 false Bl false Wh 1 DR [
+MX 0 68 128 60 false Bl true 0.5 0.5 0.75 1 DR [
+MX 30 60 -30 -30 true Bl false Wh 1 0 AR
+0 -1 -1 0 0 30 30 -30 true Bl false Wh 1 0 AR
+MX 30 0 98 0 true Bl false Wh 1 0 LI
+0 -1 -1 0 128 0 -26 0 true Bl false Wh 1 0 LI
+0 -1 -1 0 128 26 0 98 true Bl false Wh 1 0 LI
+MX 30 26 -4 4 true Bl false Wh 1 0 AR
+0 -1 -1 0 26 30 -4 -4 true Bl false Wh 1 0 AR
+MX 30 34 98 0 true Bl false Wh 1 0 LI
+0 -1 -1 0 128 34 -26 0 true Bl false Wh 1 0 LI
+0 -1 -1 0 128 60 0 98 true Bl false Wh 1 0 LI
+]ME
+-1 1.22461e-16 -1.22461e-16 -1 128 60 128 60 false Bl true 0.5 0.5 0.75 1 DR [
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+10 #g
+11 #g
+12 #g
+13 #g
+14 #g
+]ME
+]ME
+MX 136 0 128 128 false Bl false Wh 1 DR [
+4 #g
+15 #g
+]ME
+]ME
+6.12303e-17 1 -1 6.12303e-17 264 0 264 264 false Bl false Wh 1 DR [
+3 #g
+16 #g
+]ME
+]ME
+MX 90.6723 0 200.608 30.8 true Bl false Wh 3 /Helvetica-Bold /Center
+[(The Sun Logo is a registered trademark of)
+(Sun Microsystems Incorporated.)
+] TE
+]173.328 243.6 ME
+EndDrawing

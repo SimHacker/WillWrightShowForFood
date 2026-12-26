@@ -1,0 +1,430 @@
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+/Stack(Clocks)()BO
+[1 0 0 1 0 0] 453 318 null null DG
+/HelpText (This stack contains some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.) def
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+DO] def
+/CardList [/Card(HomeCard)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/Button(RoundClock2)(/Timer null def
+/Min 0 def
+/Hour 0 def
+
+/Path {     % --
+    % define a circular path
+    0 0 Width Height ovalpath
+} def
+
+/StrokeWidth {  % -- strokewidth
+    Width Height max 15 div
+} def
+
+/ArmLen {   % -- len
+    Width Height min .4 mul
+} def
+
+/Draw {
+    NeedsDraw? {
+        gsave
+        /Min SysDate 5 get store
+        /Hour SysDate 4 get store
+        StrokeWidth dup
+        Width StrokeWidth 2 mul sub
+        Height StrokeWidth 2 mul sub ovalpath
+        gsave FillColor SetColor fill grestore
+        Path Color SetColor eofill
+        Width 2 div Height 2 div translate
+        StrokeWidth setlinewidth
+        gsave
+            0 0 moveto
+            Min 60 div -360 mul rotate
+            0 ArmLen lineto stroke
+        grestore
+        gsave
+            0 0 moveto
+            Hour Min 60 div add
+            12 div -360 mul rotate
+            0 ArmLen .8 mul lineto stroke
+        grestore
+        grestore
+    } if
+} def
+
+/Tick {
+    % set the new time \(if needed\)
+    Min SysDate 5 get ne
+    Hour SysDate 4 get ne or {Draw} if
+} def
+
+/OnOpen {   % --
+    % start a timer for every 20 sec
+    {Tick} V2? {0.33} {[20 0]} ifelse StartTimer
+    /Timer exch def
+} def
+
+/OnClose {
+    % stop the timer
+    Timer null ne {
+    	Timer StopTimer
+    	/Timer null def
+    } if
+} def
+
+/OnMouse {} def)BO
+[1 0 0 1 300 90] 125 125 2 #g null DG
+/Times-Roman 18 0.5 0.5 1 rgbcolor 0.75 0.75 1 rgbcolor true false 0 () DC
+/HelpText (Time.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 25 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(RoundClock)(/Timer null def
+/Min 0 def
+/Hour 0 def
+
+/Path {     % --
+    % define a circular path
+    0 0 Width Height ovalpath
+} def
+
+/StrokeWidth {  % -- strokewidth
+    Width Height max 15 div
+} def
+
+/ArmLen {   % -- len
+    Width Height min .4 mul
+} def
+
+/Draw {
+    NeedsDraw? {
+        gsave
+        /Min SysDate 5 get store
+        /Hour SysDate 4 get store
+        StrokeWidth dup
+        Width StrokeWidth 2 mul sub
+        Height StrokeWidth 2 mul sub ovalpath
+        gsave FillColor SetColor fill grestore
+        Path Color SetColor eofill
+        Width 2 div Height 2 div translate
+        StrokeWidth setlinewidth
+        gsave
+            0 0 moveto
+            Min 60 div -360 mul rotate
+            0 ArmLen lineto stroke
+        grestore
+        gsave
+            0 0 moveto
+            Hour Min 60 div add
+            12 div -360 mul rotate
+            0 ArmLen .8 mul lineto stroke
+        grestore
+        grestore
+    } if
+} def
+
+/Tick {
+    % set the new time \(if needed\)
+    Min SysDate 5 get ne
+    Hour SysDate 4 get ne or {Draw} if
+} def
+
+/OnOpen {   % --
+    % start a timer for every 20 sec
+    {Tick} V2? {0.33} {[20 0]} ifelse StartTimer
+    /Timer exch def
+} def
+
+/OnClose {
+    % stop the timer
+    Timer null ne {
+    	Timer StopTimer
+    	/Timer null def
+    } if
+} def
+
+/OnMouse {} def)BO
+[1 0 0 1 220 60] 80 80 2 #g null DG
+/Times-Roman 18 1 0.5 0.5 rgbcolor 1 0.75 0.75 rgbcolor true false 0 () DC
+/HelpText (Time.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 25 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Text(#8)()BO
+[1 0 0 1 30 205] 400 70 2 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false (Some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 50 96 65536] def
+/EditLines 3 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#7)(/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {
+    SetCanvas
+    DrawingData null eq {/OnMouse super send} {
+	Path {
+	    /Value 0 3 -1 roll {1 add} if store Draw
+	} TrackMouse {
+	    /Value 0 store Draw
+	    [Value] /Action Self Send
+	} if
+    } ifelse
+} def)BO
+[1 0 0 1 415 293] 20 20 2 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+/HelpText (This is the close button. Press this button to iconify the stack.) def
+/GlueN true def
+/GlueE false def
+/GlueS false def
+/GlueW true def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 17 16 false Bl false Wh 1 DR [
+MX 0 0 16 16 false Bl false Wh 1 DR [
+MX 4 4 8 8 true Bl false Wh 1 0 LI
+MX 8 0 8 8 true Bl false Wh 1 0 LI
+MX 4 0 12 12 true Bl false Wh 1 0 LI
+MX 0 4 12 12 true Bl false Wh 1 0 LI
+MX 0 8 8 8 true Bl false Wh 1 0 LI
+]ME
+MX 1 0 16 16 false Bl false Wh 1 DR [
+MX 1 5 4 2 true Bl true Wh 1 0 LI
+MX 11 9 4 2 true Bl true Wh 1 0 LI
+MX 11 7 4 -2 true Bl true Wh 1 0 LI
+MX 1 11 4 -2 true Bl true Wh 1 0 LI
+MX 2 8 3 0 true Bl true Wh 1 0 LI
+MX 11 8 3 0 true Bl true Wh 1 0 LI
+MX 8 5 0 -3 true Bl true Wh 1 0 LI
+MX 8 14 0 -3 true Bl true Wh 1 0 LI
+MX 11 15 -2 -4 true Bl true Wh 1 0 LI
+MX 7 5 -2 -4 true Bl true Wh 1 0 LI
+MX 9 5 2 -4 true Bl true Wh 1 0 LI
+MX 5 15 2 -4 true Bl true Wh 1 0 LI
+MX 7 9 2 -2 true Bl true Bl 1 OV
+MX 10 6 6 -6 true Bl false Wh 1 0 LI
+MX 0 16 6 -6 true Bl false Wh 1 0 LI
+MX 0 0 6 6 true Bl false Wh 1 0 LI
+MX 10 10 6 6 true Bl false Wh 1 0 LI
+]ME
+]336 472 ME ED def
+/Alternating? true def
+DO /Field(DateAndTime)(/Timer null def
+
+/Tick {
+    % set the new date
+    SystemDateTime SetValue
+} def
+
+/OnOpen {   % --
+    % start a timer for every 20 sec
+    Tick {Tick} V2? {0.33} {[20 0]} ifelse StartTimer
+    /Timer exch def
+    /FillColor /StackColor MyStack send def
+} def
+
+/OnClose {
+    % stop the timer
+    Timer null ne {
+    	Timer StopTimer
+    	/Timer null def
+    } if
+} def)BO
+[1 0 0 1 35 170] 190 25 2 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Mon 22 Jun 1992 10:44) () DC
+/HelpText (Date and time.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Date)(/Timer null def
+
+/Tick {
+    % set the new date
+    SystemDate SetValue
+} def
+
+/OnOpen {   % --
+    % start a timer for every 5 min
+    Tick {Tick} V2? {5} {[300 0]} ifelse StartTimer
+    /Timer exch def
+    /FillColor /StackColor MyStack send def
+} def
+
+/OnClose {
+    % stop the timer
+    Timer null ne {
+    	Timer StopTimer
+    	/Timer null def
+    } if
+} def)BO
+[1 0 0 1 40 135] 175 25 2 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Mon 22 Jun 1992) () DC
+/HelpText (Date.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Time)(/Timer null def
+
+/Tick {
+    % set the new time
+    SystemTime SetValue
+} def
+
+/OnOpen {   % --
+    % start a timer for every 20 sec
+    Tick {Tick} V2? {0.33} {[20 0]} ifelse StartTimer
+    /Timer exch def
+    /FillColor /StackColor MyStack send def
+} def
+
+/OnClose {
+    % stop the timer
+    Timer null ne {
+    	Timer StopTimer
+    	/Timer null def
+    } if
+} def)BO
+[1 0 0 1 55 70] 145 55 2 #g null DG
+/NewCenturySchlbk-Bold 48 1 0.5 0.5 rgbcolor 1 0.87 0.75 rgbcolor true false (10:44) () DC
+/HelpText (Time.) def
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#5)(/Action {	% --
+	MyStack HideStack
+} def)BO
+[1 0 0 1 360 10] 75 20 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/HelpText (Dismiss this stack.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#1)(/Action {	% --
+	[] MyStack /CardList get {
+		[exch /Objects get {
+			/ObjectName get dup length string cvs dup
+			0 1 getinterval \(#\) eq {pop} if
+		} forall] {gt} quicksort append
+	} forall
+	[exch {
+		MenuActive [[MyStack /ObjectName get 4 index cvn]
+			/NewTemplateObj /OnEditorMenu cvx
+		] cvx
+	} forall] /new HLMenu send
+	MyStack /ObjectName get \(%\) sprintf
+	exch AddToEditorNewMenu
+} def)BO
+[1 0 0 1 275 10] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Install) DC
+/HelpText [(When you press this button the Objects of this stack will be add)
+(ed to the 'New' menu. This will allow you to copy the template o)
+(bjects of this stack into your own stack.)]MS def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/Creator (arthur) def
+/Cdate (?) def
+/TrashDelay 10 def
+/StackShape BD
+MX 0 0 452 316 false Bl false Wh 1 DR [
+MX 0 0 452 316 false Bl true 1 0.87 0.75 1 RE
+MX 6 287 48.9952 26.3995 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left
+[(Clocks)
+] TE
+MX 8 288.2 48.9952 26.3994 true 1 0 0 false Wh 1 (Times-Italic) /Left
+[(Clocks)
+] TE
+MX 8 288 436 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI
+MX 172 0 280 172 false Bl true 1 0.75 0.75 1 [0 0 280 0 280 172] PO
+MX 264 0 188 112 false Bl true 1 0.5 0.5 1 [0 0 188 0 188 112] PO
+MX 0 0 452 316 true Bl false Wh 1 RE
+]112 304 ME ED def
+/StackPath {0 0 moveto 0 317 lineto 453 317 lineto 453 0 lineto closepath} def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Resizable? false def
+/ScreenX 333 def
+/ScreenY 274 def
+/MinWidth 400 def
+/MinHeight 300 def
+DO HLEND

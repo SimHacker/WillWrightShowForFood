@@ -1,0 +1,72 @@
+/****************************************************************************
+ * File:   menubuttons.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassMenuButtons demo
+ */
+
+#include <tnt.h>
+ 
+void	MyCallback(int val, ClassMenu *mn)
+{
+	mn->PdBsendtarget([mn->item(val),""],/setfooter);
+}
+
+ClassBaseWindow *win;
+
+void main() 
+{
+
+	ClassMenuButtons *buttons = new ClassMenuButtons(/Grid, framebuffer);
+	ClassMenu	*menu1, *menu2, *menu3, *menu4;
+
+	buttons->setgaps(15,0);
+
+	menu1 = new ClassMenu(/Grid, framebuffer);
+	menu1->setitemlist([	"Save Current File", 
+				"Store as New File",
+				"Load File", 
+				"Insert File", 
+				"Set Directory", 
+				"Empty Document"
+			   ]);
+	menu1->setdefault(0);
+	menu1->setnotifier(load(/MyCallback));
+
+	menu2 = new ClassMenu(/Grid, framebuffer);
+	menu2->setitemlist([	"Select line at number", 
+				"Position",
+				"Caret to top", 
+				"Move Caret to Top", 
+				"Move Caret to Bottom", 
+				"Line Wrap..."
+				]);
+	menu2->setdefault(1);
+	menu2->setnotifier(load(/MyCallback));
+
+	menu3 = new ClassMenu(/Grid, framebuffer);
+	menu3->setitemlist(["Undo", "Copy", "Cut", "Paste"]);
+	menu3->setdefault(0);
+	menu3->setnotifier(load(/MyCallback));
+
+	menu4 = new ClassMenu(/Grid, framebuffer);
+	menu4->setitemlist(["Find Next", "Replace Next", "Find ..." ]);
+	menu4->setnotifier(load(/MyCallback));
+
+	buttons->setitemlist([ ["File",menu1], ["View",menu2], ["Edit", menu3],
+				["Find", menu4]]);
+	buttons->setmenudirection(3,/Right);
+
+	win = new ClassBaseWindow(buttons, framebuffer);
+	buttons->settarget(win);
+
+	win->setlabel("ClassMenuButtons Demo");
+	win->setfooter("","This uses the /Grid layout style");
+	win->setgaps(10,10,10,10);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

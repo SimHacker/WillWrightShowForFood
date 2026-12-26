@@ -1,0 +1,77 @@
+/****************************************************************************
+ * File:   numfield.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt NumericField demo
+ */
+
+#include <tnt.h>
+
+void	ClassNumericField::num1_Notifier(float val, ClassNumericField *num)
+{
+	num->PdBsendtarget(["",sprintf("Value: %",[val])],/setfooter);
+}
+
+void	ClassNumericField::num2_Notifier(float val, ClassNumericField *num)
+{
+	ClassPanel	  *par;
+	ClassNumericField *otherNum;
+
+	par = (ClassPanel *)num->Parent();
+	otherNum = (ClassNumericField *)par->PdBclient(/num1);
+	if (otherNum != null)
+	{
+		otherNum->setdelta(val);
+		num->PdBsendtarget(["",sprintf("Delta is now
+		%",[val])],/setfooter);
+	}
+}
+
+Point	ClassPanel::num1_pos()
+{
+	return(POSITION(/West,PARENT));
+}
+
+Point	ClassPanel::num2_pos()
+{
+	return(xyadd(POSITION(/East,PREVIOUS),20,0));
+}
+
+
+
+ClassBaseWindow		*win;
+
+void main()
+{
+	ClassPanel	*panel = new ClassPanel(/Calculated, framebuffer);
+	ClassNumericField *num1,*num2;
+
+	win = new ClassBaseWindow(panel, framebuffer);
+	num1 = new ClassNumericField(panel);
+	num1->setnotifier(/num1_Notifier);
+	num1->setvalue(37);
+	num1->setminimumvisible(9);
+	num1->settarget(win);
+
+	panel->addclient(/num1, num1, [/West, load(/num1_pos)]);
+
+	num2 = new ClassNumericField(panel);
+	num2->setnotifier(/num2_Notifier);
+	num2->setvalue(1);
+	num2->setrange(0,10);
+	num2->setnormalizer(cvx([ cvx(/floor) ]));
+	num2->setminimumvisible(4);
+	num2->settarget(win);
+
+	panel->addclient(/num2, num2, [/West, load(/num2_pos)]);
+
+	win->setlabel("ClassNumericField Demo");
+	win->setgaps(10,38,0,38);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->setfooter("Second value is the \252delta\272 for the first","");
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

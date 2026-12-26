@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % SimCity/Stacks/SimCityEditorPallet.script: the editor's tool pallet
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditorPallet.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditorPallet.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (SimCityPallet.script) IncludeScript /InitGame { 1 SetValue 1 Action 0 DoPowerType } def
 /SetValue { dup Value eq { pop } { /SetValue SuperDo } ifelse } def

@@ -1,0 +1,1732 @@
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+/Stack(TuringInfo)()BO
+[1 0 0 1 0 0] 545 594 null null DG
+/HelpText (This is The Turing Institute Information stack.) def
+/Objects [/Button(#NextButton)(/Action {	% --
+	NIL /GoNextCard ParentSend 
+} def)BO
+[1 0 0 1 75 15] 35 40 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
+/HelpText (This is a next button. It takes you to the next card of this stack.) def
+/GlueN false def
+/GlueE false def
+/GlueS true def
+/GlueW true def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 32 36 false Bl false Wh 1 DR [
+MX 0 0 32 32 false Bl true 0.5 0.5 0.5 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+MX 0 4 32 32 true Bl true 0.94 0.94 0.94 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+]336 464 ME ED def
+DO /Button(#PreviousButton)(/Action {	% --
+	NIL /GoPreviousCard ParentSend 
+} def)BO
+[1 0 0 1 31 15] 35 40 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton#) DC
+/HelpText (This is a previous button. It takes you to the previous card of this stack.) def
+/GlueN false def
+/GlueE false def
+/GlueS true def
+/GlueW true def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 34 36 false Bl false Wh 1 DR [
+MX 2 0 32 32 false Bl true 0.5 0.5 0.5 1 [0 16 24 0 24 8 32 8 32 24 24 24 24 32] PO
+MX 0 4 32 32 true Bl true 0.94 0.94 0.94 1 [0 16 24 0 24 8 32 8 32 24 24 24 24 32] PO
+]336 464 ME ED def
+DO /Button(#59)(/Action {	% --
+	/HyperLookInfo ShowStack
+} def)BO
+[1 0 0 1 375 10] 75 20 0 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Info) DC
+/HelpText (Show more information on HyperLook.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [/Button(#1)(/Action {MyStack HideStack} def)BO
+[1 0 0 1 460 10] 75 20 12 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO null DG
+/Objects [/Field(#19)()BO
+[1 0 0 1 25 475] 480 40 11 #g null DG
+/LucidaSans-Bold 24 0 0 0 rgbcolor 1 1 1 rgbcolor true false (The Turing Institute) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#9)()BO
+[1 0 0 1 140 225] 245 95 11 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The Turing Institute Limited\n36 North Hanover Street\nGlasgow G1 )
+(2AD, Scotland\nTel: +44-41-552-6400\nFax: +44-41-552-2985\nEmail: i)
+(nfo@turing.com)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 29 53 78 99 120 65536] def
+/EditLines 6 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#38)(/Action {	% --
+	/Introduction ShowStack
+} def)BO
+[1 0 0 1 204 420] 125 55 11 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText (This the Turing Institute Logo.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 122 48 false Bl false Wh 1 DR [
+MX 0 0 122 48 false Bl false Wh 1 DR [
+MX 0 48 122 -48 false Bl false Wh 9 RE
+0.35 0 0 0.35 3 45 331.429 -120.188 true 0.55 0.55 0.55 true 0.94 0.94 0.94 9 120 RR
+MX 51 40 12 -12 false Bl true 0.55 0.55 0.55 9 OV
+MX 29 31 20 8 false Bl true 0.55 0.55 0.55 9 [20 4 20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8] PO
+MX 51 3 48 42 false Bl true 0.55 0.55 0.55 9 [16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42] PO
+MX 79 45 42 -42 false Bl true 0.55 0.55 0.55 9 OV
+]ME
+]399 563 ME ED def
+DO /Text(#43)()BO
+[1 0 0 1 110 355] 320 55 11 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Commercial Application of Advanced Computing) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 26 65536] def
+/EditLines 2 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Center def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#54)()BO
+[1 0 0 1 35 55] 102.415 120.946 11 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText (Don't click here! Click on the arrow to which I am pointing, silly!) def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 98.4154 116.946 false Bl false Wh 1 DR [
+MX 0 0 98.4154 116.946 false Bl false Wh 1 DR [
+0.0466 -0.1739 0.1642 0.044 14.9868 47.2917 272 192 false Bl false Wh 1 DR [
+MX 0 8 40 104 true Bl true Bl 1 RE
+MX 40 0 232 192 true Bl true 1 0.75 0.75 1 DR [
+MX 88 128 128 0 true Bl true Wh 1 1 LI
+MX 216 128 16 -16 true Bl false Wh 1 1 AR
+0 1 -1 0 232 112 -16 16 true Bl false Wh 1 1 AR
+MX 216 96 -63.998 0 true Bl true Wh 1 1 LI
+MX 152 96 16 -16 true Bl false Wh 1 1 AR
+0 1 -1 0 168 80 -16 16 true Bl false Wh 1 1 AR
+MX 152 64 -12 0 true Bl true 1 0.5 0.5 1 1 LI
+MX 144 64 16 -16 true Bl false Wh 1 1 AR
+0 1 -1 0 160 48 -16 16 true Bl false Wh 1 1 AR
+MX 144 32 -12 0 true Bl true 1 0.5 0.5 1 1 LI
+MX 132 32 16 -16 true Bl false Wh 1 1 AR
+0 1 -1 0 148 16 -16 16 true Bl false Wh 1 1 AR
+MX 132 0 -75.998 0 true Bl true Wh 1 1 LI
+MX 72 0 -71.998 16 true Bl false Wh 1 1 AR
+MX 0 16 0 88 true Bl false Wh 1 1 LI
+MX 0 104 24 16 true Bl false Wh 1 1 LI
+MX 24 120 88 72 true Bl false Wh 1 [88 72 80 72 56 40 32 24 0 0] SP
+MX 112 192 16 -16 true Bl false Wh 1 1 AR
+0 1 -1 0 128 176 -47.998 40 true Bl false Wh 1 1 AR
+]ME
+MX 239.998 99.998 31.997 23.997 true Bl true 1 0.5 0.5 1 DR [
+0.569 0 0 0.597 22.855 23.997 16 -24 true Bl false Wh 1 1 AR
+0 0.569 -0.597 0 31.997 9.597 -16 16 true Bl false Wh 1 1 AR
+0.569 0 0 0.597 22.855 0 -39.998 16 true Bl false Wh 1 1 AR
+0 0.569 -0.597 0 0 9.597 24 -39.998 true Bl false Wh 1 1 AR
+]ME
+MX 180 64 -32 0 true Bl true 1 0.75 0.75 1 0 LI
+MX 192 96 -43.998 0 true Bl true 1 0.75 0.75 1 0 LI
+MX 172 32 -24 0 true Bl true 1 0.75 0.75 1 0 LI
+]ME
+0.9659 0.2588 -0.2588 0.9659 12.5269 47.1817 88.9184 48.4 true Bl false Wh 1 /LucidaSans /Left
+[(Click Here)
+(To Go On!)
+] TE
+]ME
+]344.723 441.978 ME ED def
+DO] def
+DO /Card(#2)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Button(#95)()BO
+[1 0 0 1 404 379] 20 15 60 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText [(This is Glasgow, home of the brave... we used to build ships, no)
+(w we build software!\n\nIf you're ever in town treat yourself to a)
+( beer in the "Horse Shoe".)]MS def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Transparent def
+/DrawingData null def
+DO /Text(#12)()BO
+[1 0 0 1 60 345] 470 140 60 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The Turing Institute is an independent company specializing in t)
+(he research, development and commercial exploitation of the late)
+(st advances in computer software.\n\nThe Institute's activities ar)
+(e sharply focussed onto solutions which allow computers to inter)
+(act with both humans and their environments.  Technical areas co)
+(vered by Turing include:)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 47 104 162 163 216 270 326 65536] def
+/EditLines 8 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#13)()BO
+[1 0 0 1 60 185] 240 155 60 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(- Advanced Robotics\n- Computer Vision\n- Decision Support\n- Docum)
+(ent Image Processing\n- Fault Diagnosis\n- Intelligent Documentati)
+(on\n- Machine Learning\n- User Interfaces\n)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 20 38 57 85 103 131 150 168 65536] def
+/EditLines 9 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#26)()BO
+[1 0 0 1 60 485] 260 35 60 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (The Turing Institute) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#56)()BO
+[1 0 0 1 297 46] 228 314 60 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText (This is Great Britain, just off North West Europe, below Norway and next door to Ireland.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 225 315.2 false Bl false Wh 4 DR [
+MX 65 0 160 288 false Bl false Wh 1 DR [
+MX 6 0 154 285 false Bl false Wh 1 DR [
+MX 4 0 150 269 false Bl true 0 0.62 0.5 1 [62 186 64 183.5 66 181 69 183.5 72 186 75 186 76 184 82 184 85 180 85 177.5 85 175 88.5 172 92 169 93 162.5 94 156 95.5 149 97 142 103.5 136.5 110 131 115 119 120 107 116.5 108 113 109 117.5 104.5 122 100 122.5 95.5 123 91 120.5 88.5 118 86 119 83.5 120 81 123.5 84 127 87 135 86 143 85 146.5 80 150 75 149.5 70.5 149 66 147 57 139 55 139.5 53 140 51 136 49 132 47 134 42 130 40 133 39 136 38 139.5 38 143 38 143 34.5 143 31 133 22 120 16 113 20 104 20 102.5 18 101 16 96 20 89 21 87 19.5 85 18 82 18.5 79 19 76 14 73 13 67 12 61 18 55 18 49 18 46 7 42 5 37 7 32 11 26.5 8.5 21 8 18 6.5 15 5 13.5 2.5 12 0 9 2 6 4 3.5 3 1 2 0.5 3.5 0 5 2 6.5 4 8 7 8 10 8 14 15 25 23 26 27 27 31 30 30 34 29 33.5 34 34 37 43 36 50 34 56 34 56 37 59 40.5 62 44 60.5 45.5 59 47 59 45.5 59 44 56 42 53 40 50 40 42 47 40.5 46.5 39 46 34 48 32 54 27 52 22 50 16 54 14 61 25.5 65.5 37 70 40 76 40 87 37 87.5 34 88 31.5 86 29 84 28.5 85.5 28 87 32.5 91.5 37 96 35 98 33 100 33.5 103.5 34 107 35.5 104.5 37 102 39 106 42 106 41.5 103 41 100 42.5 99.5 44 99 44.5 101 45 103 47 103 50 99 50 100.5 50 102 52.5 102.5 55 103 56.5 101.5 58 100 59.5 104.5 61 109 61 114.5 61 120 62.5 120.5 64 121 64.5 123.5 65 126 67 126 66 128 64 127 62 126 58 129 53 141 56.5 145.5 60 150 61 152 57 152 55 148.5 53 145 48 147 43 149 41 152 39 152 40 148.5 41 145 38 147 35 149 33.5 149 32 149 32.5 147 33 145 31.5 144 30 143 29 145 28 147 28 152 28 157 29.5 156.5 31 156 35 163 39 170 36 174 33 178 36 180 39 182 36 183 36 187 33 187 33 183 31.5 184 30 185 31 178 32 171 29.5 170.5 27 170 26 174 25 178 24.5 173.5 24 169 21 168 18 167 18 170.5 18 174 20 177 22 180 23 186.5 24 193 24 196.5 24 200 28.5 206.5 33 213 32 214 22 204 19.5 209 17 214 19.5 214.5 22 215 21.5 217 21 219 23 221.5 25 224 21.5 223.5 18 223 18 225.5 18 228 16 228.5 14 229 13.5 231 13 233 11 233.5 9 234 10.5 238 12 242 14 240 16 238 15 242 19 243 19.5 237 20 231 22.5 231 25 231 25.5 240 26 249 31 249.5 36 250 34 252.5 32 255 34 258 39 259 40.5 264 42 269 47.5 267 53 265 67 268 72 267 71 262.5 70 258 64 256 56 245 58 244.5 60 244 56 238 52 232 65 238 75 238 80 235 88 237 91 233 91 227 87 226 84 211 78.5 208 76 206 77 200 74 197 75.5 194.5 77 192 72 188 65 191] PO
+MX 71 270 13 15 false Bl true 0 0.62 0.5 1 [0 4 0 7 3 12 7 15 10 12 9 9 13 6 10 4 6 6 6 4 10 2 10 0 8 0 6 4 4 1 1 2] PO
+MX 9 246 18 23 false Bl true 0 0.62 0.5 1 [2 0 6 3 6 5 13 7 12 11 14 13 18 12 16 16 18 19 16 23 10 19 6 16 6 14 3 15 0 8 4 5 0 2] PO
+MX 0 227 10 20 false Bl true 0 0.62 0.5 1 [3 0 6 13 8 13 10 17 6 20 0 16 3 12 0 9 2 7 0 2] PO
+MX 14 198 13 13 false Bl true 0 0.62 0.5 1 [6 13 10 6 13 5 11 2 4 0 0 3 4 3 6 5 5 9 3 9] PO
+MX 4 205 11 7 false Bl true 0 0.62 0.5 1 [2 0 11 4 11 7 8 7 4 4 0 2] PO
+MX 16 220 4 5 false Bl true 0 0.62 0.5 1 [0 0 4 0 3 4 0 5] PO
+MX 19 183 7 12 false Bl true 0 0.62 0.5 1 [0 5 3 0 4 5 7 9 6 12 1 7] PO
+MX 11 180 8 7 false Bl true 0 0.62 0.5 1 [8 6 7 0 3 1 0 3 3 7] PO
+MX 35 127 9 11 false Bl true 0 0.62 0.5 1 [3 0 9 6 8 11 1 5 0 0] PO
+MX 89 14 8 5 false Bl true 0 0.62 0.5 1 [0 2 3 1 6 0 8 2 5 5 2 3] PO
+]ME
+MX 0 3 154 285 false Bl false Wh 1 DR [
+MX 4 0 150 269 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [62 186 64 183.5 66 181 69 183.5 72 186 75 186 76 184 82 184 85 180 85 177.5 85 175 88.5 172 92 169 93 162.5 94 156 95.5 149 97 142 103.5 136.5 110 131 115 119 120 107 116.5 108 113 109 117.5 104.5 122 100 122.5 95.5 123 91 120.5 88.5 118 86 119 83.5 120 81 123.5 84 127 87 135 86 143 85 146.5 80 150 75 149.5 70.5 149 66 147 57 139 55 139.5 53 140 51 136 49 132 47 134 42 130 40 133 39 136 38 139.5 38 143 38 143 34.5 143 31 133 22 120 16 113 20 104 20 102.5 18 101 16 96 20 89 21 87 19.5 85 18 82 18.5 79 19 76 14 73 13 67 12 61 18 55 18 49 18 46 7 42 5 37 7 32 11 26.5 8.5 21 8 18 6.5 15 5 13.5 2.5 12 0 9 2 6 4 3.5 3 1 2 0.5 3.5 0 5 2 6.5 4 8 7 8 10 8 14 15 25 23 26 27 27 31 30 30 34 29 33.5 34 34 37 43 36 50 34 56 34 56 37 59 40.5 62 44 60.5 45.5 59 47 59 45.5 59 44 56 42 53 40 50 40 42 47 40.5 46.5 39 46 34 48 32 54 27 52 22 50 16 54 14 61 25.5 65.5 37 70 40 76 40 87 37 87.5 34 88 31.5 86 29 84 28.5 85.5 28 87 32.5 91.5 37 96 35 98 33 100 33.5 103.5 34 107 35.5 104.5 37 102 39 106 42 106 41.5 103 41 100 42.5 99.5 44 99 44.5 101 45 103 47 103 50 99 50 100.5 50 102 52.5 102.5 55 103 56.5 101.5 58 100 59.5 104.5 61 109 61 114.5 61 120 62.5 120.5 64 121 64.5 123.5 65 126 67 126 66 128 64 127 62 126 58 129 53 141 56.5 145.5 60 150 61 152 57 152 55 148.5 53 145 48 147 43 149 41 152 39 152 40 148.5 41 145 38 147 35 149 33.5 149 32 149 32.5 147 33 145 31.5 144 30 143 29 145 28 147 28 152 28 157 29.5 156.5 31 156 35 163 39 170 36 174 33 178 36 180 39 182 36 183 36 187 33 187 33 183 31.5 184 30 185 31 178 32 171 29.5 170.5 27 170 26 174 25 178 24.5 173.5 24 169 21 168 18 167 18 170.5 18 174 20 177 22 180 23 186.5 24 193 24 196.5 24 200 28.5 206.5 33 213 32 214 22 204 19.5 209 17 214 19.5 214.5 22 215 21.5 217 21 219 23 221.5 25 224 21.5 223.5 18 223 18 225.5 18 228 16 228.5 14 229 13.5 231 13 233 11 233.5 9 234 10.5 238 12 242 14 240 16 238 15 242 19 243 19.5 237 20 231 22.5 231 25 231 25.5 240 26 249 31 249.5 36 250 34 252.5 32 255 34 258 39 259 40.5 264 42 269 47.5 267 53 265 67 268 72 267 71 262.5 70 258 64 256 56 245 58 244.5 60 244 56 238 52 232 65 238 75 238 80 235 88 237 91 233 91 227 87 226 84 211 78.5 208 76 206 77 200 74 197 75.5 194.5 77 192 72 188 65 191] PO
+MX 71 270 13 15 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [0 4 0 7 3 12 7 15 10 12 9 9 13 6 10 4 6 6 6 4 10 2 10 0 8 0 6 4 4 1 1 2] PO
+MX 9 246 18 23 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [2 0 6 3 6 5 13 7 12 11 14 13 18 12 16 16 18 19 16 23 10 19 6 16 6 14 3 15 0 8 4 5 0 2] PO
+MX 0 227 10 20 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [3 0 6 13 8 13 10 17 6 20 0 16 3 12 0 9 2 7 0 2] PO
+MX 14 198 13 13 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [6 13 10 6 13 5 11 2 4 0 0 3 4 3 6 5 5 9 3 9] PO
+MX 4 205 11 7 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [2 0 11 4 11 7 8 7 4 4 0 2] PO
+MX 16 220 4 5 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [0 0 4 0 3 4 0 5] PO
+MX 19 183 7 12 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [0 5 3 0 4 5 7 9 6 12 1 7] PO
+MX 11 180 8 7 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [8 6 7 0 3 1 0 3 3 7] PO
+MX 35 127 9 11 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [3 0 9 6 8 11 1 5 0 0] PO
+MX 89 14 8 5 true 0 0.75 0.5 true 0.5 0.87 0.75 1 [0 2 3 1 6 0 8 2 5 5 2 3] PO
+]ME
+]ME
+MX 0 35.17 215.289 280.03 false Bl false Wh 1 DR [
+MX 0 149.83 214 0 true 0 0.62 0.5 false Wh 1 0 LI
+MX 78 182.83 64 -64 true 0 0.62 0.5 false Wh 1 OV
+MX 109 278.83 1 -235 true 0 0.62 0.5 false Wh 1 1 LI
+0.74 0 0 0.74 186.46 0 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 139.7 34.88 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 127.83 140.28 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 106.3 142.5 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 144.15 148.14 69.7609 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Edinburgh)
+] TE
+0.74 0 0 0.74 92.94 151.85 57.133 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Glasgow)
+] TE
+0.74 0 0 0.74 109.27 24.94 81.8287 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Birmingham)
+] TE
+0.74 0 0 0.74 166.42 7.87 50.8335 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(London)
+] TE
+0.74 0 0 0.74 142.67 69.77 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 134.51 76.89 78.007 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Manchester)
+] TE
+0.74 0 0 0.74 153.06 113.56 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 164.94 114 68.0389 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Newcastle)
+] TE
+0.74 0 0 0.74 145.64 184.06 11.0738 21.5999 true 1 0 0 false Wh 1 /ZapfDingbats /Right
+[(l)
+] TE
+0.74 0 0 0.74 154.55 179.61 65.099 21.5999 true Bl false Wh 1 /LucidaSans /Right
+[(Aberdeen)
+] TE
+MX 1 257.83 214 -214 true 0 0.62 0.5 false Wh 1 OV
+MX 118 258.43 12.7539 21.5999 true 0 0.62 0.5 false Wh 1 /NewCenturySchlbk-Italic /Left
+[(N)
+] TE
+]ME
+]356 511 ME ED def
+DO] def
+DO /Card(#20)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#31)()BO
+[1 0 0 1 60 485] 260 35 112 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Alan M. Turing) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#32)()BO
+[1 0 0 1 60 230] 450 255 112 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The Turing Institute was formed in 1983 in honor of Alan Turing )
+(whose pioneering work provided a powerful new model of computati)
+(on, the Universal Turing Machine, which has had a profound and l)
+(asting influence on our understanding of computing.\n\nTuring's na)
+(me is associated with a test designed to determine if a machine )
+(demonstrates intelligence.  Turing also made a significant contr)
+(ibution to the allied war effort through his contribution to cod)
+(e breaking during the early 1940's.\n\nAlan Turing combined practi)
+(cal problem solving with a deep theoretical insight and a prophe)
+(tic vision of the future of computing.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 57 110 162 216 244 245 297 348 406 459 484 485 539 594 65536] def
+/EditLines 15 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#74)()BO
+[1 0 0 1 365 55] 132 132 112 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText (This is a picture of Alan M. Turing.) def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 128 128 false Bl false Wh 1 DR [
+MX 0 0 128 128 false Bl false Wh 1 null IM RC
+Y¦j•   €   €     <)          	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ€“’’€‘€Œ‹Œ‹‰€ˆ‡‡€†…†ƒƒ„„…„€ƒ€‚€ƒ€‚ƒƒ‚‚ƒ‚‚ƒ‚‚€ƒ„ƒ„†€…ƒ„…„„…†ƒƒ€„††‡ˆ‡ˆ€‰ˆ‰‰Š‰‹€ŒŒŒ€‘’“’’‘€€Œ‹‰ˆ‰ˆˆ‡€ˆ€†…„€ƒ‚ƒƒ€‚€€€‚€€‚€€ƒƒ‚€ƒ‚€ƒ……††€‡ˆˆ‰‰ˆˆ‰‹‹Š€Œ€ŒŒ€‘‘’€€Œ‹ˆ€‰ˆˆ€‡†…€ƒ‚ƒƒƒ‚€ƒ‚€€~~€ €€~~€~}~~€€€‚ƒ€‚‚ƒ€‚€ƒ„……„€†€ˆ€‰Šˆ‰Š€‹ŒŠ€Œ‹ŒŠ€Œ‘’€Œ‰ŒŒ‹‹‰‰ˆ‡ˆ‡††‡„€ƒ‚€ ‚€ ‚‚‚€€~~~}}~}~}}~}~€}|}€~€€ ‚‚€€‚‚€‚€ƒ„€ƒ€†‡‡€ˆŠ€‰ŠŠ‰€ŠˆŠŠ‰ŒŒ‹‹Œ‹Œ‹ŒŒŒ‹€‰Š€Œ‰ˆ‡††…€ƒ‚‚‚~~€€€ }~~€}|€}|€{€}~~€€€ €€€‚‚‚ƒƒ‚ƒƒ„ƒƒ††‡‡†ˆ‡ˆˆ‰‰ˆˆ€‰ˆˆ€‰ŠŠ‹ŒŒŠŒŠ‰ˆ‰‰ˆˆ‹Œ€Š‰†…€ƒ‚€€€~}}~}~€}|{{}{|z}{{|€zxyz|z€}~~|}}~}~~€ €€€‚‚‚‚ƒ‚ƒ„„…††…††ˆˆ€‡ˆ‡‡ˆ‡‡ˆ€‰ˆ‰Š‰‡Œ‰‰ˆ‡€ˆŠ‰ˆ‰‰‡†ƒ‚ƒ‚‚€€}~€}~~}~€}||}{{€zy€z€xvvwvxxwxwxyxyzz}}~~~~~~~€€‚ƒ‚€ƒ……ƒ€†€‡††‡†ˆ‡ˆˆ‰ˆˆ‰€ˆŒŒ€‰ˆˆ‡€ˆ‰ˆ‰‰ˆˆ†ƒ‚‚€ ~~€}€|}|z{yx€yxyyxyxwvtsnlljjknonoprqrux|}€ ~~~~€}~€ ‚ƒ‚€ƒ„ƒƒ„ƒ…††…††……†…††€‡ˆ‡€ˆŒŒŠ‹Š€ˆ‰‡‡€ˆ‡†…‚‚€ }~~€}||€zx€yxw€xwtqmid_\[[\]bcfgiijhkmqu{~}~~}}~€}€€‚‚€ƒ…€„ƒ„„ƒ…„……†‡€ˆ‡ˆŒ‹€‰ˆ‡€ˆ‡ˆ†‡‡€†ƒ€~}}€|yyxzy€xwwvxuwtqlf^YVUUXWX\`fgkjihkijihhluz{}|}}~€}~€ € € € €‚€ƒ„ƒƒ…„„…€„ƒ††‡ˆ‡‡ˆ††ŒŒ‰ˆˆ‡‡ˆ€‡†…ƒ„ƒ„‚€€~~€}|{{yxyxx€wxxwuussrog_XTR€SUVX[`djklkj€ghigefhouxy{{|€}€~}‚‚€ƒ„ƒƒ„…††…††…‡‡€†…€Œ‰€ˆ‡ˆ€†‡†…€ƒ€ }~}}{|}||{zzy€xw€vuutrrmf[URRQPQSSWXZ_dhmomlkihged€bciouux€z{z{zz{€}~~€€ƒ‚ƒƒ„€ƒ„…„„†‡††„…†…„ƒŒŒŠ‰€ˆ‡‡ˆ‡†„„ƒ‚‚€ }~€}z{|{xyy€xuuttrpoi^TQQ€PMPPSTXZ]cgjmnlmigihcaba^^`dioswxyxyxzx€z{€}~€ €€‚‚ƒ‚€ƒ……„„€ƒŒ‹Š€ˆ‡ˆ€†…ƒ‚ƒ‚€}||{zzyxyxxy€xwwtssrqneXQ€PMPMMPQQUX^bhmponlggeb`aa^]^_blor€xyxxyz{z{{€}~~€€€€ ‚‚€ ƒ‚€ƒ‚ƒƒ‚‚‹Šˆ‡ˆˆ€‡†…„…ƒƒ~€}{zyyxyxy€xwusrrpokaTPPMMP€MLLMPPRW]chlnpomkhda_^^_][\\diot€xyxzyz{|}~}}€~€ ~€€~€ ƒƒ‚ƒ‚€‚€€€‰ˆ‡†‡†…ƒƒ‚‚€ ~}}{yy€xwwtsrrqoh[R€ML€MPPRUZckrqplijgca^\]\[]]ZX]ajpu€xyxyz{z|{|€}~€}~}€€€€}€‰‡‡ˆ†…„ƒ€ €}z€y€	xwutts€rogXPLLML€MPM€PQSXbiovwsldb`_\[[YXXY[\XX[emrwxxyyx€z{€z||€}|}}|€}~}}~~€}‡ˆ€‡†„ƒƒ€ ~€}{z€y€xwvwxxwutsst€rogXPMMLLMML€MPRXalryxrib^\[XYYWVUU€XYaloswxyxxyxyxyzzy{{zz{}||z{|}{}|€	}|zˆ‡€†…„ƒ‚~€}zyy€xwvuxwutss€roiXPMML€	MPMMPPWbmvwvoha^YXXUU€SUWXVXX]imrw€xyxyxxzy€z}{|€z||z{{|zz}|}{zzy‡‡†……ƒƒ€€~~}}{yyxyxy€xwt€u€t€rqoiZQ€L€MPMPMPMMPPSU[goutja_]Z€XUSRSVWY_g^ckqtvv€xy€xyyzz{€zxy€zy€zy€zyyzyx‡ˆ‡…ƒƒ‚‚€ }}|zyxyxxyy€xurrsr€s€roiZPLMLKLKK€MPM€PQRSU[dimnha]ZZ[XXZZ€[^`i}|gcjpruuw€xw€xw€x€yxy€xyz€y€xyyzxxyxˆ‡†€ƒ‚€ ~}}z€xy€xyxxvus€roj[PLLK€JL€M€PRVXYXWYadcbac^[[\\_acdhlu€ ’}nhgmqrsu€wx€uw€xˆ‡†€‚€ ~}{z€	xvu€rq€rpk^PJKLK€JLMK€MRUXY[Y^cgebabccdgjpwz{}ƒ’¬±xrlgioqsstuvvtuut€uvwv€xw€xwvv€xwvvˆ‡…ƒ‚€ ~}}{zyzy€xvut€rqrrqpoldSLJII€JKK€L€MPSW[_bgkpuy€xz~€ ‡©±±°²¾Å«ˆvsmecjortr€suvvurstuvuxwwvv€wvuuw€vwvwxvvt†…ƒ‚€ ~€}|zy€xwwu€r€pqoniZMM€JI€J€LMMPMQTY\ahr€ šŸ ¥©®³·¿ÆĞÖ€ŞİÜĞ¡…zskdbbjoqsrsrtsuuttssrtsuutt€ut€uv€utvs€ƒ‚€ }}{|zyz€xwvuvuutrrp€onlaQMKKJKKLKMKL€MPPSX\ciu…š±ÀÇÌÍÍÑÓØŞàäéêîñòñïìŞ·Šzroea_cln€rsstutrrsrrursrsstus€tuusutvutr€ ‚~€}zyy€xwvssrt€rqqoomnmiXMM€LK€L€MPRV]env‡¶ËÙáä€èéêïòóõö÷€øöóëÒ roia]\dlnp€rq€rs€rsstsrstuttwuutr€€~€}|z€xvuss€rqoommllcQ€L€MPPT\fs„”¤·ÍÛåíò€õöõõøùúùùûûùùøø÷óæÂuojb\[^glnopp€orp€rq€rssussrrsuuvxs€r€}|{y€xwwxvuurs€rqponmlj]MJKJ€L€MPTbr†œ°ÃĞÛåìğõøøúùú€ûüûüûü€ûøø÷ñÛ§~mhc^[Z_kmnmoonpoqr€q€rssrs€ruvut€rp~}}|€}z€xwvtus€rqomnmliYMKK€L€MPPVdz•¯ÄĞÙáçìñôøøûû€ü€ı€üıüûùøøõìË“uea^]Y[fm€oqoop€r€q€rs€rt€srrqpo~}}|zz€xwwvuvsu€rmommleSLJJLLML€MPVf~¹ÌÕÜáçíîòõøù€ü€ıüıüü€ûúøøòá®zj`^^[\bmop€oqqrq€rssrqrq€	rqonm}||zz€xwv€utss€rqqpqonmnmkeTMLLM€LMLMMTd}˜·ÊÒØŞãéìğó÷øøû€	ıüû€üûøøõéÇ‹oa€^]_loqommoqpoqpqqrqrrpon€oqrqqpnmllm}||zy€xvvtss€rssrqqponnmm€lfYP€MPMMPZx–®ÂÍÓØÜáçìñò÷øøûûü€ıüııüıûûùø÷ïÒ›qe^]€^ioonmnn€onqpo€pommnnoonnmnn€l€zyywwutuu€rpp€mllmlk€lji^SMLMKL€MSg†¢¶ÄÍÒÖÛßåìïò÷øøùúùûı€üııü€ıûúø÷òÙ¤ug`]_`bjnpononoomnnop€oponmoqonmlmlk€liz€xwuursrqrqponmmljkllklkjjiihfZMKLLMLMMPYx‘¦¸ÃËĞÔØŞäèìñòö€ø€û€ıüıúøøöïİªwgd_abdklmmnml€nmmlo€noonlnon€lkijizzyy€xws€rqpoonmm€l€kmljj€igaPMMKKJLMSi…—¨¶ÂÊĞÔØÜáäçìïò÷€øüûüü€ıüüıüúøøöïŞ³~mgdb_eln€lm€lm€lmm€lklkkl€ijii{zz€xvv€rqomll€m€lklkij€idTMML€MP]|‘ ®¸ÃÊÑÖÚİááåèëñõøø÷øøùûüûüıüıüûûúøøõòìÛ·{oh`\c€lkkjlljj€k€ljkij€ih€i{zxwxwvurrqroonnmlmmllmlmkkjik€iggZPKKLMMViƒ—¥²ÀÇÎÔØÜßáàäçéíòôöö€øù€ûü€ûùúùøøôòëØ¾‡}re]dklj€ijjiihhjlij€ij€ihh€ihih€i{zwxwuu€rqpqo€n€m€l€j€ihgg_PKLJMPas†—¦²ÂÊÏÔØÛŞàááäçêíğòôö€øúùù€øù€øõñéÜÌ±“„zlagkjihhiij€ijih€ighigf€h€ihigz€xwu€rppqn€m€lkkjiihigh€gaPJKJP[iu„”¢°ÁÊÑÕÚİßáâáãæåçëîñô€øú€	øöğéŞÓ¼unekkiij€i€h€ihgg€hihiihi€g€xvu€r€pnmm€lklijji€hggffeaSJJKTclvƒŸ«¼ÄĞÕÚßáâááâãâäçìîó€ø÷óíáÕÀŸ†ysjkkj€	ih€i€ghiihhi€hghghgxxwtrqqoqop€omnmllkikj€i€geddccUKIMUdlxƒ‘©¹ÃÍÓØŞáã€â€áçèìòõö÷÷öõôóóôõ÷€øöóïçÛÂ§‘ƒznlkj€ihi€hii€hggh€ihgg€hghhwut€rqr€q€onnmmliihhi€hghg€dcbVJIKSalxƒ˜¥°»ÄÌÓÚàäáãâŞŞáäçéí€ïîëèâãááëïò€ôòòìáÆ±š‚pllkjijiiji€hggihi€hggih€guus€ropqqoonmnmmllkihhihfgeedccba[MKKP[gpy†š¥±½ÃËÓÛààßŞİÛİááã€äİÕËÄ¿¿¼ÀÎŞçìïïòğìäÌ¸¨ tmlljj€igi€highi€hih€gts€rpopoommnmmlljijiihggeedccbab^PJLPT\cgo}Œš¥³»ÁÉÒÙÛÛÙÖÓÔÖÖÓÍÄÀ¬Ÿ™Ÿ¢¤­¿ĞáéìïííçĞ¿´®woqrolljijihiihhg€hggfg€h€geggwu€rqrrponnmlm€lkjjiih€gf€dcb`ZWPJJMMSWY]gt„©±¿ÇÏÓÔÒĞÊÅ½¶§”‚{vrwz€ †“˜­ÉŞçíïíèÙÌÅÂ¢€ †Œ‡|snlljhihihgfgg€hggf€gdeddvu€rqqpoo€mllmlkl€i€hggdd€caUMK€JMPPRT[_gm{‰š¨¸ÂÉËÊÅÀ´œ…p€dipwz‚ˆš ©¹ÏàéìíéßÔÒÎ³·ÊÏÇ®‰rlkki€heefhhggffgdeghggf€dcu€rqqoomlmllkljkjhgghgghfeecdcb[PIHIJJIL€M€PSX]drƒ›¯¾ÂÃÀ´§—€ solmls€ „…‰®´±®ÀÖáçéçßÖÖßáæéãÓÄ«~nkk€ighhgdd€f€d€fgf€dcss€roommnmnllk€jiihhighggddcdbYLIJI€JK€M€PSU_u’«ºÂÂ¾³¨–‚}ynir„’—“‰©¹¹¶¼ÏÜäçæàØáîñğéÚ¿ªª‘qliihihhfe€dee€df€dccrt€rpp€nllkkjji€hihghgededcbYL€JIJKL€MP€QRT^}¢ÀĞ×ØÓ¾•€ {rnjfp}ŒŸª“”¶ÃÂÂÇØáæäáŞìôòììéÛÄ® ulj€ihggffdedfdedecc€d€cs€r€qnnllkjkilii€h€gfddcbaWJILJK€JLLMMPPT`UUSSVoœÊßéìåÅ¢•†zz|ihqwˆ’Ÿ˜±ÊĞĞÓÛáåâáåñóéëòòêÚ¾§xljii€hffg€d€c€d€cb€rp€om€lk€ji€hgfcc€aXJI€JKKL€MPUUVXciYVWe™ÌæïòêØÍÂ§”›¢ƒu}¢«‘›«¶ÈÔÚàá€âáçòïéğòòêàË°zlk€igfgfdfddc€df€dc€dedccrrponp€nm€lkjjighghg€hggddcba[M€J€MQZcigqxld[b—ÍçïòîæáÖÇ¼¼À¸®¸Ç¿¿ÏÕÖÙàäçæååäŞæéãèìíïéàÎ³yihihhgef€e€c€de€dcbb_qqon€m€l€ihii€h€gfgeddc_QLLKJL€PRXamv}„Œ‰‰vafÑèğòñíéá×ĞÌÈÄÂÄÈÒÛâæçéëìëèççåßáÖ´ÆØâëæßÍ¯uiggff€dbcdcdc€dcbb€aqonmmlmlkklihhghihgh€gegghfdedccaWM€LMQSV^ju}†“——’~hm§ØêğòòñïêáÜØ××ÓÕÙàäéìíïïîììèççãâÏ³­¾ÓääÛÈªriigfdeccd€cdcbdba`__`_`qonm€lkikjiihg€hffef€ge€dbcc]PKJLMRXakz‰”›Ÿ š‘€ i{¸Ûêğ€òíæáŞáŞßáäêïñòòñïíìéæäèíæÔº±ÇŞŞÕÃ‘lghhgfebcdcc€bcbbcbccbab_`__`pomllkkiikhhih€gdeddgf€e€dccb`SJIJPWagr€ ‘¢¥¦¢œ‘{iÅŞìïïòòóõóğéäâáäçêïòó€òîìêçäâëõóìĞ¼ÈİÛÌ§tighgged€c€a€cb€a`_aa`onmllk€i€h€gdbcbbdcddcd€cba`WKHHLWdlvƒ“ ¥¨©§œrr§ËŞçëíïò€õóìäåçêï€òïíéæãâêòòíØÄÏÛÔ¼€ kighgeddcbcc€baabcab`aa_aa_amnljiijii€hgdcbacbaccbbabbabba`_^YLHIKTcm}‹—£©«­¤—ƒh¸Ğİåêìíïó€õòòíéìíî€òóòòíèãáàéîêáÑÍÕÖÌšnh€gfded€cbca€baaba`€_^aml€i€hg€hggedcbcbbc€ba`a`a_``_^\PJJMP[m|Œ™¥«­ªud‹¸ÏŞçììëìğòô€ò€íï€òîëçáßİåçáÚ×ÖĞÍ¼|i€gff€d€cbcbacba€babaa`^€_`lljjijhhghggfggfdcbacbbaa`a`^_`_€aYMLLPXh}œ¦©ª ”€ da‡²ÊÛèíìéêìïòòñïîğíî€òóôõòïéäáÜİŞÛáäÜÍÇÃ“mhffdedcbdccbab€a`€a`^__``kkjjihh€gf€ged€ca^^_€^_a`acb_U€MTdz£¥ ™ŒpYYu¢¿ÑŞ€äèìíïï€íïòóõõôòîçãáİÛããççÛËÆ¤siffdcbbc€b€aca€b€a`_^_``iijiihgff€gefeddcb€caa€^]€^`aa`[QLMQ^r‰–›œ˜‘aSS_‚¤¾ÌĞĞÒÙáçëíìëì€íîğóôòòğìæàİÛÜéêçåßÎ«xigedcbaa`a__`a``€a`€_a_^^__^_`^jiihhg€e€dcdcbbccbccaa^]€^]€^_^WPMMSd{‰‘”†oUPMP^u—ª§—›¹ØçíìçèêëéìîğòòğëçãŞÜÛİêíèäÚº}iedccbba`^_`€a€_€^€]^]]^^iihhgf€d€c€b€a€baba_€^_€^_^^[PMMP[j}‡ˆudQ€MPVi€ Œ¦µ¶¶×éïíéæ€çêìîíëçäáŞÜÙÜèëæİÇˆiedcbbcbaba``abba`_^^[€]€[]^\]hgfhddbbccbaba`_^_`^_`aba_][\^]€^]WMLMS^nz|ti]RP€MS`}¡ÀÎÖÙãêïîìæâáääæçéêçæâŞİÜ×ØãáÛÍšle€c€bcbabcca__€^]]€[\]]gf€dcc€b``^_€^]]^^__^_^€]€^]^\^^][QKLPYepqi`YSTSSVbw´ÍÕÙŞãçéêèçäá€ŞàãææãáİİÛÓÍÌÊ¾œodcc€bccaba__€^\]^]€[Z[ZZ[\ggeedccb€a``^_^]^\]€^__€^]€^``€^[QKKLS]fg_YXWY[`i{˜³ËÓÚŞáãæåäâááÛÚÚÜŞààŞ€İÙÍ¹Š}le€baaba€b€cba€^]]\ZY[Z[YZ[]ddcdb€c`a__€^]\]€^€][]^_^`_^\\[QJHKPV_`Z€X^goŒ•—¥ÁÎ×ÛŞáãâáŞÜŞŞØ×€ÛİİŞİ×Ê³xiggd€cbccbccabbc`_^€]^][\€[Z€[]]eddcbbcba_`^^]\\€^]^^]]\]]€^_^\[[XSJHHMR[[WUUXdq}™›˜ŸºÈÑÖÛÛŞŞÛÛØÙÜÜÖØØÙÛÜÜİÛÕÇ¯ve€c€bc€babb€a^^]€[\[[ZYX[\X€YZ\\fddcb€a€^]]^^]€^€]\[[\[]^^\€[XTIHHKPTXTQQUam~‘¢¢š¡¹ÄÍĞÕÖÕÓĞÏĞÔØÛØ×ÙØÛÜİÛØÒÂ­ufcbababbcca`__``_aa_^][Z[\\€[ZY€[YXY[\^€dbbaa``€^\ZZ[\€]\]\[[ZZ€[]\XY[YXTIGHHLSVSMMPX`o‚—š™š«¶ÂÉÌÍÉÂ³µÁËÑÖØØÛÛÜŞÛØÔÍ¾©qb€a_€a__€^_``^][^[]^\ZZ][[Z[Y[[\€[d€cbba€_^][X[€\[][€]\]€[Z[\]\[ZYYXZVJGGHLRWUMKLPRU_my||~‡” «±±¥Š¥¾ÉĞÖØÛÜİÜÛÖÒÉº¥oc€a_`_a``€_€`^_^^]]\[]\][[Z€[Z\\[[\\[dcbbcaa_€^\[]\[Y€[]]^[[ZZ€[\[\[[\[[WPIHHMUZXSPMPU^glprv{†‘Ÿ¥«–~Œ¬ÀÌÖÙÜİİÛ×ÓÎÄ¶pd€a^^€`€_``_^``a_^^Z]][[\€[]YYZXY[]][dcbbaa`_€^\[[ZY[[Z\€]\[\]]€\[\]]€\YRJIIMW^a^TPQZj}Š“–›¢±¸¿ÁÇËÍÂ¤“¢¶ÉÓÚİŞÛÖÓĞÊ¿²•xgb€a`_`__`€^__`€^]^^]\€][ZXXYXY€\€caa€_`€^]\[[\\[\[^€\]€^]€\[[\[[ZVLJJPUahhaSPU]m{†•©±¹ÂÉÎÒĞ¿©£´ÈÕØÛÛ×ÒÍÌÇ»¬Œ}habbaa_`__`^€_^]€^\]]^]]\[\Z[ZZY[XYcdbba`€a^`€^]^€]\^\[[\\€]\[]\€[\\]]ZRKJMS^hno_SRSX[^cir€ ‘¥ºÇĞÖÖÅ¹®·ÆÏÓÕÖÒÎËÄ¿±¢ƒziecb__a__^^`_^^]^]]^]]^€]\][\\[[\[\Z[ZYYcdbbabaabaa`_€^]\^€]€\]€[]\€[\\]]\UMKLPXcovpaZW[^]abeu‰Ÿ¶ÊÓ×ÕÇÀ»¼ÁÉÍĞÏÌÊÆÀ¶¨œyvliid€^__]€^€]\[\]\\[]Z€XZYX€cbb€a^_^]]\]]\]^]^^\[ZY€[^\[[€\]]ZPJJMS_luzvutuutvz~‹Ÿ³ÄĞÓÑÎÇÂÀÀÂÆÇËËÇÄÁº«¤lnlioia^]€\€]\]€^€][]€[€X€cbaba`aa_€^€][[ZY€[ZZ[€\]]\ZTKJKPZgv€ ‡‹‘–™œ›¡ª¶ÂÉÎĞÍÉÂÂÀ¿¿ÀÂÇÄÂ½·«Ÿ§…imoquugc`^[\[\[]\^]\€][]]\[[€Y€XYZXXYbabbaa`aa``_€^]]\\[[YY€[\€[\[[€]XPJJMR]r~†‘™ ¨°±³ºÀÃÆÈËÍÊÅÂÂ½¼º¼¾¿¼º³©š¢®ƒlgoxqsmjh`]\]ZX[€\[[\[[€ZYXXYXXY€XY€XZZ€baa€`aa_€^]][YZZ€XZX€Y€Z€[\\]][[WMIIMTdq€ Œ•Ÿ¨±´¹ÁÄ€ÇÊÌÊÆÂ¿»¶¶··¶³®¥˜®±ziimuroieggdba^]\[]\YZZYZZYXY€XY€XYXYbbaab__`_^^]]\ZYZY€XVVWXVXXWXXYZYZ€[\[[ZXWPHGIPVes€ ›£¨®·¿ÄÄÇÄÆÇÆÂ¾¸²€®«¨Ÿ—‘œ®Å¨mdltotqoegwpeeca^]\\[[ZZ[Z€XYY€XYYXYYXXYXX€b`€^]][ZXY€XVV€UWXXW€XVUSPJGGHKPXdq‚šŸ£®¶¼¼¾À¿¿¾½¶©¤£ š—ƒ„š«ÇÎifopltzwdgnwgachh^]]\€[\€Z[[XXY[Z€XYXYXWXaa`€^]\[Y[Z[YXYXW€XWW€UV€UV€UVSRPMJIG€FGHJPV^n‚Š“›£«¯¯²¶¶´±¥™”‘ƒzu~™«ÄØ½xkikhjt|o`^dsvgbegba][Z\]\[[\\[[ZZY€XW€Va_€^]^\[[\ZZY€XUVXVU€TUSSTSSPMJI€GE€GHJMPXhu}ƒˆ“š¡¤¥¢—‰xqjl|—ªÄÙÓ˜iijideksgccemrcdimjfa[[]\\]\[Z[Z[Y€XWWUSSTSa€_^^]\€[€Y€XUW€USTTSSQPMJIFGF€GH€GF€HIJMSYdny€ ˆ€‹‡€ xvriabm›®ÅÛÛ»qiffdggiob^_iv{c_dgibZX`d^\€[ZZY€XWVT€SU`a`_€^]\Z[ZXY€XWTVUTSSRQPMKJIGGFGEGHG€H€GH€GHIKPS]`adimhd€a\]dtˆŸ³ÊÛáÕ”ehkdchmprhacgp|f[ZX[[TU`ic^]]YYXXY€XVSUVWVVWW`_^__^^]\]\[[Y€XUVUSSTSQPMLJI€HG€HG€HGH€GH€GHH€JMMQPRTXZam~’¡±ÌÜáİ½qgfd_cdlhb`cfdgmfa_VTRPPUY``g`Y€XY€X``_€^€]Z[€Y€XVUUSQPMLJHGGHH€G€HGH€GHGGHG€H€GHGHHGHIJMPSX\ciuƒ—¦¶ÍÜáŞÎ†hd[[_admg^fgdaehbcfZWURVXXW[ae^Z€XYXYZ€X`_€^]^^][\[YXYZXWVUSPMKJJHH€GHGF€G€HG€HKLPSX`gnt~Š˜§½ÑŞááÙ¬iaaXZ_dimg_ee^`engfl_^\XUXZa\]_[\€ZYZZYY€X]€^]\\[[€\ZZYXXUSPKJI€H€GF€GEF€GDE€
+G€HIKPPS[bjry€ ‰—¨Ä×ßááŞÉ€ `Z^aafjmcada[VX[hg__\a[USY]_dc]ZXWY][[\[ZZ€X\]]^]]\[[Z[Y€XUPMJJHGHGGHH€G€HFF€G€HGHH€G€HGHHIIJMMTZ`iov~ˆ—®ÊØŞáäà×¨j^^c€acda^]\UUWZcgbXSXVRW\^aih_^ZUU[\^ef][€XYX]€\[\[[ZY€XWUSMJIHI€HGHGGHHGH€G€HGHH€GHH€GHHGJLMQX_gnw‰œµÎØŞàãáÜ¿}`aggb]Y^ce_][X[`^blhYUVSPSYZ[adee`[Z_a`ed[XXZ]_[Y€\[\€[ZYXVUSPMJIHI€HJHHGGHHI€HGGHHJIIGHGHHJLPRZaju€ Œ¢ÂÓÛàâæãŞÊ†aY[hagg]]ge[XYZV`abhbTMRTUSSX^bdficadhdb`aacabhie^[[Z€[YXXUQPPKIHI€HII€JIJKII€JIHIH€GHIJJKLJIGGILMQYco}±ÎØŞáåææáÔ§i[ZZa`eaa]_^STXYV^\X[XTQUWQRWZ\[^dc_db`^]^djhdcjiek[[Z[XYYXVSPLJJIKJHHIHIJKLKIJKKJIJJK€JHHI€GHJ€LPSTPKLPSV^ix”¿ÔÜãæçéçäÚÂ}dad_T[^_daZUPSTXZ^ZSU^XXUQPSSUXZZ^[_`^__[ekge`doreg[Z[Y€XVQMKJJI€J€IJJKLKJHIJIIHII€H€GEG€HFGHIJ€MPV^^[[]agxŸÉÙàåçéëçåŞĞœa`d``VQXZ[`\SQTWXXUWSP[[XUQMPQQPU^b]\^bg`_edbbdjuzjlXYYXXWUQPMK€H€IHHIHJLLJHJHJI€JHH€GFDEGHH€GIJPPRST[gv}}x€ ¥ÎÛâççêéçåŞÖ·u[\b\XWSRPVb\WVUY[[]VRPVb]R€PSST\]\X[orge]]^dfkorspZY€XVPMLLIHI€H€IJHGHI€H€GFGGHH€GIJPSWZ[\`u†}u…ÅÛáççéèçäİÕ¿Š\`ga]ZYVPMUWVUXYY\^_]SQT^`UTRPPSUX_XUY_vxj[[afiruqukl€XWRLKJI€HG€HG€H€IHIIHHII€HGH€GHGFGJPSY^`ddprTP^±ÚãæèççäÛÔÂk[`aYX^XYXRSTXZ]XX^a^UPMQYb[URRSTS\^VY[drtgiopcitlii`k€XTL€J€HGGHGGHJ€HIHGHGHHII€H€GFEDEGEHMJGJKMQW^cghkZJMQzÎáäãäá×ĞÄ­…a\gi[X[^ZSUSPUecZXaa[UPMPTXWXSRQSTZ^^``isxszulx|m`^l}€XSKIIGGH€GHJJH€IHKLHH€GHHGGDFFDD€GMTPHJMPRV^dfa]LJMPY™ØŞàÛÖÏÉ¿§tX`ddZX[\[RUTTZ`\\X`g]W€PSUUZTPQV[Y^ajigloozwoiw}o^hx‹ZZYXP€J€HIJKM€KLJIJJI€GED€EGGJQ^SIPTVWW[b`ZPGHKMMc»Ø×ÓÑĞÍÅ¢dYef^XWUZUPPQYX[UTXaicWRTTUTSUPMRWV[^dlyljjlqols~qfeo€ “[YYUMKLKHHI€JMKJJLJJIHKIGF€GHGF€DCCDFHJ^iTJR_d\Z]^^UGEHIJIPŒÊĞÒÕÖÓÄ^^d__]XVXSURS[\XSPSbc]XSTUUSSQLMPTS[__gpghkimjj{|l`ix˜ZZXRKLMJI€HJLLMLIHJLJMJ€GEGFEGEEDCCBCDEGQplTKVpsjfb`[REEHIHGJg»ÒØÛØË¤d\da`i[XXWSURSZ[YVWUY[]ZSQRXTPMKMPPUYYbyu`b^]olamjcgz‰šZZVPMMPKI€HGKJMMKIHIKJKJIHGEGFDEGF€DCDFDIZ{iPMa‰…€ ypi`LCEGHKRV[¦ÕÛÔÊ«gX]^]X]UVXYWUT€UV[€PW]ZRPV[SRMMLMT[UYdnqb^\\tuad`ekw}›[[VMKMMKIIJGHJJKLMKLJIHJJIHGEGHFGGFEEDDEGGJ_zfMPr¢œ–‰}r^GDFGLn”‘‡‰ÉÔÇªpTXb]ZX]aUTXVXYY_bVSTQY[[TQU]YTPMKMPW\_cimffl^^vld_gkr}…‹¢ZYTLLMKJIIJHHLJK€LMLJHJJIIGEF€GEDFGHLazcKP€ ­°£”ˆpPCCMHV©ÊÍÉ³¥³šoYSX]^`W[^XX[Xc[Vai\€PQaXSZ]d[RMLJPPagcira_enc_siacpy}ƒ\ZSJL€M€J€MPJJI€HJJH€GF€GHGGHJMM_|\IP²º«‚WGCBFGX´ÕØÖÍ±{`iVRXYXZUWVPPWW]ZZdiUMSUUTPU\^^ZTPLLMRflgihgajubbpf^eqƒ…‰‡‡ZZSKLMLMKIHKPPMMKKHHIIHJHJH€G€H€G€HIPLMbxTHMz³¶ …XGFCDGHkÆØÜ×Í¶‡nmSPZ\USRPQQTSVW[]`[PSTTQTVSUW]`[RMPPZachhlrljn_^eX[du‘ˆˆ‰‘YXQ€MKLJHJM€PMLJI€H€JHJ€GHHI€H€GJMMJalPGH\}yiZHEDCEGM‰ÑÙÜØÊ¸ ‚]PWVYUL€PUZZY\_gd^SZVRTWaaUSUYPMJMUaaffijuqihX_ZUax€ †˜Œ™XUMJ€MJHGJPMMPPMIHHJIIMLIHHGHHJJIH€GHJLLJ^_LFFL^ruUEDCDGGQŸÔÚÚÔÊº¥xPPSUVSMMPPU[^fa^ek[Z[YUXXY^XXUTPKLRVZZ`txqjllhSTTYhyƒ‡”“ ™WPIHLMMJHHILMMQRRKHJKJMMLJHHGHIJJHGGHHJKKHIX]SHHSƒ”pIDDEGGHPšÏ×ÔĞÊ¹šdMPPTSQPLLQTYad^ck`TXUUPXUSWWUSRMKPSVZ]ez|uoqk^PPQ`dwu†ƒˆŒšQJGHJMMKGHKLMM€PLHJMPMLKIHG€HLLJHGHJLPKIGXhgXMU†‡UECDFKGGKÇÓĞÎÉªˆSKPUTUVURPQX^`f`cg[VXPMP]XUXV[WPPMPRVVioˆ|sxzlYPU\ipqzy€ ƒ”LHHGILMKGHMM€PMMJHJPRPPKJG€HGLILKIHJJPMIG\|‚w[W|oICBCC€DG^¼ĞÍÉ¼˜jJJPVR€PUQVUV]a^aX\^\PKMSQPV[XTMLMLPU^luwy}ui]QPclfis„}}v†˜IHHGHKMJHJMMSVPPKIHJ€PKIIHIHHJJMI€HIPPJHlš¥”n[p[D€C€DPœÉÊ¿¨ƒXMM€SPKJPPQZ^WTV^`[^_PLQUZT^`]VKLKJP[aftzxuhYLP_^dw{|omw„‰‘HI€HKMJIKMMTVUSPIHKPQRLMJ€HJLLMJIHHKSWJP†±»¤vZdMDD€CDEDCIxÇÊ»ŸdMPQTRSUPJQY\aa_\UU\dY[PMP[badg\QPMKMPahk}€ rxrfVMPTTivrrosƒ†ŒIHJJHKLJHKMMPRTYSJHLMMPPKI€HIJPMKLJIMPUMU”¶¿¨w\[H€DCC€DE]·Ä³„QPSUPUW\UPR_jdbe\UYZb[URLKR_goiYWPKPU`g€ zxraoiXPPSXZhjn|„€ }ƒƒ‡JHHJJLMIILMPVRQXTPHKPMPP€J€HLM€KJMRPI\š·º¥raWEDGEDEE€GQ™µ‘VHPPSSVTXSRS[^_[]\Y]^^VTUMMP]\^W^`€PXhgt€ }z[d_RU[a_diez„yz€ ‰‹ˆLHHI€MHIKPSXXRUWPIK€PMJJLJJLLMJ€MJPUPIc¹¶ mcPDDEE€F€GL}š[GFLPZWSX[YRQUTWXc`[`[YPPUPMS_`S[d[RPRXbfs‚zkSXPP^ffo~}ix“ƒ“Š‰KHHJLMLHILPRTVSUTPILPRQRPKKLMPLKM€LKJPUPJi¢º²—icJDFEE€GHHGFHceGDGIMWSPRW[]W^XUS^a]b[VTSSRUSXYSVYXRXW[bmrzgaYUMMVar{†„}†Š“Šƒˆ|MJHHJLKJKPUXXTVXSPIKSW[VQMMP€MLMPMPLLPSMJo¨¸±ŠaXGDG€HKGEFEGFDGPPMSRPPYd`bid[U[fdaSP\STXc^XUUXSXV][W[€lX\^ZJMXaj}ƒ„†Š‰|oRLIHHKJILP[a^[_^YRILQ[]TSPPMPPMKMM€PQRJMu¬µ­zXJEG€HGMGFEECDDJQQUPRUSWXX_elaZX^f`SSZU`fheX^[XPPMRX^cins^SXSMU`iu|ƒu{z‚Œ‡u€ ‰ƒVPLKJJIJMQ[b^ad[XSKPRYXSTURPRUPPMPRPTWSPIM®¶¢mSGEGHHGG€HGG€DGPUWWQRSPUVS^e`d`[_ge[ZUWlkbUZd^SPLX[^iojqqcVPJPYgqswtr}€ ‡‡~”ˆXTPLJHHJPQX^bd`Y[ULPSUXUSTUUT€SRSPSVSMHQ‰­´šiPGIIHIHHII€GEFJ€PV[W]`Z\a`b[]a_XSUWXfe^\]\[]^Xafhjfrura[MJUghqirla^ipz‰Œ‰X[UMI€JPVWZ^aa_^TMPTTUSUWVSVRUWQPQTRSPJJV’®²‘dLGH€IHI€HGFEEGKQRUUTU^WXZ[[\ocXYdbXUR^biaWXV]cfeX^aagcw‡sgYMKXddrpreZWfy‚…ƒ}UYXQLKIMSYX[\`^bbVMPYVSPVXSVUTWXUSR€SPJJ[–±«‡^IHHIJHHII€HG€FIRPMTUUT\WX[c[Ubaa^bd\YVamaPQYblopldZW`fr‰€ gWMSY_isnhdi_pƒ~zx}r IMG
+]280 464 ME ED def
+DO /Text(#80)()BO
+[1 0 0 1 340 30] 185 25 112 #g null DG
+/LucidaSans-Italic 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false ( Alan M. Turing 1912-1954) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 65536] def
+/EditLines 1 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO] def
+DO /Card(#67)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#27)()BO
+[1 0 0 1 60 485] 450 35 120 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Fail-safe Technology for Satellite Control) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#34)()BO
+[1 0 0 1 60 390] 460 95 120 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(One of the big problems with satellites is trying to figure out )
+(what has gone wrong with them when they fail. The core difficult)
+(y lies in determining a correct diagnosis from a few telemetry s)
+(ignals.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 60 114 175 65536] def
+/EditLines 5 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#69)()BO
+[1 0 0 1 295 55] 235 320 120 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/HelpText (You are here!) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 231.84 315.84 false Bl false Wh 2 DR [
+0.46 0 0 0.46 0 176 504 304 false Bl false Wh 1 DR [
+MX 0 304 504 -304 true Bl true 0.75 0.75 0.75 1 RE
+MX 128 288 248 -272 true Bl true Wh 1 RE
+MX 0 168 128 104 false Bl false Wh 1 DR [
+MX 16 104 96 -104 true Bl true 1 0.75 0.75 1 RE
+MX 112 80 16 16 true Bl true 0.5 0.62 1 1 DR [
+MX 0 16 16 -16 true Bl true 1 0.5 0.55 1 OV
+]ME
+MX 112 56 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 32 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 8 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 0 48 16 16 true Bl true 1 0.5 0.55 1 DR [
+131 #g
+]ME
+MX 24 48 30.9957 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(psIn)
+] TE
+]ME
+MX 0 120 128 26.4 false Bl false Wh 1 DR [
+MX 16 24 96 -24 true Bl true 1 0.75 0.75 1 RE
+MX 24 0 35.9997 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(isbIn)
+] TE
+MX 0 4 16 16 true Bl true 1 0.5 0.55 1 DR [
+131 #g
+]ME
+MX 112 4 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+]ME
+MX 0 32 128 76 false Bl false Wh 1 DR [
+MX 16 76 96 -76 true Bl true 1 0.75 0.75 1 RE
+MX 24 28 47.9872 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(smmIn)
+] TE
+MX 0 32 16 16 true Bl true 1 0.5 0.55 1 DR [
+131 #g
+]ME
+MX 112 56 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 32 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 8 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+]ME
+MX 376 188 128 56 false Bl false Wh 1 DR [
+MX 16 56 96 -56 true Bl true 1 0.75 0.75 1 RE
+MX 0 32 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 24 16 16 true Bl true 1 0.5 0.55 1 DR [
+131 #g
+]ME
+MX 0 8 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 24 16 55.0074 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(pslrOut)
+] TE
+]ME
+MX 376 88 128 32 false Bl false Wh 1 DR [
+MX 16 32 96 -32 true Bl true 1 0.75 0.75 1 RE
+MX 0 8 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 112 8 16 16 true Bl true 1 0.5 0.55 1 DR [
+131 #g
+]ME
+MX 24 4 59.9933 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(tdeBOut)
+] TE
+]ME
+MX 128 232 52 24 true Bl false Wh 1 [0 24 36 24 36 0 52 0] PO
+MX 128 208 52 0 true Bl false Wh 1 0 LI
+MX 284 104 92 104 true Bl false Wh 1 [0 104 40 104 40 0 92 0] PO
+MX 128 44 248 160 true Bl false Wh 1 [0 0 224 0 224 160 248 160] PO
+MX 284 228 92 4 true Bl false Wh 1 [0 4 48 4 48 0 92 0] PO
+MX 156 96 104 48 false Bl false Wh 1 DR [
+MX 16 48 72 -48 true Bl true 0.87 0.87 0.87 1 RE
+MX 0 28 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 0 4 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 88 28 16 16 true Bl true 1 0.87 0.5 1 DR [
+131 #g
+]ME
+MX 88 4 16 16 true Bl true 1 0.87 0.5 1 DR [
+131 #g
+]ME
+MX 24 12 23.9936 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(lvA)
+] TE
+]ME
+MX 180 196 104 48 false Bl false Wh 1 DR [
+MX 16 48 72 -48 true Bl true 0.87 0.87 0.87 1 RE
+MX 0 28 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 0 4 16 16 true Bl true 0.5 0.62 1 1 DR [
+131 #g
+]ME
+MX 88 28 16 16 true Bl true 1 0.87 0.5 1 DR [
+131 #g
+]ME
+MX 88 4 16 16 true Bl true 1 0.87 0.5 1 DR [
+131 #g
+]ME
+MX 20 12 57.9952 26.4 true Bl false Wh 1 /Times-Italic /Left
+[(matrixA)
+] TE
+]ME
+MX 128 132 28 0 true Bl false Wh 1 0 LI
+MX 260 132 116 72 true Bl false Wh 1 [0 0 76 0 76 72 116 72] PO
+MX 128 72 28 36 true Bl false Wh 1 [0 0 20 0 20 36 28 36] PO
+MX 160 108 124 100 true Bl false Wh 1 [100 0 124 0 124 52 0 52 0 100] PO
+]ME
+MX 120.11 104 -96 -32 true 1 0.5 0.55 false Wh 3 0 AR
+MX 116.11 108 96 -36 true 1 0.5 0.55 false Wh 3 0 AR
+MX 46.11 0 144 144 true 1 0 0 false Wh 1 DR [
+MX -2 0 146 144 false Bl false Wh 3 null IM RC
+Y¦j•   ’        N›          ???? /??¿??¿¿¥‹¿ ¿¿ß²?ÿ¿?Ï¿¿ÿ?ÿÿ¿ÿK¿ï?ÿÿ¿¿ÿ                                                                                                                                                                                                       ???/_Ÿ¿_ ¿¿Ÿ¥_‹?Ÿßß²?ßŸ_?Ï_¿¿_Ÿ_ßŸ¿K?ï ßÿ¿ÿ                                                                                                                                                                                                       ? ? ? /¿ÿÿ¿¿ ¿¿¿¥‹¿ÿß²ÿ??¿Ï?¿? ¿?K? ï ??ÿ  ?¿                                                                                                                                                                                                          €           	
+€€
+
+
+
+
+
+ € €€ €       €        €€€
+€€
+
+
+€     €   € €    
+
+
+
+
+
+€ €   €         €
+
+
+€
+
+€  € €€   €        € 	
+	€
+
+€€ €          €  
+€€€€
+
+
+
+
+€  €  €€    € 
+
+
+€€€  €
+
+!€    €€€  €     
+€€€  €€ €
+€ €    €           
+"€#€$
+€ €€€          €""$%&€€€€ €€    €      
+
+%'%€ € (&€€€"€  €       ")"*€%'*  &€#%€ €  €€       	)%€'%+++& &*%€€ €	     € €  "'€'#& ( )%€€  €€      €+%€#€'€#€  %€€€€  €€  €  € 
+%'++€'#€ €#( #€€€&€&€ €€     
+''#€'€€#    ) *€€ € € € €   ''*+€#€   &( , * €€ €   €       €#%€€#€#  & &-(& (€)€€€€€ €   €'+$'€#€# &-,, ( *€€   €€   € 
+€ #€##&  - ,&*" €€€€€   €    €
+
+$+'€(  ( && &&,€, &  (& ###*€&€€€ €   € *€ &   &   ,, " ##.#€&&€
+€ €   €$( #&&&& &  ( ,&&   , $ € € #€€    €€ &(€    ( &( /&0& &€&& #&&€
+"
+&€€€$  & ,,&& &,&& ,* &€,€&€,€  €
+€€ (    &,,, ,&   ( €€€€€€   €   
+€€€ &&&&,,-,,,,,,  &  %1€€€€€
+€€
+€ & &  & & &-& &&&  & ("€)€&€  	"€  (&   & && &&( )2&&) & €€"€€  €
+$ &€&(&& ** &€€/€€&€     €€ € &&& & *   && &"  &€,€,
+
+
+ &€ € (€€(&,€,&0/%* &
+&€ €* )
+€€& ,€ € /&  /,* /
+/&2€ 
+€€ € €
+€ 
+ €&// ,&, &&))€  )€)€€€ 
+€$%&&,))/&&* € ),)")/€%€€ €€
+€  &&/&&)"€0//%/3/ 0/€€€ & €
+€! €&")€ &/&,  )*, "// 2,0&)))&€€ €€€ ,  ")"/€ % ),0€( )€
+€€€!   && - / )/)&) &/ € €%€)€€€€
+€€/ 
+*)& "),2/)€/ ) &//
+&€
+),€€&€!€) // %,,(,)//%")/%&//)&%/& €€€  / €//)+#*%//,/&)/% &-%**//))/€"€€€€!&&/)&/&/3€//2%/%/(////2/%€€&€&€  €&€,&/€/)&// //))"/
+
+€	&&) €€
+€€&,/"&*/
+&/ //((4%/&%")/€€€&&€€€€&€(& /*&*,""
+&€ €	
+
+!€&&&,
+ ) /,( *))1(// -€€&
+& 
+€€
+,(  *,$ ,,&/")€%/)
+  "&   , && "1/)/$*)*/, ') & ,€&€&
+
+
+€&,€ /*%)5*/ - )0(
+
+/&&€€ € € 
+
+
+  € &%' */ /%)& &* %$/)€€&&&&&  
+
+"&€€€'*&(*"6/))(&€)€)€€€
+
+€€&€///)  //) /1&&  "
+€&€&& )
+/ (("€/&/%"&   € €&€€&€ €
+
+  &/ *&*  ()////&&€,& ,)€"&   €
+€
+€"(/- &"& &€/)€&€€ -,
+
+ /&€€€"€€&€
+
+!/"& &  (&  ')€/"& (  ,,&*
+&€€€€  * &% ()  /"€ ,  €€€"
+€ 
+
+"2
+€  &( &*%)*€,&& *& 
+"€€&€ €	&)/*,  **&/ $ &,  &&
+€ (€%
+€€€( 
+€) & & * * &,&& €&&& #(  €€/&€€, &
+€€ # 6   &,  &, & &  0"€€€ &
+€  	€)€€ &  & €*)($((€ &,(&€€  €€€€  		€€&,  €#(**)  ,, &,&€€& , €€€	&€	€& .#*#* #  (&  && &&  ,€ €€	€€€
+  ( ###-,&& &,€,€€€€		€(&*
+# ##€&  & -  - &&€€€,€€ €€€
+€
+)"€)/*& .###((,  0&&€&€€"2&€€
+ ,
+2"€))%",#) ( #€#*  &&&€&
+ ,€€
+&&
+€,&# (6#€.//',,-&&€€€&,€
+€€€ €/( ###)$/€  €€€2
+€
+€&,
+	€€€%)##&/-,,&,   )€€€&€!€€€6)"%(#3(#€€ €& €&	€"€€  $$ 0-/((/,,&€€€€€&€€€	
+! /
+!€, ##/( %#&0&&€€")
+
+€&€€€&
+)€ )#/%##*%",€€€&€
+
+)&€€,	
+!)
+€, * ('/ ) ( 
+ &&€€€€€)/&€)0/%// &"€&€€€€€
+€€
+&  /0&  €€€€&
+&
+ ////&€	€€€&€)€€€€€
+ 7//%,€/"/ ,&
+€€€&& ,€€
+&)"(€&))€//8/)/-)() /€)€
+
+€€"""&&€,"))€/€/€/€/)* €€€€&€
+
+€"
+")" &€
+///€)€€€ 0€&&€€
+2€" )!€&&)/)€//€//// &*/&)€€€€
+
+/) € &,, ))€////€)) &€,€ ,&€€
+),!)&"€  /)/€)//€/
+"€€&,€&()&&&€€
+
+
+
+* &&€€,€%&€/////)/€)&& &€&&)"€&) €/,)€/)/€/€/&)
+&&€"0! 
+* &, )/))€/€
+ &&
+
+"€€ 
+!!,/€,, "")€€/€€
+") ") 
+")€&€$8€/, &€///€"(€)"€€, 
+))/€ &&
+"€////)&$  €€(")€  "))&""€
+)€€ 0,*//€///)&€,"&)
+€€€€)))€&$ /)/€€/&&& )
+  &"€€
+€€€ 
+) € , & ////€/""&"& 0
+)€€,   	
+€) €(",€&/)//€/
+() &
+€€
+€€€ &+/,1"/€////)) )%)**)&€€€  
+
+))
+2"/(/*""1"€/€))$&€&&&(,)""))))"
+€€€ €))*1" €)&))/))"& 
+" &( "))€))
+
+)€€   
+))
+%  )0))),(
+"""&& )  &)))€"""
+€€   		))
+")  	6
+"()€)/%2 )))""
+€&    
+	)))())1,€)))%))€))"
+ "#€)	€€€€ €	)"*%€-€))&"$)))"%))  
+&&&*"€")"" €€€  €
+)€"") 22*"))1)"
+""€€  "€"&",
+))	*""")€))*)€ ((&€&€
+€ €&&,€ €
+
+€) 
+))"€")"")&&€  & €€  €     
+")")€)"&&€%"€ )€&
+€&€&€  
+
+&))")€"))"€ 
+"")
+&,"&&
+,€
+,€&€ €€ €
+€€€)
+)"€€"))€
+&0&&&
+€ &€   €)"))"" %))"(,)
+ "&&&€€€ 
+€))%")))
+""%"€)*0 ""
+   € €  
+
+)""""€%&
+) "
+
+0€&€€     	
+
+1)€ ))
+* $&)2 &
+€
+€& € €
+
+€
+%&&"))*€)""€"")")€" 
+
+
+€,€€     
+€
+),""€")")&&)"))))&€
+€€ €€ €
+*) 
+)))) )))
+
+""€
+&€€ €   €€ * € )%)))"&&"))))))"&
+€€    
+
+)€"&&,
+!")%))"))
+""€)))€"€
+
+&€€  €  €
+€)& ))"))"))€))))))))
+ ""€
+
+€€€ € €
+
+"")
+€))")))")))))))))€€€     €€)€))))"))))))€)))
+)€)")€
+€&  €    €"))")""€)€"%"€))))))))))€)
+""€
+€€€€€    € 
+€)))"))))"))))))))))*))€€€€€   €""")))")€")))))))))))))€))&€)€€€€  € € 
+"))€)")€))%))€))))€)))))")" € € € €   
+€))))))%""))")))))))))))))""€
+
+€&€ €€  €€€&
+
+"")"")))")€)€))))))€))€
+€€ €€   €  &
+€)""))€)))€))€))))))€
+
+€ €,€ €€€€)""€)€))€)))"))€)€€  €€€   € *
+
+")))"€)))))"€)))))))))€
+"
+
+€ €   €€€
+€)))
+"))€)))")")€))))")"
+€
+
+
+€€€    €  €))"€)€)"))))))€"€	€ €€   €€
+
+
+
+€	)))€))€""€€€
+ €€€€  
+€"€")")"€)"€
+
+!  €      
+€
+
+"))€€
+€
+€€ €€  €€ €€€
+€
+
+€"€€€	
+
+€€ € €€€€€  
+
+€€
+€
+
+€€€€€€  €€
+€
+€
+€
+€€ €€     €€€ €
+
+
+
+€€ €     € €€     
+€€€
+€€€€€€ €€€€  €€€  €  € €   € €€,	€& €€   IMG
+MX 0 145 144 -145 true 1 0 0 false Wh 1 OV
+]ME
+MX 8.10999 40 24 0 false Bl false Wh 4 2 LI
+MX 116.11 32 -92 40 true 1 0.5 0.55 false Wh 3 0 AR
+MX 116.11 32 96 40 true 1 0.5 0.55 false Wh 3 0 AR
+MX 24.11 100 32 68 true 1 0.75 0.5 false Wh 2 [32 68 8 32 24 36 0 0] PO
+MX 8.97998 69.18 25.7731 23.9864 false Bl false Wh 3 DR [
+0.0893359 0.191581 -0.197886 0.0922756 7.35001 9.81197 18 -29 true Bl true 0.87 0.87 0.87 1 RE
+0.0893359 0.191581 -0.197886 0.0922756 13.9 8.86198 0 -60 true Bl true 1 0.75 0.75 3 0 LI
+0.053625 0.204688 -0.210386 0.0576144 7.48001 13.752 50 -15 true 0 0 1 true 0.5 0.62 1 3 RE
+0.122331 0.17265 -0.179369 0.124132 0 1.86197 50 -15 true 0 0 1 true 0.5 0.62 1 3 RE
+]ME
+]263.89 184 ME ED def
+DO /Text(#4)()BO
+[1 0 0 1 60 260] 205 145 120 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The approach taken at Turing was to first build a complete quali)
+(tative model of the device from which a completely validated set)
+( of rules were automatically produced.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 22 48 71 96 115 138 157 65536] def
+/EditLines 8 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO] def
+DO /Card(#70)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#28)()BO
+[1 0 0 1 60 485] 260 35 199 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (On the Right Track...) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#36)()BO
+[1 0 0 1 60 280] 445 205 199 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(For many industries documents consist of diagrams, blue-prints o)
+(r line drawings. In these situations, the need is to get the com)
+(puter to 'read' the lines and then store them in an appropriate )
+(format.\n\nThe Turing Institute tackles this problem through the u)
+(se of a novel tracking algorithm combined with a highly sophisti)
+(cated user-interface.\n\nResults can be seen on a very small secti)
+(on of a map from an electricity supply company.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 51 106 163 200 201 255 305 342 343 396 65536] def
+/EditLines 12 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#73)(/OnMouse
+{
+
+} def)BO
+[1 0 0 1 249 61] 131 184 199 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 124 172 false Bl false Wh 7 DR [
+MX 4 8 120 160 true 0.45 0.45 0.45 false Wh 7 [120 160 120 0 0 0] PO
+MX 0 172 124 -164 true Bl true Wh 1 RE
+MX 4.5 10 115 156 false Bl false Wh 2 null IM RC
+Y¦j•   s   œ     :         ÿ ï                                                                                                                                                                                                                                                             ÿ ï                                                                                                                                                                                                                                                             ÿ ï                                                                                                                                                                                                                                                             € €  € €€ € € € €€+ €€  ş  €€ € € €€ € €  € €ş€ € €  € €€
+   €   € €   €€ ş    € €  €€ €  €  €€/ € €€ ş   € € € € €   €€ €  €€% €	 €  ş     € €   € € €€ €  € € € € ş  € € € €€ €€ €  €€5 €€       €   € €€ €  €€8 €ş€   €  €
+ € €€ €  €€ € € ş€ €   € € €€ €  €> ş€ €€  € €€ € €= ş€ €€ € € €€ € € €& ş€ €
+ €   € €   €	 €€ €% ş€ € €     €€ €€ €
+ € €$ ş€ € €  € € € € € € €€' € €  € € € €€ € €€ € ş  € €€ € €  €   € €€ €	 ş € €  € € € €€ €	 €€ €! ş€% €  € €€ € € €€ €  ş€+  € €€ € €  €€$ ş€) € € €€ €€  € €$ ş€) € € €€ €€ € €# ş€' € € €€ € €  € €    €  €€  € € € € €   € €€   € € €    €   €   ş€	 € €  €      €€ €     €     €  ş€ €  € €€  €€ € €€ €€ €   €   €  €ş€ €  €  € € € €€ €€ €   € € €  ş €' €  € € € €€ € €	 € ş€ €€	 € € € € € €€   €€! ş€	€	 €€   €  €€ €€	 €  € €   € €  €ş€	€	 €€ € €  € € € €  €   €      €   €	€	 €   € €€	 € €  € € €       €ş€€ €€  € €€	 € €€ € €     €€ ş€ €   € €€ €€   €€     €	 €  € € €  ş€ €    €€     €     € €  € ş€ € €   €  €€   €     € € € € ş€( €  €€ € € €      € €€ ş€,  € € €  € € €€ ş€. € €€ €  € € € € €-    €€ € €    € €    € ş€$ €	    €€
+ € € € €  €€ ş€$ €  €  €€	 € €
+ € €   €  ş€+   €  € €€
+      €   €€ € ş€ €$ €€      €  €
+ €    € € €ş€ €€# €€      € €
+   €	   € €ş€ € €    €€ €€ €
+€
+ €€	   € € € ş€(  €      € €€ €	€ €	 € € € €€ € €	€ € € €  ş€2 € €€ €€ €€ €€ €  ş€ €   €
+ €€   €    € ş€/   €	 €€ €€ €  € ş€ €* €  €	 €€ € € ş€€,   €€	 € € € €   €€ € €ş€€+ €  €	 € € € € €  € € ş€0    € € € €€ € €€ € €/   €€ €   € € € € € €  €  ş€0 €  € €€ € €€ € €     ş€1    € €€ € € € ş€0 €   € €€ € €" ş€ €€ €  € €€ € € € € ş€7  € €€ €  €  € ş€ € €€ € €   € €€ ş€ € €  € €   €  € €1   €€6 ş€1 € €€3   ş€1 € €€1 €ş€1 € €€2 €ş€1 € €€     €    € €
+ €ş€1 €€ €    €        € €ş€2 €
+ € €€  € €      €
+ €ş€2 €
+€ € € €€ €€ €€4  €€  €    € €    €
+ €ş€7 €€ €	 €   € € €ş€7 €€ €€ € ş€7  € €€ € ş€   €  €7 ş€6 €€7 ş€ €€  € €1 ş€4   € €€,   € € €  €€ €€, ş€ €  € €€  €€ €€/ ş€ €	 €  €€  €€	  € €€/ ş€ €€ €  €  €€ €€  €€- ş€ €€ € € €  € € €€. ş€ €€ €  €€  € € €
+ €! ş€ €
+ €    € €€  € € € € € ş€   € € €€ €€ € €   € €   €  €€ €€ €  € ş€$ € €€ €€ €€   €€ ş€( €€ €€ €€ € €€ €  € ş€ €€ € € €  € €€ € € ş€  € €	€ €  €	 €€ € € ş€ €  €	€ €€ € € € ş€*   €€ €€ € ş€+   €€ €€/ €. €€ € € €€ € ş€% € €€ € €€ € ş€/ €€ €/ ş€. €€ €
+ € ş€- € €  €	 €€  € ş€ € € €€   €	  €$ ş€ €
+ €  €€    €€ € ş€ € €€ € €€ €   €       €  € € € €	€ € €€ €€  €€  €€ ş€ € €€ €€ € € €  €€ €   €    € € ş€ € €€ €€ € €€ €€ €€ € €
+ ş€ € €€ € €€ €  € €  €€+ ş€ € € € €€ € €€   € €€' ş€ € €	 € €€ €€   € €€ €  €€   €€ €      € ş   €€ €
+ €   €€ € €
+   € €  €          €  € ş €€	 € € €€ € €   € €€ €   € € €    €    €    €€  €     €  € € €  € €€  €  € €€   €  € €€  ş  € € € € €  € €€ €
+  €   €  €   €  ş  €	 €€ €  € € €€ €€ €€ € ş€ €
+  € €   € € €€ € € €€! ş€ € € € € €€ €€ €€ € € ş€ €    € € €€ €€ €€ ş€ € €   € € €€ €€ €€  ş    €€     € € € €€ € €€  €  €€ € €   € € €€ €€  ş  € €    € € € €€ €€  ş€ €€  € € € € €€ €€ € ş   €  € €€ € € € € €€ €
+ € ş€   € €  € € € € €€# €€ ş€  €   €€ € €  €€ € € €! €  € ş€
+    €   €    € €! €€ € ş€ €€   € € € € € €€# €€ € €  € €  €
+ €€ € € €  €€ € ş€ € € €	 € €€ €   € €# ş€ €   € €
+ €   € € € €! € ş    €   € € € €   €; ş€ €  € € € € € €& € ş € € € €  €
+ € €€$ € ş€ € € € € €	 € €€% € ş€	 €€ €  € € € €€$ €    €   € € € € €€$ € ş€ € €  € € €€;  ş € € € €  € €€! €  ş  € € €    € € €  € ş€ €    €     € € €> ş€  €    € €€? ş€ €€ € € €	 €! € ş€ €€
+ €     € €( € €  € € €F ş   € €
+ € €    € €€% € ş  €€ € € € € €€% € ş€ €€ € € € €€$ € ş  €€   €  € €  € € € ş  €€ €  €   € € €€ € € ş €€ € € €  € €
+ € € ş  €€ €€ € €  € €	 €1 € €€ € € €€ € € € ş€ €   € € €  € €- € ş€  €€ € €€ €€0 € ş€	   €€ € €  €€' € ş€ € € € € € € € € € € € € €   ş IMG
+MX 4.69 12.84 51 49.505 false Bl false Wh 2 DR [
+0.5 0 0 0.5 0 7.255 102 84.5 true 1 0 0 false Wh 5 [0 19.5 15.5 9.5 12.5 2.5 16.5 0 21.5 9.5 19.5 18.5 35.5 54.5 33.5 76 51.5 84.5 59.5 84 91 67 102 80.5] PO
+0.433013 -0.25 0.25 0.433013 0.869995 3.39502 13.5801 13.5215 false Bl true 1 0.5 0.55 2 RE
+]ME
+MX 8 0 104 0 false Bl false Wh 2 0 LI
+]120 384 ME ED def
+DO /Button(#7)(/OnMouse
+{
+
+} def)BO
+[1 0 0 1 383 61] 132 184 199 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 124 172 false Bl false Wh 7 DR [
+MX 4 8 120 160 true 0.45 0.45 0.45 false Wh 7 [120 160 120 0 0 0] PO
+MX 0 172 124 -164 true Bl true Wh 1 RE
+MX 4 12 113 153 false Bl false Wh 2 null IM RC
+Y¦j•   q   ™     	         ÿ                                                                                                                                                                                                                                                               ÿ                                                                                                                                                                                                                                                               ÿ                                                                                                                                                                                                                                                               €,  €@ ş€,  €@ ş€! €€  €@ ş€! €€  €@ ş€! €€  €@ ş€! €€  €@ ş€! €€  €@ ş€! €€ €€@ ş€! €€ €€? ş€#  € €€? ş€# €€   €? ş€#   €  €? ş€# €€ €? ş€$ €€  €? ş€,  €? ş€,  €? ş€,  €? ş€,   €? ş€,   €? ş€,  €? ş€-  €? ş€-  €? ş€-  €? ş€-  €? ş€-  € €€  ş€- €€ €€  ş€-  € €€  ş€,  € €€  ş€-  € €€  ş€-  € €€  ş€-  € €€  ş€-  €   €! ş€-  €  €" ş€-  €  €" ş€-  €  €" ş€- €  €" ş€- €€ € €" ş€.  € €€( ş€.  € € €" ş€.  € € €" ş€. €€ € €" ş€/ €€ €€
+ €" ş€/  € €  €
+ €" ş€/  € €€ € €" ş€0 €€   €€ €  ş€0      € €€
+ €€ ş€0 €  € € €€	 €€ ş€1 € €  €€ €€ € ş€1   €  €	€ € € ş€1  €' €€ € ş€2  €1 € ş€2 €€1 € ş€3  €0 € ş€3   €2 €  ş€3  €8 ş€4   €7 ş€5  €6 ş€5  €6 ş€6  €6 ş€6  €6 ş€6   €5 ş€6  €5 ş€7  €5 ş€7 €€5 ş€7 €€5 ş€7 €€5 ş€7  € €€+ ş€7    €€+ ş€7  € €€+ ş€7  € €€+ ş€6  € €€+ ş€6  € €€+ ş€6  € €€+ ş€6  € €€+ ş€6  €6 ş€5  €6 ş€4  €6 ş€3   €7 ş€2   €8 ş€2  €9 ş€1  €: ş€1  €: ş€1  €; ş€1  €: ş€1   €: ş€1  €9 ş€2   €9 ş€2  €9 ş€2  €9 ş€2  €9 ş€3  €9 ş€3 €€9 ş€3 €: ş€2 €€: ş€2  €: ş€2  €: ş€2  €: ş€2  €: ş€2  €: ş€2  €: ş€3 €€9 ş€ € €€6 ş€ € €€ €  €€3 ş€ €€ €€   €€ €€/ ş€ €€ €  € €€ €€, ş€ €€ €€  € €  €€* ş€ € €€  €
+ €€ €€& ş€ € €  € €€ €€# ş€ € €€ € € €  €" ş€ €   € € €! ş€ € €  €  €! ş€ € €  €! ş€ € €  €! ş€ € € €€! ş€ € € €€ ş€ € € €€ ş€ € € €€ ş€ € € €€ ş€ € € €€  ş€ € € €€  ş€ € € €€  ş€ € €C ş€ € €C ş€ € €D ş€ € €D ş€ € €E ş€ € €E ş€ € €F ş€
+ € €F ş€
+ € €F ş€	 € €G ş€	 € €G ş€	 € €G ş€ € €H ş€ € €H ş€ € €H ş€ € €I ş €€ € €I ş€ € € €I ş€   € €J ş€  € €J ş€  € €J ş€  € €K ş€   € €K ş  €€ €K ş  €€ €L ş €€ €L ş €€ €M ş €€ €M ş €€ €M ş€ €€ €N ş€ € €N ş€  €N ş IMG
+MX 16 0 72 0 false Bl false Wh 7 0 LI
+]264 384 ME ED def
+DO] def
+DO /Card(#78)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#29)()BO
+[1 0 0 1 60 485] 260 35 219 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Automatic CAD) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#37)()BO
+[1 0 0 1 60 410] 425 75 219 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(Construction of 3D CAD models can be a laborious task. Our visio)
+(n group has developed a method of automatically building the mod)
+(el directly from a stereo pair of photographs.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 49 98 147 65536] def
+/EditLines 4 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#39)()BO
+[1 0 0 1 60 155] 255 250 219 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(Because the model is in perfect correspondence with the photogra)
+(phs, the images may then be elastically stretched back onto the )
+(model so providing realism through natural rendering.\n\nOnce buil)
+(t, the model can be rotated in three dimensions.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 32 56 84 114 137 163 182 183 212 65536] def
+/EditLines 15 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#3)()BO
+[1 0 0 1 347 209] 173 156 219 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 170 149.5 false Bl false Wh 1 DR [
+0.5 0 0 0.5 0 76 148 147 false Bl false Wh 1 DR [
+3.06152e-16 1 -1 3.06152e-16 148 131 16 16 true Bl true Wh 1 [0 16 16 16 0 0] PO
+-1.83691e-16 -1 1 -1.83691e-16 0 16 16 16 true Bl true Wh 1 [0 16 16 16 0 0] PO
+-1 1.22461e-16 -1.22461e-16 -1 16 147 16 16 true Bl true Wh 1 [0 16 16 16 0 0] PO
+MX 132 0 16 16 true Bl true Wh 1 [0 16 16 16 0 0] PO
+MX 5 143 140 -140 true Bl true Bl 1 RE
+MX 2.5 144.5 141.5 -140.5 true Bl true 0.94 0.94 0.94 1 RE
+MX 0 131 16 16 true Bl true 0.81 0.81 0.81 1 [0 16 16 16 0 0] PO
+-1 1.22461e-16 -1.22461e-16 -1 148 16 16 16 true Bl true 0.81 0.81 0.81 1 [0 16 16 16 0 0] PO
+3.06152e-16 1 -1 3.06152e-16 16 0 16 16 true Bl true 0.81 0.81 0.81 1 [0 16 16 16 0 0] PO
+-1.83691e-16 -1 1 -1.83691e-16 132 147 16 16 true Bl true 0.81 0.81 0.81 1 [0 16 16 16 0 0] PO
+]ME
+0.5 0 0 0.5 96 76 148 147 false Bl false Wh 1 DR [
+226 #g
+227 #g
+228 #g
+229 #g
+230 #g
+231 #g
+232 #g
+233 #g
+234 #g
+235 #g
+]ME
+MX 52 72 16 -24 true Bl true 0.94 0.94 0.94 1 2 LI
+MX 116 72 -16 -24 true Bl true 0.94 0.94 0.94 1 2 LI
+MX 16 24 140.704 26.4 true Bl false Wh 1 /LucidaSans /Left
+[(Stereo Matching)
+] TE
+MX 84 24 0 -24 true Bl false Wh 1 2 LI
+MX 100 81 64 64 false Bl false Wh 1 null IM RC
+Y¦j•   @   @     ¿          	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿdc€dfed€fP#/?6.?hi|Š—œ£ª«¦¢¤ªª¨¤Ÿš‘†paA+).3A\€opmm€ljjcecedfdffef€ghf>"7:36Qmw‰›¦©«²±±²³®©©¦¤—}iI/*.4:Sm€omlnlmkjcdbddeegeefigffb)&<@4<`r†‹•¡©²µ¸µ¶·¸´´­¬ª¦Ÿ”ˆqX5*-4?Mimnnomklnkjdcdcdcddedef€gQ!1A;6Ad~Š¨®¹¹¾¾À¿½¹¹±²ª©£š‘}c;+.8?Fhnmmnlljnmhcddb€dedhfeff8"6><>Ph†“Ÿ«³ºÀÅÅÆÄ¾µº¼¶®§¢˜•ˆjD.,9BB`o€mlknmibdccdecdeefdfd`('3:C@Wo‰’•¤®·¿ÅÇÇÍËÆÃÄÁÀ»¯¦›”‹oJ/08GFUmmonnklknj€cfefefd€fR!-0?GCYoŒ—šª²½ÆÏÒÒÏÑÑÌÎÉÇÃ¸¬¡™ŒtS258DHKjpn€mjmmjccbccgedfeffceD!0/;HFYmŒ—¡®¹ÇĞ××ÛÚÛÚÙÕÒÎÅÂ±© wY6<<?DBjoonmljnmmcdcbed€edfgec:"4-AHOYo©¶ÄÒÛÚßááçãâÚÛ×ÎÇ»¯¤Œvb:CBE;=dn€mllmmc€dfdf€ehec-%6,?NPXqŠŸ«½ÎİìíğéïôñòêêãÛĞÁ±ªxh=DMG:5`nlmnnk€ldd€effeffhf^&&1+5[SWt‡©µÁÕêÿşü÷ıÿÿşıø÷êÙÇ·ª‘wkCHRE:/Zmnnmmllkjc€dgdeffhgY"',)6TKYuˆ±ÀÇÖö€	ÿıôáÌÁ¬‘{pHRPD7+Qmopnm€lidd€efeegghgR!)*)5IIYu†®ÄÆßüııÿş€ÿşõæÓÉ¯{pVNI=6.ImnnllmmkjecdedcffgehgeR '(*2?G\w†´ÊÓâôûûş€ÿûğçØÏ­’j[MB84.>oomnlkmmhc€dceeff€gQ %),.:Idw°ËÒèåòùü€ÿşşúüõîæÛÍ¬•ƒjWF94/+9knmlklmljf€d€effgfgO &().4Hiw}©ÅĞààçíõı€ÿü÷òïèäİÎ¨“ƒmJ;40*)8koomnjkjjcd€ef€ghR &)'.2Ltw{¥ÅÎİØåêíøşÿøññíéæáŞÌ¤†uG60-)(5kolnljlkledeeddfdgghghY"'(&,2Wxzw¦ÂÇßÛæìíó÷úöïëêâæãŞÈŸˆ‰}M2,*'(6jmmnllomkedfdd€eggfghe*#))+6Zyyu§¾ÂÚàä÷ôöüşıòòëİâÜÖÆœƒˆ{[/-.''4k€mllokkedeedded€ghjh< *)(8_uvu§¯¹Õßå÷ÿûşÿÿ÷÷æããÛÆÁœ{‡w`.)+))/kmmllimlkefeede€fhg€hP"€(;armw’Œ•¦ÂÖëøûışşğñæßÖÃ°¨št}wa.(,+)3ilnlnjljide€deffgigfgN3RM))DcsdjŸ™uw¢ÇáìôøÔÄ‰†–š—Œrsvb1'):3>l€mj€kjefeedeghihgff*4{K0Idq`z•£•ƒpr–Êİëå¸…kyš¤ª¯”lkv`=-C•bTlmkmjk€jefeefe€ghgeb"K{†‹XJfro„‹|hkv„€ ‚¬åôÜœ„ˆxlz–œ‚nw^JX†…kmlmkiikij€effhgedd_!W›„˜ƒIgu|†rqqnŸœ àùÍ‹œŒ•l\sr™‘y_\°‹¨pmlkjjkjiledfeeffegfefd$W­ˆKiz…š‚{tay½‹ÓÀâ±°Æ¬ÒmYq¡x]`°Şœ¬nk€mijmkkedfgfecehfdfh08 ¢¿…Ni}œŠx€ ‰°Å‡«ÌÀ¹ ¦~q‹~š®™y[…·ê «mjjklkjkmjfeefddcdfgfhhL!‰ª¨‚Tg}•£¦”•¥«¦²š€ ¤Å™—Â©¬·¡Œ–³µ›w[•œÂª£kjlkljikljf€dcdeh€g^!aÇÄ¼Wb{–¦¨²ÁÓÇÁ‰‡¤Å–ÀÂÁÆµ¦¸¼³–r_¾ËÂºkkmlkmjkjhgedfdcdefhghif'EÅÔ¥h\u”¥©±ÅÙÙÔ³Ÿ¾”z«ÈÕØÒÄ¼º±ihÃåØÁ‡immljihjkhcedc€egihhgi3/°¼¤{Tk«©±Å×ÖÚ¡“—³“v—€ÔÜÌ¿Ç¯„_yÓñÍ²sknlkjjhiifegef€egfhfghg@"‘¤«Nb…ª¸·¼ÑåÌŸˆ“³™s‹ËŞØÕËĞÎ©yW‘ÙÖÆŒ€lkljjiihhdegeeffhgfg€hN rš MY|¤»ÁÅÉÖÁ£‰‘²rÅßİÚØÙÎ£oS’£Ÿ¨qllijkjjiihh€efegf€gfihh\![‰¥¢USu½ÊÎÏËÃ¤…z‰°¯wwºÑÛŞß×ÁeR‘¨¢kklh€jhhdd€effheg€h.5‹Ç­aSk–±ÄÊÇ¾Çª}u~´·}p´ÈÕßÙÏ¶’`_ÆĞ }lkjijjihjjhgcc€egffgigE!q»¿|QgŒ¬ÁÇÀ·Ã¦rvÂÂ…m´ÃÌİ×È¯ˆZ{ÍÀ†llki€ji€jhiddeefdfggffiiffY X°É“Nfˆ¥»À½¸¼ªsz‘âÑ…l¹ÁÎÖ×Ç§€ W‹Àµ|iikkji€jhjiifddeedef€gfhh@+{™FJeˆ¤·º¹·½¶qx‰êßykÁÀÇÒÓÁ zST®™lklkljikjkkmjheddee€fhgffgghhfag@ Ac…Ÿ³·³²Á¼„›u •„ÅÁ½ÇÇ¶”uP_smkjlklnjmmljiihedd€efhegfdgfhifggK 8_€ ˜«±©²½­Œy†€ †±À±º¼©‹qUjnljklmkm€lijijgefddffehg€efghgfggX/[}Œ ¦œ«©š‡‹«¡¦†„›ª­¤®›†k[on€jknllmlkijjhgddfe€dhffedfgghghic$'Uxˆ•—Ÿ£œ‰«­«‡’›Ÿ™„d`nmjkjijknljhhihghdefcdd€geefe€f€g1!Nt‹Œ™˜“œ©Ã´ÄŸ“–—‹ˆ\hlmmljkkjlhkifi€hcdeeccefedeggfgffgghACo{„†˜š£§±Å¿Êª©›¤˜ƒyVllkmkkilkkiiggiggfde€cecfeddfgghfhjjhF @fv{ƒ ™…vx{{‚†¦—|pSlkljl€jhmik€hgfhdd€cecggffg€fifhhHG[pv€ ¥¥uW^•“rU]²œyxdXmlkijiijikjjhh€feecbdcddhfeegfeggjhhgHQOns~¬ÊŠmju{rpjfo±Ç¡tqVbliijiihjlji€hfgfddbecdedefefefgffiiefI [Kfqy§À“nr†kx©³”ojRhkjhihljh€iehhgfeebddcdcbg€fhhghggdgH bV[qrœ®—{o€ ›šsw¤£‰n]\hk€hiijhhggfgefefbcdb€cgfeef€geghfhD igQlp‘§š‘zsy|wyœšiQifihh€ighgh€ghfgg€dccddggdee€fefhegA ovT`o‹ª¨¡”……—¦¯š •y`Qxeihiigih€gfefgffcdbccddefedf€ef= ucYi¨£ª³´½ËÂ¶´¡¡”nRb‚ci€hgifghggee€dbccbdcdeeffecdffefgf9"|u[^p—¤®­«ÁÑ¼¬®§¢ƒ[Uv…bihjggihi€f€eddccebcbccf€dgd€efgfe5$”‡c_\|š¥ª¶¸¬¦«¨–iQaŒŠbijjhigghgfgfefefedcd€bgccddc€degec0)‚›—vdXcŠ¥¡Ÿ ª£¥¨¡€ U`vœahihiigfggefeefdeedbababbddbceddedfdee\'5ƒ¡obUs–œ“•™—›Ÿ’eZt¢Œaiihiiggfgefefeedcdac€badcbbd€cdfdfc/2N†¦­«‚uZ[|‡‡ŒnVqŠ¢¨‰aighiighhffg€eddcbcbdbbdebbddecedeeJ!NQŠ©µ»‡oV^lusrtsdWlŠ¤°¨…bhihgjihh€fdebccd€bddcbdcb€d€cdd/1VS©ºÇº•k[fkmmha[r‰£ºµ¨Zfhggik€fdcffbdccbba€bec`d€cdeK"SWY•±»ÏÉ¥£Ÿ~cfkfep‡–Ÿ²Ã½§Tehhihiffgfdfgeddccbcaba`aabcdbdbced-8`Wgš³¿ÊÎµ§·± —’–¥¨§ ¨ÀÌ»¡€ Ubhgfhgegdfedcddcdbcbba_bbd€cbdbceZ!PbZu¹ÂËÊ¼ª¹½ÁËÆÌÏÃ®Ÿ¨ÅÎº£€ T^hhfghffdde€cbc€b€c€b€cdc<(edc~¨»ÉÊÄº¬µ½ÄŞçóŞÆ¬¡¬ËÏ»¤W\fgfhfeffeedbca€baa`acabbcbdcdeZ#Emfd†¯ÀÍÓÉ½­²·¿İïøã¶£°ĞĞ¹¡]Wageffefefeccbb€c IMG
+MX 4 81 64 64 false Bl false Wh 1 null IM RC
+Y¦j•   @   @     Ç          	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ 	
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~€‚ƒ„…†‡ˆ‰Š‹Œ‘’“”•–—˜™š›œŸ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿXX€Y€Z[^\\[E:+,J`l}Š—Ÿ›˜› ¢š•”‡}l_G+#&)/5)$TheffgeecdccaXYYXZYZZ€[\[\W;6(4_h|ƒ‘š¡§¥¥¦¥¤šš”‹„vcL4%%+.5. Cfe€fecddcaWYYXYYZZ\Z\]]\P811CewŠ–Ÿ¥§¬©««¬ª§¥¢Ÿ™”Š€ lW;&&*/72 4cefefeedaddbV€XYXZZ€[F;23Nm„’£­®²²³µ²®ª¨¦Ÿ¡˜‡w`B((+457"(^hfeeddcbcdcWYYXXYYXZ[Z\[W984<Wv‚‰–¡©°´º¸º¸­®®±¨¡—eL,&,768,UfefddccbcecXXYXXZ[XYZZ[YN09;@^}‡‹™¤¬µ¹¼¼Ã»¹´¸µ²«£š‹…kP-++;=8/Bfge€dabecXWYXYZ\Z[€ZC.?;F`‹ ¨³»ÂÆÄÅÅ€Á½¼¶¨Ÿ”ƒoU2-.6?;.8€eccdcdeWWYWYZ[ZY[Z[Y:*>=I`Œ—¦°½ÆÊÍÎÎÍÎÍÇÄ¿»²¤”„pY7144=80,c€feedbddeXYYXYZZYZ[Z\Y5*AAHc”­ºÇÌÍÓÔØ××ÓĞÏÈÁ·«£™p`97>8733""^gee€dcbdcXYZYZ[YZ[ZZ\W0*CHGd‚•£µÆĞÜİİÛäçåäİÜÖËÂ±¦›ƒpe>:D@=+2%YgfddcddbccY€ZYZ[ZZ[Z\O,*GGHg~§¶ËäïïèéòıùõöóèÙÉ¶ª†ogB=FB<+,&QfgeddecbbcXX€YZ\[[Z\]H'(?CIi¥³ºĞîüşòûş€ÿıøåÒ¼±œˆrkHFGE5*&&GfddgedccdaXZZYZ€[€\B$'7>Jj€ ©¹¸áòùûõü€ÿùéØÆ¸†sjTGD;3+#$Feede€cebXZYY€Z[\\[\?#(49Lk­¾ÄÛíğğ÷û€ÿüú÷çÚÎ¾†wgYG?80,%$=fef€dcceaXYYZZY[Z€\>$'16Tl|¬ÁËØŞìïöşÿÿüøôöğâÛĞ»œŠ{dYB94+($$6eedcdbccfbYZYYZY[[Z[\\=#&,5Ymx¦¾ÈÔÕâèóüÿÿùöïêçİÛÑ¼™‰zjL:2.'%$%3eedf€dbcaZY€Z[[\\A##+6anu£»ÅÏÏİàè÷şøïééãáİØÓ¼”„}pJ4.*%##%0€feedcbccYYZ€Y€Z\\]G##(=iqr£¹ÄÏÏààåîóôéæàÜÛÜÛÑ´€ wQ0)&#"#%!.bfe€dcedbY€ZY€Z\[]]S&$'Aiqq¢µ¼ÕĞâçèëõ÷ìäæÜÚ×ÔÈ³‰|x`/('%""&0€e€daeebY€ZYZ[[]\][0#%Fhot£¨¹ÑÏßóôğıÿõğäÜØÛÊ½³†ttf5&$'$$"1dfcecdabdcX€ZY[\[]^]]=#%Jfgu‰‡š²ÊÖéùõúÿ÷ëèÜÙ×º¥§‰iwqf9#%$%$#1ef€cecbba€YZYZZ\\]][^R&'Ng_i~‚ysºÑéâòäÇ¸“”•Œ‚imqg="#$+($9fedcdcbbcbZZ[[ZZ\\€][q<-PhZs™Špay§ÎÙèÌœv_r’£œ~_cocE*&<|I&Gee€cbbacb[Z[Z\[\\]]\ap†rDQkcy„taivzt‰Áãè¶~yz|{x„pco`K9K|‹o2Wdeddcba`a`Y€Z€[€\bŒ}jOmpƒyh]]t‡’…¨èìœŠ~uVVgw„sq`LT™v–=\b€da€baaZZY[Z\€[][c˜‘ wPnxuu`a¯–´ÓÔˆ¯¢±fU†l—”ƒq_L_¯Í‹¡7bed€cb€a€Z\\[YY\\[\™´|Spzrox’“œ¸„½·}Ö˜•™hks“¡t^I„­ê¤.#cdbaddbabcc€[ZYX[\]\™Ÿ}Voˆ——‚‡š™š«Š³ªt©³—¢Ÿ}Š¤¨“s[N‘Á”¥'(€cdbba`€aZZYZZYZ[€\l±²°Wl‰“›™¡³¿µ®~ƒ³§q†¹¯µ·£•ª²©oVZŸ¹´¬ˆ2dcbccac€b`Z[Y[ZYYZ[\\]`­Åª\f‡™›¥·ÆÍÁœ…ˆ®¤nyµ½ÉÍ½´²®¥‰iQk®ÜÌ¶v?cabcba`a`b`YYZYXZ[ZZ\\^\š®¥g^¦ºÉËÅˆ†¢œos¡ÈÍËÓ¾²·¥]L‚³ãÆ¨NU€caa_€`_Z\[Z[ZZ[\[^[\€ ›¨tTxŸ©ª²ÈÙ´†‚ ok“ÊÓÊÆ¾ÂÁuTH–ÊÛ¾".bbcbaaba`_`^ZZ[]€[\][]^o‘ŠMn—®²µ½É­~¢sc‰Ä×ÒÍÊÍÁ™mMH¥§ONcabbaba€`^€Z[[\[€\]]i†““Kg”°¼ÀÁ½°yw›«{_}½ÉÑĞÔÌ¶”cJT{—†('ac€b_ab``a`_ZYY[€Z[[€\]_…¸ŸQ]‹§·¾º´·tp˜²„\v´ÀĞÖÑÄ«‹]Ik¯´dH€ca_baa_€`^ZXZZYZ[Z[[\[[]o¯­eX€ ¡¶»°¯¶ˆnq¤½Œ\q°ºÅÕÌ»¤‚XHÅ«*&abcba_`€_aa__YYZ[ZZ[[€\]]k¥¼€ U{š¯²®®°ˆtzÀÏŒ_p²¸ÄÎÊ¹œ{VE—¶¦[@a``ba`_``_`_a_€ZY[ZZ[\[\\€]~˜SRy™ª®­ª³nwØî‚\pºµÁÉÆ·—vSAm«”2!Yb€a`^€`ba`ZZYYZZ[[]\[\\^]^]WOw“§«©§¶¡ƒ€ —¥f†ƒ¼²¶¾½«ŒqP7$`e>Uca`€a`bdba`^€YZ[Z\\[[\[\\_\[Os¡¥«±™}…|g|r‹±³§³±¡„oN.Acbcdba`aabcaba__`_YZYY[[Z[[\\[[]\]\\Pn”›•£œ‰~‡¡•‹vœ¦  ¥“}kI'Pdcdba``ba`cdbba`_^ZZY\€Z\€[€]Rg|Š–˜€€ “{Œ‘˜—ˆ}gC \dceb`__acdeb`_^`^`Y€[ZYZ\\[[\[[\\[]Ubvƒ…’‰‰¤¬®¥…‹Š†~ya;)bcbcbb€a``a``^^`^aYY[ZYYX[Z[Z[][\]\][[q{€ ‘Œ“˜¢·µ¼´›—“–ˆzyvZ6/bbaabcbaba`a`_]_`^]YYZYX€Y\Z[Y\\^]\]_Vls|”Œ‚}wt…‘{ˆ…™†tupO72`bbaabb`a_`a`_^_^]]Z€Y\[[Z[[\[\^]SenyšcO`†wurhQWƒ¢ŠophD@7abaa`a€`_a_`__^€]YYZX€YZ[ZZ[\[[\\_]U_jt£¸yaaztsf_^j±·’lj\=K9baa__`__`aa^_^_]]^[€YXYZYZZ[\€[_\\Uip³~fmz}||ndr§ªŠffQCN<aa`€_``_^`_]]^€][XXYZX€Y€[Z\\]€\bQej‘£‡kj…”“~gn„˜€ e_ETM@a``^€_`_^__]]\\]\\€XZXYYZ[ZZ[[\]\Z]]gX[h†š~lozvppƒ•zcSBcJB`_`^_€^]^_^]]^]\^YXYYXXZY[[Z[\Z\\[]\jfQf}›‘˜‹zlp€ ””Šs`HMnFD_`^^`_]^_^€]\]\]\]ZXZYXYZX[ZZY[Z[Z[\[nrS]s›”¤§®¸°©¤’•‹kSF^uAG_`]^^]^^_^]^]\\[Z[\XXZXYYZYZ[[YZX[[Z[\q`Ud—¢Ÿ¢´Å®Ÿ¤™•\HOry;L`_^`^\^]^^\]]\\€[XYY€XYZXZZ\ZZ[\Z]tˆrWUu›š–­­šœhJM]…{6N€_^_€^]]€\[\\[€YXXWXY[YYZZYZYZ[[u„`VZ‚™•“˜¡˜š”yPI\q”~3Q]^]_€^\^€\][\[[€XV€XYYXY[€Z[ZZx“‘u_QmˆŒ‘•‰bGZn‡—~0S`_^^__]]\][]\\[\ZZ[WWXXWXXYXXYYZYYZZYR{˜ ‘o[Vy‡}vy„…lJTn™›}.U^_€^_]^]\\^\\[\ZZ[WWXWYYXYZXXY[XZYZTL~§¨ƒrSWholkoo`NQl„™¢˜x.U^__^]^^_^]]€\[€ZXXWWZ€YXYXZXYXYRL‚Ÿ­¶›…qU\acc`ZTSn…šª¨˜v<<^]]^]^^]][\\[Z\YYZZWWVWXWY€X€YXYYQO‰£±Á¬’”|]]a^ZYh€ ˆ˜«µ®–uD+#\]\]^]_]][][[]\ZZYZXWXWWVVXWWYYWYXY[PY¦´¼»¢¥”‚~}‰‘˜—’£´¸«“tE9Q^€]^]\[\[Z€[€ZY€XWUWWYXZWX€Y_Va”ª´»¸¤¡®¯³¹°½¶ª—’¤¿»¬“uFCC\]^]\^\€[ZZYZZYYXYYWWXWXYXYYWYXY\a[m›¯º»³¦ ª±ÅÓÙÕÆ©˜“©ÃÀ©•tJJ6€]^]€[Z€Y€XWVWWXYYWXYYX_d]v¢²½¿¸§ ¦©¿Øêâ¾“’­Å¿¦’uSN1P€][[Z\[[YZYWYYZ IMG
+]284 320 ME ED def
+DO /Button(#17)()BO
+[1 0 0 1 360 53] 155 157 219 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 152 152 false Bl false Wh 1 DR [
+MX 0 152 152 -152 false Bl true 0.45 0.45 0.45 1 RE
+MX 4 148 144 -144 false Bl true 0.35 0.35 0.35 1 RE
+MX 8 144 136 -136 false Bl true 0.24 0.24 0.24 1 RE
+]284 420 ME ED def
+DO /Button(MovieField)(/Timer null def
+/Value 0 def
+/Speed 2 def
+
+/ImagesFile \(gaz.imgs\) def
+
+/Images null def
+
+/DrawImage {
+    gsave
+        SetCanvas
+        128 128 scale
+        Images Value get imagecanvas
+        pause
+    grestore
+} def
+
+/Draw {DrawImage} def
+
+/Tick {
+    Value 1 add 25 mod /Value exch store
+    DrawImage
+} def
+
+/SetSpeed { % speed --
+    dup /Speed exch def
+    10 dict begin
+    Timer null ne {Timer StopTimer} if
+    1 150 div exch div {Tick} exch V2? not {dup 60 mul cvi exch 60000 mul cvi 1000 mul timeval storetimeval} if StartTimer
+    /Timer exch store
+    end
+} def
+
+/OnOpen {
+    Images null eq {
+    	/Images [
+		ImagesFile ExtendFileName \(r\) file
+		25 {dup readcanvas exch} repeat pop
+	] def
+    } if
+    Speed SetSpeed
+} def
+
+/OnClose {
+    Timer null ne {
+        Timer StopTimer
+        /Timer null store
+    } if
+} def)BO
+[1 0 0 1 371 67] 130 130 219 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 4 (Button) DC
+/HelpText (I reckon Gary must have seen too many tennis matches.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData null def
+DO] def
+DO /Card(#79)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#30)()BO
+[1 0 0 1 60 485] 260 35 251 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Robotics) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#41)()BO
+[1 0 0 1 60 285] 445 200 251 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The Turing Institute has developed a series of robot heads to st)
+(udy a variety of simple sensory reflexes such as optical trackin)
+(g, vergence and orientation to sounds.\n\nTuring's Richard 1st whi)
+(ch has eight degrees of freedom as well as cameras and microphon)
+(es was the official commentator at the First International Robot)
+( Olympics which took place in September 1990.\n\nThe second event )
+(will take place between 16th-18th September 1993.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 53 110 167 168 224 276 330 366 367 418 65536] def
+/EditLines 12 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#81)()BO
+[1 0 0 1 285 53] 240 162 251 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 1 (Button) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 252.576 166.392 false Bl false Wh 1 DR [
+MX 126 0 126.576 166.392 false Bl false Wh 3 DR [
+MX 35 101 7 -5 true 0.12 0.12 0.12 true Wh 2 0 AR
+0.939682 0.341995 -0.341995 0.939682 19 141 74.246 -39.4017 true 0.12 0.12 0.12 true 0.87 0.87 0.87 4 0 AR
+MX 66 85 39 -4 true Bl true 0.87 0.87 0.87 1 RE
+MX 46 6 34 64 true Bl true 0.87 0.87 0.87 1 RE
+MX 29 59 -11 -14 true Bl true 0.87 0.87 0.87 2 0 LI
+MX 10 103 14 -15 true Bl true 0.06 0.06 0.06 1 RE
+MX 57.37 140.53 10 -20 true Bl true 0.87 0.87 0.87 1 RE
+MX 63.37 133.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 57.37 133.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 63.37 130.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 57.37 130.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 63.37 136.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 57.37 136.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 63.37 127.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 57.37 127.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 63.37 124.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 57.37 124.53 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+MX 5 59 16 -22 true Bl true 0.18 0.18 0.18 1 RE
+MX 33 6 59 -6 true Bl true 0 0.75 0.5 1 RE
+MX 33 4 59 -2 true Bl true 0.45 0.45 0.45 1 RE
+MX 3 57 2 -18 true Bl true 0.45 0.45 0.45 1 RE
+MX 0 101 10 -10 true Bl true 0.55 0.55 0.55 1 RE
+MX 2 102 0 -12 true Bl true 0.87 0.87 0.87 2 0 LI
+MX 7 102 0 -12 true Bl true 0.87 0.87 0.87 2 0 LI
+MX 2 100 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 96 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 98 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 94 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 99 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 95 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 97 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 93 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 2 92 4 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 11 110 26 -34 true Bl true 0.87 0.87 0.87 1 RE
+MX 12 94 24 15 false Bl true 0.7 0.7 0.7 1 [24 15 18 0 6 0 0 15] PO
+MX 12 123 24 -24 false Bl true 0.7 0.7 0.7 1 OV
+MX 17 105 14 -14 false Bl true 0.7 0.7 0.7 1 OV
+MX 14 121 19 -19 true Bl true 0.5 0.62 1 1 OV
+MX 18 117 11 -11 true Bl false Wh 2 OV
+MX 22 97 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 15 80 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 29 80 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 23 97 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 16 80 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 30 80 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+0 1 -1 0 12 68 8 -24 true Bl true 0.65 0.65 0.65 1 RE
+0 1 -1 0 14 58 10 -19 true Bl true 0.5 0.62 1 1 RE
+0 1 -1 0 14 62 1 -19 true Bl true 0.18 0.18 0.18 1 RE
+0 1 -1 0 16 57 1 -15 true Bl true 0.18 0.18 0.18 1 RE
+MX 87 112 -50 -50 true Bl true 0.87 0.87 0.87 1 OV
+MX 55 109 3 -8 true Bl true 0.87 0.87 0.87 1 RE
+MX 66 109 3 -8 true Bl true 0.87 0.87 0.87 1 RE
+MX 58 107 8 -4 true Bl true Bl 1 RE
+MX 60.37 120.53 3.63 -18.53 true Bl true 0.87 0.87 0.87 1 RE
+MX 58 91 8 -8 true Bl true Bl 1 OV
+MX 72 11 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 52 11 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 73 11 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 53 11 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 46 31 34 0 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 88 101 16 -16 true Bl true 0.87 0.87 0.87 1 RE
+0.825394 0.507156 -0.466019 0.85994 85.23 59.3 50.0928 53.7426 true Bl false Wh 4 0 AR
+MX 84 61 2 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 19 143 1 -4 true 0.12 0.12 0.12 true Wh 1 0 LI
+]ME
+MX 0 0 112 151 false Bl false Wh 1 DR [
+0.0871277 0.996201 -0.996201 0.0871277 52 65 -7 -6 true 0.12 0.12 0.12 true Wh 2 0 AR
+MX 54 63 6 -7 true 0.12 0.12 0.12 true Wh 2 0 AR
+0 -1 1 0 45 29 -8 10 true 0.12 0.12 0.12 true Wh 2 0 AR
+-0.939667 0.342026 -0.342026 -0.939667 51.5 38.85 -7 9 true 0.12 0.12 0.12 true Wh 2 0 AR
+0.5 0.866028 -0.866028 0.5 70.04 88.6 -3 -4 true 0.12 0.12 0.12 true Wh 2 0 AR
+0.939667 -0.342026 0.342026 0.939667 71.01 84.41 5 -5 true 0.12 0.12 0.12 true Wh 2 0 AR
+MX 39 84 3 4 true 0.12 0.12 0.12 true Wh 2 0 AR
+MX 80 112 4 -50 true Bl true 0.87 0.87 0.87 1 RE
+MX 33 6 5 53 true Bl true 0.87 0.87 0.87 1 RE
+MX 74 6 6 53 true Bl true 0.87 0.87 0.87 1 RE
+MX 27 6 6 25 true Bl true 0.87 0.87 0.87 1 RE
+MX 80 6 6 25 true Bl true 0.87 0.87 0.87 1 RE
+0.965897 -0.258774 0.258774 0.965897 93.34 140.59 10 -20 true Bl true 0.87 0.87 0.87 1 RE
+0.965897 -0.258774 0.258774 0.965897 97.32 132.27 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 91.53 133.83 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 96.55 129.37 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 90.75 130.93 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 98.1 135.17 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 92.3 136.72 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 95.77 126.48 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 89.97 128.03 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 94.99 123.58 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 89.2 125.13 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965897 -0.258774 0.258774 0.965897 91.06 120.49 4 -15 true Bl true 0.87 0.87 0.87 1 RE
+0.965912 0.258789 -0.258789 0.965912 8.89999 138.03 10 -20 true Bl true 0.87 0.87 0.87 1 RE
+0.965912 0.258789 -0.258789 0.965912 16.51 132.82 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 10.71 131.27 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 17.29 129.92 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 11.49 128.37 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 15.73 135.72 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 9.94 134.16 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 18.06 127.02 4 0 true 1 0 0 true Bl 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 12.27 125.47 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 18.84 124.13 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 13.04 122.57 4 0 true 1 0 0 true 0.87 0.87 0.87 2 0 LI
+0.965912 0.258789 -0.258789 0.965912 16.98 119.49 4 -15 true Bl true 0.87 0.87 0.87 1 RE
+MX 44 151 24 -89 true Bl true 0.87 0.87 0.87 1 RE
+MX 19 110 4 -31 true Bl true 0.87 0.87 0.87 1 RE
+MX 89 110 4 -31 true Bl true 0.87 0.87 0.87 1 RE
+MX 19 79 74 -3 true Bl true 0.87 0.87 0.87 1 RE
+MX 23 107 13 -22 true Bl true 0.87 0.87 0.87 1 RE
+MX 76 107 13 -22 true Bl true 0.87 0.87 0.87 1 RE
+MX 31 103 19 -15 true Bl true 0.06 0.06 0.06 1 RE
+MX 33 103 15 -15 true Bl true 0.5 0.5 0.5 1 OV
+MX 35 101 11 -11 true Bl true 1 0.87 0.5 1 OV
+MX 41 99 -4 -4 true Bl false Wh 2 0 AR
+MX 41 93 2 2 true Wh true Wh 2 0 AR
+MX 25 97 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 84 97 3 -3 true Bl true 0.87 0.87 0.87 1 OV
+MX 26 97 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 85 97 1 -3 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 44 141 24 2 true Bl true Wh 1 RE
+MX 62 103 19 -15 true Bl true 0.06 0.06 0.06 1 RE
+MX 64 103 15 -15 true Bl true 0.5 0.5 0.5 1 OV
+MX 66 101 11 -11 true Bl true 1 0.87 0.5 1 OV
+MX 72 99 -4 -4 true Bl false Wh 2 0 AR
+MX 72 93 2 2 true Wh true Wh 2 0 AR
+MX 11 123 8 -32 true Bl true 0.65 0.65 0.65 1 RE
+MX 1 120 10 -19 true Bl true 0.5 0.62 1 1 RE
+MX 5 120 1 -19 true Bl true 0.18 0.18 0.18 1 RE
+MX 0 118 1 -15 true Bl true 0.18 0.18 0.18 1 RE
+0 1 -1 0 68 68 8 -32 true Bl true 0.65 0.65 0.65 1 RE
+0 1 -1 0 71 58 10 -19 true Bl true 0.5 0.62 1 1 RE
+0 1 -1 0 71 62 1 -19 true Bl true 0.18 0.18 0.18 1 RE
+0 1 -1 0 73 57 1 -15 true Bl true 0.18 0.18 0.18 1 RE
+MX 93 123 8 -32 true Bl true 0.65 0.65 0.65 1 RE
+MX 101 119 10 -19 true Bl true 0.5 0.62 1 1 RE
+MX 111 117 1 -15 true Bl true 0.18 0.18 0.18 1 RE
+MX 106 119 1 -19 true Bl true 0.18 0.18 0.18 1 RE
+0 -1 1 0 44 76 8 -32 true Bl true 0.65 0.65 0.65 1 RE
+0 -1 1 0 40 68 10 -19 true Bl true 0.5 0.62 1 1 RE
+0 -1 1 0 38 58 1 -15 true Bl true 0.18 0.18 0.18 1 RE
+0 -1 1 0 40 63 1 -19 true Bl true 0.18 0.18 0.18 1 RE
+MX 36 59 40 -22 true Bl true 0.18 0.18 0.18 1 RE
+MX 27 6 59 -6 true Bl true 0 0.75 0.5 1 RE
+MX 34 51 2 -5 true Bl true Bl 1 RE
+MX 76 51 2 -5 true Bl true Bl 1 RE
+MX 27 4 59 -2 true Bl true 0.45 0.45 0.45 1 RE
+MX 42 68 4 -9 true Bl true 0.45 0.45 0.45 1 0 LI
+MX 39 57 34 -18 true Bl true 0.81 0.81 0.81 1 RE
+MX 70 68 -4 -9 true Bl true 0.87 0.87 0.87 1 0 LI
+MX 39 84 -5 -5 true 0.12 0.12 0.12 true Wh 2 0 AR
+MX 59 20 5 -14 true 0.12 0.12 0.12 true Wh 2 0 AR
+MX 48 25 5 -19 true 0.12 0.12 0.12 true Wh 2 0 AR
+-0.965912 0.25882 -0.25882 -0.965912 60 20 7 -7 true 0.12 0.12 0.12 true Wh 2 0 AR
+0.17363 0.984787 -0.984787 0.17363 45 30 -4 -4 true 0.12 0.12 0.12 true Wh 2 0 AR
+]ME
+]209 417 ME ED def
+DO] def
+DO /Card(#75)()BO
+[1 0 0 1 0 0] 0 0 12 #g null DG
+/Objects [/Field(#33)()BO
+[1 0 0 1 60 485] 260 35 408 #g null DG
+/LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Arranging a visit) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#42)()BO
+[1 0 0 1 60 295] 450 190 408 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [(The Turing Institute is always happy to welcome visitors and to )
+(provide product demonstrations. To arrange a visit please call: )
+(+44 41 552 6400.\n\nThe Institute is located in central Glasgow, a)
+(djacent to Queen Street railway station.\n\nThe Institute can be e)
+(asily reached from Glasgow airport. There are hourly flights fro)
+(m London and the flight time is around 65 minutes. The drive int)
+(o Glasgow takes 20 minutes.)]MS () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 57 109 145 146 203 233 234 292 349 403 65536] def
+/EditLines 11 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(#48)()BO
+[1 0 0 1 60 125] 215 110 408 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false (The Turing Institute Ltd\n36 North Hanover Street\nGlasgow G1 2AD\nScotland) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/lnmap [0 25 49 64 65536] def
+/EditLines 6 def
+/Scroll? false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/EditAutoIndent? true def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#47)()BO
+[1 0 0 1 290 45] 238 232.1 408 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+/Round 10 def
+/ButtonWidth 14 def
+/ButtonType /Drawing def
+/DrawingData BD
+MX 0 0 234 228.1 false Bl false Wh 1 DR [
+MX 0 196 234 -196 true 0.69 0.69 0.69 true 0.94 0.94 0.94 1 RE
+0.63 0 0 0.63 99.48 83.6 96 -48 true 0 0.75 0.5 true 0.5 0.87 0.75 1 RE
+0.63 0 0 0.63 180.12 141.56 64 -64 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 165 101.24 -56 48 true 1 0.75 0 true 1 0.87 0.5 1 RE
+0.63 0 0 0.63 59.16 176.84 88 -120 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 52.04 101.24 -40 48 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 23.88 83.6 88 -48 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 99.48 35.72 48.4452 -42.4134 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 139.8 35.72 32 -44 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+0.63 0 0 0.63 129.72 146.6 52 52 true 0.75 0.25 0 true 1 0.5 0.55 1 [0 0 0 52 32 52 32 28 52 28 52 0 0 0] PO
+0.63 0 0 0.63 180.12 161.72 36.3175 44 true 0.75 0.25 0 true 1 0.5 0.55 1 [0 0 0 36 36 44 36 4 36.3175 0.444491] PO
+0.63 0 0 0.63 23.88 10.52 88 40 true 0.75 0.25 0 true 1 0.5 0.55 1 [0 0 0 40 32 40 32 28 40 28 40 40 48 40 48 28 56 28 56 40 88 40 88 4 28 4 28 0 0 0] PO
+0.63 0 0 0.63 175.08 10.52 56 40 true 0.75 0.25 0 true 1 0.5 0.55 1 [0 8 0 40 56 40 56 0 48 0 48 8 0 8] PO
+MX 93.61 206.5 121.42 21.6 true Bl false Wh 1 /LucidaSans-Bold /Center
+[(Turing Institute)
+] TE
+6.12303e-17 1 -1 6.12303e-17 130.429 101.741 83.0589 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(North Hanover St)
+] TE
+6.12303e-17 1 -1 6.12303e-17 179.22 102.09 65.2591 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(N. Fredrick St)
+] TE
+MX 114.6 52.05 34.8296 30.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(George)
+(Square)
+] TE
+MX 177.6 84.29 47.1193 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(George St)
+] TE
+MX 67.13 112.75 36.0692 58.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(Queen)
+(Street)
+(Railway)
+(Station)
+] TE
+MX 26.4 84.29 61.9891 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(W. George St)
+] TE
+MX 169.6 36.41 58.0492 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(Cochrane St)
+] TE
+MX 23.36 36.41 76.3387 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(St Vincent Place)
+] TE
+1.06 0 0 0.95 27 33 13.2076 -20.0001 false Bl true 0 0 1 1 RE
+1.06 0 0 0.95 30.31 9 6.672 33.5999 true Wh false Wh 4 /Times-Italic /Right
+[(i)
+] TE
+MX 4 99 19 22 false Bl false Wh 4 DR [
+MX 0 22 19 -19 true Bl true 1 0.75 0.5 1 OV
+MX 4 0 10.1078 21.5999 true Bl false Wh 4 /Helvetica-Bold /Right
+[(U)
+] TE
+]ME
+0.63 0 0 0.63 50 136 -38.0952 62.6666 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+MX 134 122 8 -8 true 1 0 0 false Wh 1 0 LI
+MX 134 114 8 8 true 1 0 0 false Wh 1 0 LI
+0.63 0 0 0.63 171.88 83.6 88 -48 true 0.75 0.25 0 true 1 0.5 0.55 1 RE
+MX 175.49 52.794 49.0392 30.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(City)
+(Chambers)
+] TE
+6.12303e-17 1 -1 6.12303e-17 20.4294 9.74054 58.9992 16.8 true 0.35 0.35 0.35 false Wh 1 /LucidaSans /Center
+[(Buchanan St)
+] TE
+MX 140 124 14 82 true Bl false Wh 1 1 LI
+MX 78 106 16 12 false Bl false Wh 1 DR [
+MX 0 8 16 0 true Wh true 0.94 0.94 0.94 1 0 LI
+MX 0 4 16 0 true Wh true 0.94 0.94 0.94 1 0 LI
+MX 6 12 4 -4 true Wh true 0.94 0.94 0.94 1 0 LI
+MX 10 8 -4 -4 true Wh true 0.94 0.94 0.94 1 0 LI
+MX 6 4 4 -4 true Wh true 0.94 0.94 0.94 1 0 LI
+]ME
+]90 426 ME ED def
+DO] def
+DO] def
+/Creator (marcel) def
+/Cdate (Mon 11 May 1992 17:36) def
+/TrashDelay 10 def
+/StackShape BD
+MX 0 0 544 592 false Bl false Wh 1 DR [
+MX 0 0 544 592 false Bl true 1 0.87 0.75 1 RE
+MX 168 556 364 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI
+MX 264 0 280 172 false Bl true 1 0.75 0.75 1 [0 0 280 0 280 172] PO
+MX 356 0 188 112 false Bl true 1 0.5 0.5 1 [0 0 188 0 188 112] PO
+MX 0 0 544 592 true Bl false Wh 1 RE
+MX 11 539 160 42 false Bl false Wh 1 (dug) (HyperLook capture) (Thu 4 Jun 1992) [0 0 160 42] EPSS null[[(10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 40 rlineto 158 0 rlineto 0 -40 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore 0 0 moveto 0 37 lineto 155 37 lineto 155 0 lineto closepath gsave newpath 0 0 moveto 0 37 rlineto 155 0 rlineto 0 -37 rlineto closepath clip newpath %newpath 1 setgray 0 0 155 37 rectpath fill
+
+systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+
+
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+)] ]null[] EPS2
+]112 400 ME ED def
+/StackPath {0 0 moveto 0 593 lineto 545 593 lineto 545 0 lineto closepath} def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Resizable? false def
+/ScreenX 113 def
+/ScreenY 89 def
+/MinWidth 400 def
+/MinHeight 300 def
+DO HLEND

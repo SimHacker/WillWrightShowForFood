@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SimCityNotice.script: the notice window's script
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityNotice.script;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityNotice.script;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 (SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def

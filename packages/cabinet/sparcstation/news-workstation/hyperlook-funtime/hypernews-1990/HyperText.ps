@@ -1,0 +1,5207 @@
+%----------------------------------------------------
+%      HyperText Object Source
+%      (c), Her Majesty the Queen in Right of Canada
+%               as represented by the
+%           National Research Council Canada, 1992
+%      All Right Reserved.
+%----------------------------------------------------
+
+
+
+
+
+
+%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%\
+%\%\%\
+%\%\%\	HyperText Ojbect:  a word processor with hypertexting capabilities
+%\%\%\
+%\%\%\	Author:	Tim Taylor, Phalanx Research Systems
+%\%\%\			(on contract under National Research Council of Canada)
+%\%\%\	Date:	January 6 - April 30, 1992
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	Instance Variables
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+/LOAD_AS_HYPERTEXT_CLASS true def % a loading variable:  true if this file should define a HyperNeWs class
+
+LOAD_AS_HYPERTEXT_CLASS {
+	/HyperText /Canvas
+	dictbegin % class variables
+	/Color [0 0 0 0] def
+	/FillColor [.9 .9 .9 1] def
+	/Matrix [1 0 0 1 50 30] def
+	/Visible? true def
+	/FontName /Times-Roman def
+	/FontSize 18 def
+	/Width 300 def
+	/Height 200 def
+	/Retained true def
+} if
+
+/empty_script [()] def
+
+/text_margin 4 def % number of pixels free space to the right, left, top, and bottom of columns
+/scroll_width 20 def % width of the scroll bar (in pixels)
+	% this is also used to determine the size of the elevator, up_arrow, etc.
+/number_of_columns 1 def
+/single_page_mode true def
+
+% globals for the word processor contents...
+%(sample.text) IncludeScript
+
+% globals desribing the portion of the document currently visible
+/top_paragraph_number 0 def 					% the number of the paragraph which occupies the top of the object
+/top_line_of_top_paragraph 0 def 				% the number of the line of the top paragraph which is at the top of the object
+/last_top_paragraph_number 0 def 				% the previous top_paragraph_number used to determine start_y and end_y displacement
+/last_top_line_of_top_paragraph 0 def 			% the previous top_line_of_top_paragraph used to determine start_y and end_y displacement
+/top_para_of_page 0 def 						% the paragraph number of the paragraph which is at the top of the current page
+/top_line_of_page 0 def 						% the line number of top_para_of_page 
+%/current_page [] def 						% contains an array of lines for the current page
+
+/bottom_line 0 def				% the bottom_line and bottom_paragraph globals are used to prevent the selection of the bottom
+/bottom_paragraph 0 def			% line (which is only partially visible) from being selected.
+
+
+% globals for the insertion range...
+/start_paragraph top_paragraph_number def	% the start globals contain information on the start of the selection range
+/start_line top_line_of_top_paragraph def	% start_paragraph start_line start_char_position give position in page_representation
+/start_char_position 0 def				% start_x and start_y give position in the object coordinates of the 
+/start_x 0 def							% lower left hand corner of the selection start
+/start_y 0 def
+/start_offset_into_paragraph 0 def % used only temporarily when the object is resized
+
+/end_paragraph start_paragraph def
+/end_line start_line def
+/end_char_position start_char_position def
+/end_x start_x def
+/end_y start_y def
+/end_offset_into_paragraph 0 def % used only temporarily when the object is resized
+
+/last_paragraph start_paragraph def
+/last_line start_line def
+/last_char_position start_char_position def
+/last_x start_x def
+/last_y start_y def
+
+/object_mode /hyper_text store
+
+/case_sensitive_search false store % consider character case when searching if true
+
+/available_font_sizes [(6) (8) (10) (12) (14) (16) (18) (24) (32) (48) (64)] def
+
+/available_colours 16 dict begin
+	/Red [1 0.44 0.02 1 ] def
+	/Yellow [ 0.96 1 0 1 ]  def
+	/Green [ 0.3 0.7 0.6 1] def
+	/Blue [ 0.0 0.0 1.0 1.0 ] def
+	/Purple [ 0.66 0 1 1.0 ] def
+	/Brown [ 1.0 .68 .45 1.0 ] def
+	/Violet [ 0.99 0 1 1 ] def
+	/UltraViolet [ 0.58 0 0.58 1 ] def
+	/Salmon [ 0.95 0.72 0.7 1 ] def
+	/White [ 1 1 1 1 ] def
+	/Gray.9 [ 0.9 0.9 0.9 0.9 ] def
+	/Gray.7 [ 0.7 0.7 0.7 0.7 ] def
+ 	/Gray.6 [ 0.6 0.6 0.6 0.6 ] def
+	/Gray.5 [ 0.5 0.5 0.5 0.5 ] def
+	/Gray.3 [ 0.3 0.3 0.3 0.3 ] def
+	/Black [ 0 0 0 0 ] def
+currentdict end def
+
+/available_colour_names [
+	available_colours {
+		pop
+	} forall
+] def
+
+%%%%%%%%%%%%%%%%%%%%%%
+% Printing globals
+/printing_in_progress false def
+/printing_top_paragraph 0 def
+/printing_top_line 0 def
+/print_drawings [] def % a list of drawings encountered while printing
+
+%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/%/
+%/%/%/%/
+%/%/%/%/		HyperText Script "Globals"
+%/%/%/%/
+%/%/%/%/		The following are "globals" which can be safely used in a phrase's script
+%			See also:  HyperText Script Global routines
+
+/OffsetX 0 def		% these "globals" may be used by a phrase script to give the offset of the click in the phrase
+/OffsetY 0 def		% this is particularly useful for drawing phrases, where different parts of the drawing should have different actions
+
+/default_font_colour /Black def
+
+% default properties of phrases/paragraphs
+/current_justification /left def
+/current_left_indent 0 def
+/current_right_indent 0 def
+/current_font_name FontName def
+/current_font_size FontSize def
+/current_underline false def
+/current_phrase_colour default_font_colour def
+/current_phrase_background_colour /transparent def
+/current_mouse_sensitive_text false def
+/current_mouse_sensitive_text_modification [] def
+/current_phrase_script empty_script def
+
+/page_representation [] def	% the page representation is an array of paragraphs in line_representation
+
+/natal_escape_character (&) 0 get def
+/spacing ( ) def
+/line_spacing 1 def
+
+/indentation_ruler false def % true when the indentation adjustment ruler is showing
+/indentation_left_bar [0 0 0 0] def % the rect holding the left margin of a paragraph
+/indentation_right_bar [0 0 0 0] def % the rect holding the right margin of a paragraph
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Appearance of the scroll bar
+
+/scroll 1.0 def % a real number between 0 and 1 representing the scroll
+/last_scroll scroll def % used when dragging the elevator to avoid unnecessary redrawing
+	% this number really represents an approximation of the percentage of lines which are
+	% below the top of the object
+
+/elevator_drawing BeginDrawing
+MX 0 0 48.0 48.0 false BL false WH 3 DR [
+MX 0.0 0.0 48.0 48.0 true 0.0 0.0 0.0 0.91 false WH 3 DR [
+MX 0.0 48.0 48.0 -48.0 true 0.0 0.0 0.0 0.91 true 0 0 1 0.75 1 OV
+-.984802 -.173645 .173645 -.984802 24.0 40.0 18.5354 12.9787 true WH true WH 3
+0 AR
+-.984802 -.173645 .173645 -.984802 23.0 34.0 9.2677 6.4893 true WH true WH 3 0
+AR
+] ME
+] ME
+EndDrawing
+def
+
+/up_arrow_drawing BeginDrawing
+MX 0 0 156.0 136.0 false BL false WH 3 DR [
+MX 0.0 0.0 156.0 136.0 true WH false WH 3 DR [
+-3.25000 0.00000 0.00000 -8.50000 156.000 136.000 48.0 16.0 true 0.87 0.87 0.87
+1 true 0 0 1 0.75 1 DR [
+MX 0.0 0.0 48.0 16.0 true BL false WH 1 [ [ 0.0 16.0 ] [ 48.0 16.0 ] [ 24.0 0.0
+] ] PO
+] ME
+MX 78.0000 136.000 0.0 -82.0 true WH true WH 3 0 LI
+MX 78.0000 54.0000 -78.0 -52.0 true 0.87 0.87 0.87 1 true WH 3 0 LI
+MX 78.0000 54.0000 76.0 -52.0 true 0.62 0.62 0.62 1 true WH 3 0 LI
+] ME
+] ME
+EndDrawing
+def
+
+/down_arrow_drawing BeginDrawing
+MX 0 0 156.0 136.0 false BL false WH 3 DR [
+MX 0.0 0.0 156.0 136.0 true 0.75 0.75 0.75 1 false WH 3 DR [
+3.25000 0.00000 0.00000 8.50000 0.00000 0.00000 48.0 16.0 true 0.87 0.87 0.87 1
+true 0 0 1 0.75 1 DR [
+MX 0.0 0.0 48.0 16.0 true BL false WH 1 [ [ 0.0 16.0 ] [ 48.0 16.0 ] [ 24.0 0.0
+] ] PO
+] ME
+-1.00000 0.00000 0.00000 -1.00000 78.0000 0.00000 0.0 -82.0 true 0.75 0.75 0.75
+1 true WH 3 0 LI
+-1.00000 0.00000 0.00000 -1.00000 78.0000 82.0000 -78.0 -52.0 true 0.56 0.56
+0.56 1 true WH 3 0 LI
+-1.00000 0.00000 0.00000 -1.00000 78.0000 82.0000 76.0 -52.0 true WH true WH 3
+0 LI
+] ME
+] ME
+EndDrawing
+def
+
+/shaft_drawing BeginDrawing
+MX 0 0 21.0 280.0 false BL false WH 8 DR [
+MX 0.0 0.0 21.0 280.0 false BL false WH 8 DR [
+MX 0.0 280.0 21.0 -279.0 false BL false WH 1 RE
+MX 11.0000 280.000 0.0 -280.0 true 0 0 1 0.75 false WH 8 0 LI
+MX 9.00000 280.000 0.0 -280.0 true WH false WH 1 0 LI
+MX 15.0 280.0 0.0 -279.0 true 0.0 0.0 0.0 0.91 false WH 1 0 LI
+] ME
+] ME
+EndDrawing
+def
+
+%/cursors [cursordict {pop %dup say
+%} forall ] def
+%
+%/cursor_number 0 def
+%
+%/my_cursor { cursors cursor_number get MyCanvas SetCursor } def
+
+%/phrase_template 20 dict begin % OBSOLETE!!!
+%	% phrases keep information on contiguous characters in a paragraph
+%	% a phrase may be owned by one paragraph only
+%	% all characters of a phrase share the same font, etc
+%	/phrase_type /text def
+%	/phrase_value () def
+%	/phrase_length phrase_value length def
+%	/phrase_script empty_script def
+%	/phrase_font_size FontSize def
+%	/phrase_font_name /Courier def
+%	%/phrase_font phrase_font_name findfont phrase_font_size scalefont def
+%	/phrase_width gsave phrase_font_name findfont phrase_font_size scalefont setfont phrase_value stringwidth pop grestore def
+%	/phrase_height phrase_font_name findfont phrase_font_size scalefont fontheight def
+%	/phrase_descent phrase_font_name findfont phrase_font_size scalefont fontdescent def
+%	/phrase_colour [.5 .5 .5 1 ] def
+%	/phrase_background_colour [ .8 .8 .8 1.0 ] def
+%	/phrase_underline false def
+%currentdict end def
+
+/contents [] def % a place-holder for the contents global variable (initialized when object is created)
+
+LOAD_AS_HYPERTEXT_CLASS {
+	dictend
+	dictbegin % class methods
+} if
+
+%			HyperText Script Global routines:  routines which simulate globals for HyperText button scripts
+
+/SelectionText {get_selection_range_as_text Text2Str} def
+/PhraseValue { % --
+	% return the phrase value in a phrase action
+	phrase_type {
+		/drawing {
+			phrase_value 50 string cvs
+			%/ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 
+			%get_dict_key_matching_value {
+			%	50 string cvs
+			%}{
+			%	(UnNamed)
+			%} ifelse
+		}
+		/text {
+			phrase_value
+		}
+	} case
+} def
+
+%/SetPhraseValue { % value --  						INCOMPLETE
+%	% let the user set the value of the phrase
+%	say
+%	phrase_type {
+%		/drawing {
+%		}
+%		/text {
+%		}
+%	} case
+%} def
+
+/new_paragraph { % -- paragraph_dict
+	% return a new paragraph with the current default properties
+	20 dict begin
+		/para_justification current_justification def
+		/para_left_indent current_left_indent def
+		/para_right_indent current_right_indent def
+		/para_phrases [  ] def
+		/para_length 0 para_phrases {/phrase_length get add} forall def 
+	currentdict end
+} def
+
+/new_phrase { % -- phrase_dict
+	% return a new phrase_dict with the current default properties
+	20 dict begin
+		% phrases keep information on contiguous characters in a paragraph
+		% a phrase may be owned by one paragraph only
+		% all characters of a phrase share the same font, etc
+		/phrase_type /text def % one of /text or /drawing
+		/phrase_value  () def % a string for /text or a Drawing for /drawing types
+		/phrase_drawing null def % a HyperNeWS Drawing only if the phrase_type is /drawing
+		/phrase_length phrase_value length def % length of string for /text, 1 for /drawing
+		/phrase_script current_phrase_script def % action when the phrase is clicked
+		/phrase_font_size current_font_size def
+		/phrase_font_name current_font_name def
+		%/phrase_font phrase_font_name findfont phrase_font_size scalefont def
+		/phrase_width gsave phrase_font_name findfont phrase_font_size scalefont setfont phrase_value stringwidth pop grestore def
+		/phrase_height phrase_font_name findfont phrase_font_size scalefont fontheight def
+		/phrase_descent phrase_font_name findfont phrase_font_size scalefont fontdescent  def
+		/phrase_colour current_phrase_colour def
+		/phrase_background_colour current_phrase_background_colour def
+		/phrase_underline current_underline def
+	currentdict end
+} def
+
+%%%%%%%%%%%%%%%%%%DEBUG%%%%%%%%%%%%%%%%%%%%%%%%
+/say { % any --
+	% debug routine which writes to edittext object /MessageText of /Message stack
+	Any2Str [exch] /WriteLn /Message /MessageText FindObject Send
+} def
+
+/careful_div { % x y message --
+	% print out a message if the denominator is 0 prior to div
+	1 index 0 eq {
+		SysBeep SysBeep SysBeep Any2Str (/0 ) exch append DEBUG
+	}{
+		pop
+	} ifelse
+	div
+} def
+
+
+%///%//%///%//%///%//%///%//%///%//%///%//%///%//%///%//%///%//
+%///%//
+%///%//	NATAL markup language interpreter
+%///%//
+
+/convert_contents_to_natal { % -- array_of_strings
+	% convert the contents global to an equivalent NATAL string representation
+	reset_current_settings
+	[(R) prepend_natal_escape contents {
+		begin
+			para_justification current_justification ne {
+				/current_justification para_justification store
+				(J\() prepend_natal_escape para_justification 20 string cvs append 
+				(\)) append
+			} if
+			para_left_indent current_left_indent ne para_right_indent current_right_indent ne or {
+				/current_left_indent para_left_indent store
+				/current_right_indent para_right_indent store
+				(I\() prepend_natal_escape para_left_indent 20 string cvs append 
+				(,) append
+				para_right_indent 20 string cvs append
+				(\)) append
+			} if
+			para_phrases {
+				begin
+					current_font_name phrase_font_name ne {
+						/current_font_name phrase_font_name store
+						(F\() prepend_natal_escape
+						phrase_font_name 50 string cvs append
+						(\)) append
+					} if
+					current_font_size phrase_font_size ne {
+						/current_font_size phrase_font_size store
+						(CS\() prepend_natal_escape
+						phrase_font_size 50 string cvs append
+						(\)) append
+					} if
+					current_underline phrase_underline ne {
+						/current_underline current_underline not store
+						(U) prepend_natal_escape
+					} if
+					current_phrase_colour phrase_colour ne {
+						/current_phrase_colour phrase_colour store
+						(HC\() prepend_natal_escape
+						%phrase_colour available_colours get_dict_key_matching_value not {
+						%	/Black
+						%} if
+						phrase_colour 50 string cvs append
+						(\)) append
+					} if
+					current_phrase_background_colour phrase_background_colour ne {
+						/current_phrase_background_colour phrase_background_colour store
+						(HG\() prepend_natal_escape
+						%phrase_background_colour available_colours get_dict_key_matching_value not {
+						%	/White
+						%} if
+						phrase_background_colour 50 string cvs append
+						(\)) append
+					} if
+					phrase_script empty_script equal not {
+						(MS\() prepend_natal_escape
+						phrase_script {
+							append (,) append
+						} forall
+						%(\() 0 get (") 0 get change_all_characters_to
+						%(\)) 0 get (") 0 get change_all_characters_to
+						(\)) append
+					} if
+					phrase_type {
+						/text {
+							( ) 
+							phrase_value ( &) ( &Q\(!\) & !Q\(&\) ) text_replace % shield natal escape characters
+							append
+						}
+						/drawing {
+							(G\() prepend_natal_escape
+							phrase_value 50 string cvs append (\) ) append
+							%/ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 
+							%get_dict_key_matching_value {
+							%	50 string cvs append (\) ) append
+							%}{
+							%	(UnNamed\) ) append
+							%} ifelse
+						}
+						/Default { (error in convert_contents_to_natal) DEBUG }
+					} case
+					phrase_script empty_script equal not {
+						(M) prepend_natal_escape
+					} if
+				end
+			} forall
+			(L) prepend_natal_escape % separate paragarphs with a &L - the last one will be poped after the forall
+		end
+	} forall pop]
+} def
+
+%/get_colour_name { % colour_array -- colour_name
+%	% get the name of the given colour_array from the available_colours dict
+%	% if the colour no longer exists, return /Black (which should always exist)
+%	available_colours get_dict_key_matching_value not {
+%		/Black
+%	} if
+%} def
+
+/get_dict_key_matching_value { % value dict -- key true / false
+	% return the key which associated to value, with true, or just return false
+	{{
+		% value key value --
+		2 index equal {
+			exch pop stop
+		}{
+			pop
+		} ifelse
+	} forall pop } stopped
+} def
+
+/prepend_natal_escape { % string_command -- string_command_with_escape_character
+	( ) dup 0 natal_escape_character put exch append
+} def
+
+/SetValue { % natal_string --
+	/contents exch get_contents_representation_of_natal_string store
+	initialize_from_contents
+	draw_page
+} def
+
+/WriteLn { % natal_string --
+	/contents exch get_contents_representation_of_natal_string contents exch append store
+	initialize_from_contents
+	draw_page
+} def
+
+/Write { % natal_string --
+	dup say
+	get_contents_representation_of_natal_string dup 0 get
+	contents dup length 1 sub get begin
+		para_phrases exch begin para_phrases end append
+		/para_phrases exch def
+	currentdict defragment_paragraph end
+	contents dup length 1 sub 3 2 roll put
+	0 arraydelete contents exch append
+	/contents exch store
+	initialize_from_contents
+	draw_page
+} def
+
+%/replace_white_space_with_space { % string -- string
+%	% replace all white space in the string with a space character
+%	0 1 2 index length 1 sub {
+%		2 copy get (\r\n\t) Member {
+%			1 index exch 32 put
+%		}{
+%			pop
+%		} ifelse
+%	} for
+%} def
+
+/get_contents_representation_of_natal_string { % natal_string -- [para_dict para_dict ... para_dict]
+	% set the value of the hypertext object to correspond to the natal_string provided
+	replace_white_space_with_space
+	50 dict begin
+		/current_text () def
+		/current_phrases [] def
+		/end_current_phrase {
+			% local subroutine to finish a phrase
+			current_text () ne {
+				/current_phrases current_phrases [current_text new_text_phrase] append def
+				/current_text () def
+			} if
+		} def
+		/end_of_natal_string {
+			pop pop
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties
+			exit
+		} def
+		% NATAL commands
+		/B {	% [] % toggle bold facing on/off
+			pop end_current_phrase
+			/current_font_name bold_face_associations current_font_name get store
+		} def
+		/CS {	% [character_size] % set the character (font) size in points
+			dup length 0 eq {
+				pop
+				end_current_phrase
+				/current_font_size FontSize store
+			}{
+				end_current_phrase
+				/current_font_size exch 0 get cvi store
+			} ifelse
+		} def
+		/E { % [] --
+			pop
+			/current_text () store
+			/current_phrases [] store
+			/contents [new_paragraph begin /para_phrases [ new_phrase ] def currentdict end] store
+			{
+				1 index [ eq {
+					exit
+				}{
+					exch pop
+				} ifelse
+			} loop
+		} def
+		/F {	% [font_name] % set the font designated by font_name
+			dup length 0 eq {
+				pop
+				end_current_phrase
+				/current_font_name FontName store
+			}{
+				0 get dup available_font_names Member {
+					end_current_phrase
+					/current_font_name exch cvn store
+				}{
+					(Unknown font name: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/G {	% [drawing_name] % insert the drawing known to the object as drawing_name
+			dup length 1 ne {	
+				pop
+			}{
+				0 get cvn
+				%exch 0 arraydelete [exch ([) exch {50 string cvs} forall (OffsetX OffsetY PhraseValue ]) (/DrawingCode Self Send)] 
+				%exch
+				/ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 1 index known {
+					end_current_phrase
+					new_phrase begin
+						/phrase_type /drawing def
+						/phrase_value exch dup say def
+						%/phrase_script exch def
+						/phrase_drawing /ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 
+						phrase_value get def
+					currentdict update_phrase_properties end
+					/current_phrases current_phrases [ 4 -1 roll] append def
+				}{
+					(Unknown drawing: ) exch 100 string cvs append DEBUG
+					pop
+				} ifelse
+			} ifelse
+		} def
+		/GM {	% [drawing_name {parameters} ] % insert the drawing known to the object as drawing_name
+			dup length 0 eq {	
+				pop
+			}{
+				dup 0 get cvn
+%csp, change to add () to parameters
+				exch 0 arraydelete [exch ([) exch 
+                                {50 string cvs (\() exch append (\)) append}
+                                forall (OffsetX OffsetY PhraseValue ])
+                                (/DrawingCode Self Send)] 
+%				exch 0 arraydelete [exch ([) exch {50 string cvs} forall (OffsetX OffsetY PhraseValue ]) (/DrawingCode Self Send)] 
+				exch
+				/ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 1 index known {
+					end_current_phrase
+					new_phrase begin
+						/phrase_type /drawing def
+						/phrase_value exch dup say def
+						/phrase_script exch def
+						/phrase_drawing /ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get 
+						phrase_value get def
+					currentdict update_phrase_properties end
+					/current_phrases current_phrases [ 4 -1 roll] append def
+				}{
+					(Unknown drawing: ) exch 100 string cvs append DEBUG
+					pop
+				} ifelse
+			} ifelse
+		} def
+		/HC {	% [colour_name] % set the character (font) colour
+			dup length 0 eq {
+				pop 
+				end_current_phrase
+				/current_phrase_colour /Black store
+			}{
+				0 get dup available_colour_names Member {
+					end_current_phrase
+					%/current_phrase_colour exch cvn available_colours exch get store
+					/current_phrase_colour exch cvn store
+				}{
+					(Unknown colour: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/HG {	% [colour_name] / [] % set the background colour to be the colour known as colour_name
+			dup length 0 eq {
+				pop 
+				end_current_phrase
+				/current_phrase_background_colour /transparent store
+			}{
+				0 get dup available_colour_names Member 1 index /transparent eq or {
+					end_current_phrase
+					/current_phrase_background_colour exch cvn store
+				}{
+					(Unknown colour: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/I {	% []=[0 0] / [left-indent right-indent] / [left-indent] % set the indentation (in pixels of the output device)
+			dup length {
+				0 {
+					/current_left_indent 0 store
+					/current_right_indent 0 store
+				} 
+				1 {
+					/current_left_indent exch 0 get cvi store
+				}
+				2 {
+					aload pop
+					/current_right_indent exch cvi store
+					/current_left_indent exch cvi store
+				}
+				/Default {
+					(too many parameters for &I command) DEBUG
+				}
+			} case
+		} def
+		/J {	% [ one of {left left-right right middle}] % set the text justification to be one of: left left-right right middle
+			dup length 0 eq {
+				pop /current_justification /left store
+			}{
+				0 get cvn dup [/left /right /left-right /middle] Member {
+					/current_justification exch store
+				}{
+					(Unknown justification: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/LS { % [number_of_lines_to_insert_with_the_L_command] % set the number of lines to skip on subsequent &L and &P
+			dup length {
+				0 {
+					pop /line_spacing 1 store
+				}
+				1 {
+					0 get cvi
+					/line_spacing exch store
+				}
+			} case
+		} def
+		/L {	% [number_of_lines] % skip some lines (multiply by current &LS setting)
+			% end the current phrase even if it is empty (as it would be in an empty paragraph)
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			/current_text () def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties 3 1 roll
+			/current_phrases [] def
+			dup length 0 eq {
+				pop 1
+			}{
+				0 get cvi
+			} ifelse
+			line_spacing mul 1 sub
+			1 1 3 2 roll cvi {
+				% create empty paragraphs
+				% stack:  natal_string' i
+				pop new_paragraph 
+				dup /para_phrases [new_phrase] put
+				update_para_properties
+				exch
+			} for
+		} def
+		/M { % [ {B,O,U, colour_name}, [parameters...] ] % mouse sensitive text
+			end_current_phrase
+			dup length 0 gt {
+				dup 0 get {
+					/B { [[] /B cvx] [] B }
+					/O { [[] /O cvx] [] O }
+					/U { [[] /U cvx] [] U }
+					/C { [] }
+					/Default {
+						[ [current_phrase_colour 50 string cvs ] /HC cvx]
+						/current_phrase_colour 2 index 0 get cvn store
+					}
+				} case
+				/current_mouse_sensitive_text_modification exch store
+			} if
+			current_mouse_sensitive_text {
+				pop
+				/current_mouse_sensitive_text false store
+				/current_phrase_script empty_script store
+				current_mouse_sensitive_text_modification cvx exec
+			}{
+				/current_mouse_sensitive_text true store
+				() 1 1 3 index length 1 sub {
+					2 index exch get Any2Str append ( ) append 
+				} for exch pop
+				/current_phrase_script [
+%csp, change to include parameters in the argument list
+%     and also to remove the last extra space in PhraseValue
+                                  ([)
+                                  4 3 roll 
+               (PhraseValue 0 PhraseValue length 1 sub getinterval] /MouseCode Self Send) ] store    %csp change /Self to Self
+%				/current_phrase_script [ 3 2 roll ([PhraseValue] /MouseCode Self Send) ] store    %csp change /Self to Self
+			} ifelse
+		} def
+		/MS { % [ string string .. string ] % mouse sensitive text with script
+			end_current_phrase
+			/current_mouse_sensitive_text_modification [] store
+			/current_mouse_sensitive_text true store
+			/current_phrase_script exch store
+		} def
+		/MAC { % [ name natal_string ] % macro command
+			dup length 1 ge {
+				dup 0 get 1 get_suffix_interval cvn [ 
+					/pop cvx
+					4 3 roll 0 arraydelete {
+						/do_natal cvx
+						/pop cvx
+					} forall
+				] cvx def
+			}{
+				pop
+			} ifelse
+		} def
+		%/MAC { % [ name natal_string ] % macro command
+		%	dup length 2 eq {
+		%		dup 0 get 1 get_suffix_interval cvn currentdict 1 index known say
+		%		[ 
+		%			3 2 roll 1 get % natal_string --
+		%			/say cvx exch
+		%			(;) 0 get ( ) 0 get change_all_characters_to
+		%			/execute_natal cvx
+		%		] cvx def
+		%	}{
+		%		pop (Badly formed &MAC command) DEBUG
+		%	} ifelse
+		%} def
+		/O {	% [] % toggle the current oblique facing on/off
+			pop end_current_phrase
+			/current_font_name italic_face_associations current_font_name get store
+		} def
+		/P {	% [number_of_lines] % start a new paragraph after skipping some lines (multiplied by the current &LS setting)
+			% end the current phrase even if it is empty (as it would be in an empty paragraph)
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			/current_text (   ) def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties 3 1 roll
+			/current_phrases [] def
+			dup length 0 eq {
+				pop 1
+			}{
+				0 get cvi
+			} ifelse
+			line_spacing mul
+			1 1 3 2 roll cvi {
+				% create empty paragraphs
+				% stack:  natal_string' i
+				pop new_paragraph 
+				dup /para_phrases [new_phrase] put
+				update_para_properties
+				exch
+			} for
+		} def
+		/Q { % [{!#$&%}] % recognize the designated character as a natal escape character in subsequent commands
+			dup length 1 eq {
+				0 get dup length 1 eq {
+					0 get dup (!#$&%) Member {
+						/natal_escape_character exch store
+					}{
+						(Escape character not allowed: ) exch append DEBUG
+					} ifelse
+				} if
+			}{
+				pop
+			} ifelse
+		} def
+		/R { % [] % reset the natal setting to default
+			pop end_current_phrase
+			reset_current_settings
+		} def
+		/S {	% [number_of_spaces_to_leave] % skip some spaces
+			dup length {
+				0 {
+					pop
+					/current_text current_text ( ) append store
+				}
+				1 {
+					0 get cvi dup string 0 1 4 -1 roll 1 sub {
+						1 index exch 32 put
+					} for
+					/current_text current_text 3 2 roll append store
+				}
+			} case
+		} def
+		/SS {	% [number_of_spaces_between_words] % set the number of spaces to be left between words
+			dup length {
+				0 {
+					pop /spacing ( ) store
+				}
+				1 {
+					0 get cvi dup string 0 1 4 -1 roll 1 sub {
+						1 index exch 32 put
+					} for
+					/spacing exch store
+				}
+			} case
+		} def
+		/U { % [] % toggle the underlining on/off
+			pop end_current_phrase
+			/current_underline current_underline not store
+		} def
+		/do_natal { % natal_string --
+		%dup say
+			parse_natal {
+				% natal_string' natal_command parameters --
+				currentdict 2 index known {
+					exch cvx exec
+				}{
+					pop (Unknown NATAL command: ) exch 50 string cvs append DEBUG
+				} ifelse
+			}{
+				%  natal_string' word --
+				/current_text current_text 3 2 roll append spacing append def
+			} ifelse
+		} def
+		
+		[ exch {
+			do_natal
+		} loop ]
+	end
+	
+} def
+
+
+%/convert_string_to_literal_in_a_string { % string - literal_in_a_string
+%	% convert the string to its PostScript literal equivalent
+%	% return a string if it doesn't tokenize
+%	dup token {
+%		3 1 roll pop pop
+%	} if
+%	Any2Str 
+%} def
+
+/parse_natal { % natal_string -- natal_string' word false / natal_string' command parameters true
+	% parse the natal_string and return either
+	% 1) the word and false
+	% 2) the command, its parameters, and true
+	get_string_without_leading_spaces ( ) search {
+		% natal_string' ( ) command_with_parameters
+		exch pop
+		dup is_natal_command {
+			1 get_suffix_interval
+			extract_parameters 
+			exch convert_to_upper_case exch
+			true
+		}{
+			false
+		} ifelse
+	}{
+		dup () eq {
+			/end_of_natal_string [] true
+		}{
+			dup is_natal_command {
+				1 get_suffix_interval
+				() exch extract_parameters 
+				exch convert_to_upper_case exch
+				true
+			}{
+				() exch false
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+
+/extract_parameters { % command_with_parameters -- command [p1 p2 ... pn]
+	% extract the comma-separated parameters from the string and return an array
+	% eg.  (&MAC(&IB,&I(50,50),&B)) --> (&MAC) [&IB &I(50,50) &B]
+	/c 0 def
+	(\() search {
+		% parameters (\() command
+		exch pop exch
+		dup dup length 1 sub get (\)) 0 get eq {
+			dup length 1 sub get_prefix_interval
+		}{
+			100 string cvs (garbage in NATAL: ) exch append DEBUG
+			pop ()
+		} ifelse
+		% command parameters_without_enclosing_parenthesis --
+		[ exch {
+			() exch parse_parameter not {
+				pop exit
+			} if
+			/c c 1 add store
+			c 20 gt {exit} if
+		} loop ]
+	}{
+		[]
+	} ifelse
+} def
+
+
+%/extract_parameters_old { % command_with_parameters -- command [p1 p2 ... pn]
+%	% extract the comma-separated parameters from the string and return an array
+%	(\() search {
+%		% parameters are present present
+%		% parameters_string (\() command
+%		exch pop exch
+%		dup dup length 1 sub get (\)) 0 get eq {
+%			dup length 1 sub get_prefix_interval
+%		}{
+%			100 string cvs (garbage in NATAL: ) exch append DEBUG
+%			pop ()
+%		} ifelse
+%			% command parameters_string_without_parenthesis
+%			%1 index (MAC) eq { dup say } if
+%			dup () eq {
+%				pop []
+%			}{
+%				[ exch {
+%					%(,) search {
+%					%	exch pop exch
+%					%}{
+%					%	exit
+%					%} ifelse
+%					() exch parse_parameter {
+%						exch
+%					}{
+%						exit
+%					} ifelse
+%				} loop ]
+%			} ifelse
+%	}{
+%		(\)) search {
+%			% unmatched right parenthesis
+%			(unmatched right parenthesis) DEBUG
+%			( ignored) append DEBUG
+%			pop []
+%		}{
+%			[]
+%		} ifelse
+%	} ifelse
+%} def
+
+%() (&NNN,I(5,5)) parse_parameter {
+%	say say true say
+%}{
+%	say false say
+%} ifelse
+
+/is_natal_command { % name -- boolean
+	% return true iff the given name begins with the natal_escape_character (commonly &)
+	0 get natal_escape_character eq
+} def
+
+/new_text_phrase { % string -- phrase_dict
+	new_phrase begin
+		/phrase_value exch def
+	currentdict update_phrase_properties end 
+} def	
+
+/reset_current_settings { % --
+	% default properties of phrases/paragraphs
+	SetCanvas initgraphics
+	/current_justification /left store
+	/current_left_indent 0 store
+	/current_right_indent 0 store
+	/current_font_name FontName store
+	/current_font_size FontSize store
+	/current_underline false store
+	/current_phrase_colour default_font_colour store
+	/current_phrase_background_colour /transparent store
+	/current_mouse_sensitive_text false store
+	/current_mouse_sensitive_text_modification [] store
+	/current_phrase_script empty_script store
+		
+	/natal_escape_character (&) 0 get store
+	/spacing ( ) store
+	/line_spacing 1 store
+} def
+
+%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///%///
+%///%///
+%///%///		HyperText Object routines
+%///%///
+
+/text_width { % -- text_width
+	% return the width of the area where text may appear (or width of a column)
+	Width scroll_width sub text_margin number_of_columns 1 add mul sub number_of_columns (1) careful_div
+} def
+
+/text_height { % -- text_height
+	% return the height of the area where text may appear
+	Height text_margin 2 mul sub
+} def
+
+/convert_paragraph_to_lines { % paragraph -- [line1 line2 ... lineN]
+	% convert the paragraph to its lines representation
+	% this is the only routine which should be used to convert a paragraph as there are subleties to the conversion
+	20 dict begin gsave % local variables
+		/phrase_number 0 def		% the number of the phrase from which characters are taken
+		/phrase_dict null def		% the current phrase from which characters are taken
+		/char_offset 0 def			% the position of the current char in the phrase
+		/line_width_remaining 0 def	% the number of pixels which remain in the line
+		/c 0 def
+		[ exch begin
+			{
+				/c c 1 add store c 10 gt {(Infinite Loop) DEBUG exit} if
+				/line_width_remaining text_width para_left_indent sub para_right_indent sub store
+				20 dict begin % the line dict
+					/line_height 0 def
+					/line_descent 0 def
+					/line_width 0 def
+					/line_length 0 def
+					/line_left_indent para_left_indent def
+					/line_right_indent para_right_indent def
+					/line_justification para_justification def
+					/line_last_in_paragraph false def
+					/line_number_of_spaces 0 def
+					/line_phrases [ {
+						/phrase_dict para_phrases phrase_number get store
+						phrase_dict /phrase_type get {
+							/text {
+							phrase_dict /phrase_length get 0 eq {
+								%SysBeep (phrase of length 0 found) say
+								0 () phrase_dict new_line_phrase
+								/line_width line_width 2 index /phrase_width get add def
+								/line_height line_height 2 index /phrase_height get max def
+								/line_descent line_descent 2 index /phrase_descent get max def
+								/line_width_remaining line_width_remaining 2 index /phrase_width get sub store
+								/phrase_number phrase_number 1 add store
+								/char_offset 0 store
+								phrase_number para_phrases length eq {exit} if
+							}{
+								phrase_dict /phrase_font_name get findfont phrase_dict /phrase_font_size get scalefont setfont
+								char_offset phrase_dict /phrase_value get split_string exch pop
+								line_width_remaining
+								get_space_terminated_string_of_width_less_than
+									% prefix_width prefix suffix --
+									%3 copy say say say (-) say
+								2 index line_width_remaining gt {
+									% in this case the prefix_width is greater than the line_width_remaining
+									% should not happen since the prefix should be less than the width remaining by design
+									SysBeep (error in convert_paragraph_to_lines) DEBUG
+								} if
+								1 index () eq {
+									% the prefix is empty
+									% new phrase cannot fit on same line with last phrase - start line anew
+									% first check to see if the phrase can be broken to fit on the line at all
+									dup 0 get character_width
+									text_width para_left_indent sub para_right_indent sub gt {
+										pop pop pop
+										(Font width too wide) ShowError
+										/phrase_number phrase_number 1 add store
+										exit
+									} if
+									pop pop pop
+									exit % exit without creating a new phrase
+									% there should also be some checking here to avoid an infinite loop
+									% which will occur if the first letter of an object is wider than the width
+								} if
+								() eq {
+									% entire phrase fits into line with room to spare
+									dup 32 number_of_occurences_in_string 
+										/line_number_of_spaces exch line_number_of_spaces add def
+									dup length /line_length exch line_length add def
+									phrase_dict new_line_phrase
+									/line_width line_width 2 index /phrase_width get add def
+									/line_height line_height 2 index /phrase_height get max def
+									/line_descent line_descent 2 index /phrase_descent get max def
+									/line_width_remaining line_width_remaining 2 index /phrase_width get sub store
+									/phrase_number phrase_number 1 add store
+									/char_offset 0 store
+									phrase_number para_phrases length eq {exit} if
+								}{
+									% prefix fits on this line, suffix on next line
+									dup dup length 1 sub get 32 ne {
+										% string was not split at a space:  create a new line if line is already
+										% partially occupied, use the split if the phrase is alone on the line
+										% this allows for very large words to be displayed
+										line_length 0 gt {
+											% start line anew
+											pop pop exit
+										}{
+											%/c_exit 
+										} ifelse
+									} if
+									% otherwise: part of phrase fits into line, rest of phrase goes to next line
+									dup 32 number_of_occurences_in_string 
+										/line_number_of_spaces exch line_number_of_spaces add def
+									dup length /line_length exch line_length add def
+									dup length char_offset add /char_offset exch store
+									phrase_dict new_line_phrase
+									/line_width line_width 2 index /phrase_width get add def
+									/line_height line_height 2 index /phrase_height get max def
+									/line_descent line_descent 2 index /phrase_descent get max def
+									/line_width_remaining line_width_remaining 2 index /phrase_width get sub store
+									exit
+								} ifelse
+							} ifelse
+						}
+						/drawing {
+							phrase_dict /phrase_width get line_width_remaining le {
+								phrase_dict 20 dict copy begin
+									/phrase_parent phrase_dict def
+									/phrase_number_of_spaces 0 def
+									/line_width line_width phrase_width add store
+									/line_height line_height phrase_height max store
+									/line_width_remaining line_width_remaining phrase_width sub store
+									/line_length line_length phrase_length add store
+									/phrase_number phrase_number 1 add store
+								currentdict end
+								phrase_number para_phrases length eq {exit} if
+							}{
+								line_width 0 gt {
+									exit
+								}{
+									(Drawing too wide to be shown) ShowError
+									/phrase_number phrase_number 1 add store
+									exit
+								} ifelse
+							} ifelse
+						}
+						/Default {
+							SysBeep (unknown phrase type encountered 1) DEBUG
+						}
+						} case
+					} loop ] def
+					% if there are spaces at the end of the line, delete them (for text-justification esthetics)
+					%line_phrases line_phrases length 1 sub get begin
+					%	phrase_value dup length 1 sub get 32 eq {
+					%		/phrase_value phrase_value remove_spaces_from_end_of_string def
+					%		phrase_font setfont
+					%		/phrase_width phrase_width 32 character_width sub def
+					%		/line_width line_width 32 character_width sub store
+					%		/line_number_of_spaces line_number_of_spaces 1 sub store
+					%	} if
+					%end
+					% important to store integer values - +-1 errors accumulate otherwise
+					/line_height line_height round def
+					/line_width line_width round def
+					phrase_number para_phrases length eq { /line_last_in_paragraph true def } if
+					define_line_width_to_add_to_each_space
+				currentdict end
+				phrase_number para_phrases length eq {
+					exit
+				} if
+			} loop
+		end ]
+	grestore end
+} def
+
+/convert_to_pages { % contents_representation -- page_representation
+	% convert the contents_representation into the page_representation
+	[ exch {
+		convert_paragraph_to_lines
+	} forall ]
+} def
+
+%/get_lines_height { % array_of_lines -- height
+%	% return the sum of the heights of the lines
+%	0 exch {
+%		begin
+%			line_height add
+%		end
+%	} forall
+%} def
+%
+%/get_page_starting_with_paragraph { % paragraph_number -- [[line line ... line] [line line ... line] ... [line line ... line]]
+%	% return a page (an array of arrays of line_dicts) which has paragraph_number as its top paragraph
+%	[ exch 0 exch 1 contents length 1 sub {
+%		contents exch get convert_paragraph_to_lines % cumulative_height array_of_lines
+%		exch 1 index get_lines_height add dup text_height gt {
+%			exit
+%		} if
+%	} for pop ]
+%} def
+%
+%% OBSOLETE
+%/page_height { % -- height_in_pixels
+%	% return the height of the current_page in pixels
+%	0 current_page {
+%		{
+%			begin
+%				line_height add
+%			end
+%		} forall
+%	} forall
+%} def
+%
+%/height_from_top_line_to_end_of_page { % -- height_in_pixels
+%	% return the height of the text from the top_line_of_top_paragraph
+%	0 0 1 top_line_of_top_paragraph 1 sub {
+%		current_page 0 get exch get
+%		begin
+%			line_height add
+%		end
+%	} for
+%	page_height exch sub
+%} def
+
+/new_line_phrase { % width string/drawing phrase_dict -- new_phrase_dict
+	% create a copy of the new_phrase_dict with width and string
+	dup 20 dict copy begin
+		/phrase_parent exch def % the parent of the line_phrase
+		/phrase_value exch def
+		/phrase_width exch def
+		/phrase_length phrase_value length def
+		/phrase_number_of_spaces phrase_value 32 number_of_occurences_in_string def
+		/phrase_height phrase_font_name findfont phrase_font_size scalefont fontheight def
+	currentdict end
+} def
+
+/draw_single_page_from_point { % starting_paragraph starting_line_in_paragraph x y --
+	% draw the remainder of the page starting with the line at the point x,y (upper left hand corner)
+	% stop when the currentpoint extends below the text_margin, or when the end of document has been reached
+	gsave newpath moveto
+	{
+		2 copy currentpoint draw_line dup text_margin lt { 
+			pop pop pop pop exit
+		}{
+			moveto
+		} ifelse
+		increment_paragraph_and_line not {
+			pop pop exit
+		} if
+	} loop
+	grestore
+} def
+
+/draw_single_page_from_point_omitting_partial_lines { % starting_paragraph starting_line_in_paragraph x y -- paragraph line true / false
+	% draw the remainder of the page starting with the line at the point x,y (upper left hand corner)
+	% stop when the currentpoint extends below the text_margin, or when the end of document has been reached
+	gsave newpath moveto
+	{
+		page_representation 2 index get 1 index get /line_height get currentpoint exch pop exch sub text_margin lt {
+			2 copy
+			/bottom_line exch store
+			/bottom_paragraph exch store
+			%bottom_paragraph say bottom_line say
+			true exit
+		}{
+			2 copy currentpoint draw_line dup text_margin lt { 
+				pop pop pop pop exit % should not happen due to check made above
+			}{
+				moveto
+			} ifelse
+			increment_paragraph_and_line not {
+				pop pop false exit
+			} if
+		} ifelse
+	} loop
+	grestore
+} def
+
+/draw_range_of_lines { % start_paragraph start_line end_paragraph end_line --
+	% draw the lines from start to end excluding end
+	% calculate the starting y location from top of page
+	4 2 roll
+	gsave newpath
+	top_paragraph_number top_line_of_top_paragraph 3 index 3 index vertical_distance_between_lines
+	Height exch sub text_margin sub 0 exch moveto
+	{
+		2 copy currentpoint draw_line dup text_margin lt { 
+			pop pop pop pop pop pop exit
+		}{
+			moveto
+		} ifelse
+		increment_paragraph_and_line {
+			4 copy points_equal {
+				pop pop pop pop exit
+			} if
+		}{
+			pop pop pop pop exit
+		} ifelse
+	} loop
+	grestore
+	%selection_range_is_empty {show_caret} if
+} def
+
+/draw_page { % --
+	% refresh the enitre page from the globals
+	%/draw_page DEBUG
+	gsave
+		%MyCanvas DEBUG
+		SetCanvas initgraphics
+		gsave text_rect rectpath FillColor SetColor fill grestore
+		%0 1 Width 1 sub Height 1 sub rectpath 0 setgray stroke %/%
+		%Color SetColor
+		newpath 0 0 Width Height rectpath clip
+		single_page_mode {
+			top_paragraph_number top_line_of_top_paragraph 0 text_height text_margin add 
+			draw_single_page_from_point %{ pop pop } if
+		}{
+			% in page mode, possibly with several columns. (not complete)
+		} ifelse
+	grestore
+	indentation_ruler {
+		% the indentation ruler should be shown over the paragraph containing the selection start
+		draw_indentation_ruler
+	} if
+	% selection_range_is_empty {show_caret} if
+} def
+
+/draw_indentation_ruler { % --
+	% draw an indentation ruler for the paragraph containing the selection start
+	gsave
+		contents start_paragraph get begin
+			text_margin para_left_indent add
+			start_paragraph 1 add 0 y_location_of_line
+			% bottom_left_x bottom_left_y --
+			text_width para_right_indent sub
+			start_paragraph 0 y_location_of_line
+			% bottom_left_x bottom_left_y upper_right_x upper_right_y --
+			3 index 3 index 1 index 5 add 3 index Points2Rect 4 array astore /indentation_left_bar exch store
+			1 index 3 index 3 index 5 add 3 index Points2Rect 4 array astore /indentation_right_bar exch store
+			%1 index 5 sub 3 index 3 index 3 index Points2Rect 4 array astore /indentation_right_bar exch store
+			pop pop pop pop
+			0.5 setgray 6 setrasteropcode
+			indentation_left_bar aload pop rectpath fill
+			indentation_right_bar aload pop rectpath fill
+		end
+	grestore
+} def
+
+/line_below_given_line_at_distance { % para line distance -- para' line' offset flag
+	% return the para' and line' which is of distance below (and including) the given line
+	% offset is the distance beyond para' and line' which was reached
+	% if end of page is reached before the distance is traversed flag=false
+	{
+		page_representation 3 index get 2 index get begin line_height sub end
+		dup 0 le {
+			true exit
+		} if
+		3 1 roll increment_paragraph_and_line not {
+			3 2 roll false exit
+		}{
+			3 2 roll
+		} ifelse
+	} loop
+} def
+
+/vertical_distance_between_lines { % start_para start_line end_para end_line -- distance_in_pixels
+	% return the distance_in_pixels from the postion (start_para, start_line) to (end_para, end_line)
+	% return a negative distance if start is after end
+	% end_para may be beyond end of contents length => distance to end of document is returned
+	3 index 2 index 2 copy gt 3 1 roll eq 4 index 3 index gt and or {
+		% start is after end
+		-1 5 1 roll
+	}{
+		1 5 1 roll 4 2 roll
+	} ifelse
+	0 {
+		4 index 3 index eq 4 index 3 index eq and {
+			% start_para = end_para & start_line = end_line
+			5 1 roll pop pop pop pop exit
+		} if
+		page_representation 3 index get 2 index get begin
+			line_height add
+		end
+		3 1 roll increment_paragraph_and_line not {
+			%pop pop pop pop 3 1 roll pop pop exit
+			pop pop 3 1 roll pop pop exit
+		}{
+			3 2 roll
+		} ifelse
+	} loop
+	mul
+} def
+
+/increment_paragraph_and_line { % paragraph_number line_number_in_paragraph -- new_paragraph_number new_line_number_in_paragraph flag
+	% return the next line denoted by new_paragraph_number, and new_line_number_in_paragraph
+	% return false if paragraph_number, line_number_in_paragraph is the last paragraph, add true otherwise
+	page_representation 2 index get length 1 sub 1 index gt {
+		1 add true
+	}{
+		page_representation length 1 sub 2 index gt {
+			pop 1 add 0 true
+		}{
+			pop pop page_representation length 1 sub page_representation 1 index get length 1 sub false
+		} ifelse
+	} ifelse
+} def
+
+/decrement_paragraph_and_line { % paragraph_number line_number_in_paragraph -- new_paragraph_number new_line_number_in_paragraph flag
+	% return the previous line denoted by new_paragraph_number, and new_line_number_in_paragraph
+	% return false if paragraph_number, line_number_in_paragraph is the first paragraph, add true otherwise
+	1 sub dup 0 lt {
+		exch 1 sub dup 0 lt {
+			0 0 false
+		}{
+			exch pop page_representation 1 index get length 1 sub true
+		} ifelse
+	}{
+		true
+	} ifelse
+} def
+
+/define_line_width_to_add_to_each_space { % --
+	% add the dict key line_width_to_add_to_each_space to the current dict
+	% assume that the currentdict is the line dict
+	line_justification /left-right eq {
+		line_last_in_paragraph not {
+			% calculate the width to add to each space
+			line_number_of_spaces 1 le { % still a little kludgy
+				% no spaces in line (as in the case of long words which have been broken up)
+				/line_width_to_add_to_each_space 0 def
+			}{
+				/line_width_to_add_to_each_space text_width line_width sub 
+				line_left_indent sub line_right_indent sub
+				line_number_of_spaces 
+				%line_phrases dup length 1 sub get begin phrase_value get_number_of_spaces_at_end_of_string end sub 
+				(2) careful_div def
+			} ifelse
+		}{
+			% the last line of the paragraph is not left-right justified
+			/line_width_to_add_to_each_space 0 def
+		} ifelse
+	}{
+		/line_width_to_add_to_each_space 0 def
+	} ifelse
+} def
+
+/draw_line { % paragraph line x y -- x' y'
+	% draw the line specified by the given line_dict
+	% return true if there is more room below, false otherwise
+	% when complete, the currentpoint will be the position of the top left hand corner of the next line
+	page_representation 4 index get 3 index get
+	begin
+		line_height sub 2 copy moveto
+		x_location_of_start_of_line line_descent rmoveto
+		gsave % draw all the backgrounds of the lines first
+			line_phrases {
+%				begin
+%					phrase_background_colour /transparent ne { 
+%						gsave
+%							%phrase_background_colour SetColor
+%							%currentpoint line_descent sub 
+%							%phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add line_height 
+%							%rectpath fill
+%							%phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add 0
+%							available_colours phrase_background_colour get SetColor
+%							0 line_descent neg rmoveto 
+%							phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add line_height 
+%							rect fill %%%
+%							phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add 0
+%						grestore
+%						rmoveto
+%					}{
+%						phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add 0
+%						rmoveto
+%					} ifelse
+%				end
+				begin
+					gsave
+						phrase_background_colour /transparent eq {
+							FillColor SetColor
+						}{ 
+							available_colours phrase_background_colour get SetColor
+						} ifelse
+						0 line_descent neg rmoveto 
+						phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add line_height 
+						rect fill %%%
+						phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add 0
+					grestore
+					rmoveto
+				end
+			} forall
+		grestore
+		2 copy x_location_of_start_of_line line_descent AddPoints
+		line_phrases {
+			begin
+				phrase_type {
+					/text {
+					2 copy moveto
+						available_colours phrase_colour get SetColor
+						phrase_underline {
+							currentpoint 
+							0 -2 rmoveto phrase_width line_width_to_add_to_each_space
+							phrase_number_of_spaces mul add 0 rlineto stroke 
+							moveto
+						} if
+						phrase_font_name findfont phrase_font_size scalefont setfont
+						line_width_to_add_to_each_space 0 32 phrase_value widthshow
+						%phrase_value say
+						exch phrase_width line_width_to_add_to_each_space phrase_number_of_spaces mul add add exch
+					}
+					/drawing {
+						% adjust the position in the following line to avoid the bug of miscalculating the drawing size
+						2 copy line_descent sub 1 add phrase_width 1 sub phrase_height 1 sub phrase_drawing 
+						printing_in_progress {
+							2 dict begin
+								/drawing exch def
+								4 array astore /drawing_rect exch def
+							currentdict end [exch]
+							/print_drawings print_drawings 3 2 roll append store
+						}{
+							draw_drawing_scaled_to_rect
+						} ifelse
+						exch phrase_width add exch
+					}
+					/Default {
+						SysBeep (unknown phrase type encountered 2) DEBUG
+					}
+				} case
+			end
+		} forall pop pop
+		stroke
+		4 2 roll hilight_line_in_paragraph
+	end
+} def
+
+/hilight_line_in_paragraph { % paragraph line --
+	% hilight the line represented by paragraph and line
+	2 copy start_paragraph start_line points_equal {
+		2 copy end_paragraph end_line points_equal {
+			start_char_position end_char_position eq {
+				pop pop show_caret 
+			}{
+				hilight_selection_start_and_end pop pop
+			} ifelse
+		}{
+			hilight_selection_start pop pop
+		} ifelse
+	}{
+		2 copy end_paragraph end_line points_equal {
+			hilight_selection_end pop pop
+		}{
+			2 copy start_paragraph start_line line_further_into_document
+			2 index 2 index end_paragraph end_line 4 2 roll line_further_into_document and {
+				hilight_line
+			}{
+				pop pop
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+
+/line_further_into_document { % paragraph1 line1 paragraph2 line2 -- boolean
+	% return true iff paragraph1 line1 is further into the document than paragraph2 line2
+	3 index 2 index ge {
+		3 index 2 index eq {
+			2 index 1 index gt
+		}{
+			true
+		} ifelse
+	}{
+		false
+	} ifelse
+	5 1 roll pop pop pop pop
+} def
+
+/character_further_into_document { % p l c p' l' c' -- boolean
+	% return true iff paragraph p, line l, character position c is further into the document than p' l' c'
+	5 index 3 index ge {
+		5 index 3 index eq {
+			4 index 2 index ge {
+				4 index 2 index eq {
+					3 index 1 index ge
+				}{
+					true
+				} ifelse
+			}{
+				false
+			} ifelse
+		}{
+			true
+		} ifelse
+	}{
+		false
+	} ifelse
+	7 1 roll pop pop pop pop pop pop 
+} def
+
+/line_is_visible_on_page { % paragraph line -- boolean
+	top_paragraph_number top_line_of_top_paragraph 4 2 roll vertical_distance_between_lines dup 0 gt exch text_height le
+} def
+
+%/get_phrase_at_position { % line_position character_position % -- phrase
+%	% returns the phrase holding the given line and character positions
+%	% and returns the position of in the text of the phrase
+%	20 dict begin % local variables
+%		/character_position exch def
+%		/line_position exch def
+%		contents line_position get /phrases get {
+%			begin
+%				character_position value length sub 0 gt {
+%					/character_position character_position value length sub store
+%				}{
+%					% character is inside this phrase
+%					currentdict end exit
+%				} ifelse
+%			end
+%		} forall
+%	end
+%} def
+%
+%/get_phrase_and_position_at_position { % line_position character_position % -- phrase position
+%	% returns the phrase holding the given line and character positions
+%	% and returns the position of in the text of the phrase
+%	20 dict begin % local variables
+%		/character_position exch def
+%		/line_position exch def
+%		contents line_position get /phrases get {
+%			begin
+%				character_position value length sub 0 gt {
+%					/character_position character_position value length sub store
+%				}{
+%					% character is inside this phrase
+%					currentdict character_position end exit
+%				} ifelse
+%			end
+%		} forall
+%	end
+%} def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% word processor data structures
+% This section contains the data structure which represents the text contained in the object
+%
+% Several data structures were considered for representing the text.  The current approach
+% has several advantages.
+% -text is stored on a line by line basis allowing for quick scrolling
+% -
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	Scroll bar routines
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Parts of the scroll bar:
+% elevator:  allows user to drag to a new scroll
+% shaft:  allows user to page up or down
+% up_button:  allows user to scroll up
+% down_button:  allows user to scroll down
+
+
+/up_arrow_rect { % -- x y w h
+	% return the rect which denotes the position of the up arrow
+	Width scroll_width sub Height scroll_width sub scroll_width scroll_width
+} def
+
+/down_arrow_rect { % -- x y w h
+	% return the rect which denotes the position of the down arrow
+	Width scroll_width sub 0 scroll_width scroll_width 
+} def
+
+/elevator_rect { % -- x y w h
+	% return the rect which denotes the position of the elevator
+	Width scroll_width sub
+	scroll Height scroll_width 3 mul sub mul Height scroll_width 2 mul sub exch sub
+	scroll_width scroll_width 
+} def
+
+/scroll_rect { % -- x y w h
+	% return the rect which denotes the position of the entire scroll bar
+	Width scroll_width sub 0 scroll_width Height
+} def
+
+/shaft_rect { % -- x y w h
+	% return the rect which denotes the position of the elevator shaft
+	Width scroll_width sub scroll_width scroll_width Height scroll_width 2 mul sub
+} def
+
+/draw_scroll_bar { % --
+	% draw all parts of the scroll bar
+	gsave
+	%scroll_rect rectpath clip
+	%FillColor SetColor scroll_rect rectpath fill
+	FillColor SetColor -1 scroll_rect insetrect rectpath fill
+	scroll_rect rectpath clip
+	shaft_rect shaft_drawing draw_drawing_scaled_to_rect
+	down_arrow_rect down_arrow_drawing draw_drawing_scaled_to_rect
+	up_arrow_rect up_arrow_drawing draw_drawing_scaled_to_rect
+	draw_elevator
+	grestore
+} def
+
+/draw_scroll_elevator_and_shaft { % --
+	% draw only the volatile parts of the scroll bar
+	gsave
+	scroll_rect rectpath clip
+	FillColor SetColor scroll_rect rectpath fill
+	shaft_rect shaft_drawing draw_drawing_scaled_to_rect
+	draw_elevator
+	grestore
+} def
+
+/text_rect { % -- x y w h
+	% return the rect which denotes the area which will accept mouse clicks on text
+	0 0 Width scroll_width sub Height
+} def
+
+/draw_elevator { % --
+	% this routine draws the elevator at a position determined by the scroll global
+	elevator_rect elevator_drawing draw_drawing_scaled_to_rect
+} def
+
+/erase_elevator { % --
+	% this routine erases the elevator at a position determined by the scroll global
+	gsave
+		elevator_rect rectpath FillColor SetColor fill
+		elevator_rect rectpath clip
+		shaft_rect shaft_drawing draw_drawing_scaled_to_rect
+	grestore
+} def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	Menu handlers
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+/DrawingMenu [] def
+
+/build_drawing_menu {
+	%/DrawingMenu [
+	%	available_drawings {
+	%		pop dup 50 string cvs MenuActive [4 -1 roll /paste_named_drawing cvx] cvx
+	%	} forall
+	%] /new GNMenu send store
+} def
+
+/paste_named_drawing { % drawing_name --
+	available_drawings 1 index get exch replace_selection_range_with_drawing
+	draw_page
+} def
+
+/EditMenu [] def
+
+/build_edit_menu {
+	/EditMenu [
+		(Cut)			(X) MenuKey	{cut_selected}
+		%(Copy)			MenuActive	{copy_selected}
+		(Copy as Text)		(C) MenuKey	{copy_as_text}
+		(Paste)			(V) MenuKey	{paste_selected}
+	] /new GNMenu send store
+} def
+
+% define the avaiable fonts for the hypertext object
+% the font names stores in the following dicts must be present in the system's FontDict
+% to add a new font, the font must be added to all three dicts
+
+
+/available_fonts 100 dict begin
+	% create a dict for the FontMenu:  keys = font-category, values = list-of-font-names
+	/AvantGarde [/AvantGarde-Book /AvantGarde-BookOblique /AvantGarde-Demi /AvantGarde-DemiOblique] def
+	/Bembo [/Bembo /Bembo-Bold /Bembo-BoldItalic /Bembo-Italic] def
+	/Bookman [/Bookman-Demi /Bookman-DemiItalic /Bookman-Light /Bookman-LightItalic] def
+	/Charter [/Charter-Black /Charter-Black-Italic /Charter-Italic /Charter-Roman] def
+	/Courier [/Courier /Courier-Bold /Courier-BoldOblique /Courier-Oblique] def
+	/GFont [/GFont] def
+	/GillSans [/GillSans /GillSans-Bold /GillSans-BoldItalic /GillSans-Italic] def 
+	/Helvetica [/Helvetica /Helvetica-Bold /Helvetica-BoldOblique /Helvetica-Narrow /Helvetica-Narrow-Bold /Helvetica-Narrow-BoldOblique 
+	/Helvetica-Narrow-Oblique /Helvetica-Oblique] def
+	/Icon [/Icon] def
+	/Kanji [/Kanji] def
+	/Lucida [/Lucida-Bright /Lucida-BrightDemiBold /Lucida-BrightDemiBoldItalic /Lucida-BrightItalic /LucidaBright /LucidaBright-Demi 
+	/LucidaBright-DemiItalic /LucidaBright-Italic] def
+		/LucidaSans [/LucidaSans /LucidaSans-Bold /LucidaSans-BoldItalic /LucidaSans-Italic /LucidaSans-Typewriter 
+	/LucidaSans-TypewriterBold /LucidaSansTypewriter /LucidaSansTypewriter-Bold] def
+	/NewCenturySchlbk [/NewCenturySchlbk-Bold /NewCenturySchlbk-BoldItalic /NewCenturySchlbk-Italic /NewCenturySchlbk-Roman] def
+	/OLGlyph [/OLGlyph] def 
+	/Palatino [/Palatino-Bold /Palatino-BoldItalic /Palatino-Italic /Palatino-Roman] def
+	/Rockwell [/Rockwell /Rockwell-Bold /Rockwell-BoldItalic /Rockwell-Italic] def
+	/Screen [/Screen /Screen-Bold] def
+	/Symbol [/Symbol] def
+	/Terminal [/Terminal /Terminal-Bold /Terminal-Bold-Normal /Terminal-Normal] def
+	/Times [/Times-Bold /Times-BoldItalic /Times-Italic /Times-Roman] def
+	/ZapfChancery-MediumItalic [/ZapfChancery-MediumItalic] def
+	/ZapfDingbats [/ZapfDingbats] def
+currentdict end def
+
+/bold_face_associations 100 dict begin
+	% define for every installed font, the font name which should be substituted if the bold property were toggled
+				/AvantGarde-Book					/AvantGarde-Book def
+				/AvantGarde-BookOblique				/AvantGarde-BookOblique def
+				/AvantGarde-Demi					/AvantGarde-Demi def
+				/AvantGarde-DemiOblique				/AvantGarde-DemiOblique def
+				/Bembo							/Bembo-Bold def
+				/Bembo-Bold						/Bembo def
+				/Bembo-BoldItalic					/Bembo-Italic def
+				/Bembo-Italic						/Bembo-BoldItalic def
+				/Bookman-Demi						/Bookman-Demi def
+				/Bookman-DemiItalic					/Bookman-DemiItalic def
+				/Bookman-Light						/Bookman-Light def
+				/Bookman-LightItalic				/Bookman-LightItalic def
+				/Charter-Black 					/Charter-Black def
+				/Charter-Black-Italic				/Charter-Black-Italic def
+				/Charter-Italic					/Charter-Italic def
+				/Charter-Roman						/Charter-Roman def
+				/Courier							/Courier-Bold def
+				/Courier-Bold						/Courier def
+				/Courier-BoldOblique				/Courier-Oblique def
+				/Courier-Oblique					/Courier-BoldOblique def
+				/GFont							/GFont def
+				/GillSans							/GillSans-Bold def
+				/GillSans-Bold						/GillSans def
+				/GillSans-BoldItalic				/GillSans-Italic def
+				/GillSans-Italic					/GillSans-BoldItalic def
+				/Helvetica						/Helvetica-Bold def
+				/Helvetica-Bold					/Helvetica def
+				/Helvetica-BoldOblique				/Helvetica-Oblique def
+				/Helvetica-Narrow					/Helvetica-Narrow-Bold def
+				/Helvetica-Narrow-Bold				/Helvetica-Narrow def
+				/Helvetica-Narrow-BoldOblique			/Helvetica-Narrow-Oblique def
+				/Helvetica-Narrow-Oblique			/Helvetica-Narrow-BoldOblique def
+				/Helvetica-Oblique					/Helvetica-BoldOblique def
+				/Icon							/Icon def
+				/Kanji							/Kanji def
+				/Lucida-Bright						/Lucida-Bright def
+				/Lucida-BrightDemiBold				/LucidaBright-Demi def
+				/Lucida-BrightDemiBoldItalic			/LucidaBright-DemiItalic def
+				/Lucida-BrightItalic				/Lucida-BrightItalic def
+				/LucidaBright						/LucidaBright def
+				/LucidaBright-Demi					/Lucida-BrightDemiBold def
+				/LucidaBright-DemiItalic				/Lucida-BrightDemiBoldItalic def
+				/LucidaBright-Italic				/LucidaBright-Italic def
+				/LucidaSans						/LucidaSans-Bold def
+				/LucidaSans-Bold					/LucidaSans def
+				/LucidaSans-BoldItalic				/LucidaSans-Italic def
+				/LucidaSans-Italic					/LucidaSans-BoldItalic def
+				/LucidaSans-Typewriter				/LucidaSans-TypewriterBold def
+				/LucidaSans-TypewriterBold			/LucidaSans-Typewriter def
+				/LucidaSansTypewriter				/LucidaSansTypewriter-Bold def
+				/LucidaSansTypewriter-Bold			/LucidaSansTypewriter def
+				/NewCenturySchlbk-Bold				/NewCenturySchlbk-Roman def
+				/NewCenturySchlbk-BoldItalic			/NewCenturySchlbk-Italic def
+				/NewCenturySchlbk-Italic				/NewCenturySchlbk-BoldItalic def
+				/NewCenturySchlbk-Roman				/NewCenturySchlbk-Bold def
+				/OLGlyph							/OLGlyph def
+				/Palatino-Bold						/Palatino-Roman def
+				/Palatino-BoldItalic				/Palatino-Italic def
+				/Palatino-Italic					/Palatino-BoldItalic def
+				/Palatino-Roman					/Palatino-Bold def
+				/Rockwell							/Rockwell-Bold def
+				/Rockwell-Bold						/Rockwell def
+				/Rockwell-BoldItalic				/Rockwell-Italic def
+				/Rockwell-Italic					/Rockwell-BoldItalic def
+				/Screen							/Screen-Bold def
+				/Screen-Bold						/Screen def
+				/Symbol							/Symbol def
+				/Terminal							/Terminal-Bold def
+				/Terminal-Bold						/Terminal def
+				/Terminal-Bold-Normal				/Terminal-Normal def
+				/Terminal-Normal					/Terminal-Bold-Normal def
+				/Times-Bold						/Times-Roman def
+				/Times-BoldItalic					/Times-Italic def
+				/Times-Italic						/Times-BoldItalic def
+				/Times-Roman						/Times-Bold def
+				/ZapfChancery-MediumItalic			/ZapfChancery-MediumItalic def
+				/ZapfDingbats						/ZapfDingbats def
+currentdict end def
+ 
+ 
+/italic_face_associations 100 dict begin 
+	% define for every installed font, the font name which should be substituted if the italic property were toggled
+				/AvantGarde-Book					/AvantGarde-BookOblique def
+				/AvantGarde-BookOblique				/AvantGarde-Book def
+				/AvantGarde-Demi					/AvantGarde-DemiOblique def
+				/AvantGarde-DemiOblique				/AvantGarde-Demi def
+				/Bembo							/Bembo-Italic def
+				/Bembo-Bold						/Bembo-BoldItalic def
+				/Bembo-BoldItalic					/Bembo-Bold def
+				/Bembo-Italic						/Bembo def
+				/Bookman-Demi						/Bookman-DemiItalic def
+				/Bookman-DemiItalic					/Bookman-Demi def
+				/Bookman-Light						/Bookman-LightItalic def
+				/Bookman-LightItalic				/Bookman-Light def
+				/Charter-Black 					/Charter-Black-Italic def
+				/Charter-Black-Italic				/Charter-Black def
+				/Charter-Italic					/Charter-Roman def
+				/Charter-Roman						/Charter-Italic def
+				/Courier							/Courier-Oblique def
+				/Courier-Bold						/Courier-BoldOblique def
+				/Courier-BoldOblique				/Courier-Bold def
+				/Courier-Oblique					/Courier def
+				/GFont							/GFont def
+				/GillSans							/GillSans-Italic def
+				/GillSans-Bold						/GillSans-BoldItalic def
+				/GillSans-BoldItalic				/GillSans-Bold def
+				/GillSans-Italic					/GillSans def
+				/Helvetica						/Helvetica-Oblique def
+				/Helvetica-Bold					/Helvetica-BoldOblique def
+				/Helvetica-BoldOblique				/Helvetica-Bold def
+				/Helvetica-Narrow					/Helvetica-Narrow-Oblique def
+				/Helvetica-Narrow-Bold				/Helvetica-Narrow-BoldOblique def
+				/Helvetica-Narrow-BoldOblique			/Helvetica-Narrow-Bold def
+				/Helvetica-Narrow-Oblique			/Helvetica-Narrow def
+				/Helvetica-Oblique					/Helvetica def
+				/Icon							/Icon def
+				/Kanji							/Kanji def
+				/Lucida-Bright						/Lucida-BrightItalic def
+				/Lucida-BrightDemiBold				/Lucida-BrightDemiBoldItalic def
+				/Lucida-BrightDemiBoldItalic			/Lucida-BrightDemiBold def
+				/Lucida-BrightItalic				/Lucida-Bright def
+				/LucidaBright						/LucidaBright-Italic def
+				/LucidaBright-Demi					/LucidaBright-DemiItalic def
+				/LucidaBright-DemiItalic				/LucidaBright-Demi def
+				/LucidaBright-Italic				/LucidaBright def
+				/LucidaSans						/LucidaSans-Italic def
+				/LucidaSans-Bold					/LucidaSans-BoldItalic def
+				/LucidaSans-BoldItalic				/LucidaSans-Bold def
+				/LucidaSans-Italic					/LucidaSans def
+				/LucidaSans-Typewriter				/LucidaSans-Typewriter def
+				/LucidaSans-TypewriterBold			/LucidaSans-TypewriterBold def
+				/LucidaSansTypewriter				/LucidaSansTypewriter def
+				/LucidaSansTypewriter-Bold			/LucidaSansTypewriter-Bold def
+				/NewCenturySchlbk-Bold				/NewCenturySchlbk-BoldItalic def
+				/NewCenturySchlbk-BoldItalic			/NewCenturySchlbk-Bold def
+				/NewCenturySchlbk-Italic				/NewCenturySchlbk-Roman def
+				/NewCenturySchlbk-Roman				/NewCenturySchlbk-Italic def
+				/OLGlyph							/OLGlyph def
+				/Palatino-Bold						/Palatino-BoldItalic def
+				/Palatino-BoldItalic				/Palatino-Bold def
+				/Palatino-Italic					/Palatino-Roman def
+				/Palatino-Roman					/Palatino-Italic def
+				/Rockwell							/Rockwell-Italic def
+				/Rockwell-Bold						/Rockwell-BoldItalic def
+				/Rockwell-BoldItalic				/Rockwell-Bold def
+				/Rockwell-Italic					/Rockwell def
+				/Screen							/Screen def
+				/Screen-Bold						/Screen-Bold def
+				/Symbol							/Symbol def
+				/Terminal							/Terminal def
+				/Terminal-Bold						/Terminal-Bold def
+				/Terminal-Bold-Normal				/Terminal-Bold-Normal def
+				/Terminal-Normal					/Terminal-Normal def
+				/Times-Bold						/Times-BoldItalic def
+				/Times-BoldItalic					/Times-Bold def
+				/Times-Italic						/Times-Roman def
+				/Times-Roman						/Times-Italic def
+				/ZapfChancery-MediumItalic			/ZapfChancery-MediumItalic def
+				/ZapfDingbats						/ZapfDingbats def
+currentdict end def
+
+/available_font_names [
+	available_fonts {
+		exch pop {
+		} forall
+	} forall
+] def
+
+% to check to ensure that the font associations are without contradiction - uncomment the following code:
+% better still - just dont change the font associations...
+%(Bold) say
+%bold_face_associations {
+%	exch pop
+%	dup available_font_names Member {
+%		pop
+%	}{
+%		say
+%	} ifelse
+%} forall
+%
+%(Italic) say
+%italic_face_associations {
+%	exch pop
+%	dup available_font_names Member {
+%		pop
+%	}{
+%		say
+%	} ifelse
+%} forall
+
+/FontMenu [] def
+
+/build_font_menu {
+	/FontMenu [
+		available_fonts {
+			exch 50 string cvs exch MenuActive exch
+				[ exch {
+					dup 50 string cvs MenuActive [ 4 -1 roll /change_font cvx] cvx
+				} forall ] /new GNMenu send
+		} forall
+	] /new GNMenu send store
+} def
+
+/change_font { % font_name --
+	% change the font of the current selection to be font_name
+	/phrase_font_name change_attribute_in_selected_phrases
+} def
+
+/FontSizeMenu [] def
+
+/build_font_size_menu {
+	/FontSizeMenu [
+		available_font_sizes {
+			MenuActive [2 index cvi /change_font_size cvx] cvx
+		} forall
+	] /new GNMenu send store
+} def
+
+/change_font_size { % font_size --
+	% change the font of the current selection to be font_name
+	/phrase_font_size change_attribute_in_selected_phrases
+} def
+
+/change_font_sizes_menu { % array_of_strings --
+	/available_font_sizes exch store 
+	build_font_size_menu
+	build_word_processor_menu
+} def
+
+/FontColourMenu [] /new GNMenu send def
+/BackgroundColourMenu [] /new GNMenu send def
+
+/build_colour_menus {
+	% build the font and background colour menus from the avaialble_colours dict
+	/available_colour_names [
+		available_colours {
+			pop
+		} forall
+	] store
+
+	/FontColourMenu [
+		available_colour_names {
+			50 string cvs MenuActive [2 index /change_font_colour cvx] cvx
+		} forall
+	] /new GNMenu send store
+	
+	/BackgroundColourMenu [
+		(transparent) MenuActive {/transparent change_background_colour}
+		MenuLine
+		available_colour_names {
+			50 string cvs MenuActive [2 index /change_background_colour cvx] cvx
+		} forall
+	] /new GNMenu send store
+} def
+
+/change_font_colour { % colour_name --
+	% change the colour of the selected text
+	%available_colours exch get
+	/phrase_colour change_attribute_in_selected_phrases
+} def
+
+/change_background_colour { % colour_name --
+	% change the colour of the selected text
+	%dup /transparent ne {
+	%	available_colours exch get
+	%} if
+	/phrase_background_colour change_attribute_in_selected_phrases
+} def
+
+/HyperTextMenu [] def
+
+/build_hypertext_menu {
+	/HyperTextMenu [
+		(Phrase Action)			MenuActive	{invoke_button_script_editor}
+		(HyperText Selected)		MenuActive	{send_selected_text_to_client}
+		MenuLine
+		(Word Processor mode)		MenuActive	{/object_mode /word_processor store}
+		(HyperText mode)			MenuActive	{/object_mode /hyper_text store}	
+		%(PhraseScript)			MenuActive	{get_script_of_selected}
+		%(Make Into Button)			MenuActive	{make_button_of_selected}
+	] /new GNMenu send store
+} def
+
+/invoke_button_script_editor { % --
+	get_contents_phrase_at_selection_start {
+		begin
+			[Self phrase_script] /set_script /HyperText /Script FindObject Send
+		end
+	}{
+		SysBeep
+	} ifelse
+} def
+
+/set_script_of_selected { % text --
+	 /phrase_script change_attribute_in_selected_phrases
+} def
+
+/send_contents_to_client_as_natal { % --
+	[convert_contents_to_natal] /contents_as_natal ClientSend
+} def
+
+/send_selected_text_to_client { % --
+	% the user has selected text and want it sent to the client
+	[get_selection_range_as_text Text2Str] /UserSelectedHyperText Self Send
+} def
+
+/JustificationMenu [] def
+
+/build_justification_menu {
+	/JustificationMenu [
+		(Left)				MenuActive	{/left justify_selected_paragraphs}
+		(Right)				MenuActive	{/right justify_selected_paragraphs}
+		(Left-Right)			MenuActive	{/left-right justify_selected_paragraphs}
+		(Middle)				MenuActive	{/middle justify_selected_paragraphs}
+		MenuLine
+		(Indentation...)		MenuActive	{show_indentation_ruler}
+
+	] /new GNMenu send store
+} def
+
+/justify_selected_paragraphs { % justification --
+	% set the justification for all paragraphs which share part of the selection range
+	start_paragraph 1 end_paragraph {
+		contents exch get begin
+			/para_justification 1 index def
+		end
+	} for
+	pop
+	start_paragraph 1 end_paragraph {
+		contents 1 index get convert_paragraph_to_lines
+		page_representation 3 1 roll put
+	} for
+	set_start_x_and_start_y_to_correspond_to_line_position
+	set_end_x_and_end_y_to_correspond_to_line_position
+	%draw_page
+} def
+
+/UtilityMenu [] def
+
+/build_utility_menu {
+	/UtilityMenu [
+		(Copy as Drawing)	MenuActive	{copy_as_drawing}
+		(Copy as NATAL)					MenuActive	{copy_as_natal}
+		MenuLine
+		%(show selection start)				MenuActive	{set_scroll_to_show_selection_start}
+		%(set_selection_range_to_beginning)		MenuActive	{set_selection_range_to_beginning}
+		%(Send document to client)			MenuActive	{send_contents_to_client_as_natal}
+		%(Delete Selection)					MenuActive	{delete_selection_range}
+		%(Check for null phrases)				MenuActive	{check_for_null_phrases}
+		(Refresh)							MenuActive	{refresh_contents_and_page_representation}
+		%(convert_from_contents)				MenuActive	{/page_representation contents convert_to_pages store}
+		%(test split)						MenuActive	{split_paragraph_at_selection_start draw_page}
+		%(say phrases before and after split)	MenuActive	{test_split}
+		%(say contents)						MenuActive	{say_contents}
+		%(say page_representation)			MenuActive	{say_page_representation}
+		%(concatenate_similar_phrases)			MenuActive	{/contents contents concatenate_adjacent_similar_phrases store}
+		%(say NATAL)						MenuActive	{convert_contents_to_natal dup {say} forall}
+		%(convert to NATAL and back)			MenuActive	{convert_contents_to_natal Text2Str SetValue }
+		%(say selection start & end)			MenuActive	{
+		%	start_paragraph say start_line say start_char_position say
+		%	end_paragraph say end_line say end_char_position say}
+	] /new GNMenu send store
+} def
+
+/check_for_null_phrases { % --
+	% beep for every null phrase
+	contents {
+		begin
+			para_phrases {
+				begin
+					phrase_value () eq {
+						SysBeep (null phrase found) DEBUG
+					} if
+				end
+			} forall
+		end
+	} forall
+} def
+
+/refresh_contents_and_page_representation {  % --
+	% join together similar phrases and refresh the page_representation global
+	/contents contents concatenate_adjacent_similar_phrases store
+	/page_representation contents convert_to_pages store
+} def
+
+/UnderlineMenu [] def
+
+/build_underline_menu {
+	/UnderlineMenu [
+		(Underline)			MenuActive	{true /phrase_underline change_attribute_in_selected_phrases}
+		(No Underline)			MenuActive	{false /phrase_underline change_attribute_in_selected_phrases}
+	] /new GNMenu send store
+} def
+
+
+/CanvasMenu [] /new GNMenu send def
+
+/build_word_processor_menu {
+	/CanvasMenu [
+		(Edit)					MenuActive	EditMenu
+		%(Insert Drawing)			MenuActive	DrawingMenu
+		(Font)					MenuActive	FontMenu
+		(Font Size)				MenuActive	FontSizeMenu
+		(Font Colour)				MenuActive	FontColourMenu
+		(Background Colour)			MenuActive	BackgroundColourMenu
+		(Underline)				MenuActive	UnderlineMenu
+		(Justification)			MenuActive	JustificationMenu
+		(HyperText)				MenuActive	HyperTextMenu
+		(Properties...)			MenuActive	{invoke_properties_stack}
+		(Search...)				MenuActive	{invoke_search_stack}
+		(Scrap Book...)			MenuActive	{invoke_scrap_book_stack}
+		(Print)					MenuActive	{print_document}
+		(Object)					MenuActive	UtilityMenu
+	] /new GNMenu send store
+} def
+
+/is_standard_font { % font_name -- boolean
+	% return true iff the font_name is one of the standard font names handled by the Apple laserprinter
+	[
+		/Courier
+		/Courier-Bold
+		/Courier-Oblique
+		/Courier-BoldOblique
+		/Times-Roman
+		/Times-Bold
+		/Times-Italic
+		/Times-BoldItalic
+		/Helvetica
+		/Helvetica-Bold
+		/Helvetica-Oblique
+		/Helvetica-BoldOblique
+		/Symbol
+	] Member
+} def
+
+/document_contains_non_standard_fonts { % -- boolean
+	% return true iff the document contains fonts which are not standard on the Apple laserprinter
+	{ contents {
+		/para_phrases get {
+			dup /phrase_type /text eq {
+				/phrase_font_name get is_standard_font not {
+					stop
+				} if
+			}{
+				pop
+			} ifelse
+		} forall
+	} forall } stopped
+} def
+
+/show_indentation_ruler { % --
+	/indentation_ruler true store
+	set_scroll_to_show_selection_start draw_page
+} def
+
+/print_document { % --
+	%text_width text_height /Draw MakeDraw
+	%(printfile) exch WriteDrawing
+	document_contains_non_standard_fonts {
+		(Document contains non-standard fonts: unexpected results may appear in printout) ShowError
+	} if
+	/printing_in_progress true store
+	/printing_top_line 0 store
+	/printing_top_paragraph 0 store
+	/print_drawings [] store
+	{
+		printing_in_progress {
+			save_page_as_drawing
+			(drawps -rgb printfile.draw > printfile.ps; lpr printfile.ps) forkunix
+		}{
+			exit
+		} ifelse
+	} loop
+	%(---) DEBUG
+	%print_drawings {
+	%	begin
+	%		drawing_rect {DEBUG} forall
+	%		drawing DEBUG
+	%	end
+	%} forall
+} def
+
+/print_draw { % --
+	% called by MakeDraw when invoked from /save_page_as_drawing
+	gsave
+	SetCanvas initgraphics
+	printing_in_progress {
+		printing_top_paragraph printing_top_line 0 text_height
+		draw_single_page_from_point_omitting_partial_lines {
+			/printing_top_line exch store
+			/printing_top_paragraph exch store
+		}{
+			% end of printing
+			/printing_in_progress false store
+		} ifelse
+	} if
+	grestore
+} def
+
+/save_page_as_drawing {	% --
+	% save a textual representation of the commands which are used to draw the page
+	% starting from printing_top_paragraph printing_top_line
+	Width 1 add Height 1 add /print_draw MakeDraw 
+	%Width 1 add Height 1 add /Draw MakeDraw 
+	% translate
+	dup /Matrix get dup 4 Matrix 4 get put 5 Matrix 5 get 1 sub put
+	/TheDrawing exch store
+	TheDrawing /Matrix get dup 4 0 put 5 0 put
+	NewGroup 
+	dup /Members [TheDrawing print_drawings {begin drawing_rect 0 get drawing_rect 1 get drawing translate_drawing end} forall] put
+	dup /Matrix get dup 4 0 put 5 0 put
+	% do this to avoid an error message
+	dup /Stopped? true put
+	%[exch] /PutDrawing /Clipboard Send
+	(printfile.draw) exch WriteDrawing
+} def
+
+/translate_drawing { % x y drawing -- drawing'
+	% return a drawing which is translated by x,y from the position indicated by its matrix
+	CopyDrawing begin
+		gsave
+			Matrix setmatrix translate matrix currentmatrix /Matrix exch def
+		grestore
+	currentdict end
+} def
+
+%/GenDraw {	% --
+%	Width 1 add Height 1 add /Draw MakeDraw 
+%	% translate
+%	dup /Matrix get dup 4 Matrix 4 get put 5 Matrix 5 get 1 sub put
+%	/TheDrawing exch store
+%} mdef
+%/CopyDraw {	% --
+%	GenDraw 
+%	TheDrawing /Matrix get dup 4 0 put 5 0 put
+%	NewGroup 
+%	dup /Members [TheDrawing] put
+%	dup /Matrix get dup 4 0 put 5 0 put
+%	% do this to avoid an error message
+%	dup /Stopped? true put
+%	[exch] /PutDrawing /Clipboard Send
+%} mdef
+
+%/save_document { % --
+%	% save the contents into the LocalDict
+%	contents
+%	LocalDict begin
+%		/contents exch def
+%	end
+%} def
+
+/concatenate_adjacent_similar_phrases { % contents_representation -- contents_representation'
+	% search through the phrases of the given contents representation and concatenate adjacent phrases which are similar
+	[exch {
+		defragment_paragraph
+	} forall]
+} def
+
+/defragment_paragraph { % paragraph_dict -- paragraph_dict'
+	% ensure that no para_phrases are empty in the paragraph
+	begin
+		[false para_phrases {
+			exch {
+				% there are two phrases to compare
+				2 copy similar_phrases 1 index /phrase_type get /text eq and {
+					begin phrase_value end
+					exch begin
+						/phrase_value exch phrase_value exch append def
+					currentdict end update_phrase_properties
+				} if
+				dup /phrase_type get /text eq
+			}{
+				dup /phrase_type get /text eq
+			} ifelse
+		} forall pop]
+		/para_phrases exch def
+	currentdict end update_para_properties
+} def
+
+
+/OnRight { % --
+	% called when the right mouse button is depressed
+	% allows the user to edit the attributes of the selected text
+	mark_menu_items
+	SetCanvas initgraphics InitMatrix
+	CanvasMenu 
+	framebuffer setcanvas % MyCanvas getcanvaslocation
+	LastX LastY
+	%Matrix 4 get Matrix 5 get AddPoints
+	/showxy 4 -1 roll send
+	SetCanvas initgraphics Draw
+} def
+
+/mark_menu_items { % --
+	% for the menus: FontSizeMenu FontColourMenu BackgroundColourMenu FontMenu
+	% mark the item which corresponds to the status of the phrase at the selection start
+	/unmarkall FontSizeMenu send
+	/unmarkall FontColourMenu send
+	/unmarkall BackgroundColourMenu send
+	/unmarkall FontMenu send
+	/unmarkall UnderlineMenu send
+	
+	%1 /MenuItemAction FontMenu send 1 /MenuItemString 3 2 roll send say
+	%start_x start_y get_phrase_at_location {
+	get_contents_phrase_at_selection_start {
+		begin
+			phrase_underline {1} {2} ifelse /markitem UnderlineMenu send
+			1 1 /MenuNrItems FontMenu send {
+				dup /MenuItemAction FontMenu send
+				{1 1 /MenuNrItems 3 index send {
+					/MenuItemString 2 index send phrase_font_name 50 string cvs eq {
+						exch /markitem FontMenu send
+						pop stop
+					}{
+						
+					} ifelse
+				} for
+				} stopped {exit} {pop} ifelse
+			} for
+			1 1 /MenuNrItems FontSizeMenu send {
+				dup /MenuItemString FontSizeMenu send phrase_font_size 50 string cvs eq {
+					/markitem FontSizeMenu send
+					exit
+				}{
+					pop
+				} ifelse
+			} for
+			1 1 /MenuNrItems FontColourMenu send {
+				dup /MenuItemString FontColourMenu send phrase_colour 50 string cvs eq {
+					/markitem FontColourMenu send
+					exit
+				}{
+					pop
+				} ifelse
+			} for
+			1 1 /MenuNrItems BackgroundColourMenu send {
+				dup /MenuItemString BackgroundColourMenu send phrase_background_colour 50 string cvs eq {
+					/markitem BackgroundColourMenu send
+					exit
+				}{
+					pop
+				} ifelse
+			} for
+		end
+	} if
+} def
+
+/OnAscii { % character_number --
+	% sent by system when the user strikes a key
+	% convert \r to \n
+	%LastEvent /Meta /modifierdown? ClassKeyBoard send {
+	%		%LastEvent /MenuKeyEvent CanvasMenu send
+	%		SysBeep
+	%} if
+	/indentation_ruler false store
+	dup (\r) 0 get eq {
+		pop (\n) 0 get
+	} if
+	hilight_selection % turn selection hilighting off
+	dup (\n\177) Member not selection_range_is_empty and {
+		% user may be typing quickly ==> optimize for minimal flicker by updating only the affected paragraph
+		start_paragraph 1 add 0 y_location_of_line
+		exch ascii_to_string replace_selection_range_with_string_containing_possible_control_characters
+		start_paragraph 1 add 0 y_location_of_line
+		% old_position_of_start_of_next_paragraph correct_position_of_start_of_next_paragraph --
+		2 copy ge {
+			dup 3 1 roll 2 copy eq {
+				% then the paragraph below was unaffected this time
+				pop pop
+			}{
+				% then the paragraph below should be shifted down
+				0 0 Width scroll_width sub 4 index rectpath
+				sub neg 0 exch copyarea
+			} ifelse
+			0 start_paragraph start_line 1 sub 0 max y_location_of_line
+			Width scroll_width sub 3 index
+			Points2Rect rectpath FillColor SetColor fill
+			start_paragraph start_line 1 sub 0 max start_paragraph 1 add 0 draw_range_of_lines
+		}{
+			% handle obscure situation where the next paragraph would actually move up
+			% this is the case when some large size font is shifted to the next line, shrinking the size of the current paragraph
+			pop pop draw_page
+		} ifelse
+	}{
+		ascii_to_string replace_selection_range_with_string_containing_possible_control_characters
+		set_scroll_to_show_selection_start draw_page
+	} ifelse
+	set_scroll_to_show_selection_start
+} def
+
+%/set_scroll_to_show_caret { % --
+%	% scroll so that the caret is visible to the user (assume selection range is empty)
+%	start_paragraph start_line get_line_dict begin
+%		start_paragraph start_line y_location_of_line line_height sub dup 0 lt {
+%			pop
+%			show_caret % hide the caret
+%			scroll_down
+%		}{
+%			text_height ge {
+%				/top_paragraph_number start_paragraph store
+%				/top_line_of_top_paragraph start_line store
+%				set_scroll_based_upon_current_top_line
+%				set_start_x_and_start_y_to_correspond_to_line_position
+%				set_end_x_and_end_y_to_correspond_to_line_position
+%				draw_page
+%			} if
+%		} ifelse
+%	end
+%} def
+
+/set_scroll_to_show_selection_start { % --
+	% scroll so that the selection start is visible to the user
+	% move the scroll the least possible distance
+	% if no move is necessary, do nothing
+	start_paragraph start_line get_line_dict begin
+		start_paragraph start_line y_location_of_line line_height sub dup 0 lt {
+			% determine how much to scroll up so that the start_x start_y is visible
+			top_paragraph_number top_line_of_top_paragraph {
+				increment_paragraph_and_line {
+					2 copy get_line_dict /line_height get
+					4 -1 roll add dup 0 lt {
+						3 1 roll
+					}{
+						pop
+						/top_line_of_top_paragraph exch store
+						/top_paragraph_number exch store
+						exit
+					} ifelse
+				}{
+					/top_line_of_top_paragraph exch store
+					/top_paragraph_number exch store
+					pop
+					exit
+				} ifelse
+			} loop
+			set_scroll_based_upon_current_top_line
+			set_start_x_and_start_y_to_correspond_to_line_position
+			set_end_x_and_end_y_to_correspond_to_line_position
+			draw_page
+		}{
+			% set the top line to be the start line
+			text_height ge {
+				/top_paragraph_number start_paragraph store
+				/top_line_of_top_paragraph start_line store
+				set_scroll_based_upon_current_top_line
+				set_start_x_and_start_y_to_correspond_to_line_position
+				set_end_x_and_end_y_to_correspond_to_line_position
+				draw_page
+			} if
+		} ifelse
+	end
+} def
+
+/y_location_of_line { % paragraph line -- y_coordinate
+	% return the y_coordinate of the given line
+	top_paragraph_number top_line_of_top_paragraph 4 2 roll vertical_distance_between_lines
+	Height exch sub text_margin sub
+} def
+
+/Info { % --
+	% called by the system when a get info is done
+	invoke_properties_stack
+} def
+
+/invoke_properties_stack { % --
+	% show the properties stack
+	[] /Init /HyperTextProperties FindStack Send
+} def
+
+/invoke_scrap_book_stack { % --
+	% show the search stack
+	/ScrapBook ShowStack
+} def
+
+/invoke_search_stack { % --
+	% show the search stack
+	[get_selection_range_as_text] /Init /HyperSearch FindStack Send
+} def
+
+/search_forward { % [string string ... string] case_sensitive --
+	SetCanvas initgraphics
+	/case_sensitive_search exch store
+	dup length 1 eq {
+		0 get
+		start_paragraph exch
+		start_char_position start_line start_paragraph get_char_offset_into_paragraph 
+		selection_range_is_empty not {
+			1 add 
+		} if
+		exch
+		case_sensitive_search { convert_to_upper_case } if
+		search_for_simple_string_from_position
+	}{
+		SysBeep
+	} ifelse
+} def
+
+/search_for_simple_string_from_position { % paragraph_number postion string --
+	% hilight the first text which matches string after the given location
+	hilight_selection
+	{
+		2 index get_paragraph_as_string 1 index 3 index get_offset_of_string_into_string {
+			% paragraph_number position string offset_into_paragraph --
+			/start_paragraph 4 index store
+			dup start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+			/start_char_position exch store /start_line exch store
+			% paragraph_number position string offset_into_paragraph --
+			1 index length add 4 1 roll pop pop 
+			/end_paragraph exch store
+			end_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+			/end_char_position exch store /end_line exch store
+			set_start_x_and_start_y_to_correspond_to_line_position
+			set_end_x_and_end_y_to_correspond_to_line_position
+			exit
+		}{
+			2 index contents length 1 sub eq {
+				SysBeep pop pop pop exit
+			}{
+				3 1 roll pop 0 3 1 roll 1 add 3 1 roll
+			} ifelse
+		} ifelse
+	} loop
+	hilight_selection set_scroll_to_show_selection_start
+} def
+
+/get_paragraph_as_string { % paragraph_number -- string
+	% get a string representation of the paragraph
+	contents exch get begin
+		() para_phrases {
+			begin
+				phrase_type {
+					/text {phrase_value append}
+					/drawing {(~) append}
+				} case
+			end
+		} forall
+	end
+} def
+
+/set_selection_range_to_beginning { % --
+	% set the selection range so that it is empty and at the beginning of the document
+	% this is called by the Search stack when "Find First" is clicked upon
+	SetCanvas initgraphics
+	hilight_selection 
+	/start_paragraph 0 def /start_line 0 def /start_char_position 0 def
+	set_start_x_and_start_y_to_correspond_to_line_position
+	/end_paragraph 0 def /end_line 0 def /end_char_position 0 def
+	set_end_x_and_end_y_to_correspond_to_line_position
+	hilight_selection set_scroll_to_show_selection_start
+} def
+
+/Update_old { % --
+	% sent by system when an update is needed
+	gsave
+	SetCanvas initgraphics
+	draw_page
+	draw_scroll_bar
+	grestore
+} def
+
+/adjust_indentation_bars { % --
+	% allow the user to drag the left and right indentation bars affecting the left and right indentation
+	indentation_left_bar aload pop LastX LastY PointInRect {
+		indentation_left_bar aload pop 
+		%indentation_left_bar aload pop exch pop 
+		%text_width exch 4 -1 roll pop text_margin 4 1 roll
+		text_margin indentation_left_bar 1 get indentation_right_bar 0 get 2 index sub 1 sub indentation_right_bar 3 get
+		DragRectInRect 4 -1 roll text_margin sub 4 1 roll
+		4 array astore /indentation_left_bar exch store
+		indentation_left_bar 0 get
+		contents start_paragraph get begin
+			/para_left_indent exch def
+		end
+		/page_representation contents convert_to_pages store
+		set_start_x_and_start_y_to_correspond_to_line_position
+		set_end_x_and_end_y_to_correspond_to_line_position
+		draw_page
+	}{
+		indentation_right_bar aload pop LastX LastY PointInRect {
+			indentation_right_bar aload pop 
+			%indentation_right_bar aload pop exch pop 
+			%text_width exch 4 -1 roll pop text_margin 4 1 roll
+			indentation_left_bar 0 get 5 add indentation_right_bar 1 get text_width 2 index sub text_margin add 1 add
+			indentation_right_bar 3 get
+			DragRectInRect 4 array astore /indentation_right_bar exch store
+			indentation_right_bar 0 get
+			contents start_paragraph get begin
+				/para_right_indent exch text_width exch sub def
+			end
+			/page_representation contents convert_to_pages store
+			set_start_x_and_start_y_to_correspond_to_line_position
+			set_end_x_and_end_y_to_correspond_to_line_position
+			draw_page
+		}{
+			/indentation_ruler false store
+			draw_page
+		} ifelse
+	} ifelse
+} def
+
+/OnLeft { % --
+	% called by the system when the left mouse button is depressed
+	indentation_ruler {
+		adjust_indentation_bars
+	}{
+	LastX LastY in_text {
+		object_mode {
+			/word_processor {
+				LastEvent /KeyState get ShiftDown? {
+					%hilight_selection_range
+					LastX LastY let_user_add_to_insertion_range
+				}{
+					LastX LastY let_user_select_insertion_range
+				} ifelse
+			}
+			/hyper_text {
+				LastX LastY get_phrase_at_location {
+					begin
+						/OffsetY exch store
+						/OffsetX exch store
+						phrase_script empty_script equal {
+							LastEvent /KeyState get ShiftDown? {
+								%hilight_selection_range
+								LastX LastY let_user_add_to_insertion_range
+							}{
+								LastX LastY let_user_select_insertion_range
+							} ifelse
+						}{
+							100 dict begin % protect current dict
+								phrase_script
+								ExecScript not {
+									NIL /ErrorInScript /ScriptInfo Send
+								} if
+							end
+						} ifelse
+					end
+				}{
+					LastEvent /KeyState get ShiftDown? {
+						%hilight_selection_range
+						LastX LastY let_user_add_to_insertion_range
+					}{
+						LastX LastY let_user_select_insertion_range
+					} ifelse
+				} ifelse
+			}
+		} case
+	}{
+	LastX LastY in_elevator {
+		LastX LastY drag_elevator
+		% set_current_top_line_based_upon_scroll
+		%draw_page
+		set_scroll_based_upon_current_top_line % to ENSURE consistency which may be compromised by round-off error
+		set_start_x_and_start_y_to_correspond_to_line_position
+		set_end_x_and_end_y_to_correspond_to_line_position
+		draw_page
+	}{
+	LastX LastY in_scroll_up { scroll_up
+	}{
+	LastX LastY in_scroll_down { scroll_down
+	}{
+	LastX LastY in_page_up { 
+		top_paragraph_number top_line_of_top_paragraph 0 1 4 {
+			pop
+			decrement_paragraph_and_line pop
+		} for
+		/top_line_of_top_paragraph exch store
+		/top_paragraph_number exch store
+		set_scroll_based_upon_current_top_line
+		draw_page
+	}{
+	LastX LastY in_page_down {
+		top_paragraph_number top_line_of_top_paragraph 0 1 4 {
+			pop
+			increment_paragraph_and_line pop
+		} for
+		/top_line_of_top_paragraph exch store
+		/top_paragraph_number exch store
+		set_scroll_based_upon_current_top_line
+		draw_page
+	}{
+	} ifelse } ifelse } ifelse } ifelse } ifelse } ifelse 
+	} ifelse
+} def
+
+%/do_hypertext { % x y --
+%	% object is in hypertext mode and the user has clicked at location x,y
+%	% execute the script of the phrase clicked upon
+%	get_phrase_at_location {
+%		/phrase_script get
+%		ExecScript not {
+%			NIL /ErrorInScript /ScriptInfo Send
+%		} if
+%	} if
+%} def
+
+% obsoleted by get_contents_phrase_at_selection_start
+%/get_first_phrase_in_selection_range { % -- phrase_dict true / false
+%	% return the first phrase in the selection range
+%	% if the selection range is empty, return false only
+%	selection_range_is_empty {
+%		false
+%	}{
+%		page_representation start_paragraph get start_line get begin
+%			start_char_position line_phrases {
+%				begin
+%					phrase_length sub dup 0 lt {
+%						 currentdict exch end exit
+%					} if
+%				end
+%			} forall
+%			0 lt {
+%				
+%			}{
+%				start_paragraph start_line increment_paragraph_and_line pop
+%				exch page_representation exch get exch get /line_phrases get 0 get
+%				%dup /phrase_value get say
+%			} ifelse
+%		end
+%		true
+%	} ifelse
+%} def
+
+/get_phrase_at_location { % x y -- x_offset y_offset phrase_dict true / false
+	% return the phrase_dict at the given location
+	top_paragraph_number top_line_of_top_paragraph Height text_margin sub 4 -1 roll sub 
+	line_below_given_line_at_distance {
+		neg 4 1 roll
+		get_line_dict get_phrase_dict_at_x_location_in_line_dict {
+			% y_offset x_offset phrase_dict
+			begin phrase_parent end % get the original phrase from the contents
+			3 1 roll exch 3 2 roll true
+		}{
+			pop false
+		} ifelse
+	}{
+		% off end of document
+		pop pop pop false
+	} ifelse
+} def
+
+/get_phrase_dict_at_x_location_in_line_dict { % x line_dict -- x_offset phrase_dict true/false
+	% return the phrase_dict (and the x_offset into the phrase) at location x in the line line_dict
+	% return false if there is no phrase at the given location
+	begin
+		x_location_of_start_of_line sub dup 0 le {
+			% x before start of line
+			pop false
+		}{
+			dup line_width line_number_of_spaces line_width_to_add_to_each_space mul add ge {
+				% then the x coordinate given is beyond the end of the line
+				pop false
+			}{
+				line_phrases {
+					begin
+						phrase_width sub phrase_number_of_spaces line_width_to_add_to_each_space mul sub dup 0 le {
+							% insertion is on this phrase
+							phrase_width add phrase_number_of_spaces line_width_to_add_to_each_space mul add
+							currentdict true end exit
+						} if
+					end
+				} forall
+			} ifelse
+		} ifelse
+	end
+} def
+
+/get_contents_phrase_at_selection_start { % -- phrase_dict_in_contents true / false
+	% return the phase_dict which contains selection start
+	% if the selection range is empty then return false only
+	start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	contents start_paragraph get begin
+		selection_range_is_empty {
+			false
+		}{
+			para_phrases {
+				begin
+					phrase_length sub dup 0 lt {
+						currentdict exch end exit
+					} if
+				end
+			} forall
+			0 eq {
+				% handle situation where the selection start is at the end of a para
+				contents start_paragraph 1 add get /para_phrases get 0 get
+			} if
+			true
+		} ifelse
+	end
+} def
+
+/set_insertion_range_to_correspond_to_coordinates { % x1 y1 x2 y2 --
+	% set the insertion range so that the start and end correspond to the given x,y coordinates
+	% this includes setting all globals describing the insertion range:
+	% start_x start_y start_paragraph start_line start_char_position
+	% end_x end_y end_paragraph end_line end_char_position
+	/end_y exch store /end_x exch store
+	/start_y exch store /start_x exch store
+	top_paragraph_number top_line_of_top_paragraph Height text_margin sub start_y sub line_below_given_line_at_distance pop
+	/start_y exch start_y add store
+	/start_line exch store
+	/start_paragraph exch store
+	start_x start_paragraph start_line get_line_dict get_position_of_character_in_line_and_offset
+	/start_x exch start_x exch sub store 
+	/start_char_position exch store
+	top_paragraph_number top_line_of_top_paragraph Height text_margin sub end_y sub line_below_given_line_at_distance pop
+	/end_y exch end_y add store
+	/end_line exch store
+	/end_paragraph exch store
+	end_x end_paragraph end_line get_line_dict get_position_of_character_in_line_and_offset
+	/end_x exch end_x exch sub store 
+	/end_char_position exch store
+} def
+
+/let_user_add_to_insertion_range { % start_x start_y --
+	% follow the movements of the mouse, selecting the text in reverse video adding to the current selection range 
+	% set the insertion start and end global variables when the mouse is released
+	% the start_x and start_y parameters are not aligned to the text, the global values are.
+	%hilight_selection_range
+	selection_range_is_empty {show_caret} if
+	
+	/last_y exch store
+	/last_x exch store
+	top_paragraph_number top_line_of_top_paragraph Height text_margin sub last_y sub 
+	line_below_given_line_at_distance pop
+	/last_y exch last_y add store
+	/last_line exch store
+	/last_paragraph exch store
+	last_x last_paragraph last_line get_line_dict get_position_of_character_in_line_and_offset
+	/last_x exch last_x exch sub store 
+	/last_char_position exch store
+	
+	start_paragraph start_line start_char_position last_paragraph last_line last_char_position 
+	character_further_into_document {
+		% keep end of selection range constant, change start of selection range
+		% -> swap end and last values
+		last_paragraph last_line last_char_position last_x last_y
+		end_paragraph end_line end_char_position end_x end_y
+		/last_y exch store /last_x exch store 
+		/last_char_position exch store /last_line exch store /last_paragraph exch store
+		/end_y exch store /end_x exch store 
+		/end_char_position exch store /end_line exch store /end_paragraph exch store
+	}{
+		% keep start of selection range constant, change end of selection range
+		% -> swap start and last values, then swap start and end values
+		last_paragraph last_line last_char_position last_x last_y
+		start_paragraph start_line start_char_position start_x start_y
+		end_paragraph end_line end_char_position end_x end_y
+		/start_y exch store /start_x exch store 
+		/start_char_position exch store /start_line exch store /start_paragraph exch store
+		/last_y exch store /last_x exch store 
+		/last_char_position exch store /last_line exch store /last_paragraph exch store
+		/end_y exch store /end_x exch store 
+		/end_char_position exch store /end_line exch store /end_paragraph exch store
+	} ifelse
+	hilight_selection_range
+	/start_x end_x store /start_y end_y store 
+	/start_line end_line store /start_paragraph end_paragraph store /start_char_position end_char_position store
+	InteractionLock {
+		text_rect 4 array astore /DragBound exch store
+		end_x end_y {
+			% in this loop, start is the anchor, end moves
+			/end_y exch store
+			/end_x exch store
+			top_paragraph_number top_line_of_top_paragraph Height text_margin sub end_y sub 
+			line_below_given_line_at_distance pop
+			/end_y exch end_y add store
+			/end_line exch store
+			/end_paragraph exch store
+			end_x end_paragraph end_line get_line_dict get_position_of_character_in_line_and_offset
+			/end_x exch end_x exch sub store 
+			/end_char_position exch store
+			hilight_selection_range
+			% make the start value the end value equal so that further hilighting can occur in the next round
+			/start_x end_x store /start_y end_y store 
+			/start_line end_line store /start_paragraph end_paragraph store /start_char_position end_char_position store
+		} GetAnimated waitprocess aload pop
+		%DragBound aload pop 6 -2 roll EnsurePointInRect
+		pop pop
+	} monitor
+	/start_x last_x store /start_y last_y store 
+	/start_line last_line store /start_paragraph last_paragraph store /start_char_position last_char_position store
+	% swap the start and end values if the start values are further into the text than is the end values
+	swap_start_and_end_selection_values_if_necessary
+	selection_range_is_empty {show_caret} if
+} def
+
+/let_user_select_insertion_range { % start_x start_y --
+	% follow the movements of the mouse, selecting the text in reverse video.  
+	% set the insertion start and end global variables when the mouse is released
+	% the start_x and start_y parameters are not aligned to the text, the global values are.
+	hilight_selection_range
+	selection_range_is_empty {show_caret} if
+	2 copy set_insertion_range_to_correspond_to_coordinates
+	/last_x start_x store /last_y start_y store 
+	/last_line start_line store /last_paragraph start_paragraph store /last_char_position start_char_position store
+	InteractionLock {
+		text_rect 4 array astore /DragBound exch store
+		last_x last_y {
+			/end_y exch store
+			/end_x exch store
+			top_paragraph_number top_line_of_top_paragraph Height text_margin sub end_y sub 
+			line_below_given_line_at_distance pop
+			/end_y exch end_y add store
+			/end_line exch store
+			/end_paragraph exch store
+			end_x end_paragraph end_line get_line_dict get_position_of_character_in_line_and_offset
+			/end_x exch end_x exch sub store 
+			/end_char_position exch store
+			hilight_selection_range
+			% make the start value the end value equal so that further hilighting can occur in the next round
+			/start_x end_x store /start_y end_y store 
+			/start_line end_line store /start_paragraph end_paragraph store /start_char_position end_char_position store
+		} GetAnimated waitprocess aload pop
+		%DragBound aload pop 6 -2 roll EnsurePointInRect
+		pop pop
+	} monitor
+	/start_x last_x store /start_y last_y store 
+	/start_line last_line store /start_paragraph last_paragraph store /start_char_position last_char_position store
+	% swap the start and end values if the start values are further into the text than is the end values
+	swap_start_and_end_selection_values_if_necessary
+	selection_range_is_empty {show_caret} if
+} def
+
+/swap_start_and_end_selection_values_if_necessary { % --
+	% if the start and end selection values are reversed, swap them so that the start values occur
+	% closer to the start of the document than do the end values
+	start_paragraph end_paragraph gt
+	start_paragraph end_paragraph eq start_line end_line gt and
+	start_paragraph start_line end_paragraph end_line points_equal start_char_position end_char_position gt and or or {
+		% then the start_line is above the end_line==> swap the start and end values for this procedure only
+		start_paragraph start_line start_char_position start_x start_y
+		end_paragraph end_line end_char_position end_x end_y
+		/start_y exch store /start_x exch store 
+		/start_char_position exch store /start_line exch store /start_paragraph exch store
+		/end_y exch store /end_x exch store 
+		/end_char_position exch store /end_line exch store /end_paragraph exch store
+	} if
+} def
+
+/hilight_selection { % --
+	% hilights/dehilights the selection range/point
+	selection_range_is_empty {
+		show_caret
+	}{
+		hilight_selection_range
+	} ifelse
+} def
+
+/hilight_selection_range { % --
+	% invert the selection range from paragraph start_paragraph, line start_line, character start_char_position
+	% to paragraph end_paragraph, line end_line, character end_char_position
+	% this is called repeatedly from the let_user_select_insertion_range procedure
+	% the "start" variables represent the start of the insertion range to hilight, the "end" variables represent the end
+	% all variables assumed to be defined and adjusted
+	% start and end values may be swapped (ie start further into document than end)
+	gsave 
+	newpath 0 0 Width scroll_width sub text_margin sub Height text_margin sub
+	rectpath clip newpath
+	5 setrasteropcode
+	20 dict begin
+		start_paragraph end_paragraph gt start_paragraph end_paragraph eq start_line end_line gt and or {
+			% then the start_line is above the end_line==> swap the start and end values for this procedure only
+			start_paragraph start_line start_char_position start_x start_y
+			end_paragraph end_line end_char_position end_x end_y
+			/start_y exch def /start_x exch def /start_char_position exch def /start_line exch def /start_paragraph exch def
+			/end_y exch def /end_x exch def /end_char_position exch def /end_line exch def /end_paragraph exch def
+		} if
+		start_paragraph end_paragraph eq start_line end_line eq and {
+			% hilight selection on the same line
+			%start_x start_y end_x start_x sub start_paragraph start_line get_line_dict begin line_height end 
+			%rectpath fill
+			hilight_selection_start_and_end
+		}{
+			% selection range spans more than one line==> three step process
+			% first hilight the top line to end, fully hilight are intermediary lines, then hilight end line to end_x
+			%start_x start_y % x y --
+			%start_paragraph start_line get_line_dict begin
+			%	line_width line_number_of_spaces 1 sub line_width_to_add_to_each_space mul add
+			%	x_location_of_start_of_line add start_x sub % x y w --
+			%	line_height % x y w h --
+			%end
+			%rectpath fill
+			hilight_selection_start
+			start_paragraph start_line
+			{
+				increment_paragraph_and_line {
+					2 copy end_paragraph end_line points_equal {
+						pop pop exit
+					} if
+					2 copy hilight_line
+				}{
+					pop pop exit
+				} ifelse
+			} loop
+			hilight_selection_end
+			%end_paragraph end_line get_line_dict begin
+			%	x_location_of_start_of_line end_y
+			%	end_x 2 index sub line_height
+			%end
+			%rectpath fill
+		} ifelse
+	end
+	grestore
+} def
+
+/show_caret { % --
+	% show the insertion point caret at the selection start (= selection end) position
+	gsave
+		newpath
+		start_x start_y moveto
+		start_paragraph start_line get_line_dict begin
+			0 line_height rlineto
+		end
+		5 setrasteropcode stroke
+	grestore
+} def
+
+/hilight_selection_start_and_end { %  --
+	% called when the line contains the start and end of the insertion range
+	gsave
+		start_char_position end_char_position eq {
+			%show_caret
+			%start_paragraph start_line get_line_dict begin
+			%	start_x start_y end_x start_x sub 1 add line_height
+			%end
+			%5 setrasteropcode rectpath fill
+		}{
+			start_paragraph start_line get_line_dict begin
+				start_x start_y end_x start_x sub line_height
+			end
+			5 setrasteropcode rectpath fill
+		} ifelse
+	grestore
+} def
+
+/hilight_selection_start { %  --
+	% called when the line contains the start of the insertion range
+	gsave
+		start_x start_y % x y --
+		start_paragraph start_line get_line_dict begin
+			%line_width line_number_of_spaces 1 sub line_width_to_add_to_each_space mul add
+			line_width line_number_of_spaces line_width_to_add_to_each_space mul add
+			x_location_of_start_of_line add start_x sub % x y w --
+			line_height % x y w h --
+		end
+		5 setrasteropcode rectpath fill
+	grestore
+} def
+
+/hilight_selection_end { %  --
+	% called when the line contains the end of the insertion range
+	gsave
+		end_paragraph end_line get_line_dict begin
+			x_location_of_start_of_line end_y
+			end_x 2 index sub line_height
+		end
+		5 setrasteropcode rectpath fill
+	grestore
+} def
+
+/x_location_of_start_of_line { % --
+	% return the distance from the left border to the start of the line
+	% the line dict is assumed to be open
+	line_justification {
+		/left {line_left_indent text_margin add}
+		/right {text_width line_width sub line_right_indent sub text_margin add}
+		/left-right {line_left_indent text_margin add}
+		%/middle {text_width line_width sub 2 (4) careful_div text_margin add} % changed for proper indentation...
+		/middle {text_width line_left_indent sub line_right_indent sub line_width sub 2 (4) careful_div
+		text_margin add line_left_indent add}
+	} case
+} def
+
+/hilight_line { % paragraph line  --
+	% hilight the entire line denoted by paragraph, line
+	gsave
+	2 copy top_paragraph_number top_line_of_top_paragraph 4 2 roll vertical_distance_between_lines 3 1 roll
+	get_line_dict begin
+		x_location_of_start_of_line
+		exch Height exch sub text_margin sub line_height sub % x y --
+		%line_width line_number_of_spaces 1 sub line_width_to_add_to_each_space mul add line_height % x y w h --
+		line_width line_number_of_spaces line_width_to_add_to_each_space mul add line_height % x y w h --
+		%text_margin line_left_indent add exch Height exch sub text_margin sub line_height sub line_width line_height 
+		5 setrasteropcode rectpath fill
+	end
+	grestore
+} def
+
+/set_end_x_and_end_y_to_correspond_to_line_position { % --
+		end_char_position page_representation end_paragraph get end_line get get_location_of_character_in_line
+		/end_x exch store
+		top_paragraph_number top_line_of_top_paragraph end_paragraph end_line vertical_distance_between_lines 
+		/end_y text_height 3 -1 roll sub text_margin add
+		page_representation end_paragraph get end_line get begin line_height sub end store
+} def
+
+/set_start_x_and_start_y_to_correspond_to_line_position { % --
+		start_char_position page_representation start_paragraph get start_line get get_location_of_character_in_line
+		/start_x exch store
+		top_paragraph_number top_line_of_top_paragraph start_paragraph start_line vertical_distance_between_lines 
+		/start_y text_height 3 -1 roll sub text_margin add
+		page_representation start_paragraph get start_line get begin line_height sub end store
+} def
+
+/get_location_of_character_in_line { % character_position line_dict -- x_location
+	% return the x location from the left margin of the character at the given position in the line_dict
+	begin
+		x_location_of_start_of_line exch
+		line_phrases {
+			begin
+				phrase_length sub dup 0 le { 
+					% character location is in this phrase
+					phrase_type {
+						/drawing {
+							0 eq {
+								phrase_width add
+								end exit
+							}{
+								end exit
+							} ifelse
+						}
+						/text {
+							phrase_length add
+							phrase_value 0 3 -1 roll getinterval
+							phrase_font_name findfont phrase_font_size scalefont setfont
+							dup 32 number_of_occurences_in_string line_width_to_add_to_each_space mul exch
+							stringwidth pop add add
+							end exit
+						}
+					} case
+				}{
+					% character location is in some further phrase
+					exch phrase_width add phrase_number_of_spaces line_width_to_add_to_each_space mul add exch
+				} ifelse
+			end
+		} forall
+	end
+} def
+
+/get_line_dict { % paragraph_number line_number_in_paragraph -- line_dict
+	% from the page_representation global, retrieve the line_dict indicated by the paragraph_number and line_number_in_paragraph
+	page_representation 3 -1 roll get exch get
+} def
+
+/get_line_and_offset_into_line_from_offset_into_paragraph { % offset_into_paragraph paragraph_number -- line_number offset_into_line
+	% using offset_into_paragraph get the offset_into_line and line_number inside paragraph_number
+	0 3 1 roll
+	page_representation exch get {
+		begin % line_dict
+			line_length sub dup 0 le {
+				% in this line
+				line_length add end exit
+			}{
+				exch 1 add exch
+			} ifelse
+		end
+	} forall
+} def
+
+/get_position_of_character_in_line_and_offset { % x line_dict -- character_number x_offset
+	% return the postion of the character in the line_dict at location x from the left margin
+	% also return the x_offset of the character start to the insertion point x
+	gsave
+	begin
+		x_location_of_start_of_line sub
+		dup 0 le {
+			% then the x coordinate given is before the start of the line
+			0 exch
+		}{
+% 		the following was commented out since the line_width was off by one pixel from the calculated value
+%		dup line_width line_number_of_spaces line_width_to_add_to_each_space mul add ge {
+%			% then the x coordinate given is beyond the end of the line
+%			line_width sub line_length exch
+%		}{
+			{ 0 exch line_phrases {
+				begin
+					phrase_type {
+						/text {
+							phrase_width phrase_number_of_spaces line_width_to_add_to_each_space mul add sub dup 0 le {
+								% insertion is on this phrase
+								{
+										phrase_width phrase_number_of_spaces line_width_to_add_to_each_space mul add add
+										phrase_font_name findfont phrase_font_size scalefont setfont
+										phrase_value {
+											dup 32 eq {
+												character_width line_width_to_add_to_each_space add
+											}{
+												character_width
+											} ifelse
+											dup 3 1 roll sub dup 0 le {
+												% insertion is on this character.  stack:  n char_w width_remaining --
+												2 copy exch (5) careful_div abs .5 gt {
+													add
+												}{
+													exch pop exch 1 add exch % char_pos x_offset
+												} ifelse
+												stop
+											}{
+												% insertion is on some character further into the phrase_value
+												exch pop exch 1 add exch
+											} ifelse
+										} forall 
+								} stopped { 
+									end stop 
+								}{ 
+									% should never happen since check is done to ensure that the x 
+									% is within this phrase
+									%SysBeep (error 1 in get_character_number_in_line) DEBUG
+								} ifelse
+							}{
+								exch phrase_length add exch
+							} ifelse
+						}
+						/drawing {
+							phrase_width sub dup 0 lt {
+								% insertion is on this drawing
+								dup abs phrase_width div .5 gt {
+									phrase_width add
+								}{
+									exch 1 add exch
+								} ifelse
+								end stop
+							}{
+								exch phrase_length add exch
+							} ifelse
+						}
+						/Default {
+							SysBeep (unknown phrase type encountered 3) DEBUG
+						}
+					} case
+				end
+			} forall } stopped not {
+				% should never happen since check is done to ensure that the x is not beyond the end of the line
+				% result will be the same anyway
+				%(error 2 in get_character_number_in_line) DEBUG
+			} if
+%		} ifelse
+		} ifelse
+	end
+	grestore
+} def
+
+/new_get_position_of_character_in_line_and_offset { % x line_dict -- character_number x_offset
+	% return the postion of the character in the line_dict at location x from the left margin
+	% also return the x_offset of the character start to the insertion point x
+	gsave
+	begin
+		{ 0 exch line_phrases {
+			begin
+				phrase_type {
+					/text {
+						phrase_font_name findfont phrase_font_size scalefont setfont
+						phrase_width phrase_number_of_spaces line_width_to_add_to_each_space mul add sub dup 0 le {
+							% insertion is on this phrase
+							{
+									phrase_width phrase_number_of_spaces line_width_to_add_to_each_space mul add add
+									phrase_value {
+										dup 32 eq {
+											character_width line_width_to_add_to_each_space add
+										}{
+											character_width
+										} ifelse
+										dup 3 1 roll sub dup 0 le { 
+											% insertion is on this character.  stack:  n char_w width_remaining --
+											2 copy exch (5) careful_div abs .5 gt {
+												add
+											}{
+												exch pop exch 1 add exch
+											} ifelse
+											stop
+										}{
+											% insertion is on some character further into the phrase_value
+											exch pop exch 1 add exch
+										} ifelse
+									} forall 
+							} stopped { 
+								end stop 
+							}{ 
+								pop pop
+								line_length
+								x_location_of_start_of_line
+								line_width line_number_of_spaces line_width_to_add_to_each_space mul add
+								SysBeep end stop
+							} ifelse
+						}{
+							exch phrase_length add exch
+						} ifelse
+					}
+					/drawing {
+						phrase_width sub dup 0 lt {
+							% insertion is on this drawing
+							phrase_width add
+							end stop
+						}{
+							exch phrase_length add exch
+						} ifelse
+					}
+					/Default {
+						SysBeep (unknown phrase type encountered 4) DEBUG
+					}
+				} case
+			end
+		} forall } stopped not {
+			% should never happen since check is done to ensure that the x is not beyond the end of the line
+			% result will be the same anyway
+			%(error 2 in get_character_number_in_line) DEBUG
+			
+		} if
+	end
+	grestore
+} def
+
+%/get_character_at_distance { % line_dict  -- character_position_in_line
+%	% splits the string into prefix and suffix such that the prefix has a width less than width in current font
+%	% and the string is terminated with a space (if possible).  return boolean split_at_space = true if string is split at a space
+%	{ 0 0 3 index {
+%		character_width 2 index add dup 4 index ge {
+%			pop 4 1 roll pop pop split_string_at_closest_space 1 index stringwidth pop 3 1 roll stop
+%		}{
+%			3 1 roll 1 add exch pop
+%		} ifelse 
+%	} forall } stopped not {
+%		pop exch pop exch ()
+%	} if
+%} def
+
+/scroll_down { % --
+	% nudge the scroll bar down so that one line disappears off the top of the object
+	top_paragraph_number top_line_of_top_paragraph increment_paragraph_and_line {
+		top_paragraph_number top_line_of_top_paragraph
+		4 2 roll
+		% old_top_paragraph_number old_top_line_of_top_paragraph top_paragraph_number top_line_of_top_paragraph --
+		/top_line_of_top_paragraph exch store /top_paragraph_number exch store
+		set_scroll_based_upon_current_top_line
+		2 copy get_line_dict begin
+			0 Height text_margin sub line_height sub Width scroll_width sub line_height
+			rectpath FillColor SetColor fill
+			newpath text_rect rectpath 0 line_height copyarea
+			0 0 Width scroll_width sub line_height rectpath FillColor SetColor fill
+			% old_top_paragraph_number old_top_line_of_top_paragraph --
+			text_height line_below_given_line_at_distance {
+				2 index 2 index get_line_dict /line_height get add
+				0 exch line_height add text_margin add draw_single_page_from_point %{pop pop} if
+			}{
+				pop pop pop
+			} ifelse
+		end
+	}{
+		 pop pop
+	} ifelse
+} def
+
+/scroll_up { % --
+	% nudge the scroll bar up so that a new line appears the top of the object
+	top_line_of_top_paragraph 0 gt {
+		/top_line_of_top_paragraph top_line_of_top_paragraph 1 sub store
+		true
+	}{
+		top_paragraph_number 0 gt {
+			/top_paragraph_number top_paragraph_number 1 sub store
+			/top_line_of_top_paragraph page_representation top_paragraph_number get length 1 sub store
+			true
+		}{
+			false
+		} ifelse
+	} ifelse
+	{
+		% the page needs refreshing
+		% scroll the canvas down by line_height
+		set_scroll_based_upon_current_top_line	
+		top_paragraph_number top_line_of_top_paragraph get_line_dict begin
+			newpath text_rect rectpath 0 line_height neg copyarea
+			% erase the top_line
+			0 Height text_margin sub line_height sub Width scroll_width sub line_height
+			rectpath FillColor SetColor fill
+			%set_start_x_and_start_y_to_correspond_to_line_position
+			%set_end_x_and_end_y_to_correspond_to_line_position
+			top_paragraph_number top_line_of_top_paragraph 0 text_height text_margin add draw_line pop pop
+		end
+	} if
+} def
+
+% not working yet...
+%/drag_scroll_down { % x y --
+%	% scroll down while the user has the mouse button depressed in the down scroll 
+%	{
+%		DragX DragY in_scroll_down {
+%			scroll_down
+%		} if
+%	} loop
+%} def
+
+/drag_elevator { % x y --
+	% follows the movements of the mouse dragging the elevator to a new scroll position
+		InteractionLock {
+			scroll_width 2 (6) careful_div shaft_rect insetrect 4 array astore /DragBound exch store
+			2 copy {
+					DragBound aload pop 6 -2 roll EnsurePointInRect
+					exch pop scroll_width 2 (7) careful_div 3 mul sub Height scroll_width 3 mul sub (8) careful_div 1 exch sub
+					/last_scroll scroll store
+					erase_elevator
+					/scroll exch store 
+					scroll last_scroll ne {
+						% draw_scroll_elevator_and_shaft
+						set_current_top_line_based_upon_scroll 
+						% set_scroll_based_upon_current_top_line
+						%draw_scroll_bar
+						draw_elevator 
+						%draw_page
+					} if
+			} GetAnimated waitprocess aload pop
+		} monitor
+		pop pop
+		% set_start_x_and_start_y_to_correspond_to_line_position
+		% set_end_x_and_end_y_to_correspond_to_line_position
+		% SysBeep
+		% draw_page
+} def
+
+/set_scroll_based_upon_current_top_line { % --
+	% the scroll location can be estimated from the top_paragraph_number and the top_line_of_top_paragraph
+	% this is only an estimate.  calculating this exactly would impede performance
+	% scroll = tpn/#p + (tlotp/#litp-1)/#p
+	% where tpn = top_paragraph_number, #p = number of paragraphs in total, 
+	% tlotp = top_line_of_top_paragraph, #litp = number of lines in the top paragraph
+	% when the scroll is 0.0 the top line of the document will be at the top
+	% when the scroll is 1.0 the bottom line of the document will be at the top
+	% note that the term tlotp/#litp-1 < 1
+	last_top_paragraph_number last_top_line_of_top_paragraph top_paragraph_number top_line_of_top_paragraph vertical_distance_between_lines
+	/start_y start_y 2 index add store
+	/end_y end_y 3 -1 roll add store
+	/last_top_paragraph_number top_paragraph_number store
+	/last_top_line_of_top_paragraph top_line_of_top_paragraph store
+	/scroll 
+		top_paragraph_number page_representation length (9) careful_div % a rough fraction of the scroll
+		top_line_of_top_paragraph page_representation top_paragraph_number get
+		length 1 sub dup 0 eq {pop pop 0} {(10) careful_div} ifelse
+		page_representation length (11) careful_div % a more refined fraction to be added
+	add store
+	draw_scroll_bar
+	%draw_scroll_elevator_and_shaft
+} def
+
+/set_current_top_line_based_upon_scroll { % --
+	% set the top_paragraph_number and top_line_of_top_paragraph based upon the scroll
+	% it is assumed that the scroll is in [0, 1]
+	% scroll = tpn/#p + (tlotp/#litp-1)/#p and tlotp/#litp-1 < 1 (see comment in set_scroll_based_upon_current_top_line)
+	% therefore tpn = trunc (#p * scroll) and tlotp = (#p * scroll - trunc (#p * scroll)) * (#litp -1) * #p
+	% this will work for all values of scroll < 1.0
+	scroll 1 ge {
+		/top_paragraph_number page_representation length 1 sub store
+		/top_line_of_top_paragraph page_representation top_paragraph_number get length 1 sub store
+	}{
+		/top_paragraph_number page_representation length scroll mul cvi store
+		/top_line_of_top_paragraph page_representation length scroll mul top_paragraph_number sub
+		page_representation top_paragraph_number get length 1 sub mul cvi store
+	} ifelse
+} def
+
+/in_text { % x y -- boolean
+	% return true iff the given x y is in the text
+	text_rect 6 -2 roll PointInRect
+} def
+
+/in_elevator { % x y -- boolean
+	% return true iff the given x y is inside the elevator
+	elevator_rect 6 -2 roll PointInRect
+} def
+
+/in_scroll_up { % x y -- boolean
+	% return true iff the given x y is inside the scroll up button
+	up_arrow_rect 6 -2 roll PointInRect
+} def
+
+/in_scroll_down { % x y -- boolean
+	% return true iff the given x y is inside the scroll down button
+	down_arrow_rect 6 -2 roll PointInRect
+} def
+
+/in_page_up { % x y -- boolean
+	% return true iff the given x y is inside the page up area
+	2 copy shaft_rect 6 -2 roll PointInRect {
+		elevator_rect point_above_rect
+	}{
+		pop pop false
+	} ifelse
+} def
+
+/in_page_down { % x y -- boolean
+	% return true iff the given x y is inside the page down area
+	2 copy shaft_rect 6 -2 roll PointInRect {
+		elevator_rect point_below_rect
+	}{
+		pop pop false
+	} ifelse
+} def
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	support routines
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+/draw_drawing_scaled_to_rect { % x y w h drawing --
+	% draw the given drawing so that it is scaled to fit inside the given rect
+	1 6 2 roll insetrect 5 4 roll
+	gsave
+	newpath 5 -2 roll translate
+	dup /Path ObjectSend pathbbox 4 2 roll pop pop
+	4 -1 roll exch (12) careful_div exch 4 -1 roll exch (13) careful_div exch scale
+	printing_in_progress {
+		%[/SysBeep] $AppendCode
+	}{
+		DrawDrawing
+	} ifelse
+	grestore
+} def
+
+/fsay { % any --
+	[exch] /edit_node /ValueDisplay /Value FindObject Send
+} def
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+/set_canvas {	% --
+	currentcanvas MyCanvas ne {MyCanvas setcanvas} if
+} cdef
+
+/open_canvas {	% --
+	MyCanvas null eq {
+		/MyCanvas ParentCanvas NewCanvas store
+		Cursor MyCanvas SetCursor
+		MyCanvas /Retained true put
+		MyCanvas /SaveBehind SaveBehind put
+		MyCanvas CanvasInfo begin
+		/CanvasName (Canvas Object) def
+		/OnUpdate {NIL /OnUpdate Self Send} def
+		/OnLeft {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnLeft MyStack QuickSend
+			} {
+				NIL /OnLeft Self Send
+			} ifelse
+		} def
+		/OnMiddle {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnMiddle MyStack QuickSend
+			} {
+				NIL /OnMiddle Self Send
+			} ifelse
+		} def
+		/OnRight {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnRight MyStack QuickSend
+			} {
+				NIL /OnRight Self Send
+			} ifelse
+		} def
+		/OnEnter {EditMode? not {NIL /OnEnter Self Send} if} def
+		/OnExit {EditMode? not {NIL /OnExit Self Send} if} def
+		/OnAscii {
+			EditMode? not {
+				[LastEvent /ClientData get] /OnAscii Self Send
+			} if
+		} def
+		end
+		MyStack /Updated? 2 copy get
+		x y Width Height Reshape
+		put
+	} if
+	Visible? {MyCanvas MapCanvas} if
+} def
+
+
+/OnOpen { % --
+	% called by the system when the stack is first opened
+	180 statusdict_setjobtimeout
+	open_canvas %/OnOpen SuperDo
+	set_canvas %/SetCanvas SuperDo
+	%/contents [
+	%	new_paragraph begin /para_phrases [ new_phrase ] def currentdict end
+	%] store
+	build_font_size_menu
+	build_colour_menus
+	build_underline_menu
+	build_drawing_menu
+	build_edit_menu
+	build_font_menu
+	build_hypertext_menu
+	build_justification_menu
+	build_utility_menu
+	build_word_processor_menu
+	initialize_from_contents
+} def
+
+/initialize_from_contents { % --
+	SetCanvas initgraphics
+	/top_paragraph_number 0 store
+	/top_line_of_top_paragraph 0 store
+	/page_representation contents convert_to_pages store
+	%/current_page top_paragraph_number get_page_starting_with_paragraph store 
+	/start_paragraph 0 def /start_line 0 def /start_char_position 0 def
+	set_start_x_and_start_y_to_correspond_to_line_position
+	/end_paragraph 0 def /end_line 0 def /end_char_position 0 def
+	set_end_x_and_end_y_to_correspond_to_line_position
+	% draw_page
+	set_scroll_based_upon_current_top_line
+} def
+
+/OnStackSize { % --
+	% called by the system when the size of the stack is changed
+	%/start_offset_into_paragraph  start_char_position start_line start_paragraph get_char_offset_into_paragraph store
+	%/end_offset_into_paragraph end_char_position end_line end_paragraph get_char_offset_into_paragraph store
+	null null null null Position
+} def
+
+/OnSize { % --
+	x y Width Height
+	/Height exch store
+	/Width exch store
+	Matrix aload pop pop pop 6 -2 roll matrix astore
+	/Matrix exch store
+	gsave
+	ParentCanvas setcanvas
+	x y translate
+	0 0 Width Height rectpath
+	MyCanvas ReshapeCanvas
+	MyStack /Updated? true put
+	grestore
+	OnUpdate
+} def
+
+/OnUpdate_old { % --
+	% called by the system when the object needs to be redrawn
+	%/current_page top_paragraph_number get_page_starting_with_paragraph store 
+	/OnUpdate DEBUG
+	/start_offset_into_paragraph  start_char_position start_line start_paragraph get_char_offset_into_paragraph store
+	/end_offset_into_paragraph end_char_position end_line end_paragraph get_char_offset_into_paragraph store
+	/page_representation contents convert_to_pages store
+	start_offset_into_paragraph start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+	/start_char_position exch store /start_line exch store
+	end_offset_into_paragraph end_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+	/end_char_position exch store /end_line exch store
+	set_start_x_and_start_y_to_correspond_to_line_position
+	set_end_x_and_end_y_to_correspond_to_line_position
+	set_scroll_based_upon_current_top_line
+	draw_page
+	%hilight_selection_range
+} def
+
+/Draw { % --
+	% called by the system when the object needs to be redrawn
+	%/current_page top_paragraph_number get_page_starting_with_paragraph store 
+	%Sender DEBUG
+	printing_in_progress not MyCanvas null ne and NeedsDraw? and {
+		%Self /ObjectName get DEBUG
+		draw_page
+		set_scroll_based_upon_current_top_line
+	} if
+} def
+
+/character_width { % character_number -- width_in_current_font
+	% return the width, in pixels, of the character represented by character_number
+	ascii_to_string stringwidth pop
+} def
+
+/ascii_to_string { % ascii_character_number -- string
+	% convert the given ascii_character_number to a string
+	1 string dup 0 4 -1 roll put
+} def
+
+/get_string_of_width_less_than { % string width  -- actual_width prefix suffix
+	% splits the string into prefix and suffix such that the prefix has a width less than width in current font
+	{ 0 0 3 index {
+		character_width 2 index add dup 4 index ge {
+			pop 4 -1 roll split_string 4 -1 roll pop stop
+		}{
+			3 1 roll 1 add exch pop
+		} ifelse 
+	} forall } stopped not {
+		pop exch pop exch ()
+	} if
+} def
+
+/get_suffix_interval { % string offset -- suffix
+	% return the suffix string of string offset characters into the string
+	% eg (abcd) 2 get_suffix_interval --> (cd)
+	1 index length 1 index sub getinterval
+} def
+
+/get_prefix_interval { % string offset -- prefix
+	% return the prefix string of string offset characters into the string
+	% eg (abcde) 2 get_prefix_interval --> (ab)
+	0 exch getinterval
+} def
+
+/get_common_prefix { % string1 string2 -- common_prefix
+	% return the common prefix of string1 and string2 (possibly ())
+	1 index length 1 index length lt {exch} if
+	0 exch {
+		2 index 2 index get eq {
+			1 add
+		}{
+			exit
+		} ifelse
+	} forall
+	get_prefix_interval
+} def
+
+/get_space_terminated_string_of_width_less_than { % string width  -- prefix_width prefix suffix
+	% splits the string into prefix and suffix such that the prefix has a width less than width in current font
+	% and the string is terminated with a space (if possible).
+	% it is assumed that the currentfont is the desired font for stringwidth
+	{ 0 0 3 index {
+		character_width 2 index add dup 4 index ge {
+			pop 4 1 roll pop pop split_string_at_closest_space 1 index stringwidth pop 3 1 roll stop
+		}{
+			3 1 roll 1 add exch pop
+		} ifelse 
+	} forall } stopped not {
+		pop exch pop exch ()
+		%pop pop pop stringwidth pop exch ()
+	}{
+	} ifelse
+} def
+
+/get_string_without_leading_spaces { % string -- string_without_leading_spaces
+	% return a string without leading white space
+	{ 0 1 2 index length 1 sub {
+		1 index 1 index get (\r\n\t ) Member not {
+			exch split_string exch pop stop
+		}{
+			pop
+		} ifelse
+	} for } stopped not {
+		pop ()
+	} if
+} def
+
+%/split_string_at_closest_space { % position string -- prefix suffix
+%	% split the string at a position which is closest to a space (<= to position)
+%	% eg 5 (abc defg) split_string --> (abc ) (defg)
+%	exch 1 sub 0 max exch %???%
+%	{1 index -1 0 {
+%		dup 2 index exch get 32 eq {
+%			3 -1 roll pop 1 add exch split_string stop
+%		}{
+%			pop
+%		} ifelse
+%	} for } stopped not {
+%		split_string
+%	} if
+%} def
+
+/split_string_at_closest_space { % position string -- prefix suffix
+	% split the string at a position which is closest to a space (<= to position)
+	% eg 5 (abc defg) split_string --> (abc ) (defg)
+	1 index 0 eq {
+		exch pop () exch
+	}{
+		exch 1 sub exch
+		{1 index -1 0 {
+			dup 2 index exch get 32 eq {
+				3 -1 roll pop 1 add exch split_string stop
+			}{
+				pop
+			} ifelse
+		} for } stopped not {
+			exch 1 add exch split_string
+		} if
+	} ifelse
+} def
+
+/split_string { % position string -- prefix suffix
+	% split the string at position
+	% eg 1 (abc) split_string --> (a) (bc)
+	dup 0 3 index getinterval
+	3 1 roll
+	exch 1 index length 1 index sub getinterval
+} def
+
+/number_of_occurences_in_string { % string character_number -- number_of_occurences
+	% return the number of occurences of the character_number in the given string
+	0 3 2 roll {
+		2 index eq {
+			1 add
+		} if
+	} forall
+	exch pop
+} def
+
+/get_number_of_spaces_at_end_of_string { % string -- number_of_spaces_at_end
+	% return the number of spaces at the end of the string
+	dup () eq {
+		0
+	}{
+		0 exch dup length 1 sub -1 0 {
+			1 index exch get 32 eq {
+				exch 1 add exch
+			}{
+				exit
+			} ifelse
+		} for pop
+	} ifelse
+} def
+
+/remove_spaces_from_end_of_string { % string -- string_without_terminating_spaces
+	% remove any spaces which might be at the end of the string and return the string_without_terminating_spaces
+	dup get_number_of_spaces_at_end_of_string
+	0 exch 2 index length sub neg getinterval
+} def
+
+/point_above_rect { % x y rx ry rw rh -- boolean
+	% return true iff x y is above the given rect
+	3 -1 roll add 4 -1 roll lt % x rx rw boolean --
+	4 1 roll pop pop pop
+} def
+
+/point_below_rect { % x y rx ry rw rh -- boolean
+	% return true iff x y is above the given rect
+	pop pop  3 -1 roll gt 3 1 roll pop pop
+} def
+
+/points_equal { % x y x' y' -- boolean
+	% return true iff x = x' and y = y'
+	3 2 roll eq 3 1 roll eq and
+} def
+
+/between { % a b c -- boolean
+	% return true iff b is in [a,c] or [c,a] (ie if a b c is a nonmonotonically increasing sequence)
+	1 index sub 3 1 roll sub mul 0 le
+} def
+
+/entry_exists_as_value { % value dict -- boolean
+	% return true iff the value occurs as a value entry in dict
+	% eg 5 dict begin /x 5 def currentdict end 5 exch entry_exists_as_value -- true
+	% eg 5 dict begin /x 4 def currentdict end 5 exch entry_exists_as_value -- false
+	false exch {
+		exch pop 2 index eq {
+			pop true exit
+		} if
+	} forall
+	exch pop
+} def
+
+/widthshowstringwidth { % cx cy char string -- wx wy
+	% return the width of the string (as in stringwidth) if the string
+	% were displayed using widthshow
+	dup 3 -1 roll number_of_occurences_in_string % cx cy string n --
+	exch stringwidth 5 2 roll % wx1 wy1 cx cy n --
+	dup 4 -1 roll mul 3 1 roll mul
+	AddPoints
+} def
+
+/is_suffix { % string possible_suffix -- boolean
+	% obsolete?
+	search {
+		3 -1 roll () eq {
+			pop pop true
+		}{
+			pop pop false
+		} ifelse
+	}{
+		pop false
+	} ifelse
+} def
+
+/union_array { % array1 array2 -- union_array
+	% return an array which contains the union of the elements of the given arrays
+	% this works in the safest possible manner - append and then remove_duplicates
+	append remove_duplicates
+} def
+
+/remove_from_array { % array possible_member --  array_without_possible_member
+	% remove all occurences of possible_mmber from array.
+	[ 3 1 roll exch {
+		2 copy eq {
+			pop
+		}{
+			exch
+		} ifelse 
+	} forall pop]
+} def
+
+/sets_equal { % array1 array2 -- boolean
+	% return true iff all the elements in array1 are in array2 and vice versa
+	{
+		2 copy length exch length ne {stop} if
+		dup {
+			2 index Member not {stop} if
+		} forall
+		exch dup {
+			2 index Member not {stop} if
+		} forall
+	} stopped {
+		pop pop false
+	}{
+		pop pop true
+	} ifelse
+} def
+
+/difference_array { % array1 array2 -- difference_array
+	% return an array which contains the elements of array1 which do not occur in array2
+	{
+		remove_from_array
+	} forall
+} def
+
+/remove_duplicates { % array -- set
+	% return an array which contains all of the elements of the given array without duplicate elements
+	% ie return a set.
+	[ exch {
+		counttomark 1 sub -1 1 {
+			index 1 index eq {
+				pop
+			} if
+		} for
+	} forall]
+} def
+
+/equal { % any any' -- boolean
+	% return true iff any = any'
+	% same as eq except that distinct arrays are equal but not eq
+	2 copy eq {
+		pop pop true
+	}{
+		2 copy type /arraytype eq exch type /arraytype eq and {
+			arraysequal?
+		}{
+			pop pop false
+		} ifelse
+	} ifelse
+} def			
+
+/intersection_rect {	% rect1 rect2 -- intersection_rect flag
+	% return the rect which is the intersection of rect1 and rect2
+	% set the flag to false if they are disjoint
+	8 copy rectsoverlap {
+		rect2points 8 4 roll rect2points
+		5 -1 roll min exch 5 -1 roll min exch
+		4 2 roll
+		5 -1 roll max exch 5 -1 roll max exch
+		Points2Rect true
+	}{
+		1 1 8 {pop pop} for false
+	} ifelse
+} def
+
+/change_all_characters_to { % string old_char new_char -- string'
+	% change all occurences of old_char to new_char in string
+	0 1 4 index length 1 sub {
+		3 index 1 index get 3 index eq {
+			3 index exch 2 index put
+		}{
+			pop
+		} ifelse
+	} for
+	pop pop
+} def
+
+/insert_string_into_string { % insert start end string -- string
+	% replace the characters in postions start to end-1 inclusive of string with
+	% the given insert string
+	% eg:	66 0 1 (abc) insert_character_into_string --> (Bbc)
+	dup 0 5 -1 roll getinterval
+	4 -1 roll append
+	3 1 roll dup length 2 index sub exch 3 1 roll getinterval append
+} def
+
+%/change_attribute_in_selected_phrases_old { % attribute_value attribute_name --
+%	10 dict begin
+%		/attribute_name exch def
+%		/attribute_value exch def
+%		start_paragraph end_paragraph lt {
+%			contents start_paragraph get begin
+%				[ start_char_position start_line start_paragraph get_char_offset_into_paragraph para_phrases {
+%					begin
+%						dup 0 le {
+%							currentdict attribute_name attribute_value put currentdict update_phrase_properties exch end
+%						}{
+%							phrase_length sub dup 0 le {
+%								dup 0 eq {	% at start of phrase==> change the attribute for the entire phrase
+%									currentdict attribute_name attribute_value put 
+%									currentdict update_phrase_properties exch end
+%								}{	% split the phrase, changing the latter portion to the new attribute
+%									currentdict 1 index phrase_length add split_phrase_at_position
+%									dup attribute_name attribute_value put
+%									update_phrase_properties exch update_phrase_properties exch
+%									3 -1 roll end
+%								} ifelse
+%							}{
+%								currentdict exch end
+%							} ifelse
+%						} ifelse
+%					% end (embedded in code above)
+%				} forall pop]
+%				/para_phrases exch def
+%			end
+%			page_representation start_paragraph contents start_paragraph get convert_paragraph_to_lines put
+%			start_paragraph 1 add 1 end_paragraph 1 sub {
+%				contents 1 index get begin
+%					[ para_phrases {
+%						dup attribute_name attribute_value put 
+%						update_phrase_properties
+%					} forall ]
+%					/para_phrases exch def
+%					currentdict
+%				end
+%				convert_paragraph_to_lines page_representation 3 1 roll put
+%			} for
+%			contents end_paragraph get begin
+%				[ end_char_position end_line end_paragraph get_char_offset_into_paragraph para_phrases {
+%					begin
+%						dup 0 le {
+%							currentdict exch end
+%						}{
+%							phrase_length sub dup 0 le {
+%								dup 0 eq {	% entire phrase remains unchanged
+%									currentdict exch end
+%								}{	% split phrase changing attribute in former portion
+%									currentdict 1 index phrase_length add split_phrase_at_position
+%									exch dup attribute_name attribute_value put
+%									update_phrase_properties exch update_phrase_properties
+%									3 -1 roll end
+%								} ifelse
+%							}{
+%								currentdict attribute_name attribute_value put currentdict update_phrase_properties exch end
+%							} ifelse
+%						} ifelse
+%					% end (embedded in code above)
+%				} forall pop]
+%				/para_phrases exch def
+%			end
+%			page_representation end_paragraph contents end_paragraph get convert_paragraph_to_lines put
+%			set_start_x_and_start_y_to_correspond_to_line_position
+%			set_end_x_and_end_y_to_correspond_to_line_position
+%		}{
+%			% the selection range is within one paragraph
+%			contents start_paragraph get begin
+%			[ 	
+%				start_char_position start_line start_paragraph get_char_offset_into_paragraph 
+%				end_char_position end_line end_paragraph get_char_offset_into_paragraph 
+%				1 index sub exch
+%				para_phrases {
+%					begin
+%						dup 0 le { % selection start has already been passed
+%							1 index 0 le { % phrase is after selection
+%								currentdict 3 1 roll end
+%							}{
+%								exch dup phrase_length sub exch 1 index 0 le {
+%									% end of selection occurs in this phrase
+%									currentdict 2 index phrase_length add split_phrase_at_position
+%									exch dup attribute_name attribute_value put
+%									update_phrase_properties exch update_phrase_properties
+%									4 2 roll end
+%								}{	% phrase still completely in selection range
+%									currentdict attribute_name attribute_value put 
+%									currentdict update_phrase_properties 
+%									4 2 roll end
+%								} ifelse
+%							} ifelse
+%						}{	% have not found selection start yet
+%							phrase_length sub dup 0 le { % start of selection has been found
+%								exch 1 index add exch
+%								currentdict 1 index phrase_length add split_phrase_at_position
+%								dup attribute_name attribute_value put
+%								update_phrase_properties exch update_phrase_properties exch
+%								4 2 roll end
+%							}{
+%								currentdict 3 1 roll end
+%							} ifelse
+%						} ifelse
+%					% end (embedded in code above)
+%				} forall pop pop
+%			]
+%			/para_phrases exch def
+%			end
+%			page_representation end_paragraph contents end_paragraph get convert_paragraph_to_lines put
+%			set_start_x_and_start_y_to_correspond_to_line_position
+%			set_end_x_and_end_y_to_correspond_to_line_position
+%		} ifelse
+%	end
+%	draw_page
+%} def
+
+/change_attribute_in_selected_phrases { % attribute_value attribute_name --
+	10 dict begin
+		/attribute_name exch def
+		/attribute_value exch def
+		/start_offset_into_pargraph start_char_position start_line start_paragraph get_char_offset_into_paragraph def
+		/end_offset_into_pargraph end_char_position end_line end_paragraph get_char_offset_into_paragraph def
+		start_paragraph end_paragraph lt {
+			% three step process:  start_pargraph intermediate paragraphs end_paragraph
+			contents start_paragraph get begin
+				start_offset_into_pargraph
+				para_phrases split_phrases_at_position
+				[ exch {
+					dup attribute_name attribute_value put
+					update_phrase_properties
+				} forall ]
+				append
+				/para_phrases exch def
+				currentdict defragment_paragraph pop
+			end
+			page_representation start_paragraph contents start_paragraph get convert_paragraph_to_lines put
+			start_paragraph 1 add 1 end_paragraph 1 sub {
+				contents 1 index get begin
+					[ para_phrases {
+						dup attribute_name attribute_value put 
+						update_phrase_properties
+					} forall ]
+					/para_phrases exch def
+					currentdict defragment_paragraph
+				end
+				convert_paragraph_to_lines page_representation 3 1 roll put
+			} for
+			contents end_paragraph get begin
+				end_offset_into_pargraph
+				para_phrases split_phrases_at_position exch
+				[ exch {
+					dup attribute_name attribute_value put
+					update_phrase_properties
+				} forall ]
+				exch append
+				/para_phrases exch def
+				currentdict defragment_paragraph pop
+			end
+			page_representation end_paragraph contents end_paragraph get convert_paragraph_to_lines put		
+		}{
+			% selection all in one paragraph
+			contents start_paragraph get begin
+				start_offset_into_pargraph
+				end_offset_into_pargraph
+				1 index sub exch
+				para_phrases split_phrases_at_position
+				3 2 roll exch
+				split_phrases_at_position exch
+				[ exch {
+					dup attribute_name attribute_value put
+					update_phrase_properties
+				} forall ]
+				exch
+				append append
+				/para_phrases exch def
+				currentdict defragment_paragraph pop
+			end
+			page_representation start_paragraph contents start_paragraph get convert_paragraph_to_lines put
+		} ifelse
+		start_offset_into_pargraph start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+		/start_char_position exch store /start_line exch store
+		set_start_x_and_start_y_to_correspond_to_line_position
+		end_offset_into_pargraph end_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+		/end_char_position exch store /end_line exch store
+		set_end_x_and_end_y_to_correspond_to_line_position
+	end
+} def
+
+/split_phrases_at_position { % location [phrase phrase .. phrase] -- [phrase phrase .. phrase]' [phrase phrase .. phrase]''
+	% return two arrays of phrases such that the cumulative length of the first is location
+	% and the second is the remiander.  does not return 0-length phrases but perphaps 0-length arrays
+	2 copy
+	% phrases before the split
+	[ 3 1 roll {
+		begin
+		dup 0 eq {
+			end exit
+		} if
+		phrase_length sub dup 0 le {
+			dup 0 eq {
+				currentdict exch end exit
+			}{
+				phrase_type /text eq {
+					currentdict 1 index phrase_length add split_phrase_at_position pop
+					exch end exit
+				}{
+					currentdict end exit
+				} ifelse
+			} ifelse
+		}{
+			currentdict exch end
+		} ifelse
+	} forall pop ]
+	3 1 roll
+	% phrases after the split
+	[ 3 1 roll {
+		begin
+		dup 0 le {
+			currentdict exch end
+		}{
+			phrase_length sub dup 0 le {
+				dup 0 eq {
+					end
+				}{
+					phrase_type /text eq {
+						currentdict 1 index phrase_length add split_phrase_at_position exch pop
+						exch end
+					}{
+						currentdict end
+					} ifelse
+				} ifelse
+			}{
+				end
+			} ifelse
+		} ifelse
+	} forall pop ]
+} def
+
+/test_split { % --
+	start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	contents start_paragraph get /para_phrases get split_phrases_at_position
+	{begin phrase_value end say} forall
+	(----) say
+	{begin phrase_value end say} forall
+} def
+
+/update_phrase_properties { % phrase_dict -- phrase_dict
+	% update the properties of the phrase
+	% this should be called whenever an attribute of the phrase has been changed
+	% typically the phrase_font_name phrase_font_size phrase_value requires that this routine be called
+	gsave
+		begin
+			phrase_type {
+				/text {
+					/phrase_length phrase_value length def
+					%/phrase_font phrase_font_name findfont phrase_font_size scalefont def
+					phrase_font_name findfont phrase_font_size scalefont setfont
+					/phrase_height phrase_font_name findfont phrase_font_size scalefont fontheight def
+					/phrase_descent phrase_font_name findfont phrase_font_size scalefont fontdescent def
+					/phrase_width phrase_value stringwidth pop def
+				}
+				/drawing {
+					/phrase_length 1 def
+					phrase_drawing /Path ObjectSend pathbbox
+						/phrase_height exch def
+						/phrase_width exch def
+					pop pop
+				}
+				/Default {
+					(unknown phrase type) DEBUG
+				}
+			} case
+			currentdict
+		end
+	grestore
+} def
+
+/update_para_properties { % para_dict -- para_dict
+	% update the para_dict to conform to its contents
+	begin
+		/para_length 0 para_phrases {/phrase_length get add} forall def 
+	currentdict end
+} def
+
+/split_phrase_at_position { % phrase_dict position -- phrase_dict1 phrase_dict2
+	% split the phrase_dict into two phrase_dicts at the character location given
+	% if the character location is at the start or the end of the phrase, return the original phrase dict
+	% NB remember to call update_phrase_properties to reinitialize the phrase properties
+	exch begin
+		phrase_type {
+			/text {
+				phrase_value split_string
+				currentdict 20 dict copy dup
+				/phrase_length 3 index length put dup
+				/phrase_value 4 -1 roll put exch
+				currentdict 20 dict copy dup
+				/phrase_length 3 index length put dup
+				/phrase_value 4 -1 roll put
+				exch
+			}
+			/drawing {
+				(erorr in split_phrase_at_position) DEBUG
+			}
+		} case
+	end
+} def
+
+/replace_selection_range_with_string_containing_possible_control_characters { % replace_string --
+	% special case of replace_selection_range_with_string where the string may contain control characters
+	% control characters recognized:  \b (backspace)  \n (new line)
+	(\n) search {
+		replace_selection_range_with_string_containing_possible_control_characters
+		pop % (\n)
+		split_paragraph_at_selection_start
+		replace_selection_range_with_string_containing_possible_control_characters
+		set_scroll_based_upon_current_top_line
+	}{
+		(\177) search {
+			replace_selection_range_with_string
+			pop
+			move_selection_start_back_by_one_character
+			%start_char_position start_line start_paragraph get_char_offset_into_paragraph exch
+			replace_selection_range_with_string_containing_possible_control_characters
+			%start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+			%/start_char_position exch store
+			%/start_line exch store
+			%set_start_x_and_start_y_to_correspond_to_line_position
+		}{
+			replace_selection_range_with_string
+		} ifelse
+	} ifelse
+} def
+
+/move_selection_start_back_by_one_character { % --
+	% assume that the selection range is an insertion point and move the selection start back by one character
+	% if selection start is at the top of the document, do nothing
+	start_char_position 0 gt {
+		/start_char_position start_char_position 1 sub store
+	}{
+		start_line 0 gt {
+			/start_line start_line 1 sub store
+			/start_char_position page_representation start_paragraph get start_line get /line_length get store
+		}{
+			start_paragraph 0 gt {
+				/start_paragraph start_paragraph 1 sub store
+				/start_line page_representation start_paragraph get length 1 sub store
+				/start_char_position page_representation start_paragraph get start_line get /line_length get store
+			} if
+		} ifelse
+	} ifelse
+	set_start_x_and_start_y_to_correspond_to_line_position hilight_selection_range
+} def
+
+%/move_selection_start_back_by_one_character_new { % --
+%	% assume that the selection range is an insertion point and move the selection start back by one character
+%	% if selection start is at the top of the document, do nothing
+%	start_char_position start_line start_paragraph get_char_offset_into_paragraph dup DEBUG dup 0 gt {
+%		1 sub start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+%		/start_char_position exch store
+%		/start_line exch store
+%	}{
+%		pop
+%	} ifelse
+%	set_start_x_and_start_y_to_correspond_to_line_position hilight_selection_range
+%} def
+
+/split_paragraph_at_selection_start { % --
+	% split the paragraph containing selection start into two paragraphs
+	% set the selection range to an insertion point at the beginning of the latter paragraph
+	[ 
+		start_char_position start_line start_paragraph get_char_offset_into_paragraph true
+		contents start_paragraph get /para_phrases get {
+			begin
+				{
+					phrase_length sub dup 0 le {
+						phrase_type {
+							/text {
+								phrase_length add phrase_value split_string
+								exch currentdict 20 dict copy begin
+									/phrase_value exch def
+								currentdict update_phrase_properties end
+								exch
+								[ exch currentdict 20 dict copy begin
+									/phrase_value exch def
+								currentdict update_phrase_properties end
+							}
+							/drawing {
+								phrase_length add 1 eq {
+									currentdict [
+									new_phrase
+								}{
+									new_phrase [
+									currentdict
+								} ifelse
+							}
+						} case
+						false
+					}{
+						currentdict exch true
+					} ifelse
+				}{
+					currentdict false
+				} ifelse
+			end
+		} forall pop % [ phrase phrase .. phrase [ phrase phrase .. phrase --
+		] contents start_paragraph get begin
+			/para_phrases exch def
+		currentdict update_para_properties end
+		page_representation start_paragraph 2 index convert_paragraph_to_lines put
+		contents start_paragraph 3 2 roll put
+	] contents start_paragraph get 20 dict copy begin
+		/para_phrases exch def
+	currentdict update_para_properties end
+	page_representation start_paragraph 2 index convert_paragraph_to_lines arrayinsert 
+	/page_representation exch store
+	contents start_paragraph 3 2 roll arrayinsert
+	/contents exch store
+	% move the insertion point one character forward
+	/start_paragraph start_paragraph 1 add store /start_line 0 store /start_char_position 0 store
+	/end_paragraph start_paragraph store /end_line start_line store /end_char_position start_char_position store
+	set_start_x_and_start_y_to_correspond_to_line_position
+	set_end_x_and_end_y_to_correspond_to_line_position
+} def
+
+/split_paragraph_at_selection_start_old { % --
+	% split the paragraph containing selection start into two paragraphs
+	% set the selection range to an insertion point at the beginning of the latter paragraph
+	contents start_paragraph get begin
+		start_char_position start_line start_paragraph get_char_offset_into_paragraph
+		para_phrases split_phrases_at_position
+		% handle case where a paragraph is left with no phrases
+		dup length 0 eq {
+			pop dup 0 get [exch 20 dict copy begin /phrase_value () def currentdict end]
+		} if
+		exch dup length 0 eq {
+			pop dup 0 get [exch 20 dict copy begin /phrase_value () def currentdict end]
+		} if
+		exch
+		/para_phrases exch def
+	currentdict defragment_paragraph end
+	page_representation start_paragraph 2 index convert_paragraph_to_lines put
+	contents start_paragraph 3 2 roll put
+	% para_phrases_after_split --
+	contents start_paragraph get 20 dict copy begin
+		/para_phrases exch def
+	currentdict defragment_paragraph end
+	page_representation start_paragraph 2 index convert_paragraph_to_lines arrayinsert 
+	/page_representation exch store
+	contents start_paragraph 3 2 roll arrayinsert
+	/contents exch store
+	% move the insertion point one character forward
+	/start_paragraph start_paragraph 1 add store /start_line 0 store /start_char_position 0 store
+	/end_paragraph start_paragraph store /end_line start_line store /end_char_position start_char_position store
+	set_start_x_and_start_y_to_correspond_to_line_position
+	set_end_x_and_end_y_to_correspond_to_line_position
+} def
+
+/delete_selection_range { % --
+	start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	[
+		% collect unaffected paragraphs before selection..
+		0 1 start_paragraph 1 sub {
+			contents exch get
+		} for
+		% construct the new start_paragraph...
+		start_char_position start_line start_paragraph get_char_offset_into_paragraph
+		contents start_paragraph get /para_phrases get split_phrases_at_position pop
+		end_char_position end_line end_paragraph get_char_offset_into_paragraph
+		contents end_paragraph get /para_phrases get split_phrases_at_position exch pop
+		append dup length 0 eq {
+			% entire paragraph has been deleted.  must keep an empty phrase
+			pop [new_phrase]
+		} if
+		contents start_paragraph get begin 
+			/para_phrases exch def
+		currentdict defragment_paragraph end
+		% update the page_representation global...
+		[
+			1 index 0 1 start_paragraph 1 sub {
+				page_representation exch get exch
+			} for
+			convert_paragraph_to_lines
+			end_paragraph 1 add 1 contents length 1 sub {
+				page_representation exch get
+			} for
+		] /page_representation exch store
+		% collect unaffected paragraphs after selection
+		end_paragraph 1 add 1 contents length 1 sub {
+			contents exch get
+		} for
+	] /contents exch store
+	%start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+	/start_char_position exch store /start_line exch store
+	set_start_x_and_start_y_to_correspond_to_line_position
+	/end_char_position start_char_position store 
+	/end_line start_line store /end_paragraph start_paragraph store 
+	/end_x start_x store /end_y start_y store
+	%set_scroll_based_upon_current_top_line
+} def
+
+/replace_selection_range_with_string { % replace_string --
+	% (quickly) delete the selection range from the page representation and update both the contents and page_representation globals
+	% this is tricky since the page_representation and the contents global must correspond when finished
+	% The page_representation global is built declaritively in 3 steps:
+	% 1)  get all of the paragraphs before the start_paragraph
+	% 2)  construct a new start_paragraph (in a paragraph dict form) by:
+	% 	a) collecting all line phrases before the start character of the selection range
+	%	b) collecting all line phrases after the end character of the selection range
+	%	c) converting the result of a) and b) to line format using convert_paragraph_to_lines
+	% 3)  get all of the paragraphs after the end_paragraph
+	% during this process the contents global is updated with the result of steps 2a) and 2b).
+	5 dict begin 
+		/replace_string exch def
+		/start_offset_into_paragraph start_char_position start_line start_paragraph get_char_offset_into_paragraph def
+		selection_range_is_empty not {
+			delete_selection_range
+		} if
+		replace_string length 0 gt {
+			% the only phrase that is affected is the one in which the insertion point lies
+			start_offset_into_paragraph 
+			contents start_paragraph get /para_phrases get {
+				begin
+					phrase_length sub dup 0 le {
+						% insertion is in this phrase
+						phrase_type /text eq {
+							phrase_length add replace_string exch dup phrase_value insert_string_into_string
+							/phrase_value exch def
+							/phrase_length phrase_value length def
+							gsave
+								phrase_font_name findfont phrase_font_size scalefont setfont
+								/phrase_width phrase_value stringwidth pop def
+							grestore
+							end exit
+						}{
+							% create a new phrase to hold the string since there is no text phrase on which to attach
+							[new_phrase begin
+								/phrase_value replace_string def
+								currentdict update_phrase_properties
+							end]
+							start_offset_into_paragraph
+							contents start_paragraph get /para_phrases get split_phrases_at_position
+							3 2 roll exch append append
+							contents start_paragraph get begin
+								/para_phrases exch def
+								currentdict defragment_paragraph
+							end
+							contents start_paragraph 3 2 roll put
+							end exit
+						} ifelse
+					} if
+				end
+			} forall
+			contents start_paragraph get
+			convert_paragraph_to_lines
+			page_representation start_paragraph 3 2 roll put
+			% adjust the start_char_position start_line...
+			%start_char_position replace_string length add % this may be greater than the length of the start_line, so...
+			%page_representation start_paragraph get start_line 3 -1 roll get_adjusted_char_position_and_line
+			start_offset_into_paragraph replace_string length add
+			start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+			/start_char_position exch store /start_line exch store
+			set_start_x_and_start_y_to_correspond_to_line_position
+			/end_char_position start_char_position store /end_line start_line store /end_x start_x store /end_y start_y store
+			%start_paragraph start_line line_is_visible_on_page dup say not {
+			%	/top_paragraph_number start_paragraph store
+			%	/top_line_of_top_paragraph start_line store
+			%	set_scroll_based_upon_current_top_line
+			%	draw_page
+			%} if
+		} if
+	end
+} def
+
+%	}{
+%		% the selection range is not empty and may therefore span several phrases and paragraphs
+%		[
+%			0 1 start_paragraph 1 sub {
+%				page_representation exch get
+%			} for
+%			contents start_paragraph get begin
+%				% collect all phrases before the selection start and truncate the string on the last phrase
+%				[
+%					start_char_position start_line start_paragraph get_char_offset_into_paragraph
+%					contents start_paragraph get /para_phrases get {
+%						begin
+%							phrase_length sub dup 0 le {
+%								% the selection start is in this phrase
+%								% keep only start of phrase and add in the replace_string (if the phrase_type is /text)
+%								% create a new text phrase to hold the replace string otherwise
+%								% the end of the phrase will be added in the next round below
+%								phrase_type /text eq {
+%									phrase_length add phrase_value exch get_prefix_interval
+%									replace_string append
+%									%phrase_length add 
+%									%replace_string exch dup phrase_value insert_string_into_string
+%									% make copy of phrase_dict so that next phase is unaffected
+%									currentdict 20 dict copy end begin
+%										/phrase_value exch def
+%										/phrase_length phrase_value length def
+%										gsave
+%											phrase_font_name findfont phrase_font_size scalefont setfont
+%											/phrase_width phrase_value stringwidth pop def
+%										grestore
+%									currentdict end exit
+%								}{
+%									pop currentdict end
+%									new_phrase begin
+%										/phrase_value replace_string def
+%									currentdict update_phrase_properties end
+%									exit
+%								} ifelse
+%							} if
+%							currentdict exch
+%						end
+%					} forall
+%				% collect all phrases after the selection end by skipping phrases until the phrase at the end offset is reached
+%					end_char_position end_line end_paragraph get_char_offset_into_paragraph true
+%					contents end_paragraph get /para_phrases get {
+%						begin
+%							{
+%								phrase_length sub dup 0 le {
+%									dup 0 eq {
+%										% entire phrase is deleted
+%										pop false %/entire_phrase_deleted say SysBeep
+%									}{
+%										% keep only end of phrase
+%										phrase_length add phrase_value exch get_suffix_interval
+%										1 index currentdict similar_phrases {
+%											1 index begin
+%												/phrase_value phrase_value 3 -1 roll append def
+%												/phrase_length phrase_value length def
+%												gsave
+%												phrase_font_name findfont phrase_font_size scalefont setfont
+%												/phrase_width phrase_value stringwidth pop def
+%												grestore
+%											end false
+%										}{
+%											/phrase_value exch def
+%											/phrase_length phrase_value length def
+%											gsave
+%											phrase_font_name findfont phrase_font_size scalefont setfont
+%											/phrase_width phrase_value stringwidth pop def
+%											grestore
+%											currentdict false
+%										} ifelse
+%									} ifelse
+%								}{
+%									true
+%								} ifelse
+%							}{
+%								currentdict false
+%							} ifelse
+%						end
+%					} forall {pop} if
+%				]
+%				/para_phrases exch def
+%				/para_length 0 para_phrases {begin phrase_length add end } forall def
+%				% at this point, the phrases before and after the selection boundaries are brought together into the
+%				% starting paragraph.  Any intermediate paragraphs will have been omitted.
+%			currentdict end
+%			% update the contents global
+%			[
+%				1 index
+%				0 1 start_paragraph 1 sub {contents exch get exch} for
+%				end_paragraph 1 add 1 contents length 1 sub {contents exch get} for 
+%			]
+%			/contents exch store
+%			% continue constructing the page_representation global
+%			convert_paragraph_to_lines
+%			end_paragraph 1 add 1 page_representation length 1 sub {
+%				page_representation exch get
+%			} for
+%		]
+%		/page_representation exch store
+%		%/start_char_position start_char_position replace_string length add store
+%		%start_char_position replace_string length add % this may be greater than the length of the start_line, so...
+%		%page_representation start_paragraph get start_line 3 -1 roll get_adjusted_char_position_and_line
+%		%/start_char_position exch store /start_line exch store
+%		start_offset_into_paragraph replace_string length add
+%		start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+%		/start_char_position exch store /start_line exch store
+%		start_paragraph top_paragraph_number lt {
+%			/top_paragraph_number start_paragraph store
+%			/top_line_of_top_paragraph 0 store
+%		} if
+%		set_start_x_and_start_y_to_correspond_to_line_position
+%		/end_paragraph start_paragraph store
+%		/end_line start_line store
+%		/end_char_position start_char_position store /end_x start_x store
+%		set_scroll_based_upon_current_top_line
+%	} ifelse
+%	end
+%} def
+
+/get_adjusted_char_position_and_line { % array_of_lines line char_position -- line' char_position'
+	% given the line representation of a paragraph, the line number and the char_position
+	% return the adjusted line' and char_position' so that char_position' lies in the line line'
+	exch 1 3 index length 1 sub {
+		% array_of_lines char_position line
+		2 index 1 index get begin 
+			exch line_length sub dup 0 le {
+				% array_of_lines line char_position_offset
+				line_length add
+				3 -1 roll pop
+				end exit
+			}{
+				exch pop
+			} ifelse
+		end
+	} for
+} def
+
+/replace_selection_range_with_formatted_text { % [paragraph0 paragraph1 ... paragraphN] --
+	% called when the user pastes formatted_text
+	% join paragraph0 with the new paragraph
+	5 dict begin /replace_string exch def
+	() replace_selection_range_with_string % empty the selection range
+	%end_char_position end_line end_paragraph get_char_offset_into_paragraph
+	/contents [
+		0 1 start_paragraph 1 sub {
+			contents exch get
+		} for
+		contents start_paragraph get begin
+			start_char_position start_line start_paragraph get_char_offset_into_paragraph {
+			} loop
+		end
+		1 1 replace_string length 1 sub {
+			replace_string exch get
+		} for
+		start_paragraph 1 add 1 contents length 1 sub {
+			contents exch get
+		} for
+	] store
+	/page_representation contents convert_to_pages store
+} def
+
+/put_drawing_into_phrase { % drawing name -- drawing_phrase
+	20 dict begin
+		/phrase_type /drawing def
+		/phrase_value exch def
+		/phrase_drawing exch def
+		/phrase_length 1 def
+		/phrase_script empty_script def
+		/phrase_font_size FontSize def
+		/phrase_font_name FontName def
+		%/phrase_font null def
+			phrase_drawing /Path ObjectSend pathbbox
+		/phrase_height exch def
+		/phrase_width exch def
+			pop pop
+		/phrase_descent 0 def
+		/phrase_colour /Black def
+		/phrase_background_colour /transparent def
+		/phrase_underline false def
+	currentdict end
+} def
+
+/replace_selection_range_with_drawing { % drawing drawing_name --
+	10 dict begin
+		/drawing_phrase 3 1 roll put_drawing_into_phrase def
+		/start_offset_into_pargraph start_char_position start_line start_paragraph get_char_offset_into_paragraph def
+		selection_range_is_empty not {
+			() replace_selection_range_with_string
+		} if
+		contents start_paragraph get begin
+			start_offset_into_pargraph
+			para_phrases split_phrases_at_position
+			[drawing_phrase]
+			exch
+			append append
+			/para_phrases exch def
+		end
+		page_representation start_paragraph contents start_paragraph get convert_paragraph_to_lines put
+		start_offset_into_pargraph 1 add start_paragraph get_line_and_offset_into_line_from_offset_into_paragraph
+		/start_char_position exch store /start_line exch store
+		set_start_x_and_start_y_to_correspond_to_line_position
+		/end_paragraph start_paragraph store
+		/end_line start_line store
+		/end_char_position start_char_position store
+		/end_x start_x store
+		/end_y start_y store
+	end
+} def
+
+/similar_phrases { % phrase_dict1 phrase_dict2 -- boolean
+	% return true if the phrases differ only in their value, length, 
+	{{
+		exch {
+			/phrase_type { 1 index /phrase_type get ne { stop } if }
+			/phrase_font_name {  1 index /phrase_font_name get ne { stop } if }
+			/phrase_font_size {  1 index /phrase_font_size get ne { stop } if }
+			/phrase_underline { 1 index /phrase_underline get ne { stop } if }
+			/phrase_script { 1 index /phrase_script get equal not { stop } if }
+			/phrase_colour { 1 index /phrase_colour get ne { stop } if }
+			/phrase_background_colour { 1 index /phrase_background_colour get ne { stop } if }
+			/Default {pop}
+		} case
+	} forall } stopped {
+		pop false
+	}{
+		pop true
+	} ifelse
+} def
+
+/insert_string_at_current_insertion_point { % string --
+	start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	contents start_paragraph get /para_phrases get {
+		begin
+			phrase_length sub dup 0 le {
+				% selection start occurs in this phrase
+				% keep only start of phrase
+				phrase_length add dup 3 -1 roll phrase_value insert_string_into_string
+				/phrase_value exch def
+				/phrase_length phrase_value length def
+				gsave
+					phrase_font_name findfont phrase_font_size scalefont setfont
+					/phrase_width phrase_value stringwidth pop def
+				grestore
+			} if
+		end
+	} forall
+} def
+
+/convert_to_upper_case { % string -- string
+	dup length string 0 3 2 roll { 
+		% new_string index character
+		dup 97 ge 1 index 122 le and {32 sub} if % convert character to upper_case
+		2 index 2 index 3 2 roll put
+		1 add
+	} forall pop
+} def
+
+/get_offset_of_string_into_string { % string seek index -- index true / false
+	% search for seek in string starting at index.  Return the index and true or false only if not found
+	exch dup length 3 2 roll 
+	% string seek seek_length index  --
+	{ 1 4 index length 3 index sub {
+		% string seek seek_length index
+		3 index 1 index 3 index getinterval
+		case_sensitive_search { convert_to_upper_case } if
+		3 index eq {
+			stop
+		}{
+			pop
+		} ifelse
+	} for } stopped {
+		4 1 roll pop pop pop true
+	}{
+		pop pop pop false
+	} ifelse
+} def
+
+
+
+/replace_white_space_with_space { % string -- string
+	% replace all white space in the string with a space character
+	0 1 2 index length 1 sub {
+		2 copy get (\r\n\t) Member {
+			1 index exch 32 put
+		}{
+			pop
+		} ifelse
+	} for
+} def
+
+/text_replace { % string seek replace -- string'
+	% replace all occurences of seek in string with replace
+	3 1 roll search {
+		% replace post seek pre --
+		3 index append 4 1 roll 3 2 roll text_replace append
+	}{
+		exch pop
+	} ifelse
+} def
+
+/parse_parameter { % pre_string string -- parameter string_remaining true / string false
+	% parse a comma delimited parameter from the appendage of pre_string and string
+	% such that when the result is parenthesis balanced
+	% return true if a parameter is available; return pre_string appended to string and false otherwise
+	(,) search {
+		exch pop
+		3 2 roll exch append dup parethetically_balanced {
+			exch true
+		}{
+			(,) append exch parse_parameter
+		} ifelse
+	}{
+		append dup parethetically_balanced 1 index length 0 ne and {
+			() true
+		}{
+			false
+		} ifelse
+	} ifelse
+} def
+
+/parethetically_balanced { % string -- boolean
+	% return true iff the string is parenthetically balanced
+	% eg "()(())" --> true ")()" --> false
+	0 0 1 3 index length 1 sub {
+		2 index exch get dup (\() 0 get eq {
+			pop 1 add
+		}{
+			(\)) 0 get eq {
+				1 sub dup 0 lt {
+					exit
+				} if
+			} if
+		} ifelse
+	} for
+	exch pop 0 eq
+} def
+
+%/concatenate_adjacent_phrases_with_same_attribtues { % [ phrase phrase ... phrase ] -- [ phrase phrase ... phrase ]'
+%	% find adjacent phrases with the same attributes and concantenate them
+%	dup length 0 eq {SysBeep (error in concatenate_adjacent_phrases_with_same_attribtues) DEBUG} if
+%	[ {
+%		dup mark ne {
+%			2 copy phrases_have_same_attributes {
+%				/phrase_value get
+%				exch begin
+%					/phrase_value exch phrase_value exch append def
+%				currentdict end
+%			}{
+%				
+%			} ifelse
+%		} if
+%		
+%	} forall ]
+%} def
+
+/say_contents { % --
+	[contents {
+		begin
+			para_phrases {
+				begin
+					phrase_value
+				end
+			} forall
+		end
+	} forall]
+	[exch] /SetValue /Message /MessageText FindObject Send
+} def
+
+/say_page_representation { % --
+	[page_representation {
+		{
+			begin
+				line_phrases {
+					begin
+						phrase_value
+					end
+				} forall
+			end
+		} forall
+		(<paragraph>)
+	} forall]
+	[exch] /SetValue /Message /MessageText FindObject Send
+} def
+
+%/get_char_offset_into_paragraph_old { % char_position_in_line line_in_paragraph paragraph_number -- offset_from_start_of_paragraph
+%	% using the page_representation global, return the offset from the start of the paragraph of
+%	% the character given by char_position_in_line line_in_paragraph paragraph_number
+%	page_representation exch get 0 exch {
+%		% char_position_in_line line_in_paragraph offset line_dict
+%		begin
+%			1 index 0 eq {
+%				% character is in this line
+%				exch pop add end exit
+%			}{
+%				line_length add exch 1 sub exch
+%			} ifelse
+%		end
+%	} forall
+%} def
+
+/get_char_offset_into_paragraph { % char_position_in_line line_in_paragraph paragraph_number -- offset_from_start_of_paragraph
+	% using the page_representation global, return the offset from the start of the paragraph of
+	% the character given by char_position_in_line line_in_paragraph paragraph_number
+	{page_representation exch get 0 exch {
+		% char_position_in_line line_in_paragraph offset line_dict
+		begin
+			1 index 0 eq {
+				% character is in this line
+				exch pop add end stop
+			}{
+				line_length add exch 1 sub exch
+			} ifelse
+		end
+	} forall } stopped {
+	}{
+		SysBeep (error in get_char_offset_into_paragraph) DEBUG
+	} ifelse
+} def
+
+/selection_range_is_empty { % -- boolean
+	% return true if the selection range is empty (ie a caret)
+	start_paragraph start_line end_paragraph end_line points_equal start_char_position end_char_position eq and
+} def
+
+/test { % --
+	%start_char_position start_line start_paragraph get_char_offset_into_paragraph
+	[get_selection_range_as_text] /SetValue /Message /MessageText FindObject Send
+} def
+
+/copy_as_text { % --
+	% called when the user chooses "Copy as text" from the edit menu
+	[get_selection_range_as_text] /PutText /Clipboard Send
+} def
+
+/copy_as_natal { % --
+	% called when the user chooses "Copy as NATAL" from the edit menu
+	[convert_contents_to_natal] /PutText /Clipboard Send
+} def
+
+/copy_as_drawing { % --
+	% called when the user chooses "Copy as Drawing" from the edit menu
+	CopyDraw
+} def
+
+/cut_selected { % --
+	% delete the selection range after copying it as text
+	copy_selected
+	delete_selection_range
+	set_scroll_to_show_selection_start
+} def
+
+/copy_selected { % --
+	% called when the user chooses "Copy" from the edit menu
+	%[(hi there) {} /FormattedText] /PutAny /Clipboard Send
+	[get_selection_range_as_text] /PutText /Clipboard Send
+} def
+
+/paste_selected { % --
+	% called when the user chooses "Copy" from the edit menu
+	[ [ /FormattedText /Text /Drawing ] ] /Get /Clipboard Send
+} def
+
+/ClipboardFormattedTextData { % [paragraph] --
+	% sent by the Clipboard as a result of a paste_selected
+	pop [paragraph1] replace_selection_range_with_formatted_text
+	draw_page
+} def
+
+/ClipboardDrawingData { % Drawing --
+	% sent by the Clipboard as a result of a paste_selected
+	% CopyDrawing not done so that name can be dereferenced from ScrapBook stack
+	dup /ScrapBook /ScrapBookDrawing FindObject /LocalDict get /Value get
+	get_dict_key_matching_value {
+		replace_selection_range_with_drawing
+		%draw_page
+	}{
+		pop
+		(Unnamed drawing:  Copy drawing directly from ScrapBook) ShowError
+	} ifelse
+} def
+
+/ClipboardTextData { % [string string ... string] --
+	% sent by the Clipboard as a result of a paste_selected
+	Text2Str
+	replace_selection_range_with_string_containing_possible_control_characters
+} def
+
+/get_selection_range_as_text { % -- [string string ... string]
+	% get the text in the selection range
+	[
+		start_paragraph start_line end_paragraph end_line points_equal {
+			start_paragraph start_line get_line_dict begin
+				get_line_as_string start_char_position end_char_position start_char_position sub getinterval
+			end
+		}{
+			start_paragraph start_line get_line_dict begin
+				get_line_as_string start_char_position 1 index length 1 index sub getinterval
+			end
+			start_paragraph start_line {
+				increment_paragraph_and_line pop
+				2 copy end_paragraph end_line points_equal {
+					pop pop exit
+				}{
+					2 copy get_line_dict begin
+						get_line_as_string 3 1 roll
+					end
+				} ifelse
+			} loop
+			end_paragraph end_line get_line_dict begin
+				get_line_as_string 0 end_char_position getinterval
+			end
+		} ifelse
+	]
+} def
+
+/get_line_as_string { % -- string
+	% return the contents of the line_dict (currently open) in a single string
+	()
+	line_phrases {
+		begin
+			phrase_type /text eq {
+				phrase_value append
+			}{
+				(~) append
+			} ifelse
+		end
+	} forall
+} def
+
+LOAD_AS_HYPERTEXT_CLASS not {
+	/contents [
+		new_paragraph begin /para_phrases [ new_phrase ] def currentdict end
+	] store
+} if
+
+LOAD_AS_HYPERTEXT_CLASS {
+	
+	/new {
+		/contents [
+			new_paragraph begin /para_phrases [ new_phrase ] def currentdict end
+		] store
+	} def
+	dictend DefineClass
+} if
+
+%currentdict LOAD_AS_HYPERTEXT_CLASS undef

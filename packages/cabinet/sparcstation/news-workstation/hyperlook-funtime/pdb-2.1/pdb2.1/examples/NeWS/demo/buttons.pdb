@@ -1,0 +1,66 @@
+/****************************************************************************
+ * File:   buttons.ps
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassButtons demo
+ */
+ 
+#include <tnt.h>
+
+void	fivebeeps()
+{
+	int i;
+	for(i=0;i<5;i++)
+	{
+		beep();
+#if (_OWNversion_ < 300)
+		sleep(0.0005);
+#else
+		sleep((int *)[0,1000]);
+#endif
+	}
+}
+
+void	NeWSNotify(any value, ClassButtons *item)
+{
+	fork(load(/fivebeeps));
+}
+
+void	ClassBaseWindow::sillyfooter(int ind, ClassButtons *but)
+{
+	char	*tmp = sprintf("The % is extermely boring ...", 
+				[but->item(ind)]);
+	self->setfooter(tmp,"");
+}
+
+ClassBaseWindow	*win;
+
+void main() 
+{
+	ClassButtons	*buttons;
+
+	win = new ClassBaseWindow(null, framebuffer);
+
+	buttons = new ClassButtons(/Spaced,win);
+	buttons->setitemlist(["Weather","Sport","Gossip",
+			 ["NeWS", load(/NeWSNotify)],
+			 "Entertainment", "Finance", "Happy Talk"]);
+	buttons->setdefault(3);
+	buttons->setgaps(8,8);
+	buttons->installmethod(/preferredsize,cvx([278,50]));
+	buttons->installmethod(/minsize,cvx([194,76]));
+	buttons->settarget(win);
+	buttons->setnotifier(/sillyfooter);
+
+	win->installmethod(/sillyfooter, load(/sillyfooter));
+	win->addclient(/Center,buttons);
+	win->setlabel("ClassButtons Demo");
+	win->setfooter("","This used the /Spaced layout style -- reshape it!");
+	win->setgaps(20,10,20,10);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

@@ -1,0 +1,64 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_exists.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_exists 3 "May 1992"
+.SH NAME
+hl_exists \- check the existence of a HyperLook object.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.ft 
+.fi 
+.LP
+.nf
+.ft B
+int hl_exists(target)
+char *target;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+.BR hl_exists ()
+checks the existence of a HyperLook object. The object is
+addressed in the same way as 
+.BR hl_send (3).
+
+.SH EXAMPLES
+The following program checks for the existence of an
+object called "name" on a stack called "entry".
+.LP
+.nf
+.ft B
+	if (hl_exists("entry:name")) {
+		/* it's there! */
+		...
+	}
+.ft
+.fi
+.SH RETURN VALUES
+.LP
+If the object exists, 1 is returned. If not, or if the connection
+to HyperLook is lost, 0 is returned.
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_send (3),
+.RI "the " "HyperLook Manual" .

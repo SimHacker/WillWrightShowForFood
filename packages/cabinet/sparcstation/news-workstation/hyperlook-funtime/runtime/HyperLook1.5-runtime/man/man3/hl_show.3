@@ -1,0 +1,113 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_show.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_show 3 "May 1992"
+.SH NAME
+hl_show, hl_hide, hl_connect
+\- Show and hide stacks and objects, and connect to stacks.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.LP
+.nf
+.ft B
+int hl_show(target);
+char *target;
+.ft
+.fi
+.LP
+.nf
+.ft B
+int hl_hide(target);
+char *target;
+.ft
+.fi
+.LP
+.nf
+.ft B
+int hl_connect(target);
+char *target;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+The 
+.BR hl_show ()
+and
+.BR hl_hide ()
+routines let you show and hide HyperLook objects and stacks.
+The argument is the name of a stack, like "mystack", or an object,
+like "mystack:field". Hiding a 
+.I stack 
+removes its window from the
+screen. Hiding an 
+.I object
+makes it invisible.
+.LP
+.BR hl_connect ()
+connects the client to a stack directly (without showing it).
+.BR hl_show ()
+implicitly connects to the stack before it is shown. A client must
+be connected to a stack if it wants to receive messages from 
+the stack. You can't connect to an object.
+.LP
+A client can be connected to any number of stacks. A stack can
+be connected to only one client.
+.SH RETURN VALUES
+On success the routines return 1, on failure 0. Failure only
+occurs if the connection to HyperLook is lost.
+.SH EXAMPLES
+.LP
+To show a stack called "entry" use:
+.LP
+.nf
+.ft B
+	hl_show("entry");
+.ft
+.fi
+.LP
+To connect to the same stack without showing it:
+.LP
+.nf
+.ft B
+	hl_connect("entry");
+.ft
+.fi
+.LP
+To hide an object called "search" on stack "entry" use:
+.LP
+.nf
+.ft B
+	hl_hide("entry:search");
+.ft
+.fi
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_start (3),
+.BR hl_send (3),
+.BR hl_path (3),
+.RI "the " "HyperLook Manual" .
+.SH DIAGNOSTICS
+.LP
+Stacks must be accessible by the resource manager before they can be shown.
+See
+.BR hl_path (3).

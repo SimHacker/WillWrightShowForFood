@@ -72,9 +72,8 @@ mechanism is in `funtime/HyperLook/src/HyperLook/client.ps`:
 - `SimCitySim.class` is only the `Sim` object, which keeps the editor and map views and promotes
   itself into them as `/Sim`.
 
-The plan, made in `funtime/` and built with `tools/funtime.py build`. The runtime is changed in
-its PostScript, not patched in its binaries. A source keeps its `%%hlps-encoding` line to be
-encoded again; without it, it ships as plain PostScript, which NeWS reads as well.
+The plan, made in `funtime/` and built with `tools/funtime.py build`. HyperLook is changed in
+its PostScript source, which loads as plain PostScript; nothing is patched or encoded again.
 
 Don's design, 16 December 2026: the client's own connection starts the listener.
 

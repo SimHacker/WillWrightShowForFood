@@ -1,0 +1,172 @@
+/****************************************************************************
+ * File:   menu.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassMenu demo
+ */
+
+#include <tnt.h>
+
+class MyCanvas : ClassPanel {
+
+	void NewInit()
+	{
+		ClassLabel *label =  new ClassLabel(
+					"What's on the menu today?", self);
+
+		super->NewInit(/Calculated);
+		label->settextfont(printermatchfont(scalefont(
+				   findfont(/Times-Bold), 20), false));
+		self->addclient(/Text, label, [/Center, load(/label_pos)]);
+	}
+
+	void setdirection(name direction)
+	{
+		ClassDrawable	*label = self->PdBremoveclient(/Text);
+		self->addclient(/Text, label, [direction, cvx([direction,
+		cvx(/PARENT), cvx(/POSITION)])]);
+	}
+
+	void	dingbat(any *arr, ClassMenu * mn)
+	{
+		ClassWindow *win = (ClassWindow *)
+			classof(ClassWindow)->PdBparentdescendant(self);
+
+		if (win != null)
+			win->setfooter(sprintf("[% %]",arr), "");
+	}
+
+	void	flood(int itemindex, ClassMenu *mn)
+	{
+		self->setdirection(/Center);
+		gsave();
+			setcanvas((canvastype *)self);	
+			self->FillCanvas(ForegroundColor);
+		grestore();
+	}
+
+	void	changecolor(int itemindex, ClassMenu *mn)
+	{
+		FGColors	fgcolors;
+
+		colortype newcolor = (colortype)(((any **)
+				mn->item(itemindex))[0][1]);
+		fgcolors = self->colors();
+		fgcolors.fg = newcolor;
+		self->setcolors(fgcolors);
+		(self->PdBclient(/Text))->setcolors(fgcolors);
+		self->paint();
+	}
+
+	void	changedirection(int itemindex, ClassMenu *mn)
+	{
+		name direction = cvn((char *)((any *)mn->item(itemindex))[0]);
+
+		self->setdirection(direction);
+		self->paint();
+	}
+};
+
+Point	MyCanvas::label_pos()
+{
+	return(POSITION(/Center,PARENT));
+}
+
+char	**randarray()
+{
+	char **arr = (char **)array(16); 
+	int	i;
+
+	for(i=0;i<16;i++)
+	{
+		arr[i] = cvis(add(33,mod(rand(),95)));
+	};
+	return(arr);
+}
+
+Point	ClassMenu::north_pos()
+{
+	return(xyadd(POSITION(/Center,PARENT),0,10));
+}
+
+Point	ClassMenu::west_pos()
+{
+	return(xysub(POSITION(/Center,PARENT),10,0));
+}
+
+Point	ClassMenu::east_pos()
+{
+	return(xyadd(POSITION(/Center,PARENT),10,0));
+}
+
+Point	ClassMenu::south_pos()
+{
+	return(xysub(POSITION(/Center,PARENT),0,10));
+}
+
+fonttype	font12,font20,font32;
+ClassBaseWindow	*win;
+
+void main()
+{
+	MyCanvas	*can = new MyCanvas(framebuffer);
+	ClassMenu	*mn, *submenu1, *submenu2, *submenu3;
+
+	submenu1 = new ClassMenu(/Grid, framebuffer);
+	submenu1->setitemlist([ [["Text in Red", rgbcolor(1,0,0)]],
+				[["Text in Green", rgbcolor(0,1,0)]],
+				[["Text in Blue", rgbcolor(0,0,1)]]
+		   	     ]);
+	submenu1->setnotifier(/changecolor);
+	submenu1->setdefault(2);
+
+	submenu2 = new ClassMenu(/Calculated, framebuffer);
+	submenu2->setitemlist([
+		"North", [/South, load(/north_pos)],
+		"West",  [/East, load(/west_pos)],
+		"East",  [/West, load(/east_pos)],
+		"South", [/North, load(/south_pos)]
+	]);
+	submenu2->setlabel("Directions");
+	submenu2->setpinnable(true);
+	submenu2->setnotifier(/changedirection);
+
+	submenu3 = new ClassMenu(/Grid, framebuffer);
+	submenu3->setchoicemode(/NonExclusive);
+
+	font12 = printermatchfont(scalefont(findfont(/ZapfDingbats),12),false);
+	font20 = printermatchfont(scalefont(findfont(/ZapfDingbats),20),false);
+	font32 = scalefont(findfont(/ZapfDingbats),32);
+
+	submenu3->setlabel("NonExclusive");
+	submenu3->settextfont(font32);
+	submenu3->setitemlist(randarray());
+	submenu3->setlayoutparameters([true,4,4]);
+	submenu3->setpinnable(true);
+	submenu3->setdefault(10);
+	submenu3->setnotifier(/dingbat);
+
+	mn = new ClassMenu(/Grid, framebuffer);
+	mn->setitemlist([
+		["Change Text Color", submenu1],
+		["Flood Canvas", /flood],
+		["More Directions", submenu2],
+		[["Dingbats",font12], submenu3]
+	]);
+	mn->setlabel("Demo Menu");
+	mn->setpinnable(true);
+
+	can->promote(/preferredsize,cvx([270, 100]));
+	can->setmenu(mn);
+	can->setmenuable(true);
+
+	win = new ClassBaseWindow(can, framebuffer);
+	win->setlabel("Menu Demo");
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

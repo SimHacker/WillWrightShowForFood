@@ -1,0 +1,336 @@
+#include "test.h"
+/**********************************************************
+ * This file contains tests designed to test the
+ * PdB statements.
+ */
+
+void test_if(int a, int b)
+{
+	int i = a, j = 0;
+
+	print("test_if\n");
+	if (i != a)
+		j = 4;
+	check(j == 0,1);
+
+	if (j == 0)
+		j = 1;
+	check(j == 1,2);
+
+	if (j == 1)
+		j = 2;
+	else
+		j = 4;
+	check(j == 2,3);
+
+	if (j < 4)
+		j = 3;
+	check(j == 3,4);
+
+	if (3 < j)
+		j = 4;
+	check(j != 4,5);
+
+	j = a = b = 4;
+	i = a +1;
+	if (i == b+1)
+		j = 10;
+	check(j == 10,6);
+
+	if (i == a+2)
+		j = 11;
+	check(j == 10,7);
+}
+
+void test_loops()
+{
+	int i, j, n, m;
+
+	print("test_loops\n");
+	for (i = j = 0 ; i < 10 ; i++)
+		j += i;
+
+	check(j == 45,1);
+
+	for (i = j = 0 ; i < 10 ; i += 2)
+		j += i;
+
+	check(j == 20,2);
+
+	for (i = 1, j = 0 ; i < 10 ; i = i<<1)
+		j += i;
+	check(j == 15,3);
+
+	for (i = j = 0 ; i < 10 ; i++) {
+		j += i;
+		if ((i + 10) == j)
+			break;
+	}
+	check(j == 15,4);
+
+	i = j = 0;
+	while (i < 10) {
+		j += i;
+		if ((i + 10) == j)
+			break;
+		i++;
+	}
+	check(j == 15,5);
+
+	i = j = 0;
+	do {
+		if (i >= 10)
+			break;
+		j += i++;
+	} while ((i + 9) != j);
+
+	check(j == 15,6);
+	i = j = 0;
+	while (1) {
+		if (i >= 10)
+			break;
+		j += i++;
+		if ((i + 9) == j)
+			break;
+	}
+	check(j == 15,7);
+
+	n = 0;
+	for (i = 0 ; i < 10 ; i++)
+		for (j = 0 ; j < 10 ; j++)
+			n++;
+	check(n == 100,8);
+
+	n = 0;
+	for (i = 0 ; i < 10 ; i++)
+		for (j = 0 ; j < i ; j++)
+			n++;
+	check(n == 45,9);
+
+	n = 0;
+	for (i = 0 ; i < 10 ; i++)
+		for (j = 0 ; j < i ; j++)
+			n += j * i;
+	m = 0;
+	while (i-- > 0) {
+		j = i;
+		do m += --j * i; while (j > 0);
+	}
+	check(n == m,10);
+
+	n = 0;
+	for (i = 1 ; i < 22 ; i += 4)
+		n += i;
+	check(n == 66,11);
+
+	m = 0;
+	for (i = 1 ; i <= 22 ; i += 4)
+		m += i;
+	check(m == 66,12);
+
+	n = 0;
+	for (i = 1 ; i < 21 ; i += 4)
+		n += i;
+	check(n == 45,13);
+
+	m = 0;
+	for (i = 1 ; i <= 21 ; i += 4)
+		m += i;
+	check(m == 66,14);
+
+	n = 0;
+	for (i = 21 ; i > 0 ; i -= 4)
+		n += i;
+	check(n == 66,15);
+}
+
+void test_forall()
+{
+	int i, j, k, *a;
+
+	print("test_forall\n");
+	forall(i ; ; "123")
+		j = 0;
+	check(i == 3,1);
+
+	i = 0;
+	forall(; j ; "\001\002\003")
+		i += j;
+	check(i == 6, 2);
+
+	forall( ; i ; (int *)[1,2,3])
+		j = 0;
+	check(i == 3,3);
+
+	i = 0;
+	forall(;j ; (int *)[1,2,3])
+		i += j;
+	check(i == 6,4);
+
+	forall(i ; j ; "abcdef") {
+		if (j == 'd')
+			break;
+	}
+	check(i == 3,5);
+
+	k = 0;
+	forall(; ; "abcdef")
+		k++;
+	check(k == 6,6);
+
+	k = 0;
+	forall(; a ; (int **)[[1,2],[3,4],[5,6]])
+		forall(;j;a)
+			k += j;
+	check (k == 21,7);
+
+	j = 0;
+	forall(; i ; "abc")
+		j += k;
+	check((k*3 == j),8);
+}
+
+void test_forall_dict()
+{
+	dicttype d;
+	int i;
+	any k = null, v = null;
+
+	print("test_forall_dict\n");
+
+	i = 0;
+	forall( ; ; currentdict())
+		i++;
+	check(i == length(currentdict()),1);
+
+	d = dict(40);
+	d[/a] = 1;
+	d[/b] = 2;
+	d[/c] = 3;
+	d[/d] = 4;
+
+	i = 0;
+	forall(; v ; d)
+		i += (int)v;
+	check(i == 10,2);
+	
+	i = 0;
+	forall(k ; ; d)
+		if (k == /c) i++;
+	check(i,3);
+
+	d = dict(40);
+	d[1] = 1;
+	d[20] = 2;
+	d[3] = 3;
+	d[4] = 4;
+
+	i = 0;
+	forall(k ; ; d)
+		i += (int)k;
+	check(i == 28,4);
+
+	i = 0;
+	forall(k ; v ; d)
+		i += (int)k * (int)v;
+	check(i == 66,5);
+
+	forall(k ; v ; d)
+		if (k != v) break;
+
+	check (k == 20,6);
+	check (v == 2,7);
+
+	d = dict(40);
+	d[1] = [1,2];
+	d[2] = [3,4];
+	d[3] = [5,6];
+
+	i = 0;
+	forall(; v ; d)
+		forall(; k ; (int *)v)
+			i += (int) k;
+	check(i == 21,8);
+}
+
+int test_sw1(int i)
+{
+	switch (i) {
+	case 0:
+	case 1:
+		return 1;
+	case 2:
+		break;
+	case 3:
+	case 4:
+	case 5:
+		if (i >= 4) {
+			if (i == 5)
+				break;
+			i++;
+		}
+	case 6:
+		return i;
+	}
+	i = 0;
+	return -1;
+}
+
+int test_sw2(int i)
+{
+	switch(i) {
+	default:
+		if (i>=10) break;
+		switch(i) {
+		case 2:
+			return 2;
+		case 4:
+		case 5:
+		case 6:
+			if (i > 4)
+				break;
+			return 3;
+		case 7:
+			return 4;
+		}
+	case 0:
+	case 1:
+		return i*10;
+	}
+	return -1;
+}
+
+void test_switch()
+{
+	print("test_switch\n");
+
+	check(test_sw1(0) == 1,1);
+	check(test_sw1(1) == 1,2);
+	check(test_sw1(2) == -1,3);
+	check(test_sw1(3) == 3,4);
+	check(test_sw1(4) == 5,5);
+	check(test_sw1(5) == -1,6);
+	check(test_sw1(6) == 6,7);
+	check(test_sw1(7) == -1,8);
+
+	check(test_sw2(0) == 0,9);
+	check(test_sw2(1) == 10,10);
+	check(test_sw2(2) == 2,11);
+	check(test_sw2(3) == 30,12);
+	check(test_sw2(4) == 3,13);
+	check(test_sw2(5) == 50,14);
+	check(test_sw2(6) == 60,15);
+	check(test_sw2(7) == 4,16);
+	check(test_sw2(8) == 80,17);
+	check(test_sw2(9) == 90,18);
+	check(test_sw2(10) == -1,19);
+}
+
+void main()
+{
+	test_if(5,8);
+	test_loops();
+	test_forall();
+	test_forall_dict();
+	test_switch();
+}

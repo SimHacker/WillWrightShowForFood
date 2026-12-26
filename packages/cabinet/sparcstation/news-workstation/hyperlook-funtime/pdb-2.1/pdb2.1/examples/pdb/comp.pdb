@@ -1,0 +1,46 @@
+#include <postscript.h>
+#include "complex.pdb"
+
+/****************************************************************************
+ * File:   comp.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Demonstrate complex numbers and value structures.
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+void Cprint(complex a)
+{
+	print(["<",a.re,",",a.im,">"]);
+}
+
+void main()
+{
+	complex a, b, c;
+
+	a.re = 6;
+	a.im = 4;
+
+	b.re = 2;
+	b.im = 3;
+
+	c = Cmul(a,b);
+
+	Cprint(a);
+	print(" + ");
+	Cprint(b);
+	print(" = ");
+	Cprint(Cadd(a,b));
+	print("\n\n");
+
+	Cprint(a);
+	print(" * ");
+	Cprint(b);
+	print(" = ");
+	Cprint(c);
+	print("\n\n");
+}
+
+extern "PostScript" {executive main};

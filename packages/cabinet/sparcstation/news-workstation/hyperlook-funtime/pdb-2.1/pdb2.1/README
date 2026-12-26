@@ -1,0 +1,76 @@
+**** INTRO
+
+This is the source directory for PdB. Parts of this tree should be
+installed in the OPENWINHOME directory once they are made. In this
+test version this is not yet done.
+
+To make the pdb compiler:
+
+0) Make sure that this directory is in $HOME/PDB2
+1) make clean (if needed)
+2) Edit Makefile.param (if needed)
+3) make install
+
+The following steps are optional. All tests and examples must compile 
+and run without warnings and/or errors.
+
+4) cd test; make
+5) cd examples; make
+
+Documentation can be found in the 'man' directory.
+The "PdB Language Reference Manual" can be found in man/pdb.ps.
+--- cd man; lpr pdb.ps (print the manual)
+
+**** INSTALLATION
+Once compiled and tested PdB requires 3 directories to run:
+	./bin/arch	-- binaries for your machine
+	./include/pdb	-- include files
+	./lib		-- resources
+
+These should be installed in the release directory seperate from 
+the source. If they are installed in OPENWINHOME there is no
+longer any need for the PDBHOME variable which is used in "./bin/sun4/pdb".
+
+**** ACHITECTURES
+PdB has been compiled for the SPARC and RS/6000 machines. It has
+only been tested on the SPARC. The test examples only work for
+SPARC machines.
+
+**** NOTE
+Compiling with 'acc' causes a few warnings about statements not
+being reached in pdb-comp/input/parse.c. This is caused by the
+stupidity of yacc and may be ignored.
+
+**** FILES
+man			-- nroff manual pages and TeX documentation
+
+examples/colors		-- TNT example
+examples/cps      	-- CPS example
+examples/lunar		-- NeWS example
+examples/pdb		-- lots of programming examples
+examples/perf		-- CPS example
+
+include/pdb		-- standard include directory
+include/pdb/tnt		-- TNT header files
+
+test			-- compiler test programs
+test/fail		-- compiler failure tests programs
+
+bin			-- binaries
+lib			-- resource strings
+
+pdb			-- pdb sources
+pdb-cpp			-- pdb-cpp sources
+pdb-comp		-- pdb-comp sources
+pdb-comp/incl		-- include files
+pdb-comp/input		-- input processings
+pdb-comp/type		-- type expressions
+pdb-comp/op		-- operators
+pdb-comp/expr		-- expressions
+pdb-comp/stat		-- statements
+pdb-comp/func		-- top level
+pdb-comp/util		-- link to ./util
+pdb-opt			-- pdb-opt sources
+pdb-opt/incl		-- include files
+pdb-opt/util		-- link to ./util
+util			-- utillity source code

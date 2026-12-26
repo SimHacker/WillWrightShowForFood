@@ -1,0 +1,244 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_listen.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_listen 3 "May 1992"
+.SH NAME
+hl_listen, hl_register, hl_register_any, hl_register_quit, hl_register_timeout, hl_register_ioerror
+\- HyperLook message handling.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.ft 
+.fi 
+.LP
+.nf
+.ft B
+int hl_listen(delay)
+int delay;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_register(handler,obj,message)
+int (*)() handler;
+char *obj;
+char *message;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_register_any(handler,match)
+int (*)() handler;
+hl_any *match;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_register_quit(handler)
+int (*)() handler;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_register_timeout(handler)
+int (*)() handler;
+.ft
+.fi
+.LP
+.nf
+.ft B
+void hl_register_ioerror(handler)
+int (*)() handler;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+.BR hl_listen ()
+is the main HyperLook event loop. It reads messages from HyperLook
+and calls the appropriate handlers.
+.LP
+.BR hl_register (),
+.BR hl_register_any (),
+.BR hl_register_timeout (),
+and
+.BR hl_register_ioerror ()
+install handlers for incoming messages.
+The handlers are called when a message is received from HyperLook.
+.LP
+The 
+.I delay 
+argument to
+.B hl_listen
+is a delay in milliseconds (1000ms is 1 second). If no input
+is received for
+.I delay
+milliseconds, an
+.I hl_timeout
+message is generated.
+You can use
+.BR hl_forever ,
+to make it never time out.
+.LP
+.B hl_listen 
+doesn't return upon timeout. 
+It calls the timeout handler. Any handler can return -1 to cause hl_listen to return.
+.LP
+The
+.I handler
+argument to the
+.BR hl_register ()
+and 
+.BR hl_register_any ()
+is a function returning an integer.
+Here is an example of a handler function:
+.LP
+.nf
+.ft B
+	int button_pressed(message,argc,argv)
+	hl_any *message;
+	int argc;
+	hl_any *argv[];
+	{
+		....
+		return 1;
+	}
+.ft R
+.fi
+.LP
+When handler returns 0 the message is matched against other handlers.
+The handler should return 1 if the message is handled and no other 
+handlers should be considered.
+When the handler returns -1 the 
+.BR hl_listen ()
+event loop returns to its caller.
+.LP
+The
+.I obj
+argument of 
+.BR hl_register ()
+specifies which object the message responds to. The object can
+be specified as follows:
+.LP
+.nf
+.ft B
+	ANY			-- any object
+	"*"			-- any object
+	"x"			-- stack x
+	"x:*"		-- any object on stack "x"
+	"x:y"		-- an object "y" on stack "x"
+	"*:y"		-- any object called "y"
+	"Button(*)"	-- any button
+	"Button(y)"	-- any button called "y"
+	"x:Button(*)"	-- any button on stack "x"
+	"x:Button(y)"	-- a button called "y" on stack "x"
+.ft R
+.fi
+.LP
+In the above examples
+.B Button
+is used as an object type. You can use other object types like
+.B Field
+and
+.BR Slider ,
+too.
+.LP
+The
+.I message
+argument of
+.BR hl_register ()
+specifies which message is allowed. Any message is matched if you
+specify the message as
+.BR ANY .
+.LP
+.BR hl_register_any ()
+lets you register for any type of input data.
+The
+.I match
+data structure is matched against the input. Any part of the
+data structure may contain
+.B ANY
+which matches anything.
+.LP
+.BR hl_register_quit ()
+lets you register a handler for 
+.B hl_quit 
+messages. An
+.B hl_quit 
+message is generated when the connection with HyperLook is lost.
+.LP
+.BR hl_register_ioerror ()
+lets you register a handler for 
+.B hl_ioerror
+messages. An
+.B hl_ioerror
+message is generated when invalid data is read from HyperLook.
+.SH RETURN VALUES
+.LP
+.BR hl_listen ()
+returns 1 on normal exit. When an hl_ioerror is found it returns -1.
+.SH EXAMPLES
+.LP
+This is an example of a handler for a Field object. It is registered as:
+.LP
+.nf
+.ft B
+	hl_register(search_handler,"*:Field(x)","Action");
+.ft R
+.fi
+.LP
+The Action message of a field has one argument (the string). The string
+is accessed through the 
+.B hl_any
+data structure.
+.LP
+.nf
+.ft B
+	int search_handler(message,argc,argv)
+	hl_any *message;
+	int argc;
+	hl_any *argv[];
+	{
+		char *s = argv[0]->u.string;
+		/* start search */
+		....
+
+		return 1;
+	}
+.ft R
+.fi
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_start (3),
+.RI "the " "HyperLook Manual" .
+.SH DIAGNOSTICS
+.LP
+.BR hl_listen ()
+generates an
+.B hl_quit
+message when the connection with HyperLook is lost.
+An
+.B hl_ioerror
+is generated if an I/O error occurs.

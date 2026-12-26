@@ -1,0 +1,295 @@
+% File:   cps.tex
+% Author: Arthur van Hoff, Turing Institute
+% Date:   May 1991
+
+\documentstyle[11pt,fullpage]{article}
+\input{defs}
+
+\begin{document}
+\title{Programming \CPS{} using \PDB{}}
+\author{Arthur A. van Hoff \\ The Turing Institute}
+\date{May 1991}
+\maketitle
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{Introduction}
+
+\NEWS{} programs typically consist of two main sections:
+one section that performs the application's basic computations
+and one section that provides the application's windows or graphics.
+The computational part should be written in C, FORTRAN or any
+other language. The graphics part of the program is interpreted
+by the server process; it must be written in \PS{} or \PDB{}. 
+The resulting \PS{} section of the client program is sent to the
+server for remote execution. 
+
+The C to \PS{} facillity, known as \CPS{}, provides an interface
+that allows C client applications to communicat with the server.
+It requires that the \CPS{} code is implemented in \PS{}.
+The \PDB{}-\CPS{} extention eliminates the need for \PS{}
+programming. 
+It provides for the generation of \CPS{} programs which are written
+in the \PDB{} language.
+
+Before proceeding in this document please
+make sure that you are familiar with the \PDB{} language
+as described in the ``{\it \PDB{} Language Reference Manual}'' and
+the \CPS{} program as descibed in the 
+``{\it \NEWS{} programmers manual}''.
+
+\clearpage
+\section{Writing \CPS{} programs using \PDB{}}.
+
+Programming \CPS{} using \PDB{} and programming ordinary
+\PDB{} programming is not that much different.
+There are no explicit syntactic extentions required. 
+The differences are the way the \verb$pdb$ compiler
+generates \PS{} code.
+Instead of generating straight \PS{} it encapsulates it in
+\verb$cdef$ commands. These \verb$cdef$ commands are
+used by \CPS{} to generate a communications interface between
+the server and the client program.
+For example, the \PDB{} program:
+\begin{verbatim}
+#include <cps.h>
+#include <postscript.h>
+void drawline(int x, int y, int w, int h)
+{
+    setgray(0);
+    moveto(x,y);
+    rlineto(w,h);
+    stroke();
+}
+\end{verbatim}
+The program must be downloaded to the server before it can be
+called from the client. The \verb$pdb$ compiler therefore generates
+the following \CPS{} program:
+\begin{verbatim}
+cdef CPS_download_example()
+    /drawline {
+        % int int int int --
+        0 setgray 4 2 roll moveto rlineto stroke
+    } def
+cdef drawline(int x,int y,int w,int h)
+    x y w h drawline
+\end{verbatim}
+The client process must first download the \PS{} program to the server
+then it can call drawline just as if it was a C function. For example:
+\begin{verbatim}
+CPS_download_example();   /* download the code for drawline */
+drawline(10,10,50,0);     /* call drawline */
+\end{verbatim}
+
+\subsection{Argument and result types}
+
+Every function in the \PDB{} program can in principle be called
+by the client. It is, however, impossible to use the result values.
+Also not all data types can be passed from a client program to
+\CPS{} functions. The following argument types are supported,
+arguments of other types are ignored:
+\begin{itemize}
+\item \verb$int$
+\item \verb$fixed$ -- fixed point integer.
+\item \verb$boolean$ -- integer on the client side.
+\item \verb$float$
+\item \verb$name$ -- string which is automatically converted to name.
+\item \verb$string$
+\item \verb$cstring$ -- string plus length.
+\end{itemize}
+
+\subsection{Returning values from \PS{} to the client}
+
+It is unfortunatly not possible to directly return values from a
+\PDB{} function to the client. There may be other communication
+that may interfere while the results are passed to the client.
+The \CPS{} \verb$=>$ constuct cannot be used directly in
+\PDB{} programs.
+Instead you must use the \verb$typedprint$ 
+and \verb$tagprint$ operators. These are used to send values
+from the server to the client process.
+\verb$tagprint$ must be used first to indicate the start of
+a message, it may be followed by a number of calls to 
+\verb$typedprint$. The client program must recognize the tag
+and read the correct results from the server connection.
+Take the following \PDB{}-\CPS{} program:
+\begin{verbatim}
+#include <cps.h>
+#include <postscript.h>
+void getcurrentpoint()
+{
+    Point p = currentpoint();
+    tagprint(1);
+    typedprint(p.x);
+    typedprint(p.y);
+}
+\end{verbatim}
+The client's event loop must read the two number from the
+connection when tag number 1 is encountered on the input
+stream. The client's event loop can be:
+
+\begin{verbatim}
+int tag, x, y;
+while (CPS_tag(&tag)) {
+    switch (tag) {
+        case 0: CPS_skip();
+        case 1:
+                /* the currentpoint will follow */
+                CPS_int2(&x,&y);
+                .... process currentpoint ...
+        case 2:
+                ...
+    }
+}
+\end{verbatim}
+The routines \verb$CPS_tag$, \verb$CPS_skip$ and \verb$CPS_int2$ are
+used to read tokens from the input stream. The are generated
+by the compiler (see Section~\ref{sec:utils}).
+The standard include file \verb$cps.h$ contains the operator
+definitions for \verb$tagprint$ and \verb$typedprint$, 
+see Appendix~\ref{app:cpsincl}.
+
+\subsection{Escape to \CPS{}}
+It is always possible to write \CPS{} code directly without
+the intervention of the \PDB{} compiler. This is done using
+an \verb$extern "CPS"$ section. For example:
+
+\begin{verbatim}
+extern "cps" {
+cdef begin_array()       [
+cdef end_array()         ]
+};
+\end{verbatim}
+
+\subsection{\CPS{} utilities}
+\label{sec:utils}
+
+The following utillity routines are generated by the compiler.
+See Appendix~\ref{app:cpsincl} for their desciption.
+
+\begin{enumerate}
+\item \verb$int CPS_tag(int *tag)$\\
+Read a tag from the input stream. 
+Returns 1 if a tag was found, 0 otherwise.
+\item \verb$int CPS_skip()$\\
+Skip a value from the input stream. 
+This should be called when a tag number 0 is returned by
+\verb$CPS_tag$.
+\item \verb$int CPS_int(int *x)$\\
+Read an integer from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_int2(int *x1, int *x2)$\\
+Read 2 integers from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_int4(int *x1, int *x2, int *x3, int *x4)$\\
+Read 4 integers integer from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_float(float *x)$\\
+Read an floating point number from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_float2(float *x1, float *x2)$\\
+Read 2 floating point numbers from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_float4(float *x1, float *x2, float *x3, float *x4)$\\
+Read 4 floating point numbers from the input stream.
+Returns 1 if successful, 0 otherwise.
+\item \verb$int CPS_string(char *str)$\\
+Read a string from the input stream. {\it str} must point to
+a buffer which is big enough to hold the resulting string.
+\end{enumerate}
+
+\clearpage
+\section{Invoking the \PDB{} compiler}
+
+The \PDB{} compiler \verb$pdb$ will automatically
+generate \CPS{} code when a file with the \verb$<file>.CPS$
+extention is compiled. It will generate a file called
+\verb$<file>.cps$ which can be further processed into
+a \verb$<file>.h$ file using \verb$cps$. The last file
+must be included by the client program.
+The compiler will generate the following code which can
+be called by the client:
+\begin{itemize}
+\item \verb$void CPS_initialize_<file>()$\\
+Initialize server connection using \verb$ps_intialize_PostScript()$ and
+download the \PS{} code in \verb$<file>$.
+\item \verb$void CPS_download_<file>()$\\
+download the \PS{} code in \verb$<file>$.
+\item
+A call to every function as defined in the \PDB{} program.
+\item
+The utility functions described in Section \ref{sec:utils}.
+\end{itemize}
+The \verb$<file>.CPS$ file should include the standard
+include file \verb$cps.h$ (see also Appendix~\ref{app:cpsincl}).
+An example of how to compile a program can be found in 
+Appendix~\ref{app:exam}.
+
+\newpage
+\appendix
+\section{Examples}
+\subsection{A simple example}
+\label{app:exam}
+The following example program does the following:
+\begin{enumerate}
+\item
+Initializes a connection with the server and downloads
+the \PS{} code to the server.
+\item
+Asks the server to return the screen size using \verb$ps_screen_size$.
+\item
+It then enters the event loop.
+\item
+When the screen size is received it beeps 4 times.
+\item
+Then it asks the server for a wakeup call after 2
+seconds.
+\item
+When the wakeup call is received the program exits.
+\end{enumerate}
+Note that the \verb$exam.h$ file is generated using
+\PDB{} and \CPS{} from \verb$exam.CPS$.
+This example is compiled as follows:
+\begin{enumerate}
+\item \verb$pdb exam.CPS$
+\item \verb$cps exam.cps$
+\item \verb$cc -c exam.c -I/usr/openwin/include$
+\item \verb$cc -o exam exam.o -L/usr/openwin/lib -lcps$
+\end{enumerate}
+
+\subsection*{\verb$examtags.h$}
+\input{examtags.h.tex}
+\subsection*{\verb$exam.CPS$}
+\input{exam.CPS.tex}
+\subsection*{\verb$exam.c$}
+\input{exam.c.tex}
+
+\newpage
+\subsection{Lunar lander}
+\NEWS{} documentation uses a lunar lander program
+as an example to demonstrate the use of \CPS{}.
+Below is the \PDB{} version of the same program.
+Note that the \verb$lunar.h$ file is generated using
+\PDB{} and \CPS{} from \verb$lunar.CPS$.
+
+
+\subsection*{lunartags.h}
+\input{lunartags.h.tex}
+\subsection*{lunar.CPS}
+\input{lunar.CPS.tex}
+\subsection*{lunar.c}
+\input{lunar.c.tex}
+
+\newpage
+\section{Header files}
+\label{app:cpsincl}
+Below is a listing of the \verb$cps.h$ header file. 
+It provides standard declarations for the \CPS{} extentions
+to \PDB{}.
+
+\subsection{{\tt cps.h}}
+\input{cps.h.tex}
+
+\end{document}

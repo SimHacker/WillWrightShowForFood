@@ -1,0 +1,103 @@
+#include <postscript.h>
+#include "mem.pdb"
+
+/****************************************************************************
+ * File:   list.pdb
+ * Author: Arthur van Hoff, Turing Institute
+ * Date:   May 1991
+ *
+ * Linked list manipulation.
+ */
+
+operator void print(any *x) = "{256 string cvs print} forall";
+
+int length_list(elem *p)
+{
+	int n;
+
+	for (n = 0 ; p ; p = p->next, n++);
+	return n;
+}
+
+elem *add_list(int nr, elem *p)
+{
+	elem *e = (elem *)dict(2);
+
+	e->next = p;
+	e->val = nr;
+	return e;
+}
+
+elem *append_list(int nr, elem *p)
+{
+	if (p) {
+		p->next = append_list(nr,p->next);
+		return p;
+	}
+	return add_list(nr,p);
+}
+
+elem *insert_list(int nr, elem *p)
+{
+	return member_list(p,nr) ? p : add_list(nr,p);
+}
+
+elem *delete_list(int nr, elem *p)
+{
+	if (p) {
+		if (p->val == nr)
+			return p->next;
+		p->next = delete_list(nr,p->next);
+	}
+	return p;
+}
+
+elem *insert_sorted_list(int nr, elem *p)
+{
+	if (p && (nr > p->val)) {
+		p->next = insert_sorted_list(nr,p->next);
+		return p;
+	} else
+		return add_list(nr,p);
+}
+
+elem *sort_list(elem *p)
+{
+	if (p && (p->next = sort_list(p->next)))
+		return insert_sorted_list(p->val,p->next);
+	return p;
+}
+
+elem *reverse_list(elem *p)
+{
+	if (p) 
+		return append_list(p->val,reverse_list(p->next));
+	return p;
+}
+
+void print_list(char *str, elem *p)
+{
+	print([str," -- ",length_list(p)," -- ["]);
+	for (; p ; p = p->next)
+		print([p->val," "]);
+	print("]\n");
+}
+
+void main()
+{
+	elem *p = null;
+
+	p = add_list(4,p);
+	p = add_list(2,p);
+	p = add_list(3,p);
+	p = add_list(5,p);
+	p = add_list(1,p);
+	p = insert_list(2,p);
+	p = insert_list(6,p);
+	p = delete_list(4,p);
+	print_list("unsorted",p);
+	print_list("  sorted",p = sort_list(p));
+	print_list("reversed",p = reverse_list(p));
+}
+
+extern "PostScript" {executive main};

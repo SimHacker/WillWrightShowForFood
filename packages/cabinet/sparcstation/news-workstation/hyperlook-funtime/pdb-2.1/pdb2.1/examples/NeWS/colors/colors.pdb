@@ -1,0 +1,123 @@
+/* PDB2.0 version of the tnt demo manual.colors */
+
+#include <news.h>
+#include <tnt/ClassBag.h>
+#include <tnt/ClassBaseWindow.h>
+#include <tnt/ClassCanvas.h>
+#include <tnt/ClassHSlider.h>
+#include <tnt/ClassPanel.h>
+#include <tnt/ClassLabel.h>
+
+#define RND(x)		(cvi((x)*1000)/1000)
+
+/* Create a new class .. */
+class ClassColorDisplay : ClassCanvas {
+	float Hue = 0.8;
+	float Saturation = 0.8;
+	float Brightness = 0.8;
+	fonttype TextFont  = scalefont(findfont(/ZapfDingbats),100);
+
+	void ShowColor()
+	{
+		moveto(0,size().h - 70);
+		setcolor(hsbcolor(Hue,Saturation,Brightness));
+		setfont(TextFont);
+		show("88");
+	}
+
+	void PreviewColor(int value, ClassObject *control)
+	{
+		self[control->`name`()] = value/100;
+		setcanvas((canvastype *)self);
+		ShowColor();
+	}
+
+	void ChooseColor(int value, ClassObject *control)
+	{	
+		HSB currenthsb = colorhsb(currentcolor);
+		RGB currentrgb = colorrgb(currentcolor);
+		PreviewColor(value,control);
+
+		((ClassBaseWindow *)Parent)->setfooter(
+			sprintf("HSB: % % %",
+				[RND(currenthsb.h),RND(currenthsb.s),RND(currenthsb.b)]),
+			sprintf("rgb: % % %",
+				[RND(currentrgb.r),RND(currentrgb.g),RND(currentrgb.b)]));
+	}
+
+	void Paint()
+	{
+		clippath();
+		fill(BG);
+		ShowColor();
+	}
+
+	Dim minsize()
+	{
+		Dim mindim;
+		mindim.w = 140;
+		mindim.h = 60;
+		return(mindim);
+	}
+};
+
+/* End of class : ClassColorDisplay */
+
+ClassHSlider	*CreateSlider(name title, ClassColorDisplay *target)
+{
+	ClassHSlider *slider = new ClassHSlider(framebuffer);
+	slider->setnotifier(/ChooseColor);
+	slider->setpreviewer(/PreviewColor);
+	slider->settarget(target);
+	slider->setvalue(80);
+	slider->setname(title);
+	return(slider);
+}
+
+
+ClassHSlider		*Hue,*Saturation,*Brightness;
+ClassPanel		*Panel;
+ClassLabel		*SatLab, *HueLab, *BriLab;
+ClassColorDisplay	*ColorCan = new ClassColorDisplay(framebuffer);
+ClassBaseWindow		*Win = new ClassBaseWindow(null,framebuffer);
+
+void main()
+{
+
+	Panel = new ClassPanel(/Calculated,framebuffer);
+	HueLab = new ClassLabel("Hue:",framebuffer);
+	SatLab	= new ClassLabel("Saturation:",framebuffer);
+	BriLab = new ClassLabel("Brightness:",framebuffer);
+
+	/* create three sliders */
+	Hue = CreateSlider(/Hue,ColorCan);
+	Saturation = CreateSlider(/Saturation,ColorCan);
+	Brightness = CreateSlider(/Brightness,ColorCan);
+
+	/* Add the sliders to the panel */
+	Panel->addclient(/Hue, Hue,
+		[/NorthEast, cvx([/NorthEast,cvx(/PARENT), cvx(/POSITION) ]) ]);
+	Panel->addclient(/Sat, Saturation,
+		[/North, cvx([/South, /Hue, cvx(/POSITION),10, cvx(/sub) ]) ]);
+	Panel->addclient(/Bright, Brightness,
+		[/North, cvx([/South, /Sat, cvx(/POSITION), 10, cvx(/sub) ]) ]);
+
+	/* Add the labels to the panel */
+	Panel->addclient(/StatLab, SatLab,
+		[/East, cvx([/West, /Sat, cvx(/POSITION), 5, 0, cvx(/xysub) ]) ]);
+	Panel->addclient(/HueLab, HueLab,
+		[/East, cvx([/West, /Hue, cvx(/POSITION), 5, 0, cvx(/xysub) ]) ]);
+	Panel->addclient(/BriLab, BriLab,
+		[/East, cvx([/West, /Bright, cvx(/POSITION), 5, 0, cvx(/xysub) ]) ]);
+
+	Win->addclient(/Center,ColorCan);
+	Win->addclient(/West,Panel);
+
+	Win->setlabel("Reference Manual Demo #1");
+	Win->setgaps(10,0,15,20);
+	Win->place();
+	Win->activate(new ClassEventMgr());
+	Win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

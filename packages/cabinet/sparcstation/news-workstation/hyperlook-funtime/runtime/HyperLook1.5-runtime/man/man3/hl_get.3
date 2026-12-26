@@ -1,0 +1,120 @@
+\"
+\"(C) 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+\"
+\"	Copyright in the whole and every part of this source file belongs to
+\"	The Turing Institute Limited ("the Institute") and may not be used,
+\"	sold, licensed, transferred, copied or reproduced in whole or in
+\"	part in any manner or form or in or on any media to any person
+\"	other than in accordance with the terms of the Institute's agreement
+\"	or otherwise without the prior written consent of the Institute.  All
+\"	information contained in this source file is confidential information
+\"	belonging to the Institute and as such may not be disclosed other
+\"	than in accordance with the terms of the Institute's agreement, or
+\"	otherwise, without the prior written consent of the Institute.  As
+\"	confidential information this source file must be kept fully and
+\"	effectively secure at all times.
+\"
+
+." File:   hl_get.3
+." Author: Arthur van Hoff, The Turing Institute Limited
+." Date:   May 1992
+.TH hl_get 3 "May 1992"
+.SH NAME
+hl_get, hl_put
+\- access to instance variables.
+.SH SYNOPSIS
+.LP
+.nf 
+.ft B 
+#include <hyperlook.h>
+.LP
+.nf
+.ft B
+hl_any *hl_get(target,param);
+char *target, *param;
+.ft
+.fi
+.LP
+.nf
+.ft B
+int hl_put(target,param,value);
+char *target, *param;
+hl_any *value;
+.ft
+.fi
+.SH DESCRIPTION
+.LP
+.BR hl_get ()
+provides direct access to instance variables of HyperLook objects.
+The
+.I target
+specifies the object in the same way as the first argument to
+.BR hl_send (3)
+does.
+.LP
+The
+.I param
+argument is the name of the variable which is accessed. 
+.B hl_get
+returns an
+.B hl_any
+data structure containing the variable's value.
+This data structure must be deallocated using
+.BR hl_free (3).
+.LP
+.BR hl_put ()
+assigns a new value to an instance variable of a HyperLook object.
+The new value is specified as an
+.B hl_any
+data structure which must be deallocated using
+.BR hl_free (3),
+if it is not used again.
+.SH RETURN VALUES
+.LP
+.BR hl_get ()
+returns a NULL pointer when an error occurs or if HyperLook is not started.
+It returns
+.B hl_null
+if the parameter does not exist.
+.LP
+.BR hl_put () 
+returns 1 on success, and 0 on failure. Failure only
+occurs if the connection to HyperLook is lost.
+.SH EXAMPLES
+.LP
+Get the "Editable?" parameter of a text object called "name" on a
+stack called "entry":
+.LP
+.nf
+.ft B
+	hl_any *b = hl_get("entry:name","Editable?");
+	if ((b->type != hl_boolean_type) &&
+	    (b->u.boolean != 0)) {
+		...
+	}
+	hl_free(b);
+
+.ft
+.fi
+Set the "Editable?" flag of the same object:
+.LP
+.nf
+.ft B
+	hl_any *b = hl_new_boolean(1);
+	hl_put("entry:name","Editable?",b);
+	hl_free(b);
+.ft
+.fi
+.SH SEE ALSO
+.BR hyperlook (1),
+.BR hl_start (3),
+.BR hl_send (3),
+.RI "the " "HyperLook Manual" .
+.SH DIAGNOSTICS
+.LP
+.BR hl_get ()
+and 
+.BR hl_put ()
+provide unrestricted access to HyperLook objects. 
+This means that they can easily be mis-used.
+Use them with care!

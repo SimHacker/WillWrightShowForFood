@@ -1,0 +1,469 @@
+%----------------------------------------------------
+%      HyperText Object Source
+%      (c), Her Majesty the Queen in Right of Canada
+%               as represented by the
+%           National Research Council Canada, 1992
+%      All Right Reserved.
+%----------------------------------------------------
+
+
+
+
+/convert_contents_to_natal { % -- array_of_strings
+	% convert the contents global to an equivalent NATAL string representation
+	reset_current_settings
+	[(R) prepend_natal_escape contents {
+		begin
+			para_justification current_justification ne {
+				/current_justification para_justification store
+				(J\() prepend_natal_escape para_justification 20 string cvs append 
+				(\)) append
+			} if
+			para_left_indent current_left_indent ne para_right_indent current_right_indent ne or {
+				/current_left_indent para_left_indent store
+				/current_right_indent para_right_indent store
+				(I\() prepend_natal_escape para_left_indent 20 string cvs append 
+				(,) append
+				para_right_indent 20 string cvs append
+				(\)) append
+			} if
+			para_phrases {
+				begin
+					phrase_type {
+						/text {
+							current_font_name phrase_font_name ne {
+								/current_font_name phrase_font_name store
+								(F\() prepend_natal_escape
+								phrase_font_name 50 string cvs append
+								(\)) append
+							} if
+							current_font_size phrase_font_size ne {
+								/current_font_size phrase_font_size store
+								(CS\() prepend_natal_escape
+								phrase_font_size 50 string cvs append
+								(\)) append
+							} if
+							current_font_size phrase_font_size ne {
+								/current_font_size phrase_font_size store
+								(CS\() prepend_natal_escape
+								phrase_font_size 50 string cvs append
+								(\)) append
+							} if
+							current_underline phrase_underline ne {
+								/current_underline current_underline not store
+								(U) prepend_natal_escape
+							} if
+							current_phrase_colour phrase_colour equal not {
+								/current_phrase_colour phrase_colour store
+								(HC\() prepend_natal_escape
+								phrase_colour 50 string cvs append
+								(\)) append
+							} if
+							current_phrase_background_colour phrase_background_colour equal not {
+								/current_phrase_background_colour phrase_background_colour store
+								(HC\() prepend_natal_escape
+								phrase_background_colour 50 string cvs append
+								(\)) append
+							} if
+							( ) phrase_value append
+						}
+						/drawing {}
+						/Default { (error in convert_contents_to_natal) DEBUG }
+					} case
+				end
+			} forall
+		end
+	} forall]
+} def
+
+/prepend_natal_escape { % string_command -- string_command_with_escape_character
+	( ) dup 0 natal_escape_character put exch append
+} def
+
+/SetValue { % natal_string --
+	/contents exch get_contents_representation_of_natal_string store
+	initialize_from_contents
+} def
+
+/WriteLn { % natal_string --
+	/contents exch get_contents_representation_of_natal_string contents exch append store
+	initialize_from_contents
+} def
+
+/get_contents_representation_of_natal_string { % natal_string -- [para_dict para_dict ... para_dict]
+	% set the value of the hypertext object to correspond to the natal_string provided
+	50 dict begin
+		/current_text () def
+		/current_phrases [] def
+		/end_current_phrase {
+			% local subroutine to finish a phrase
+			current_text () ne {
+				/current_phrases current_phrases [current_text new_text_phrase] append def
+				/current_text () def
+			} if
+		} def
+		/end_of_natal_string {
+			pop pop
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties
+			exit
+		} def
+		% NATAL commands
+		/B {	% []
+			pop end_current_phrase
+			/current_font_name bold_face_associations current_font_name get store
+		} def
+		/CS {	% [character_size]
+			end_current_phrase
+			/current_font_size exch 0 get cvi store
+		} def
+		/F {	% [font_name]
+			0 get dup available_font_names Member {
+				end_current_phrase
+				/current_font_name exch cvn store
+			}{
+				(Unknown font name: ) exch 100 string cvs append DEBUG
+			} ifelse
+		} def
+		/G {	% [drawing_name]
+			end_current_phrase
+			0 get scrap_book 1 index known {
+				scrap_book exch get
+				new_phrase begin
+					/phrase_type /drawing def
+					/phrase_value exch def
+				currentdict update_phrase_properties end
+				/current_phrases current_phrases [ 4 -1 roll] append def
+			}{
+				(Unknown drawing: ) exch 100 string cvs append DEBUG
+			} ifelse
+		} def
+		/HC {	% [colour_name]
+			dup length 0 eq {
+				pop end_current_phrase
+				/current_phrase_colour Color store
+			}{
+				0 get dup available_colour_names Member {
+					end_current_phrase
+					/current_phrase_colour exch cvn available_colours exch get store
+				}{
+					(Unknown colour: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/HG {	% [colour_name] / []
+			dup length 0 eq {
+				pop end_current_phrase
+				/current_phrase_background_colour FillColor store
+			}{
+				0 get dup available_colour_names Member {
+					end_current_phrase
+					/current_phrase_background_colour exch cvn available_colours exch get store
+				}{
+					(Unknown colour: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/I {	% []=[0 0] / [left-indent right-indent] / [left-indent]
+			dup length {
+				0 {
+					/current_left_indent 0 store
+					/current_right_indent 0 store
+				} 
+				1 {
+					/current_left_indent exch 0 get cvi store
+				}
+				2 {
+					aload pop
+					/current_right_indent exch cvi store
+					/current_left_indent exch cvi store
+				}
+				/Default {
+					(indentation parameters) DEBUG
+				}
+			} case
+		} def
+		/J {	% [ one of {left left-right right middle}]
+			dup length 0 eq {
+				pop /current_justification /left store
+			}{
+				0 get cvn dup [/left /right /left-right /middle] Member {
+					/current_justification exch store
+				}{
+					(Unknown justification: ) exch 100 string cvs append DEBUG
+				} ifelse
+			} ifelse
+		} def
+		/LS { % [number_of_lines_to_insert_with_the_L_command]
+			dup length {
+				0 {
+					pop /line_spacing 1 store
+				}
+				1 {
+					0 get cvi
+					/line_spacing exch store
+				}
+			} case
+		} def
+		/L {	% [number_of_lines]
+			% end the current phrase even if it is empty (as it would be in an empty paragraph)
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			/current_text () def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties 3 1 roll
+			/current_phrases [] def
+			dup length 0 eq {
+				pop 1
+			}{
+				0 get cvi
+			} ifelse
+			line_spacing mul
+			1 1 3 2 roll cvi {
+				% create empty paragraphs
+				% stack:  natal_string' i
+				pop new_paragraph 
+				dup /para_phrases [new_phrase] put
+				update_para_properties
+				exch
+			} for
+		} def
+		/O {	% []
+			pop end_current_phrase
+			/current_font_name italic_face_associations current_font_name get store
+		} def
+		/P {	% [number_of_lines]
+			% end the current phrase even if it is empty (as it would be in an empty paragraph)
+			/current_phrases current_phrases [current_text new_text_phrase] append def
+			/current_text (   ) def
+			new_paragraph
+			dup /para_phrases current_phrases put update_para_properties 3 1 roll
+			/current_phrases [] def
+			dup length 0 eq {
+				pop 1
+			}{
+				0 get cvi
+			} ifelse
+			line_spacing mul
+			1 1 3 2 roll cvi {
+				% create empty paragraphs
+				% stack:  natal_string' i
+				pop new_paragraph 
+				dup /para_phrases [new_phrase] put
+				update_para_properties
+				exch
+			} for
+		} def
+		/Q {
+			dup length 1 eq {
+				0 get dup length 1 eq {
+					0 get /natal_escape_character exch store
+				} if
+			}{
+				pop
+			} ifelse
+		} def
+		/R { % []
+			pop reset_current_settings
+		} def
+		/S {	% [number_of_spaces_between_words]
+			dup length {
+				0 {
+					pop /spacing ( ) store
+				}
+				1 {
+					0 get cvi dup string 0 1 4 -1 roll 1 sub {
+						1 index exch 32 put
+					} for
+					/spacing exch store
+				}
+			} case
+		} def
+		/U { % []
+			pop /current_underline current_underline not store
+		} def
+		/YM { % []
+			pop end_current_phrase
+			current_mouse_sensitive_text /YM eq {
+				/current_mouse_sensitive_text null store
+				/current_action { {} } store
+			}{
+				/current_mouse_sensitive_text /YM store
+				/current_action { {MCodeAsIs} } store
+			} ifelse
+		} def
+		/YMB { % []
+			YM [] B
+		} def
+		/YMO { % []
+			YM [] O
+		} def
+		[ exch  {
+			parse_natal {
+				% natal_string' natal_command parameters --
+				currentdict 2 index known {
+					exch cvx exec
+				}{
+					pop (Unknown NATAL command: ) exch 50 string cvs append DEBUG
+				} ifelse
+			}{
+				%  natal_string' word --
+				/current_text current_text 3 2 roll append spacing append def
+			} ifelse
+		} loop ]
+	end
+} def
+
+/MCodeAsIs {SysBeep say} def
+
+/parse_natal { % natal_string -- natal_string' word false / natal_string' command parameters true
+	% parse the natal_string and return either
+	% 1) the word and false
+	% 2) the command, its parameters, and true
+	get_string_without_leading_spaces ( ) search {
+		% natal_string' ( ) command_with_parameters
+		exch pop
+		dup is_natal_command {
+			1 get_suffix_interval
+			extract_parameters true
+		}{
+			false
+		} ifelse
+	}{
+		dup () eq {
+			/end_of_natal_string [] true
+		}{
+			dup is_natal_command {
+				1 get_suffix_interval
+				() exch extract_parameters true
+			}{
+				() exch false
+			} ifelse
+		} ifelse
+	} ifelse
+	%{
+	%	SysBeep say say say
+	%}{
+	%	say say
+	%} ifelse
+} def
+
+/extract_parameters { % command_with_parameters -- command [p1 p2 ... pn]
+	% extract the comma-separated parameters from the string and return an array
+	(\() search {
+		% parameters are present present
+		% parameters_string (\() command
+		exch pop exch
+		(\)) search {
+			exch pop
+			exch dup () eq {
+				pop
+			}{
+				100 string cvs (garbage: ) exch append DEBUG
+			} ifelse
+			% command parameters_string_without_parenthesis
+			dup () eq {
+				pop []
+			}{
+				[ exch {
+					(,) search {
+						exch pop exch
+					}{
+						exit
+					} ifelse
+				} loop ]
+			} ifelse
+		}{
+			% no matching right parenthesis
+			(unmatched left parenthesis) DEBUG
+		} ifelse
+	}{
+		(\)) search {
+			% unmatched right parenthesis
+			(unmatched right parenthesis) DEBUG
+			( ignored) append DEBUG
+			pop []
+		}{
+			[]
+		} ifelse
+	} ifelse
+} def
+
+%/next_token_is_parameter { % natal_string -- boolean
+%	% return true iff the next token in the string is a parameter to a natal command
+%	% parenthesized parameters are returned as strings from the token command
+%	token {
+%		exch pop type /stringtype eq
+%	}{
+%		pop false
+%	} ifelse
+%} def
+%
+%/test_parse {
+%	next_token_is_parameter say
+%} def
+%
+
+/is_natal_command { % name -- boolean
+	% return true iff the given name begins with the natal_escape_character (commonly &)
+	0 get natal_escape_character eq
+} def
+
+/new_paragraph { % -- paragraph_dict
+	% return a new paragraph with the properties set
+	20 dict begin
+		/para_justification current_justification def
+		/para_left_indent current_left_indent def
+		/para_right_indent current_right_indent def
+		/para_phrases [  ] def
+		/para_length 0 para_phrases {/phrase_length get add} forall def 
+	currentdict end
+} def
+
+/new_phrase { % -- phrase_dict
+	20 dict begin
+		% phrases keep information on contiguous characters in a paragraph
+		% a phrase may be owned by one paragraph only
+		% all characters of a phrase share the same font, action, etc
+		/phrase_type /text def % one of /text or /drawing
+		/phrase_value  () def % a string for /text or a Drawing for /drawing types
+		/phrase_length phrase_value length def % length of string for /text, 1 for /drawing
+		/phrase_script [(/Action {) () (} def)] def % action when the phrase is clicked
+		/phrase_action current_action def % action when the phrase is clicked
+		/phrase_font_size current_font_size def
+		/phrase_font_name current_font_name def
+		/phrase_font phrase_font_name findfont phrase_font_size scalefont def
+		/phrase_width gsave phrase_font setfont phrase_value stringwidth pop grestore def
+		/phrase_height phrase_font fontheight def
+		/phrase_descent phrase_font fontdescent  def
+		/phrase_colour current_phrase_colour def
+		/phrase_background_colour current_phrase_background_colour def
+		/phrase_underline current_underline def
+	currentdict end
+} def
+
+/new_text_phrase { % string -- phrase_dict
+	new_phrase begin
+		/phrase_value exch def
+	currentdict update_phrase_properties end 
+} def	
+
+/reset_current_settings { % --
+	% default properties of phrases/paragraphs
+	/current_justification /left store
+	/current_left_indent 0 store
+	/current_right_indent 0 store
+	/current_font_name FontName store
+	/current_font_size FontSize store
+	/current_underline false store
+	/current_phrase_colour Color store
+	/current_phrase_background_colour FillColor store
+	/current_action {{}} store
+	/current_mouse_sensitive_text null store
+		
+	/natal_escape_character (&) 0 get store
+	/spacing ( ) store
+	/line_spacing 1 store
+} def
+
+

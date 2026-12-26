@@ -1,0 +1,11 @@
+int fibi(int n)
+{
+	int f = 0, g = 1;
+
+	for (; n > 0 ; n--) {
+		int t = g;
+		g += f;
+		f = t;
+	}
+	return f;
+}

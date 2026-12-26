@@ -1,0 +1,67 @@
+/****************************************************************************
+ * File:   list.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassScrollList demo
+ */
+
+#include <tnt.h>
+
+operator	boolean	`isclass?`(any);
+operator	any	*quicksort(any *,any);
+
+any	*classlist()
+{
+	any	*classes = (char **)array(200);
+	any	key;
+	any	val;
+	int	i = 0;
+
+	forall(key;val;systemdict)
+	{
+		if (`isclass?`(val))
+		{
+			classes[i] = cvs(key,string(40));
+			i++;
+		}
+	}
+	classes = getinterval(classes,0,i);
+	return((quicksort(classes, cvx([cvx(/gt)])))); 
+}
+
+ClassBaseWindow	*win;
+
+void main()
+{
+	ClassScrollList	*list;
+	ClassVScrollbar  *sb; 
+	Dim	tmp;
+
+	list = new ClassScrollList(framebuffer);
+	list->setitemlist(classlist());
+	list->settextfont(scalefont(findfont(/GillSans),20));
+	tmp = list->minsize();
+	tmp.h = list->heightfromrows(5);
+	list->promote(/preferredsize,cvx([tmp.w, tmp.h]));
+
+	sb = new ClassVScrollbar(framebuffer); 
+	sb->settarget(list);
+	sb->setnotifier(/scroll);
+	sb->setpreviewer(/scroll);
+
+	list->setscrollbar(sb);
+	
+	win = new ClassBaseWindow(list, framebuffer);
+	win->addclient(/West, sb);
+	win->setgaps(0,0,0,5);
+	win->place();
+	win->setlabel("Scrolling List Demo");
+	win->setfooter("Itmes are the classes in systemdict!","");
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};
+
+

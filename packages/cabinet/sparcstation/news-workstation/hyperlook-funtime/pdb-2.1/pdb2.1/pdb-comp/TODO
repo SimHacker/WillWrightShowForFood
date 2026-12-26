@@ -1,0 +1,6 @@
+
+
+==============================
+struct foobar *s, *t;
+*t = *s		-->	t begin s{def} forall end
+

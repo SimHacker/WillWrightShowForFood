@@ -3,23 +3,21 @@
 
     funtime.py init [--force]   lay out funtime/ from what shipped (once; it is the source after that)
     funtime.py check            every source against what shipped: the same tokens?
-    funtime.py build OUT        the runtime images, the editor in them but locked (RunTime? true)
-    funtime.py build OUT --hard         the editor left out, as HyperLook shipped
-    funtime.py build OUT --authoring    the editor in and unlocked
+    funtime.py build OUT        HyperLook, SimCity and the demos as plain PostScript, editor and all
     funtime.py paste-editor STACK...    put a #StackEditor object in stacks that have none
 
 What shipped stays as it is: runtime/HyperLook1.5-runtime/ and the tar files in
 distribution/openlook-cdrom/. funtime/ holds their PostScript as source: what
 Turing and DUX encoded as NeWS tokens, decoded and laid out by hlps.py, and what
-shipped as plain PostScript, as it was. build takes everything else (binaries,
-fonts, drawings, cities, sounds) from what shipped, and puts in the sources:
-encoded again where the source says %%hlps-encoding, plain where it does not,
-with the rasters put back. Files in a part's "authoring" list are the editor,
-its property stacks, and their sources; the lines from %%authoring to
-%%end authoring in any source are the editor objects paste-editor puts in
-stacks that shipped without one. A runtime normally keeps them, locked: the
-editor is there and a secret unlocks it. --hard leaves them out, as Turing's
-runtime did, and check compares that build with what shipped.
+shipped as plain PostScript, as it was. Funtime is the base of everything built on
+HyperLook from now on: build takes everything else (binaries, fonts, drawings,
+cities, sounds) from what shipped and puts in the sources as plain PostScript,
+which NeWS reads as well as tokens, with the rasters put back. Nothing is
+encoded again, and the editor is always in. The lines from %%authoring to
+%%end authoring are the editor objects paste-editor puts in stacks that shipped
+without one. check compares every source with what shipped, token for token,
+leaving out those lines and the deliberate changes in CHANGED: it is the test
+that the decoding lost nothing.
 """
 import glob
 import io
@@ -44,27 +42,22 @@ PARTS = {
     "HyperLook": {
         "shipped": ("dir", os.path.join(ROOT, "runtime", "HyperLook1.5-runtime")),
         "image": "HyperLook1.5-runtime",
-        "authoring": [],
     },
     "SimCity": {
         "shipped": ("tar", os.path.join(CDROM, "SimCity.tar.Z"), "SimCity/"),
         "image": "SimCity",
-        "authoring": ["Stacks/PieMenuProps.stack"],
     },
     "demos/HyperLook-Clocks": {
         "shipped": ("tar", os.path.join(CDROM, "HyperLook-Clocks.tar.Z"), ""),
         "image": "HyperLook-Clocks",
-        "authoring": [],
     },
     "demos/Happy": {
         "shipped": ("tar", os.path.join(CDROM, "Happy.tar.Z"), ""),
         "image": "Happy",
-        "authoring": [],
     },
     "demos/CAM": {
         "shipped": ("tar", os.path.join(CDROM, "CAM.tar.Z"), "CAM/"),
         "image": "CAM",
-        "authoring": [],
     },
 }
 
@@ -101,7 +94,7 @@ def header(part, rel, encoded):
     lines = [f"{part}/{rel}" + (f": {describe(part, rel)}" if describe(part, rel) else "")]
     lines += ["", f"Funtime source. Shipped {'as NeWS tokens' if encoded else 'plain'} in {origin}"
               + (f"/{rel}" if where[0] == "dir" else "") + ";",
-              "decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again."]
+              "decoded and laid out by tools/hlps.py. Loaded as plain PostScript."]
     return lines
 
 
@@ -137,7 +130,9 @@ def sources(part):
             yield rel, f
 
 
-AUTHORING = re.compile(rb"^[ \t]*%%authoring\b.*?^[ \t]*%%end authoring[^\n]*\n", re.M | re.S)
+# Lines added in Funtime, left out when comparing with what shipped: the editor objects paste-editor puts
+# in stacks (%%authoring) and new code in the runtime (%%funtime).
+AUTHORING = re.compile(rb"^[ \t]*%%(authoring|funtime)\b.*?^[ \t]*%%end \1[^\n]*\n", re.M | re.S)
 
 EDITOR_OBJECT = """{i}%%authoring: the stack editor; the runtime build leaves it out
 {i}/StackEditor (#StackEditor) () BO
@@ -152,23 +147,23 @@ EDITOR_OBJECT = """{i}%%authoring: the stack editor; the runtime build leaves it
 {i}"""
 
 
-# What --authoring changes, to start with the editor unlocked.
-UNLOCK = {"HyperLook/src/HyperLook/globals.ps": (b"/RunTime? true doc def", b"/RunTime? false doc def")}
+# Deliberate changes from what shipped, as (shipped, now): check puts the shipped text back
+# before comparing. The runtime said RunTime? true, which hides Edit Mode; Funtime edits.
+CHANGED = {"HyperLook/src/HyperLook/globals.ps": [(b"/RunTime? true doc def", b"/RunTime? false doc def")]}
 
 
-def compile_source(path, mode="hard"):
-    """The bytes to ship for a source file. mode: hard (no %%authoring blocks), soft, authoring (unlocked)."""
+def as_shipped(path):
+    """A source as it compares with what shipped: no authoring blocks, the deliberate changes undone."""
+    src = AUTHORING.sub(b"", open(path, "rb").read())
+    for old, new in CHANGED.get(os.path.relpath(path, FUNTIME), []):
+        assert new in src, path
+        src = src.replace(new, old)
+    return src
+
+
+def compile_source(path):
+    """The bytes to ship for a source file: its plain PostScript, with the rasters put back."""
     src = open(path, "rb").read()
-    if mode == "hard":
-        src = AUTHORING.sub(b"", src)
-    if mode == "authoring":
-        old, new = UNLOCK.get(os.path.relpath(path, FUNTIME), (None, None))
-        if old:
-            assert old in src, path
-            src = src.replace(old, new)
-    toks = hlps.lex(src, os.path.dirname(path))
-    if any(t.kind == "comment" and t.val.startswith("%%hlps-encoding") for t in toks):
-        return hlps.encode(toks)
     if b"%%raster " not in src:
         return src
     out, lines = bytearray(), src.split(b"\n")
@@ -191,9 +186,9 @@ def check():
                 print(f"  new: {part}/{rel}")
                 continue
             n += 1
-            built = compile_source(path)
-            same_bytes += built == shipped[rel]
-            a, b = hlps.lex(shipped[rel]), hlps.lex(built)
+            src = as_shipped(path)
+            same_bytes += src == shipped[rel]
+            a, b = hlps.lex(shipped[rel]), hlps.lex(src, os.path.dirname(path))
             diff = hlps.first_difference(a, b)
             if diff:
                 bad += 1
@@ -206,25 +201,22 @@ def check():
     return 1 if failed else 0
 
 
-def build(out, mode="soft"):
+def build(out):
     for part, info in PARTS.items():
         dest = os.path.join(out, info["image"])
         if os.path.exists(dest):
             shutil.rmtree(dest)
-        skip = set(info["authoring"]) if mode == "hard" else set()
         srcs = dict(sources(part))
         for rel, data, perm in shipped_files(part):
-            if rel in skip:
-                continue
             f = os.path.join(dest, rel)
             os.makedirs(os.path.dirname(f), exist_ok=True)
-            open(f, "wb").write(compile_source(srcs[rel], mode) if rel in srcs else data)
+            open(f, "wb").write(compile_source(srcs[rel]) if rel in srcs else data)
             os.chmod(f, perm)
         for rel, path in srcs.items():  # sources with nothing shipped: new files
             f = os.path.join(dest, rel)
-            if rel not in skip and not os.path.exists(f):
+            if not os.path.exists(f):
                 os.makedirs(os.path.dirname(f), exist_ok=True)
-                open(f, "wb").write(compile_source(path, mode))
+                open(f, "wb").write(compile_source(path))
         print(f"{dest}")
 
 
@@ -407,7 +399,7 @@ if __name__ == "__main__":
     elif cmd == "check":
         sys.exit(check())
     elif cmd == "build":
-        build(sys.argv[2], "authoring" if "--authoring" in sys.argv else "hard" if "--hard" in sys.argv else "soft")
+        build(sys.argv[2])
     elif cmd == "paste-editor":
         paste_editor(sys.argv[2:])
     elif cmd == "files":

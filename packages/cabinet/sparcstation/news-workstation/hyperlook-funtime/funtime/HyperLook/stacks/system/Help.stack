@@ -1,8 +1,7 @@
-%%hlps-encoding turing
 % HyperLook/stacks/system/Help.stack: help text for an object, from its HelpText
 %
-% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Help.stack;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Help.stack;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 1.5 HLBEGIN
     /Stack (Help) (/Init {	% text|string --

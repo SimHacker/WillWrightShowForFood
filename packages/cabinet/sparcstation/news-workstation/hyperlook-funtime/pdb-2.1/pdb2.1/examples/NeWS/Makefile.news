@@ -1,0 +1,60 @@
+#
+# Directories
+#
+OPENWINHOME=/usr/src/openwin3
+CPSHOME=$(OPENWINHOME)
+WIREHOME=$(OPENWINHOME)
+
+#
+# Compiler flags
+#
+CFLAGS=-Wall -ansi $(DFLAGS) $(INCL)
+LDFLAGS=-static
+CC=gcc -Dgnu -O2
+CPP=/usr/local/lib/gcc-cpp
+LINT=echo
+
+CPSINCL= -I$(CPSHOME)/include
+CPSLIB= -L$(CPSHOME)/lib -lcps
+WIREINCL= -I$(WIREHOME)/include
+WIRELIB= -L$(WIREHOME)/lib -lwire -lcps
+
+INCL= -Iutil -Iincl
+DFLAGS=
+
+#
+# Programs
+#
+CPS=cps
+RM=/bin/rm -f
+MV=/bin/mv
+
+#
+# Rules to generated .o from .c
+# NOTE: the .o file is moved into the same
+#       directory as the .c file.
+#
+.SUFFIXES: .c .o
+.c.o:
+	$(CC) $(CFLAGS) $(CINCL) -c $<
+	@- $(MV) $(*F).o $*.o 2> /dev/null
+
+#
+# rules to generated .h from .CPS
+#
+.SUFFIXES: .CPS .cps .h
+.CPS.h:
+	$(PDB) $(PDBFLAGS) $(PDBINCL) $<
+	@- $(MV) $(*F).cps $*.cps 2> /dev/null
+	$(CPS) $(CPSFLAGS) $*.cps
+	@- $(MV) $(*F).h $*.h 2> /dev/null
+
+.CPS.cps:
+	$(PDB) $(PDBFLAGS) $(PDBINCL) $<
+	@- $(MV) $(*F).cps $*.cps 2> /dev/null
+
+.cps.h:
+	$(CPS) $(CPSFLAGS) $*.cps
+	@- $(MV) $(*F).h $*.h 2> /dev/null
+
+.KEEP_STATE:

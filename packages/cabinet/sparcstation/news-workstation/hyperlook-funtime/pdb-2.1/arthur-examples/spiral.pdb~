@@ -1,0 +1,37 @@
+#include <graphics.h>
+
+#define RADIUS		25		/* Radius of fovia */
+#define CIRCLES		30		/* The number of circles */
+#define SEGMENTS	64		/* Segments on each cirvle */
+#define FACTOR1		1.05		/* Scaling factor */
+#define FACTOR2		(FACTOR1 * 0.995)
+
+void main()
+{
+    float r1, r2, r3 = RADIUS;
+    int n, i;
+
+    clippath();
+    fill(1);
+    setgray(0);
+    translate(250,250);
+
+    for (n = 0 ; n < CIRCLES ; n++) {
+	r1 = r3;
+	r2 = r1 * FACTOR1;
+	r3 = r2 * FACTOR2;
+
+	for (i = 0 ; i < SEGMENTS ; i++) {
+	    moveto(0,r3);
+	    lineto(0,r2);
+	    rotate(180 / SEGMENTS);
+	    lineto(0,r1);
+	    rotate(180 / SEGMENTS);
+	    lineto(0,r2);
+	}
+	rotate(180 / SEGMENTS);
+	stroke();
+    }
+}
+
+extern "PostScript" {main};

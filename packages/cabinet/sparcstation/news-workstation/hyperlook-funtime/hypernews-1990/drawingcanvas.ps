@@ -1,0 +1,95 @@
+%----------------------------------------------------
+%      HyperText Object Source
+%      (c), Her Majesty the Queen in Right of Canada
+%               as represented by the
+%           National Research Council Canada, 1992
+%      All Right Reserved.
+%----------------------------------------------------
+
+
+
+% "@(#)hypertextwp.ps 3.2 9/1/90 Tim Taylor (Phalanx Research Systems under contract by NRC)";
+
+%######################################################################
+% file: 	hypertext.ps		(c)1992 National Research Council of Canada
+% author: 	Tim Taylor
+% This file is a modified canvas.ps
+%
+% Description:
+% 	Define the class HyperText, son of CardObject, childless.
+%	The HyperText object is intended to function as a word processor
+%	with multi-font, multi-colour, graphics, and scrolling capabilities.
+%	The object can be controled by a client sending NATAL markup language to the object
+%
+/DrawingCanvas /Canvas
+dictbegin % class variables
+
+dictend
+
+dictbegin % instance variables/methods
+
+/SetValue { % drawing --
+	/Value exch store
+	OnUpdate
+} def
+
+/OnOpen {
+	%/OnOpen SuperDo
+} def
+
+/OnUpdate { % --
+	SetCanvas initgraphics
+	FillColor SetColor
+	0 0 Width Height rectpath fill
+	0 0 Width Height Value draw_drawing_scaled_to_rect
+} def
+
+/draw_drawing_scaled_to_rect { % x y w h drawing --
+	% draw the given drawing so that it is scaled to fit the rect
+	gsave
+	newpath 5 -2 roll translate
+	dup /Path ObjectSend pathbbox 4 2 roll pop pop
+	4 -1 roll exch div exch 4 -1 roll exch div exch scale
+	DrawDrawing
+	grestore
+} def
+
+/say { % something --
+	[ exch Any2Str ] /WriteLn /Message /MessageText FindObject Send
+} def
+
+/OnLeft { % --
+	% called when the left mouse button is depressed
+	SetCanvas initgraphics InitMatrix
+	EditMenu 
+	framebuffer setcanvas
+	LastX LastY
+	%Matrix 4 get Matrix 5 get AddPoints
+	/showxy 4 -1 roll send
+	SetCanvas initgraphics Draw
+} def
+
+/EditMenu [
+	(Copy)		MenuActive	{copy_drawing}
+	(Paste)		MenuActive	{paste_drawing}
+] /new GNMenu send def
+
+/copy_drawing { % --
+	% copy the drawing to the HyperNeWs clipboard
+	[ Value ] /PutDrawing /Clipboard Send
+} def
+
+/paste_drawing { % --
+	[ [ /Drawing ] ] /Get /Clipboard Send
+} def
+
+/ClipboardDrawingData { % drawing --
+	% The message is received from Stack(Clipboard)
+	/Value exch store
+	OnUpdate
+} def
+
+/Value null def
+
+dictend DefineClass
+

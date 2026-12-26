@@ -1,0 +1,69 @@
+/****************************************************************************
+ * File:   vgauge.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassVGauge demo
+ */
+
+#include <tnt.h>
+
+Dim	ClassPanel::pan_minsize()
+{
+	Dim tmp = super->minsize();
+	tmp.w = cvi(ceiling(tmp.w));
+	tmp.h = cvi(ceiling(tmp.h));
+	return(tmp);
+}
+
+Point	ClassPanel::gauge_pos()
+{
+	return(POSITION(/Center,PARENT()));
+}
+
+Point	ClassPanel::min_pos()
+{
+	return(xyadd(POSITION(/MinTick,/gauge),3,0));
+}
+
+Point	ClassPanel::max_pos()
+{
+	return(xyadd(POSITION(/MaxTick,/gauge),3,0));
+}
+
+
+ClassBaseWindow	*win;
+
+void	main()
+{
+	ClassPanel	*pan;
+	ClassVGauge 	*gauge;
+	ClassLabel	*minlabel, *maxlabel;
+
+	pan = new ClassPanel(/Calculated,framebuffer);
+	win = new ClassBaseWindow(pan,framebuffer);
+	win->setlabel("ClassVGauge Demo");
+
+	pan->installmethod(/minsize,load(/pan_minsize));
+
+	gauge = new ClassVGauge(framebuffer);
+	gauge->setrange(20,60);
+	gauge->settickmarks(10);
+	gauge->reshape(0,0,(gauge->preferredsize()).w,150);
+	gauge->setvalue(37);
+	pan->addclient(/gauge,gauge,[/Center, load(/gauge_pos)]);
+
+	minlabel = new ClassLabel("$20",framebuffer);
+	pan->addclient(/minlabel, minlabel, [/West, load(/min_pos)]);
+
+	maxlabel = new ClassLabel("$60",framebuffer);
+	pan->addclient(/maxlabel, maxlabel, [/West, load(/max_pos)]);
+
+	win->setfooter("Prices of West Texas crude","");
+	win->setgaps(10,50,10,50);
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

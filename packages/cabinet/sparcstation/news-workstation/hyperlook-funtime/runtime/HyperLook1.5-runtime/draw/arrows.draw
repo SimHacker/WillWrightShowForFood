@@ -1,0 +1,906 @@
+% HyperLook drawing (c)1992 Turing Institute
+% Creator: arthur
+BeginDrawing
+MX 0 0 434 500 false Bl false Wh 1 DR [
+MX 196 208 26 36 false Bl false Wh 1 DR [
+MX 2 0 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+MX 0 0 16 16 true Bl true Wh 1 0 AR
+MX 16 16 8 0 true Bl true Wh 1 0 LI
+MX 24 16 -12 16 true Bl true Wh 1 0 LI
+MX 12 32 -12 -16 true Bl true Wh 1 0 LI
+MX 0 16 8 0 true Bl true Wh 1 0 LI
+0 -1 -1 0 8 16 8 8 true Bl true Wh 1 0 AR
+MX 0 8 0 -8 true Bl true Wh 1 0 LI
+]ME
+MX 0 4 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 156 224 34 28 false Bl false Wh 1 DR [
+0 1 -1 0 34 0 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+0 1 -1 0 32 4 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 148 184 26 36 false Bl false Wh 1 DR [
+-1 0 0 -1 26 32 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+-1 0 0 -1 24 36 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 180 176 34 28 false Bl false Wh 1 DR [
+0 -1 1 0 2 24 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+0 -1 1 0 0 28 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 280 430 38 28 false Bl false Wh 1 DR [
+MX 2 0 36 24 false Bl true 0.698 0.698 0.698 1 DR [
+0 1 -1 0 26 16 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 26 24 -8 10 true Bl true Wh 1 0 LI
+0 1 -1 0 16 16 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 16 24 -12 16 true Bl true Wh 1 0 LI
+0 1 -1 0 0 12 -12 -16 true Bl true Wh 1 0 LI
+0 1 -1 0 16 0 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 16 8 -8 -10 true Bl true Wh 1 0 LI
+0 1 -1 0 26 0 8 0 true Bl true Wh 1 0 LI
+MX 26 8 10 0 true Bl true 0.698 0.698 0.698 1 0 LI
+0 -1 -1 0 36 8 -8 0 true Bl true 0.698 0.698 0.698 1 0 LI
+0 -1 -1 0 36 16 0 10 true Bl true 0.698 0.698 0.698 1 0 LI
+]ME
+MX 0 4 36 24 true Bl true Wh 1 DR [
+22 #g
+23 #g
+24 #g
+25 #g
+26 #g
+27 #g
+28 #g
+29 #g
+30 #g
+31 #g
+32 #g
+]ME
+]ME
+MX 324 430 38 28 false Bl false Wh 1 DR [
+-1 0 0 -1 38 24 36 24 false Bl true 0.698 0.698 0.698 1 DR [
+22 #g
+23 #g
+24 #g
+25 #g
+26 #g
+27 #g
+28 #g
+29 #g
+30 #g
+31 #g
+32 #g
+]ME
+-1 0 0 -1 36 28 36 24 true Bl true Wh 1 DR [
+22 #g
+23 #g
+24 #g
+25 #g
+26 #g
+27 #g
+28 #g
+29 #g
+30 #g
+31 #g
+32 #g
+]ME
+]ME
+MX 208 382 26 28 false Bl false Wh 1 DR [
+MX 2 0 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+0 1 -1 0 16 16 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 16 24 -12 16 true Bl true Wh 1 0 LI
+0 1 -1 0 0 12 -12 -16 true Bl true Wh 1 0 LI
+0 1 -1 0 16 0 8 0 true Bl true Wh 1 0 LI
+MX 16 8 8 0 true Bl true Wh 1 0 LI
+0 -1 -1 0 24 8 -8 0 true Bl true Wh 1 0 LI
+0 -1 -1 0 24 16 0 8 true Bl true Wh 1 0 LI
+]ME
+MX 0 4 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 252 382 26 28 false Bl false Wh 1 DR [
+-1 0 0 -1 26 24 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+-1 0 0 -1 24 28 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 230 360 26 28 false Bl false Wh 1 DR [
+0 1 -1 0 26 0 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+0 1 -1 0 24 4 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 230 406 28 26 false Bl false Wh 1 DR [
+0 -1 1 0 4 24 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+0 -1 1 0 0 26 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 288 472 28 28 false Bl false Wh 1 DR [
+MX 2 0 26 24 false Bl true 0.698 0.698 0.698 1 DR [
+0 1 -1 0 18 16 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 18 24 -10 14 true Bl true Wh 1 0 LI
+0 -1 -1 0 4 14 -10 0 true Bl true 0.698 0.698 0.698 1 0 LI
+0 -1 -1 0 4 24 0 4 true Bl true 0.698 0.698 0.698 1 0 LI
+MX 0 24 0 -24 true Bl true 0.698 0.698 0.698 1 0 LI
+0 -1 -1 0 0 0 0 -4 true Bl true 0.698 0.698 0.698 1 0 LI
+0 -1 -1 0 4 0 -10 0 true Bl true 0.698 0.698 0.698 1 0 LI
+0 1 -1 0 4 10 -10 -14 true Bl true Wh 1 0 LI
+0 1 -1 0 18 0 8 0 true Bl true Wh 1 0 LI
+MX 18 8 8 0 true Bl true Wh 1 0 LI
+0 -1 -1 0 26 8 -8 0 true Bl true Wh 1 0 LI
+0 -1 -1 0 26 16 0 8 true Bl true Wh 1 0 LI
+]ME
+MX 0 4 26 24 true Bl true Wh 1 DR [
+58 #g
+59 #g
+60 #g
+61 #g
+62 #g
+63 #g
+64 #g
+65 #g
+66 #g
+67 #g
+68 #g
+69 #g
+]ME
+]ME
+MX 322 472 28 28 false Bl false Wh 1 DR [
+-1 0 0 -1 28 24 26 24 false Bl true 0.698 0.698 0.698 1 DR [
+58 #g
+59 #g
+60 #g
+61 #g
+62 #g
+63 #g
+64 #g
+65 #g
+66 #g
+67 #g
+68 #g
+69 #g
+]ME
+-1 0 0 -1 26 28 26 24 true Bl true Wh 1 DR [
+58 #g
+59 #g
+60 #g
+61 #g
+62 #g
+63 #g
+64 #g
+65 #g
+66 #g
+67 #g
+68 #g
+69 #g
+]ME
+]ME
+MX 400 380 34 36 false Bl false Wh 1 DR [
+MX 2 0 32 32 false Bl true 0.698 0.698 0.698 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+MX 0 4 32 32 true Bl true Wh 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+]ME
+MX 364 380 34 36 false Bl false Wh 1 DR [
+-1 0 0 -1 34 32 32 32 false Bl true 0.698 0.698 0.698 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+-1 0 0 -1 32 36 32 32 true Bl true Wh 1 [0 8 8 8 8 0 32 16 8 32 8 24 0 24] PO
+]ME
+MX 250 316 34 44 false Bl false Wh 1 DR [
+MX 2 0 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+0 1 -1 0 32 16 16 16 true Bl true Wh 1 0 AR
+0 1 -1 0 16 32 8 0 true Bl true Wh 1 0 LI
+0 1 -1 0 16 40 -12 16 true Bl true Wh 1 0 LI
+0 1 -1 0 0 28 -12 -16 true Bl true Wh 1 0 LI
+0 1 -1 0 16 16 8 0 true Bl true Wh 1 0 LI
+1 0 0 -1 16 24 8 8 true Bl true Wh 1 0 AR
+0 -1 -1 0 24 16 8 8 true Bl true 0.698 0.698 0.698 1 0 AR
+MX 16 8 0 -8 true Bl true 0.698 0.698 0.698 1 0 LI
+MX 16 0 16 16 true Bl true 0.698 0.698 0.698 1 0 AR
+]ME
+MX 0 4 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 250 268 34 44 false Bl false Wh 1 DR [
+-1 0 0 -1 34 40 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+-1 0 0 -1 32 44 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 222 296 42 36 false Bl false Wh 1 DR [
+0 1 -1 0 42 0 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+0 1 -1 0 40 4 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 270 296 42 36 false Bl false Wh 1 DR [
+0 -1 1 0 2 32 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+0 -1 1 0 0 36 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 106 270 34 44 false Bl false Wh 1 DR [
+1 0 0 -1 2 40 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+1 0 0 -1 0 44 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 160 314 34 44 false Bl false Wh 1 DR [
+-1 0 0 1 34 0 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+-1 0 0 1 32 4 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 110 318 42 36 false Bl false Wh 1 DR [
+0 1 1 0 2 0 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+0 1 1 0 0 4 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 76 286 42 36 false Bl false Wh 1 DR [
+0 -1 -1 0 42 32 32 40 false Bl true 0.698 0.698 0.698 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+0 -1 -1 0 40 36 32 40 true Bl true Wh 1 DR [
+82 #g
+83 #g
+84 #g
+85 #g
+86 #g
+87 #g
+88 #g
+89 #g
+90 #g
+]ME
+]ME
+MX 254 244 34 28 false Bl false Wh 1 DR [
+0 1 1 0 2 0 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+0 1 1 0 0 4 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 276 198 34 28 false Bl false Wh 1 DR [
+0 -1 -1 0 34 24 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+0 -1 -1 0 32 28 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 246 206 26 36 false Bl false Wh 1 DR [
+-1 0 0 1 26 0 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+-1 0 0 1 24 4 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 290 228 26 36 false Bl false Wh 1 DR [
+1 0 0 -1 2 32 24 32 false Bl true 0.698 0.698 0.698 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+1 0 0 -1 0 36 24 32 true Bl true Wh 1 DR [
+3 #g
+4 #g
+5 #g
+6 #g
+7 #g
+8 #g
+9 #g
+]ME
+]ME
+MX 70 128 50 54 false Bl false Wh 1 DR [
+MX 8 18 42 36 false Bl false Wh 1 DR [
+108 #g
+109 #g
+]ME
+MX 0 0 42 36 false Bl false Wh 1 DR [
+111 #g
+112 #g
+]ME
+]ME
+MX 0 128 52 52 false Bl false Wh 1 DR [
+MX 18 0 34 44 false Bl false Wh 1 DR [
+102 #g
+103 #g
+]ME
+MX 0 8 34 44 false Bl false Wh 1 DR [
+105 #g
+106 #g
+]ME
+]ME
+MX 80 66 50 54 false Bl false Wh 1 DR [
+MX 0 18 42 36 false Bl false Wh 1 DR [
+96 #g
+97 #g
+]ME
+MX 8 0 42 36 false Bl false Wh 1 DR [
+99 #g
+100 #g
+]ME
+]ME
+MX 2 80 54 52 false Bl false Wh 1 DR [
+MX 20 8 34 44 false Bl false Wh 1 DR [
+81 #g
+91 #g
+]ME
+MX 0 0 34 44 false Bl false Wh 1 DR [
+93 #g
+94 #g
+]ME
+]ME
+MX 363.820 271.030 36.1812 38.5312 false Bl false Wh 1 DR [
+0.7071 -0.7071 0.7071 0.7071 2.24 16.9706 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+0.7071 -0.7071 0.7071 0.7071 0 21.5606 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 396.240 245.090 35.7012 37.3512 false Bl false Wh 1 DR [
+-0.7071 0.7071 -0.7071 -0.7071 35.7012 16.9706 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+-0.7071 0.7071 -0.7071 -0.7071 33.9412 20.3806 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 365.470 243.090 34.5312 37.7012 false Bl false Wh 1 DR [
+0.7071 0.7071 -0.7071 0.7071 17.5606 0 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+0.7071 0.7071 -0.7071 0.7071 16.9706 3.76 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 394.060 273.560 35.3512 38.1812 false Bl false Wh 1 DR [
+-0.7071 -0.7071 0.7071 -0.7071 18.3806 33.9412 24 24 false Bl true 0.698 0.698 0.698 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+-0.7071 -0.7071 0.7071 -0.7071 16.9706 38.1812 24 24 true Bl true Wh 1 DR [
+39 #g
+40 #g
+41 #g
+42 #g
+43 #g
+44 #g
+45 #g
+]ME
+]ME
+MX 282 44 42 36 false Bl false Wh 1 DR [
+MX 2 0 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+-1 0 0 1 24 0 16 16 true Bl true Wh 1 0 AR
+-1 0 0 1 8 16 8 0 true Bl true Wh 1 0 LI
+-1 0 0 1 0 16 -12 16 true Bl true Wh 1 0 LI
+-1 0 0 1 12 32 -12 -16 true Bl true Wh 1 0 LI
+-1 0 0 1 24 16 8 0 true Bl true Wh 1 0 LI
+0 -1 1 0 16 16 8 8 true Bl true Wh 1 0 AR
+MX 24 8 8 8 true Bl true Wh 1 0 AR
+0 -1 -1 0 32 16 -8 8 true Bl true Wh 1 0 AR
+0 -1 -1 0 24 24 -8 0 true Bl true Wh 1 0 LI
+MX 24 32 16 -16 true Bl true Wh 1 0 AR
+0 -1 -1 0 40 16 16 16 true Bl true Wh 1 0 AR
+]ME
+MX 0 4 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 328 44 34 44 false Bl false Wh 1 DR [
+0 -1 1 0 2 40 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+0 -1 1 0 0 44 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 332 8 40 36 false Bl false Wh 1 DR [
+-1 0 0 -1 40 32 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+-1 0 0 -1 40 36 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 290 0 34 44 false Bl false Wh 1 DR [
+0 1 -1 0 34 0 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+0 1 -1 0 32 4 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 224 50 42 36 false Bl false Wh 1 DR [
+-1 0 0 1 42 0 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+-1 0 0 1 40 4 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 186 42 34 44 false Bl false Wh 1 DR [
+0 -1 -1 0 34 40 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+0 -1 -1 0 32 44 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 180 2 42 36 false Bl false Wh 1 DR [
+1 0 0 -1 2 32 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+1 0 0 -1 0 36 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+MX 228 2 34 44 false Bl false Wh 1 DR [
+0 1 1 0 2 0 40 32 false Bl true 0.698 0.698 0.698 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+0 1 1 0 0 4 40 32 true Bl true Wh 1 DR [
+151 #g
+152 #g
+153 #g
+154 #g
+155 #g
+156 #g
+157 #g
+158 #g
+159 #g
+160 #g
+161 #g
+]ME
+]ME
+]22 68 ME
+EndDrawing

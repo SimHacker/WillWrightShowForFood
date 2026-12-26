@@ -1,0 +1,5 @@
+
+PDB=/usr/ui/work/pdb2.1/pdb2.1-demo/bin/pdb
+
+hexa.psh : hexa.pdb
+	$(PDB) hexa.pdb

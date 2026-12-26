@@ -1,0 +1,72 @@
+**** INTRO
+
+This directory contains the sources to the PdB peep-hole optimizer. The
+pdb-opt program optimizes PostScript programs (from standard in to
+standard out). It's optimization capabilities are tailored towards the
+needs of the pdb-comp comipler and are therefore restricted.
+
+A peep-hole optimizer is an optimizer which will optimize code by looking
+at a very small region of it. This is exactly what pdb-opt does. PostScript
+tokens are read (scan.l) and a C representation is created (new.c). The
+C datastructure is a push-down list. This means that the order in which
+the tokens are stored is reverese. When a well-known token (operator) is
+encountered (op.c) an attempt is made to optimize the code by looking
+at the previous tokens which are in the head of the push-down list. If a
+possible optimization is discovered, it is added in the same manner and may
+result in more optimizations.
+
+For example, one of the rules is that the following code transformation is
+legal:
+	4 n roll 4 m roll
+
+is equal to:
+	4 n+m roll
+
+It must be noted that only transformations which do NOT affect the
+semantics of the program are allowed.
+
+**** INSTALLATION
+For correct installation please check that the parameters defined
+in ../Makefile.param are correct. It should compiler with no errors.
+The following targets are defined:
+
+all:		-- make pdb-opt
+install:	-- make pdb-opt and install it
+clean:		-- clean the directory
+test:		-- create test.in and test.out
+
+**** TESTING
+Try 'make test'. This create the file 'test.in' which is
+constructed from the comments in 'op.c' which start with "/** ".
+The result file 'test.out' contains the result of the 
+optimization and should match examples. Note that in test.out
+each line should match with the comment AFTER it.
+
+**** FILES
+cmp.c		-- compare two postscript tokens
+cpy.c		-- copy postscript tokens
+del.c		-- delete postscript tokens
+exec.c		-- re-execute postscript tokens
+main.c		-- main program
+new.c		-- create basic postscript tokens
+op.c		-- create operator tokens and optimize
+out.c		-- output postscript in a readable fashion
+scan.l		-- read postscript tokens
+incl/ps.h	-- postscript token data structure
+incl/op.h	-- operator definitions
+
+**** NOTE
+The operators roll/index/copy have special meaning. Their arguments
+(if integers) are contracted into the operator to form one token. This
+is done for simpilicty. Also the 'exch' operator is transformed into
+'2 -1 roll' and the 'dup' operator into '0 index'. This is done to reduce
+the total number of stack operators somewhat. When outputting the
+index and roll operators they may be transformed back into their original
+form.
+
+**** SEE ALSO
+The manual page pdb-opt.1.
+
+**** AUTHOR
+Arthur van Hoff,
+April 1991

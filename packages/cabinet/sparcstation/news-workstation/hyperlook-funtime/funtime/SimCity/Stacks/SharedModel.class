@@ -1,8 +1,7 @@
-%%hlps-encoding every-number
 % SimCity/Stacks/SharedModel.class: a model shared between the client and the server through a shared file canvas
 %
-% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedModel.class;
-% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+% Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedModel.class;
+% decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
 
 ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
     /NewObject {

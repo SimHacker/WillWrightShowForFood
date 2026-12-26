@@ -1,0 +1,96 @@
+/****************************************************************************
+ * File:   popup.pdb
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassPopupWindow demo
+ */
+
+#include <tnt.h>
+
+void	ClassPopupWindow::setats(int ind, ClassButtons *buttons)
+{
+	ClassCheckBoxes	*checks;
+	ClassPanel	*pan;
+
+	boolean	*flagarray = [false, false, false, false, false];
+	int 	*valarray;
+	name	*attarray = [ /`Label?`, /`Close?`, /`Pin?`, 
+				/`Footer?`, /`Reshape?` ];
+	int i;
+
+	pan = (ClassPanel *)self->PdBclient(/Center);
+	checks = (ClassCheckBoxes *)pan->PdBclient(/Checks);
+	valarray = (int *)checks->value();
+	for(i=0;i<length(valarray);i++)
+	{
+		flagarray[valarray[i]] = true;
+	}
+	for(i=0;i<5;i++)
+		self->setattribute(attarray[i],flagarray[i]);
+	self->paint();
+}
+
+void	ClassPanel::panel_Paint()
+{
+	self->FillCanvas(BackgroundColor);
+	self->StrokeCanvas(ForegroundColor,1);
+}
+
+Point	ClassPanel::checks_pos()
+{
+	Point pt = POSITION(/North,PARENT);
+
+	pt.y -= 20;
+	return pt;
+}
+
+Point	ClassPanel::button_pos()
+{
+	Point pt = POSITION(/South, PARENT);
+
+	pt.y += 20;
+	return pt;
+}
+
+ClassPopupWindow	*popup;
+
+void	main()
+{
+	ClassPanel	*panel;
+	ClassCheckBoxes *Checks = new ClassCheckBoxes(/Grid, framebuffer);
+	ClassButtons 	*Button = new ClassButtons(/Grid, framebuffer);
+
+	popup = new ClassPopupWindow(null, framebuffer);
+	panel = new ClassPanel(/Calculated, popup);
+	panel->installmethod(/Paint, load(/panel_Paint));
+
+	Checks->setitemlist([	"Include a label", 
+				"Include a close box",
+				"Include a pin", 
+				"Include a footer", 
+				"Include resize corners"
+				]);
+
+	Checks->setlayoutparameters([false,5,1]);
+	Checks->setvalue([0,2,4]);
+
+	panel->addclient(/Checks, Checks, [/North, load(/checks_pos)]);
+
+	Button->setitemlist(["Apply to this window"]);
+	Button->setnotifier(/setats);
+	Button->settarget(popup);
+	Button->installmethod(/setats, load(/setats));
+
+	panel->addclient(/Button, Button, [/South, load(/button_pos)]);
+
+	popup->addclient(/Center, panel);
+	popup->setlabel("ClassPopupWindow Demo");
+	popup->setfooter("Left Footer","Right Footer");
+	popup->installmethod(/preferredsize,cvx([330, 235]));
+	popup->place();
+	popup->activate(new ClassEventMgr());
+	popup->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};

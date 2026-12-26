@@ -1,0 +1,59 @@
+/****************************************************************************
+ * File:   borderbag.psh
+ * Author: Cathy Waite , Turing Institute
+ * Date:   May 1991
+ *
+ * PdB version of the tnt ClassBorderBag demo
+ */
+ 
+#include <tnt.h>
+
+class ClassDemoCanvas : ClassCanvas {
+	
+	colortype	FillColor;
+
+	void	NewInit(float minw, float minh, float prefw, float prefh, 
+			float hue)
+	{
+		FillColor = hsbcolor(hue,1,1);
+		self->promote(/minsize, cvx([minw, minh]));
+		self->promote(/preferredsize,cvx([prefw, prefh]));
+	}
+
+	void 	Paint()
+	{
+		self->FillCanvas(FillColor);
+	}
+};
+
+ClassBaseWindow	*win;
+
+void	main()
+{
+
+	ClassBorderBag	*bag = new ClassBorderBag(framebuffer);
+	ClassDemoCanvas *tmp;
+	
+	tmp = new ClassDemoCanvas(10,10,50,25,0.1,framebuffer);
+	bag->addclient(/Center, tmp);
+	tmp = new ClassDemoCanvas(20,20,20,100,0.3,framebuffer);
+	bag->addclient(/East,tmp);
+	tmp = new ClassDemoCanvas(20,20,20,100,0.5,framebuffer);
+	bag->addclient(/West,tmp);
+	tmp = new ClassDemoCanvas(30,60,50,60,0.7,framebuffer);
+	bag->addclient(/-North-, tmp);
+	tmp = new ClassDemoCanvas(40,70,60,70,0.9,framebuffer);
+	bag->addclient(/South, tmp);
+
+	bag->setgaps(5,10,15,20);
+	bag->setinsets(10,10,10,10);
+
+	win = new ClassBaseWindow(bag,framebuffer);
+	win->setlabel("BorderBag Demo");
+	win->place();
+	win->activate(new ClassEventMgr());
+	win->map();
+}
+
+extern "PostScript" {main newprocessgroup currentfile closefile};
+

@@ -1,0 +1,555 @@
+% File:   tnt.tex
+% Author: Arthur van Hoff, Turing Institute
+% Date:   May 1991
+
+\documentstyle[11pt,fullpage]{article}
+\input{defs}
+
+\begin{document}
+\title{Programming \TNT{} using \PDB{}}
+\author{Arthur A. van Hoff \\ 
+        Tim Niblett \\
+        Cathy Waite \\ The Turing Institute}
+\date{May 1991}
+\maketitle
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{Introduction}
+
+\TNT{} is an object-oriented programing system based on the
+\PS{} language and \NEWS{}. 
+Because \TNT{} is object-oriented some extentions are needed to
+the \PDB{} language in order to be able to describe and use \TNT{} 
+classes. 
+The syntax used is similar to the syntax of \CPLUS{}. However,
+the semantics are compatible with the \TNT{} classing
+mechanism which is more flexible than \CPLUS{}.
+
+The combination of \PDB{} and \TNT{} elimate the need for \PS{}
+programming and makes \TNT{} usable for a large group of
+non-\PS{} programmers.
+This means that \TNT{} can be programmed using an \ANSIC{} like
+language with \CPLUS{} extentions
+both on the server and on the client side without requiring
+knowledge of the \PS{} programming language.
+
+This manual describes how to write programs for The \NEWS{} Toolkit
+(\TNT{}) using \PDB{}. It is assumed that you are familiar with
+\NEWS{}, \TNT{} and \PDB{}. 
+Please refer to 
+the ``{\it \PDB{} Language Reference Manual}'' and to
+the ``{\it NeWS Toolkit Reference Manual}'' for more information.
+Additionally it is possible to generate \CPS{} code as described in
+``{\it Programming \CPS{} using \PDB{}}''. 
+
+\clearpage
+\section{Programming classes}
+
+A class is a set of methods and variables which are associated
+to a class of objects. All instances (or objects) of the class
+share the functionality defined in the class.
+This very powerful mechanism is used to implement the \TNT{}
+system. 
+In \PDB{} classes are defined using the \verb$class$ keyword 
+which is borrowed from \CPLUS{}.
+In the following example a class called \verb$ClassVector$ is defined.
+\begin{verbatim}
+class ClassVector : ClassObject {
+    int x = 0, y = 0;
+
+    int Length()
+    {
+        return sqrt(x*x + y*y);
+    }
+};
+\end{verbatim}
+This will generate the following \TNT{} class defintion. Note how
+the \NEWS{} operators
+\verb$classbegin$ and \verb$classend$ keywords are used to
+create the class.
+\begin{verbatim}
+/ClassVector ClassObject nulldict classbegin
+    /x 0 def
+    /y 0 def
+    /length {
+        % -- float
+        x x mul y y mul add sqrt
+    } def
+classend def
+\end{verbatim}
+You can also {\it declare} a class. This means that is already defined
+or that you will define it later. For example the declaration of
+\verb$ClassVector$.
+\begin{verbatim}
+extern ClassVector : ClassObject {
+    int x, y;
+    int Length();
+};
+\end{verbatim}
+A class declaration does not generate any \PS{} code.
+A class is very much like a structure. The instance variables
+of a class can be accessed in much the same way as the fields of
+structures are.
+Using the above example lets send a message to an
+instance \verb$v$ of class \verb$ClassVector$. 
+This is done as follows:
+\begin{verbatim}
+len = v->Length();
+t = v->x;
+\end{verbatim}
+This generates the following \PS{} code:
+\begin{verbatim}
+/len /Length v send store
+/t v /x get def
+\end{verbatim}
+An instance is always defined as a pointer to a class. 
+The variable \verb$v$ in the above example is declared as
+a pointer to \verb$ClassVector$:
+\begin{verbatim}
+ClassVector *v = new ClassVector();
+\end{verbatim}
+The variable is initialized with a new instance using the
+\verb$new$ keyword, more about this in Section \ref{sec:new}.
+You can define a pointer to an instance of an undefined class using:
+\begin{verbatim}
+class ClassFoo *bar;
+\end{verbatim}
+
+\subsection{The {\tt classof} operator}
+A \TNT{} class is really is an instance. 
+This {\it class instance} can be
+accessed using the \verb$classof$ operator. In the following
+example the default value of an instance variable is changed:
+\begin{verbatim}
+classof(ClassVector)->x = 100;
+\end{verbatim}
+You must use the \verb$classof$ operator so that the
+compiler can distinguish between the type \verb$ClassVector$ and
+the class instance \verb$ClassVector$.
+
+\subsection{Class variables}
+Class variables can have two storage types. Firstly the usual
+storeage type stores the value of the variable in the instance
+as soon as it gets defined. 
+This is done using the \verb$promote$ operator.
+The second storeage type is \verb$static$. Static variables
+are always stored in the class. This means that their value
+is shared by all instances of the class. For example:
+\begin{verbatim}
+class ClassVector : ClassObject {
+    int x = 0, y = 0;
+    static int mag = 1;
+
+    void setmag(int m)
+    {
+        mag = m;
+    }
+    void setx(int X)
+    {
+        x = X * mag;
+    }
+};
+\end{verbatim}
+This generates the following code:
+\begin{verbatim}
+/ClassVector ClassObject nulldict classbegin
+    /x 0 def
+    /y 0 def
+    /mag 1 def
+    /setmag {
+        % int --
+        ClassVector /mag 3 -1 roll put
+    } def
+    /setx {
+        % int --
+        /x exch ClassVector /mag get mul promote
+    } def
+classend def
+\end{verbatim}
+
+Accessing instance variables directly may be dangerous if they
+are not {\it promoted}, that is defined in the instance, until
+their first assignment. To avoid this problem you may
+promote them when the object is created (see Section~\ref{sec:new}) 
+or you can use the functional notation. For example:
+\begin{verbatim}
+t = v->x;       /* access of 'x' may cause an error */
+t = v->x();     /* safe */
+\end{verbatim}
+The generated code:
+\begin{verbatim}
+/t v /x get store
+/t /x v send store
+\end{verbatim}
+
+\subsection{Creating new instances}
+\label{sec:new}
+
+\TNT{} defines a simple protocol for creating instances.
+It involves the methods \verb$new$, \verb$NewObject$ and \verb$NewInit$.
+The arguments of the last two methods are combined to define the arguments
+to the \verb$new$ method. For example:
+\begin{verbatim}
+class ClassVector : ClassObject {
+    int x = 0, y = 0;
+
+    void NewInit(int X, int Y)
+    {
+        y = Y;
+        x = X;
+    }
+};
+\end{verbatim}
+The creation arguments in the above example are the same as the
+arguments to \verb$NewInit$ since \verb$NewObject$ is not defined
+(and therefore has no arguments).
+So to create an instance of class \verb$ClassVector$:
+\begin{verbatim}
+ClassVector *v = new ClassVector(5,10);
+\end{verbatim}
+This compiles into:
+\begin{verbatim}
+/v 5 10 /new ClassVector send def
+\end{verbatim}
+The \verb$new$ message will first invoke \verb$NewObject$ to
+create a new instance dictionary and then it initialize it using
+\verb$NewInit$. In some situations you also need to define
+a \verb$NewObject$ method. 
+In that case the arguments to \verb$new$ can be contructed by 
+first taking the arguments to \verb$NewInit$ and then those to
+\verb$NewObject$. 
+The exact semantic behaviour of \verb$NewObject$ and
+\verb$NewInit$ are described in the 
+``{\it \NEWS{} programmers manual}''.
+
+\subsection{The {\tt self} and {\tt super} variables}
+Within a class method you may access the instance itself using the
+\verb$self$ pseudo variable. The \verb$super$ pseudo variable
+is used to send messages to the super class of a class.
+\begin{verbatim}
+class ClassVector : ClassObject {
+    static int nrvectors = 0;
+    void cleanup()
+    {
+        nrvectors--;
+    }
+    void destroy()
+    {
+        self->cleanup();
+        super->destroy();
+    }
+};
+\end{verbatim}
+The \PS{} code for this is:
+\begin{verbatim}
+/ClassVector ClassObject classbegin
+    /nrvectors 0 def
+    /cleanup {
+        % --
+        ClassVector /nrvectors 2 copy get 1 sub put
+    } def
+    /destroy {
+        % --
+        /cleanup self send
+        /destroy super send
+    } def
+classend def
+\end{verbatim}
+
+\subsection{Multiple inheritance}
+The \TNT{} classing mechanism uses multiple inheritance.
+This means that a new class is constructed by combining
+the properties of a set of classes.
+The ``{\it \NEWS{} programmers manual}'' explains the
+semantics and restrictions on multiple inheritance. These are
+the same in \PDB{}.
+An example from one of the \TNT{} header files:
+\begin{verbatim}
+extern class ClassTextField : ClassTextCanvas, ClassControl {
+    ....
+};
+\end{verbatim}
+This declares the class \verb$ClassTextField$ to be a combination
+of \verb$ClassTextCanvas$ and \verb$ClassControl$. It is sometimes
+usefull to add a struct to the list of super classes. For example
+\verb$ClassCanvas$ is defined as:
+\begin{verbatim}
+extern class ClassCanvas : ClassDrawable, canvastype {
+    ....
+};
+\end{verbatim}
+\verb$canvastype$ is a struct defined in the \verb$news.h$ file.
+It is the primitive \NEWS{} canvas type. 
+Because \verb$ClassCanvas$ was declared this way, instances
+of this type may be used where objects of type \verb$canvastype$
+are allowed. For example, the \NEWS{} operator \verb$setcanvas$
+takes a single argument of type \verb$canvastype *$, you may also
+pass instances of type \verb$ClassCanvas *$ to it.
+
+\subsection{Compilation in context}
+
+It is often useful to compile a single method in the context of
+a class without having to put it actually in the class definition.
+This is often used when the method gets installed in the
+instance. Here is how you compile a method called \verb$PaintLabel$
+in the context of a class called \verb$ClassBut$:
+\begin{verbatim}
+void ClassBut::PaintLabel(char *str)
+{
+    moveto(w/2,h/4);
+    cshow(str);
+}
+\end{verbatim}
+This generates the code:
+\begin{verbatim}
+/PaintLabel {
+    % char * --
+    w 2 div h 2 div moveto cshow
+} def
+\end{verbatim}
+This method (which is not yet defined in a class or instance) must
+be installed in a class or an instance using the 
+\TNT{} operator \verb$installmethod$. For example:
+\begin{verbatim}
+ClassBut *b = new ClassBut();
+b->installmethod(/PaintLabel,load(/PaintLabel));
+\end{verbatim}
+Refer to the ``{\it \NEWS{} programmers manual}'' for more information
+on how to use {\tt installmethod}.
+
+\subsection{Common problems}
+
+Due to the extreme flexibility of the classing mechanism it is
+rather easy to make mistakes. It for example very dangerous to
+change the defintion subclassed methods. For example:
+\begin{verbatim}
+class ClassFoo : ClassObject {
+    void test()
+    {
+    }
+    void try()
+    {
+        test();
+    }
+};
+class ClassBar : ClassFoo {
+    /* never do this */
+    void test(int x) 
+    {
+    }
+};
+\end{verbatim}
+If the message \verb$try$ is send to an instance of \verb$ClassBar$
+then \verb$try$ will call \verb$test$ with no arguments. This is wrong,
+\verb$test$ has been redefined to have 1 argument. 
+
+Similar problems occur when classes are mixed together. Two classes
+which define the same method but with different arguments should not
+be mixed together.  It is possible for the compiler to detect these
+errors in some cases, but not all. Therefore in teh interests of
+flexibility the compiler never complains about such usage.
+
+\clearpage
+\section{The TNT header files}
+
+\subsection{Introduction}
+
+The \TNT{} header files define the API of \TNT{} for \PDB{} users.
+This section provides a very brief description of the design
+decisions that were made and, where appropriate the rationale for
+them.
+
+The headers as provided cover all the class {\tt demo} methods built
+in to the \TNT{} classes. These can be found in the {\tt
+examples/demos} directory.
+
+Our experience with the use of \PDB{} for \TNT{} shows very dramatic
+gains in the clarity of the code, even for very experienced \PS{}
+programmers. All the {\tt demo} methods of \TNT{} can be coded without
+recourse to \PS{}, which shows the power and flexibility of the \PDB{}
+interpretation of the \TNT{} classing mechanism.
+
+\subsection{File organisation}
+
+Each \TNT{} class is defined in a separate file.  Each file loads the
+set of headers necessary to ground its definitions. If a file is included
+multiple times it will only be read in once.
+Some files insert additional code directly into the \TNT{} classes.
+None of the existing \TNT{} code is changed.
+There is a file \verb#<tnt2.0.h># which loads {\em all} the \TNT{}
+headers. 
+
+\subsection{Classes supported}
+
+All the classes documented in the \TNT{} manual are provided as well
+as some additional ones such as {\tt ClassDrawable}. We have included
+some extra classes in order to minimize the number of definitions that
+must be made.  The principle followed is that methods are declared at
+the point in the class hierarchy where they are defined inside \TNT{}.
+
+This decision has points for and against it. On the debit side the
+organisation of the header files does not reflect the structure of the
+manuals in that some methods mentioned in the manual for a class do
+not occur in the class header.  On the credit side files
+occupy half the space this way.
+
+Some classes, such as {\tt ClassObject} are included which are not
+documented in the manual.  This is because the declaration is
+required, either for orphan methods such as {\tt Item} methods or to
+declare the objects and methods used in the \TNT{} {\tt demo}s.
+
+\subsection{Escaped names}
+
+The header files use the names provided by \TNT{} throughout.  This
+has the drawback that some \PS{} names which are not legal \PDB{}
+identifiers must be escaped, as in \verb#`valid?`#.  A file {\tt
+aliases.h} is provided which contains \PDB{}-compatible aliases for
+all names of this class in the \TNT{} API. Question-marks are
+uniformly replaced by {\tt Q}, and where the problem is a confict with
+a \PDB{}-reserved word (such as {\tt name}, the letter {\tt A} is
+appended. Inclusion of this file means that users should not need to
+use escaped names in their code.
+
+\subsection{Methods with variable inputs or outputs}
+
+Some \TNT{} methods request or deliver a variable number of arguments.
+This is usually done to support the \PS{} programming cliche of
+returning either {\tt false} or {\tt true} and a value.  The \PDB
+compiler cannot handle such methods since it needs to know how many
+arguments are on the stack in order to generate code.
+
+There are three cases which must be considered.
+\begin{enumerate}
+
+\item{} 
+  The method will never be subclassed.
+
+\item{} The method will be subclassed but not called by a user
+  program.
+
+\item{} The method will be subclassed {\em and} called by a user program.
+\end{enumerate}
+In case (1) we have chosen to declare a method with a name prefixed by
+{\tt PdB} and a consistent set of arguments.  For example given a
+\TNT{} method {\tt foo} which takes no arguments and is defined as
+\begin{verbatim}
+/foo { % _ => any true | false
+  % ... cool code ...
+} def
+\end{verbatim}
+we would declare it to \PDB{} as follows
+\begin{verbatim}
+any PdBfoo();
+\end{verbatim}
+This method will return {\tt null} if there is no return
+value\footnote{
+\TNT{} never returns {\tt null} as a value.}.
+The header file containing the declaration of {\tt foo} has the
+following code in it (assume that {\tt foo} is a method in {\tt
+ClassDemo}).
+\begin{verbatim}
+extern ``PostScript'' {
+  ClassDemo /PDBFixes? known not {
+    {
+      /PdBfoo {% _ => any
+        foo not {null} if
+      } def
+    } ClassDemo send
+  } if
+};
+\end{verbatim}
+
+Case (2) applies to methods such as {\tt TrackStart} which function as
+system callbacks. The \TNT{} core will send this method to
+user-defined objects, but user objects should not need to issue the
+call themselves.  This means that \PDB{} will not need to generate
+code for this method.  In this case the following declarations and
+definition can be used for {\tt foo}.
+\begin{verbatim}
+#define void ambiguous;
+operator ambiguous return1(any a) = ``'';
+operator ambiguous return2(any a, any b) = ``'';
+ambiguous foo()
+{
+  ...
+  if ...
+    return1(false);
+  else
+    return2(value,true);
+}
+\end{verbatim}
+This will satisfy the type checker, {\em and} allow the method to be
+subclassed.
+
+Case (3) is the most difficult one.  We cannot find a satisfactory
+solution that does not require changes to the \TNT{} code.  Luckily
+such cases are very rare!
+
+\subsection{Multiple return values}
+
+Some \TNT{} methods return multiple values (always the same number).
+These are handled by using value structures, declared for the
+appropriate classes.  For example, in {\tt ClassDrawable.h} the
+following definition is made.
+\begin{verbatim}
+struct MenuReturn {
+  class ClassMenu     * invoker;
+    name                posname;
+    eventtype     * event;
+  class ClassMenu     * menu;
+    boolean     flag;
+};
+\end{verbatim}
+
+\newpage
+\appendix
+\section{Examples}
+\subsection{{\tt ClassArray} example}
+An simple example of a \PDB{} program with classes.
+\input{array.pdb.tex}
+The compiled \PS{} code.
+\input{array.psh.tex}
+
+\clearpage
+\subsection{{\tt ClassDraw} example}
+An example of a \PDB{} program with classes to draw
+graphical objects.
+\input{draw.pdb.tex}
+The compiled \PS{} code.
+\input{draw.psh.tex}
+
+\clearpage
+\subsection{Color Slider Demo}
+
+This example shows the {\it colors demo} example from the
+{\it \TNT{} Reference Manual}. The \verb$colors.pdb$ is included below.
+\subsubsection*{{\tt colors.pdb}}
+\input{colors.pdb.tex}
+
+\clearpage
+\subsection{Wire Demo}
+This example shows the {\it wire demo} example from the
+{\it \TNT{} Reference Manual}. The \verb$wire_demo.h$ file
+has remained almost the same.
+\subsubsection*{{\tt wire\_demo\_cps.CPS}}
+\input{wire_demo_cps.CPS.tex}
+\subsubsection*{{\tt wire\_demo.c}}
+\input{wire_demo.c.tex}
+
+\clearpage
+\subsection{\TNT{} Demos}
+Below are some examples of \TNT{} demo methods
+implemented in \PDB{}.
+\subsubsection*{{\tt ClassButtons}}
+\input{buttons.pdb.tex}
+\clearpage
+\subsubsection*{{\tt ClassBaseWindow}}
+\input{basewindow.pdb.tex}
+\clearpage
+\subsubsection*{{\tt ClassVGauge}}
+\input{vgauge.pdb.tex}
+
+\end{document}
