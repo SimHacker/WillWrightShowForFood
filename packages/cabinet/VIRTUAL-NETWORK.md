@@ -380,6 +380,14 @@ they are reached.
     long job (SimCity's twelve map pages) renders on another core while the workstation's
     desktop goes on; Titan passes it the job, and it sends the pages back. In Node it is a
     peer on the switch, as recipes have now;
+  - `newsprint` as a shared service (Don, 26 December 2026): one print server on Don's
+    server (hyperlook.org) for everyone, a machine that runs headless in Node there, so no
+    browser has to run its own. Titan in the page sends the job over the room's link to the
+    server and gets the pages back. It can be the SunOS NeWS renderer above or Solaris with
+    NeWSprint 2.5. It is the default; the print server in a worker is the fallback when the
+    service can't be reached or a page is offline. Other shared services run there the same
+    way, such as a MUD everyone plays in. If traffic grows, heavy use becomes a subscription
+    feature;
   - `distill`: Glenn Reid's Distillery (`still.ps`) run in NeWS first, which unrolls a program
     into the plain PostScript PDF was made from, then `pdf`
     (`repo-shows/postscript-distillery-to-pdf`).
