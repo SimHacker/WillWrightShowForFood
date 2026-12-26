@@ -110,6 +110,19 @@ Wrong documentation strings, dead code, and slips that do no harm.
    HyperNeWS manual in SGML, the commented sources and pictures from the emulator.
 6. **Noticias**: HyperLook and SimCity running on Duncan Mak's NeWS in TypeScript, in any
    browser ([NOTICIAS.md](NOTICIAS.md)).
+7. **Lisp clients, on CMU Common Lisp.** HyperNeWS 1.4 shipped a Common Lisp interface
+   ([hypernews-1.4/HyperNeWS1.4/src/lib/sunlisp/](hypernews-1.4/HyperNeWS1.4/src/lib/sunlisp/):
+   `hnintf.lisp`, `interface.lisp`, `interface2.lisp`, by Sunil Sharma at the Turing Institute,
+   March 1990, for Sun Common Lisp, with its chapter in the manual,
+   [manuals/hypernews-sgml/HNMAN-1990/lisp.sgml](manuals/hypernews-sgml/HNMAN-1990/lisp.sgml)):
+   declare a stack's objects, register functions for its messages, connect, send and receive.
+   The workstation has CMU Common Lisp 18a, with Garnet. Two ways to bring the interface to it:
+   CMU CL's alien interface to the C client library, as the original did with Sun Lisp's
+   foreign functions (its callbacks only return values, so they can become plain return
+   values); or a client in Lisp alone that speaks HyperLook's protocol on the connection, as
+   `hlps.cps` defines it ([hyperlook-1.5-src/intf/](hyperlook-1.5-src/intf/)). Then a Lisp
+   program, Garnet beside it, drives HyperLook stacks, SimCity's among them. A Prolog interface
+   sits beside the Lisp one (`src/lib/prolog/`), for later.
 
 **SimCity's interface:**
 
