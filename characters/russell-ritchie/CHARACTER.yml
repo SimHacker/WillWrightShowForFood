@@ -1,0 +1,51 @@
+# Russell Ritchie — invitation portrayal. NOT Russell Ritchie.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: russell-ritchie
+name: "Russell Ritchie"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🧙‍♂️⌨️"
+status: living
+real_being: true
+field: |
+  NeWS, GoodNeWS, HyperNeWS and HyperLook hacker, Emacs Lisp hacker; BT in the early 1990s,
+  later PA Consulting
+home: characters/russell-ritchie/
+
+representation:
+  public_figure: false
+  governed_by: ../../schemas/portrayal-standards.md
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: |
+    An old friend of Don's from the NeWS and HyperNeWS days. Russell may correct, reduce,
+    replace, or delete this portrayal anytime. Private contact details and his mail stay out
+    of this repo.
+  subject_rights: correction_edit_or_deletion_anytime
+
+invitation:
+  status: draft
+  role: "Bench: HyperLook's beta tester and first fan of its restoration; the 2008 idea of
+    exhuming the future"
+
+bio:
+  summary: |
+    **Russell Ritchie** answered questions about GNU Emacs under GoodNeWS and HyperNeWS on the
+    NeWS-makers list in 1990, and in 1992–93, at BT, was one of HyperLook 1.5's beta testers,
+    writing to Arthur van Hoff about the beta, OpenWindows bugs and speedups, a mail button
+    stack, and Emacs Lisp (hippie-expand). In 2008 he proposed to Don a spot of "technology
+    archaeology": modern interface tools had not caught up with HyperLook, so show it to a new
+    generation, by finding a way to run it again: Solaris on a PC, an old SPARCstation, Solaris
+    in a virtual machine, or NeWS ported to something current.
+  now: |
+    Two of his four ways happened: HyperLook 1.5 and SimCity HyperLook Edition run again on an
+    emulated SPARCstation in the Machine Room, and NeWS is being ported to TypeScript (Duncan
+    Mak's Noticias).
+
+links:
+  - { path: ../arthur-van-hoff/, why: "HyperLook's author; Russell's 1992–93 correspondent" }
+  - { path: ../don-hopkins/media/turing-institute/turing-tapes-2026.md, why: "the Turing tapes, and what is published from them" }
+  - { path: ../../packages/cabinet/sparcstation/news-workstation/hyperlook-funtime/README.md, why: "HyperLook Funtime, the restoration" }
