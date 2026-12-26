@@ -14,6 +14,12 @@ The Sun cursor goes where yours is over the screen. **Pointer lock** under the s
 
 **L1-A** aborts to the boot PROM.
 
+## Keys and buttons on your computer
+
+HyperLook was made for a Sun keyboard and a three-button mouse. How to reach its Meta key, Help,
+Props, Copy and Paste, and its middle button, from [a Mac](sparc-hyperlook/mac.md),
+[Windows](sparc-hyperlook/windows.md) or [Linux](sparc-hyperlook/linux.md).
+
 ## Source
 
 - [SimHacker/micropolis](https://github.com/SimHacker/micropolis): SimCity's simulator, the C code this edition shares with SimCity for X11, released under the GPL as Micropolis. HyperLook's own source and this edition's PostScript interface are not public.

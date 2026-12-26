@@ -59,7 +59,7 @@
 	import PlacesPie from '../PlacesPie.svelte';
 	import ShelfNote from '../ShelfNote.svelte';
 	import { Shelf } from '../shelf.svelte.js';
-	import { stackFor, mapperFor, deviceLayers, myDevices, setMyDevices } from '../input-stack.js';
+	import { stackFor, mapperFor, deviceLayers, myDevices, setMyDevices, host } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { guidePage } from '../repo-docs.js';
 	import { toolbar } from '../toolbar.svelte.js';
@@ -624,7 +624,11 @@
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
-		{ id: 'sparc-guide-hyperlook', title: 'Guide: HyperLook and SimCity', at: 'packages/cabinet/guides/sparc-hyperlook.md', hint: 'HyperLook, and SimCity built on it', systems: ['sunos413'] },
+		{ id: 'sparc-guide-hyperlook', title: 'Guide: HyperLook and SimCity', at: 'packages/cabinet/guides/sparc-hyperlook.md', hint: 'HyperLook, and SimCity built on it', systems: ['sunos413'], parts: [
+			{ id: 'sparc-guide-hyperlook-mac', os: 'mac', title: 'On a Mac', at: 'packages/cabinet/guides/sparc-hyperlook/mac.md', hint: 'Option is Meta, Command-/ is Help, Command-click the middle button' },
+			{ id: 'sparc-guide-hyperlook-windows', os: 'windows', title: 'On Windows', at: 'packages/cabinet/guides/sparc-hyperlook/windows.md', hint: 'Alt is Meta, the Sun keys row for Help and Props' },
+			{ id: 'sparc-guide-hyperlook-linux', os: 'linux', title: 'On Linux', at: 'packages/cabinet/guides/sparc-hyperlook/linux.md', hint: 'As Windows, and the keys desktops keep' }
+		] },
 		{ id: 'sparc-guide-room', title: 'Guide: the Machine Room', at: 'packages/cabinet/guides/machine-room.md', hint: 'How these pages work: the outline, Places, the pies, the toolbar', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
@@ -2471,6 +2475,12 @@
 				{#if guide}
 					<Outline id={guide.id} move={moveNode} href={guidePage(guide.at)} title={guide.title} hint={guide.hint} opened={guide.at === entry.guide}>
 						<GuideDoc at={guide.at} run={simcityPage ? runInGuide : undefined} />
+						<!-- A guide's parts for each kind of computer, the person's own open first. -->
+						{#each guide.parts ?? [] as part (part.id)}
+							<Outline id={part.id} move={moveNode} title={part.title} hint={part.hint} opened={part.os === host.os}>
+								<GuideDoc at={part.at} />
+							</Outline>
+						{/each}
 					</Outline>
 				{/if}
 			{/if}
