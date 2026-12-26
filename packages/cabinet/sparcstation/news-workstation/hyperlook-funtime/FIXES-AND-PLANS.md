@@ -69,12 +69,22 @@ are yet to be tried one by one.
   (the selection is already in drawing order); try it with a circle over a rectangle touching a
   line.
 - `HyperLook/stacks/system/Input.stack`: Apply and Cancel leave the typed string on the stack.
-- `HyperLook/stacks/system/ResourceMgr.stack`: the Used field's `CheckConflicts` can never run
-  (the field is not editable), and what it should do is unclear.
+
 - `HyperLook/stacks/system/SystemProps.stack`: a second editor object, left on purpose (removing
   it would renumber the stack).
 - `tools/funtime.py lint` lists 21 procedures to look at; most are gsave and grestore split
   across procedures on purpose (pie.ps), and the capture and EPS procedures want a closer look.
+
+## Dead code
+
+Code that can never run is not fixed but marked, `% Dead code (Claude ...):` at its site saying why
+it cannot run, and left as shipped, to be cleaned up in a separate pass. Useful functions that have
+no button yet are not dead code: they are kept and their bugs fixed, for the interface to reach
+later.
+
+- `HyperLook/stacks/system/ResourceMgr.stack`, the Used field: a copy of the ResFile field's
+  script without its `CheckConflicts`, in a field that is not editable, so it never runs. The
+  search it was copied from works (Locate Resource: type a name, press Search).
 
 ## The bugs as found
 

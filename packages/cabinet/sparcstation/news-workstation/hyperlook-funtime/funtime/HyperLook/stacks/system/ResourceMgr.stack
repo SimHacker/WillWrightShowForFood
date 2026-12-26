@@ -1015,9 +1015,12 @@ dictend pop
 
                     % The file that is used for the resource, the first match.
                     %
-                    % Possible bug (Claude): its Action sends /CheckConflicts to its parent, but
-                    % CheckConflicts is defined in the ResFile field, not in the card or the
-                    % stack.
+                    % Dead code (Claude Opus 5.5, medium effort, 26 December 2026): this script is a
+                    % copy of the ResFile field's (Action, Done, DoSearch) without its
+                    % CheckConflicts, and it never runs: this field is not editable, so Return
+                    % never calls Action, and nothing sends it Action or DoSearch. The search
+                    % itself works, in ResFile (type a name, press Search). Left as shipped, to
+                    % clean up in a separate pass (FIXES-AND-PLANS.md, "Dead code").
                     /Field (Used) (/Action {
 	dup \(\) ne
 	{
