@@ -150,8 +150,9 @@ export async function listUsers() {
 	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, roles: r.roles ?? [], createdAt: r.created_at, snap: r.metadata?.snap?.username ?? null }));
 }
 
-export async function createUser({ username, displayName, password, roles = [] }) {
-	const sql = getDb();
+/** Makes an account; `tx`, inside a transaction (an invite being used). */
+export async function createUser({ username, displayName, password, roles = [] }, tx = null) {
+	const sql = tx ?? getDb();
 	const hash = await hashPassword(password);
 	const rows = await sql`
 		INSERT INTO users (username, display_name, password_hash, roles)

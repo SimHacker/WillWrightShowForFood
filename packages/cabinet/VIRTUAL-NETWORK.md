@@ -1203,6 +1203,37 @@ that hand, and puts edges of the same color round the window.
   one computer, each with a page of its own: added about 9 seconds after both opened, dropped when the
   guest's page closed.
 
+## Public and private networks, per account [proposed] (Don, 27 December 2026)
+
+Two kinds of network, both configured on hyperties.org and kept there, so they outlast any page:
+
+- **The public network.** Shared services that run on Don's server, headless in Node, for
+  everyone at once: a PDP-10 running MUD that many people play together, the `newsprint` print
+  server, and later more. Anyone's machines can reach them by name, through Titan.
+- **Private networks.** Each account has one of its own to start, and later as many as it makes.
+  Its machines are the ones its owner runs, in a browser or on the server, and the people it is
+  shared with: a room ([Rooms](#rooms-players-over-webrtc-13-and-14-december-2026)) that persists
+  and belongs to someone. By default nothing on it is reachable from outside it.
+- **Gateways.** A private network reaches the public one only through a gateway its owner turns
+  on: outward to the public services (the MUD, the printer), and inward only for what the owner
+  publishes, one host and port at a time, as a router's port forwarding does.
+
+**Kept as data.** A `networks` table: its owner, its name, its address range, and a JSONB
+configuration with its hosts and their names, services, published ports, gateway rules, and who
+it is shared with. Accounts make and change their networks on the Account page; admins see every
+network, and run the public one.
+
+**Live.** Every host on a network keeps a WebSocket to the room server (`/rooms/ws`), subscribed to
+its network. A change on the site is pushed to every host there and applied by its adapter and
+switch as it runs: a new name, a route, a gateway opened or closed, a host shared or taken away. No
+machine restarts for it. A host that was offline gets the configuration when it reconnects.
+
+**Built on what is here.** The switch already routes a room's players by address and drops what
+doesn't belong on a trunk ([`src/net/switch.ts`](src/net/switch.ts)); a private network is a
+room with an owner and a saved configuration, and the public network is a room whose machines
+run on the server. The first step is one default network per account, saved and loaded, then the
+pushed changes, then the public network's first service, the MUD.
+
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 
 The guest's address never changes, so a link has nothing to set but the room: the room's server

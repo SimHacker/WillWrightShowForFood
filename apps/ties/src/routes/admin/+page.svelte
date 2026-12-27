@@ -15,7 +15,14 @@
 	/** Roles typed as a list: "admin, snap-tester". */
 	const parse = (text) => [...new Set(String(text).split(/[\s,]+/).map((r) => r.trim().toLowerCase()).filter(Boolean))];
 
+	let invites = $state([]);
+	let invite = $state({ email: '', roles: '', note: '' });
+	/** The invite just made: its link, shown once. */
+	let made = $state(null);
+
 	async function reload() {
+		const [iok, ib] = await send('GET', '/api/admin/invites');
+		if (iok) invites = ib.invites;
 		const [ok, b] = await send('GET', '/api/admin/users');
 		if (ok) {
 			users = b.users;
@@ -45,6 +52,24 @@
 	async function newPassword(u) {
 		const p = prompt(`A new password for ${u.username} (at least 8 characters). Their sessions are signed out.`);
 		if (p) await change(u, { password: p });
+	}
+	async function makeInvite(e) {
+		e.preventDefault();
+		const [ok, b] = await send('POST', '/api/admin/invites', { email: invite.email, roles: parse(invite.roles), note: invite.note });
+		if (!ok) return void (said = b.message);
+		made = { email: invite.email, link: b.link, expiresAt: b.expiresAt };
+		invite = { email: '', roles: '', note: '' };
+		await reload();
+	}
+	/** Your own mail program, with the invitation written. */
+	const mailto = (m) =>
+		`mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Your invitation to hyperties.org')}&body=${encodeURIComponent(
+			`You are invited to make an account on hyperties.org. Open this link to choose your name and password (it works once, until ${new Date(m.expiresAt).toLocaleDateString()}):\n\n${m.link}\n`
+		)}`;
+	async function takeBack(i) {
+		const [ok, b] = await send('DELETE', `/api/admin/invites/${i.id}`);
+		said = ok ? `Took back the invitation to ${i.email}.` : b.message;
+		await reload();
 	}
 	async function remove(u) {
 		if (!confirm(`Delete ${u.username}, with their sessions and everything saved for them?`)) return;
@@ -95,6 +120,38 @@
 			<label>Roles <input bind:value={fresh.roles} placeholder="none, or admin, …" /></label>
 			<button type="submit">Make it</button>
 		</form>
+
+		<h2>Invite someone</h2>
+		<form onsubmit={makeInvite}>
+			<label>Email <input type="email" bind:value={invite.email} required /></label>
+			<label>Roles <input bind:value={invite.roles} placeholder="none, or admin, …" /></label>
+			<label>Note <input bind:value={invite.note} placeholder="for you: who and why" /></label>
+			<button type="submit">Make an invitation</button>
+		</form>
+		{#if made}
+			<p class="said">The invitation to {made.email}, shown this once:</p>
+			<p><input readonly value={made.link} style="width: 100%" onfocus={(e) => e.currentTarget.select()} /></p>
+			<p>
+				<button type="button" onclick={() => navigator.clipboard.writeText(made.link)}>Copy the link</button>
+				<a href={mailto(made)}>Email it</a> (opens your mail program)
+			</p>
+		{/if}
+		{#if invites.length}
+			<table>
+				<thead><tr><th>Email</th><th>Roles</th><th>Note</th><th>State</th><th></th></tr></thead>
+				<tbody>
+					{#each invites as i (i.id)}
+						<tr>
+							<td>{i.email}</td>
+							<td>{i.roles.join(', ')}</td>
+							<td>{i.note}</td>
+							<td>{i.usedAt ? `used, by ${i.usedAs ?? 'someone since deleted'}` : new Date(i.expiresAt) < new Date() ? 'expired' : `open until ${new Date(i.expiresAt).toLocaleDateString()}`}</td>
+							<td>{#if !i.usedAt}<button type="button" onclick={() => takeBack(i)}>Take back</button>{/if}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
 
 		<h2>Roles</h2>
 		<p class="note">A user can have any number of roles, each a plain name, separated by commas. These are the ones the site acts on; any other name is kept, and does nothing until something reads it.</p>
