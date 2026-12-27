@@ -1,4 +1,7 @@
-% SimCity/Stacks/SimCityPanel.class: a panel holding SimCity's controls
+% HyperLook/src/HyperLook/SimCityPanel.class: a panel holding SimCity's controls
+%
+% Moved here from SimCity/Stacks/SimCityPanel.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPanel.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.

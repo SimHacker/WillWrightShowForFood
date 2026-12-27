@@ -1,0 +1,46 @@
+recipe: probe-funtime-city
+about: >
+  SimCity on HyperLook Funtime, on the work disks (build.sh funtime), with its TNT wrappers and pie
+  menus in HyperLook's own sources: starts it as probe-funtime does, plays the Dullsville
+  scenario, and pictures the city's windows, whose menus, buttons and sliders are those wrappers.
+  Then it pops up the editor's tool pie menu (SimCityPieMenu) over the map. Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: /home/SimCity-Funtime/SimCity &
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [700, 40]
+    note: the top jet term, where SimCity's Welcome window doesn't cover it
+  - home
+  - click: [97, 720]
+    note: the Dullsville scenario button, in browse mode, starts the city
+  - wait: 60
+  - wait: { stable: 3, screen: 2 }
+  - shot: city
+  - home
+  - drag: { from: [830, 600], to: [830, 600], button: right }
+    note: the right button over the editor view, its tool pie menu
+  - wait: 3
+  - shot: pie

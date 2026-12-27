@@ -1,4 +1,7 @@
-% SimCity/Stacks/SimTNTScrollList.class: a TNT scrolling list wrapped as a HyperLook object
+% HyperLook/src/HyperLook/SimTNTScrollList.class: a TNT scrolling list wrapped as a HyperLook object
+%
+% Moved here from SimCity/Stacks/SimTNTScrollList.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTScrollList.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.

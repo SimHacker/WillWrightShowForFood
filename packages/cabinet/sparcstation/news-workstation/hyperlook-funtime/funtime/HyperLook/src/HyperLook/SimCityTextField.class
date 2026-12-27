@@ -1,4 +1,7 @@
-% SimCity/Stacks/SimCityTextField.class: SimCity's text field
+% HyperLook/src/HyperLook/SimCityTextField.class: SimCity's text field
+%
+% Moved here from SimCity/Stacks/SimCityTextField.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source. Shipped as NeWS tokens (every-number encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTextField.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.

@@ -1,4 +1,7 @@
-% SimCity/Stacks/PieMenuProps.stack: the pie menu editor, PieMenu's property sheet
+% HyperLook/stacks/system/PieMenuProps.stack: the pie menu editor, PieMenu's property sheet
+%
+% Moved here from SimCity/Stacks/PieMenuProps.stack in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source, restored 2026-12-12; not in what shipped. CardObject's Info finds it by
 % PieMenu's class name. The controller is ClockEditor.stack's, with Try added: it applies the

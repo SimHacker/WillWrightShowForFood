@@ -350,15 +350,14 @@ def buttons(s):
 
 
 def write(name, text):
-    head = (f"% {'SimCity/Stacks' if name.startswith('SimCity') else 'HyperLook/stacks/system'}/{name}.stack: the stack editor's property sheet "
+    head = (f"% HyperLook/stacks/system/{name}.stack: the stack editor's property sheet "
             + ("(the top half and the controller)" if name == 'ObjectProps' else "for its class (the bottom half under ObjectProps)") + "\n"
             "%\n% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by\n"
             "% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).\n"
             "% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource\n"
             "% directory ahead of the system's. Claude Opus 5.5 (medium effort).\n%\n")
     # SimCity's own sheets go beside SimCity's classes, the rest in HyperLook's system stacks.
-    where = os.path.join(OUT, '..', '..', '..', 'SimCity', 'Stacks') if name.startswith('SimCity') else OUT
-    open(os.path.join(where, f'{name}.stack'), 'w').write(head + text)
+    open(os.path.join(OUT, f'{name}.stack'), 'w').write(head + text)
 
 
 
@@ -631,6 +630,6 @@ def panel_sheet(s, H):
     label_field(s, 'Cursor:', 'Cursor', namefield('Cursor'), 10, H - 90, 100, 120)
 
 
-class_sheet('SimCityPanelProps', 140, panel_sheet, "The properties of one of SimCity's TNT widgets: the editor and map views, the pie menu, the buttons, fields and sliders.")
+class_sheet('SimCityPanelProps', 140, panel_sheet, "The properties of a TNT widget wrapped as a HyperLook object (SimCityPanel and its subclasses: menu buttons, push buttons, text fields, settings, sliders, SimCity's views).")
 class_sheet('CardObjectProps', 300, rest_sheet, 'The properties of an object with no sheet of its own, as PostScript.')
 print('ok')

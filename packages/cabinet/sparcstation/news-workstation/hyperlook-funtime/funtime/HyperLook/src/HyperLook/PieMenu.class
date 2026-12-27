@@ -1,4 +1,7 @@
-% SimCity/Stacks/PieMenu.class: TNT pie menus as a HyperLook object, its menu kept as properties
+% HyperLook/src/HyperLook/PieMenu.class: TNT pie menus as a HyperLook object, its menu kept as properties
+%
+% Moved here from SimCity/Stacks/PieMenu.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source, restored 2026-12-12; not in what shipped. SimCityPieMenu.class, which did ship,
 % is this with SimCity's tool menu written into its code. Here the menu is data, saved with the

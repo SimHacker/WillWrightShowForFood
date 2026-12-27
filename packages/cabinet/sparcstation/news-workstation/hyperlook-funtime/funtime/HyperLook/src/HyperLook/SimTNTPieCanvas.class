@@ -1,4 +1,7 @@
-% SimCity/Stacks/SimTNTPieCanvas.class: the TNT pie menu canvas, as a class HyperLook can find
+% HyperLook/src/HyperLook/SimTNTPieCanvas.class: the TNT pie menu canvas, as a class HyperLook can find
+%
+% Moved here from SimCity/Stacks/SimTNTPieCanvas.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source. Shipped as plain PostScript in distribution/openlook-cdrom/SimCity.tar.Z,
 % SimCity/Stacks/SimTNTPieCanvas.class, with no comments; this header is new.

@@ -169,7 +169,7 @@ def load_changed():
     out = {}
     for dirpath, _, files in os.walk(CHANGED_DIR):
         for f in files:
-            if not f.endswith(".json") or f == "REMOVED.json":
+            if not f.endswith(".json") or f in ("REMOVED.json", "MOVED.json"):
                 continue
             path = os.path.join(dirpath, f)
             rel = os.path.relpath(path, CHANGED_DIR)[: -len(".json")]
@@ -188,6 +188,18 @@ def load_removed():
 
 
 REMOVED = load_removed()
+
+
+def load_moved():
+    """Sources moved on purpose from one part to another, from changes/MOVED.json: {to: from},
+    both as part/path. check compares a moved source with what shipped at its old place, and does
+    not look for it there; build leaves the old place out."""
+    p = os.path.join(CHANGED_DIR, "MOVED.json")
+    return {m["to"]: m["from"] for m in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+
+
+MOVED = load_moved()
+MOVED_FROM = set(MOVED.values())
 
 
 def _loose(words):
@@ -295,22 +307,31 @@ def compile_source(path):
 
 def check():
     failed = 0
+    all_shipped = {p: {rel: data for rel, data, _ in shipped_files(p)} for p in PARTS}
     for part in PARTS:
-        shipped = {rel: data for rel, data, _ in shipped_files(part)}
+        shipped = all_shipped[part]
         n = same_bytes = bad = 0
         for rel, path in sources(part):
-            if rel not in shipped:
+            origin = MOVED.get(f"{part}/{rel}")
+            if origin:
+                # Moved here from another part: compare with what shipped there.
+                opart = next(p for p in PARTS if origin.startswith(p + "/"))
+                was = all_shipped[opart].get(origin[len(opart) + 1:])
+            else:
+                was = shipped.get(rel)
+            if was is None:
                 print(f"  new: {part}/{rel}")
                 continue
             n += 1
             src = as_shipped(path)
-            same_bytes += src == shipped[rel]
-            a, b = hlps.lex(shipped[rel]), hlps.lex(src, os.path.dirname(path))
+            same_bytes += src == was
+            a, b = hlps.lex(was), hlps.lex(src, os.path.dirname(path))
             diff = hlps.first_difference(a, b)
             if diff:
                 bad += 1
                 print(f"  DIFFERS: {part}/{rel} at token {diff}")
-        missing = [r for r, d in shipped.items() if d and is_source(r, d) and f"{part}/{r}" not in REMOVED and not os.path.exists(os.path.join(FUNTIME, part, r))]
+        missing = [r for r, d in shipped.items() if d and is_source(r, d) and f"{part}/{r}" not in REMOVED
+                   and f"{part}/{r}" not in MOVED_FROM and not os.path.exists(os.path.join(FUNTIME, part, r))]
         for r in missing:
             print(f"  not in funtime: {part}/{r}")
         print(f"{part}: {n} sources, {n - bad} with the shipped tokens, {same_bytes} byte for byte")
@@ -325,7 +346,7 @@ def build(out):
             shutil.rmtree(dest)
         srcs = dict(sources(part))
         for rel, data, perm in shipped_files(part):
-            if f"{part}/{rel}" in REMOVED:
+            if f"{part}/{rel}" in REMOVED or f"{part}/{rel}" in MOVED_FROM:
                 continue
             f = os.path.join(dest, rel)
             os.makedirs(os.path.dirname(f), exist_ok=True)

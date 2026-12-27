@@ -1,4 +1,7 @@
-% SimCity/Stacks/SimCityPushButton.class: SimCity's push button
+% HyperLook/src/HyperLook/SimCityPushButton.class: SimCity's push button
+%
+% Moved here from SimCity/Stacks/SimCityPushButton.class in Funtime (27 December 2026): a general HyperLook component, for
+% any application, not SimCity's alone. SimCity on Funtime finds it by name, as it did.
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPushButton.class;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.

@@ -60,6 +60,21 @@ are yet to be tried one by one.
   elements among them, so a block's numbers move by what it really takes.
 - **Both property sheets**, the clock editor and the pie menu's: Reset uses `/Properties`.
 
+- **TNT and pie menus for every HyperLook application** (27 December 2026, Don: "i want anyone
+  to use tnt or pie menus for other hl apps"): Don's bridge from HyperLook objects to TNT
+  (`SimCityPanel.class` and its menu button, push button, text field, settings and fund slider),
+  the numb TNT classes (`SimTNTPanel`, `SimTNTScrollList`, `SimTNTTextField`, `SimTNTVScrollbar`,
+  `SimTNTPieCanvas`), `SimTNTFixes.script`, the pie menus (`pie.ps`, `PieMenu.class`) and their
+  sheets (`PieMenuProps.stack`, `SimCityPanelProps.stack`) moved from `SimCity/Stacks/` into
+  HyperLook's own (`src/HyperLook/`, `stacks/system/`), listed in
+  [changes/MOVED.json](changes/MOVED.json): `check` still compares each with what shipped at its
+  old place, and `build` leaves the old place out. SimCity on Funtime finds them by name, as it
+  did (`probe-funtime-city.yml`: Dullsville played, its menus, buttons and sliders, and the
+  editor's tool pie menu with its pictures); SimCity keeps only its own game (its views, model,
+  sim and SimCityPieMenu, its tool menu). The shipped runtime's SimCity is its own copy and is
+  untouched. Their class names still say SimCity; neutral names (TNTPanel and the rest) are to
+  come, as aliases, so stacks saved with the old names still load.
+
 ## Still open
 
 - `HyperLook/stacks/system/SystemProps.stack`: a second editor object, left on purpose (removing

@@ -1,4 +1,4 @@
-% SimCity/Stacks/SimCityPanelProps.stack: the stack editor's property sheet for its class (the bottom half under ObjectProps)
+% HyperLook/stacks/system/SimCityPanelProps.stack: the stack editor's property sheet for its class (the bottom half under ObjectProps)
 %
 % Funtime source, new in Funtime (27 December 2026), not in what shipped; written by
 % tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).
@@ -18,7 +18,7 @@
 /ToFront {NIL /ToFront /ObjectProps Send} def
 )BO
 [1 0 0 1 0 0] 553 140 null null DG
-/HelpText (The properties of one of SimCity's TNT widgets: the editor and map views, the pie menu, the buttons, fields and sliders.) def
+/HelpText (The properties of a TNT widget wrapped as a HyperLook object \(SimCityPanel and its subclasses: menu buttons, push buttons, text fields, settings, sliders, SimCity's views\).) def
 /Objects [/StackEditor(#StackEditor)()BO
 [1 0 0 1 0 0] 10 10 0 #g null DG
 /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC

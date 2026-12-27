@@ -1,0 +1,67 @@
+[
+ {
+  "from": "SimCity/Stacks/SimCityPanel.class",
+  "to": "HyperLook/src/HyperLook/SimCityPanel.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTPanel.class",
+  "to": "HyperLook/src/HyperLook/SimTNTPanel.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTScrollList.class",
+  "to": "HyperLook/src/HyperLook/SimTNTScrollList.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTTextField.class",
+  "to": "HyperLook/src/HyperLook/SimTNTTextField.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTVScrollbar.class",
+  "to": "HyperLook/src/HyperLook/SimTNTVScrollbar.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTPieCanvas.class",
+  "to": "HyperLook/src/HyperLook/SimTNTPieCanvas.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimTNTFixes.script",
+  "to": "HyperLook/src/HyperLook/SimTNTFixes.script",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/pie.ps",
+  "to": "HyperLook/src/HyperLook/pie.ps",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimCityMenuButton.class",
+  "to": "HyperLook/src/HyperLook/SimCityMenuButton.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimCityPushButton.class",
+  "to": "HyperLook/src/HyperLook/SimCityPushButton.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimCityTextField.class",
+  "to": "HyperLook/src/HyperLook/SimCityTextField.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimCitySettings.class",
+  "to": "HyperLook/src/HyperLook/SimCitySettings.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ },
+ {
+  "from": "SimCity/Stacks/SimCityFundSlider.class",
+  "to": "HyperLook/src/HyperLook/SimCityFundSlider.class",
+  "why": "a general HyperLook component, not SimCity's: TNT widgets and pie menus for any HyperLook application (Don, 27 December 2026); SimCity on Funtime finds it by name, as before"
+ }
+]
