@@ -59,6 +59,12 @@ Open them from **Demos**, no login needed:
 4. Put it in a **forever** loop with a **wait 1 secs** block, and watch the city grow as you build
    in Micropolis.
 
+## With a program beside it
+
+[Snap! with Micropolis](snap-micropolis.md) and [Snap! with VitaMoo](snap-vitamoo.md) put a program
+beside Snap! in the same page, talking both ways by Snap!'s own broadcasts. Every name each one
+understands is in [../vocabulary/](../vocabulary/README.md).
+
 ## The other machines
 
 The Apple II, the SPARCstation, the PDP-7 and the PDP-10 open from **The other machines**, each in

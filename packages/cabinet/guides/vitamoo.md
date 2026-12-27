@@ -6,7 +6,7 @@ tool Maxis shipped so players could look at their characters and the animations,
 wrote it. Here it stages production numbers: crowds of dancing Sims in patterns, in the line of Busby
 Berkeley's kaleidoscope numbers, with Dave Tristram's Electropaint as the instrument.
 
-The show here is the page at [micropolisweb.com/vitamoo](https://micropolisweb.com/vitamoo/), framed.
+The show here is the page at [micropolisweb.com/vitamoo](https://micropolisweb.com/vitamoo/), its own code mounted in this page.
 What the Machine Room adds is its shelf, snapshots of the whole show saved in this browser, the
 Screens node, and `titan://vitamoo/` for scripts.
 
@@ -49,7 +49,7 @@ done in the other, so one can be the stage and the other the control room, recor
 `titan://vitamoo/` answers on this page: `/state` for the production now, `/commands` for every
 command, and `/do/ID` to run one with the query values as its arguments, such as
 `titan://vitamoo/do/vitamoo.setCrowdSize?n=64` or `titan://vitamoo/do/vitamoo.setFormation?id=kaleidoscope`.
-Snap! with VitaMoo plugged in, to script dances in blocks as a halftime show, comes next.
+[Snap! with VitaMoo](snap-vitamoo.md) scripts the show in blocks, by broadcasts both ways; every command and value is in [../vocabulary/vitamoo.md](../vocabulary/vitamoo.md).
 
 ## Read more
 

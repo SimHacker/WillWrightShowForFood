@@ -1,9 +1,12 @@
 /**
  * VitaMoo on a Machine Room page: the Sims' characters dancing in production numbers, from
- * micropolisweb.com/vitamoo/, framed and reached through its port (MicropolisCore
+ * micropolisweb.com/vitamoo/, mounted in the page and reached through its port (MicropolisCore
  * apps/vitamoospace/src/lib/vitamoo-port.ts), as the Micropolis cabinet reaches Micropolis.
  *
  * - `VITAMOO_SITE`: where it comes from, or `?vitamoo=URL` (a local build) for testing.
+ * - `mountVitamoo(box)`: the site's /embed/vitamoo.js loaded into this page and mounted in `box`
+ *   (MicropolisCore apps/vitamoospace/src/embed.ts), not framed, so the file picker, full screen
+ *   and the camera work; resolves with its port, `call(method, ...args)` on it, and a way out.
  * - `serveVitamoo(call)`: `titan://vitamoo/` on this page (titan-hosts.js), answered through `call`,
  *   so a script can read the show and run its commands.
  */
@@ -19,11 +22,29 @@ export const VITAMOO_SITE = (() => {
 	return 'https://micropolisweb.com/vitamoo/';
 })();
 
-/** The stage view of the same show, for a window of its own on another screen. */
+/** The stage view of the same show, for a window of its own on another screen: this page with
+ * ?view=stage, on this site as the mounted show is, so the two windows stay in step. */
 export function stageViewUrl() {
-	const u = new URL(VITAMOO_SITE);
+	const u = new URL(location.href);
 	u.searchParams.set('view', 'stage');
 	return u.href;
+}
+
+/**
+ * Mount the show from its site in `box`, which needs a size of its own.
+ * @param {HTMLElement} box
+ * @returns {Promise<{ port: any, call: (method: string, ...args: unknown[]) => Promise<any>, unmount(): void }>}
+ */
+export async function mountVitamoo(box) {
+	const m = await import(/* @vite-ignore */ new URL('embed/vitamoo.js', VITAMOO_SITE).href);
+	const shown = await m.mount(box);
+	const port = shown.port;
+	/** @param {string} method @param {unknown[]} args */
+	const call = async (method, ...args) => {
+		if (typeof port[method] !== 'function') throw new Error(`no such call: ${method}`);
+		return port[method](...args);
+	};
+	return { port, call, unmount: () => shown.unmount() };
 }
 
 export const ROUTES = [

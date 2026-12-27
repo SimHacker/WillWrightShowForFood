@@ -1,87 +1,50 @@
 <script>
-	// The machine for the catalog's VitaMoo: micropolisweb.com/vitamoo/ in an iframe, reached by
-	// message through its port (MicropolisCore apps/vitamoospace/src/lib/vitamoo-port.ts), which
-	// answers take, put, dispatch, commands and state from hyperties.org and localhost and says when
-	// it is ready. As with the Micropolis cabinet, the Machine Room's shelf of snapshots is bound to
-	// the show's own, and the show answers titan://vitamoo/.
+	// The machine for the catalog's VitaMoo: micropolisweb.com/vitamoo/ mounted in this page, not
+	// framed (vitamoo/host.js mountVitamoo, MicropolisCore apps/vitamoospace/src/embed.ts), so the
+	// file picker, full screen and the camera work. Its port answers take, put, dispatch, commands,
+	// state and values directly. As with the Micropolis cabinet, the Machine Room's shelf of
+	// snapshots is bound to the show's own, and the show answers titan://vitamoo/.
 	//
 	// The Screens node opens the stage view in a window of its own, to put full screen on another
-	// display. That window is on VitaMoo's own site, as this frame is, so the two stay in step: a
-	// command carried out in either is carried out in the other.
-	import { onMount, setContext } from 'svelte';
-	import AboutPanel from '$lib/AboutPanel.svelte';
-	import GuideDoc from '$lib/GuideDoc.svelte';
-	import { guidePage } from '$lib/repo-docs.js';
-	import MachineToolbar from '$lib/MachineToolbar.svelte';
-	import Outline from '$lib/Outline.svelte';
-	import { OutlineOrder } from '$lib/outline-order.svelte.js';
-	import PagePrefs from '$lib/PagePrefs.svelte';
-	import PieGuide from '$lib/PieGuide.svelte';
-	import PlacesPie from '$lib/PlacesPie.svelte';
-	import ShelfNote from '$lib/ShelfNote.svelte';
-	import SnapshotsPanel from '$lib/SnapshotsPanel.svelte';
-	import WebPanel from '$lib/WebPanel.svelte';
-	import { stackFor } from '$lib/input-stack.js';
-	import { pageArrangement } from '$lib/page-state.svelte.js';
-	import { Shelf } from '$lib/shelf.svelte.js';
-	import { toolbar } from '$lib/toolbar.svelte.js';
-	import { webPanel } from '$lib/web-panel.svelte.js';
-	import { VITAMOO_SITE, serveVitamoo, stageViewUrl } from '$lib/vitamoo/host.js';
+	// display: this page with ?view=stage, which shows the stage alone. It is on this site, as the
+	// show here is, so the two stay in step: a command carried out in either is carried out in the
+	// other.
 
 	const SITE = VITAMOO_SITE;
-	const ORIGIN = new URL(SITE).origin;
+	/** The stage alone, full window: the stage view opened from Screens. */
+	const stageOnly = typeof location !== 'undefined' && new URLSearchParams(location.search).get('view') === 'stage';
 
-	/** @type {HTMLIFrameElement | null} */
-	let frame = $state(null);
+	/** @type {HTMLDivElement | null} */
+	let box = $state(null);
 	let ready = $state(false);
 	let trouble = $state('');
-	let calls = 0;
-	/** @type {Map<number, { done: (v: any) => void, fail: (e: Error) => void }>} */
-	const waiting = new Map();
+	/** @type {((method: string, ...args: unknown[]) => Promise<any>) | null} */
+	let showCall = null;
 
-	/** Ask the show for something, and wait for its answer. @param {string} method @param {unknown[]} args */
+	/** Ask the show for something. @param {string} method @param {unknown[]} args */
 	function call(method, ...args) {
-		const win = frame?.contentWindow;
-		if (!win) return Promise.reject(new Error('VitaMoo is not loaded yet.'));
-		const id = ++calls;
-		return new Promise((done, fail) => {
-			waiting.set(id, { done, fail });
-			win.postMessage({ vitamoo: 'call', id, method, args }, ORIGIN);
-			setTimeout(() => {
-				if (waiting.delete(id)) fail(new Error(`VitaMoo did not answer ${method}.`));
-			}, 15000);
-		});
+		return showCall ? showCall(method, ...args) : Promise.reject(new Error('VitaMoo is not loaded yet.'));
 	}
 
 	onMount(() => {
-		/** @param {MessageEvent} e */
-		const heard = (e) => {
-			if (e.origin !== ORIGIN || e.source !== frame?.contentWindow) return;
-			const d = e.data;
-			if (d?.vitamoo === 'ready') ready = true;
-			if (d?.vitamoo !== 'reply') return;
-			const w = waiting.get(d.id);
-			if (!w) return;
-			waiting.delete(d.id);
-			if (d.ok) w.done(d.result);
-			else w.fail(new Error(d.error));
-		};
-		window.addEventListener('message', heard);
-		return () => window.removeEventListener('message', heard);
-	});
-
-	/** When the frame loads, ask until the show answers: its own "ready" may have come first. */
-	async function loaded() {
-		for (let i = 0; i < 60 && !ready; i++) {
-			try {
-				await call('state');
+		if (!box) return;
+		let gone = false;
+		/** @type {(() => void) | null} */
+		let out = null;
+		mountVitamoo(box)
+			.then((m) => {
+				if (gone) return m.unmount();
+				out = m.unmount;
+				showCall = m.call;
 				ready = true;
-			} catch {
-				await new Promise((r) => setTimeout(r, 1000));
-			}
-		}
-		trouble = ready ? '' : 'VitaMoo did not answer. It still plays; its snapshots cannot be saved here.';
-	}
+			})
+			.catch((/** @type {Error} */ e) => (trouble = `VitaMoo did not load: ${e.message}`));
+		return () => {
+			gone = true;
+			showCall = null;
+			out?.();
+		};
+	});
 
 	/** VitaMoo on the room's network, `titan://vitamoo/`, answered through its port. */
 	$effect(() => {
@@ -97,9 +60,9 @@
 	function openStage() {
 		window.open(stageViewUrl(), 'vitamoo-stage', 'popup,width=1280,height=760');
 	}
-	/** The frame itself, full screen on this display. */
+	/** The show itself, full screen on this display. */
 	function frameFullScreen() {
-		void frame?.requestFullscreen?.();
+		void box?.requestFullscreen?.();
 	}
 
 	const bar = toolbar('vitamoo');
@@ -181,9 +144,7 @@
 	The Sims' characters by Maxis, animated by VitaMoo, after The Sims' VitaBoy and SimShow · web edition by Don Hopkins · <a href="https://github.com/SimHacker/MicropolisCore/tree/main/apps/vitamoospace">source</a> · <a href={SITE} target="_blank" rel="noopener">on its own page</a> · <button type="button" class="link" onclick={openStage}>stage on another screen</button>
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
-<div class="show">
-	<iframe bind:this={frame} src={SITE} title="VitaMoo" allow="autoplay; fullscreen; gamepad" onload={loaded}></iframe>
-</div>
+<div class="show" class:stage-only={stageOnly} bind:this={box}></div>
 <MachineToolbar {bar} label="VitaMoo's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>
@@ -218,12 +179,15 @@
 		height: max(30rem, 80dvh);
 		background: #000;
 	}
-	iframe {
-		display: block;
-		width: 100%;
-		height: 100%;
-		border: 0;
-		background: #000;
+	.show {
+		position: relative;
+		overflow: hidden;
+	}
+	.show.stage-only {
+		position: fixed;
+		inset: 0;
+		height: auto;
+		z-index: 1000;
 	}
 	.panels {
 		display: flex;

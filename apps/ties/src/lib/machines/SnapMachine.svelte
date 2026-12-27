@@ -3,7 +3,11 @@
 	// its web blocks pointed at the room's network: titan:// URLs (lib/snap/titan-xhr.js). Other
 	// things plug into it: an entry's `runs.with` names the plug-ins (PLUGINS below), each mounted
 	// beside Snap! in this page and put on the network under its own name, so Snap! talks to every
-	// one of them the same way, by titan://NAME/. Micropolis is the first (titan://micropolis/).
+	// one of them the same way, by titan://NAME/: Micropolis (titan://micropolis/) and VitaMoo
+	// (titan://vitamoo/). Each also talks by Snap!'s own messages, both ways: what happens in the
+	// machine is a broadcast Snap! hears, and a broadcast named for one of the machine's commands
+	// runs it, with the broadcast's data as its arguments (guides/snap-micropolis.md,
+	// guides/snap-vitamoo.md; every name in packages/cabinet/vocabulary/).
 	// From here the room's other machines open in tabs of their own (one emulator to a page).
 	// Snap!'s own files are unchanged; the hooks go into its window from outside when it loads.
 	import { onMount, setContext, untrack } from 'svelte';
@@ -28,12 +32,13 @@
 	import SnapCloud from '$lib/snap/SnapCloud.svelte';
 	import SnapshotsPanel from '$lib/SnapshotsPanel.svelte';
 	import { MICROPOLIS_SITE, mountMicropolis, portCall, serveMicropolis } from '$lib/micropolis/host.js';
+	import { VITAMOO_SITE, mountVitamoo, serveVitamoo } from '$lib/vitamoo/host.js';
 
 	/** @type {{ entry?: { runs?: { machine?: string, with?: string[] } } }} */
 	let { entry } = $props();
 
-	/** The plugged-in city's port, while it is mounted. @type {any} */
-	let cityPort = null;
+	/** The plugged-in machine while it is mounted: its snapshot's take and put. @type {{ take(): Promise<{ files: [string, Uint8Array][] }>, put(files: [string, Uint8Array][]): Promise<void> } | null} */
+	let mounted = null;
 
 	/*
 	 * A snapshot of the cartridge: the Snap! project as Snap! saves it, and with Micropolis plugged
@@ -42,7 +47,8 @@
 	 */
 	const SNAP_HEADER = 'format: snapshot\nversion: 1\nid: snap\nrequires:\n  program: snap\n';
 	const PROJECT = 'programs/snap/project.xml';
-	const CITY_HEADER = 'programs/micropolis/SNAPSHOT.yml';
+	/** Where the machine's own snapshot goes in the cartridge's. */
+	const machineDir = () => `programs/${plugged[0]}/`;
 	const utf8 = new TextEncoder();
 	async function take() {
 		const ide = snapIde();
@@ -52,7 +58,7 @@
 			['SNAPSHOT.yml', utf8.encode(SNAP_HEADER)],
 			[PROJECT, utf8.encode(ide.getProjectXML())]
 		];
-		if (cityPort) for (const [name, bytes] of cityPort.take().files) files.push([name === 'SNAPSHOT.yml' ? CITY_HEADER : name, bytes]);
+		if (mounted) for (const [name, bytes] of (await mounted.take()).files) files.push([name === 'SNAPSHOT.yml' ? `${machineDir()}SNAPSHOT.yml` : name, bytes]);
 		return { cycles: 0, files };
 	}
 	/** @param {Map<string, Uint8Array>} files */
@@ -62,12 +68,12 @@
 		const project = files.get(PROJECT);
 		if (!project) throw new Error('This snapshot is not of Snap!.');
 		ide.loadProjectXML(new TextDecoder().decode(project));
-		const cityHead = files.get(CITY_HEADER);
-		if (cityHead && cityPort) {
+		const head = files.get(`${machineDir()}SNAPSHOT.yml`);
+		if (head && mounted) {
 			/** @type {[string, Uint8Array][]} */
-			const city = [['SNAPSHOT.yml', cityHead]];
-			for (const [name, bytes] of files) if (name.startsWith('programs/micropolis/') && name !== CITY_HEADER) city.push([name, bytes]);
-			cityPort.put(city);
+			const own = [['SNAPSHOT.yml', head]];
+			for (const [name, bytes] of files) if (name.startsWith(machineDir()) && !name.endsWith('/SNAPSHOT.yml')) own.push([name, bytes]);
+			await mounted.put(own);
 		}
 	}
 
@@ -98,39 +104,139 @@
 	}
 
 	/**
+	 * A Snap! broadcast's data as a command's arguments: a list is its items in order (nested lists
+	 * too), nothing is none, anything else is one argument.
+	 * @param {any} data @returns {unknown[]}
+	 */
+	function argsOf(data) {
+		const plain = (/** @type {any} */ v) => (typeof v?.itemsArray === 'function' ? v.itemsArray().map(plain) : typeof v === 'string' && v !== '' && !Number.isNaN(Number(v)) ? Number(v) : v);
+		if (data === '' || data === undefined || data === null) return [];
+		return typeof data?.itemsArray === 'function' ? data.itemsArray().map(plain) : [plain(data)];
+	}
+
+	/**
+	 * Snap! broadcasts to a machine: a broadcast named for one of its commands runs it. Listeners
+	 * go on Snap!'s stage, and a project loaded later has a new stage, so this is called every
+	 * second and puts them on again when the stage has changed.
+	 * @param {string} name the machine @param {string[]} ids its commands
+	 * @param {(id: string, args: unknown[]) => Promise<string>} run runs one, answering in words
+	 */
+	function hearCommands(name, ids, run) {
+		const ide = snapIde();
+		const stage = ide?.stage;
+		if (!stage?.messageCallbacks || stage.messageCallbacks[`__${name}`]) return;
+		stage.messageCallbacks[`__${name}`] = [];
+		for (const cmd of ids)
+			ide.addMessageListener(cmd, (/** @type {any} */ data) => {
+				run(cmd, argsOf(data))
+					.then((said) => setSnapVariables({ [`${name} answer`]: said }))
+					.catch((/** @type {Error} */ e) => setSnapVariables({ [`${name} answer`]: e.message }));
+			});
+	}
+
+	/** Tell Snap!: a broadcast of `message`, with `data` for a when I receive hat's data. @param {string} message @param {unknown} [data] */
+	function tellSnap(message, data) {
+		const ide = snapIde();
+		if (ide?.broadcast) ide.broadcast(message, null, data);
+	}
+
+	/**
 	 * What can be plugged into Snap!: each mounts itself in a box beside it, serves its titan://
-	 * host, tells Snap! what happens (broadcasts) and what it is (global variables), and gives
-	 * back the function that takes it out again.
-	 * @type {Record<string, { title: string, mount: (box: HTMLElement) => Promise<() => void> }>}
+	 * host, tells Snap! what happens (broadcasts) and what it is (global variables), runs its
+	 * commands when Snap! broadcasts their names, and gives back the function that takes it out.
+	 * @type {Record<string, { title: string, site: string, mount: (box: HTMLElement) => Promise<() => void> }>}
 	 */
 	const PLUGINS = {
 		micropolis: {
 			title: 'Micropolis',
+			site: MICROPOLIS_SITE,
 			mount: async (box) => {
 				const g = await mountMicropolis(box);
-				cityPort = g.port;
+				mounted = { take: async () => g.port.take(), put: async (files) => void g.port.put(files) };
 				const call = portCall(g.port);
 				const stop = serveMicropolis(call);
 				// Each city message is a broadcast: its own words ("Fire reported!"), and
 				// "micropolis" with them as its data; the latest is in the variable city message.
 				const unhear = g.port.onMessage((/** @type {{ text: string }} */ m) => {
-					const ide = snapIde();
-					if (!ide?.broadcast) return;
 					setSnapVariables({ 'city message': m.text });
-					ide.broadcast(m.text);
-					ide.broadcast('micropolis', null, m.text);
+					tellSnap(m.text);
+					tellSnap('micropolis', m.text);
 				});
-				// The city's numbers as global variables, once a second.
+				// Every command the city carries out, whoever asked: "micropolis command", its id as data.
+				const unwatch = g.port.commands.subscribe?.((/** @type {any} */ e) => {
+					if (e.result?.handled === false) return;
+					setSnapVariables({ 'city command': e.command.id });
+					tellSnap('micropolis command', e.command.id);
+				}) ?? (() => {});
+				// Snap! to the city: a broadcast named for a command runs it, the data's items as
+				// its arguments in the order the command lists them (tool.apply: tool, x, y).
+				const cmds = g.port.commands.list();
+				const names = Object.fromEntries(cmds.map((/** @type {any} */ c) => [c.id, (c.args ?? []).map((/** @type {any} */ a) => a.name)]));
+				/** @param {string} id @param {unknown[]} a */
+				const run = async (id, a) => {
+					const args = Object.fromEntries(names[id].map((/** @type {string} */ n, /** @type {number} */ i) => [n, a[i]]).filter((/** @type {[string, unknown]} */ [, v]) => v !== undefined));
+					const out = await call('dispatch', id, { args, source: 'snap' });
+					return out?.message ?? (out?.handled === false ? 'not done' : 'done');
+				};
+				// The city's numbers as global variables, once a second; the listeners checked too.
 				const tick = setInterval(async () => {
+					hearCommands('micropolis', Object.keys(names), run);
 					const st = await call('stats').catch(() => null);
 					if (st) setSnapVariables({ 'city population': st.population, 'city funds': st.funds, 'city year': st.year, 'city month': st.month, 'city name': st.name, 'city score': st.score });
 				}, 1000);
 				return () => {
-					cityPort = null;
+					mounted = null;
 					clearInterval(tick);
 					unhear();
+					unwatch();
 					stop();
 					g.unmount();
+				};
+			}
+		},
+		vitamoo: {
+			title: 'VitaMoo',
+			site: VITAMOO_SITE,
+			mount: async (box) => {
+				const v = await mountVitamoo(box);
+				mounted = { take: async () => v.call('take'), put: async (files) => void (await v.call('put', files)) };
+				const stop = serveVitamoo(v.call);
+				// Every command the show carries out, whoever asked (a pie, a key, a script): a
+				// broadcast of its id, and "vitamoo" with the id as its data.
+				const unwatch = v.port.onCommand((/** @type {{ command: string, args: { a?: unknown[] }, source: string }} */ e) => {
+					setSnapVariables({ 'vitamoo command': e.command, 'vitamoo arguments': JSON.stringify(e.args?.a ?? []) });
+					if (e.source !== 'snap') tellSnap(e.command, JSON.stringify(e.args?.a ?? []));
+					tellSnap('vitamoo', e.command);
+				});
+				// Snap! to the show: a broadcast named for a command runs it, the data's items as its
+				// arguments in order (vitamoo.setCrowdSize: n; vitamoo.setFormation: id).
+				const ids = /** @type {{ id: string }[]} */ (await v.call('commands')).map((c) => c.id);
+				/** @param {string} id @param {unknown[]} a */
+				const run = async (id, a) => {
+					const out = await v.call('dispatch', id, { args: { a }, source: 'snap' });
+					return out?.message ?? (out?.handled === false ? 'not done' : 'done');
+				};
+				// The show as global variables, once a second; the listeners checked too.
+				const tick = setInterval(async () => {
+					hearCommands('vitamoo', ids, run);
+					const st = await v.call('state').catch(() => null);
+					if (!st) return;
+					const energy = await v.call('get', 'music.energy').catch(() => undefined);
+					setSnapVariables({
+						'vitamoo people': st.count,
+						'vitamoo formation': st.formation?.id ?? '',
+						'vitamoo choreography': st.choreography ?? '',
+						'vitamoo bpm': st.beat?.bpm ?? 0,
+						'vitamoo trails': !!st.trails?.on,
+						'vitamoo energy': energy ?? 0
+					});
+				}, 1000);
+				return () => {
+					mounted = null;
+					clearInterval(tick);
+					unwatch();
+					stop();
+					v.unmount();
 				};
 			}
 		}
@@ -138,6 +244,10 @@
 	/** What this cartridge plugs in: fixed for the page, as going to another machine starts a new one. */
 	const plugged = untrack(() => entry?.runs?.with ?? []).filter((name) => name in PLUGINS);
 	const withCity = plugged.includes('micropolis');
+	/** This cartridge's guide: Snap! alone, or Snap! with the machine plugged in. */
+	const GUIDE = plugged.length ? `packages/cabinet/guides/snap-${plugged[0]}.md` : 'packages/cabinet/guides/snap.md';
+	/** The machine beside Snap!, if one is plugged in. */
+	const machine = plugged.length ? PLUGINS[plugged[0]] : null;
 
 	/** @type {HTMLIFrameElement | null} */
 	let frame = $state(null);
@@ -145,6 +255,26 @@
 	let box = $state(null);
 	let snapReady = $state(false);
 	let cityReady = $state(false);
+	/** The share of the width Snap! has beside the machine, kept in this browser. */
+	let split = $state(Number(globalThis.localStorage?.getItem('snap-split')) || 0.5);
+	let dragging = $state(false);
+	/** Drag the bar between Snap! and the machine. @param {PointerEvent} e */
+	function dragSplit(e) {
+		const work = /** @type {HTMLElement} */ (e.currentTarget).parentElement;
+		if (!work) return;
+		e.preventDefault();
+		dragging = true;
+		const r = work.getBoundingClientRect();
+		const move = (/** @type {PointerEvent} */ m) => (split = Math.min(0.9, Math.max(0.1, (m.clientX - r.left) / r.width)));
+		const up = () => {
+			dragging = false;
+			localStorage.setItem('snap-split', String(split));
+			window.removeEventListener('pointermove', move);
+			window.removeEventListener('pointerup', up);
+		};
+		window.addEventListener('pointermove', move);
+		window.addEventListener('pointerup', up);
+	}
 	let trouble = $state('');
 	/** Snap! beside the city, or one of them the whole width. @type {'both' | 'snap' | 'city'} */
 	let wide = $state('both');
@@ -179,18 +309,18 @@
 
 	// Each plug-in, mounted in its box, on the room's network under its own name.
 	onMount(() => {
-		if (!withCity || !box) return;
+		if (!machine || !box) return;
 		/** @type {(() => void) | null} */
 		let takeOut = null;
 		let gone = false;
-		PLUGINS.micropolis
+		machine
 			.mount(box)
 			.then((out) => {
 				if (gone) return out();
 				takeOut = out;
 				cityReady = true;
 			})
-			.catch((/** @type {Error} */ e) => (trouble = `Micropolis did not load: ${e.message}`));
+			.catch((/** @type {Error} */ e) => (trouble = `${machine.title} did not load: ${e.message}`));
 		return () => {
 			gone = true;
 			takeOut?.();
@@ -205,7 +335,12 @@
 		{ file: 'city-watcher.xml', title: 'City watcher', hint: 'Says how many people live in the city, every second: the url block reading titan://micropolis/0/population', needs: 'micropolis' },
 		{ file: 'fire-alarm.xml', title: 'Fire alarm', hint: 'Says every message the city sends, as it comes: a when I receive hat on the micropolis broadcast', needs: 'micropolis' },
 		{ file: 'population-plot.xml', title: 'Population plot', hint: 'Draws the population as it grows, with the pen, from the variable city population', needs: 'micropolis' },
-		{ file: 'road-turtle.xml', title: 'Road turtle', hint: 'The turtle wanders and Micropolis builds road wherever it goes: the url block running titan://micropolis/0/do/tool.apply', needs: 'micropolis' }
+		{ file: 'road-turtle.xml', title: 'Road turtle', hint: 'The turtle wanders and Micropolis builds road wherever it goes: the url block running titan://micropolis/0/do/tool.apply', needs: 'micropolis' },
+		{ file: 'city-broadcaster.xml', title: 'Build by broadcast', hint: 'A row of road and a power plant, built by broadcasts: tool.apply with the list tool, x, y as its data', needs: 'micropolis' },
+		{ file: 'vitamoo-watcher.xml', title: 'Show watcher', hint: 'Says the crowd, the formation and the choreography every second, from the variables vitamoo people, vitamoo formation, vitamoo choreography', needs: 'vitamoo' },
+		{ file: 'vitamoo-caller.xml', title: 'Formation caller', hint: 'Calls the formations one after another: a broadcast of vitamoo.setFormation with the formation as its data', needs: 'vitamoo' },
+		{ file: 'vitamoo-pulse.xml', title: 'Crowd pulse', hint: 'The crowd grows and shrinks at random: a broadcast of vitamoo.setCrowdSize with a number as its data', needs: 'vitamoo' },
+		{ file: 'vitamoo-echo.xml', title: 'What you do', hint: 'Says each command VitaMoo carries out, whoever asked: a when I receive hat on the vitamoo broadcast', needs: 'vitamoo' }
 	];
 	let demoSaid = $state('');
 	/** @param {string} file @param {boolean} run */
@@ -240,7 +375,7 @@
 		shelf.places = [
 			{ id: `${id}-guide`, name: 'Snap! Guide', shortName: 'Guide', title: 'Guide: Snap! in the Machine Room', hint: "What Snap! is, and how its blocks reach the room's machines", group: 'program' },
 			{ id: `${id}-demos`, name: 'Demos', title: 'Demos', hint: 'Snap! projects that use the room, ready to open, no login', group: 'program', essential: true },
-			{ id: `${id}-snaps`, title: 'Snapshots', hint: withCity ? 'Save the Snap! project and the city together, and come back to both' : 'Save the Snap! project in this browser, and come back to it', group: 'machine' },
+			{ id: `${id}-snaps`, title: 'Snapshots', hint: machine ? `Save the Snap! project and ${machine.title} together, and come back to both` : 'Save the Snap! project in this browser, and come back to it', group: 'machine' },
 			{ id: `${id}-cloud`, name: 'Snap! Cloud', title: 'Your Snap! Cloud projects', hint: 'Log in to the Snap! Cloud from here: what it takes, and your choice', group: 'program' },
 			{ id: `${id}-machines`, name: 'Other Machines', title: 'The other machines', hint: 'The Apple II, the SPARCstation, the PDP-7 and the PDP-10, each in a tab of its own', group: 'machine' },
 			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
@@ -264,19 +399,19 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="{id}-guide" name="Snap! Guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/snap.md')} title="Guide: Snap! in the Machine Room" hint="What Snap! is, and how its blocks reach the room's machines">
-		<GuideDoc at="packages/cabinet/guides/snap.md" />
+	<Outline id="{id}-guide" name="Snap! Guide" opened move={outline.move} href={guidePage(GUIDE)} title={machine ? `Guide: Snap! with ${machine.title}` : 'Guide: Snap! in the Machine Room'} hint={machine ? `How Snap! and ${machine.title} talk: broadcasts both ways, variables, titan:// URLs, and the demos` : "What Snap! is, and how its blocks reach the room's machines"}>
+		<GuideDoc at={GUIDE} />
 	</Outline>
 {/snippet}
 {#snippet demosNode()}
 	<Outline id="{id}-demos" opened move={outline.move} title="Demos" hint="Snap! projects that use the room, ready to open, no login">
 		<ul class="machines">
-			{#each DEMOS as d (d.file)}
+			{#each DEMOS.filter((d) => !plugged.length || plugged.includes(d.needs)) as d (d.file)}
 				<li>
 					<b>{d.title}</b> <span>{d.hint}</span>
 					<button type="button" onclick={() => openDemo(d.file, false)}>Open</button>
 					<button type="button" onclick={() => openDemo(d.file, true)}>Open and run</button>
-					{#if d.needs === 'micropolis' && !withCity}<span class="small">(needs Micropolis beside it: <a href="/machine/applications/snap-micropolis/">Snap! and Micropolis</a>)</span>{/if}
+					{#if !plugged.includes(d.needs)}<span class="small">(needs {PLUGINS[d.needs].title} beside it: <a href="/machine/applications/snap-{d.needs}/">Snap! and {PLUGINS[d.needs].title}</a>)</span>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -284,9 +419,9 @@
 	</Outline>
 {/snippet}
 {#snippet snapsNode()}
-	<Outline id="{id}-snaps" icon="📸" move={outline.move} detach title="Snapshots" hint={withCity ? 'Save the Snap! project and the city together, and come back to both' : 'Save the Snap! project in this browser, and come back to it'}>
-		<SnapshotsPanel cartridge="snap" label="Snap!" suggest={withCity ? 'Snap! and Micropolis' : 'Snap!'} entry={withCity ? 'snap-micropolis' : 'snap'} live={snapReady} {take} {put} />
-		<p class="note">{withCity ? 'A snapshot holds the Snap! project, as Snap! saves it, and the city beside it: its file, its screen and its view.' : 'A snapshot holds the Snap! project, as Snap! saves it.'}</p>
+	<Outline id="{id}-snaps" icon="📸" move={outline.move} detach title="Snapshots" hint={machine ? `Save the Snap! project and ${machine.title} together, and come back to both` : 'Save the Snap! project in this browser, and come back to it'}>
+		<SnapshotsPanel cartridge="snap" label="Snap!" suggest={machine ? `Snap! and ${machine.title}` : 'Snap!'} entry={machine ? `snap-${plugged[0]}` : 'snap'} live={snapReady} {take} {put} />
+		<p class="note">{withCity ? 'A snapshot holds the Snap! project, as Snap! saves it, and the city beside it: its file, its screen and its view.' : machine ? `A snapshot holds the Snap! project, as Snap! saves it, and ${machine.title}'s own snapshot beside it.` : 'A snapshot holds the Snap! project, as Snap! saves it.'}</p>
 	</Outline>
 {/snippet}
 {#snippet cloudNode()}
@@ -326,26 +461,27 @@
 
 <p class="by">
 	<a href="https://snap.berkeley.edu/">Snap!</a> by Jens Mönig and Brian Harvey, University of California, Berkeley · <a href="https://github.com/jmoenig/Snap">source</a>, AGPL
-	{#if withCity}· beside SimCity's simulator, <a href={MICROPOLIS_SITE} target="_blank" rel="noopener">Micropolis</a>{/if}
-	{#if snapReady}<span class="ok">· titan:// on{#if cityReady}: try the url block with titan://micropolis/population{/if}</span>{/if}
+	{#if withCity}· beside SimCity's simulator, <a href={MICROPOLIS_SITE} target="_blank" rel="noopener">Micropolis</a>{:else if machine}· beside The Sims' characters in <a href={machine.site} target="_blank" rel="noopener">{machine.title}</a>{/if}
+	{#if snapReady}<span class="ok">· titan:// on{#if cityReady}: try the url block with titan://{plugged[0]}/{/if}</span>{/if}
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
-{#if withCity}
+{#if machine}
 	<div class="views" role="group" aria-label="What takes the width">
 		<button type="button" aria-pressed={wide === 'both'} onclick={() => (wide = 'both')}>Both</button>
 		<button type="button" aria-pressed={wide === 'snap'} onclick={() => (wide = 'snap')}>Snap!</button>
-		<button type="button" aria-pressed={wide === 'city'} onclick={() => (wide = 'city')}>Micropolis</button>
+		<button type="button" aria-pressed={wide === 'city'} onclick={() => (wide = 'city')}>{machine.title}</button>
 	</div>
 {/if}
-<div class={['work', { both: withCity && wide === 'both' }]}>
+<div class={['work', { both: !!machine && wide === 'both', dragging }]} style={machine && wide === 'both' ? `grid-template-columns: minmax(0, ${split}fr) 8px minmax(0, ${1 - split}fr)` : ''}>
 	{#key program}
 		{#if program}
-			<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} srcdoc={program} title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
+			<iframe class:hidden={!!machine && wide === 'city'} bind:this={frame} srcdoc={program} title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
 		{:else}
 			<p class="wait">Loading Snap!…</p>
 		{/if}
 	{/key}
-	{#if withCity}<div class="box" class:hidden={wide === 'snap'} bind:this={box}></div>{/if}
+	{#if machine && wide === 'both'}<div class="split" role="separator" aria-orientation="vertical" aria-label="Drag to share the width between Snap! and {machine.title}" title="Drag to share the width between Snap! and {machine.title}" onpointerdown={dragSplit}></div>{/if}
+	{#if machine}<div class="box" class:hidden={wide === 'snap'} bind:this={box}></div>{/if}
 </div>
 <MachineToolbar {bar} label="Snap!'s toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
@@ -383,9 +519,21 @@
 		height: max(30rem, 80dvh);
 		background: #000;
 	}
-	.work.both {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 4px;
+	.split {
+		cursor: col-resize;
+		background: #556;
+		border-left: 2px solid #889;
+		border-right: 2px solid #334;
+		touch-action: none;
+	}
+	.split:hover,
+	.dragging .split {
+		background: #8ab;
+	}
+	/* While dragging, the frames would take the pointer's moves: they let them through. */
+	.dragging iframe,
+	.dragging .box {
+		pointer-events: none;
 	}
 	iframe,
 	.box {

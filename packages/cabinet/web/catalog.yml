@@ -30,7 +30,7 @@ entries:
   - id: vitamoo
     title: VitaMoo, The Sims' characters dancing
     path: applications/vitamoo
-    description: "The Sims' characters, skeletons and animations, played by VitaMoo in the browser: crowds of up to a thousand dancers in formations whose parameters bounce by themselves as Dave Tristram's Electropaint sliders did, sequences of dances, trails, scramble suits, pie menus on everything, and performances recorded and played back. It is micropolisweb.com/vitamoo/, framed, with its snapshots on this page's shelf; its Screens node puts the stage full screen on another display, in step with this one."
+    description: "The Sims' characters, skeletons and animations, played by VitaMoo in the browser: crowds of up to a thousand dancers in formations whose parameters bounce by themselves as Dave Tristram's Electropaint sliders did, sequences of dances, trails, scramble suits, pie menus on everything, and performances recorded and played back. It is micropolisweb.com/vitamoo/'s own code, mounted in this page, with its snapshots on this page's shelf; its Screens node puts the stage full screen on another display, in step with this one."
     picture: /pictures/shots/vitamoo.jpg
     tags: { by: [don-hopkins, will-wright, dave-tristram], system: browser, year: 2026 }
     runs: { machine: vitamoo }
@@ -50,3 +50,13 @@ entries:
     also: [languages, games]
     tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], system: browser, year: 2026 }
     runs: { machine: snap, with: [micropolis] }
+    guide: packages/cabinet/guides/snap-micropolis.md
+  - id: snap-vitamoo
+    title: Snap!, by Jens Mönig and Brian Harvey, with VitaMoo
+    path: applications/snap-vitamoo
+    description: "Snap! beside VitaMoo's dancing Sims, in one page. A Snap! script calls the formations, the crowd and the dances by broadcasting VitaMoo's commands, hears every command the show carries out, and reads the show from variables and from titan://vitamoo/."
+    picture: /pictures/shots/vitamoo.jpg
+    also: [languages]
+    tags: { by: [jens-moenig, brian-harvey, don-hopkins, will-wright, dave-tristram], system: browser, year: 2026 }
+    runs: { machine: snap, with: [vitamoo] }
+    guide: packages/cabinet/guides/snap-vitamoo.md

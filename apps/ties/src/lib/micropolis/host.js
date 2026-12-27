@@ -39,6 +39,9 @@ export async function mountMicropolis(box) {
 export function portCall(port) {
 	return async (method, ...args) => {
 		if (method === 'dispatch') return port.commands.dispatch(String(args[0]), { source: 'panel', .../** @type {object} */ (args[1] ?? {}) });
+		// Every command, as JSON can carry it: id, label, group, description and its arguments.
+		if (method === 'commandList')
+			return port.commands.list().map((/** @type {any} */ c) => ({ id: c.id, label: c.label, group: c.group, description: c.description, args: c.args }));
 		if (typeof port[method] !== 'function') throw new Error(`no such call: ${method}`);
 		return port[method](...args);
 	};
@@ -49,6 +52,7 @@ const CTY_BYTES = 27120;
 
 export const ROUTES = [
 	'Micropolis, on this page (titan://micropolis/N/... for the Nth of several, from 0):',
+	'  GET  /commands      every command, as JSON: id, label, group, description, arguments',
 	'  GET  /ticks         the simulator clock',
 	'  GET  /stats         the city now, as JSON: name, date, funds, population, score, tax',
 	'  GET  /population, /funds, /score, /year, /month, /name, /tax   each one alone, as text',
@@ -88,6 +92,7 @@ export function serveMicropolis(call) {
 			}
 			if (req.method !== 'GET') return reply(405, 'GET, or POST to /command/ID\n');
 			if (path === '/') return reply(200, ROUTES);
+			if (path === '/commands') return reply(200, JSON.stringify(await call('commandList')), 'application/json');
 			if (path === '/ticks') return reply(200, `${await call('ticks')}\n`);
 			if (path === '/stats') return reply(200, JSON.stringify(await call('stats')), 'application/json');
 			const name = path.slice(1);
