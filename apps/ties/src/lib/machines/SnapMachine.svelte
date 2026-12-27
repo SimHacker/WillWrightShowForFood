@@ -148,26 +148,24 @@
 	let trouble = $state('');
 	/** Snap! beside the city, or one of them the whole width. @type {'both' | 'snap' | 'city'} */
 	let wide = $state('both');
-	/** How Snap! reaches its cloud: not at all, directly, or through the bridge (SnapCloud.svelte). @type {'off' | 'direct' | 'bridge'} */
-	let cloud = $state('off');
+	/** Who is signed in to hyperties.org, and so to its Snap! Cloud (SnapCloud.svelte): their name, or ''. */
+	let cloud = $state('');
 	/**
 	 * Snap!'s page, given to its frame as the frame's own document (srcdoc), with a base so its
 	 * files are found under /snap/. A frame loaded by URL would be a separate agent to this page,
 	 * which machine pages isolate (the server's Document-Isolation-Policy), and the page could not
-	 * reach into it; a srcdoc frame is this page's own, as Sketchpad's is. Through the bridge, its
-	 * cloud setting (snap-cloud-domain, read by its cloud.js) points at the bridge. Its page
+	 * reach into it; a srcdoc frame is this page's own, as Sketchpad's is. Its cloud setting
+	 * (snap-cloud-domain, read by its cloud.js) points at hyperties.org's own Snap! Cloud. Its page
 	 * registers a service worker (sw.js) to work offline; here that is left out, so nothing caches
 	 * an old Snap! over /snap/ after an update.
 	 */
 	let program = $state('');
-	/** Counts reloads asked for (a saved Snap! Cloud login), so the frame's document changes and Snap! starts again. */
-	let reloads = $state(0);
 	$effect(() => {
-		const again = reloads;
-		const head = cloud === 'bridge' ? `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${location.origin}/api/snapcloud">` : '<head><base href="/snap/">';
+		// Snap!'s cloud is hyperties.org's own (lib/server/snapcloud.js), on this site.
+		const head = `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${location.origin}/api/snapcloud">`;
 		fetch('/snap/snap.html')
 			.then((r) => r.text())
-			.then((t) => (program = t.replace('<head>', head).replace("navigator.serviceWorker.register('sw.js');", '/* no service worker in the Machine Room */') + (again ? `<!-- reload ${again} -->` : '')))
+			.then((t) => (program = t.replace('<head>', head).replace("navigator.serviceWorker.register('sw.js');", '/* no service worker in the Machine Room */')))
 			.catch((e) => (trouble = `Snap! did not load: ${e.message}`));
 	});
 
@@ -292,8 +290,8 @@
 	</Outline>
 {/snippet}
 {#snippet cloudNode()}
-	<Outline id="{id}-cloud" move={outline.move} title="Your Snap! Cloud projects" hint="Log in to the Snap! Cloud from here: what it takes, and your choice" summary={cloud === 'direct' ? 'direct' : cloud === 'bridge' ? 'through hyperties.org' : 'off'}>
-		<SnapCloud bind:mode={cloud} onlogin={() => reloads++} />
+	<Outline id="{id}-cloud" move={outline.move} title="Your Snap! Cloud projects" hint="Snap!'s cloud here is hyperties.org's own: sign in to save your projects" summary={cloud ? `signed in as ${cloud}` : 'not signed in'}>
+		<SnapCloud bind:who={cloud} />
 	</Outline>
 {/snippet}
 {#snippet machinesNode()}

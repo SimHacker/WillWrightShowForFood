@@ -46,10 +46,11 @@ export async function openInvite(token) {
 export async function acceptInvite(token, { username, displayName, password }) {
 	const sql = getDb();
 	return sql.begin(async (tx) => {
-		const rows = await tx`SELECT id, roles FROM invites WHERE token_hash = ${hash(token)} AND used_at IS NULL AND expires_at > now() LIMIT 1 FOR UPDATE`;
+		const rows = await tx`SELECT id, roles, email FROM invites WHERE token_hash = ${hash(token)} AND used_at IS NULL AND expires_at > now() LIMIT 1 FOR UPDATE`;
 		const invite = rows[0];
 		if (!invite) return null;
-		const id = await createUser({ username, displayName, password, roles: invite.roles }, tx);
+		const taken = await tx`SELECT 1 FROM users WHERE lower(email) = lower(${invite.email}) LIMIT 1`;
+		const id = await createUser({ username, displayName, password, roles: invite.roles, email: taken.length ? null : invite.email }, tx);
 		await tx`UPDATE invites SET used_at = now(), used_by = ${id} WHERE id = ${invite.id}`;
 		return id;
 	});

@@ -124,6 +124,8 @@ services:
       PORT: 3000
       HOST: 0.0.0.0
       HYPERTIES_CACHE_DIR: /data/hyperties/cache
+      # Snap! projects saved to the site's Snap! Cloud carry their costumes and sounds: up to 50 MB.
+      BODY_SIZE_LIMIT: "52428800"
     volumes:
       - ${DATA_ROOT:-/data}/hyperties/cache:/data/hyperties/cache
     depends_on:

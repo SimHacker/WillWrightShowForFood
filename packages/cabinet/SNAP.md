@@ -96,13 +96,24 @@ The plug-ins are a table in `SnapMachine.svelte` (`PLUGINS`); Micropolis is the 
 lists one Snap!, the one with Micropolis (Don, 27 December 2026), so there is one place to go; its
 Both, Snap! and Micropolis buttons show Snap! alone too. The base stays at its address, unlisted.
 
-**The Snap! Cloud** (27 December 2026). snap.berkeley.edu sends no CORS headers for hyperties.org,
-so Snap! here can't reach it directly. The bridge (`apps/ties/src/lib/server/snapcloud.js`)
-carries the cloud's API, and its `init` works, but the cloud refuses every login that doesn't come
-from its own site: "Please use the Snap! site, not scripts." Saved accounts (`users.metadata.snap`)
-and Snap!'s own login through the bridge both get that answer. The bridge stays for when the cloud
-accepts hyperties.org; making requests look as if they came from snap.berkeley.edu would get
-around it, and isn't done, since that refusal is the cloud's choice.
+**The Snap! Cloud** (27 December 2026). Snap! here saves to hyperties.org's own Snap! Cloud,
+not Berkeley's: snap.berkeley.edu accepts logins only from its own site. The cloud is the API
+Snap!'s editor calls (`cloud.js`), answered from the site's Postgres
+([`apps/ties/src/lib/server/snapcloud.js`](../../apps/ties/src/lib/server/snapcloud.js)), with
+answers that follow Berkeley's server, [snapCloud](https://github.com/snap-cloud/snapCloud), field
+for field. Snap!'s `snap-cloud-domain` setting points it at `/api/snapcloud`, on the same site, so
+the site's session is its login.
+
+- **Accounts are the site's.** Snap!'s user is a hyperties.org user, its name, email and date in
+  the `users` table; what only Snap! needs is in `users.metadata.snap`: `loginHash`, a bcrypt of
+  the SHA-512 of the password, which is what Snap!'s login dialog sends, kept whenever the site
+  sees the password. Signed in to the site, Snap! is signed in; logging out of Snap! signs out.
+- **Projects** are the `snap_projects` table, with snapCloud's columns (`projectname`, `notes`,
+  `ispublic`, `ispublished`, `created`, `lastupdated`, `lastshared`, `firstpublished`, `xml`,
+  `media`, `thumbnail`, `remixed_from`, and `deleted`, which keeps a deleted project as snapCloud
+  does): save, open, list, share, publish, rename, delete, and others' shared and published ones.
+- **Not here**: sign-up (accounts come by invitation), password resets and changes (the Account
+  page), collections, flags and followers. Those answer that they aren't on this cloud.
 
 ### Projects as cartridges
 

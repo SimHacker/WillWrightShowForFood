@@ -1,6 +1,6 @@
 <script>
-	// Your account: your display name, your password, and the accounts you have saved for other
-	// services, each under its own key of your metadata (users.metadata), starting with Snap!.
+	// Your account: your display name, your password, and what you keep on the site, such as your
+	// Snap! projects.
 	import { onMount } from 'svelte';
 	import '$lib/account/account.css';
 	import { send, session } from '$lib/account/session.js';
@@ -10,15 +10,20 @@
 	let displayName = $state('');
 	let current = $state('');
 	let fresh = $state('');
-	let snapName = $state('');
-	let snapPassword = $state('');
-	let said = $state({ name: '', password: '', snap: '' });
+	let said = $state({ name: '', password: '' });
+	let snapProjects = $state([]);
+	let snapCount = $state(null);
 
 	onMount(async () => {
 		const s = await session();
 		user = s.user;
 		displayName = user?.displayName ?? '';
 		loaded = true;
+		if (user) {
+			const [ok, b] = await send('GET', '/api/snapcloud/api/v1/projects');
+			snapProjects = ok ? (b.projects ?? []) : [];
+			snapCount = snapProjects.length;
+		}
 	});
 	async function saveName(e) {
 		e.preventDefault();
@@ -31,18 +36,6 @@
 		const [ok, b] = await send('PATCH', '/api/account', { password: fresh, currentPassword: current });
 		current = fresh = '';
 		said.password = ok ? 'Your password is changed. Your other sessions are signed out.' : b.message;
-	}
-	async function saveSnap(e) {
-		e.preventDefault();
-		const [ok, b] = await send('PUT', '/api/account/snapcloud', { username: snapName, password: snapPassword });
-		snapPassword = '';
-		if (ok) user.snap = b.username;
-		said.snap = ok ? `Saved: Snap! pages here can log in as ${b.username}.` : b.message;
-	}
-	async function forgetSnap() {
-		const [ok, b] = await send('DELETE', '/api/account/snapcloud');
-		if (ok) user.snap = null;
-		said.snap = ok ? 'Removed.' : b.message;
 	}
 	async function signOut() {
 		await send('POST', '/api/auth/logout');
@@ -77,17 +70,15 @@
 			{#if said.password}<p class="said">{said.password}</p>{/if}
 		</form>
 
-		<h2>Snap! Cloud</h2>
-		<p class="note">
-			A Snap! account saved here lets the Snap! page log in to the Snap! Cloud with one button, through hyperties.org's Snap! Cloud bridge, until the cloud accepts this site
-			directly. The password is kept as you type it, on hyperties.org's server, to log in with.
+		<h2>Snap! projects</h2>
+		<p>
+			Projects you save from Snap! here are kept on hyperties.org's own Snap! Cloud, with this account: {snapCount === null ? '…' : snapCount === 0 ? 'none yet' : `${snapCount} of them`}.
+			Snap!'s own login dialog takes this account's name and password.
 		</p>
-		{#if user.snap}<p>Saved: <b>{user.snap}</b> <button type="button" onclick={forgetSnap}>Remove</button></p>{/if}
-		<form onsubmit={saveSnap}>
-			<label>Snap! user name <input bind:value={snapName} autocomplete="off" required /></label>
-			<label>Snap! password <input type="password" bind:value={snapPassword} autocomplete="off" required /></label>
-			<button type="submit">{user.snap ? 'Replace it' : 'Save it'}</button>
-			{#if said.snap}<p class="said">{said.snap}</p>{/if}
-		</form>
+		{#if snapProjects.length}
+			<ul>
+				{#each snapProjects as p (p.id)}<li>{p.projectname}{p.ispublished ? ' (published)' : p.ispublic ? ' (shared)' : ''}</li>{/each}
+			</ul>
+		{/if}
 	{/if}
 </main>

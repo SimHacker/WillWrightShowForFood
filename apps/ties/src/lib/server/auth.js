@@ -18,7 +18,7 @@ export async function verifyLogin(username, password) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT id, username, display_name, roles, password_hash
+		SELECT id, username, display_name, roles, password_hash, metadata
 		FROM users
 		WHERE username = ${username.trim().toLowerCase()}
 		LIMIT 1
@@ -28,6 +28,8 @@ export async function verifyLogin(username, password) {
 	if (!row || !(await bcrypt.compare(password, row.password_hash))) {
 		return null;
 	}
+	// Snap!'s login dialog sends the SHA-512 of the password: keep a bcrypt of that, the first time.
+	if (!row.metadata?.snap?.loginHash) await setSnapLoginHash(row.id, password).catch(() => {});
 
 	return {
 		id: row.id,
@@ -146,19 +148,45 @@ export const validPassword = (p) => typeof p === 'string' && p.length >= 8 && p.
 export async function listUsers() {
 	const sql = getDb();
 	if (!sql) return [];
-	const rows = await sql`SELECT id, username, display_name, roles, created_at, metadata FROM users ORDER BY username`;
-	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, roles: r.roles ?? [], createdAt: r.created_at, snap: r.metadata?.snap?.username ?? null }));
+	const rows = await sql`
+		SELECT u.id, u.username, u.display_name, u.roles, u.email, u.created_at,
+		       (SELECT count(*) FROM snap_projects p WHERE p.user_id = u.id AND p.deleted IS NULL)::int AS snap_projects
+		FROM users u ORDER BY u.username`;
+	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, roles: r.roles ?? [], email: r.email, createdAt: r.created_at, snapProjects: r.snap_projects }));
 }
 
 /** Makes an account; `tx`, inside a transaction (an invite being used). */
-export async function createUser({ username, displayName, password, roles = [] }, tx = null) {
+export async function createUser({ username, displayName, password, roles = [], email = null }, tx = null) {
 	const sql = tx ?? getDb();
 	const hash = await hashPassword(password);
+	const metadata = { snap: { loginHash: await snapHash(password) } };
 	const rows = await sql`
-		INSERT INTO users (username, display_name, password_hash, roles)
-		VALUES (${username}, ${displayName}, ${hash}, ${roles})
+		INSERT INTO users (username, display_name, password_hash, roles, email, metadata)
+		VALUES (${username}, ${displayName}, ${hash}, ${roles}, ${email}, ${sql.json(metadata)})
 		RETURNING id`;
 	return rows[0].id;
+}
+
+/** The SHA-512 Snap!'s client sends for a password, as lower-case hex. */
+export const snapSha512 = (password) => createHash('sha512').update(password).digest('hex');
+/** What is kept to check a Snap! login: a bcrypt of that SHA-512. */
+const snapHash = (password) => bcrypt.hash(snapSha512(password), BCRYPT_ROUNDS);
+
+/** Keeps the Snap! login hash for a password just checked or set (users.metadata.snap.loginHash). */
+export async function setSnapLoginHash(id, password) {
+	const sql = getDb();
+	await sql`UPDATE users SET metadata = jsonb_set(jsonb_set(metadata, '{snap}', COALESCE(metadata -> 'snap', '{}'::jsonb), true), '{snap,loginHash}', ${sql.json(await snapHash(password))}, true) WHERE id = ${id}`;
+}
+
+/** A Snap! login: the user, if `sha512` is the SHA-512 of their password. */
+export async function verifySnapLogin(username, sha512) {
+	const sql = getDb();
+	if (!sql || typeof sha512 !== 'string' || !/^[0-9a-f]{128}$/i.test(sha512)) return null;
+	const rows = await sql`SELECT id, username, display_name, roles, metadata FROM users WHERE username = ${String(username).trim().toLowerCase()} LIMIT 1`;
+	const row = rows[0];
+	const kept = row?.metadata?.snap?.loginHash;
+	if (!row || !kept || !(await bcrypt.compare(sha512.toLowerCase(), kept))) return null;
+	return { id: row.id, username: row.username, displayName: row.display_name, roles: row.roles ?? [] };
 }
 
 /** Changes a user's display name, roles or password; each only when given. `keepToken`: the session making the change, which a new password leaves signed in. */
@@ -168,6 +196,7 @@ export async function updateUser(id, { displayName, roles, password }, keepToken
 	if (roles !== undefined) await sql`UPDATE users SET roles = ${roles} WHERE id = ${id}`;
 	if (password !== undefined) {
 		await sql`UPDATE users SET password_hash = ${await hashPassword(password)} WHERE id = ${id}`;
+		await setSnapLoginHash(id, password);
 		// A new password ends that user's other sessions.
 		const keep = keepToken ? hashToken(keepToken) : '';
 		await sql`DELETE FROM sessions WHERE user_id = ${id} AND token_hash <> ${keep}`;

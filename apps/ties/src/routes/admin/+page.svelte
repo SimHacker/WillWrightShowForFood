@@ -93,16 +93,17 @@
 	{:else}
 		{#if said}<p class="said">{said}</p>{/if}
 		<table>
-			<thead><tr><th>User</th><th>Display name</th><th>Roles</th><th>Saved</th><th></th></tr></thead>
+			<thead><tr><th>User</th><th>Email</th><th>Display name</th><th>Roles</th><th>Snap!</th><th></th></tr></thead>
 			<tbody>
 				{#each users as u (u.id)}
 					<tr>
 						<td>{u.username}</td>
+						<td>{u.email ?? ''}</td>
 						<td><input value={u.displayName} onchange={(e) => change(u, { displayName: e.currentTarget.value })} /></td>
 						<td>
 							<input value={u.roles.join(', ')} title="Role names, separated by commas" onchange={(e) => change(u, { roles: parse(e.currentTarget.value) })} />
 						</td>
-						<td>{u.snap ? `Snap!: ${u.snap}` : ''}</td>
+						<td>{u.snapProjects ? `${u.snapProjects} project${u.snapProjects === 1 ? '' : 's'}` : ''}</td>
 						<td>
 							<button type="button" onclick={() => newPassword(u)}>New password</button>
 							<button type="button" disabled={u.id === me.id} onclick={() => remove(u)}>Delete</button>
