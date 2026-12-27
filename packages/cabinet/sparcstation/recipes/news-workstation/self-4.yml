@@ -29,7 +29,11 @@ steps:
   - type: "'/usr/local/self-4.0/room.self' _RunScript\r"
   - wait: 15
   - event: [titan, rsh, "mkdir -p /tmp/self-room; chmod 777 /tmp/self-room; echo \"'mail works' printLine\" > /tmp/self-room/new; mv /tmp/self-room/new /tmp/self-room/in; while test -f /tmp/self-room/in; do sleep 1; done; echo HEARD | tr A-Z a-z"]
-  - wait: { console: "heard\nrsh status 0", port: titan, within: 120 }
+  - wait: { console: "heard\nrsh status 0", port: titan, within: 600 }
+    note: >-
+      usually seconds; but Self opening its world on the second screen can leave the 64 MB machine
+      paging hard for minutes before room.self reads its mailbox, depending on when the network's
+      events land (27 December 2026: three runs in a row past 120 s, then three in a few seconds)
   - type: "{Open}"
     note: L7, Open; the cmdtool has the keyboard, and closes to its icon
   - wait: 10
