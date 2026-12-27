@@ -96,6 +96,14 @@ The plug-ins are a table in `SnapMachine.svelte` (`PLUGINS`); Micropolis is the 
 lists one Snap!, the one with Micropolis (Don, 27 December 2026), so there is one place to go; its
 Both, Snap! and Micropolis buttons show Snap! alone too. The base stays at its address, unlisted.
 
+**The Snap! Cloud** (27 December 2026). snap.berkeley.edu sends no CORS headers for hyperties.org,
+so Snap! here can't reach it directly. The bridge (`apps/ties/src/lib/server/snapcloud.js`)
+carries the cloud's API, and its `init` works, but the cloud refuses every login that doesn't come
+from its own site: "Please use the Snap! site, not scripts." Saved accounts (`users.metadata.snap`)
+and Snap!'s own login through the bridge both get that answer. The bridge stays for when the cloud
+accepts hyperties.org; making requests look as if they came from snap.berkeley.edu would get
+around it, and isn't done, since that refusal is the cloud's choice.
+
 ### Projects as cartridges
 
 A Snap! project is saved in the Machine Room's snapshots like any machine's state

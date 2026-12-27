@@ -87,6 +87,9 @@
 		<p class="small">This bridge is hyperties.org's, not Berkeley's, and the Snap! team has not endorsed it. When the cloud allows hyperties.org, this page goes to it directly and stops using the
 			bridge; it checks on every visit. If you have used the bridge and want to be safe, change your Snap! password at snap.berkeley.edu.</p>
 
+		<p class="state">For now logging in this way doesn't work: the Snap! Cloud refuses logins that come through another site's server ("Please use the Snap! site, not scripts"). It will
+			work once Berkeley lets hyperties.org reach the cloud directly, and this page then goes there by itself. Until then, keep your projects at
+			<a href="https://snap.berkeley.edu/" target="_blank" rel="noopener">snap.berkeley.edu</a> and export them to open here.</p>
 		{#if consented}
 			<p class="state ok">The bridge is on: log in from Snap!'s cloud menu (the cloud button) with your Snap! account. <button type="button" onclick={turnOff}>Turn it off</button></p>
 			{#if user?.snap}
