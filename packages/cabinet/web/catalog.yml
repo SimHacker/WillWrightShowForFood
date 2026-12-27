@@ -13,9 +13,9 @@ entries:
   - id: micropolis
     title: Micropolis, Don Hopkins' Web Edition, iframe
     path: applications/micropolis
-    enabled: false
     description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com, framed here, so its snapshots go on this page's shelf beside the other machines'."
     picture: /pictures/shots/micropolis.jpg
+    also: [games]
     tags: { by: [will-wright, don-hopkins], year: 2026 }
     runs: { machine: micropolis }
   - id: micropolis-mounted
@@ -38,6 +38,7 @@ entries:
     path: applications/snap
     description: "Berkeley's block programming language, as it is released, with one addition: its web blocks reach the Machine Room's machines by titan:// URLs. The base cartridge: other things plug into it (runs.with), each on titan:// under its own name."
     picture: /pictures/shots/snap.png
+    also: [languages]
     tags: { by: [jens-moenig, brian-harvey], year: 2026 }
     runs: { machine: snap }
   - id: snap-micropolis
@@ -45,5 +46,6 @@ entries:
     path: applications/snap-micropolis
     description: "Snap! beside SimCity's simulator, in one page. A Snap! script reads the city (titan://micropolis/population) and runs its commands, and the room's other machines open from here."
     picture: /pictures/shots/snap-micropolis.jpg
+    also: [languages, games]
     tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], year: 2026 }
     runs: { machine: snap, with: [micropolis] }

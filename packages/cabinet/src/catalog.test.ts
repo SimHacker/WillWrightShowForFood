@@ -64,7 +64,7 @@ test("the tree and the URLs work on the real catalog", () => {
 	const sparc = catalog.tree("machines/sparcstation")!.children;
 	assert.deepEqual(
 		sparc.filter((n) => !n.entry).map((n) => n.title),
-		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot"],
+		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot", "SunOS 4.1.3"],
 		"a machine's folder holds its systems, those with something listed"
 	);
 	for (const machine of ["machines/sparcstation", "machines/pdp-10", "machines/pdp-7", "machines/apple-ii"])

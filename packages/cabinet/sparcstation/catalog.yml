@@ -25,8 +25,8 @@
 #   the workstation; `also` lists it in its category, and `was` keeps its old paths working.
 # - The description says what it is, then "On the NeWS workstation, resumed with ..." and what
 #   is running where.
-# The SunOS 4.1.3 entries are kept, not listed (`enabled: false`): every program on that disk is
-# on the workstation, and their published snapshots are left as they are.
+# The SunOS 4.1.3 entries: the first disk, with SimCity's HyperLook Edition; every program on it
+# is on the workstation too.
 defaults:
   picture: /pictures/sparcstation-logo.png # the logo OpenBoot draws, for entries that boot; a snapshot's picture is its main screen
   tags: { machine: sparc }
@@ -287,11 +287,11 @@ entries:
     title: SPARCstation OpenBoot
     path: systems/news-workstation/openboot
     name: "OpenBoot"
-    also: [diagnostics]
+    also: [diagnostics, languages]
     was: [diagnostics/openboot]
     description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
     guide: packages/cabinet/guides/sparc-openboot.md
-    tags: { language: forth, by: [sun, mitch-bradley], system: openboot }
+    tags: { year: "1990", language: forth, by: [sun, mitch-bradley], system: openboot }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
     picture: /packs/sparc/snaps/news-workstation/openboot.png?82412484
   # The workstation's applications, each to be a snapshot of it running, made with the next
@@ -303,7 +303,6 @@ entries:
     name: "FrameMaker 2.1.1"
     also: [applications]
     was: [applications/framemaker]
-    enabled: false
     description: "FrameMaker 2.1.1 for OPEN LOOK (Frame Technology), the NeWS version of the document processor, with a document open. On the NeWS workstation, resumed with FrameMaker running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: frame-technology, system: sunos-4-1-4, window-system: news }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/framemaker.zip, input: [framemaker] }
@@ -314,7 +313,6 @@ entries:
     name: "Virtuoso 1.0"
     also: [applications]
     was: [applications/virtuoso]
-    enabled: false
     description: "Altsys Virtuoso 1.0, a PostScript drawing program for NeWS. On the NeWS workstation, resumed with Virtuoso running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: altsys, system: sunos-4-1-4, window-system: news }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/virtuoso.zip, input: [openwindows, tnt] }
@@ -323,7 +321,7 @@ entries:
     title: SPARCstation Brad Myers' Garnet
     path: systems/news-workstation/garnet
     name: "Brad Myers' Garnet 3.0"
-    also: [applications]
+    also: [applications, languages]
     description: "Garnet 3.0, Brad Myers's user interface toolkit from Carnegie Mellon (1987-1994), on CMU Common Lisp 18a under OpenWindows 3: constraints as formulas, interactors, gadgets, and the demos controller open with a button for each demo. Gilt, Lapidary and C32 are loaded too: type (gilt:do-go), (lapidary:do-go) or (c32:do-go) at the Lisp prompt."
     tags: { by: [brad-myers], system: sunos-4-1-4, window-system: x11, language: lisp, year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/garnet.zip, input: [openwindows, tnt] }
@@ -334,7 +332,6 @@ entries:
     name: "Netscape 1.0"
     also: [applications]
     was: [applications/netscape-1]
-    enabled: false
     description: "Netscape Navigator 1.0 (Netscape Communications, December 1994), the first Netscape, a Motif program for X11. On the NeWS workstation, resumed with Netscape running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-1.zip, input: [openwindows] }
@@ -345,7 +342,6 @@ entries:
     name: "Netscape Navigator 4.61"
     also: [applications]
     was: [applications/netscape-4-61]
-    enabled: false
     description: "Netscape Navigator 4.61 (Netscape Communications, 1999), the last Navigator for SunOS 4. On the NeWS workstation, resumed with Navigator running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1999 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-4-61.zip, input: [openwindows] }
@@ -356,7 +352,6 @@ entries:
     name: "NCSA Mosaic 2.7b4"
     also: [applications]
     was: [applications/mosaic]
-    enabled: false
     description: "NCSA Mosaic 2.7b4, the web browser from the National Center for Supercomputing Applications, for X11 and Motif. On the NeWS workstation, resumed with Mosaic running under OpenWindows 3 on its color screen."
     tags: { by: ncsa, system: sunos-4-1-4, window-system: x11 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/mosaic.zip, input: [openwindows] }
@@ -367,7 +362,6 @@ entries:
     name: "HyperLook 1.5"
     also: [applications]
     was: [applications/hyperlook]
-    enabled: false
     description: "HyperLook 1.5 (The Turing Institute, July 1992), Arthur van Hoff's HyperCard for NeWS: stacks of PostScript, at its own window (Tools, Draw, Open, Exit) and its status window. On the NeWS workstation, resumed with HyperLook running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: [arthur-van-hoff, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook.zip, input: [hyperlook] }
@@ -378,7 +372,6 @@ entries:
     name: "Cellular Automata Machine"
     also: [applications]
     was: [applications/cam]
-    enabled: false
     description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp. On the NeWS workstation, resumed with it running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/cam.zip, input: [hyperlook] }
@@ -407,7 +400,6 @@ entries:
     name: "Booted from power on"
     order: 1
     was: [systems/sunos-4-1-3-booted]
-    enabled: false
     description: "Sun's SunOS 4.1.3 (Solaris 1.1) from power on, on a SPARCstation 1 with a cgthree: boot from the disk, log in as root, and start OpenWindows 3."
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: sun, system: sunos-4-1-3, window-system: [news, x11], year: 1993 }
@@ -418,7 +410,6 @@ entries:
     name: "Desktop"
     order: 2
     was: [systems/sunos-4-1-3-desktop, systems/sunos-4-1-3-snapshotted]
-    enabled: false
     description: "SunOS 4.1.3 on a SPARCstation 1, resumed with OpenWindows 3 on its cgthree and the mouse set to move the cursor a pixel for a pixel (xset m 1 1)."
     guide: packages/cabinet/guides/sparc-openwindows.md
     tags: { by: sun, system: sunos-4-1-3, window-system: [news, x11], year: 1993 }
@@ -429,7 +420,6 @@ entries:
     name: "Monochrome, booted from power on"
     order: 3
     was: [systems/sunos-4-1-3-bwtwo, systems/sunos-4-1-3-monochrome-booted]
-    enabled: false
     description: "SunOS 4.1.3 from power on, on a SPARCstation 1 with a bwtwo, Sun's monochrome frame buffer: OpenWindows 3 in black and white."
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: sun, system: sunos-4-1-3, window-system: [news, x11], year: 1993 }
@@ -438,11 +428,10 @@ entries:
     title: SPARCstation SunOS 4.1.3 OpenBoot
     path: systems/sunos-4-1-3/openboot
     name: "OpenBoot"
-    also: [diagnostics]
+    also: [diagnostics, languages]
     was: [diagnostics/sunos-4-1-3-openboot]
-    enabled: false
     description: "The SPARCstation 1 boot PROM, ROM Rev. 2.9, stopped at the OpenBoot Forth prompt with the SunOS 4.1.3 disk attached."
-    tags: { language: forth, by: [sun, mitch-bradley], system: sunos-4-1-3 }
+    tags: { year: "1989", language: forth, by: [sun, mitch-bradley], system: sunos-4-1-3 }
     runs: { system: sunos413, snapshot: snaps/openboot.zip }
   - id: sunos-4-1-3-simcity-hyperlook
     title: SPARCstation SunOS 4.1.3 SimCity, HyperLook Edition
@@ -450,7 +439,6 @@ entries:
     name: "SimCity, HyperLook Edition"
     also: [games]
     was: [games/sunos-4-1-3-simcity-hyperlook]
-    enabled: false
     description: "Unix SimCity, HyperLook Edition, on the SunOS 4.1.3 desktop. Demo mode, five minutes, the Welcome window already up."
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-3, window-system: news, year: 1992 }
     runs: { system: sunos413, snapshot: snaps/simcity-hyperlook.zip, input: [simcity-hyperlook] }
