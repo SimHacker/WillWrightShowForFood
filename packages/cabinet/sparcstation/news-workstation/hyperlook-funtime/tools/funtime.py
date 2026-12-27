@@ -234,11 +234,14 @@ def code_spans(src, comments=False):
 
 
 GREF = re.compile(rb"(?<![\w.#/])(\d+)(\s+#g)\b")
-SLOT = re.compile(rb"(?<![\w./])(BO|Bd)(?![\w.])")
+# Every word that takes the next load slot: objects (BO, Bd), rasters (RC), and the drawing
+# elements, which loaddraw.ps numbers in the stack's own order through LoadObject (DR, LI, AR, PO,
+# SP, RE, RR, OV, PI, TE, IM, EPSS, EPS). A drawing can name an element loaded earlier by number.
+SLOT = re.compile(rb"(?<![\w./#])(BO|Bd|RC|DR|LI|AR|PO|SP|RE|RR|OV|PI|TE|IM|EPSS|EPS)(?![\w.])")
 
 
 def count_slots(src):
-    """How many load slots (BO and Bd) the code in src takes."""
+    """How many load slots the code in src takes."""
     return sum(len(SLOT.findall(src[a:b])) for a, b in code_spans(src))
 
 

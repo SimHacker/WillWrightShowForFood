@@ -23,6 +23,21 @@ DELIBERATE = {
     "loaddraw.ps": {"LoadObject", "DR", "LI", "AR", "PO", "SP", "RE", "RR", "OV", "PI", "TE", "IM", "EPS", "EPS2", "BeginDraw", "EndDraw"},
     "lib.ps": {"DR", "LI", "AR", "PO", "SP", "RE", "RR", "OV", "PI", "TE", "IM", "EPS", "EPS2", "BeginDraw", "EndDraw", "LoadObject", "ME"},
     "load15.ps": {"BO", "DO"},
+    # Reviewed (27 December 2026), each by design:
+    # pie.ps: a pie saves the graphics state when it opens (PieGSave, ThrowPie) and restores it
+    # in the procedures that track and close it; ThrowPie's begin is ended when the pie closes.
+    "pie.ps": {"Layout", "PieGSave", "PaintSlice", "ThrowPie", "PieMotion", "DownTransition", "UpTransition", "MouseDragged", "PieMenuReveal"},
+    # drawlib.ps: BEPS and EEPS begin and end an EPS figure between them; EO closes what BO opens.
+    "drawlib.ps": {"EO", "BEPS", "EEPS"},
+    # DrawTool.class AddFreeForm, eps.ps EPSReadFile, hscroll.ps and vscroll.ps: the closing
+    # end or grestore is in each arm of an ifelse, so one runs and lint counts two.
+    "DrawTool.class": {"AddFreeForm"},
+    "hscroll.ps": {"HScrollOnMouse"},
+    "vscroll.ps": {"VScrollOnMouse"},
+    # capture.ps Capture and eps.ps EPSDrawCode: their begins run in a forked process, whose
+    # dictionary stack goes when it ends.
+    "capture.ps": {"Capture"},
+    "eps.ps": {"EPSReadFile", "EPSDrawCode"},
 }
 NAME = re.compile(rb"[^\s()<>\[\]{}/%]+")
 

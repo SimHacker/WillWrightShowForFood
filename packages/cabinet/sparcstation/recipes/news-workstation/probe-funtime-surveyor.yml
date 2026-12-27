@@ -1,0 +1,43 @@
+recipe: probe-funtime-surveyor
+about: >
+  SimCity's surveyor on HyperLook Funtime, on the work disks (build.sh funtime): starts Funtime's
+  HyperLook and SimCity as probe-funtime does, shows the surveyor stack, and pictures its one-view
+  card and its three-view card, which has its window's left edge again (FIXES-AND-PLANS.md).
+  Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: /home/SimCity-Funtime/SimCity &
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [700, 40]
+    note: the top jet term, where SimCity's Welcome window doesn't cover it
+  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack /home/SimCity-Funtime/Stacks/SimCitySurveyor.stack
+  - wait: 20
+  - wait: { stable: 3, screen: 2 }
+  - shot: surveyor-full
+  - shell: "echo '[/ThirdCard] /GotoCard (SimCitySurveyor) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 10
+  - wait: { stable: 3, screen: 2 }
+  - shot: surveyor-third

@@ -54,17 +54,21 @@ are yet to be tried one by one.
 - **The Lava Lamp** bubbles: one `OnOpen`, a speed of 1, and no beep.
 - **SimCity's marble** is gone: it was a personal hack, never drawn in 1.5, and its script and
   the eight includes of it are removed (`changes/REMOVED.json`).
+- **SimCity's surveyor** has its window's left edge on the three-view card too: FullCard's edge
+  again, in a `%%funtime` block, sharing its drawing by number (`probe-funtime-surveyor.yml`
+  pictures both cards). `funtime.py` now counts every word that takes a load slot, the drawing
+  elements among them, so a block's numbers move by what it really takes.
 - **Both property sheets**, the clock editor and the pie menu's: Reset uses `/Properties`.
 
 ## Still open
 
-- `SimCity/Stacks/SimCitySurveyor.stack`: ThirdCard has no left edge. A copy of the edge in a
-  `%%funtime` block in ThirdCard's Objects, with the load numbers after it renumbered as
-  paste-editor does.
 - `HyperLook/stacks/system/SystemProps.stack`: a second editor object, left on purpose (removing
   it would renumber the stack).
-- `tools/funtime.py lint` lists 21 procedures to look at; most are gsave and grestore split
-  across procedures on purpose (pie.ps), and the capture and EPS procedures want a closer look.
+- `tools/funtime.py lint` finds nothing new. The 21 procedures it flagged were each read
+  (27 December 2026) and are by design: a pie's graphics state saved when it opens and restored
+  where it closes, EPS figures begun and ended by a pair of procedures, an `end` or `grestore` in
+  each arm of an `ifelse`, and `begin`s in a forked process. They are listed with their reasons
+  in `tools/funtime_lint.py`, so the lint speaks only of new ones.
 
 ## Dead code
 

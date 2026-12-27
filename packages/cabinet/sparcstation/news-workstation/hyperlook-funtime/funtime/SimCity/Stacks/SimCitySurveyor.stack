@@ -709,8 +709,8 @@ Press and) ( drag the middle button to scroll this view.
 
                     % Button #33: the window's left edge (SimCityEdge.script: click to raise and
                     % drag the window). It is on this card, not in the stack's frame.
-                    % Possible bug (Claude): ThirdCard has no left edge, so in the three-view card
-                    % the window's left side has no frame.
+                    % ThirdCard has a copy of this edge, which shares its drawing (LeftEdge, a
+                    % %%funtime block there).
                     /Button (#33) (\(SimCityEdge.script\) IncludeScript
 
 /OnStackSize {
@@ -753,6 +753,34 @@ def
 
                 % Three small views, each in a beveled frame.
                 /Objects [
+
+                    %%funtime: the window's left edge on this card too
+                    % Fixed (Claude Opus 5.5, medium effort, 27 December 2026): ThirdCard had no left
+                    % edge, so with three views showing the window's left side had no frame and
+                    % nothing there to drag it by. This is FullCard's left edge (Button #33) again,
+                    % sharing its drawing (223 #g, the bevel loaded with #33) rather than loading a
+                    % second copy, so it takes one load slot and every number after it moves up one.
+                    /Button (LeftEdge) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    0 27 null 28 Position
+} def) BO
+                        [ 1 0 0 1 0 27 ] 12 190 227 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+
+                        /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+                        /DrawingData 223 #g def
+                    DO
+                    %%end funtime
 
                     % Button #5: the one-view button at the top right: Action goes back to FullCard.
                     % It shows itself pressed like #8.
