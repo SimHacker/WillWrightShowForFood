@@ -50,7 +50,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Label)(/ResetValue {	% object -- value
-	/Label get dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
+	/Label exch {load} exch send dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
 } def
 /CurrentValue {	% -- value
 	Value
@@ -98,7 +98,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /PullDown(ButtonType)(/ResetValue {	% object -- value
-	dup /ButtonType get dup /Push eq {pop /Round get 0 gt {\(Rounded Button\)} {\(Square Button\)} ifelse} {dup /Check eq {pop /ButtonWidth get 12 lt {\(Small Checkbox\)} {\(Checkbox\)} ifelse} {dup /Transparent eq {pop pop \(Transparent Button\)} {pop /Alternating? get {\(Alternating Drawing\)} {\(Drawing\)} ifelse} ifelse} ifelse} ifelse
+	dup /ButtonType exch {load} exch send dup /Push eq {pop /Round exch {load} exch send 0 gt {\(Rounded Button\)} {\(Square Button\)} ifelse} {dup /Check eq {pop /ButtonWidth exch {load} exch send 12 lt {\(Small Checkbox\)} {\(Checkbox\)} ifelse} {dup /Transparent eq {pop pop \(Transparent Button\)} {pop /Alternating? exch {load} exch send {\(Alternating Drawing\)} {\(Drawing\)} ifelse} ifelse} ifelse} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -128,7 +128,7 @@ DO /PullDown(ButtonType)(/ResetValue {	% object -- value
 /MenuFontName /LucidaSans def
 /MenuFontSize 12 def
 DO /DrawTool(Drawing)(/ResetValue {	% object -- value
-	/DrawingData get
+	/DrawingData exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	GetValue

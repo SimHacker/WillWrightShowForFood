@@ -50,7 +50,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Label)(/ResetValue {	% object -- value
-	/Label get dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
+	/Label exch {load} exch send dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
 } def
 /CurrentValue {	% -- value
 	Value

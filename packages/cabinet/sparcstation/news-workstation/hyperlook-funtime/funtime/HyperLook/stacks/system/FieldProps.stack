@@ -50,7 +50,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /PullDown(Adjust)(/ResetValue {	% object -- value
-	/Adjust get dup /Left eq {pop \(Left\)} {dup /Center eq {pop \(Center\)} {dup /Right eq {pop \(Right\)} {pop \(Left\)} ifelse} ifelse} ifelse
+	/Adjust exch {load} exch send dup /Left eq {pop \(Left\)} {dup /Center eq {pop \(Center\)} {dup /Right eq {pop \(Right\)} {pop \(Left\)} ifelse} ifelse} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -97,7 +97,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(FocusNr)(/ResetValue {	% object -- value
-	/FocusNr get 20 string cvs
+	/FocusNr exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -128,7 +128,7 @@ DO /Field(FocusNr)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /ColorSelect(SelectionColor)(/ResetValue {	% object -- value
-	/SelectionColor get
+	/SelectionColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -162,7 +162,7 @@ DO /Field(#3)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Value)(/ResetValue {	% object -- value
-	/Value get dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
+	/Value exch {load} exch send dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
 } def
 /CurrentValue {	% -- value
 	Value
@@ -193,7 +193,7 @@ DO /Field(Value)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /ColorSelect(ScrollColor)(/ResetValue {	% object -- value
-	/ScrollColor get
+	/ScrollColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -227,7 +227,7 @@ DO /Field(#4)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(MaxLength)(/ResetValue {	% object -- value
-	/MaxLength get 20 string cvs
+	/MaxLength exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -258,7 +258,7 @@ DO /Field(MaxLength)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /ColorSelect(ScrollFill)(/ResetValue {	% object -- value
-	/ScrollFill get
+	/ScrollFill exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -275,7 +275,7 @@ DO /ColorSelect(ScrollFill)(/ResetValue {	% object -- value
 [1 0 0 1 420 63] 125 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll Fill:) DC
 DO /Button(Editable)(/ResetValue {	% object -- value
-	/Editable? get {1} {0} ifelse
+	/Editable? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -300,7 +300,7 @@ DO /Button(Editable)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Transparent)(/ResetValue {	% object -- value
-	/EditTrans? get {1} {0} ifelse
+	/EditTrans? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -325,7 +325,7 @@ DO /Button(Transparent)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Boxed)(/ResetValue {	% object -- value
-	/EditBox? get {1} {0} ifelse
+	/EditBox? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -350,7 +350,7 @@ DO /Button(Boxed)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Number)(/ResetValue {	% object -- value
-	/Number? get {1} {0} ifelse
+	/Number? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq

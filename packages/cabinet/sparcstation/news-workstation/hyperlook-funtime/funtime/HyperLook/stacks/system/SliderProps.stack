@@ -50,7 +50,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(MinValue)(/ResetValue {	% object -- value
-	/MinValue get 20 string cvs
+	/MinValue exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvr
@@ -98,7 +98,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Value)(/ResetValue {	% object -- value
-	/Value get 20 string cvs
+	/Value exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvr
@@ -146,7 +146,7 @@ DO /Field(#3)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(MaxValue)(/ResetValue {	% object -- value
-	/MaxValue get 20 string cvs
+	/MaxValue exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvr
@@ -177,7 +177,7 @@ DO /Field(MaxValue)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /ColorSelect(ValueColor)(/ResetValue {	% object -- value
-	/ValueColor get
+	/ValueColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -211,7 +211,7 @@ DO /Field(#4)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /PullDown(SliderType)(/ResetValue {	% object -- value
-	/SliderType get dup /Bar eq {pop \(Bar\)} {dup /ScrollBar eq {pop \(ScrollBar\)} {pop \(Bar\)} ifelse} ifelse
+	/SliderType exch {load} exch send dup /Bar eq {pop \(Bar\)} {dup /ScrollBar eq {pop \(ScrollBar\)} {pop \(Bar\)} ifelse} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -241,7 +241,7 @@ DO /PullDown(SliderType)(/ResetValue {	% object -- value
 /MenuFontName /LucidaSans def
 /MenuFontSize 12 def
 DO /Button(Editable)(/ResetValue {	% object -- value
-	/Editable? get {1} {0} ifelse
+	/Editable? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -266,7 +266,7 @@ DO /Button(Editable)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Vertical)(/ResetValue {	% object -- value
-	/Vertical? get {1} {0} ifelse
+	/Vertical? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -291,7 +291,7 @@ DO /Button(Vertical)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(ShowValue)(/ResetValue {	% object -- value
-	/ShowValue? get {1} {0} ifelse
+	/ShowValue? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -316,7 +316,7 @@ DO /Button(ShowValue)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Boxed)(/ResetValue {	% object -- value
-	/Box? get {1} {0} ifelse
+	/Box? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq

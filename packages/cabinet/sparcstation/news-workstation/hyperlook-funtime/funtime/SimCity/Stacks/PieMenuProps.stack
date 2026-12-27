@@ -3,8 +3,8 @@
 % Funtime source, restored 2026-12-12; not in what shipped. CardObject's Info finds it by
 % PieMenu's class name. The controller is ClockEditor.stack's, with Try added: it applies the
 % sheet to the preview, a PieMenu of its own, so the menu can be tried before Apply. The
-% components answer ResetValue, CurrentValue, Check and Apply. Authoring only: the runtime
-% build leaves it out.
+% components answer ResetValue, CurrentValue, Check and Apply. It is the bottom half of the
+% properties under ObjectProps (HyperLook/stacks/system/ObjectProps.stack), which is the controller.
 %
 % How it works. HyperLook's Info on a PieMenu object finds this stack by the class name and sends
 % it Init; the sheet then edits that menu, TARGET. Each named component of the card (the names
@@ -53,72 +53,29 @@
 % Creator: hopkins
 1.5 HLBEGIN
 
-    % The stack: the pie menu property sheet, 553 by 482. Its script is the controller (see the
-    % header). Props lists the card's objects whose names do not start with #; Changed? asks each
-    % whether it has changed; ReallyReset reads every property from TARGET (ResetValue, SetValue)
-    % and tries the result in the preview; Init takes the sender as TARGET and shows the sheet as
-    % the modal Properties stack; Apply checks every property, closes and damages the target,
-    % applies them, resizes and reopens it, and marks its stack Updated?; ReplaceModal and
-    % CheckDelete follow HyperLook's protocol for modal stacks and deleted targets.
-    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
-    % Reset showed the stack as modal type /Property where Init and ReplaceModal use /Properties
-    % (stackio.ps: ShowModalStack keeps one stack per type), so after a Reset the sheet was filed
-    % under another type; Reset now uses /Properties, as SystemProps.stack's Reset does.
-    /Stack (PieMenuProps) (/TARGET null def
-/SENDER null def
+    % The stack: the pie menu property sheet, 553 by 482, the bottom half under ObjectProps.
+    % Changed (Claude Opus 5.5, medium effort, 27 December 2026): its own controller, from
+    % ClockEditor, gave way to ObjectProps's, which runs these components with its own, as
+    % HyperLook's property sheets work (EDITOR.md, section 4); Try stays, run after each reset.
+    /Stack (PieMenuProps) (% The bottom half of a PieMenu's properties, under ObjectProps \(the top half and the
+% controller\): its buttons go to ObjectProps, it puts ObjectProps just above it and takes it
+% along, and after each reset it tries the menu in the preview.
+/Apply {NIL /Apply /ObjectProps Send} def
+/Done {NIL /Done /ObjectProps Send} def
+/Reset {NIL /Reset /ObjectProps Send} def
+/IconifyStack nullproc def
+/OnOpen {NIL /Place /ObjectProps Send} def
+/Move {2 copy /Move SuperDo Height 2 add add [3 1 roll] /Move /ObjectProps Send} def
+/ToBack {NIL /ToBack /ObjectProps Send} def
+/ToFront {NIL /ToFront /ObjectProps Send} def
 
-/Props {	% --
+/Props {	% -- array: the named components
 	[ObjectDict {
-		exch dup length string cvs 0 get 35 eq {pop} if 
+		exch dup length string cvs 0 get 35 eq {pop} if
 	} forall]
 } def
 
-/Changed? {	% -- boolean
-	TARGET null ne Showing? and {
-		false Props {
-			/Changed? exch send {not exit} if
-		} forall
-	} {false} ifelse
-} def
-
-/AskUser {	% proc --
-	Changed? {
-		[TARGET Object2Str
-		\(Throw away changes to the Properties of %\) sprintf
-		3 -1 roll null] /InitResponse /Confirm Send
-	} {cvx exec} ifelse
-} def
-
-/ReallyReset {	% --
-	TARGET null ne {
-		Props {
-			[TARGET {ResetValue SetValue}]
-			/DoIt 3 -1 roll Send
-		} forall
-		Try
-	} if
-} def
-
-/Init {		% stack --
-	/SENDER Sender def
-	{
-		/TARGET SENDER def
-		ReallyReset
-		Self /Properties ShowModalStack
-	} AskUser
-} def
-
-/Done {	% --
-	{Self HideStack} AskUser
-} def
-
-/Reset { % --
-	{ReallyReset Self /Properties ShowModalStack} AskUser
-} def
-
-/Check {	% -- boolean
-	true Props {TARGET /Check 3 -1 roll send not {not exit} if} forall
-} def
+/AfterReset {Try} def
 
 /Try {	% --
 	Self /#Preview FindObject /PREVIEW exch def
@@ -130,49 +87,6 @@
 			NIL /OnOpen PREVIEW Send
 		} if
 	} if
-} def
-
-/Apply { % --
-	Check {
-		NIL /HideHilite  /MyStack TARGET send Send
-		NIL /RejectAscii TARGET Send
-		TARGET /Visible? get {
-			NIL /OnClose TARGET Send
-		} if
-		NIL /Damage TARGET Send
-		Props {TARGET /Apply 3 -1 roll send} forall
-		TARGET /Visible? get TARGET /Visible? false put
-		NIL /OnSize TARGET Send
-		TARGET /Visible? 3 -1 roll put
-		TARGET /Visible? get {
-			NIL /OnOpen TARGET Send
-		} if
-		NIL /Damage TARGET Send
-		NIL /ShowHilite /MyStack TARGET send
-		dup /Updated? true put
-		Send
-		ReallyReset
-	} if
-} def
-
-/ReplaceModal {	% stack type --
-	pop /SENDER exch def {
-		SENDER Self HideStack
-		/Properties ShowModalStack
-	} AskUser
-} def
-
-/CheckDelete {	% --
-	Sender Self ne TARGET null ne and {
-		/MyStack TARGET send Sender eq Sender TARGET eq or {
-			Self HideStack
-		} if
-	} if
-} def
-
-/OnClose {	% --
-	/TARGET null def
-	/SENDER null def
 } def) BO
         [ 1 0 0 1 0 0 ] 553 482 null null DG
         /HelpText (This stack lets you edit a pie menu: its items, as an outline, and how it looks.) def

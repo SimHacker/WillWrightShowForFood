@@ -164,18 +164,27 @@ Wrong documentation strings, dead code, and slips that do no harm.
      keypad's arrows, Delete, Cut, Copy, Paste, Duplicate, To Front, To Back, the aligns, Save,
      Save as, Revert, the edit-mode menus (Look, Edit, Stack, Card, Object); the TNT widgets
      going numb (a running city's map);
-   - the sheets (27 December 2026): `ObjectProps`, `StackFrameProps` and `ScriptProps`, made by
-     [tools/make-sheets.py](tools/make-sheets.py) from Arthur's `ForeignScriptProps.stack`
-     ([arthur/etc-stack.old/](arthur/etc-stack.old/)), its window, parts and controller with a new
-     Apply each. Info (double click, Props, the Object menu) shows every persistent property of the
-     object, any class, SimCity's too, as `/name value def` lines; Apply puts them back, its place
-     and size through `Reshape`. Script shows its script; Apply installs it with `SetScript`, and
-     an error opens `PostScriptError`. Tried: the Tools pulldown's properties shown, its label
-     changed to "Tooly" by Apply, its script shown;
+   - the property sheets (27 December 2026), as HyperLook's worked (manual chapter 6): `ObjectProps`
+     is the top half and the controller, with the properties every object has; under it the
+     class's own sheet, found by its name up the class chain. Laid out from the manual's figures:
+     `ButtonProps` (with a graphics editor for a drawing button's drawing), `FieldProps`,
+     `TextProps`, `ListProps`, `PullDownProps`, `SliderProps`, `ColorSelectProps`, `DrawToolProps`;
+     `CardObjectProps` shows the rest as PostScript for a class with no sheet of its own. SimCity's:
+     `PieMenuProps` (the pie menu editor: the items as an outline, the angle, images, the 3D look,
+     the color, and a preview to try) is the bottom half under ObjectProps, and
+     `SimCityPanelProps` serves the other TNT wrappers. `ScriptProps`, `HelpProps` and
+     `StackFrameProps` (made from Arthur's `ForeignScriptProps.stack`, by
+     [tools/make-sheets.py](tools/make-sheets.py)) edit scripts, help and a stack's properties.
+     The sheets are ordinary stacks, written by [tools/make-propsheets.py](tools/make-propsheets.py):
+     edit them in edit mode, or put your own of the same name ahead of them in a resource
+     directory, which is how sets of sheets for different kinds of users go. Tried
+     (`probe-funtime-editor.yml`, `probe-funtime-sheets.yml`): the Tools pulldown's label changed
+     through PullDownProps; the Exit button's and a SimCity scenario button's ButtonProps, the
+     scenario's drawing in the graphics editor; a new PieMenu's PieMenuProps;
    - to do: the selection drawn brighter (it is inverted, which shows faintly on SimCity's grey);
-     the per-class sheets (from the manual's screenshots and text, with the per-class menu of
-     objects the sheet has already edited) under the generic one; double buffering, on by default
-     once it works.
+     on the name line, the menu of objects of the class the sheet has already edited; sheets for
+     SimCity's other classes; double buffering, on by default once it works. A probe's shell
+     line must stay under 256 characters (SunOS's terminal input limit), or it never runs.
 2. **Funtime on the published disks**: done (27 December 2026). `build.sh finish` put it on the
    published disks and every snapshot was remade on them. The Machine Room lists HyperLook
    Funtime and SimCity on Funtime beside the shipped runtime's; HyperLook Funtime, the shipped

@@ -1,0 +1,60 @@
+recipe: probe-funtime-sheets
+about: >
+  The property sheets on SimCity's objects, on the work disks (build.sh funtime): starts Funtime's
+  HyperLook and SimCity as probe-funtime does, puts the scenario chooser in edit mode, selects a
+  scenario button and shows its properties (SimCityPanelProps under ObjectProps), then puts a new
+  PieMenu on HyperLook's own window and shows its properties (PieMenuProps). Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: /home/SimCity-Funtime/SimCity &
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [700, 40]
+    note: the top jet term, where SimCity's Welcome window doesn't cover it
+  - shell: "echo 'NIL /StartEditMode (SimCityMap) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - home
+  - click: [97, 720]
+    note: the Dullsville scenario button in the chooser
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: chooser-selected
+  - click: [700, 40]
+  - shell: "echo 'NIL /EditOnProps (SimCityMap) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 12
+  - wait: { stable: 3, screen: 2 }
+  - shot: panel-props
+  - shell: "echo '[600 20] /Move (SimCityNotice) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - shell: "echo 'NIL /Done (ObjectProps) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - shell: "echo 'NIL /StartEditMode (system) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - shell: "echo '(system) FindStack /CurrentCard get /PieMenu New dup /Width 64 put dup /Height 64 put [exch] /PasteObject 3 -1 roll Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 30
+  - shell: "echo 'NIL /EditOnProps (system) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 30
+  - wait: { stable: 3, screen: 2 }
+  - shot: piemenu-props

@@ -158,26 +158,32 @@ def proto(reset, current, apply, check='pop true', edited='Value Was ne'):
 NUM = '{Value cvr pop true} stopped {false} {Value length 0 gt} ifelse'
 
 
+def V(slot):
+    # object -- value: the slot as the object sees it, its own or its class's default (a new
+    # object has only its class's), which get on the object alone would not find.
+    return f"/{slot} exch {{load}} exch send"
+
+
 def numfield(slot, integer=True):
     conv = 'cvi' if integer else 'cvr'
-    return proto(f"/{slot} get 20 string cvs", f"Value {conv}", f"/{slot} CurrentValue put", check=f"pop {NUM}")
+    return proto(f"{V(slot)} 20 string cvs", f"Value {conv}", f"/{slot} CurrentValue put", check=f"pop {NUM}")
 
 
 def strfield(slot):
-    return proto(f"/{slot} get dup null eq {{pop ()}} if dup type /stringtype ne {{100 string cvs}} if",
+    return proto(f"{V(slot)} dup null eq {{pop ()}} if dup type /stringtype ne {{100 string cvs}} if",
                  "Value", f"/{slot} CurrentValue put")
 
 
 def namefield(slot):
-    return proto(f"/{slot} get 100 string cvs", "Value cvn", f"/{slot} CurrentValue put")
+    return proto(f"{V(slot)} 100 string cvs", "Value cvn", f"/{slot} CurrentValue put")
 
 
 def checkbox(slot):
-    return proto(f"/{slot} get {{1}} {{0}} ifelse", "Value 1 eq", f"/{slot} CurrentValue put")
+    return proto(f"{V(slot)} {{1}} {{0}} ifelse", "Value 1 eq", f"/{slot} CurrentValue put")
 
 
 def colorsel(slot):
-    return proto(f"/{slot} get", "Value", f"/{slot} CurrentValue put")
+    return proto(V(slot), "Value", f"/{slot} CurrentValue put")
 
 
 def choice(reset, apply):
@@ -188,7 +194,7 @@ def choice(reset, apply):
 
 def enum(slot, pairs):
     # A pulldown for a slot with a few values: pairs are (label, the value as PostScript).
-    return choice(f"/{slot} get " + _chain(pairs), f"/{slot} " + _unchain(pairs) + " put")
+    return choice(V(slot) + " " + _chain(pairs), f"/{slot} " + _unchain(pairs) + " put")
 
 
 def _chain(pairs):
@@ -214,7 +220,7 @@ LINES = ("/Lines {\t% string -- array: one item a line\n\t[exch {(\\n) search {3
 
 
 def linestext(slot):
-    return LINES + proto(f"/{slot} get dup type /arraytype eq {{Unlines}} {{pop ()}} ifelse",
+    return LINES + proto(f"{V(slot)} dup type /arraytype eq {{Unlines}} {{pop ()}} ifelse",
                          "Value Lines", f"/{slot} CurrentValue put")
 
 
@@ -235,7 +241,8 @@ CONTROLLER = r"""/TARGET null def
 	SHEET null ne {SHEET /ObjectDict get {exch 100 string cvs 0 get 35 eq {pop} if} forall} if]
 } def
 
-/Edited? {false Comps {/Edited? exch send or} forall} def
+% A component that does not say whether it was edited (an older sheet's) counts as not.
+/Edited? {false Comps {{/Edited? where {pop Edited?} {false} ifelse} exch send or} forall} def
 
 % proc --
 % Run proc, but if anything was changed and not applied, ask first.
@@ -255,6 +262,8 @@ CONTROLLER = r"""/TARGET null def
 		1 index /Was 2 index put
 		1 index /ShowValue known {exch /ShowValue exch send} {[exch] /SetValue 3 -1 roll Send} ifelse
 	} forall
+	% A class sheet may want to know: PieMenuProps tries the menu in its preview.
+	SHEET null ne {SHEET /AfterReset known {NIL /AfterReset SHEET Send} if} if
 } def
 
 /Check {true Comps {TARGET exch /Check exch send and} forall} def
@@ -341,13 +350,15 @@ def buttons(s):
 
 
 def write(name, text):
-    head = (f"% HyperLook/stacks/system/{name}.stack: the stack editor's property sheet "
+    head = (f"% {'SimCity/Stacks' if name.startswith('SimCity') else 'HyperLook/stacks/system'}/{name}.stack: the stack editor's property sheet "
             + ("(the top half and the controller)" if name == 'ObjectProps' else "for its class (the bottom half under ObjectProps)") + "\n"
             "%\n% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by\n"
             "% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).\n"
             "% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource\n"
             "% directory ahead of the system's. Claude Opus 5.5 (medium effort).\n%\n")
-    open(os.path.join(OUT, f'{name}.stack'), 'w').write(head + text)
+    # SimCity's own sheets go beside SimCity's classes, the rest in HyperLook's system stacks.
+    where = os.path.join(OUT, '..', '..', '..', 'SimCity', 'Stacks') if name.startswith('SimCity') else OUT
+    open(os.path.join(where, f'{name}.stack'), 'w').write(head + text)
 
 
 
@@ -399,12 +410,12 @@ FONT_TABLES = ("/FontIndex dictbegin\n" + ''.join(
     + "dictend def\n/StyleIndex dictbegin /P 0 def /B 1 def /I 2 def /BI 3 def dictend def\n")
 
 FAMILY = FONT_TABLES + choice(
-    "/FontName get FontIndex 1 index known {FontIndex exch get 0 get} {100 string cvs} ifelse",
+    V("FontName") + " FontIndex 1 index known {FontIndex exch get 0 get} {100 string cvs} ifelse",
     # The family and the style beside it make the font's name; a font not in the table is kept.
     "Label cvn FontNames 1 index known {FontNames exch get StyleIndex /FontStyle LookupObject /Label get cvn get get "
     "/FontName exch put} {pop pop} ifelse")
 STYLE = FONT_TABLES + choice(
-    "/FontName get FontIndex 1 index known {FontIndex exch get 1 get} {pop (P)} ifelse", "pop")
+    V("FontName") + " FontIndex 1 index known {FontIndex exch get 1 get} {pop (P)} ifelse", "pop")
 SIZES = ['8', '9', '10', '11', '12', '14', '16', '18', '20', '24', '30', '36']
 
 
@@ -412,10 +423,10 @@ def object_props():
     H = 162
     s = Sheet()
     y = H - 62
-    s.field('Kind', 10, y, 100, proto("/ObjectType get 100 string cvs (:) append", "Value", "pop", edited='false'),
+    s.field('Kind', 10, y, 100, proto(V("ObjectType") + " 100 string cvs (:) append", "Value", "pop", edited='false'),
             editable=False, bold=True)
     s.field('Name', 113, y, 425, proto(
-        "/ObjectName get 100 string cvs", "Value cvn",
+        V("ObjectName") + " 100 string cvs", "Value cvn",
         "dup /ObjectName get CurrentValue ne {/MyStack 1 index send dup /ObjectDict get 2 index /ObjectName get undef "
         "exch dup /ObjectName CurrentValue put exch /NameObject exch send} {pop} ifelse",
         # Another object of the stack with that name: refuse, as the manual's Figure 126 shows.
@@ -424,7 +435,7 @@ def object_props():
     y -= 30
     s.label('Layer:', 10, y, 100)
     s.pulldown('Layer', 113, y, 270, ['Stack', 'BackGround', 'Card'], choice(
-        "/ObjectParent get dup /CardList known {pop (Stack)} {/ObjectType get /Card eq {(Card)} {(BackGround)} ifelse} ifelse",
+        V("ObjectParent") + " dup /CardList known {pop (Stack)} {/ObjectType get /Card eq {(Card)} {(BackGround)} ifelse} ifelse",
         "Label Was ne {Label (Stack) eq {NIL /ToStack} {Label (Card) eq {NIL /ToCard} {NIL /ToBackGround} ifelse} ifelse "
         "3 -1 roll Send} {pop} ifelse"), h=22)
     s.label('Glue:', 388, y, 42)
@@ -432,11 +443,11 @@ def object_props():
         s.check(f'Glue{d}', d, 432 + i * 28, y, 28, checkbox(f'Glue{d}'), small=True)
     y -= 30
     s.label('Pos:', 10, y, 100)
-    s.field('X', 113, y, 40, proto("/Matrix get 4 get cvi 20 string cvs", "Value cvi",
-                                   "dup /Matrix get dup length array copy dup 4 CurrentValue put /Matrix exch put",
+    s.field('X', 113, y, 40, proto(V("Matrix") + " 4 get cvi 20 string cvs", "Value cvi",
+                                   "dup " + V("Matrix") + " dup length array copy dup 4 CurrentValue put /Matrix exch put",
                                    check=f"pop {NUM}"), number=True)
-    s.field('Y', 158, y, 40, proto("/Matrix get 5 get cvi 20 string cvs", "Value cvi",
-                                   "dup /Matrix get dup length array copy dup 5 CurrentValue put /Matrix exch put",
+    s.field('Y', 158, y, 40, proto(V("Matrix") + " 5 get cvi 20 string cvs", "Value cvi",
+                                   "dup " + V("Matrix") + " dup length array copy dup 5 CurrentValue put /Matrix exch put",
                                    check=f"pop {NUM}"), number=True)
     s.label('Size:', 205, y, 45)
     s.field('Width', 253, y, 40, numfield('Width'), number=True)
@@ -445,7 +456,7 @@ def object_props():
     y -= 32
     s.label('Font:', 10, y, 100)
     s.pulldown('FontFamily', 113, y, 200, list(FONTS), FAMILY, h=22)
-    s.pulldown('FontSize', 316, y, 34, SIZES, choice("/FontSize get cvi 20 string cvs", "/FontSize Label cvi put"), h=22)
+    s.pulldown('FontSize', 316, y, 34, SIZES, choice(V("FontSize") + " cvi 20 string cvs", "/FontSize Label cvi put"), h=22)
     s.pulldown('FontStyle', 353, y, 30, STYLES, STYLE, h=22)
     s.color('Stroke', 'Stroke:', 390, y - 3, 88, colorsel('Color'))
     s.color('Fill', 'Fill:', 482, y - 3, 62, colorsel('FillColor'))
@@ -489,10 +500,10 @@ def button_sheet(s, H):
     y = H - 35
     label_field(s, 'Label:', 'Label', strfield('Label'), 10, y, 100, 250)
     s.label('Type:', 368, y, 45)
-    reset = ("dup /ButtonType get dup /Push eq {pop /Round get 0 gt {(Rounded Button)} {(Square Button)} ifelse} {"
-             "dup /Check eq {pop /ButtonWidth get 12 lt {(Small Checkbox)} {(Checkbox)} ifelse} {"
+    reset = ("dup " + V("ButtonType") + " dup /Push eq {pop " + V("Round") + " 0 gt {(Rounded Button)} {(Square Button)} ifelse} {"
+             "dup /Check eq {pop " + V("ButtonWidth") + " 12 lt {(Small Checkbox)} {(Checkbox)} ifelse} {"
              "dup /Transparent eq {pop pop (Transparent Button)} {"
-             "pop /Alternating? get {(Alternating Drawing)} {(Drawing)} ifelse} ifelse} ifelse} ifelse")
+             "pop " + V("Alternating?") + " {(Alternating Drawing)} {(Drawing)} ifelse} ifelse} ifelse} ifelse")
     apply = ("Label (Rounded Button) eq {dup /ButtonType /Push put /Round 10 put} {"
              "Label (Square Button) eq {dup /ButtonType /Push put /Round 0 put} {"
              "Label (Transparent Button) eq {/ButtonType /Transparent put} {"
@@ -504,7 +515,7 @@ def button_sheet(s, H):
                                            'Small Checkbox', 'Drawing', 'Alternating Drawing'], choice(reset, apply), h=22)
     # The drawing of a drawing button (its states piled bottom to top, for an alternating one).
     s.drawtool('Drawing', 15, 38, 530, H - 80, proto(
-        "/DrawingData get", "GetValue", "/DrawingData CurrentValue put", edited='false'))
+        V("DrawingData"), "GetValue", "/DrawingData CurrentValue put", edited='false'))
 
 
 def field_sheet(s, H):
@@ -534,7 +545,7 @@ def text_sheet(s, H):
     label_field(s, 'Focus Number:', 'FocusNr', numfield('FocusNr'), 230, y, 115, 40, number=True)
     swatch(s, 'SelectionColor', 'Selection:', 'SelectionColor', y - 3)
     s.label('Value:', 10, y - 30, 100)
-    s.text('Value', 113, 40, 300, y - 45, proto("/Value get dup type /stringtype ne {pop ()} if", "Value", "/Value CurrentValue put"))
+    s.text('Value', 113, 40, 300, y - 45, proto(V("Value") + " dup type /stringtype ne {pop ()} if", "Value", "/Value CurrentValue put"))
     swatch(s, 'ScrollColor', 'Scroll Act:', 'ScrollColor', y - 38)
     swatch(s, 'ScrollFill', 'Scroll Fill:', 'ScrollFill', y - 73)
     checkcol(s, [('Editable', 'Editable', 'Editable?'), ('Scrollbar', 'Scrollbar', 'Scroll?'),
@@ -561,12 +572,12 @@ def pulldown_sheet(s, H):
     y -= 32
     s.label('Menu Font:', 10, y, 100)
     s.field('MenuFontName', 113, y, 250, namefield('MenuFontName'))
-    s.pulldown('MenuFontSize', 368, y, 34, SIZES, choice("/MenuFontSize get cvi 20 string cvs", "/MenuFontSize Label cvi put"), h=22)
+    s.pulldown('MenuFontSize', 368, y, 34, SIZES, choice(V("MenuFontSize") + " cvi 20 string cvs", "/MenuFontSize Label cvi put"), h=22)
     swatch(s, 'MenuFillColor', 'Menu Fill:', 'MenuFillColor', y - 3)
     y -= 30
     s.label('Value:', 10, y, 100)
     s.text('Value', 113, 40, 300, y - 15, linestext('Value'))
-    s.check('Shadow', 'Shadow', 425, 70, 120, proto("/ShadowSize get 0 gt {1} {0} ifelse", "Value 1 eq",
+    s.check('Shadow', 'Shadow', 425, 70, 120, proto(V("ShadowSize") + " 0 gt {1} {0} ifelse", "Value 1 eq",
                                                     "/ShadowSize CurrentValue {3} {0} ifelse put"))
     s.check('SetLabel', 'Set label', 425, 46, 120, checkbox('SetLabel?'))
 
@@ -614,5 +625,12 @@ class_sheet('PullDownProps', 260, pulldown_sheet, 'The properties of a PullDown:
 class_sheet('SliderProps', 130, slider_sheet, 'The properties of a Slider.')
 class_sheet('ColorSelectProps', 80, colorselect_sheet, 'The properties of a ColorSelect: its label.')
 class_sheet('DrawToolProps', 300, drawtool_sheet, 'The properties of a DrawTool: its drawing and the editor itself.')
+def panel_sheet(s, H):
+    s.label('A TNT OPEN LOOK widget, wrapped as a HyperLook object:', 15, H - 35, 500, adjust='/Left')
+    s.label('what it does is in its script and its class.', 15, H - 57, 500, adjust='/Left')
+    label_field(s, 'Cursor:', 'Cursor', namefield('Cursor'), 10, H - 90, 100, 120)
+
+
+class_sheet('SimCityPanelProps', 140, panel_sheet, "The properties of one of SimCity's TNT widgets: the editor and map views, the pie menu, the buttons, fields and sliders.")
 class_sheet('CardObjectProps', 300, rest_sheet, 'The properties of an object with no sheet of its own, as PostScript.')
 print('ok')

@@ -90,6 +90,9 @@ steps:
   - click: [700, 40]
   - shell: "echo 'NIL /StartEditMode (SimCityMap) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 6
+  - shell: "echo '(SimCityMap) FindStack /ObjectDict get /#StackEditor get dup /EditMode? known {/EditMode? get} {pop (no EditMode?)} ifelse 20 string cvs (SimCityMap edit mode: %) sprintf ShowStatus' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - shot: chooser-edit-state
   - home
   - click: [97, 720]
     note: the Dullsville scenario button in the chooser (SimCityMap)
@@ -100,3 +103,12 @@ steps:
   - wait: 3
   - wait: { stable: 3, screen: 2 }
   - shot: chooser-moved
+  - click: [700, 40]
+  - shell: "echo 'NIL /EditOnProps (SimCityMap) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 10
+  - wait: { stable: 3, screen: 2 }
+  - shot: panel-props
+  - shell: "echo 'NIL /Done (ObjectProps) FindStack Send (system) FindStack /CurrentCard get /PieMenu New dup /Width 64 put dup /Height 64 put [exch] /PasteObject 3 -1 roll Send NIL /EditOnProps (system) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 15
+  - wait: { stable: 3, screen: 2 }
+  - shot: piemenu-props

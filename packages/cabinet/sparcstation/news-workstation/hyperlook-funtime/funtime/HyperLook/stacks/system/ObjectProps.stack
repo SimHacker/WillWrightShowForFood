@@ -23,7 +23,8 @@
 	SHEET null ne {SHEET /ObjectDict get {exch 100 string cvs 0 get 35 eq {pop} if} forall} if]
 } def
 
-/Edited? {false Comps {/Edited? exch send or} forall} def
+% A component that does not say whether it was edited \(an older sheet's\) counts as not.
+/Edited? {false Comps {{/Edited? where {pop Edited?} {false} ifelse} exch send or} forall} def
 
 % proc --
 % Run proc, but if anything was changed and not applied, ask first.
@@ -43,6 +44,8 @@
 		1 index /Was 2 index put
 		1 index /ShowValue known {exch /ShowValue exch send} {[exch] /SetValue 3 -1 roll Send} ifelse
 	} forall
+	% A class sheet may want to know: PieMenuProps tries the menu in its preview.
+	SHEET null ne {SHEET /AfterReset known {NIL /AfterReset SHEET Send} if} if
 } def
 
 /Check {true Comps {TARGET exch /Check exch send and} forall} def
@@ -122,7 +125,7 @@ DO] def
 /Objects [] def
 DO null DG
 /Objects [/Field(Kind)(/ResetValue {	% object -- value
-	/ObjectType get 100 string cvs \(:\) append
+	/ObjectType exch {load} exch send 100 string cvs \(:\) append
 } def
 /CurrentValue {	% -- value
 	Value
@@ -153,7 +156,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Name)(/ResetValue {	% object -- value
-	/ObjectName get 100 string cvs
+	/ObjectName exch {load} exch send 100 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvn
@@ -201,7 +204,7 @@ DO /Field(#1)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /PullDown(Layer)(/ResetValue {	% object -- value
-	/ObjectParent get dup /CardList known {pop \(Stack\)} {/ObjectType get /Card eq {\(Card\)} {\(BackGround\)} ifelse} ifelse
+	/ObjectParent exch {load} exch send dup /CardList known {pop \(Stack\)} {/ObjectType get /Card eq {\(Card\)} {\(BackGround\)} ifelse} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -248,7 +251,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Button(GlueN)(/ResetValue {	% object -- value
-	/GlueN get {1} {0} ifelse
+	/GlueN exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -273,7 +276,7 @@ DO /Button(GlueN)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(GlueE)(/ResetValue {	% object -- value
-	/GlueE get {1} {0} ifelse
+	/GlueE exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -298,7 +301,7 @@ DO /Button(GlueE)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(GlueS)(/ResetValue {	% object -- value
-	/GlueS get {1} {0} ifelse
+	/GlueS exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -323,7 +326,7 @@ DO /Button(GlueS)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(GlueW)(/ResetValue {	% object -- value
-	/GlueW get {1} {0} ifelse
+	/GlueW exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -365,7 +368,7 @@ DO /Field(#3)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(X)(/ResetValue {	% object -- value
-	/Matrix get 4 get cvi 20 string cvs
+	/Matrix exch {load} exch send 4 get cvi 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -374,7 +377,7 @@ DO /Field(X)(/ResetValue {	% object -- value
 	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
 } def
 /Apply {	% object --
-	dup /Matrix get dup length array copy dup 4 CurrentValue put /Matrix exch put
+	dup /Matrix exch {load} exch send dup length array copy dup 4 CurrentValue put /Matrix exch put
 } def
 /Edited? {	% -- bool
 	/Was where {pop Value Was ne} {false} ifelse
@@ -396,7 +399,7 @@ DO /Field(X)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Y)(/ResetValue {	% object -- value
-	/Matrix get 5 get cvi 20 string cvs
+	/Matrix exch {load} exch send 5 get cvi 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -405,7 +408,7 @@ DO /Field(Y)(/ResetValue {	% object -- value
 	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
 } def
 /Apply {	% object --
-	dup /Matrix get dup length array copy dup 5 CurrentValue put /Matrix exch put
+	dup /Matrix exch {load} exch send dup length array copy dup 5 CurrentValue put /Matrix exch put
 } def
 /Edited? {	% -- bool
 	/Was where {pop Value Was ne} {false} ifelse
@@ -444,7 +447,7 @@ DO /Field(#4)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Width)(/ResetValue {	% object -- value
-	/Width get 20 string cvs
+	/Width exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -475,7 +478,7 @@ DO /Field(Width)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Height)(/ResetValue {	% object -- value
-	/Height get 20 string cvs
+	/Height exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
@@ -506,7 +509,7 @@ DO /Field(Height)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Button(Visible)(/ResetValue {	% object -- value
-	/Visible? get {1} {0} ifelse
+	/Visible? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -583,7 +586,7 @@ dictend def
 dictend def
 /StyleIndex dictbegin /P 0 def /B 1 def /I 2 def /BI 3 def dictend def
 /ResetValue {	% object -- value
-	/FontName get FontIndex 1 index known {FontIndex exch get 0 get} {100 string cvs} ifelse
+	/FontName exch {load} exch send FontIndex 1 index known {FontIndex exch get 0 get} {100 string cvs} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -613,7 +616,7 @@ dictend def
 /MenuFontName /LucidaSans def
 /MenuFontSize 12 def
 DO /PullDown(FontSize)(/ResetValue {	% object -- value
-	/FontSize get cvi 20 string cvs
+	/FontSize exch {load} exch send cvi 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Label
@@ -678,7 +681,7 @@ dictend def
 dictend def
 /StyleIndex dictbegin /P 0 def /B 1 def /I 2 def /BI 3 def dictend def
 /ResetValue {	% object -- value
-	/FontName get FontIndex 1 index known {FontIndex exch get 1 get} {pop \(P\)} ifelse
+	/FontName exch {load} exch send FontIndex 1 index known {FontIndex exch get 1 get} {pop \(P\)} ifelse
 } def
 /CurrentValue {	% -- value
 	Label
@@ -708,7 +711,7 @@ dictend def
 /MenuFontName /LucidaSans def
 /MenuFontSize 12 def
 DO /ColorSelect(Stroke)(/ResetValue {	% object -- value
-	/Color get
+	/Color exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -725,7 +728,7 @@ DO /ColorSelect(Stroke)(/ResetValue {	% object -- value
 [1 0 0 1 390 5] 88 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Stroke:) DC
 DO /ColorSelect(Fill)(/ResetValue {	% object -- value
-	/FillColor get
+	/FillColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value

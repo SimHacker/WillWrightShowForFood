@@ -50,7 +50,7 @@ DO null DG
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(Label)(/ResetValue {	% object -- value
-	/Label get dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
+	/Label exch {load} exch send dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
 } def
 /CurrentValue {	% -- value
 	Value
@@ -81,7 +81,7 @@ DO /Field(Label)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /ColorSelect(ShadowColor)(/ResetValue {	% object -- value
-	/ShadowColor get
+	/ShadowColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -115,7 +115,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(MenuFontName)(/ResetValue {	% object -- value
-	/MenuFontName get 100 string cvs
+	/MenuFontName exch {load} exch send 100 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvn
@@ -146,7 +146,7 @@ DO /Field(MenuFontName)(/ResetValue {	% object -- value
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /PullDown(MenuFontSize)(/ResetValue {	% object -- value
-	/MenuFontSize get cvi 20 string cvs
+	/MenuFontSize exch {load} exch send cvi 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Label
@@ -176,7 +176,7 @@ DO /PullDown(MenuFontSize)(/ResetValue {	% object -- value
 /MenuFontName /LucidaSans def
 /MenuFontSize 12 def
 DO /ColorSelect(MenuFillColor)(/ResetValue {	% object -- value
-	/MenuFillColor get
+	/MenuFillColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -216,7 +216,7 @@ DO /Text(Value)(/Lines {	% string -- array: one item a line
 	\(\) exch {exch dup length 0 gt {\(\\n\) append} if exch dup type /stringtype ne {100 string cvs} if append} forall
 } def
 /ResetValue {	% object -- value
-	/Value get dup type /arraytype eq {Unlines} {pop \(\)} ifelse
+	/Value exch {load} exch send dup type /arraytype eq {Unlines} {pop \(\)} ifelse
 } def
 /CurrentValue {	% -- value
 	Value Lines
@@ -238,7 +238,7 @@ DO /Text(Value)(/Lines {	% string -- array: one item a line
 /Adjust /None def
 /tabWidth 56 def
 DO /Button(Shadow)(/ResetValue {	% object -- value
-	/ShadowSize get 0 gt {1} {0} ifelse
+	/ShadowSize exch {load} exch send 0 gt {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -263,7 +263,7 @@ DO /Button(Shadow)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(SetLabel)(/ResetValue {	% object -- value
-	/SetLabel? get {1} {0} ifelse
+	/SetLabel? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq

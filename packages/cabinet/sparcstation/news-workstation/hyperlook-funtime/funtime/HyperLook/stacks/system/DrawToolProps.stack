@@ -65,7 +65,7 @@ DO null DG
 /Editable? true def
 /Objects [] def
 DO /ColorSelect(ActiveColor)(/ResetValue {	% object -- value
-	/ActiveColor get
+	/ActiveColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -82,7 +82,7 @@ DO /ColorSelect(ActiveColor)(/ResetValue {	% object -- value
 [1 0 0 1 415 260] 130 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll:) DC
 DO /ColorSelect(PaperColor)(/ResetValue {	% object -- value
-	/PaperColor get
+	/PaperColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -99,7 +99,7 @@ DO /ColorSelect(PaperColor)(/ResetValue {	% object -- value
 [1 0 0 1 415 227] 130 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Paper:) DC
 DO /ColorSelect(PaperOutsideColor)(/ResetValue {	% object -- value
-	/PaperOutsideColor get
+	/PaperOutsideColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -116,7 +116,7 @@ DO /ColorSelect(PaperOutsideColor)(/ResetValue {	% object -- value
 [1 0 0 1 415 194] 130 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Border:) DC
 DO /ColorSelect(GridColor)(/ResetValue {	% object -- value
-	/GridColor get
+	/GridColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -133,7 +133,7 @@ DO /ColorSelect(GridColor)(/ResetValue {	% object -- value
 [1 0 0 1 415 161] 130 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Grid:) DC
 DO /ColorSelect(MarkerColor)(/ResetValue {	% object -- value
-	/MarkerColor get
+	/MarkerColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -150,7 +150,7 @@ DO /ColorSelect(MarkerColor)(/ResetValue {	% object -- value
 [1 0 0 1 415 128] 130 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Markers:) DC
 DO /Button(Editable)(/ResetValue {	% object -- value
-	/Editable? get {1} {0} ifelse
+	/Editable? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -175,7 +175,7 @@ DO /Button(Editable)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(GridLines)(/ResetValue {	% object -- value
-	/GridLines? get {1} {0} ifelse
+	/GridLines? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq

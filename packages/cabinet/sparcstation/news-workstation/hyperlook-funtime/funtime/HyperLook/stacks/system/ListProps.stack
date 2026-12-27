@@ -56,7 +56,7 @@ DO /Text(Value)(/Lines {	% string -- array: one item a line
 	\(\) exch {exch dup length 0 gt {\(\\n\) append} if exch dup type /stringtype ne {100 string cvs} if append} forall
 } def
 /ResetValue {	% object -- value
-	/Value get dup type /arraytype eq {Unlines} {pop \(\)} ifelse
+	/Value exch {load} exch send dup type /arraytype eq {Unlines} {pop \(\)} ifelse
 } def
 /CurrentValue {	% -- value
 	Value Lines
@@ -78,7 +78,7 @@ DO /Text(Value)(/Lines {	% string -- array: one item a line
 /Adjust /None def
 /tabWidth 56 def
 DO /ColorSelect(SelectionColor)(/ResetValue {	% object -- value
-	/SelectionColor get
+	/SelectionColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -95,7 +95,7 @@ DO /ColorSelect(SelectionColor)(/ResetValue {	% object -- value
 [1 0 0 1 420 207] 125 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Selection:) DC
 DO /ColorSelect(ScrollColor)(/ResetValue {	% object -- value
-	/ScrollColor get
+	/ScrollColor exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -112,7 +112,7 @@ DO /ColorSelect(ScrollColor)(/ResetValue {	% object -- value
 [1 0 0 1 420 172] 125 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll Act:) DC
 DO /ColorSelect(ScrollFill)(/ResetValue {	% object -- value
-	/ScrollFill get
+	/ScrollFill exch {load} exch send
 } def
 /CurrentValue {	% -- value
 	Value
@@ -129,7 +129,7 @@ DO /ColorSelect(ScrollFill)(/ResetValue {	% object -- value
 [1 0 0 1 420 137] 125 28 2 #g null DG
 /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll Fill:) DC
 DO /Button(Editable)(/ResetValue {	% object -- value
-	/Editable? get {1} {0} ifelse
+	/Editable? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -154,7 +154,7 @@ DO /Button(Editable)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Required)(/ResetValue {	% object -- value
-	/Required? get {1} {0} ifelse
+	/Required? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -179,7 +179,7 @@ DO /Button(Required)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Exclusive)(/ResetValue {	% object -- value
-	/Exclusive? get {1} {0} ifelse
+	/Exclusive? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -204,7 +204,7 @@ DO /Button(Exclusive)(/ResetValue {	% object -- value
 /ButtonType /Check def
 /DrawingData null def
 DO /Button(Boxed)(/ResetValue {	% object -- value
-	/Boxed? get {1} {0} ifelse
+	/Boxed? exch {load} exch send {1} {0} ifelse
 } def
 /CurrentValue {	% -- value
 	Value 1 eq
@@ -246,7 +246,7 @@ DO /Field(#2)()BO
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
 DO /Field(FocusNr)(/ResetValue {	% object -- value
-	/FocusNr get 20 string cvs
+	/FocusNr exch {load} exch send 20 string cvs
 } def
 /CurrentValue {	% -- value
 	Value cvi
