@@ -83,53 +83,49 @@ later.
 
 ## The bugs as found
 
-The lists below are the bugs as they were found, most now fixed (above).
+The bugs as they were found, one a line, its file and line after it; most are now fixed (above).
 
 ### First: what people see
 
 Bugs a person playing SimCity or using HyperLook runs into.
 
-| Where | The bug |
-|---|---|
-| `SimCity/Stacks/SimCityMap.stack:1148` | Detroit's help text says 1927; the scenario and its label say 1972. The text is split across two strings ("…MI 1" and "927…"), so first find out why before changing it |
-| `SimCity/Stacks/Audio.stack:516` | The audio window's bottom-left corner does not resize it: its `OnMouse` is `NIL /OnSizeObj MyStack` with no `Send` (the other corner has it), and leaves three things on the stack |
-| `SimCity/Stacks/SimCitySurveyor.stack:712` | The surveyor's three-view card has no left edge on its window |
-| `SimCity/Stacks/SimCityFundSlider.class:64` | The budget sliders' repeat delay is given to the number field, not the slider |
-| `SimCity/Stacks/SimCityMarble.script:20` | The marble may never be drawn: nothing in 1.5 calls `DrawStackShape`, and its picture is read from `/tmp`, which nothing provides |
-| `demos/CAM/LavaLamp.stack:86` | The Lava Lamp's script defines `OnOpen` twice, so its bubble timer never starts; with the first restored, `SetSpeed` would divide by zero (Speed is 0) and `Draw` beeps. Needs care, and a picture of the real thing to match |
-| `HyperLook/src/HyperLook/capture.ps:293` | `/initgrahics` is misspelled, so capturing a drawing fails at `initgraphics` |
-| `HyperLook/src/HyperLook/capture.ps:229` | `grestoreall` calls itself while capturing; `/grestoreall $OPNL` was meant |
-| `HyperLook/src/HyperLook/Button.class:351` | A check box's best size uses `ButtonSize`, which nothing defines (the slot is `ButtonWidth`) |
-| `HyperLook/src/HyperLook/Field.class:865` | A transparent field passes each click to its parent twice |
-| `HyperLook/src/HyperLook/List.class:571` | A long list can scroll back to the top on layout: `Top` is held to the selection's length, not the list's |
-| `HyperLook/stacks/system/SaveStack.stack:162` | Typing a stack's name clears a field called Message that this stack does not have (copied from OpenStack) |
-| `HyperLook/stacks/system/Clipboard.stack:46` | Getting the clipboard as `/Any` leaves no type for `Type2Msg` |
-| `HyperLook/stacks/system/ResourceMgr.stack:1016` | The Used field sends `CheckConflicts` to a parent that does not define it |
-| `HyperLook/stacks/system/Input.stack:28` | Cancel and Apply run a procedure response instead of passing it on |
-| `HyperLook/src/HyperLook/DrawTool.class:2483` | Flip shears a rotated object instead of mirroring it (only one matrix entry changes sign) |
-| `HyperLook/src/HyperLook/DrawTool.class:2710` | A clipped group can reorder its members, changing which one is the clip |
-| `HyperLook/src/HyperLook/DrawTool.class:4228` | A new drawing keeps the last file name: `RevObjects` is promoted twice where `RevFileName` was meant |
+- Detroit's help text says 1927; the scenario and its label say 1972. The text is split across two strings ("…MI 1" and "927…"), so first find out why before changing it (`SimCityMap.stack:1148`)
+- The audio window's bottom-left corner does not resize it: its `OnMouse` is `NIL /OnSizeObj MyStack` with no `Send` (the other corner has it), and leaves three things on the stack (`Audio.stack:516`)
+- The surveyor's three-view card has no left edge on its window (`SimCitySurveyor.stack:712`)
+- The budget sliders' repeat delay is given to the number field, not the slider (`SimCityFundSlider.class:64`)
+- The marble may never be drawn: nothing in 1.5 calls `DrawStackShape`, and its picture is read from `/tmp`, which nothing provides (`SimCityMarble.script:20`)
+- The Lava Lamp's script defines `OnOpen` twice, so its bubble timer never starts; with the first restored, `SetSpeed` would divide by zero (Speed is 0) and `Draw` beeps. Needs care, and a picture of the real thing to match (`LavaLamp.stack:86`)
+- `/initgrahics` is misspelled, so capturing a drawing fails at `initgraphics` (`capture.ps:293`)
+- `grestoreall` calls itself while capturing; `/grestoreall $OPNL` was meant (`capture.ps:229`)
+- A check box's best size uses `ButtonSize`, which nothing defines (the slot is `ButtonWidth`) (`Button.class:351`)
+- A transparent field passes each click to its parent twice (`Field.class:865`)
+- A long list can scroll back to the top on layout: `Top` is held to the selection's length, not the list's (`List.class:571`)
+- Typing a stack's name clears a field called Message that this stack does not have (copied from OpenStack) (`SaveStack.stack:162`)
+- Getting the clipboard as `/Any` leaves no type for `Type2Msg` (`Clipboard.stack:46`)
+- The Used field sends `CheckConflicts` to a parent that does not define it (`ResourceMgr.stack:1016`)
+- Cancel and Apply run a procedure response instead of passing it on (`Input.stack:28`)
+- Flip shears a rotated object instead of mirroring it (only one matrix entry changes sign) (`DrawTool.class:2483`)
+- A clipped group can reorder its members, changing which one is the clip (`DrawTool.class:2710`)
+- A new drawing keeps the last file name: `RevObjects` is promoted twice where `RevFileName` was meant (`DrawTool.class:4228`)
 
 ### Second: what builds up over a long session
 
 Things left on the operand or dictionary stack, and files and pipes never closed. Each is small;
 in a session that runs for hours, as a museum's does, they add up.
 
-| Where | What is left behind |
-|---|---|
-| `HyperLook/stacks/system/OpenDir.stack:44` | a null on the caller's stack (five pushed, four taken) |
-| `HyperLook/stacks/system/SaveStack.stack:249` | a value from the directory menu's `OnOpen` |
-| `HyperLook/stacks/system/Clipboard.stack:319` | the card number, when out of range |
-| `HyperLook/stacks/system/ResourceMgr.stack:46` | the path of each drawing opened; the `ls` pipes are never closed |
-| `HyperLook/stacks/misc/PrinterQueue.stack:353` | the rest of the selected line; its pipes are never closed |
-| `HyperLook/stacks/misc/TuringInfo.stack:1088` | the movie's file, never closed |
-| `HyperLook/src/HyperLook/Stack.class:403` | the event, after a middle click on an icon |
-| `HyperLook/src/HyperLook/StackFrame.class:889` | a dictionary on the dictionary stack, from `GenDraw` |
-| `HyperLook/src/HyperLook/DrawTool.class:4116` | a name, from `OnAdjust`, and the tool left at Select |
-| `HyperLook/src/HyperLook/DrawTool.class:1247` | not a leak but a shared change: `SetProps` uses `store` where the rest use `promote`, which can change every DrawTool's settings at once |
-| `SimCity/Stacks/SimCityNotice.script:155` | `TARGET`, from No |
-| `SimCity/Stacks/SimCityNotice.script:94`, `SimCity/Stacks/SimCity.script:107` | a dictionary per bulge (harmless: the process ends) |
-| `SimCity/Stacks/SimTNTTextField.class:41` | an event under the answer, when the field is numb |
+- A null on the caller's stack (five pushed, four taken) (`OpenDir.stack:44`)
+- A value from the directory menu's `OnOpen` (`SaveStack.stack:249`)
+- The card number, when out of range (`Clipboard.stack:319`)
+- The path of each drawing opened; the `ls` pipes are never closed (`ResourceMgr.stack:46`)
+- The rest of the selected line; its pipes are never closed (`PrinterQueue.stack:353`)
+- The movie's file, never closed (`TuringInfo.stack:1088`)
+- The event, after a middle click on an icon (`Stack.class:403`)
+- A dictionary on the dictionary stack, from `GenDraw` (`StackFrame.class:889`)
+- A name, from `OnAdjust`, and the tool left at Select (`DrawTool.class:4116`)
+- Not a leak but a shared change: `SetProps` uses `store` where the rest use `promote`, which can change every DrawTool's settings at once (`DrawTool.class:1247`)
+- `TARGET`, from No (`SimCityNotice.script:155`)
+- A dictionary per bulge (harmless: the process ends) (`SimCityNotice.script:94`, `SimCity.script:107`)
+- An event under the answer, when the field is numb (`SimTNTTextField.class:41`)
 
 ### Third: tidying
 
@@ -152,14 +148,31 @@ Wrong documentation strings, dead code, and slips that do no harm.
 
 **HyperLook Funtime:**
 
-1. **The stack editor** ([EDITOR.md](EDITOR.md)): edit mode, select, move, resize, save, and the
-   stack loads again unchanged; then the property sheets, from the manual's screenshots and text,
-   with the per-class menu of objects the sheet has already edited; then the script sheet, so
-   scripts are edited live. One editor with switches, its fancy features (double-buffered
-   dragging) on by default once they work.
-2. **Funtime on the published disks**: `build.sh finish`, then every snapshot that runs on them
-   remade (`sparc-snap.mjs rebuild`), and catalog entries for HyperLook Funtime and for SimCity
-   on Funtime, beside the shipped runtime's.
+1. **The stack editor** ([EDITOR.md](EDITOR.md)), the one thing that makes Funtime more than
+   the runtime, and not yet in it. Every stack, HyperLook's, the demos' (CAM, the Clocks, Happy)
+   and SimCity's, lists its `#StackEditor` object, but the class behind it is still the runtime's
+   dummy, which answers Meta-E with "This is a run-time stack". The real editor is being written
+   as [funtime/HyperLook/src/HyperLook/editor.ps](funtime/HyperLook/src/HyperLook/editor.ps), a
+   subclass of the dummy that a `%%funtime` block at the end of `StackEditor.class` will load in
+   its place, so one class edits every stack:
+   - written, not yet loaded or tried: edit mode taking the stack canvas's handlers and giving
+     them back; select by click (again for the one below), by the middle button (add or take
+     out) and by a rubber band; move and size with outlines on an overlay, snapping to
+     `EditorGrid`, Control for one axis; nudge by the keypad's arrows; Delete, Cut, Copy, Paste
+     (onto `PasteTo`), Duplicate; To Front, To Back, the four aligns; Save, Save as, Revert;
+     the manual's edit-mode menus (Look, Edit, Stack, Card, Object) with their Meta keys;
+   - to do before it works on SimCity: SimCity's TNT widgets (`SimTNTPanel`,
+     `SimTNTScrollList`, `SimTNTTextField`) are canvases of their own, which take clicks before
+     the stack does; their `Numb?` goes true in edit mode too, so a click on the map or a list
+     reaches the editor;
+   - then: the property sheets (`ObjectProps` and one per class, from the manual's screenshots
+     and text, with the per-class menu of objects the sheet has already edited) and the script
+     sheet, so scripts are edited live; double buffering, on by default once it works.
+2. **Funtime on the published disks**: done (27 December 2026). `build.sh finish` put it on the
+   published disks and every snapshot was remade on them. The Machine Room lists HyperLook
+   Funtime and SimCity on Funtime beside the shipped runtime's; HyperLook Funtime, the shipped
+   HyperLook and CAM are saved with HyperLook's own window up, past the Introduction. Their
+   descriptions say the editor is being rebuilt; they say it works once item 1 is loaded.
 3. **`funtime/INDEX.md` made again** (`tools/funtime-index.py`): its line numbers changed with
    the comments.
 4. **The history readable on the workstation**: the LaTeX papers typeset to PostScript for the
@@ -186,7 +199,8 @@ Wrong documentation strings, dead code, and slips that do no harm.
 **SimCity's interface:**
 
 1. **The bugs above**, the visible ones first.
-2. **Editable**: once the editor works, every SimCity window can be opened in edit mode and its
+2. **Editable**: the point of SimCity on Funtime. Once the editor (item 1 above) is loaded and
+   the TNT widgets go numb in edit mode, every SimCity window can be opened in edit mode and its
    property sheets, so its layout, labels, pie menus and scripts can be changed and saved.
 3. **Micropolis behind it**: the Micropolis engine (WebAssembly) in place of the `sim` binary,
    speaking the same messages ([GOALS.md](GOALS.md), [MACHINE-ROOM.md](MACHINE-ROOM.md)).
