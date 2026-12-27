@@ -72,7 +72,8 @@ export async function answer({ method, path, url, request, user, cookies }) {
 		return ok();
 	}
 	if (a === 'users' && b && c === 'login' && method === 'POST') {
-		const sha512 = (await request.text()).trim();
+		// The SHA-512 as Snap!'s client sends it, raw; quoted, as other clients may.
+		const sha512 = (await request.text()).trim().replace(/^"(.*)"$/, '$1');
 		const found = await verifySnapLogin(b, sha512);
 		if (!found) return fail('Wrong user name or password.', 401);
 		const token = newSessionToken();

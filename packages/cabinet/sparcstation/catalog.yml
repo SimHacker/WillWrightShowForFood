@@ -265,6 +265,8 @@ entries:
   - id: self-4
     title: SPARCstation Self
     path: systems/news-workstation/self-4
+    # Hidden until its recipe works on the 27 December disks: Self's mailbox (room.self) stops answering (FIXES: self-4 recipe).
+    enabled: false
     name: "Self 4.0"
     also: [languages]
     was: [languages/self-4]
@@ -276,6 +278,8 @@ entries:
   - id: self-4-guest
     title: SPARCstation Self, Joining a World
     path: systems/news-workstation/self-4/join
+    # Hidden until its recipe works on the 27 December disks: Self's mailbox (room.self) stops answering (FIXES: self-4 recipe).
+    enabled: false
     name: "Join: opened by a world's invite link"
     also: [languages]
     description: "The page for someone invited into another person's Self 4.0 world: the link they send opens it. This workstation runs no Self of its own, though it has one; the inviter's Self opens a window onto its world here, with a hand for you in it, so you both work on the same objects. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen."
