@@ -27,9 +27,13 @@ ClassTextField [ ] classbegin
 
     % event -- bool
     % Control down, or the HyperLook object (Parent's /Target) says its stack is iconized.
+    % Fixed (Claude Opus 5.5, medium effort, 27 December 2026): numb in edit mode too, when the
+    % stack's #StackEditor has EditMode? true (editor.ps), so a click on this TNT widget goes up to
+    % the stack's canvas and the editor selects it, as on any HyperLook object. Plain PostScript
+    % only (known, get), as TNT runs this outside HyperLook's dictionaries.
     /Numb? {
         /Control /modifierdown? ClassKeyboard send     % event bool
-        { pop true } { pop /Iconized? Parent /Target get send } ifelse
+        { pop true } { pop Parent /Target get dup /Iconized? exch send exch /MyStack get /ObjectDict get dup /#StackEditor known { /#StackEditor get dup /EditMode? known { /EditMode? get } { pop false } ifelse } { pop false } ifelse or } ifelse
     } def
 
     % event -- bool

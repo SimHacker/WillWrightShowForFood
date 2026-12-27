@@ -148,31 +148,30 @@ Wrong documentation strings, dead code, and slips that do no harm.
 
 **HyperLook Funtime:**
 
-1. **The stack editor** ([EDITOR.md](EDITOR.md)), the one thing that makes Funtime more than
-   the runtime, and not yet in it. Every stack, HyperLook's, the demos' (CAM, the Clocks, Happy)
-   and SimCity's, lists its `#StackEditor` object, but the class behind it is still the runtime's
-   dummy, which answers Meta-E with "This is a run-time stack". The real editor is being written
-   as [funtime/HyperLook/src/HyperLook/editor.ps](funtime/HyperLook/src/HyperLook/editor.ps), a
-   subclass of the dummy that a `%%funtime` block at the end of `StackEditor.class` will load in
-   its place, so one class edits every stack:
-   - written, not yet loaded or tried: edit mode taking the stack canvas's handlers and giving
-     them back; select by click (again for the one below), by the middle button (add or take
-     out) and by a rubber band; move and size with outlines on an overlay, snapping to
-     `EditorGrid`, Control for one axis; nudge by the keypad's arrows; Delete, Cut, Copy, Paste
-     (onto `PasteTo`), Duplicate; To Front, To Back, the four aligns; Save, Save as, Revert;
-     the manual's edit-mode menus (Look, Edit, Stack, Card, Object) with their Meta keys;
-   - to do before it works on SimCity: SimCity's TNT widgets (`SimTNTPanel`,
-     `SimTNTScrollList`, `SimTNTTextField`) are canvases of their own, which take clicks before
-     the stack does; their `Numb?` goes true in edit mode too, so a click on the map or a list
-     reaches the editor;
-   - then: the property sheets (`ObjectProps` and one per class, from the manual's screenshots
-     and text, with the per-class menu of objects the sheet has already edited) and the script
-     sheet, so scripts are edited live; double buffering, on by default once it works.
+1. **The stack editor** ([EDITOR.md](EDITOR.md)): in, and working for layout (27 December
+   2026). [funtime/HyperLook/src/HyperLook/editor.ps](funtime/HyperLook/src/HyperLook/editor.ps)
+   is a subclass of the runtime's dummy that a `%%funtime` block at the end of
+   `StackEditor.class` loads in its place, so the one class edits every stack: HyperLook's, the
+   demos' (CAM, the Clocks, Happy) and SimCity's. SimCity's TNT widgets (`SimTNTPanel`,
+   `SimTNTScrollList`, `SimTNTTextField`) go numb in edit mode, so a click on a map or a list
+   reaches the editor.
+   - tried on the workstation (`probe-funtime-editor.yml`): edit mode on HyperLook's own window,
+     the Tools button selected by a click and dragged down, snapped to the grid; SimCity's
+     Welcome window and its scenario chooser in edit mode, a scenario button selected and
+     moved;
+   - written, not yet tried one by one: Meta-E in and out (the Edit menu's Edit Mode has its
+     key), the middle button and the rubber band, sizing by a corner, Control for one axis, the
+     keypad's arrows, Delete, Cut, Copy, Paste, Duplicate, To Front, To Back, the aligns, Save,
+     Save as, Revert, the edit-mode menus (Look, Edit, Stack, Card, Object); the TNT widgets
+     going numb (a running city's map);
+   - to do: the selection drawn brighter (it is inverted, which shows faintly on SimCity's grey);
+     the property sheets (`ObjectProps` and one per class, from the manual's screenshots and
+     text, with the per-class menu of objects the sheet has already edited) and the script sheet,
+     so scripts are edited live; double buffering, on by default once it works.
 2. **Funtime on the published disks**: done (27 December 2026). `build.sh finish` put it on the
    published disks and every snapshot was remade on them. The Machine Room lists HyperLook
    Funtime and SimCity on Funtime beside the shipped runtime's; HyperLook Funtime, the shipped
-   HyperLook and CAM are saved with HyperLook's own window up, past the Introduction. Their
-   descriptions say the editor is being rebuilt; they say it works once item 1 is loaded.
+   HyperLook and CAM are saved with HyperLook's own window up, past the Introduction.
 3. **`funtime/INDEX.md` made again** (`tools/funtime-index.py`): its line numbers changed with
    the comments.
 4. **The history readable on the workstation**: the LaTeX papers typeset to PostScript for the
@@ -199,9 +198,9 @@ Wrong documentation strings, dead code, and slips that do no harm.
 **SimCity's interface:**
 
 1. **The bugs above**, the visible ones first.
-2. **Editable**: the point of SimCity on Funtime. Once the editor (item 1 above) is loaded and
-   the TNT widgets go numb in edit mode, every SimCity window can be opened in edit mode and its
-   property sheets, so its layout, labels, pie menus and scripts can be changed and saved.
+2. **Editable**: the point of SimCity on Funtime. Every SimCity window opens in edit mode
+   (item 1 above), its objects moved, sized, copied and deleted and the stack saved; with the
+   property and script sheets, its labels, pie menus and scripts too.
 3. **Micropolis behind it**: the Micropolis engine (WebAssembly) in place of the `sim` binary,
    speaking the same messages ([GOALS.md](GOALS.md), [MACHINE-ROOM.md](MACHINE-ROOM.md)).
 4. **Sound**: the audio server's protocol worked out and served, so the pie menus speak their

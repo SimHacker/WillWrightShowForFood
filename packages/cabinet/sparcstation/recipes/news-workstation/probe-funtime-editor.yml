@@ -1,0 +1,78 @@
+recipe: probe-funtime-editor
+about: >
+  The stack editor on HyperLook Funtime, on the work disks (build.sh funtime): starts Funtime's
+  HyperLook and SimCity as probe-funtime does, puts HyperLook's own window in edit mode, selects
+  its Tools button with a click, drags it down, and prints the editor's state; then the same on
+  SimCity's Welcome window and its scenario chooser. Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: /home/SimCity-Funtime/SimCity &
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [700, 40]
+    note: the top jet term, where SimCity's Welcome window doesn't cover it
+  - shell: "echo 'NIL /StartEditMode (system) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - wait: { stable: 3, screen: 2 }
+  - shot: edit-on
+  - shell: "echo '(system) FindStack /ObjectDict get /#StackEditor get dup /EditMode? known { /EditMode? get } { pop (no EditMode) } ifelse ==' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - home
+  - click: [1053, 88]
+    note: the Tools button of HyperLook's window
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: selected
+  - drag: { from: [1053, 88], to: [1053, 150], button: left }
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: moved
+  - click: [700, 40]
+  - shell: "echo '(system) FindStack /ObjectDict get /#StackEditor get /Selection get { /ObjectName get == } forall' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - shot: state
+  - shell: "echo 'NIL /StopEditMode (system) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - shell: "echo 'NIL /StartEditMode (SimCityNotice) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - home
+  - click: [240, 140]
+    note: the middle of SimCity's Welcome window (SimCityNotice's Welcome card)
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: welcome-selected
+  - click: [700, 40]
+  - shell: "echo 'NIL /StartEditMode (SimCityMap) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 6
+  - home
+  - click: [97, 720]
+    note: the Dullsville scenario button in the chooser (SimCityMap)
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: chooser-selected
+  - drag: { from: [97, 720], to: [260, 720], button: left }
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: chooser-moved

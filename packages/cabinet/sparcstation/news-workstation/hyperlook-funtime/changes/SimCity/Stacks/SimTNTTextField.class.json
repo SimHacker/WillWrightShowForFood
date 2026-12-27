@@ -3,5 +3,10 @@
   "why": "when numb, SelectionStart left the event under its false; TNT's SelectionStart answers only a boolean",
   "shipped": "Parent put dup sendevent",
   "now": "Parent put sendevent"
+ },
+ {
+  "why": "numb in edit mode too, so the stack editor gets clicks on SimCity's TNT widgets (27 December 2026)",
+  "shipped": "{ pop /Iconized? Parent /Target get send }",
+  "now": "{ pop Parent /Target get dup /Iconized? exch send exch /MyStack get /ObjectDict get dup /#StackEditor known { /#StackEditor get dup /EditMode? known { /EditMode? get } { pop false } ifelse } { pop false } ifelse or }"
  }
 ]

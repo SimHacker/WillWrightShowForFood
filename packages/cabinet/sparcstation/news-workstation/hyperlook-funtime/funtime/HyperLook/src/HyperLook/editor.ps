@@ -70,37 +70,37 @@
     % ------------------------------------------------------------------
     % Edit mode.
 
-    % The canvas handlers edit mode takes, each a procedure run in the stack (Stack.class
-    % InitStack has the browse ones), sending the event on to this editor.
-    /EditHandlers [
-        /OnLeft /EditOnLeft
-        /OnMiddle /EditOnMiddle
-        /OnRight /EditOnRight
-        /OnMeta /EditOnMeta
-        /OnAscii /EditOnAscii
-        /OnCut /EditCut
-        /OnCopy /EditCopy
-        /OnPaste /EditPaste
-        /OnProps /EditOnProps
-    ] def
+    % The canvas handlers edit mode takes (Stack.class InitStack has the browse ones): each
+    % slot of the stack canvas, and the editor method it goes to instead.
+    /EditHandlers 12 dict dup begin
+        /OnLeft /EditOnLeft def
+        /OnMiddle /EditOnMiddle def
+        /OnRight /EditOnRight def
+        /OnMeta /EditOnMeta def
+        /OnAscii /EditOnAscii def
+        /OnCut /EditCut def
+        /OnCopy /EditCopy def
+        /OnPaste /EditPaste def
+        /OnProps /EditOnProps def
+    end def
 
-    % Take the canvas's handlers, set the edit cursor, say so.    % --
+    % Take the canvas's handlers: keep each old one in Saved (null where the slot was not   % --
+    % there), and put in a procedure, run in the stack as the canvas runs its handlers,
+    % that sends the event on: { NIL /EditOnLeft StackEditor Send }. Then the edit cursor.
     /EditModeOn {
         EditMode? not {
             /EditMode? true promote
             /Selection [ ] promote
             /Hilited? true promote
             /Saved 20 dict promote
-            MyCanvas begin
-                0 2 //EditHandlers length 1 sub {
-                    //EditHandlers 1 index get                % i slot
-                    dup currentdict 1 index known { load } { pop null } ifelse
-                    //Saved 3 1 roll put                     % Saved[slot] = old
-                    //EditHandlers exch 1 add get            % method
-                    [ //NIL 3 -1 roll /StackEditor cvx /Send cvx ] cvx
-                    //EditHandlers 2 index get exch def      % (fixed below)
-                } for
-            end
+            EditHandlers {                                          % slot method
+                exch                                                % method slot
+                MyCanvas 1 index known { MyCanvas 1 index get } { null } ifelse   % method slot old
+                Saved 2 index 3 -1 roll put                         % method slot
+                exch                                                % slot method
+                [ /NIL cvx 3 -1 roll /StackEditor cvx /Send cvx ] cvx   % slot proc
+                MyCanvas 3 1 roll put
+            } forall
             /xhair MyCanvas SetCursor
             (Edit mode: Meta-E for browse mode) ShowStatus
         } if
@@ -111,9 +111,7 @@
         EditMode? {
             XorSelection
             /Selection [ ] promote
-            MyCanvas begin
-                Saved { dup null eq { pop currentdict exch undef } { def } ifelse } forall
-            end
+            Saved { dup null eq { pop MyCanvas exch undef } { MyCanvas 3 1 roll put } ifelse } forall
             /Saved null promote
             /EditMode? false promote
             /hand2 MyCanvas SetCursor
@@ -142,7 +140,7 @@
 
     % Invert the selection on the stack canvas: drawing it twice takes it away.   % --
     /XorSelection {
-        EditMode? Hilited? and Selection length 0 gt and {
+        EditMode? Hilited? and Selection length 0 gt and MyStack /Showing? get and {
             gsave
                 MyCanvas setcanvas
                 DrawSelection
@@ -172,16 +170,25 @@
 
     /Selected? { false exch Selection { 1 index eq { exch pop true exch } if } forall pop } def  % obj -- bool
 
+    % The array without obj.                                      % array obj -- array
+    /Without { [ 3 1 roll exch { 2 copy eq { pop } { exch } ifelse } forall pop ] } def
+
+    % Where obj is in the array, or -1.                            % array obj -- index
+    /IndexIn {
+        5 dict begin
+            /o exch def /a exch def
+            -1 0 1 a length 1 sub { dup a exch get o eq { exch pop exit } { pop } ifelse } for
+        end
+    } def
+
     % From StackFrame, Card, BackGround: select one object, or none (null).   % [obj|null] --
     /SelectObject {
-        EditMode? { dup null eq { pop [ ] } { [ exch ] } ifelse SetSelection } { pop } if
+        EditMode? { dup null eq { pop [ ] } { [ exch ] } ifelse SetSelection } { pop } ifelse
     } def
 
     % From CardObject's ClearObj and destroyobj: it is going.     % [obj] --
     /DeSelectObject {
-        EditMode? {
-            [ Selection { 2 copy eq { pop } { exch } ifelse } forall pop ] SetSelection
-        } { pop } if
+        EditMode? { Selection exch Without SetSelection } { pop } ifelse
     } def
 
     /StackReshaped { } def
@@ -211,21 +218,20 @@
     % The selected object with a corner within 6 points of the pointer, and the corner
     % opposite it, which stays put while it is sized.             % x y -- obj fx fy true | false
     /CornerHit {
-        10 dict begin
-            /py exch def /px exch def
-            false Selection {
-                dup ObjRect /h exch def /w exch def /y exch def /x exch def
-                [ x y x w add y h add ] /r exch def
-                % Each corner (cx cy) with its opposite (ox oy).
-                [ [ x y x w add y h add ] [ x w add y x y h add ] [ x y h add x w add y ]
-                  [ x w add y h add x y ] ] {
+        12 dict begin
+            /py exch def /px exch def /found false def
+            Selection {
+                /o exch def
+                o ObjRect /h exch def /w exch def /y exch def /x exch def
+                % Each corner, cx cy, with the one opposite it, ox oy.
+                [ [ x y x w add y h add ] [ x w add y x y h add ]
+                  [ x y h add x w add y ] [ x w add y h add x y ] ] {
                     aload pop /oy exch def /ox exch def /cy exch def /cx exch def
-                    cx px sub abs 6 le cy py sub abs 6 le and {
-                        exch pop ox oy true exit
-                    } if
+                    cx px sub abs 6 le cy py sub abs 6 le and { /found true def exit } if
                 } forall
-                dup true eq { exit } { pop } ifelse
+                found { exit } if
             } forall
+            found { o ox oy true } { false } ifelse
         end
     } def
 
@@ -241,31 +247,26 @@
     /EditOnLeft {
         MyCanvas setcanvas
         mouselevel 2 ge {
+            % A double click: the object's Info.
             Hits dup length 0 gt { 0 get NIL /Info 3 -1 roll Send } { pop } ifelse
         } {
-            LastX LastY CornerHit {
-                ResizeObject
-            } {
+            LastX LastY CornerHit { ResizeObject } {
                 Hits dup length 0 eq {
+                    % On nothing: none selected, and a drag is a rubber band.
                     pop [ ] SetSelection
                     track_state /mouse_drag eq { RubberBand } if
                 } {
-                    dup 0 get Selected? {
-                        track_state /mouse_drag eq { pop MoveSelection } {
-                            % A click on the selection: the next object down, round to the top.
-                            dup length 1 gt {
-                                Selection 0 get exch dup length 0 exch 1 sub 1 exch {
-                                    1 index 1 index get 3 index eq { 1 add exit } if pop
-                                } for
-                                % hits index|nothing: take the one after the selected one
-                                dup type /integertype eq {
-                                    1 index length mod get exch pop
-                                } { pop 0 get exch pop } ifelse
-                                [ exch ] SetSelection
-                            } { pop } ifelse
+                    % Under the pointer: is the selected object among them?
+                    Selection length 1 eq { dup Selection 0 get IndexIn } {
+                        dup 0 get Selected? { 0 } { -1 } ifelse
+                    } ifelse                                         % hits index
+                    dup 0 ge {
+                        track_state /mouse_drag eq { pop pop MoveSelection } {
+                            % A click on it again: the next one down, round to the top.
+                            1 add 1 index length mod get [ exch ] SetSelection
                         } ifelse
                     } {
-                        0 get [ exch ] SetSelection
+                        pop 0 get [ exch ] SetSelection
                         track_state /mouse_drag eq { MoveSelection } if
                     } ifelse
                 } ifelse
@@ -347,9 +348,7 @@
     /EditOnMiddle {
         MyCanvas setcanvas
         Hits dup length 0 gt {
-            0 get dup Selected? {
-                [ Selection { 2 copy eq { pop } { exch } ifelse } forall pop ]
-            } { [ Selection { } forall 4 -1 roll ] } ifelse
+            0 get dup Selected? { Selection exch Without } { Selection [ 3 -1 roll ] append } ifelse
             SetSelection
         } { pop } ifelse
     } def
@@ -423,7 +422,7 @@
             XorSelection
             Selection {
                 3 copy /Matrix get dup 4 get 4 -1 roll add exch 5 get 3 -1 roll add
-                2 array astore /Move 3 -1 roll Send pop pop
+                2 array astore /Move 3 -1 roll Send
             } forall
             pop pop
             XorSelection
@@ -449,11 +448,11 @@
             MyStack /Updated? true put
         } { pop beep } ifelse
     } def
-    % Each: first-rect obj-rect -- x y
-    /EditAlignLeft { { exch 0 get exch 1 get } Align } def
-    /EditAlignRight { { aload pop pop exch pop exch aload pop pop pop exch add exch sub exch } Align } def
-    /EditAlignTop { { exch aload pop exch pop add exch aload pop exch pop exch pop sub exch 0 get exch } Align } def
-    /EditAlignBottom { { 0 get exch 1 get } Align } def
+    % Each: first's rectangle, the object's, as [x y w h] -- the object's new x y.
+    /EditAlignLeft { { 2 dict begin /r exch def /f exch def f 0 get r 1 get end } Align } def
+    /EditAlignRight { { 2 dict begin /r exch def /f exch def f 0 get f 2 get add r 2 get sub r 1 get end } Align } def
+    /EditAlignTop { { 2 dict begin /r exch def /f exch def r 0 get f 1 get f 3 get add r 3 get sub end } Align } def
+    /EditAlignBottom { { 2 dict begin /r exch def /f exch def r 0 get f 1 get end } Align } def
 
     /EditBrowse { NIL /StopEditMode MyStack Send } def
 

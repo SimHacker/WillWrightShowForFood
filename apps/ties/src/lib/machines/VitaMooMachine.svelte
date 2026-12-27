@@ -9,6 +9,25 @@
 	// display: this page with ?view=stage, which shows the stage alone. It is on this site, as the
 	// show here is, so the two stay in step: a command carried out in either is carried out in the
 	// other.
+	import { onMount, setContext } from 'svelte';
+	import AboutPanel from '$lib/AboutPanel.svelte';
+	import GuideDoc from '$lib/GuideDoc.svelte';
+	import { guidePage } from '$lib/repo-docs.js';
+	import MachineToolbar from '$lib/MachineToolbar.svelte';
+	import Outline from '$lib/Outline.svelte';
+	import { OutlineOrder } from '$lib/outline-order.svelte.js';
+	import PagePrefs from '$lib/PagePrefs.svelte';
+	import PieGuide from '$lib/PieGuide.svelte';
+	import PlacesPie from '$lib/PlacesPie.svelte';
+	import ShelfNote from '$lib/ShelfNote.svelte';
+	import SnapshotsPanel from '$lib/SnapshotsPanel.svelte';
+	import WebPanel from '$lib/WebPanel.svelte';
+	import { stackFor } from '$lib/input-stack.js';
+	import { pageArrangement } from '$lib/page-state.svelte.js';
+	import { Shelf } from '$lib/shelf.svelte.js';
+	import { toolbar } from '$lib/toolbar.svelte.js';
+	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { VITAMOO_SITE, mountVitamoo, serveVitamoo, stageViewUrl } from '$lib/vitamoo/host.js';
 
 	const SITE = VITAMOO_SITE;
 	/** The stage alone, full window: the stage view opened from Screens. */

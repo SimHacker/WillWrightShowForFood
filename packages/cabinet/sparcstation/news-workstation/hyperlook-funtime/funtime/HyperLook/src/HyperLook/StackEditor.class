@@ -120,3 +120,10 @@ pop
     /ShowHilite { } def
     /HideHilite { } def
 classend
+
+%%funtime the real stack editor: added in Funtime (27 December 2026), not in what shipped
+% The dummy class above is on the operand stack. editor.ps, found where this file was, makes
+% the real editor as a subclass of it and leaves that in its place, so every stack's
+% #StackEditor object, of class StackEditor, can be edited. Without editor.ps the dummy stays.
+(editor.ps) ResourceDirs (r) filepathopen { exch pop cvx exec } if
+%%end funtime
