@@ -7,7 +7,9 @@
  *   host-keys  { map: { HostCode: DeviceKeyId | browser } }  a host key as another device key, or
  *              left to the browser. A host code that names one of the keyboard's keys is that key.
  *              A modifier left to the browser makes every chord with it the browser's.
- *   (chords)   any option with `chords: { "Mod+KeyC": Copy }`: a host chord as one device key. The
+ *   (chords)   any option with `chords: { "Mod+KeyC": Copy }`: a host chord as one device key, or as
+ *              several pressed together, joined by + (`"Mod+KeyE": MetaLeft+KeyE`), pressed in
+ *              order and let go in reverse. The
  *              chord's modifiers that were already sent to the machine are let go around it. A
  *              chord with Command (Meta) is a tap, pressed and let go at once: while Command is
  *              down, macOS sends the browser no key-up for the other key, so holding can't be told.
@@ -81,7 +83,7 @@ export class InputMapper {
 	/** Host keys whose device key was let go for a chord, to press again after it. */
 	private suspended = new Set<string>();
 	/** Host keys down as a chord, and what they pressed and let go. */
-	private chording = new Map<string, { code: number; suspended: string[] }>();
+	private chording = new Map<string, { codes: number[]; suspended: string[] }>();
 	/** Host keys tapped as a Command chord, whose key-up, if one comes, is not the browser's. */
 	private tapped = new Set<string>();
 	/** Host buttons down and the device button each pressed. */
@@ -101,7 +103,7 @@ export class InputMapper {
 			if (isMap(p.chords))
 				for (const [chord, target] of Object.entries(p.chords)) {
 					if (target === null) continue;
-					if (!keyboard.keys[String(target)]) this.problems.push(`${o.name}: ${chord} names ${String(target)}, not a key of ${keyboard.id}`);
+					for (const part of String(target).split("+")) if (!keyboard.keys[part]) this.problems.push(`${o.name}: ${chord} names ${part}, not a key of ${keyboard.id}`);
 					this.chords.push({ ...parseChord(chord, mac), target: String(target) });
 				}
 			if (isMap(p.buttons))
@@ -156,7 +158,7 @@ export class InputMapper {
 			const ch = this.chording.get(e.code);
 			if (ch) {
 				this.chording.delete(e.code);
-				out.push({ type: "key", code: ch.code, down: false });
+				for (const code of [...ch.codes].reverse()) out.push({ type: "key", code, down: false });
 				this.resume(ch.suspended, out);
 				return { out, browser: false };
 			}
@@ -171,15 +173,16 @@ export class InputMapper {
 		const mods = held(e);
 		const chord = this.chords.find((c) => c.name === e.code && sameSet(c.mods, mods));
 		if (chord) {
-			const key = this.keyboard.keys[chord.target];
-			if (!key) return { out, browser: true };
+			const keys = chord.target.split("+").map((id) => this.keyboard.keys[id]);
+			if (!keys.length || keys.some((k) => !k)) return { out, browser: true };
+			const codes = keys.map((k) => k!.code);
 			const suspended = this.suspend(chord.mods, out);
-			out.push({ type: "key", code: key.code, down: true });
+			for (const code of codes) out.push({ type: "key", code, down: true });
 			if (chord.mods.has("Meta")) {
-				out.push({ type: "key", code: key.code, down: false });
+				for (const code of [...codes].reverse()) out.push({ type: "key", code, down: false });
 				this.resume(suspended, out);
 				this.tapped.add(e.code);
-			} else this.chording.set(e.code, { code: key.code, suspended });
+			} else this.chording.set(e.code, { codes, suspended });
 			return { out, browser: false };
 		}
 		// A plain press: any key-up owed from a Command chord on this key never came (macOS), and
@@ -232,7 +235,7 @@ export class InputMapper {
 	reset(): DeviceEvent[] {
 		const out: DeviceEvent[] = [];
 		for (const { n } of this.pressed.values()) out.push({ type: "button", n, down: false });
-		for (const { code } of this.chording.values()) out.push({ type: "key", code, down: false });
+		for (const { codes } of this.chording.values()) for (const code of [...codes].reverse()) out.push({ type: "key", code, down: false });
 		for (const [h, code] of this.sent) if (!this.suspended.has(h)) out.push({ type: "key", code, down: false });
 		this.pressed.clear();
 		this.chording.clear();

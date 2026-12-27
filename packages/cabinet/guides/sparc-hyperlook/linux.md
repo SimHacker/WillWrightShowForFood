@@ -1,10 +1,11 @@
 # HyperLook on Linux
 
 On Linux the keys are as on Windows ([windows.md](windows.md)): **Alt** is the Sun's Meta (◆), so
-**Alt-E** turns edit mode on and off and Alt with a letter is each menu's shortcut; **Alt-C**,
-**Alt-X** and **Alt-V** copy, cut and paste; Help, Props, Front, Open and the other Sun keys are
-in the **Sun keys** row under the screen, and go where the Sun's pointer last rested. **Control**
-is the Sun's Control, and in a text field **Control-C deletes everything**.
+**Alt-E** turns edit mode on and off and Alt with a letter is each menu's shortcut; **Control-C**,
+**Control-X** and **Control-V** copy, cut and paste; **F1** is Help and **Alt-Enter** Props; **Home**,
+**Page Up**, **Page Down** and **End** go to the home, previous, next and last card; Front, Open and
+the other Sun keys are in the **Sun keys** row under the screen, and go where the Sun's pointer
+last rested.
 
 Linux desktops differ, and some keep keys for themselves:
 

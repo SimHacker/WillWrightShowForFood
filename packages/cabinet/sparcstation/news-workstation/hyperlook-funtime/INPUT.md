@@ -114,16 +114,16 @@ What the page does now is marked *built*; the rest is proposed.
 | Command | Mac | Windows and Linux | Notes |
 |---|---|---|---|
 | Meta (◆) | Option *built* | Alt *built* | so every Meta accelerator works as HyperLook documents it |
-| edit-mode | Option-E *built*, Command-E | Alt-E *built* | Meta-E, both ways |
-| help | Command-/ *built* | F1 | F1 is Help on Windows; HyperLook doesn't use the Sun's F keys |
-| props | Command-I | Alt-Enter | Get Info on the Mac, Properties on Windows |
-| copy, cut, paste | Command-C, X, V *built* | Control-C, X, V | the Sun's keys, not Meta chords, so they work in OPEN LOOK too |
-| undo, again | Command-Z, Shift-Command-Z *built* | Control-Z, Control-Y | |
-| find | Command-F *built* | Control-F | |
-| select-all | Command-A | Control-A | Meta-A |
-| stop | Command-. | Control-. | Command-period is the Mac's own Stop |
+| edit-mode | Option-E *built*, Command-E *built* | Alt-E *built* | Meta-E, both ways |
+| help | Command-/ *built* | F1 *built* | F1 is Help on Windows; HyperLook doesn't use the Sun's F keys |
+| props | Command-I *built* | Alt-Enter *built* | Get Info on the Mac, Properties on Windows |
+| copy, cut, paste | Command-C, X, V *built* | Control-C, X, V *built* | the Sun's keys, not Meta chords, so they work in OPEN LOOK too |
+| undo, again | Command-Z, Shift-Command-Z *built* | Control-Z, Control-Y *built* | |
+| find | Command-F *built* | Control-F *built* | |
+| select-all | Command-A *built* | Control-A *built* | Meta-A |
+| stop | Command-. *built* | Control-. *built* | Command-period is the Mac's own Stop |
 | front, open | the key bar and the pie | the same | no host convention to borrow |
-| cards and nudging | Home, End, Page Up and Down, arrows | the same | the Sun's R7, R13, R9, R15 and R8 to R14 |
+| cards and nudging | Home, End, Page Up and Down *built*, arrows | the same | the keypad's R7, R13, R9 and R15 (below); the arrows the Type 5's |
 | adjust (middle) | Command-click *built* | the middle button; Control-click on a two-button mouse | |
 | next and previous card | side buttons | side buttons | where the mouse has them |
 
@@ -144,21 +144,21 @@ beside the screen, can offer HyperLook's commands (Help, Props, Edit Mode, Copy,
 sent to where the Sun's pointer rests. Later, HyperLook stacks can be shown in the page beside the
 Sun's screen, a palette or the Warehouse as a panel, drawn by the Sun and used from the page.
 
-## What to do now to make Funtime usable
+## Where it stands (27 December 2026)
 
-1. **A HyperLook layer with the defaults above**, in
-   [input/layers/sun.yml](../../../input/layers/sun.yml) (the `hyperlook` layer is there and
-   empty): `edit-keys` and `help-key` on for every host, with the Windows and Linux bindings, and
-   chords for props, select-all, edit-mode and stop.
-2. **The Funtime entries choose it**: HyperLook Funtime and SimCity on Funtime, through their
-   catalog entries' `runs.input`.
-3. **Check the cards and nudging keys**: that the host's Home, End, Page Up, Page Down and arrows
-   reach NeWS as R7, R13, R9, R15 and R8 to R14, so card navigation and nudging work from any
-   keyboard.
-4. **A probe recipe** that presses each binding through the page's mapper and checks what
-   happened: Help opens the Help stack, Meta-E puts a stack in edit mode and takes it out, Props
-   opens a sheet, Page Down goes to the next card.
-5. **On a real Mac, Windows PC and Linux machine**, by hand, since headless Chrome sends key-ups
-   that macOS doesn't (INPUT-PROFILES.md, "Checked, and not").
+The HyperLook layer in [input/layers/sun.yml](../../../input/layers/sun.yml) has the defaults
+above, and the Funtime entries use it (HyperLook Funtime names `hyperlook`, and SimCity's layer
+extends it). Its tests are in [src/input/input.test.ts](../../../src/input/input.test.ts). The
+mapper sends a chord as several Sun keys when it names them with `+`, so Command-E is Meta-E.
 
-Then the wheel in Funtime, the commands in the page's pies, and the Input panel's rebinding.
+**Card keys.** The host's Home, Page Up, End and Page Down are sent as the keypad's 7, 9, 1 and
+3, which NeWS calls R7, R9, R13 and R15: HyperLook's home, previous, last and next card. The
+Type 5's own keys of those names don't reach HyperLook as R keys, since HyperLook was written for
+the Type 4, which had none ([probe-funtime-keypad.yml](../../recipes/news-workstation/probe-funtime-keypad.yml)
+turns HyperLookInfo's cards with them; [probe-funtime-keys.yml](../../recipes/news-workstation/probe-funtime-keys.yml)
+shows the Type 5's own doing nothing). The arrows, for nudging and moving the selection, are
+still the Type 5's arrows: to try in edit mode.
+
+Still to do: trying it all on a real Mac, Windows PC and Linux machine, since headless Chrome
+sends key-ups that macOS doesn't (INPUT-PROFILES.md, "Checked, and not"); then the wheel in
+Funtime, the commands in the page's pies, and the Input panel's rebinding.

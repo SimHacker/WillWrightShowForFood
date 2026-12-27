@@ -5,12 +5,16 @@ HyperLook was made for a Sun keyboard and a three-button mouse. On a Mac:
 | To | Press |
 |---|---|
 | Sun's Meta (◆), for HyperLook's menu shortcuts | **Option** |
-| Edit mode, on and off | **Option-E** |
-| Help on the thing under the pointer | **Command-/** |
+| Edit mode, on and off | **Option-E** or **Command-E** |
+| Help on the thing under the pointer | **Command-/** or **F1** (Fn-F1 on a laptop) |
 | Copy, Cut, Paste | **Command-C**, **Command-X**, **Command-V** |
 | Undo, Again | **Command-Z**, **Shift-Command-Z** |
 | Find | **Command-F** |
-| Props, Front, Open, Stop, and the other Sun keys | the **Sun keys** row under the screen |
+| Props: the selected object's property sheet, in edit mode | **Command-I** |
+| Select all | **Command-A** |
+| Stop | **Command-.** |
+| Home, previous, next and last card | **Home**, **Page Up**, **Page Down**, **End** (Fn with the arrows on a laptop) |
+| Front, Open, and the other Sun keys | the **Sun keys** row under the screen |
 
 The menu shortcuts are Option with a letter: **Option-H**, **Option-N** and **Option-P** go to the
 home, next and previous card; **Option-A** selects all; in edit mode **Option-D** duplicates.

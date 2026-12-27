@@ -183,3 +183,34 @@ test("after a Command chord whose key-up never came, the key typed plainly goes 
 	assert.deepEqual(m.key(k("KeyC", true)).out, [{ type: "key", code: 0x66, down: true }]);
 	assert.deepEqual(m.key(k("KeyC", false)).out, [{ type: "key", code: 0x66, down: false }]);
 });
+
+test("HyperLook: Command-E is Meta-E on a Mac, the clipboard and Help everywhere, F1 is Help", () => {
+	const META = TYPE5_CODES.MetaLeft!, E = TYPE5_CODES.KeyE!;
+	const m = mapper(["hyperlook"], mac);
+	assert.deepEqual(m.key(k("KeyE", true, { meta: true })).out, [
+		{ type: "key", code: META, down: true },
+		{ type: "key", code: E, down: true },
+		{ type: "key", code: E, down: false },
+		{ type: "key", code: META, down: false }
+	]);
+	assert.deepEqual(m.key(k("KeyI", true, { meta: true })).out.map((x) => x.type === "key" && x.code), [TYPE5_CODES.Props, TYPE5_CODES.Props]);
+	assert.deepEqual(m.key(k("F1", true)).out, [{ type: "key", code: TYPE5_CODES.Help, down: true }]);
+	assert.deepEqual(m.key(k("F1", false)).out, [{ type: "key", code: TYPE5_CODES.Help, down: false }]);
+
+	const w = mapper(["hyperlook"], windows);
+	assert.deepEqual(w.key(k("ControlLeft", true, { ctrl: true })).out, [{ type: "key", code: 0x4c, down: true }]);
+	assert.deepEqual(w.key(k("KeyC", true, { ctrl: true })).out, [
+		{ type: "key", code: 0x4c, down: false },
+		{ type: "key", code: TYPE5_CODES.Copy, down: true }
+	], "Control-C is Copy in HyperLook on Windows");
+	w.key(k("KeyC", false, { ctrl: true }));
+	assert.deepEqual(w.key(k("KeyE", true, { ctrl: true })).out, [{ type: "key", code: E, down: true }], "Control-E stays Control-E: a field's end of line");
+	w.key(k("KeyE", false, { ctrl: true }));
+	w.key(k("ControlLeft", false));
+	assert.deepEqual(w.key(k("AltLeft", true, { alt: true })).out, [{ type: "key", code: META, down: true }], "Alt is Meta");
+	assert.deepEqual(w.key(k("KeyE", true, { alt: true })).out, [{ type: "key", code: E, down: true }], "so Alt-E is Meta-E");
+	w.key(k("KeyE", false, { alt: true }));
+	w.key(k("AltLeft", false));
+	assert.deepEqual(w.key(k("PageDown", true)).out, [{ type: "key", code: TYPE5_CODES.Numpad3, down: true }], "Page Down is the keypad's R15, HyperLook's next card");
+	assert.deepEqual(m.key(k("Home", true)).out, [{ type: "key", code: TYPE5_CODES.Numpad7, down: true }], "Home is R7, the home card");
+});

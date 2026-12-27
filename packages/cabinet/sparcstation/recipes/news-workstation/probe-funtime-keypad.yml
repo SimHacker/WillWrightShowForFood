@@ -1,0 +1,52 @@
+recipe: probe-funtime-keypad
+about: >
+  The host's Page Down, End and Home on HyperLook Funtime, on the work disks: shows HyperLookInfo
+  (13 cards), gives it the keyboard, and presses Page Down twice, End and Home as the page sends
+  them (the Type 5's own keys), picturing the card after each, so it shows whether they reach
+  HyperLook as R15, R13 and R7, its next, last and home card (hyperlook-funtime/INPUT.md).
+  Saves nothing.
+include: [lib.yml]
+machine:
+  disks:
+    3: disks/news-workstation-work.hd
+    1: disks/news-workstation-src-work.hd
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack HyperLookInfo
+  - wait: 15
+  - wait: { stable: 3, screen: 2 }
+  - shot: info-1
+  - click: [660, 300]
+    note: an empty part of the card, so the stack has the keyboard
+  - wait: 2
+  - type: "{Numpad3}"
+  - wait: 5
+  - wait: { stable: 3, screen: 2 }
+  - shot: info-pagedown-1
+  - type: "{Numpad3}"
+  - wait: 5
+  - wait: { stable: 3, screen: 2 }
+  - shot: info-pagedown-2
+  - type: "{Numpad1}"
+  - wait: 5
+  - wait: { stable: 3, screen: 2 }
+  - shot: info-end
+  - type: "{Numpad7}"
+  - wait: 5
+  - wait: { stable: 3, screen: 2 }
+  - shot: info-home

@@ -180,7 +180,47 @@ hyperlook:
   kind: toolkit
   extends: [tnt]
   name: HyperLook
-  about: Stacks of TNT objects; its editing and drawing bindings are to find from the stacks.
+  about: >-
+    Stacks of TNT objects (HyperLook 1.5 and Funtime). HyperLook reaches for the Sun's own keys:
+    Help on what is under the pointer, Props, Copy, Cut, Paste, Undo, Again and Find, and Meta
+    with a letter for its menus, Meta-E being edit mode (hyperlook-funtime/INPUT.md). These give
+    each host a way to them.
+  options:
+    edit-keys:
+      on: true
+      about: >-
+        The host's clipboard and undo chords as the Sun's keys, on every host: Command on a Mac,
+        Control elsewhere, where they take Control-C, X, V, Z, A, Y and F from HyperLook's text
+        fields (Control-C deletes a field there); turn this off to give them back. Mod-A is
+        HyperLook's Select All (Meta-A), and Mod-Y is Again, as on Windows.
+      chords: { Mod+KeyY: Again, Mod+KeyA: MetaLeft+KeyA }
+    help-key:
+      on: true
+      about: The Sun's Help, at the pointer, from F1 (Help on Windows) as well as Command-/.
+      chords: { F1: Help }
+    props-key:
+      on: true
+      about: The Sun's Props, for the selected object's property sheet in edit mode, from Command-I (Get Info on a Mac) or Alt-Enter (Properties on Windows).
+      relieves: [keys-the-host-lacks]
+      chords: { Mod+KeyI: Props, Alt+Enter: Props }
+    stop-key:
+      on: true
+      about: The Sun's Stop from Command-period, the Mac's own Stop, or Control-period.
+      relieves: [keys-the-host-lacks]
+      chords: { Mod+Period: Stop }
+    host-keys:
+      about: >-
+        HyperLook's card keys are the keypad's R7, R9, R13 and R15 (home, previous, last and next
+        card), as on the Type 4, which had no keys of their own for them: NeWS gives HyperLook
+        those names only from the keypad, not from the Type 5's own Home, Page Up, End and Page
+        Down. So the host's are sent as the keypad's (probe-funtime-keypad.yml, 27 December 2026).
+      map: { Home: Numpad7, PageUp: Numpad9, End: Numpad1, PageDown: Numpad3 }
+    edit-mode-key:
+      on: { mac: true, else: false }
+      about: >-
+        Edit mode on and off (Meta-E) from Command-E as well as Option-E. Not elsewhere: there
+        Control-E is a text field's end of line, and Alt-E is Meta-E already.
+      chords: { Mod+KeyE: MetaLeft+KeyE }
 
 # Programs.
 
