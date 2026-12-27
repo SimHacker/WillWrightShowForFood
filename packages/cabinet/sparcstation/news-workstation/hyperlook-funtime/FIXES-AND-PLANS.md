@@ -164,10 +164,18 @@ Wrong documentation strings, dead code, and slips that do no harm.
      keypad's arrows, Delete, Cut, Copy, Paste, Duplicate, To Front, To Back, the aligns, Save,
      Save as, Revert, the edit-mode menus (Look, Edit, Stack, Card, Object); the TNT widgets
      going numb (a running city's map);
+   - the sheets (27 December 2026): `ObjectProps`, `StackFrameProps` and `ScriptProps`, made by
+     [tools/make-sheets.py](tools/make-sheets.py) from Arthur's `ForeignScriptProps.stack`
+     ([arthur/etc-stack.old/](arthur/etc-stack.old/)), its window, parts and controller with a new
+     Apply each. Info (double click, Props, the Object menu) shows every persistent property of the
+     object, any class, SimCity's too, as `/name value def` lines; Apply puts them back, its place
+     and size through `Reshape`. Script shows its script; Apply installs it with `SetScript`, and
+     an error opens `PostScriptError`. Tried: the Tools pulldown's properties shown, its label
+     changed to "Tooly" by Apply, its script shown;
    - to do: the selection drawn brighter (it is inverted, which shows faintly on SimCity's grey);
-     the property sheets (`ObjectProps` and one per class, from the manual's screenshots and
-     text, with the per-class menu of objects the sheet has already edited) and the script sheet,
-     so scripts are edited live; double buffering, on by default once it works.
+     the per-class sheets (from the manual's screenshots and text, with the per-class menu of
+     objects the sheet has already edited) under the generic one; double buffering, on by default
+     once it works.
 2. **Funtime on the published disks**: done (27 December 2026). `build.sh finish` put it on the
    published disks and every snapshot was remade on them. The Machine Room lists HyperLook
    Funtime and SimCity on Funtime beside the shipped runtime's; HyperLook Funtime, the shipped
@@ -199,8 +207,8 @@ Wrong documentation strings, dead code, and slips that do no harm.
 
 1. **The bugs above**, the visible ones first.
 2. **Editable**: the point of SimCity on Funtime. Every SimCity window opens in edit mode
-   (item 1 above), its objects moved, sized, copied and deleted and the stack saved; with the
-   property and script sheets, its labels, pie menus and scripts too.
+   (item 1 above), its objects moved, sized, copied and deleted, their properties and scripts
+   changed in the sheets, and the stack saved.
 3. **Micropolis behind it**: the Micropolis engine (WebAssembly) in place of the `sim` binary,
    speaking the same messages ([GOALS.md](GOALS.md), [MACHINE-ROOM.md](MACHINE-ROOM.md)).
 4. **Sound**: the audio server's protocol worked out and served, so the pie menus speak their

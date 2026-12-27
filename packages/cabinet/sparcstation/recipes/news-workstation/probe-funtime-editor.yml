@@ -50,6 +50,19 @@ steps:
   - wait: { stable: 3, screen: 2 }
   - shot: moved
   - click: [700, 40]
+  - shell: "echo 'NIL /EditOnProps (system) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - wait: { stable: 3, screen: 2 }
+  - shot: object-props
+  - shell: "echo '[(/Label (Tooly) def)] /SetValue (ObjectProps) FindStack /ObjectDict get /Text get Send NIL /Apply (ObjectProps) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - wait: { stable: 3, screen: 2 }
+  - shot: props-applied
+  - shell: "echo 'NIL /EditScript (system) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - wait: { stable: 3, screen: 2 }
+  - shot: script-props
+  - click: [700, 40]
   - shell: "echo '(system) FindStack /ObjectDict get /#StackEditor get /Selection get { /ObjectName get == } forall' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 6
   - shot: state

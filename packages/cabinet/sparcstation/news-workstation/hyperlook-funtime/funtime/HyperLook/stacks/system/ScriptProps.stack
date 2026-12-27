@@ -1,0 +1,230 @@
+% HyperLook/stacks/system/ScriptProps.stack: Object Script, the stack editor's sheet for an object's script
+%
+% Funtime source, new in Funtime (27 December 2026), not in what shipped: made from Arthur van Hoff's
+% ForeignScriptProps.stack of April 1992 (EDITOR.md, section 4), the one sheet of the editor's that
+% survives, keeping its window, its parts and its controller (TARGET, SENDER, AskUser, ReallyReset,
+% ReplaceModal, CheckDelete), with its own Apply. Written by Claude Opus 5.5 (medium effort).
+%
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur, made into ScriptProps for HyperLook Funtime
+1.5 HLBEGIN
+/Stack(ScriptProps)(/TARGET null def
+/SENDER null def
+/NEWSTACK null def
+/NEWTYPE null def
+
+% proc --
+% Run proc, but if the text was changed and not applied, ask first.
+/AskUser {
+	TARGET null ne Showing? and
+	/Changed? /Text LookupObject send and {
+		[TARGET Object2Str
+		\(Throw away changes to the script of %\) sprintf
+		3 -1 roll null] /InitResponse /Confirm Send
+	} {cvx exec} ifelse
+} def
+
+% The line at the top: the object, and its stack when it is not the stack.
+/ShowTarget {
+	[TARGET Object2Str /MyStack TARGET send dup TARGET ne {
+		Object2Str exch \(% on %\) sprintf
+	} {pop} ifelse] /SetValue /Object Send
+} def
+
+% Say something under the text.        % string --
+/Say { [exch] [exch] /SetValue /Errors Send } def
+
+/OnClose {
+	/TARGET null def
+	/SENDER null def
+} def
+
+% stack type --
+% Another sheet wants this one's place: give it up, and show that one in its own place.
+/ReplaceModal {
+	/NEWTYPE exch def /NEWSTACK exch def
+	{MyStack HideStack NEWSTACK NEWTYPE ShowModalStack} AskUser
+} def
+
+% The object or its stack was deleted: go away.
+/CheckDelete {
+	Sender Self ne TARGET null ne and {
+		/MyStack TARGET send Sender eq Sender TARGET eq or {
+			Self HideStack
+		} if
+	} if
+} def
+
+/Reset {/ReallyReset AskUser} def
+/Done {{MyStack HideStack} AskUser} def
+
+/ReallyReset {
+	/TARGET SENDER def
+	ShowTarget
+	[TARGET /Script //nullstring ?get] /SetValue /Text Send
+	[//nullarray] /SetValue /Errors Send
+} def
+
+% --
+% Start on the object that sent Init \(GraphObject's ScriptInfo\).
+/Init {
+	/SENDER Sender def
+	{ReallyReset Self /pProperties ShowModalStack} AskUser
+} def
+
+% --
+% Install the script \(CardObject's SetScript: OnClose, the new script, ReInit, OnOpen\). On an
+% error, PostScriptError shows it; the text stays as typed, to fix and apply again.
+/Apply {
+	TARGET null ne {
+		/Text LookupObject dup /Value get
+		/SetScript TARGET send dup not
+		3 -1 roll /Changed? 3 -1 roll put
+		{\(Script installed\)} {
+			dictbegin
+				/$Trace ScriptError def
+				/$Receiver TARGET def
+				/$SendMeth /SetScript def
+				/$SendArgs //nullarray def
+			dictend [exch] /Init /PostScriptError Send
+			\(Not installed: the script has an error\)
+		} ifelse
+		Say
+		/MyStack TARGET send /Updated? true put
+	} if
+} def
+)BO
+[1 0 0 1 0 0] 553 566 null null DG
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+/SlowFactor 0.2 def
+DO /List(Errors)()BO
+[1 0 0 1 30 50] 505 140 0 #g null DG
+/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [] () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Selection [] def
+/Exclusive? true def
+/Required? false def
+/Boxed? true def
+/Editable? true def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/Text(Text)()BO
+[1 0 0 1 30 195] 505 310 3 #g null DG
+/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
+/FocusNr 99 def
+/lnmap [0 7 8 21 23 38 65536] def
+/EditLines 21 def
+/Adjust /Wrap def
+/tabWidth 56 def
+DO /Button(Apply)(/Action {	% --
+	NIL /Apply ParentSend
+} def)BO
+[1 0 0 1 375 10] 75 20 3 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(Reset)(/Action {	% --
+	NIL /Reset ParentSend
+} def)BO
+[1 0 0 1 290 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(Done)(/Action {	% --
+	NIL /Done ParentSend
+} def)BO
+[1 0 0 1 460 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Field(Object)()BO
+[1 0 0 1 30 505] 500 25 3 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#4)(/Action {	% --
+	NIL /Info /TARGET MyStack send Send
+} def)BO
+[1 0 0 1 15 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Props) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/StackShape BD
+MX 0 0 552 564 false Bl false Wh 1 DR [
+MX 0 0 552 564 true Bl true 1 0.87 0.75 1 RE
+MX 6 535 95.4888 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left
+[(Object Script)
+] TE
+MX 8 536.2 95.4888 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
+[(Object Script)
+] TE
+MX 8 536 536 0 true 1 0.5 0.55 true 1 0.87 0.75 1 0 LI
+]112 56 ME ED def
+/StackPath {0 0 moveto 0 565 lineto 553 565 lineto 553 0 lineto closepath} def
+/ScreenX 383 def
+/ScreenY 296 def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Creator (funtime) def
+/Cdate (Sat 27 Dec 2026) def
+/Resizable? false def
+/MinWidth 400 def
+/MinHeight 300 def
+/TrashDelay 30 def
+DO HLEND

@@ -367,8 +367,13 @@
         LastEvent /ClientData get dup 127 eq exch 8 eq or { EditClear } if
     } def
 
+    % Props, Info: the selected object's properties (ObjectProps.stack), or the stack's
+    % (StackFrameProps.stack) with nothing selected. Script: its script (ScriptProps.stack).
     /EditOnProps {
         Selection length 0 gt { NIL /Info Selection 0 get Send } { NIL /Info MyStack Send } ifelse
+    } def
+    /EditScript {
+        Selection length 0 gt { NIL /ScriptInfo Selection 0 get Send } { NIL /ScriptInfo MyStack Send } ifelse
     } def
 
     % ------------------------------------------------------------------
@@ -480,6 +485,9 @@
         (Save)          (S) MenuKey         { NIL /Save OnStackMenu }
         (Save as...)    MenuActive          { NIL /SaveAs OnStackMenu }
         (Revert...)     MenuActive          { NIL /Revert OnStackMenu }
+        MenuLine
+        (Stack Info)    MenuActive          { NIL /Info OnStackMenu }
+        (Stack Script)  MenuActive          { NIL /ScriptInfo OnStackMenu }
     ] /new HLMenu send def
 
     /EditorCardMenu [
@@ -491,6 +499,7 @@
 
     /EditorObjectMenu [
         (Info)          MenuActive          { NIL /EditOnProps StackEditor Send }
+        (Script)        MenuActive          { NIL /EditScript StackEditor Send }
         (To Front)      MenuActive          { NIL /EditToFront StackEditor Send }
         (To Back)       MenuActive          { NIL /EditToBack StackEditor Send }
         MenuLine

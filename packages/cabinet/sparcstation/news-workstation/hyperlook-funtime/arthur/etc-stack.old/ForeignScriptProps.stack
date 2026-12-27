@@ -1,0 +1,240 @@
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+/Stack(ForeignScriptProps)(/TARGET null def
+/SENDER null def
+/AskUser {	% proc --
+	TARGET null ne Showing? and
+	/Changed? /Script LookupObject send and {
+		[TARGET Object2Str
+		\(Throw away changes to the Script of %\) sprintf
+		3 -1 roll null] /InitResponse /Confirm Send
+	} {cvx exec} ifelse
+} def
+
+/CompilerErrs
+	\(USER\) getenv \(/tmp/hyperlook.err.%\) sprintf def
+/CompilerCmd
+	\(/usr/ui/PdB/bin/pdb % - -o - 2> %\) def
+/CompilerFlags	\(\) def
+
+/Compiler {	% script -- Script Compiler 
+	\(#!\) anchorsearch {
+		pop \(\\n\) search {exch pop} {\(\) exch} ifelse
+	} {CompilerFlags} ifelse
+	CompilerErrs exch CompilerCmd sprintf
+} def
+/Apply {	% --
+	/hourg MyCanvas SetCursor
+	/Script LookupObject dup /Value get
+	Compiler 
+	[[2 index]] /SetValue /Errors Send
+	pipe 3 -1 roll writestring
+	60000 string readstring pop dup length string copy
+	DEBUG
+	CompilerErrs \(r\) file 60000 string readstring pop
+	dup length string copy dup length 0 eq {
+		pop \(compilation successful\)
+	} if
+	[exch] /SetErrors /Errors Send
+	/hand2 MyCanvas SetCursor
+} def
+
+/AApply {	% --
+	/Script LookupObject dup /Value get
+	/SetScript TARGET send not
+	exch /Changed? 2 index put {
+		dictbegin
+		/$Trace ScriptError def
+		/$Receiver TARGET def
+		/$SendMeth /SetScript def
+		/$SendArgs //nullarray def
+		dictend [exch] /Init /PostScriptError Send
+	} if
+	/MyStack TARGET send /Updated? true put
+} def
+
+/ReallyReset {	% --
+	/TARGET SENDER def
+	[TARGET Object2Str /MyStack TARGET send dup TARGET ne {
+		Object2Str exch \(% on %\) sprintf
+	 } {pop} ifelse] /SetValue /Object Send
+	[TARGET /ForeignScript //nullstring ?get]
+	/SetValue /Script Send
+	[//nullarray] /SetValue /Errors Send
+} def
+
+/Init {		% --
+	/SENDER Sender def
+	{ReallyReset Self /pProperties ShowModalStack} AskUser
+} def
+
+/OnClose {	% --
+	/TARGET null def
+	/SENDER null def
+} def
+
+/ReplaceModal {		% stack type --
+	pop /SENDER exch def
+	{SENDER MyStack HideStack /Properties ShowModalStack} AskUser
+} def
+
+/CheckDelete {	% --
+	Sender Self ne TARGET null ne and {
+		/MyStack TARGET send Sender eq Sender TARGET eq or {
+			Self HideStack
+		} if
+	} if
+} def
+
+/Reset {/ReallyReset AskUser} def
+/Done {{MyStack HideStack} AskUser} def)BO
+[1 0 0 1 0 0] 553 566 null null DG
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+/SlowFactor 0.2 def
+DO /List(Errors)(/Action2 {	% array --
+	0 get \(:\) anchorsearch {pop} if
+	\(:\) search {
+		cvi [exch 1 sub 0 max] 
+		/SelectLine /Script Send pop pop
+		NIL /AcceptFocus /Script Send
+	} {pop beep} ifelse
+} def
+
+/SetErrors { % str|text --
+	dup type /stringtype eq {Str2Text} if
+	%[exch {\(:\) anchorsearch {pop} if} forall] 
+	SetValue
+} def)BO
+[1 0 0 1 30 50] 505 140 0 #g null DG
+/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [(compilation successful)] () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Selection [0] def
+/Exclusive? true def
+/Required? true def
+/Boxed? true def
+/Editable? true def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollFill 0.94 0.94 0.94 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/Text(Script)(/Action {	% --
+	NIL /Press /Apply Send
+} def)BO
+[1 0 0 1 30 195] 505 310 3 #g null DG
+/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true (int x;\n\nint Action\(\)\n{\n\treturn x = 2;\n}) () DC
+/FocusNr 99 def
+/lnmap [0 7 8 21 23 38 65536] def
+/EditLines 21 def
+/Adjust /Wrap def
+/tabWidth 56 def
+DO /Button(Apply)(/Action {	% --
+	NIL /Apply ParentSend
+} def)BO
+[1 0 0 1 375 10] 75 20 3 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(Reset)(/Action {	% --
+	NIL /Reset ParentSend
+} def)BO
+[1 0 0 1 290 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(Done)(/Action {	% --
+	NIL /Done ParentSend
+} def)BO
+[1 0 0 1 460 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Field(Object)()BO
+[1 0 0 1 30 505] 500 25 3 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Button\(Test\) on Stack\(Untitled-#1\)) () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(#4)(/Action {	% --
+	NIL /Info /TARGET MyStack send Send
+} def)BO
+[1 0 0 1 15 10] 75 20 3 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Props) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/StackShape BD
+MX 0 0 552 564 false Bl false Wh 1 DR [
+MX 0 0 552 564 true Bl true 1 0.87 0.75 1 RE
+MX 6 535 95.4888 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left
+[(Object Script)
+] TE
+MX 8 536.2 95.4888 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
+[(Object Script)
+] TE
+MX 8 536 536 0 true 1 0.5 0.55 true 1 0.87 0.75 1 0 LI
+]112 56 ME ED def
+/StackPath {0 0 moveto 0 565 lineto 553 565 lineto 553 0 lineto closepath} def
+/ScreenX 383 def
+/ScreenY 296 def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Creator (arthur) def
+/Cdate (Thu 16 Jan 1992 14:43) def
+/Resizable? false def
+/MinWidth 400 def
+/MinHeight 300 def
+/TrashDelay 30 def
+DO HLEND
