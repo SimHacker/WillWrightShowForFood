@@ -182,6 +182,34 @@ dictend def
 } def
 """
 
+
+HELP = COMMON.replace('WHAT', 'help text') + r"""
+/ReallyReset {
+	/TARGET SENDER def
+	ShowTarget
+	[TARGET /GetHelpText exch send dup null eq {pop ()} if] /SetValue /Text Send
+	[//nullarray] /SetValue /Errors Send
+} def
+
+% --
+% Start on the object that sent Init (GraphObject's HelpInfo).
+/Init {
+	/SENDER Sender def
+	{ReallyReset Self /pProperties ShowModalStack} AskUser
+} def
+
+% --
+% The text is the object's HelpText, shown by the Help key over it.
+/Apply {
+	TARGET null ne {
+		/Text LookupObject dup /Value get /HelpText exch {promote} TARGET send
+		/Changed? false put
+		(Help text applied) Say
+		/MyStack TARGET send /Updated? true put
+	} if
+} def
+"""
+
 def make(name, script, title, init, props_button):
     s = SRC
     a = s.index('/Stack(ForeignScriptProps)(') + len('/Stack(ForeignScriptProps)(')
@@ -208,7 +236,7 @@ def make(name, script, title, init, props_button):
     s = s.replace('/Cdate (Thu 16 Jan 1992 14:43) def', '/Cdate (Sat 27 Dec 2026) def')
     s = s.replace('/Creator (arthur) def', '/Creator (funtime) def')
     head = (f"% HyperLook/stacks/system/{name}.stack: {title}, the stack editor's sheet for "
-            + {"ScriptProps": "an object's script", "ObjectProps": "an object's properties", "StackFrameProps": "a stack's properties"}[name] + "\n"
+            + {"ScriptProps": "an object's script", "HelpProps": "an object's help text", "StackFrameProps": "a stack's properties"}[name] + "\n"
             "%\n% Funtime source, new in Funtime (27 December 2026), not in what shipped: made from Arthur van Hoff's\n"
             "% ForeignScriptProps.stack of April 1992 (EDITOR.md, section 4), the one sheet of the editor's that\n"
             "% survives, keeping its window, its parts and its controller (TARGET, SENDER, AskUser, ReallyReset,\n"
@@ -217,10 +245,9 @@ def make(name, script, title, init, props_button):
 
 make('ScriptProps', SCRIPT, 'Object Script', '',
      ("/Action {\t% --\n\tNIL /Info /TARGET MyStack send Send\n} def", 'Props'))
-make('ObjectProps', PROPS, 'Object Properties',
-     "\n% sheet|null --\n% From CardObject's Info, with the class's own sheet, or null: none are written yet.\n/Init {\n\tpop /SENDER Sender def\n\t{ReallyReset Self /Properties ShowModalStack} AskUser\n} def\n",
-     ("/Action {\t% --\n\tNIL /ScriptInfo /TARGET MyStack send Send\n} def", 'Script'))
 make('StackFrameProps', PROPS, 'Stack Properties',
      "\n% --\n% From StackFrame's Info.\n/Init {\n\t/SENDER Sender def\n\t{ReallyReset Self /Properties ShowModalStack} AskUser\n} def\n",
      ("/Action {\t% --\n\tNIL /ScriptInfo /TARGET MyStack send Send\n} def", 'Script'))
 print('ok')
+make('HelpProps', HELP, 'Object Help', '',
+     ("/Action {\t% --\n\tNIL /Info /TARGET MyStack send Send\n} def", 'Props'))

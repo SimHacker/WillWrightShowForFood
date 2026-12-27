@@ -1,0 +1,465 @@
+% HyperLook/stacks/system/FieldProps.stack: the stack editor's property sheet for its class (the bottom half under ObjectProps)
+%
+% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by
+% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).
+% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource
+% directory ahead of the system's. Claude Opus 5.5 (medium effort).
+%
+% HyperLook stack (c)1992 Turing Institute
+% Creator: funtime
+1.5 HLBEGIN
+/Stack(FieldProps)(/Apply {NIL /Apply /ObjectProps Send} def
+/Done {NIL /Done /ObjectProps Send} def
+/Reset {NIL /Reset /ObjectProps Send} def
+/IconifyStack nullproc def
+/OnOpen {NIL /Place /ObjectProps Send} def
+/Move {2 copy /Move SuperDo Height 2 add add [3 1 roll] /Move /ObjectProps Send} def
+/ToBack {NIL /ToBack /ObjectProps Send} def
+/ToFront {NIL /ToFront /ObjectProps Send} def
+)BO
+[1 0 0 1 0 0] 553 165 null null DG
+/HelpText (The properties of a Field, a single line of text.) def
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/Field(#1)()BO
+[1 0 0 1 10 130] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Adjust:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /PullDown(Adjust)(/ResetValue {	% object -- value
+	/Adjust get dup /Left eq {pop \(Left\)} {dup /Center eq {pop \(Center\)} {dup /Right eq {pop \(Right\)} {pop \(Left\)} ifelse} ifelse} ifelse
+} def
+/CurrentValue {	% -- value
+	Label
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Adjust Label \(Left\) eq {/Left} {Label \(Center\) eq {/Center} {Label \(Right\) eq {/Right} {/Left} ifelse} ifelse} ifelse put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Label Was ne} {false} ifelse
+} def
+/ShowValue {	% string --
+	/Label exch promote Damage
+} def)BO
+[1 0 0 1 113 130] 110 22 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Left) (Center) (Right) ] (Left) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/ShadowSize 3 def
+/ShadowColor 0.6 0.6 0.6 rgbcolor def
+/MenuFillColor 1 1 1 rgbcolor def
+/SetLabel? true def
+/MenuFontName /LucidaSans def
+/MenuFontSize 12 def
+DO /Field(#2)()BO
+[1 0 0 1 230 130] 115 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Focus Number:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(FocusNr)(/ResetValue {	% object -- value
+	/FocusNr get 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	/FocusNr CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 348 130] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /ColorSelect(SelectionColor)(/ResetValue {	% object -- value
+	/SelectionColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/SelectionColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 420 127] 125 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Selection:) DC
+DO /Field(#3)()BO
+[1 0 0 1 10 98] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Value:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Value)(/ResetValue {	% object -- value
+	/Value get dup null eq {pop \(\)} if dup type /stringtype ne {100 string cvs} if
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Value CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 113 98] 290 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /ColorSelect(ScrollColor)(/ResetValue {	% object -- value
+	/ScrollColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/ScrollColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 420 95] 125 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll:) DC
+DO /Field(#4)()BO
+[1 0 0 1 10 66] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Max length:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(MaxLength)(/ResetValue {	% object -- value
+	/MaxLength get 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	/MaxLength CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 113 66] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /ColorSelect(ScrollFill)(/ResetValue {	% object -- value
+	/ScrollFill get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/ScrollFill CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 420 63] 125 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll Fill:) DC
+DO /Button(Editable)(/ResetValue {	% object -- value
+	/Editable? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Editable? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 113 36] 100 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Editable) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(Transparent)(/ResetValue {	% object -- value
+	/EditTrans? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/EditTrans? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 218 36] 100 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Transparent) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(Boxed)(/ResetValue {	% object -- value
+	/EditBox? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/EditBox? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 323 36] 100 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Boxed) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(Number)(/ResetValue {	% object -- value
+	/Number? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Number? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 428 36] 100 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Number) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(#5)(/Action {	% --
+	NIL /ScriptInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 15 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Script) DC
+/HelpText (Edit the object's script.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#6)(/Action {	% --
+	NIL /HelpInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 100 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Help) DC
+/HelpText (Edit the object's help text.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#7)(/Action {	% --
+	NIL /Reset /ObjectProps Send
+} def)BO
+[1 0 0 1 300 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+/HelpText (Back to the object's properties as they are.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#8)(/Action {	% --
+	NIL /Apply /ObjectProps Send
+} def)BO
+[1 0 0 1 380 8] 75 20 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+/HelpText (Apply the properties to the object.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#9)(/Action {	% --
+	NIL /Done /ObjectProps Send
+} def)BO
+[1 0 0 1 460 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/HelpText (Close the properties.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/StackShape BD
+MX 0 0 552 163 false Bl false Wh 1 DR [
+MX 0 0 552 163 true Bl true 1 0.87 0.75 1 RE
+]112 56 ME ED def
+/StackPath {0 0 moveto 0 164 lineto 553 164 lineto 553 0 lineto closepath} def
+/ScreenX 383 def
+/ScreenY 150 def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Creator (funtime) def
+/Cdate (Sat 27 Dec 2026) def
+/Resizable? false def
+/MinWidth 400 def
+/MinHeight 165 def
+/TrashDelay 30 def
+DO HLEND

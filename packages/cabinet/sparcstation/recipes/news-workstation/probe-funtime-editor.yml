@@ -54,7 +54,7 @@ steps:
   - wait: 8
   - wait: { stable: 3, screen: 2 }
   - shot: object-props
-  - shell: "echo '[(/Label (Tooly) def)] /SetValue (ObjectProps) FindStack /ObjectDict get /Text get Send NIL /Apply (ObjectProps) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - shell: "echo '[(Tooly)] /SetValue (PullDownProps) FindStack /ObjectDict get /Label get Send NIL /Apply (ObjectProps) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 8
   - wait: { stable: 3, screen: 2 }
   - shot: props-applied
@@ -62,6 +62,17 @@ steps:
   - wait: 8
   - wait: { stable: 3, screen: 2 }
   - shot: script-props
+  - shell: "echo 'NIL /Done (ScriptProps) FindStack Send NIL /Done (ObjectProps) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 8
+  - home
+  - click: [1053, 181]
+    note: selects the Exit button of HyperLook's window, in edit mode
+  - wait: 3
+  - click: [700, 40]
+  - shell: "echo 'NIL /EditOnProps (system) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 10
+  - wait: { stable: 3, screen: 2 }
+  - shot: button-props
   - click: [700, 40]
   - shell: "echo '(system) FindStack /ObjectDict get /#StackEditor get /Selection get { /ObjectName get == } forall' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 6

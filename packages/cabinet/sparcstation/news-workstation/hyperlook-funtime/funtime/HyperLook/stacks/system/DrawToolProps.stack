@@ -1,0 +1,290 @@
+% HyperLook/stacks/system/DrawToolProps.stack: the stack editor's property sheet for its class (the bottom half under ObjectProps)
+%
+% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by
+% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).
+% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource
+% directory ahead of the system's. Claude Opus 5.5 (medium effort).
+%
+% HyperLook stack (c)1992 Turing Institute
+% Creator: funtime
+1.5 HLBEGIN
+/Stack(DrawToolProps)(/Apply {NIL /Apply /ObjectProps Send} def
+/Done {NIL /Done /ObjectProps Send} def
+/Reset {NIL /Reset /ObjectProps Send} def
+/IconifyStack nullproc def
+/OnOpen {NIL /Place /ObjectProps Send} def
+/Move {2 copy /Move SuperDo Height 2 add add [3 1 roll] /Move /ObjectProps Send} def
+/ToBack {NIL /ToBack /ObjectProps Send} def
+/ToFront {NIL /ToFront /ObjectProps Send} def
+)BO
+[1 0 0 1 0 0] 553 300 null null DG
+/HelpText (The properties of a DrawTool: its drawing and the editor itself.) def
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/DrawTool(Drawing)(/ResetValue {	% object -- value
+	/GetValue exch send
+} def
+/CurrentValue {	% -- value
+	GetValue
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	[CurrentValue] /SetValue 3 -1 roll Send
+} def
+/Edited? {	% -- bool
+	false
+} def)BO
+[1 0 0 1 15 38] 390 250 2 #g null DG
+/LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false null () DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/PaperMx [1 0 0 1 0 0] def
+/PaperColor 1 1 1 rgbcolor def
+/PaperOutsideColor 0.8 0.8 0.8 rgbcolor def
+/MarkerColor 0 0 0 rgbcolor def
+/GridColor 0.95 0.95 0.95 rgbcolor def
+/ActiveColor 0.8 0.8 0.8 rgbcolor def
+/Grid 4 def
+/GridLine 4 def
+/GridLines? true def
+/Editable? true def
+/Objects [] def
+DO /ColorSelect(ActiveColor)(/ResetValue {	% object -- value
+	/ActiveColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/ActiveColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 260] 130 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Scroll:) DC
+DO /ColorSelect(PaperColor)(/ResetValue {	% object -- value
+	/PaperColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/PaperColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 227] 130 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Paper:) DC
+DO /ColorSelect(PaperOutsideColor)(/ResetValue {	% object -- value
+	/PaperOutsideColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/PaperOutsideColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 194] 130 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Border:) DC
+DO /ColorSelect(GridColor)(/ResetValue {	% object -- value
+	/GridColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GridColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 161] 130 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Grid:) DC
+DO /ColorSelect(MarkerColor)(/ResetValue {	% object -- value
+	/MarkerColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/MarkerColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 128] 130 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Markers:) DC
+DO /Button(Editable)(/ResetValue {	% object -- value
+	/Editable? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Editable? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 90] 125 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Editable) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(GridLines)(/ResetValue {	% object -- value
+	/GridLines? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GridLines? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 415 66] 125 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Grid lines) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(#1)(/Action {	% --
+	NIL /ScriptInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 15 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Script) DC
+/HelpText (Edit the object's script.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#2)(/Action {	% --
+	NIL /HelpInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 100 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Help) DC
+/HelpText (Edit the object's help text.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#3)(/Action {	% --
+	NIL /Reset /ObjectProps Send
+} def)BO
+[1 0 0 1 300 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+/HelpText (Back to the object's properties as they are.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#4)(/Action {	% --
+	NIL /Apply /ObjectProps Send
+} def)BO
+[1 0 0 1 380 8] 75 20 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+/HelpText (Apply the properties to the object.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#5)(/Action {	% --
+	NIL /Done /ObjectProps Send
+} def)BO
+[1 0 0 1 460 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/HelpText (Close the properties.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/StackShape BD
+MX 0 0 552 298 false Bl false Wh 1 DR [
+MX 0 0 552 298 true Bl true 1 0.87 0.75 1 RE
+]112 56 ME ED def
+/StackPath {0 0 moveto 0 299 lineto 553 299 lineto 553 0 lineto closepath} def
+/ScreenX 383 def
+/ScreenY 150 def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Creator (funtime) def
+/Cdate (Sat 27 Dec 2026) def
+/Resizable? false def
+/MinWidth 400 def
+/MinHeight 300 def
+/TrashDelay 30 def
+DO HLEND

@@ -1,154 +1,113 @@
-% HyperLook/stacks/system/ObjectProps.stack: Object Properties, the stack editor's sheet for an object's properties
+% HyperLook/stacks/system/ObjectProps.stack: the stack editor's property sheet (the top half and the controller)
 %
-% Funtime source, new in Funtime (27 December 2026), not in what shipped: made from Arthur van Hoff's
-% ForeignScriptProps.stack of April 1992 (EDITOR.md, section 4), the one sheet of the editor's that
-% survives, keeping its window, its parts and its controller (TARGET, SENDER, AskUser, ReallyReset,
-% ReplaceModal, CheckDelete), with its own Apply. Written by Claude Opus 5.5 (medium effort).
+% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by
+% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).
+% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource
+% directory ahead of the system's. Claude Opus 5.5 (medium effort).
 %
 % HyperLook stack (c)1992 Turing Institute
-% Creator: arthur, made into ObjectProps for HyperLook Funtime
+% Creator: funtime
 1.5 HLBEGIN
 /Stack(ObjectProps)(/TARGET null def
 /SENDER null def
+/SHEET null def
+/NEWSHEET null def
 /NEWSTACK null def
 /NEWTYPE null def
 
+% -- array
+% The components: every named object of this stack and of the class sheet whose name does not
+% start with #.
+/Comps {
+	[ObjectDict {exch 100 string cvs 0 get 35 eq {pop} if} forall
+	SHEET null ne {SHEET /ObjectDict get {exch 100 string cvs 0 get 35 eq {pop} if} forall} if]
+} def
+
+/Edited? {false Comps {/Edited? exch send or} forall} def
+
 % proc --
-% Run proc, but if the text was changed and not applied, ask first.
+% Run proc, but if anything was changed and not applied, ask first.
 /AskUser {
-	TARGET null ne Showing? and
-	/Changed? /Text LookupObject send and {
-		[TARGET Object2Str
-		\(Throw away changes to the properties of %\) sprintf
+	TARGET null ne Showing? and {Edited?} {false} ifelse {
+		[TARGET Object2Str \(Throw away changes to the Properties of %\) sprintf
 		3 -1 roll null] /InitResponse /Confirm Send
 	} {cvx exec} ifelse
 } def
 
-% The line at the top: the object, and its stack when it is not the stack.
-/ShowTarget {
-	[TARGET Object2Str /MyStack TARGET send dup TARGET ne {
-		Object2Str exch \(% on %\) sprintf
-	} {pop} ifelse] /SetValue /Object Send
+% Each component shows the object's value, and keeps it in Was to see later if it was edited.
+/ReallyReset {
+	/TARGET SENDER def
+	Comps {
+		dup TARGET exch /ResetValue exch send
+		dup type /stringtype eq {dup length string copy} if
+		1 index /Was 2 index put
+		1 index /ShowValue known {exch /ShowValue exch send} {[exch] /SetValue 3 -1 roll Send} ifelse
+	} forall
 } def
 
-% Say something under the text.        % string --
-/Say { [exch] [exch] /SetValue /Errors Send } def
+/Check {true Comps {TARGET exch /Check exch send and} forall} def
+
+% --
+% If every component is valid: take the object's highlight off, damage it, have each component
+% put its value in, tell it its size, draw it again, and the highlight back.
+/Apply {
+	TARGET null ne {
+		Check {
+			NIL /HideHilite /MyStack TARGET send Send
+			NIL /Damage TARGET Send
+			Comps {TARGET exch /Apply exch send} forall
+			NIL /OnSize TARGET Send
+			NIL /Damage TARGET Send
+			NIL /ShowHilite /MyStack TARGET send Send
+			/MyStack TARGET send /Updated? true put
+			ReallyReset
+		} {beep} ifelse
+	} if
+} def
+
+% sheet|null --
+% From CardObject's Info: the object that sent it, and its class's sheet \(the bottom half\).
+/Init {
+	/NEWSHEET exch def
+	/SENDER Sender def
+	{
+		SHEET null ne SHEET NEWSHEET ne and {SHEET HideStack} if
+		/SHEET NEWSHEET def
+		ReallyReset
+		Self /Properties ShowModalStack
+		SHEET null ne {SHEET ShowStack Place} if
+	} AskUser
+} def
+
+% Sit just above the class sheet: stacks are placed on the screen by ScreenX and ScreenY, up from
+% the bottom.
+/Place {
+	SHEET null ne {SHEET /ScreenX get SHEET /ScreenY get SHEET /Height get 2 add add [3 1 roll] /Move Self Send} if
+} def
 
 /OnClose {
+	SHEET null ne {SHEET HideStack} if
 	/TARGET null def
 	/SENDER null def
 } def
 
 % stack type --
-% Another sheet wants this one's place: give it up, and show that one in its own place.
 /ReplaceModal {
 	/NEWTYPE exch def /NEWSTACK exch def
 	{MyStack HideStack NEWSTACK NEWTYPE ShowModalStack} AskUser
 } def
 
-% The object or its stack was deleted: go away.
 /CheckDelete {
 	Sender Self ne TARGET null ne and {
-		/MyStack TARGET send Sender eq Sender TARGET eq or {
-			Self HideStack
-		} if
+		/MyStack TARGET send Sender eq Sender TARGET eq or {Self HideStack} if
 	} if
 } def
 
 /Reset {/ReallyReset AskUser} def
 /Done {{MyStack HideStack} AskUser} def
-
-% Names this sheet does not show: where the object is in the stack, and what it is.
-/Hidden dictbegin
-	/ObjectParent dup def /LocalDict dup def /MyStack dup def /ParentDictArray dup def
-	/ObjectType dup def /Script dup def /ObjectName dup def /CardList dup def /Objects dup def
-	/MyCanvas dup def /CurrentCard dup def /CurrentBack dup def /ObjectDict dup def
-dictend def
-
-% value -- bool
-% Shown as text: anything but a dictionary \(an object, a drawing\), or an array holding one.
-/Simple? {
-	dup type /dicttype eq {pop false} {
-		dup type /arraytype eq {true exch {Simple? and} forall} {pop true} ifelse
-	} ifelse
-} def
-
-/PropFile \(USER\) getenv \(/tmp/hyperlook.props.%\) sprintf def
-/PROPS null def
-
-% -- string
-% Every persistent property of the object, as "/name value def", one a line: what a stack file
-% keeps of it \(save15.ps\). The values come from the object, so a class's default shows too.
-/PropText {
-	PropFile \(w\) file
-	/persistent TARGET send {
-		Hidden 1 index known {pop} {
-			dup {load} TARGET send dup Simple? {
-				exch 2 index exch writeobj
-				1 index 32 write
-				1 index exch writeobj
-				dup \( def\\n\) writestring
-			} {
-				pop 1 index \(% \) writestring 1 index exch writeobj
-				dup \( holds objects: not shown here\\n\) writestring
-			} ifelse
-		} ifelse
-	} forall
-	closefile
-	PropFile \(r\) file dup 60000 string readstring pop dup length string copy exch closefile
-} def
-
-/ReallyReset {
-	/TARGET SENDER def
-	ShowTarget
-	[PropText] /SetValue /Text Send
-	[//nullarray] /SetValue /Errors Send
-} def
-
-% --
-% Run the text in a dictionary of its own, then put each name into the object; its place and
-% size \(Matrix, Width, Height\) go through Reshape, so it is drawn again where it now is.
-/Apply {
-	TARGET null ne {
-		mark /Text LookupObject /Value get
-		{40 dict begin cvx exec currentdict end} stopped {
-			cleartomark \(Not applied: the text has an error\) Say
-		} {
-			exch pop /PROPS exch def
-			NIL /HideHilite /MyStack TARGET send Send
-			TARGET /CardList known not {NIL /Damage TARGET Send} if
-			PROPS {
-				1 index dup /Matrix eq exch dup /Width eq exch /Height eq or or
-				{pop pop} {{promote} TARGET send} ifelse
-			} forall
-			PROPS /Matrix known PROPS /Width known or PROPS /Height known or {
-				PROPS /Matrix known {PROPS /Matrix get} {{Matrix} TARGET send} ifelse
-				dup 4 get exch 5 get
-				PROPS /Width known {PROPS /Width get} {{Width} TARGET send} ifelse
-				PROPS /Height known {PROPS /Height get} {{Height} TARGET send} ifelse
-				4 array astore /Reshape TARGET Send
-			} if
-			TARGET /CardList known {NIL /Redisplay TARGET Send} {
-				NIL /OnSize TARGET Send
-				NIL /Damage TARGET Send
-			} ifelse
-			NIL /ShowHilite /MyStack TARGET send Send
-			/MyStack TARGET send /Updated? true put
-			/PROPS null def
-			ReallyReset
-			\(Applied\) Say
-		} ifelse
-	} if
-} def
-
-% sheet|null --
-% From CardObject's Info, with the class's own sheet, or null: none are written yet.
-/Init {
-	pop /SENDER Sender def
-	{ReallyReset Self /Properties ShowModalStack} AskUser
-} def
 )BO
-[1 0 0 1 0 0] 553 566 null null DG
+[1 0 0 1 0 0] 553 162 null null DG
+/HelpText (The properties every object has; the object's own kind of properties are in the sheet under this one.) def
 /Objects [/StackEditor(#StackEditor)()BO
 [1 0 0 1 0 0] 10 10 0 #g null DG
 /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
@@ -156,85 +115,66 @@ dictend def
 /EditorGrid 5 def
 /EditBorder 10 def
 /PasteTo /Card def
-/SlowFactor 0.2 def
-DO /List(Errors)()BO
-[1 0 0 1 30 50] 505 140 0 #g null DG
-/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [] () DC
-/FocusNr -1 def
-/GlueN false def
-/GlueE false def
-/GlueS false def
-/GlueW false def
-/Selection [] def
-/Exclusive? true def
-/Required? false def
-/Boxed? true def
-/Editable? true def
-/ScrollColor 0.5 0.5 0.5 rgbcolor def
-/ScrollFill 0.94 0.94 0.94 rgbcolor def
-/SelectionColor 0 0 0 rgbcolor def
 DO] def
 /CardList [/Card(#5)()BO
 [1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
 [1 0 0 1 0 0] 0 0 0 #g null DG
 /Objects [] def
 DO null DG
-/Objects [/Text(Text)()BO
-[1 0 0 1 30 195] 505 310 3 #g null DG
-/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
-/FocusNr 99 def
-/lnmap [0 7 8 21 23 38 65536] def
-/EditLines 21 def
-/Adjust /Wrap def
-/tabWidth 56 def
-DO /Button(Apply)(/Action {	% --
-	NIL /Apply ParentSend
+/Objects [/Field(Kind)(/ResetValue {	% object -- value
+	/ObjectType get 100 string cvs \(:\) append
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	pop
+} def
+/Edited? {	% -- bool
+	false
 } def)BO
-[1 0 0 1 375 10] 75 20 3 #g null DG
-/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
-/GlueN false def
-/GlueE false def
-/GlueS false def
-/GlueW false def
-/Round 0 def
-/ButtonWidth 14 def
-/ButtonType /Push def
-/DrawingData null def
-DO /Button(Reset)(/Action {	% --
-	NIL /Reset ParentSend
-} def)BO
-[1 0 0 1 290 10] 75 20 3 #g null DG
-/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
-/GlueN false def
-/GlueE false def
-/GlueS false def
-/GlueW false def
-/Round 0 def
-/ButtonWidth 14 def
-/ButtonType /Push def
-/DrawingData null def
-DO /Button(Done)(/Action {	% --
-	NIL /Done ParentSend
-} def)BO
-[1 0 0 1 460 10] 75 20 3 #g null DG
-/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-/GlueN false def
-/GlueE false def
-/GlueS false def
-/GlueW false def
-/Round 0 def
-/ButtonWidth 14 def
-/ButtonType /Push def
-/DrawingData null def
-DO /Field(Object)()BO
-[1 0 0 1 30 505] 500 25 3 #g null DG
-/LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
-/FocusNr 100 def
+[1 0 0 1 10 100] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr -1 def
 /GlueN false def
 /GlueE false def
 /GlueS false def
 /GlueW false def
 /Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Name)(/ResetValue {	% object -- value
+	/ObjectName get 100 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvn
+} def
+/Check {	% object -- bool
+	/MyStack 1 index send /ObjectDict get CurrentValue 2 copy known {get ne {[\(Duplicate Object Name\) Value] ShowError false} {true} ifelse} {pop pop pop true} ifelse
+} def
+/Apply {	% object --
+	dup /ObjectName get CurrentValue ne {/MyStack 1 index send dup /ObjectDict get 2 index /ObjectName get undef exch dup /ObjectName CurrentValue put exch /NameObject exch send} {pop} ifelse
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 113 100] 425 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
 /EditTrans? false def
 /EditBox? false def
 /Number? false def
@@ -243,35 +183,577 @@ DO /Field(Object)()BO
 /ScrollColor 0.6 0.6 0.6 rgbcolor def
 /ScrollFill 1 1 1 rgbcolor def
 /SelectionColor 0 0 0 rgbcolor def
-DO /Button(#4)(/Action {	% --
-	NIL /ScriptInfo /TARGET MyStack send Send
-} def)BO
-[1 0 0 1 15 10] 75 20 3 #g null DG
-/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Script) DC
+DO /Field(#1)()BO
+[1 0 0 1 10 70] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Layer:) () DC
+/FocusNr -1 def
 /GlueN false def
 /GlueE false def
 /GlueS false def
 /GlueW false def
-/Round 0 def
-/ButtonWidth 14 def
-/ButtonType /Push def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /PullDown(Layer)(/ResetValue {	% object -- value
+	/ObjectParent get dup /CardList known {pop \(Stack\)} {/ObjectType get /Card eq {\(Card\)} {\(BackGround\)} ifelse} ifelse
+} def
+/CurrentValue {	% -- value
+	Label
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	Label Was ne {Label \(Stack\) eq {NIL /ToStack} {Label \(Card\) eq {NIL /ToCard} {NIL /ToBackGround} ifelse} ifelse 3 -1 roll Send} {pop} ifelse
+} def
+/Edited? {	% -- bool
+	/Was where {pop Label Was ne} {false} ifelse
+} def
+/ShowValue {	% string --
+	/Label exch promote Damage
+} def)BO
+[1 0 0 1 113 70] 270 22 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Stack) (BackGround) (Card) ] (Stack) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/ShadowSize 3 def
+/ShadowColor 0.6 0.6 0.6 rgbcolor def
+/MenuFillColor 1 1 1 rgbcolor def
+/SetLabel? true def
+/MenuFontName /LucidaSans def
+/MenuFontSize 12 def
+DO /Field(#2)()BO
+[1 0 0 1 388 70] 42 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Glue:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(GlueN)(/ResetValue {	% object -- value
+	/GlueN get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GlueN CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 432 70] 28 22 2 #g null DG
+/LucidaSans-Bold 11 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (N) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 10 def
+/ButtonType /Check def
 /DrawingData null def
+DO /Button(GlueE)(/ResetValue {	% object -- value
+	/GlueE get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GlueE CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 460 70] 28 22 2 #g null DG
+/LucidaSans-Bold 11 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (E) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 10 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(GlueS)(/ResetValue {	% object -- value
+	/GlueS get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GlueS CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 488 70] 28 22 2 #g null DG
+/LucidaSans-Bold 11 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (S) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 10 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Button(GlueW)(/ResetValue {	% object -- value
+	/GlueW get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/GlueW CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 516 70] 28 22 2 #g null DG
+/LucidaSans-Bold 11 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (W) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 10 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Field(#3)()BO
+[1 0 0 1 10 40] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Pos:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(X)(/ResetValue {	% object -- value
+	/Matrix get 4 get cvi 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	dup /Matrix get dup length array copy dup 4 CurrentValue put /Matrix exch put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 113 40] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Y)(/ResetValue {	% object -- value
+	/Matrix get 5 get cvi 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	dup /Matrix get dup length array copy dup 5 CurrentValue put /Matrix exch put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 158 40] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(#4)()BO
+[1 0 0 1 205 40] 45 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Size:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Width)(/ResetValue {	% object -- value
+	/Width get 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	/Width CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 253 40] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Field(Height)(/ResetValue {	% object -- value
+	/Height get 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Value cvi
+} def
+/Check {	% object -- bool
+	pop {Value cvr pop true} stopped {false} {Value length 0 gt} ifelse
+} def
+/Apply {	% object --
+	/Height CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 298 40] 40 25 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+/FocusNr 100 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? true def
+/EditTrans? false def
+/EditBox? false def
+/Number? true def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Button(Visible)(/ResetValue {	% object -- value
+	/Visible? get {1} {0} ifelse
+} def
+/CurrentValue {	% -- value
+	Value 1 eq
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Visible? CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 455 40] 85 22 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Visible) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 10 def
+/ButtonWidth 13 def
+/ButtonType /Check def
+/DrawingData null def
+DO /Field(#5)()BO
+[1 0 0 1 10 8] 100 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Font:) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Right def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /PullDown(FontFamily)(/FontIndex dictbegin
+	/Times-Roman [\(Times\) \(P\)] def
+	/Times-Bold [\(Times\) \(B\)] def
+	/Times-Italic [\(Times\) \(I\)] def
+	/Times-BoldItalic [\(Times\) \(BI\)] def
+	/Helvetica [\(Helvetica\) \(P\)] def
+	/Helvetica-Bold [\(Helvetica\) \(B\)] def
+	/Helvetica-Oblique [\(Helvetica\) \(I\)] def
+	/Helvetica-BoldOblique [\(Helvetica\) \(BI\)] def
+	/Courier [\(Courier\) \(P\)] def
+	/Courier-Bold [\(Courier\) \(B\)] def
+	/Courier-Oblique [\(Courier\) \(I\)] def
+	/Courier-BoldOblique [\(Courier\) \(BI\)] def
+	/LucidaSans [\(LucidaSans\) \(P\)] def
+	/LucidaSans-Bold [\(LucidaSans\) \(B\)] def
+	/LucidaSans-Italic [\(LucidaSans\) \(I\)] def
+	/LucidaSans-BoldItalic [\(LucidaSans\) \(BI\)] def
+	/LucidaBright [\(LucidaBright\) \(P\)] def
+	/LucidaBright-Demi [\(LucidaBright\) \(B\)] def
+	/LucidaBright-Italic [\(LucidaBright\) \(I\)] def
+	/LucidaBright-DemiItalic [\(LucidaBright\) \(BI\)] def
+	/LucidaSans-Typewriter [\(LucidaSans-Typewriter\) \(P\)] def
+	/LucidaSans-TypewriterBold [\(LucidaSans-Typewriter\) \(B\)] def
+	/LucidaSans-Typewriter [\(LucidaSans-Typewriter\) \(I\)] def
+	/LucidaSans-TypewriterBold [\(LucidaSans-Typewriter\) \(BI\)] def
+dictend def
+/FontNames dictbegin
+	/Times [/Times-Roman /Times-Bold /Times-Italic /Times-BoldItalic] def
+	/Helvetica [/Helvetica /Helvetica-Bold /Helvetica-Oblique /Helvetica-BoldOblique] def
+	/Courier [/Courier /Courier-Bold /Courier-Oblique /Courier-BoldOblique] def
+	/LucidaSans [/LucidaSans /LucidaSans-Bold /LucidaSans-Italic /LucidaSans-BoldItalic] def
+	/LucidaBright [/LucidaBright /LucidaBright-Demi /LucidaBright-Italic /LucidaBright-DemiItalic] def
+	/LucidaSans-Typewriter [/LucidaSans-Typewriter /LucidaSans-TypewriterBold /LucidaSans-Typewriter /LucidaSans-TypewriterBold] def
+dictend def
+/StyleIndex dictbegin /P 0 def /B 1 def /I 2 def /BI 3 def dictend def
+/ResetValue {	% object -- value
+	/FontName get FontIndex 1 index known {FontIndex exch get 0 get} {100 string cvs} ifelse
+} def
+/CurrentValue {	% -- value
+	Label
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	Label cvn FontNames 1 index known {FontNames exch get StyleIndex /FontStyle LookupObject /Label get cvn get get /FontName exch put} {pop pop} ifelse
+} def
+/Edited? {	% -- bool
+	/Was where {pop Label Was ne} {false} ifelse
+} def
+/ShowValue {	% string --
+	/Label exch promote Damage
+} def)BO
+[1 0 0 1 113 8] 200 22 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Times) (Helvetica) (Courier) (LucidaSans) (LucidaBright) (LucidaSans-Typewriter) ] (Times) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/ShadowSize 3 def
+/ShadowColor 0.6 0.6 0.6 rgbcolor def
+/MenuFillColor 1 1 1 rgbcolor def
+/SetLabel? true def
+/MenuFontName /LucidaSans def
+/MenuFontSize 12 def
+DO /PullDown(FontSize)(/ResetValue {	% object -- value
+	/FontSize get cvi 20 string cvs
+} def
+/CurrentValue {	% -- value
+	Label
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/FontSize Label cvi put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Label Was ne} {false} ifelse
+} def
+/ShowValue {	% string --
+	/Label exch promote Damage
+} def)BO
+[1 0 0 1 316 8] 34 22 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (8) (9) (10) (11) (12) (14) (16) (18) (20) (24) (30) (36) ] (8) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/ShadowSize 3 def
+/ShadowColor 0.6 0.6 0.6 rgbcolor def
+/MenuFillColor 1 1 1 rgbcolor def
+/SetLabel? true def
+/MenuFontName /LucidaSans def
+/MenuFontSize 12 def
+DO /PullDown(FontStyle)(/FontIndex dictbegin
+	/Times-Roman [\(Times\) \(P\)] def
+	/Times-Bold [\(Times\) \(B\)] def
+	/Times-Italic [\(Times\) \(I\)] def
+	/Times-BoldItalic [\(Times\) \(BI\)] def
+	/Helvetica [\(Helvetica\) \(P\)] def
+	/Helvetica-Bold [\(Helvetica\) \(B\)] def
+	/Helvetica-Oblique [\(Helvetica\) \(I\)] def
+	/Helvetica-BoldOblique [\(Helvetica\) \(BI\)] def
+	/Courier [\(Courier\) \(P\)] def
+	/Courier-Bold [\(Courier\) \(B\)] def
+	/Courier-Oblique [\(Courier\) \(I\)] def
+	/Courier-BoldOblique [\(Courier\) \(BI\)] def
+	/LucidaSans [\(LucidaSans\) \(P\)] def
+	/LucidaSans-Bold [\(LucidaSans\) \(B\)] def
+	/LucidaSans-Italic [\(LucidaSans\) \(I\)] def
+	/LucidaSans-BoldItalic [\(LucidaSans\) \(BI\)] def
+	/LucidaBright [\(LucidaBright\) \(P\)] def
+	/LucidaBright-Demi [\(LucidaBright\) \(B\)] def
+	/LucidaBright-Italic [\(LucidaBright\) \(I\)] def
+	/LucidaBright-DemiItalic [\(LucidaBright\) \(BI\)] def
+	/LucidaSans-Typewriter [\(LucidaSans-Typewriter\) \(P\)] def
+	/LucidaSans-TypewriterBold [\(LucidaSans-Typewriter\) \(B\)] def
+	/LucidaSans-Typewriter [\(LucidaSans-Typewriter\) \(I\)] def
+	/LucidaSans-TypewriterBold [\(LucidaSans-Typewriter\) \(BI\)] def
+dictend def
+/FontNames dictbegin
+	/Times [/Times-Roman /Times-Bold /Times-Italic /Times-BoldItalic] def
+	/Helvetica [/Helvetica /Helvetica-Bold /Helvetica-Oblique /Helvetica-BoldOblique] def
+	/Courier [/Courier /Courier-Bold /Courier-Oblique /Courier-BoldOblique] def
+	/LucidaSans [/LucidaSans /LucidaSans-Bold /LucidaSans-Italic /LucidaSans-BoldItalic] def
+	/LucidaBright [/LucidaBright /LucidaBright-Demi /LucidaBright-Italic /LucidaBright-DemiItalic] def
+	/LucidaSans-Typewriter [/LucidaSans-Typewriter /LucidaSans-TypewriterBold /LucidaSans-Typewriter /LucidaSans-TypewriterBold] def
+dictend def
+/StyleIndex dictbegin /P 0 def /B 1 def /I 2 def /BI 3 def dictend def
+/ResetValue {	% object -- value
+	/FontName get FontIndex 1 index known {FontIndex exch get 1 get} {pop \(P\)} ifelse
+} def
+/CurrentValue {	% -- value
+	Label
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	pop
+} def
+/Edited? {	% -- bool
+	/Was where {pop Label Was ne} {false} ifelse
+} def
+/ShowValue {	% string --
+	/Label exch promote Damage
+} def)BO
+[1 0 0 1 353 8] 30 22 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (P) (B) (I) (BI) ] (P) DC
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/ShadowSize 3 def
+/ShadowColor 0.6 0.6 0.6 rgbcolor def
+/MenuFillColor 1 1 1 rgbcolor def
+/SetLabel? true def
+/MenuFontName /LucidaSans def
+/MenuFontSize 12 def
+DO /ColorSelect(Stroke)(/ResetValue {	% object -- value
+	/Color get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/Color CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 390 5] 88 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Stroke:) DC
+DO /ColorSelect(Fill)(/ResetValue {	% object -- value
+	/FillColor get
+} def
+/CurrentValue {	% -- value
+	Value
+} def
+/Check {	% object -- bool
+	pop true
+} def
+/Apply {	% object --
+	/FillColor CurrentValue put
+} def
+/Edited? {	% -- bool
+	/Was where {pop Value Was ne} {false} ifelse
+} def)BO
+[1 0 0 1 482 5] 62 28 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.5 0.5 rgbcolor (Fill:) DC
 DO] def
 DO] def
 /StackShape BD
-MX 0 0 552 564 false Bl false Wh 1 DR [
-MX 0 0 552 564 true Bl true 1 0.87 0.75 1 RE
-MX 6 535 95.4888 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left
+MX 0 0 552 160 false Bl false Wh 1 DR [
+MX 0 0 552 160 true Bl true 1 0.87 0.75 1 RE
+MX 8 132 160 26.4 true 1 0 0 false Wh 1 (Times-Italic) /Left
 [(Object Properties)
 ] TE
-MX 8 536.2 95.4888 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
-[(Object Properties)
-] TE
-MX 8 536 536 0 true 1 0.5 0.55 true 1 0.87 0.75 1 0 LI
+MX 8 131 536 0 true 1 0.5 0.55 true 1 0.87 0.75 1 0 LI
 ]112 56 ME ED def
-/StackPath {0 0 moveto 0 565 lineto 553 565 lineto 553 0 lineto closepath} def
+/StackPath {0 0 moveto 0 161 lineto 553 161 lineto 553 0 lineto closepath} def
 /ScreenX 383 def
-/ScreenY 296 def
+/ScreenY 470 def
 /SaveBehind false def
 /Retained false def
 /Drag true def
@@ -279,6 +761,6 @@ MX 8 536 536 0 true 1 0.5 0.55 true 1 0.87 0.75 1 0 LI
 /Cdate (Sat 27 Dec 2026) def
 /Resizable? false def
 /MinWidth 400 def
-/MinHeight 300 def
+/MinHeight 162 def
 /TrashDelay 30 def
 DO HLEND

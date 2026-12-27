@@ -1,0 +1,172 @@
+% HyperLook/stacks/system/CardObjectProps.stack: the stack editor's property sheet for its class (the bottom half under ObjectProps)
+%
+% Funtime source, new in Funtime (27 December 2026), not in what shipped; written by
+% tools/make-propsheets.py from the manual's chapter 6 and the demos' sheets (EDITOR.md, section 4).
+% An ordinary stack: edit it in edit mode, or put your own of the same name in a resource
+% directory ahead of the system's. Claude Opus 5.5 (medium effort).
+%
+% HyperLook stack (c)1992 Turing Institute
+% Creator: funtime
+1.5 HLBEGIN
+/Stack(CardObjectProps)(/Apply {NIL /Apply /ObjectProps Send} def
+/Done {NIL /Done /ObjectProps Send} def
+/Reset {NIL /Reset /ObjectProps Send} def
+/IconifyStack nullproc def
+/OnOpen {NIL /Place /ObjectProps Send} def
+/Move {2 copy /Move SuperDo Height 2 add add [3 1 roll] /Move /ObjectProps Send} def
+/ToBack {NIL /ToBack /ObjectProps Send} def
+/ToFront {NIL /ToFront /ObjectProps Send} def
+)BO
+[1 0 0 1 0 0] 553 300 null null DG
+/HelpText (The properties of an object with no sheet of its own, as PostScript.) def
+/Objects [/StackEditor(#StackEditor)()BO
+[1 0 0 1 0 0] 10 10 0 #g null DG
+/Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+/EditInvisible? true def
+/EditorGrid 5 def
+/EditBorder 10 def
+/PasteTo /Card def
+DO] def
+/CardList [/Card(#5)()BO
+[1 0 0 1 0 0] 0 0 /BackGround(#0)()BO
+[1 0 0 1 0 0] 0 0 0 #g null DG
+/Objects [] def
+DO null DG
+/Objects [/Field(#1)()BO
+[1 0 0 1 15 265] 500 25 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Its other properties, as PostScript: edit them and Apply.) () DC
+/FocusNr -1 def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Editable? false def
+/EditTrans? true def
+/EditBox? false def
+/Number? false def
+/MaxLength 0 def
+/Adjust /Left def
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+/ScrollFill 1 1 1 rgbcolor def
+/SelectionColor 0 0 0 rgbcolor def
+DO /Text(Rest)(/Hidden dictbegin /ObjectParent dup def /LocalDict dup def /MyStack dup def /ParentDictArray dup def /ObjectType dup def /Script dup def /ObjectName dup def /Matrix dup def /Width dup def /Height dup def /FontName dup def /FontSize dup def /Color dup def /FillColor dup def /Visible? dup def /GlueN dup def /GlueE dup def /GlueS dup def /GlueW dup def /HelpText dup def /Focus? dup def /MyCanvas dup def dictend def
+/Simple? {	% value -- bool: anything but an object, or an array holding one
+	dup type /dicttype eq {pop false} {dup type /arraytype eq {true exch {Simple? and} forall} {pop true} ifelse} ifelse
+} def
+/PropFile \(USER\) getenv \(/tmp/hyperlook.props.%\) sprintf def
+/ResetValue {	% object -- string: its other persistent properties, as /name value def lines
+	PropFile \(w\) file exch dup /persistent exch send {
+		Hidden 1 index known {pop} {
+			2 copy exch {load} exch send dup Simple? {
+				exch 3 index exch writeobj 2 index 32 write 2 index exch writeobj 1 index \( def\\n\) writestring
+			} {pop pop} ifelse
+		} ifelse
+	} forall
+	pop closefile PropFile \(r\) file dup 60000 string readstring pop dup length string copy exch closefile
+} def
+/CurrentValue {Value} def
+/Check {	% object -- bool: the text runs \(in a dictionary of its own; the dictionary stack is put back\)
+	pop countdictstack /DS exch def mark Value {40 dict begin cvx exec end} stopped
+	{cleartomark {countdictstack DS gt {end} {exit} ifelse} loop false [\(The properties text has an error\)] ShowError}
+	{cleartomark true} ifelse
+} def
+/Apply {	% object --: the text run in the object, each name it defines promoted there
+	Value exch {40 dict begin cvx exec currentdict end {promote} forall} exch send
+} def
+/Edited? {/Was where {pop Value Was ne} {false} ifelse} def)BO
+[1 0 0 1 15 38] 525 220 2 #g null DG
+/Screen 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+/FocusNr 101 def
+/lnmap [0 65536] def
+/EditLines 15 def
+/Adjust /None def
+/tabWidth 56 def
+DO /Button(#2)(/Action {	% --
+	NIL /ScriptInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 15 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Script) DC
+/HelpText (Edit the object's script.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#3)(/Action {	% --
+	NIL /HelpInfo /TARGET /ObjectProps FindStack send Send
+} def)BO
+[1 0 0 1 100 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Help) DC
+/HelpText (Edit the object's help text.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#4)(/Action {	% --
+	NIL /Reset /ObjectProps Send
+} def)BO
+[1 0 0 1 300 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+/HelpText (Back to the object's properties as they are.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#5)(/Action {	% --
+	NIL /Apply /ObjectProps Send
+} def)BO
+[1 0 0 1 380 8] 75 20 2 #g null DG
+/LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+/HelpText (Apply the properties to the object.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO /Button(#6)(/Action {	% --
+	NIL /Done /ObjectProps Send
+} def)BO
+[1 0 0 1 460 8] 75 20 2 #g null DG
+/LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+/HelpText (Close the properties.) def
+/GlueN false def
+/GlueE false def
+/GlueS false def
+/GlueW false def
+/Round 0 def
+/ButtonWidth 14 def
+/ButtonType /Push def
+/DrawingData null def
+DO] def
+DO] def
+/StackShape BD
+MX 0 0 552 298 false Bl false Wh 1 DR [
+MX 0 0 552 298 true Bl true 1 0.87 0.75 1 RE
+]112 56 ME ED def
+/StackPath {0 0 moveto 0 299 lineto 553 299 lineto 553 0 lineto closepath} def
+/ScreenX 383 def
+/ScreenY 150 def
+/SaveBehind false def
+/Retained false def
+/Drag true def
+/Creator (funtime) def
+/Cdate (Sat 27 Dec 2026) def
+/Resizable? false def
+/MinWidth 400 def
+/MinHeight 300 def
+/TrashDelay 30 def
+DO HLEND
