@@ -13,6 +13,7 @@ entries:
   - id: micropolis
     title: Micropolis, Don Hopkins' Web Edition, iframe
     path: applications/micropolis
+    enabled: false # the iframe version of an integrated app: never listed (Don, 27 December 2026)
     description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com, framed here, so its snapshots go on this page's shelf beside the other machines'."
     picture: /pictures/shots/micropolis.jpg
     also: [games]
