@@ -172,6 +172,25 @@ keyboard, a floppy or a host-folder drive, CGA/EGA and an INT 33h mouse; DOSBox 
 emulating the INT 33h driver in the machine itself, as we do for other devices, removes the
 driver step.
 
+## To do: PCjs, and every HyperTIES on disk images
+
+Don, 27 December 2026: integrate PCjs, and put *Hypertext on Hypertext* and every other version of
+HyperTIES we can find on disk images, each as a snapshot. This settles the choice above in favor of
+PCjs, for its period machines (the IBM 5160 with CGA), its JSON machine state and its MIT license;
+the v86 reasoning is kept here for comparison.
+
+- **The machine**: PCjs's `pcx86.js` as a Machine Room machine like the others, its state saved
+  and restored as our snapshots, input from our input layer, its screen read for pictures. Its Node
+  mode prints TTY output only, so recipe-built snapshots need its video read another way (an open
+  question, listed below).
+- **The disks**: [`pc.js`](https://www.pcjs.org/tools/pc/) builds a hard disk image from a folder,
+  so each release's folder in the Hyperties repository becomes a disk; the *Hypertext Hands-On!*
+  floppies come from archive.org's ImageDisk files.
+- **The versions**, each a snapshot at its first screen: *Hypertext on Hypertext* (ACM, 1988, with
+  the 2.40 alpha b browser); the ACM computing-literature database (2.40 alpha b); *Hypertext
+  Hands-On!* (1989, browser 1.0a HHO); the HyperTIES 3.0 tours (1990–91: `tour30`, `tour7_91`,
+  `ht30tour`, `ht30glos`); and any other version that turns up, on archive.org or elsewhere.
+
 ## Recommendation and steps
 
 It is close to a no-brainer: the software and both databases are here, Ben holds the rights, and
@@ -206,7 +225,8 @@ files, whose provenance is clearer.
   2.40 alpha b browser.
 - How a DOSBox-X save state is read out of js-dos.
 - That v86 with FreeDOS runs these browsers; only js-dos was tested.
-- MartyPC save states and embedding API; PCjs pixel access from Node.
+- MartyPC save states and embedding API; PCjs pixel access from Node, which recipe-built PCjs
+  snapshots need.
 - The ACM Digital Library pages ([10.1145/74224.74255](https://doi.org/10.1145/74224.74255),
   [10.1145/51120](https://dl.acm.org/doi/book/10.1145/51120)) refuse automated requests and were
   not read here; they are cited from the Hyperties repository.
