@@ -7,7 +7,7 @@ entries:
     path: applications/sketchpad
     description: "Ivan Sutherland's drawing program of 1963, rebuilt by Alex Warth at Ink & Switch. Draw, say what must be true of the drawing, and it solves for it. Beside it are its own data structures, live, and Alex's videos explaining how it works."
     picture: /pictures/shots/sketchpad.png
-    tags: { by: [alex-warth, ivan-sutherland], year: 2023 }
+    tags: { by: [alex-warth, ivan-sutherland], system: browser, year: 2023 }
     runs: { machine: sketchpad }
     was: [sketchpad]
   - id: micropolis
@@ -17,14 +17,14 @@ entries:
     description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com, framed here, so its snapshots go on this page's shelf beside the other machines'."
     picture: /pictures/shots/micropolis.jpg
     also: [games]
-    tags: { by: [will-wright, don-hopkins], year: 2026 }
+    tags: { by: [will-wright, don-hopkins], system: browser, year: 2026 }
     runs: { machine: micropolis }
   - id: micropolis-mounted
     title: Micropolis, Don Hopkins' Web Edition
     path: applications/micropolis-mounted
     description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com's own code, loaded and mounted in this page, sharing memory with the Machine Room: the way in for live views of the engine's maps and structures."
     picture: /pictures/shots/micropolis.jpg
-    tags: { by: [will-wright, don-hopkins], year: 2026 }
+    tags: { by: [will-wright, don-hopkins], system: browser, year: 2026 }
     runs: { machine: micropolis-mounted }
     also: [games]
   - id: vitamoo
@@ -32,7 +32,7 @@ entries:
     path: applications/vitamoo
     description: "The Sims' characters, skeletons and animations, played by VitaMoo in the browser: crowds of up to a thousand dancers in formations whose parameters bounce by themselves as Dave Tristram's Electropaint sliders did, sequences of dances, trails, scramble suits, pie menus on everything, and performances recorded and played back. It is micropolisweb.com/vitamoo/, framed, with its snapshots on this page's shelf; its Screens node puts the stage full screen on another display, in step with this one."
     picture: /pictures/shots/vitamoo.jpg
-    tags: { by: [don-hopkins, will-wright, dave-tristram], year: 2026 }
+    tags: { by: [don-hopkins, will-wright, dave-tristram], system: browser, year: 2026 }
     runs: { machine: vitamoo }
   - id: snap
     title: Snap!, by Jens Mönig and Brian Harvey
@@ -40,7 +40,7 @@ entries:
     description: "Berkeley's block programming language, as it is released, with one addition: its web blocks reach the Machine Room's machines by titan:// URLs. The base cartridge: other things plug into it (runs.with), each on titan:// under its own name."
     picture: /pictures/shots/snap.png
     also: [languages]
-    tags: { by: [jens-moenig, brian-harvey], year: 2026 }
+    tags: { by: [jens-moenig, brian-harvey], system: browser, year: 2026 }
     runs: { machine: snap }
   - id: snap-micropolis
     title: Snap!, by Jens Mönig and Brian Harvey, with Micropolis
@@ -48,5 +48,5 @@ entries:
     description: "Snap! beside SimCity's simulator, in one page. A Snap! script reads the city (titan://micropolis/population) and runs its commands, and the room's other machines open from here."
     picture: /pictures/shots/snap-micropolis.jpg
     also: [languages, games]
-    tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], year: 2026 }
+    tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], system: browser, year: 2026 }
     runs: { machine: snap, with: [micropolis] }

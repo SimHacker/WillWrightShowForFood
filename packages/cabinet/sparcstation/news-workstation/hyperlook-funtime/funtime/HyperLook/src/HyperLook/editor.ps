@@ -1,0 +1,512 @@
+% HyperLook/src/HyperLook/editor.ps: the stack editor, HyperLook Funtime's: edit mode, selecting, moving, sizing, nudging, the clipboard, front and back, aligning, and the edit-mode menus
+%
+% Funtime source, new in Funtime: not in what shipped. Written by Claude Opus 5.5 (medium
+% effort), 27 December 2026, from the 1.5 manual's chapter 5 (manuals/hyperlook-manual/
+% 05-editing-stacks.md), HyperNeWS 1.4's editor in its stack.ps, and the eleven messages 1.5's
+% StackFrame sends its editor (EDITOR.md, sections 2 and 7).
+%
+% HOW IT IS LOADED
+%
+% StackEditor.class is the runtime's dummy editor, kept as shipped. Its %%funtime block, at its
+% end, runs this file with the dummy class on the operand stack; this file leaves in its place
+% a subclass of the dummy that is the real editor. So every stack whose #StackEditor object is
+% of class StackEditor (all of HyperLook's stacks, the demos', SimCity's, and the 1.4 stacks
+% fixes.ps gives one) can be edited. A stack that is not to be edited gives its #StackEditor
+% another class, or has none: StackFrame then says "No stack editor installed!".
+%
+% WHAT IT DOES
+%
+%   EditModeOn      takes the stack canvas's mouse and key handlers, so in edit mode the
+%                   objects do not respond (the manual: "The stack editor intercepts all user
+%                   interaction until the stack is in browse mode again")
+%   EditModeOff     gives them back, and drops the selection
+%
+%   Left button     click an object to select it; click again to select the one below; drag
+%                   a selected object to move the selection; drag a resize corner of a
+%                   selected object to size it; drag on nothing to select every object whose
+%                   center is in the rectangle. Control constrains a move to one axis. Moves
+%                   and sizes snap to EditorGrid. A double click shows the object's Info.
+%   Middle button   adds the object under the pointer to the selection, or takes it out
+%   Right button    the edit-mode menu: Look, Edit, Stack, Card, Object (the manual's)
+%   Meta keys       the menu's keys: Meta-E back to browse mode, Meta-A select all, Meta-X,
+%                   C, V cut, copy, paste, Meta-D duplicate, Meta-S save; R8, R10, R12, R14
+%                   (the right keypad's arrows) nudge by a grid step
+%   Delete          clears the selection
+%
+% The selection is drawn inverted (setrasteropcode 5, as HyperNeWS 1.4 drew it), a frame and
+% four corners just outside each selected object, so drawing it again takes it away. It is
+% drawn outside the object because some objects (SimCity's TNT panels) are canvases of their
+% own over the stack's, which hide what is drawn under them. Drags are drawn as outlines on
+% an overlay, as Stack.class drags a stack.
+%
+% STATE
+%
+%   EditMode?   true in edit mode (promoted into the instance, so each stack has its own)
+%   Selection   the selected objects, the first one the reference for aligning
+%   Hilited?    the selection is drawn (HideHilite and ShowHilite turn it off and on)
+%   Saved       the canvas handlers edit mode replaced, to put back
+%
+% The persistent settings every saved #StackEditor has, and their defaults here:
+% EditInvisible?, EditorGrid, EditBorder, PasteTo.
+
+% dummy -- class
+[ ] classbegin
+
+    /ClassDocumentation (This is the stack editor class of HyperLook Funtime.) def
+    /HelpText (This is the stack editor.) def
+
+    % The saved settings.
+    /EditInvisible? true inst pers def
+    /EditorGrid 5 inst pers def
+    /EditBorder 10 inst pers def
+    /PasteTo /Card inst pers def
+
+    % The state, promoted into the instance when it changes.
+    /EditMode? false def
+    /Selection [ ] def
+    /Hilited? true def
+    /Saved null def
+
+    % ------------------------------------------------------------------
+    % Edit mode.
+
+    % The canvas handlers edit mode takes, each a procedure run in the stack (Stack.class
+    % InitStack has the browse ones), sending the event on to this editor.
+    /EditHandlers [
+        /OnLeft /EditOnLeft
+        /OnMiddle /EditOnMiddle
+        /OnRight /EditOnRight
+        /OnMeta /EditOnMeta
+        /OnAscii /EditOnAscii
+        /OnCut /EditCut
+        /OnCopy /EditCopy
+        /OnPaste /EditPaste
+        /OnProps /EditOnProps
+    ] def
+
+    % Take the canvas's handlers, set the edit cursor, say so.    % --
+    /EditModeOn {
+        EditMode? not {
+            /EditMode? true promote
+            /Selection [ ] promote
+            /Hilited? true promote
+            /Saved 20 dict promote
+            MyCanvas begin
+                0 2 //EditHandlers length 1 sub {
+                    //EditHandlers 1 index get                % i slot
+                    dup currentdict 1 index known { load } { pop null } ifelse
+                    //Saved 3 1 roll put                     % Saved[slot] = old
+                    //EditHandlers exch 1 add get            % method
+                    [ //NIL 3 -1 roll /StackEditor cvx /Send cvx ] cvx
+                    //EditHandlers 2 index get exch def      % (fixed below)
+                } for
+            end
+            /xhair MyCanvas SetCursor
+            (Edit mode: Meta-E for browse mode) ShowStatus
+        } if
+    } def
+
+    % Put the handlers back, drop the selection, the hand cursor.   % --
+    /EditModeOff {
+        EditMode? {
+            XorSelection
+            /Selection [ ] promote
+            MyCanvas begin
+                Saved { dup null eq { pop currentdict exch undef } { def } ifelse } forall
+            end
+            /Saved null promote
+            /EditMode? false promote
+            /hand2 MyCanvas SetCursor
+            () ShowStatus
+        } if
+    } def
+
+    % ------------------------------------------------------------------
+    % Geometry. Every object sits in the stack canvas's coordinates at its Matrix's translation,
+    % Width by Height (GraphObject, CardObject's Reshape).
+
+    /ObjRect { begin Matrix 4 get Matrix 5 get Width Height end } def    % obj -- x y w h
+
+    % The inverted frame and corners round one object, added to the path.   % obj --
+    /SelPath {
+        ObjRect 4 dict begin
+            /h exch def /w exch def /y exch def /x exch def
+            x 3 sub y 3 sub w 6 add h 6 add rectpath           % the frame, 1 point wide,
+            x 2 sub y 2 sub w 4 add h 4 add rectpath           % by the even-odd rule
+            x 8 sub y 8 sub 5 5 rectpath                       % the corners, just outside it
+            x w add 3 add y 8 sub 5 5 rectpath
+            x 8 sub y h add 3 add 5 5 rectpath
+            x w add 3 add y h add 3 add 5 5 rectpath
+        end
+    } def
+
+    % Invert the selection on the stack canvas: drawing it twice takes it away.   % --
+    /XorSelection {
+        EditMode? Hilited? and Selection length 0 gt and {
+            gsave
+                MyCanvas setcanvas
+                DrawSelection
+            grestore
+        } if
+    } def
+
+    % The selection in the current clip, in canvas coordinates.   % --
+    /DrawSelection {
+        initmatrix newpath
+        Selection { SelPath } forall
+        5 setrasteropcode 0 setgray eofill
+    } def
+
+    % StackFrame's Draw, after the objects: the selection over them, in its clip.   % --
+    /DrawSelect {
+        EditMode? Hilited? and Selection length 0 gt and {
+            gsave DrawSelection grestore
+        } if
+    } def
+
+    /HideHilite { Hilited? { XorSelection /Hilited? false promote } if } def
+    /ShowHilite { Hilited? not { /Hilited? true promote XorSelection } if } def
+
+    % Change the selection: off, set, on.                          % array --
+    /SetSelection { XorSelection /Selection exch promote XorSelection } def
+
+    /Selected? { false exch Selection { 1 index eq { exch pop true exch } if } forall pop } def  % obj -- bool
+
+    % From StackFrame, Card, BackGround: select one object, or none (null).   % [obj|null] --
+    /SelectObject {
+        EditMode? { dup null eq { pop [ ] } { [ exch ] } ifelse SetSelection } { pop } if
+    } def
+
+    % From CardObject's ClearObj and destroyobj: it is going.     % [obj] --
+    /DeSelectObject {
+        EditMode? {
+            [ Selection { 2 copy eq { pop } { exch } ifelse } forall pop ] SetSelection
+        } { pop } if
+    } def
+
+    /StackReshaped { } def
+    /WaitCursor { } def
+    /NormalCursor { } def
+    /SelectCursor { } def
+
+    % ------------------------------------------------------------------
+    % Finding objects.
+
+    % The objects under the last event, topmost first, without the editor, and without the
+    % invisible ones unless EditInvisible?.                       % -- array
+    /Hits {
+        [ /FindClickObjects MyStack send {
+            dup Self eq { pop } {
+                dup /Visible? get EditInvisible? or not { pop } if
+            } ifelse
+        } forall ]
+    } def
+
+    % Every object of the stack, the background and the current card, but the editor.   % -- array
+    /AllObjects {
+        [ { Objects { } forall CurrentBack /Objects get { } forall CurrentCard /Objects get { } forall }
+            MyStack send ] [ exch { dup Self eq { pop } if } forall ]
+    } def
+
+    % The selected object with a corner within 6 points of the pointer, and the corner
+    % opposite it, which stays put while it is sized.             % x y -- obj fx fy true | false
+    /CornerHit {
+        10 dict begin
+            /py exch def /px exch def
+            false Selection {
+                dup ObjRect /h exch def /w exch def /y exch def /x exch def
+                [ x y x w add y h add ] /r exch def
+                % Each corner (cx cy) with its opposite (ox oy).
+                [ [ x y x w add y h add ] [ x w add y x y h add ] [ x y h add x w add y ]
+                  [ x w add y h add x y ] ] {
+                    aload pop /oy exch def /ox exch def /cy exch def /cx exch def
+                    cx px sub abs 6 le cy py sub abs 6 le and {
+                        exch pop ox oy true exit
+                    } if
+                } forall
+                dup true eq { exit } { pop } ifelse
+            } forall
+        end
+    } def
+
+    % ------------------------------------------------------------------
+    % Snapping and the modifiers.
+
+    /Snap { EditorGrid 1 gt { EditorGrid div round EditorGrid mul } if } def     % n -- n
+    /CtrlDown? { track_event dup null eq { pop LastEvent } if /Control /modifierdown? ClassKeyboard send exch pop } def
+
+    % ------------------------------------------------------------------
+    % The left button.
+
+    /EditOnLeft {
+        MyCanvas setcanvas
+        mouselevel 2 ge {
+            Hits dup length 0 gt { 0 get NIL /Info 3 -1 roll Send } { pop } ifelse
+        } {
+            LastX LastY CornerHit {
+                ResizeObject
+            } {
+                Hits dup length 0 eq {
+                    pop [ ] SetSelection
+                    track_state /mouse_drag eq { RubberBand } if
+                } {
+                    dup 0 get Selected? {
+                        track_state /mouse_drag eq { pop MoveSelection } {
+                            % A click on the selection: the next object down, round to the top.
+                            dup length 1 gt {
+                                Selection 0 get exch dup length 0 exch 1 sub 1 exch {
+                                    1 index 1 index get 3 index eq { 1 add exit } if pop
+                                } for
+                                % hits index|nothing: take the one after the selected one
+                                dup type /integertype eq {
+                                    1 index length mod get exch pop
+                                } { pop 0 get exch pop } ifelse
+                                [ exch ] SetSelection
+                            } { pop } ifelse
+                        } ifelse
+                    } {
+                        0 get [ exch ] SetSelection
+                        track_state /mouse_drag eq { MoveSelection } if
+                    } ifelse
+                } ifelse
+            } ifelse
+        } ifelse
+    } def
+
+    % Drag outlines of the selection, then move it.               % --
+    /MoveSelection {
+        10 dict begin
+            /X0 LastX def /Y0 LastY def
+            /Rects [ Selection { ObjRect 4 array astore } forall ] def
+            /F Rects 0 get def
+            % The pointer's delta, held to one axis with Control, so the first object lands on
+            % the grid.                                         % x y -- dx dy
+            /Delta {
+                Y0 sub exch X0 sub exch
+                CtrlDown? { 2 copy abs exch abs lt { pop 0 } { exch pop 0 exch } ifelse } if
+                F 1 get add Snap F 1 get sub exch
+                F 0 get add Snap F 0 get sub exch
+            } def
+            MyCanvas createoverlay setcanvas
+            X0 Y0 {
+                erasepage Delta /dy exch def /dx exch def
+                Rects { aload pop 4 2 roll dy add exch dx add exch 4 2 roll rectpath stroke } forall
+            } GetAnimated waitprocess aload pop
+            erasepage MyCanvas setcanvas
+            Delta /dy exch def /dx exch def
+            dx 0 ne dy 0 ne or {
+                XorSelection
+                Selection {
+                    dup /Matrix get dup 4 get dx add exch 5 get dy add 2 array astore
+                    /Move 3 -1 roll Send
+                } forall
+                XorSelection
+                MyStack /Updated? true put
+            } if
+        end
+    } def
+
+    % Size one object from the corner the pointer is on.          % obj fx fy --
+    /ResizeObject {
+        10 dict begin
+            /fy exch def /fx exch def /obj exch def
+            /Corner { Snap exch Snap exch } def                % x y -- x y
+            MyCanvas createoverlay setcanvas
+            LastX LastY {
+                erasepage Corner fx fy points2rect rectpath stroke
+            } GetAnimated waitprocess aload pop
+            erasepage MyCanvas setcanvas
+            Corner fx fy points2rect                            % x y w h
+            dup 1 lt { pop 1 } if exch dup 1 lt { pop 1 } if exch
+            XorSelection
+            4 array astore /Reshape obj Send
+            XorSelection
+            MyStack /Updated? true put
+        end
+    } def
+
+    % Drag a rectangle; select every object whose center is in it.   % --
+    /RubberBand {
+        10 dict begin
+            MyCanvas createoverlay setcanvas
+            /X0 LastX def /Y0 LastY def
+            X0 Y0 { erasepage X0 Y0 points2rect rectpath stroke } GetAnimated waitprocess aload pop
+            erasepage MyCanvas setcanvas
+            X0 Y0 points2rect /h exch def /w exch def /y exch def /x exch def
+            [ AllObjects {
+                dup ObjRect 2 div 3 -1 roll add exch 2 div 3 -1 roll add exch   % obj cx cy
+                dup y ge exch y h add le and exch dup x ge exch x w add le and and
+                not { pop } if
+            } forall ] SetSelection
+        end
+    } def
+
+    % ------------------------------------------------------------------
+    % The middle button: in or out of the selection.
+
+    /EditOnMiddle {
+        MyCanvas setcanvas
+        Hits dup length 0 gt {
+            0 get dup Selected? {
+                [ Selection { 2 copy eq { pop } { exch } ifelse } forall pop ]
+            } { [ Selection { } forall 4 -1 roll ] } ifelse
+            SetSelection
+        } { pop } ifelse
+    } def
+
+    % ------------------------------------------------------------------
+    % The menu and the keys. The menus run their items in the stack (its OnStackMenu and
+    % OnSelectMenu, menu.ps), so the editor's items send to StackEditor from there.
+
+    /EditOnRight { MyStack /Show EditorMenu send } def
+
+    /EditOnMeta {
+        MyStack LastEvent /ClientData get /MetaKey EditorMenu send not { beep } if
+    } def
+
+    /EditOnAscii {
+        LastEvent /ClientData get dup 127 eq exch 8 eq or { EditClear } if
+    } def
+
+    /EditOnProps {
+        Selection length 0 gt { NIL /Info Selection 0 get Send } { NIL /Info MyStack Send } ifelse
+    } def
+
+    % ------------------------------------------------------------------
+    % Editing the selection.
+
+    /Copy1 { Selection dup length array copy } def               % -- array, a copy to walk
+
+    /EditSelectAll { AllObjects SetSelection } def
+
+    /EditClear {
+        Copy1 XorSelection /Selection [ ] promote
+        { NIL /ClearObj 3 -1 roll Send } forall
+        MyStack /Updated? true put
+    } def
+
+    /EditCopy { Selection length 0 gt { NIL /CopyObj Selection 0 get Send } { beep } ifelse } def
+
+    /EditCut { Selection length 0 gt { EditCopy EditClear } { beep } ifelse } def
+
+    % Ask the clipboard; it answers ClipboardHLObjectData to this editor.   % --
+    /EditPaste { [ /HLObject ] /Get /Clipboard Send } def
+
+    % A card goes to the stack (StackFrame pastes cards); any other object onto the layer
+    % PasteTo names, which selects it.                           % HLObject --
+    /ClipboardHLObjectData {
+        dup /ObjectType get /Card eq { [ exch ] /ClipboardHLObjectData MyStack Send } {
+            /clone exch send [ exch ]
+            /PasteObject
+            PasteTo /Stack eq { MyStack } {
+                PasteTo /BackGround eq { /CurrentBack MyStack send } { /CurrentCard MyStack send } ifelse
+            } ifelse
+            Send
+            MyStack /Updated? true put
+        } ifelse
+    } def
+    /ClipboardEmpty { (The clipboard is empty) ShowStatus } def
+    /ClipboardWrongType { (The clipboard has no object) ShowStatus } def
+
+    /EditDuplicate {
+        Copy1 dup length 0 eq { pop beep } {
+            [ ] SetSelection
+            { [ EditorGrid 2 mul dup ] /DupObj 3 -1 roll Send } forall
+            MyStack /Updated? true put
+        } ifelse
+    } def
+
+    % By a grid step.                                             % dx dy --
+    /EditNudge {
+        Selection length 0 gt {
+            EditorGrid 1 max mul exch EditorGrid 1 max mul exch
+            XorSelection
+            Selection {
+                3 copy /Matrix get dup 4 get 4 -1 roll add exch 5 get 3 -1 roll add
+                2 array astore /Move 3 -1 roll Send pop pop
+            } forall
+            pop pop
+            XorSelection
+            MyStack /Updated? true put
+        } { pop pop beep } ifelse
+    } def
+
+    /EditToFront { Copy1 XorSelection { NIL /ToFront 3 -1 roll Send } forall XorSelection MyStack /Updated? true put } def
+    /EditToBack { Copy1 XorSelection { NIL /ToBack 3 -1 roll Send } forall XorSelection MyStack /Updated? true put } def
+
+    % Line the others up with the first: proc takes the first's   % proc --
+    % rectangle and an object's, and gives that object's new x y.
+    /Align {
+        Selection length 1 gt {
+            XorSelection
+            Selection 0 get ObjRect 4 array astore
+            Selection 1 Selection length 1 sub getinterval {
+                dup ObjRect 4 array astore 2 index exch 4 index exec    % proc first obj x y
+                2 array astore /Move 3 -1 roll Send
+            } forall
+            pop pop
+            XorSelection
+            MyStack /Updated? true put
+        } { pop beep } ifelse
+    } def
+    % Each: first-rect obj-rect -- x y
+    /EditAlignLeft { { exch 0 get exch 1 get } Align } def
+    /EditAlignRight { { aload pop pop exch pop exch aload pop pop pop exch add exch sub exch } Align } def
+    /EditAlignTop { { exch aload pop exch pop add exch aload pop exch pop exch pop sub exch 0 get exch } Align } def
+    /EditAlignBottom { { 0 get exch 1 get } Align } def
+
+    /EditBrowse { NIL /StopEditMode MyStack Send } def
+
+    % ------------------------------------------------------------------
+    % The menus, as the manual's "Edit Mode Menus" has them (menu.ps builds menus the same way).
+
+    /EditorEditMenu [
+        (Select All)    (A) MenuKey         { NIL /EditSelectAll StackEditor Send }
+        (Cut)           (X) MenuKey         { NIL /EditCut StackEditor Send }
+        (Copy)          (C) MenuKey         { NIL /EditCopy StackEditor Send }
+        (Paste)         (V) MenuKey         { NIL /EditPaste StackEditor Send }
+        (Clear)         MenuActive          { NIL /EditClear StackEditor Send }
+        (Duplicate)     (D) MenuKey         { NIL /EditDuplicate StackEditor Send }
+        (Copy Stack as Drawing) MenuActive  { NIL /CopyAsDrawing OnStackMenu }
+        MenuLine
+        (Nudge Up)      /FunctionR8 MenuKey  { [ 0 1 ] /EditNudge StackEditor Send }
+        (Nudge Down)    /FunctionR14 MenuKey { [ 0 -1 ] /EditNudge StackEditor Send }
+        (Nudge Left)    /FunctionR10 MenuKey { [ -1 0 ] /EditNudge StackEditor Send }
+        (Nudge Right)   /FunctionR12 MenuKey { [ 1 0 ] /EditNudge StackEditor Send }
+        MenuLine
+        (Browse Mode)   (E) MenuKey         { NIL /EditBrowse StackEditor Send }
+    ] /new HLMenu send def
+
+    /EditorStackMenu [
+        (Save)          (S) MenuKey         { NIL /Save OnStackMenu }
+        (Save as...)    MenuActive          { NIL /SaveAs OnStackMenu }
+        (Revert...)     MenuActive          { NIL /Revert OnStackMenu }
+    ] /new HLMenu send def
+
+    /EditorCardMenu [
+        (New Card)      MenuActive          { NIL /NewCard OnStackMenu }
+        (Copy Card)     MenuActive          { NIL /CopyCard OnStackMenu }
+        (Delete Card)   MenuActive          { NIL /DeleteCard OnStackMenu }
+        (Print Card)    MenuActive          { NIL /PrintCard OnStackMenu }
+    ] /new HLMenu send def
+
+    /EditorObjectMenu [
+        (Info)          MenuActive          { NIL /EditOnProps StackEditor Send }
+        (To Front)      MenuActive          { NIL /EditToFront StackEditor Send }
+        (To Back)       MenuActive          { NIL /EditToBack StackEditor Send }
+        MenuLine
+        (Align Left)    MenuActive          { NIL /EditAlignLeft StackEditor Send }
+        (Align Right)   MenuActive          { NIL /EditAlignRight StackEditor Send }
+        (Align Top)     MenuActive          { NIL /EditAlignTop StackEditor Send }
+        (Align Bottom)  MenuActive          { NIL /EditAlignBottom StackEditor Send }
+    ] /new HLMenu send def
+
+    /EditorMenu [
+        (Look)          MenuActive          GotoSubMenu
+        (Edit)          MenuActive          EditorEditMenu
+        (Stack)         MenuActive          EditorStackMenu
+        (Card)          MenuActive          EditorCardMenu
+        (Object)        MenuActive          EditorObjectMenu
+    ] /new HLMenu send def
+
+classend

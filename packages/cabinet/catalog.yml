@@ -60,6 +60,7 @@ folders:
   # folder holds only these.
   - { path: machines/pdp-10/its, title: "ITS", order: 1, query: { tags: { system: its } } }
   - { path: machines/pdp-10/tops-10, title: "TOPS-10", order: 2, query: { tags: { system: tops-10 } } }
+  - { path: systems/browser, title: "The Browser", order: 1, query: { tags: { system: browser } }, description: "Programs that run in the page itself, natively, with no emulated machine under them: Micropolis, Snap!, Sketchpad, VitaMoo." }
   - { path: machines/sparcstation/sunos-4-1-4, title: "SunOS 4.1.4", order: 1, query: { tags: { system: sunos-4-1-4 } } }
   - { path: machines/sparcstation/solaris-2-1, title: "Solaris 2.1", order: 2, query: { tags: { system: solaris-2-1 } } }
   - { path: machines/sparcstation/openboot, title: "OpenBoot", order: 3, query: { tags: { system: openboot } }, description: "The boot PROM's Forth, before any system is booted." }
