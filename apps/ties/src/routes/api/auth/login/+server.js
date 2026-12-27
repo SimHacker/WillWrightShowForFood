@@ -7,10 +7,13 @@ import {
 	verifyLogin
 } from '$lib/server/auth.js';
 import { dbConfigured } from '$lib/server/db.js';
+import { addressOf, slowDown, tooMany } from '$lib/server/ratelimit.js';
 
 export const prerender = false;
 
-export async function POST({ request, cookies }) {
+export async function POST({ request, cookies, getClientAddress }) {
+	// Twenty tries in ten minutes from one address.
+	if (tooMany('login', addressOf(request, getClientAddress), 20, 600)) return slowDown();
 	if (!dbConfigured()) {
 		return json({ message: 'Login is not configured' }, { status: 503 });
 	}

@@ -70,7 +70,7 @@ export async function getSessionUser(token) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT u.id, u.username, u.display_name, u.roles, s.expires_at
+		SELECT u.id, u.username, u.display_name, u.roles, u.email, s.expires_at
 		FROM sessions s
 		JOIN users u ON u.id = s.user_id
 		WHERE s.token_hash = ${hashToken(token)}
@@ -89,7 +89,8 @@ export async function getSessionUser(token) {
 		id: row.id,
 		username: row.username,
 		displayName: row.display_name,
-		roles: row.roles ?? []
+		roles: row.roles ?? [],
+		email: row.email ?? null
 	};
 }
 
@@ -190,10 +191,11 @@ export async function verifySnapLogin(username, sha512) {
 }
 
 /** Changes a user's display name, roles or password; each only when given. `keepToken`: the session making the change, which a new password leaves signed in. */
-export async function updateUser(id, { displayName, roles, password }, keepToken = null) {
+export async function updateUser(id, { displayName, roles, password, email }, keepToken = null) {
 	const sql = getDb();
 	if (displayName !== undefined) await sql`UPDATE users SET display_name = ${displayName} WHERE id = ${id}`;
 	if (roles !== undefined) await sql`UPDATE users SET roles = ${roles} WHERE id = ${id}`;
+	if (email !== undefined) await sql`UPDATE users SET email = ${email} WHERE id = ${id}`;
 	if (password !== undefined) {
 		await sql`UPDATE users SET password_hash = ${await hashPassword(password)} WHERE id = ${id}`;
 		await setSnapLoginHash(id, password);
@@ -213,4 +215,13 @@ export async function checkPassword(id, password) {
 	const sql = getDb();
 	const rows = await sql`SELECT password_hash FROM users WHERE id = ${id} LIMIT 1`;
 	return !!rows[0] && (await bcrypt.compare(password, rows[0].password_hash));
+}
+
+/** An email address, or null to clear it: lower-cased, checked, and not another account's. Returns [value, problem]. */
+export async function checkEmail(raw, ownId) {
+	if (raw === null || raw === '') return [null, ''];
+	const email = String(raw).trim().toLowerCase();
+	if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return [null, 'That does not look like an email address.'];
+	const rows = await getDb()`SELECT id FROM users WHERE lower(email) = ${email} AND id <> ${ownId ?? '00000000-0000-0000-0000-000000000000'} LIMIT 1`;
+	return rows.length ? [null, 'Another account has that email address.'] : [email, ''];
 }

@@ -98,7 +98,7 @@
 				{#each users as u (u.id)}
 					<tr>
 						<td>{u.username}</td>
-						<td>{u.email ?? ''}</td>
+						<td><input type="email" value={u.email ?? ''} placeholder="none" onchange={(e) => change(u, { email: e.currentTarget.value.trim() || null })} /></td>
 						<td><input value={u.displayName} onchange={(e) => change(u, { displayName: e.currentTarget.value })} /></td>
 						<td>
 							<input value={u.roles.join(', ')} title="Role names, separated by commas" onchange={(e) => change(u, { roles: parse(e.currentTarget.value) })} />

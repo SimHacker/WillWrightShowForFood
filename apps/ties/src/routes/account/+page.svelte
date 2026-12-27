@@ -8,6 +8,7 @@
 	let user = $state(null);
 	let loaded = $state(false);
 	let displayName = $state('');
+	let email = $state('');
 	let current = $state('');
 	let fresh = $state('');
 	let said = $state({ name: '', password: '' });
@@ -18,6 +19,7 @@
 		const s = await session();
 		user = s.user;
 		displayName = user?.displayName ?? '';
+		email = user?.email ?? '';
 		loaded = true;
 		if (user) {
 			const [ok, b] = await send('GET', '/api/snapcloud/api/v1/projects');
@@ -27,9 +29,12 @@
 	});
 	async function saveName(e) {
 		e.preventDefault();
-		const [ok, b] = await send('PATCH', '/api/account', { displayName });
+		const [ok, b] = await send('PATCH', '/api/account', { displayName, email: email.trim() || null });
 		said.name = ok ? 'Saved.' : b.message;
-		if (ok) user.displayName = b.displayName;
+		if (ok) {
+			user.displayName = b.displayName;
+			user.email = b.email;
+		}
 	}
 	async function savePassword(e) {
 		e.preventDefault();
@@ -55,9 +60,10 @@
 	{:else}
 		<p>Signed in as <b>{user.username}</b>{user.roles?.length ? ` (${user.roles.join(', ')})` : ''}. <button type="button" onclick={signOut}>Sign out</button></p>
 
-		<h2>Your name</h2>
+		<h2>Your name and email</h2>
 		<form onsubmit={saveName}>
 			<label>Display name <input bind:value={displayName} maxlength="80" required /></label>
+			<label>Email <input type="email" bind:value={email} placeholder="none" autocomplete="email" /></label>
 			<button type="submit">Save</button>
 			{#if said.name}<p class="said">{said.name}</p>{/if}
 		</form>
