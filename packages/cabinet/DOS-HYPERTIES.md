@@ -177,7 +177,9 @@ driver step.
 Don, 27 December 2026: integrate PCjs, and put *Hypertext on Hypertext* and every other version of
 HyperTIES we can find on disk images, each as a snapshot. This settles the choice above in favor of
 PCjs, for its period machines (the IBM 5160 with CGA), its JSON machine state and its MIT license;
-the v86 reasoning is kept here for comparison.
+the v86 reasoning is kept here for comparison. Don: "eventually we will write our own Korz x86 and
+other emulators but now we can wrap existing ones": PCjs is wrapped as it is, and our own x86 in
+Korz comes later.
 
 - **The machine**: PCjs's `pcx86.js` as a Machine Room machine like the others, its state saved
   and restored as our snapshots, input from our input layer, its screen read for pictures. Its Node

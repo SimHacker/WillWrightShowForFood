@@ -336,7 +336,7 @@
 		{ file: 'fire-alarm.xml', title: 'Fire alarm', hint: 'Says every message the city sends, as it comes: a when I receive hat on the micropolis broadcast', needs: 'micropolis' },
 		{ file: 'population-plot.xml', title: 'Population plot', hint: 'Draws the population as it grows, with the pen, from the variable city population', needs: 'micropolis' },
 		{ file: 'road-turtle.xml', title: 'Road turtle', hint: 'The turtle wanders and Micropolis builds road wherever it goes: the url block running titan://micropolis/0/do/tool.apply', needs: 'micropolis' },
-		{ file: 'arsonist.xml', title: 'Arsonist', hint: 'Sets a fire every few minutes, at the rate its slider sets (never under half a minute): a broadcast of disaster.fire, and a when I receive hat on Fire reported!', needs: 'micropolis' },
+		{ file: 'arsonist.xml', title: 'Arsonist', hint: 'Sets a fire every so many seconds, as its slider sets (5 to 300, a minute to start): a broadcast of disaster.fire, and a when I receive hat on Fire reported!', needs: 'micropolis' },
 		{ file: 'city-broadcaster.xml', title: 'Build by broadcast', hint: 'A row of road and a power plant, built by broadcasts: tool.apply with the list tool, x, y as its data', needs: 'micropolis' },
 		{ file: 'vitamoo-watcher.xml', title: 'Show watcher', hint: 'Says the crowd, the formation and the choreography every second, from the variables vitamoo people, vitamoo formation, vitamoo choreography', needs: 'vitamoo' },
 		{ file: 'vitamoo-caller.xml', title: 'Formation caller', hint: 'Calls the formations one after another: a broadcast of vitamoo.setFormation with the formation as its data', needs: 'vitamoo' },

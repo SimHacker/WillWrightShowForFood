@@ -36,6 +36,7 @@ also presses the green flag.
 | Fire alarm | every message the city sends, as it comes | a when I receive hat on `micropolis`, saying **city message**. Try it, then send a disaster from the city's Disasters panel. |
 | Population plot | the population drawn as it grows | the pen, from the variable **city population** |
 | Road turtle | the turtle wanders and the city builds road wherever it goes | the url block running `tool.apply` at the tile under the turtle |
+| Arsonist | a fire set every so many seconds, 5 to 300, as its slider says (a minute to start) | a broadcast of `disaster.fire`, and a when I receive hat on `Fire reported!` |
 | Build by broadcast | a row of road across the middle, then a power plant | broadcasts of `tool.apply` with the list tool, x, y as data |
 
 ## Doing more
