@@ -33,7 +33,8 @@
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
 	import { onMount } from 'svelte';
-	import { Focus, labelFor, Space } from '@wwsff/craftspace';
+	import { bestFacet, Focus, labelFor, Space } from '@wwsff/craftspace';
+	import { matcher } from '@wwsff/catalog';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
@@ -56,6 +57,15 @@
 	/** @type {HTMLDivElement} */
 	let box;
 	let chosen = $state(facet);
+	/** A tag expression typed in the bar, which takes the place of the page's own view while it has text. */
+	let show = $state('');
+	/** What this view shows: the typed expression, or else the page's `visible`. */
+	const shownBy = $derived.by(() => {
+		const e = show.trim();
+		if (!e) return visible;
+		const m = matcher(e);
+		return (/** @type {import('@wwsff/craftspace').Thing} */ t) => m({ tags: t.facets, text: [t.title, t.label ?? '', ...t.text].join(' ') });
+	});
 	let search = $state('');
 	let gravity = $state(false);
 	let swirl = $state(false);
@@ -121,7 +131,7 @@
 			return;
 		}
 		space = new Space(things, { baseSize: 64 });
-		space.setVisible(visible);
+		space.setVisible(shownBy);
 		count = space.shown().length;
 		let arr = null;
 		try {
@@ -140,20 +150,22 @@
 	/** Show what `visible` accepts, magnets for what shows, and ease the camera over to it. */
 	function applyVisible(ease = false) {
 		if (!space) return;
-		space.setVisible(visible);
+		space.setVisible(shownBy);
 		count = space.shown().length;
+		// A typed view picks the facet that sorts what it shows best, as a folder does.
+		if (show.trim()) chosen = bestFacet(space.shown().map((b) => b.thing), facets) ?? chosen;
 		space.magnets = [];
 		if (chosen) space.magnetsFor(chosen);
 		if (ease) fit(true);
 		wake();
 	}
 	$effect(() => {
-		visible;
 		facet;
-		if (space) {
-			chosen = facet;
-			applyVisible(true);
-		}
+		if (space) chosen = facet;
+	});
+	$effect(() => {
+		shownBy;
+		if (space) applyVisible(true);
 	});
 
 	/** The toggles from the world, after a restore. */
@@ -670,6 +682,7 @@
 				{#each facets as f (f)}<option value={f}>{f}</option>{/each}
 			</select></label
 		>
+		<input class="show" bind:value={show} placeholder="Show: topic:education -system:squeakjs" aria-label="Show what matches a tag expression" title="A tag expression: facet:value, words, and, or, not, -, parentheses. Empty shows the page's own view." />
 		<form onsubmit={(e) => (e.preventDefault(), addSearch())}>
 			<input bind:value={search} placeholder="Search magnet" aria-label="Add a magnet for a search" />
 		</form>
@@ -719,6 +732,9 @@
 	}
 	.bar input {
 		width: 10em;
+	}
+	.bar input.show {
+		width: 18em;
 	}
 	.bar button.on {
 		background: #ff4fd8;

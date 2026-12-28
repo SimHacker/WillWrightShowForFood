@@ -26,10 +26,21 @@
  *   enabled  false: kept in the catalog and at its own address, left out of the tree, `find`,
  *            facets and `featured` unless they are asked with `all`. For what does not work yet.
  *
+ * Generic and particular. Most of the fields above are generic: any collection of things has an
+ * id, a title, a place in the outline (path, also, was, order, name), tags, a picture, a
+ * description, an intro and a guide (GENERIC_FIELDS). `runs`, `inputs` and `mixins` are the
+ * Machine Room's own, for booting a machine. Any other key of an entry is kept as a named
+ * **section**, untouched, for whichever application asks for it by name (`section`), the way
+ * MOOLLM finds a skill's file by its capitalized name or COM's QueryInterface asks an object for
+ * an interface: Screen Angel's `angel`, Soul City's bridges, CraftSpace's arrangements. The
+ * catalog doesn't read sections; it only keeps them.
+ *
  * Input is liberal: a path may be written as titles ("Games/Little Computer People"), tags as a
  * map or as "facet:value" strings, a list as a single value. What is stored is the normal form.
  * Nothing throws on a bad entry: it is left out and named in `problems`.
  */
+
+import { matcher } from "./expression.js";
 
 export type InputType = "string" | "integer" | "number" | "boolean";
 
@@ -68,12 +79,16 @@ export interface Entry {
 	inputs: Record<string, Input>;
 	/** Set only when false: listed only when asked with `all`. */
 	enabled?: false;
+	/** Keys no field above takes, kept as they were, for the application that asks by name. */
+	sections?: Record<string, unknown>;
 	/** The file or source the entry came from. */
 	source?: string;
 }
 
 export interface Query {
 	text?: string;
+	/** A tag expression (expression.ts): `topic:education and not system:squeakjs`. */
+	expr?: string;
 	tags?: Record<string, string | string[]>;
 	runnable?: boolean;
 	/** Include the entries that are not enabled. */
@@ -211,9 +226,12 @@ export function normalizeInputs(raw: unknown): Record<string, Input> {
 }
 
 function normalizeQuery(raw: unknown): Query | undefined {
+	// A string is a tag expression: query: "topic:education and not system:squeakjs".
+	if (typeof raw === "string") return raw.trim() ? { expr: raw } : undefined;
 	if (!isMap(raw)) return undefined;
 	const q: Query = {};
 	if (typeof raw.text === "string") q.text = raw.text;
+	if (typeof raw.expr === "string") q.expr = raw.expr;
 	if (isMap(raw.tags)) q.tags = Object.fromEntries(Object.entries(normalizeTags(raw.tags)));
 	if (typeof raw.runnable === "boolean") q.runnable = raw.runnable;
 	return q;
@@ -228,6 +246,14 @@ export interface CatalogFile {
 	/** Merged under every entry of this file: tags, mixins, inputs, and runs for runnable entries. */
 	defaults?: unknown;
 }
+
+/** The fields every collection of things has, whatever application reads it. */
+export const GENERIC_FIELDS = ["id", "title", "path", "also", "was", "name", "order", "tags", "picture", "description", "intro", "guide", "enabled"] as const;
+/** The Machine Room's own fields, for booting a machine. */
+export const MACHINE_FIELDS = ["runs", "inputs", "mixins"] as const;
+/** Read by tools, never kept in an entry. */
+const TOOL_FIELDS = ["shot"];
+const TAKEN = new Set<string>([...GENERIC_FIELDS, ...MACHINE_FIELDS, ...TOOL_FIELDS]);
 
 export class Catalog {
 	readonly problems: Problem[] = [];
@@ -324,6 +350,8 @@ export class Catalog {
 		const picture = typeof raw.picture === "string" && raw.picture ? raw.picture : typeof defaults.picture === "string" ? defaults.picture : "";
 		if (picture) entry.picture = picture;
 		if (raw.enabled === false) entry.enabled = false;
+		const sections = Object.fromEntries(Object.entries(raw).filter(([k]) => !TAKEN.has(k)));
+		if (Object.keys(sections).length) entry.sections = sections;
 		if (source) entry.source = source;
 		this.#entries.push(entry);
 		this.#byId.set(id, entry);
@@ -350,6 +378,19 @@ export class Catalog {
 			kids.add(p);
 			this.#children.set(up, kids);
 		}
+	}
+
+	/**
+	 * An entry's section by name, or undefined: what an application asks for, as QueryInterface
+	 * asks an object for an interface. The Machine Room's own fields answer by name too.
+	 */
+	section(idOrEntry: string | Entry, name: string): unknown {
+		const e = typeof idOrEntry === "string" ? this.entry(idOrEntry) : idOrEntry;
+		if (!e) return undefined;
+		if (name === "runs") return e.runs;
+		if (name === "inputs") return e.inputs;
+		if (name === "mixins") return e.mixins;
+		return e.sections?.[name];
 	}
 
 	get entries(): readonly Entry[] {
@@ -473,8 +514,10 @@ export class Catalog {
 	find(query: Query = {}): Entry[] {
 		const text = query.text?.trim().toLowerCase();
 		const want = Object.entries(normalizeTags(query.tags ?? {}));
+		const expr = query.expr?.trim() ? matcher(query.expr) : null;
 		return this.#entries.filter((e) => {
 			if (!listed(e, query.all)) return false;
+			if (expr && !expr({ tags: e.tags, text: [e.id, e.title, e.path, e.description ?? "", e.name ?? ""].join(" ") })) return false;
 			if (query.runnable !== undefined && !!e.runs !== query.runnable) return false;
 			for (const [facet, values] of want) {
 				const have = (e.tags[facet] ?? []).map((v) => v.toLowerCase());

@@ -246,3 +246,38 @@ test("an entry's order puts it among its siblings before the ones ordered by tit
 		"a saved filter keeps the folders' order, and each folder's own order inside it"
 	);
 });
+
+test("tag expressions: tags, words, and, or, not, parentheses", async () => {
+	const { matcher } = await import("./expression.js");
+	const x = { tags: { topic: ["education", "Morphic"], system: ["squeakjs"], year: ["2006"] }, text: "Squeak as most people met it" };
+	const t = (e: string) => matcher(e)(x);
+	assert.ok(t(""));
+	assert.ok(t("topic:education"));
+	assert.ok(t("topic:morphic"), "case ignored");
+	assert.ok(!t("topic:education and not system:squeakjs"));
+	assert.ok(t("topic:education -system:browser"));
+	assert.ok(t("(system:browser or system:squeakjs) year:2006"));
+	assert.ok(t("machine:pdp7 or people"), "a word in the text");
+	assert.ok(t("system:*") && !t("machine:*"));
+	assert.ok(t('"most people"'));
+});
+
+test("a folder's query can be a tag expression, and find takes one", () => {
+	const c = new Catalog().add({
+		folders: [{ path: "teach", title: "Teaching", query: "topic:education and not system:squeakjs" }],
+		entries: [
+			{ id: "etoys", title: "Etoys", path: "a/etoys", tags: { topic: "education", system: "squeakjs" } },
+			{ id: "snap", title: "Snap!", path: "a/snap", tags: { topic: "education", system: "browser" } }
+		]
+	});
+	assert.deepEqual(c.find({ expr: "topic:education and not system:squeakjs" }).map((e) => e.id), ["snap"]);
+	assert.deepEqual(c.tree("teach")!.children.map((n) => n.entry?.id), ["snap"]);
+});
+
+test("keys no field takes are kept as sections, asked for by name", () => {
+	const c = new Catalog().add({ entries: [{ id: "lcp", title: "LCP", path: "g/lcp", runs: { disk: "x" }, angel: { file: "ANGEL.yml" }, bridge: "lcp" }] });
+	assert.deepEqual(c.section("lcp", "angel"), { file: "ANGEL.yml" });
+	assert.equal(c.section("lcp", "bridge"), "lcp");
+	assert.deepEqual(c.section("lcp", "runs"), { disk: "x" });
+	assert.equal(c.section("lcp", "nothing"), undefined);
+});

@@ -1,5 +1,8 @@
+export { matcher, parseExpression, type Taggable } from "./expression.js";
 export {
 	Catalog,
+	GENERIC_FIELDS,
+	MACHINE_FIELDS,
 	byTitle,
 	slug,
 	slugPath,
