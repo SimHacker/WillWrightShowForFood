@@ -39,6 +39,9 @@ export interface MagnetParams {
 }
 
 /** SpaceCraft's defaults (MagnetView.cs). */
+/** A reach far past any space's edge: a magnet made by the space pulls from anywhere. */
+export const FAR = 100000;
+
 export const MAGNET_DEFAULTS: MagnetParams = {
 	enabled: true,
 	strength: 15,
@@ -62,7 +65,7 @@ export const MAGNET_DEFAULTS: MagnetParams = {
 export const MAGNET_SHEET: Record<keyof MagnetParams, { category: string; description: string; min?: number; max?: number; step?: number }> = {
 	enabled: { category: "Magnet", description: "Pulls things when on" },
 	strength: { category: "Field", description: "How hard it pulls things in its ring", min: -100, max: 100, step: 0.5 },
-	radius: { category: "Field", description: "How far it reaches", min: 0, max: 5000, step: 1 },
+	radius: { category: "Field", description: "How far it reaches", min: 0, max: FAR, step: 1 },
 	softness: { category: "Field", description: "How rounded the edges of the hole and the ring are", min: 0, max: 1, step: 0.01 },
 	holeRadius: { category: "Hole", description: "The hole at its center", min: 0, max: 1000, step: 0.5 },
 	holeStrength: { category: "Hole", description: "The pull inside the hole; negative pushes out", min: -100, max: 100, step: 0.5 },

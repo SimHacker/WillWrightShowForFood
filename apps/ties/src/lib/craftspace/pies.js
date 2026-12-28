@@ -60,6 +60,12 @@ const SMOOTH = (step = 40) => ({ step, smooth: true });
 const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 
 /**
+ * A new ordinary browser window, with its tabs, address bar and menus: asking for every bar
+ * keeps the browser from making it a bare popup, while the size still applies.
+ */
+const NORMAL_WINDOW = 'noopener,toolbar=yes,location=yes,menubar=yes,status=yes,scrollbars=yes,resizable=yes,width=1200,height=900';
+
+/**
  * The link pie: what a click on a thing gives, so a click never opens anything by itself. Open
  * it here, in a new tab or a new window, or just land on it; north is the most direct.
  * @param {{ url?: string, title?: string, body?: any, presences: any, me: any, onplace?: ((url: string) => void) | null, wake: () => void }} c
@@ -70,7 +76,7 @@ export function linkPie(c) {
 		url ? { label: 'Open here', about: 'Open it in this tab', action: () => (location.href = url) } : undefined,
 		url ? { label: 'New tab', about: 'Open it in a new tab', action: () => window.open(url, '_blank', 'noopener') } : undefined,
 		c.body ? { label: 'Land here', about: 'Your avatar hops over and lands on it; nothing opens', action: () => (c.presences.hopTo(c.me, c.body), c.wake()) } : undefined,
-		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => window.open(url, '_blank', 'noopener,popup,width=1200,height=900') } : undefined
+		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => window.open(url, '_blank', NORMAL_WINDOW) } : undefined
 	]);
 }
 

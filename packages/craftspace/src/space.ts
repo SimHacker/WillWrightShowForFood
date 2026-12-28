@@ -16,7 +16,7 @@
  * An arrangement is the positions, the magnets and the world, plain data, saved and restored
  * like any other snapshot.
  */
-import { Magnet, type MagnetParams, type Vec } from "./magnet.js";
+import { FAR, Magnet, type MagnetParams, type Vec } from "./magnet.js";
 import type { Thing } from "./things.js";
 import { rng, world as worldOf, type DeepPartial, type WorldParams } from "./world.js";
 
@@ -217,7 +217,8 @@ export class Space {
 
 	/**
 	 * A magnet for each of the most common values of a facet, `count` at most, placed evenly on
-	 * a circle in order of how common they are. Their reach covers the whole space.
+	 * a circle in order of how common they are. Their reach goes far past the whole space, so
+	 * nothing left out on the edge is missed when the view changes.
 	 */
 	magnetsFor(facet: string, count = 8): Magnet[] {
 		const counts = new Map<string, number>();
@@ -230,14 +231,13 @@ export class Space {
 		const r = Math.max(200, grown * Math.sqrt(this.shown().length) * 1.2);
 		this.magnets = top.map(([value], i) => {
 			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
-			return new Magnet(`${facet}:${value}`, value, { radius: r * 3, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r }, facet);
+			return new Magnet(`${facet}:${value}`, value, { radius: FAR, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r }, facet);
 		});
 		return this.magnets;
 	}
 
 	addMagnet(search: string, at: Vec = { x: 0, y: 0 }, params: Partial<MagnetParams> = {}): Magnet {
-		const r = Math.max(200, this.o.baseSize * Math.sqrt(this.bodies.length));
-		const m = new Magnet(`search:${search}:${this.magnets.length}`, search, { radius: r * 3, strength: 2, ...params }, at);
+		const m = new Magnet(`search:${search}:${this.magnets.length}`, search, { radius: FAR, strength: 2, ...params }, at);
 		this.magnets.push(m);
 		return m;
 	}
