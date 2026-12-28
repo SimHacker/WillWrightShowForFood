@@ -104,7 +104,7 @@ export const RATES = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2
 }));
 
 /** What Zoom does, for its checkbox. */
-export const ZOOM_TIP = 'Zoom through turns: flat out while you type and the machine answers, back to the speed set once it has been quiet for 3 seconds. In MUD, whose monsters move on the clock, only your typing is hurried.';
+export const ZOOM_TIP = 'Zoom through turns: flat out while you type and the machine answers, back to the speed set once it has been quiet for 3 seconds. In MUD, whose monsters move on the clock, only your typing and its replies are hurried, not the time between them.';
 
 /** The console's speeds. 0 prints as fast as ITS sends. */
 export const BAUDS = [

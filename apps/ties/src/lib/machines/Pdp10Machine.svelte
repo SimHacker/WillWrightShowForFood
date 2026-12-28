@@ -866,7 +866,7 @@
 		{:else}
 			{#if p.compass}
 				<div class="rose" role="group" aria-label="Directions">
-					{#each COMPASS as dir (dir.label)}
+					{#each COMPASS.filter((d) => p.compass === true || (Array.isArray(p.compass) && p.compass.includes(d.keys.trim()))) as dir (dir.label)}
 						<button class="typed" style:grid-area={dir.area} aria-label={dir.title} title={dir.title} onclick={() => sendLine(dir)}>{dir.label}</button>
 					{/each}
 				</div>

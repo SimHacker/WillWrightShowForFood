@@ -11,7 +11,9 @@
 // flat out. With `zoom` it runs flat out while the console is busy, and at the rate once it has
 // been quiet for QUIET_MS: a game's turn goes by at once, and an idle ITS does not hold a core.
 // While `clocked` (a game whose world moves on the machine's clock, as MUD's mobiles do) it runs
-// flat out only for keys not yet read, so the game's time goes by at the rate.
+// flat out only for keys not yet read and while the game is sending text, within SENDING_MS of
+// its last character: printing takes the same simulated time either way, so the mobiles get no
+// more moves for it, but a reply comes at the page's baud rate instead of MDL's pace at 1x.
 //
 // The bus dance (bus-dance.svelte.js), while the page has it on: where the PC is after each run,
 // ITS's or a program's; the cylinders the packs are read and written at; and, from the KA10's
@@ -54,6 +56,7 @@ import { Tape, sumOf } from '@wwsff/cabinet/stream';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
+const SENDING_MS = 40;
 const SLICE_MS = 25;
 const STATS_MS = 500;
 const JOBS_MS = 500;
@@ -485,7 +488,7 @@ function slice() {
 	const cpu = m.cpu;
 	const t0 = performance.now();
 	try {
-		fastNow = rate === Infinity || (zoom && (typing() || (!clocked && t0 - lastActive < QUIET_MS)));
+		fastNow = rate === Infinity || (zoom && (typing() || t0 - lastActive < (clocked ? SENDING_MS : QUIET_MS)));
 		if (fastNow) {
 			anchor = null;
 			while (performance.now() - t0 < SLICE_MS) {

@@ -10,7 +10,8 @@
  * ahead of its prompt, so a procedure goes in a line at a time.
  *
  * A game has short `words` instead, in paragraphs of buttons, and `compass` for a rose of the
- * ten directions.
+ * ten directions: `true` for all of them, or the words of the ones the game knows, the others'
+ * places left empty so every direction stays where it is.
  */
 
 import mudWords from '../../../../packages/cabinet/tops10/mud-words.json';
@@ -35,7 +36,7 @@ import { VIDEOS } from './game-about.js';
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
  * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
  * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -332,6 +333,8 @@ export const PROGRAMS = [
 		],
 		quit: line('stop', 'End the adventure: Haunt gives your score and goes back to DDT, where :haunt plays again'),
 		lines: [],
+		// Haunt's own directions: the four, up and down, and LOOK; no diagonals, IN or OUT.
+		compass: ['n', 's', 'e', 'w', 'u', 'd', 'look'],
 		baud: 9600,
 		says: { ...DIRECTIONS, inven: 'inventory' },
 		asks: [
@@ -353,15 +356,12 @@ export const PROGRAMS = [
 				]
 			},
 			{
-				title: 'Getting around',
+				title: 'Turning',
 				lines: [
-					line('n', 'North'),
-					line('s', 'South'),
-					line('e', 'East'),
-					line('w', 'West'),
-					line('u', 'Up'),
-					line('d', 'Down'),
-					line('look', 'Describe where you are again')
+					line('forward', 'On the way you are facing'),
+					line('back', 'Back the way you came'),
+					line('left', 'Turn left and go'),
+					line('right', 'Turn right and go')
 				]
 			},
 			{
