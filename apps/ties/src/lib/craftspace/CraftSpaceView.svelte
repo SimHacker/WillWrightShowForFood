@@ -266,9 +266,11 @@
 	function fit(ease = false) {
 		if (!space || !W || !H) return;
 		const b = space.bounds();
-		const w = b.x1 - b.x0 || 1;
-		const h = b.y1 - b.y0 || 1;
-		const to = { scale: Math.min(W / w, H / h) * 0.9, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
+		// At least a few cards' room each way, so one or two things are not blown up to fill the view.
+		const room = space.o.baseSize * 8;
+		const w = Math.max(b.x1 - b.x0, room);
+		const h = Math.max(b.y1 - b.y0, room);
+		const to = { scale: Math.min(1.5, Math.min(W / w, H / h) * 0.9), x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
 		if (ease) camTo = to;
 		else Object.assign(cam, to), (camTo = null);
 	}
