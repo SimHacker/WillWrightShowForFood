@@ -9,6 +9,23 @@ and fetched them back. In the cabinet, the Titan end is [one TypeScript
 file](src/plugins/tiny-titan.ts) with no dependencies beyond the bus types. It implements only
 what the one surviving caller, SYMELEC's `LTPX`, dialed.
 
+## The name
+
+[Titan](https://en.wikipedia.org/wiki/Titan_(1963_computer)) was the prototype of the Atlas 2,
+designed by Ferranti and the University of Cambridge Mathematical Laboratory from 1963 and in
+service from 1964 to October 1973. It had 128K words of 48-bit core and ran the Titan
+Supervisor, written by David Barron, David Hartley, Roger Needham and Barry Landy of the
+Mathematical Laboratory with a Ferranti team. The Titan Supervisor was arguably the first
+time-sharing system ever sold; CTSS and PLATO were one-of-a-kind research systems. Neil
+Wiseman's link joined the PDP-7 to it, and the cabinet's first emulated PDP-7 talked to Titan
+before it talked to anything else. So Titan is the name of the room's hub.
+
+The name also fits the Greek myth. The Titans were the elder gods, displaced by the younger
+Olympians. The machines in the room are elder gods too, and Titan is the place where they meet.
+
+"tiny-titan" is a diminutive in the line of Mini-Me and TinyMUD: a room-sized mainframe that
+ran a university, now one small TypeScript file, and the hub of every machine in the room.
+
 ## What it is, and isn't
 
 tiny-titan does not emulate or simulate the Titan. It has none of the Atlas 2: no 48-bit words, no
@@ -664,9 +681,54 @@ authenticated connections on the real Internet.
   machine is a call another machine can make.
 - **Published down to the oldest machines.** The same services reach a SPARCstation over TCP, or
   an Apple ][ over a hard-wired serial line in a protocol simple enough for AppleSoft or Forth.
+- **Every kind of network.** Each network the room emulates connects to Titan, and Titan carries
+  traffic between them:
+  - TCP/IP on the virtual networks ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md));
+  - Chaosnet for the PDP-10s and the Lisp machines;
+  - ARPANET IMPs ([ARPANET-ZOO.md](ARPANET-ZOO.md), [TINY-ARPA.md](TINY-ARPA.md));
+  - serial lines;
+  - dial-up modems on a simulated phone system. Dialing a number reaches a modem on another
+    machine, or a Titan service that answers the call.
+
+  A program on one network reaches a service on another by Titan's address on its own network.
+  For example, a 1980 terminal program dials a number and gets the same city a Snap! script
+  reads with `titan://micropolis/`.
+- **`titan://` wherever there are URLs.** Programs that understand URLs (Snap!, the pages,
+  agents, a guest's browser) name everything by `titan://HOST/PATH`
+  ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#one-namespace-titan-for-every-machine-page-hosts-built-guests-proposed-don-23-december-2026)),
+  and hyperties.org publishes the same names, authenticated, at `/titan/`
+  ([the gateway](VIRTUAL-NETWORK.md#a-gateway-on-hypertiesorg-titan-on-the-web-proposed-don-26-december-2026)).
 - **A converter, like C-3PO.** Between protocols, languages and formats: PIXIE rings served in their
   wire format and read off over HTTP on another network; rings to JSON, YAML and XML and back;
   one dialect of events to another (the patchbay).
+
+### Clips between every machine, with their sources kept [designed]
+
+Don, 28 December 2026. Titan holds the room's clipboard. Anything copied on one machine can be
+pasted on any other machine, operating system, window system or program, and Titan converts it
+on the way.
+
+- **Many forms of one clip.** A clip keeps every form its source can give. For a PIXIE drawing
+  that is its rings, the 340 display list its display file draws, SVG and PNG. For an Apple ][
+  screen it is the hires picture or the text screen, as PNG and as text. A paste asks for the
+  form it can take, and Titan converts from the nearest form it has. The converters are the
+  drawing service's ([above](#drawings-converted-for-each-consumer)): PIXIE drawings to SVG and
+  to HyperTIES's own drawings ([DOS-HYPERTIES.md](DOS-HYPERTIES.md)), and display lists through
+  the phosphor simulator to PNGs or video.
+- **Devices export as well as programs.** The Type 340 exports the display list it drew, with
+  the annotations that tie each stroke back to the words that drew it. The Apple ]['s video
+  exports its hires and text screens. A copy can come from the hardware with no help from the
+  program running on it.
+- **Where clips go.** The browser's own clipboard; X11 selections on the SPARCstation; NeWS and
+  HyperLook's clipboard (the stack editor's Copy and Paste already go through it); Squeak and
+  Snap!; the PDP-7 by CALL on device 24; the Apple ][ by its Titan card. A guest takes a paste
+  by its own idiom: typed in, as a file, or through the toolkit's selection.
+- **A clip remembers where it came from.** Ted Nelson's objection to cut and paste is that the
+  pasted copy loses its connection to the original. A Titan clip carries its source as a link:
+  the machine, the program, the address or object, the time, and the snapshot it was taken in.
+  So a paste can show where it came from and follow it back, and where the receiving side can
+  hold a link instead of a copy, the paste is a transclusion
+  ([DESIGN.md](DESIGN.md#source-maps-as-transclusion-layers-spans-links)).
 
 ### The hub for every emulator
 
