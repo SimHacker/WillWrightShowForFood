@@ -1,0 +1,177 @@
+[
+ {
+  "id": "squeak-1-13",
+  "title": "Squeak 1.13",
+  "year": 1996,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "Squeak1.13u.image",
+   "Squeak1.13u.changes",
+   "SqueakV1.sources"
+  ],
+  "options": {
+   "swapButtons": true
+  }
+ },
+ {
+  "id": "squeak-2-8",
+  "title": "Squeak 2.8",
+  "year": 2000,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "Squeak2.8.image",
+   "Squeak2.8.changes",
+   "SqueakV2.sources"
+  ],
+  "options": {
+   "swapButtons": true
+  }
+ },
+ {
+  "id": "squeak-3-8",
+  "title": "Squeak 3.8",
+  "year": 2006,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "Squeak3.8.1-6747full.image",
+   "Squeak3.8.1-6747full.changes",
+   "SqueakV3.sources"
+  ],
+  "options": {
+   "swapButtons": true
+  }
+ },
+ {
+  "id": "squeak-3-9",
+  "title": "Squeak 3.9",
+  "year": 2008,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "Squeak3.9.1-final-7075.image",
+   "Squeak3.9.1-final-7075.changes",
+   "SqueakV39.sources"
+  ],
+  "options": {
+   "swapButtons": true
+  }
+ },
+ {
+  "id": "squeak-4-5",
+  "title": "Squeak 4.5",
+  "year": 2014,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "Squeak4.5-13680.image",
+   "Squeak4.5-13680.changes",
+   "SqueakV41.sources"
+  ]
+ },
+ {
+  "id": "squeak-5-0",
+  "title": "Squeak 5.0",
+  "year": 2015,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "zip": [
+   "Squeak5.0-15113.zip",
+   "SqueakV50.sources.zip"
+  ]
+ },
+ {
+  "id": "squeak-6-0",
+  "title": "Squeak 6.0, 64 bit",
+  "year": 2022,
+  "from": "https://files.squeak.org/6.0/Squeak6.0-22104-64bit",
+  "zip": [
+   "Squeak6.0-22104-64bit.zip"
+  ],
+  "options": {
+   "wizard": false
+  }
+ },
+ {
+  "id": "squeak-6-1",
+  "title": "Squeak 6.1 alpha",
+  "year": 2024,
+  "from": "https://files.squeak.org/6.1alpha/Squeak6.1alpha-23630-32bit",
+  "zip": [
+   "Squeak6.1alpha-23630-32bit.zip"
+  ],
+  "options": {
+   "wizard": false
+  }
+ },
+ {
+  "id": "pharo-1-0",
+  "title": "Pharo 1.0",
+  "year": 2010,
+  "from": "https://files.pharo.org",
+  "zip": [
+   "image/10/latest.zip",
+   "sources/PharoV10.sources.zip"
+  ],
+  "options": {
+   "unix": true
+  }
+ },
+ {
+  "id": "cuis-6-2",
+  "title": "Cuis 6.2",
+  "year": 2023,
+  "from": "https://cdn.jsdelivr.net/gh/Cuis-Smalltalk/Cuis6-2@6f984e8c/CuisImage",
+  "files": [
+   "32BitImages/Cuis6.2-32.image",
+   "32BitImages/Cuis6.2-32.changes",
+   "Cuis6.2.sources"
+  ],
+  "options": {
+   "highdpi": true
+  }
+ },
+ {
+  "id": "speech-plugin",
+  "title": "SpeechPlugin demo",
+  "year": 2016,
+  "from": "https://www.hpi.uni-potsdam.de/hirschfeld/artefacts/squeakjs",
+  "zip": [
+   "SpeechPluginDemo.zip"
+  ]
+ },
+ {
+  "id": "etoys",
+  "title": "Etoys",
+  "year": 2010,
+  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "files": [
+   "etoys.image",
+   "Etoys/EtoysV5.stc"
+  ],
+  "templates": {
+   "/Etoys": "Etoys"
+  },
+  "options": {
+   "appName": "Etoys",
+   "fixedWidth": 1200,
+   "fixedHeight": 900,
+   "root": "/Etoys"
+  }
+ },
+ {
+  "id": "scratch",
+  "title": "Scratch 1.4",
+  "year": 2009,
+  "from": "https://freudenbergs.de/vanessa/squeakjs/scratch",
+  "files": [
+   "Scratch.image"
+  ],
+  "templates": {
+   "Projects": "Projects",
+   "Media": "Media",
+   "Help": "Help",
+   "locale": "locale"
+  },
+  "options": {
+   "appName": "Scratch",
+   "root": "/Scratch"
+  }
+ }
+]

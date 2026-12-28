@@ -1,0 +1,29 @@
+# The SqueakJS packs: each file's size, sha1 and where it came from (scripts/squeak-mirror.mjs).
+squeak-6-0/Squeak6.0-22104-64bit.zip:
+  size: 25242503
+  sha1: 96ba689b4c91a6877faffaf19b8093598765099c
+  from: https://files.squeak.org/6.0/Squeak6.0-22104-64bit/Squeak6.0-22104-64bit.zip
+pharo-1-0/image/10/latest.zip:
+  size: 16737443
+  sha1: 43834a6093740c67cfe5bc85a25e2e2616d9a92f
+  from: https://files.pharo.org/image/10/latest.zip
+pharo-1-0/sources/PharoV10.sources.zip:
+  size: 3826877
+  sha1: 27c56870916005d17c3ae88b3874ad54e96da3e0
+  from: https://files.pharo.org/sources/PharoV10.sources.zip
+cuis-6-2/32BitImages/Cuis6.2-32.image:
+  size: 17037304
+  sha1: c2ec61877c3ae75b738a5aaa8a62de59d37de74a
+  from: https://cdn.jsdelivr.net/gh/Cuis-Smalltalk/Cuis6-2@6f984e8c/CuisImage/32BitImages/Cuis6.2-32.image
+cuis-6-2/32BitImages/Cuis6.2-32.changes:
+  size: 151
+  sha1: 038b87e3ef711d3f79f55d7606bdc899b3b5820e
+  from: https://cdn.jsdelivr.net/gh/Cuis-Smalltalk/Cuis6-2@6f984e8c/CuisImage/32BitImages/Cuis6.2-32.changes
+cuis-6-2/Cuis6.2.sources:
+  size: 7430246
+  sha1: 0dc4fbbca53162d77b966461ea10d3030ec41a19
+  from: https://cdn.jsdelivr.net/gh/Cuis-Smalltalk/Cuis6-2@6f984e8c/CuisImage/Cuis6.2.sources
+squeak-6-1/Squeak6.1alpha-23630-32bit.zip:
+  size: 26956963
+  sha1: 11c279512fa5c2534c60bb8ef6d37fcf142bade1
+  from: https://files.squeak.org/6.1alpha/Squeak6.1alpha-23630-32bit/Squeak6.1alpha-23630-32bit.zip

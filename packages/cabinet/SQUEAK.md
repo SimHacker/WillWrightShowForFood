@@ -1,8 +1,8 @@
 # Squeak in the Machine Room
 
-A plan, December 2026: SqueakJS as a Machine Room cartridge, with snapshots of the Smalltalk systems
+SqueakJS as a Machine Room cartridge, with snapshots of the Smalltalk systems
 most worth sitting down at, from Smalltalk-72 to Squeak 6, and the panels and guides that go with
-them. Nothing here is built yet.
+them.
 
 ## What SqueakJS is
 
@@ -78,23 +78,17 @@ and their snapshots depend on what their emulators can save: to find out.
   and how this page gives them.
 - **Input**: a layer for Squeak (the three buttons, Command and Alt keys), as the SPARCstation has.
 
-## Doing it carefully
+## Names and credit
 
-- **Names**: Vanessa Freudenberg, always; older citations carry another name, which we do not
-  repeat ([the memorial edition](../../characters/vanessa-freudenberg/sources/README.md) explains).
-- **Licenses**: SqueakJS is MIT. Squeak images since 2006 are MIT and Apache 2; Etoys is MIT; Croquet
-  Jasmine is open source. Scratch 1.4's source is under MIT's Scratch Source Code License, which
-  restricts the Scratch name and logo; the entry says what it is plainly. The Zoo's images
-  (Smalltalk-72, -78, -80) have no license stated on the Zoo's pages, so they are loaded from the Zoo
-  and credited to it, not copied, unless Dan Ingalls says otherwise.
-- **Asking first**: Dan Ingalls for the Zoo's systems; Alan Kay for the tribute and the guides
-  that use his work, through the single [permission and review](../../characters/alan-kay/permission-and-review.md)
-  already prepared; Craig Latta, who carries SqueakJS on in Caffeine.
-- **Upstream unchanged**: SqueakJS loaded as released, from its own repository, as Snap! is; what the
-  Machine Room adds (the shelf, the file panel, the input layer) sits outside it.
+- Vanessa Freudenberg, always, as her own [memorial edition](../../characters/vanessa-freudenberg/sources/README.md)
+  of the SqueakJS paper has it.
+- Each world says who made it and where it came from, and the Zoo's systems credit Dan Ingalls
+  and the Smalltalk Zoo.
+- SqueakJS is loaded as she released it; what the Machine Room adds (the shelf, the library, the
+  internals and file panels, the input layer) sits outside it.
 
 ## Open questions
 
-- The Ted Nelson tribute: which Smalltalk-78 contents it used, and whether that image is the Zoo's.
+- The Ted Nelson tribute: which Smalltalk-78 contents it used.
 - Whether the Zoo's Alto and Smalltalk-78 emulators can save and restore their state.
 - Squeak 1.1, which SqueakJS ran in 2014 but its launcher no longer lists.

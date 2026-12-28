@@ -271,7 +271,7 @@
         MyCanvas setcanvas
         mouselevel 2 ge {
             % A double click: the object's Info.
-            Hits dup length 0 gt { 0 get NIL /Info 3 -1 roll Send } { pop } ifelse
+            Hits dup length 0 gt { 0 get PropsOf } { pop } ifelse
         } {
             LastX LastY CornerHit { ResizeObject } {
                 Hits dup length 0 eq {
@@ -393,7 +393,22 @@
     % Props, Info: the selected object's properties (ObjectProps.stack), or the stack's
     % (StackFrameProps.stack) with nothing selected. Script: its script (ScriptProps.stack).
     /EditOnProps {
-        Selection length 0 gt { NIL /Info Selection 0 get Send } { NIL /Info MyStack Send } ifelse
+        Selection length 0 gt { Selection 0 get PropsOf } { NIL /Info MyStack Send } ifelse
+    } def
+
+    % Does the object's class, or one of its superclasses, have its own OnProps, the Props key's
+    % own sheet? The Clocks demo's Clock does: it opens ClockEditor, with its three drawing
+    % editors for the face and the hands. Looked for in the class chain only (superclasses, as
+    % CardObject's Info looks for a sheet), not on the dictionary stack, where the stack's own
+    % OnProps would answer for every object.                       % obj -- bool
+    /OwnSheet? {
+        /superclasses exch send false exch { /OnProps known or } forall
+    } def
+
+    % An object's properties: its class's own sheet if it has one, else Info (ObjectProps, with
+    % its class's sheet under it).                                 % obj --
+    /PropsOf {
+        dup OwnSheet? { NIL /OnProps 3 -1 roll Send } { NIL /Info 3 -1 roll Send } ifelse
     } def
     /EditScript {
         Selection length 0 gt { NIL /ScriptInfo Selection 0 get Send } { NIL /ScriptInfo MyStack Send } ifelse

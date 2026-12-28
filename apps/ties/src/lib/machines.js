@@ -22,7 +22,9 @@ export const MACHINES = {
 	vitamoo: { name: 'vitamoo', title: 'VitaMoo page', fresh: false, adapter: () => import('./machines/VitaMooMachine.svelte') },
 	// The base Snap! cartridge; what is plugged into it (runs.with) mounts in the page, so it is fresh,
 	// and each entry plugs in its own (Snap! alone, with Micropolis, with VitaMoo), so it reboots.
-	snap: { name: 'snap', title: 'Snap!', fresh: true, reboot: true, adapter: () => import('./machines/SnapMachine.svelte') }
+	snap: { name: 'snap', title: 'Snap!', fresh: true, reboot: true, adapter: () => import('./machines/SnapMachine.svelte') },
+	// SqueakJS, Vanessa Freudenberg's Squeak VM: each entry a world of its own (packages/cabinet/squeak/WORLDS.yml).
+	squeak: { name: 'squeak', title: 'SqueakJS', fresh: true, reboot: true, adapter: () => import('./machines/SqueakMachine.svelte') }
 };
 
 /** @param {string | undefined} name */
