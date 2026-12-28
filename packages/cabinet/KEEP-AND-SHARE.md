@@ -119,6 +119,21 @@ commits as it is. A SPARCstation's disk or a Squeak image is too big for git:
 hour for each user. Autosave can commit on a timer, or when the machine reaches a point worth
 keeping, such as a year passing in the city.
 
+### Soulvenirs
+
+A **soulvenir** is a souvenir brought home from a trip into a game: the game, the high scores,
+the character's name, and whatever else the Machine Room can read from the game's save or its
+memory. It can come from Hard Hat Mack, a guess-the-number game on the PDP-7's teletype, or Lunar
+Lander. Soulvenirs collect like stickers on a travel trunk, earn badges, and become family album
+pages: YAML Jazz metadata, a Markdown description for the story, and the pictures and clips,
+which import and export everywhere.
+- **Kept in the same tiers as snapshots**: the browser, hyperties.org, and your GitHub repo.
+- **The snapshot is the trip's record**: the soulvenir points at the snapshot it was read from,
+  so you can go back to the moment it came from.
+
+The design, with the souvenir and album page types it builds on, is in MOOLLM's
+[Soul City souvenirs](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUVENIRS.md#soulvenirs-what-you-bring-home-from-a-trip-into-a-game).
+
 ## 4. GitHub as the meeting place
 
 Once a person has connected GitHub, the room uses what GitHub already has instead of building
