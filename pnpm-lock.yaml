@@ -152,6 +152,19 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
+  packages/craftspace:
+    dependencies:
+      '@wwsff/catalog':
+        specifier: workspace:*
+        version: link:../catalog
+    devDependencies:
+      '@types/node':
+        specifier: ^20.17.0
+        version: 20.19.43
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+
   packages/ecg:
     devDependencies:
       '@types/node':

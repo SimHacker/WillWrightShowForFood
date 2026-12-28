@@ -1,0 +1,57 @@
+/**
+ * What CraftSpace shows: a collection of things, whatever they are. A source adapter
+ * (sources/) turns some store into a collection: the Machine Room's catalog, SpaceCraft's item
+ * folders, and later the Internet Archive or anything else. Nothing here knows which.
+ */
+
+/** A picture of a thing, by URL. The space draws the first one; the others are for inspection. */
+export interface Picture {
+	url: string;
+	width?: number;
+	height?: number;
+	/** What the picture is: "cover", "screen", "logo", "portrait". */
+	role?: string;
+}
+
+/** A link from a thing to something else: its guide, its source, a person, a page. */
+export interface Link {
+	rel: string;
+	url: string;
+	title?: string;
+}
+
+export interface Thing {
+	/** Unique within its collection. */
+	id: string;
+	title: string;
+	pictures: Picture[];
+	/** Facets, each a list of values: machine, system, year, by, subject, folder. */
+	facets: Record<string, string[]>;
+	/** Text to search beyond the title and the facets: a description, an introduction. */
+	text: string[];
+	/** When it is from: a year, or an ISO date. */
+	date?: string;
+	/** What following the thing opens, by URL: a running machine, an Archive item. */
+	opens?: string;
+	links: Link[];
+	/** A number that says how much it is used, where the source knows one (downloads). */
+	popularity?: number;
+}
+
+export interface Collection {
+	id: string;
+	title: string;
+	description?: string;
+	things: Thing[];
+}
+
+/** The values of every facet over a collection, with how many things have each. */
+export function facetCounts(things: readonly Thing[]): Record<string, Record<string, number>> {
+	const out: Record<string, Record<string, number>> = {};
+	for (const t of things)
+		for (const [facet, values] of Object.entries(t.facets)) {
+			const counts = (out[facet] ??= {});
+			for (const v of values) counts[v] = (counts[v] ?? 0) + 1;
+		}
+	return out;
+}

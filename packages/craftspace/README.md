@@ -115,6 +115,26 @@ The collections SpaceCraft made (science fiction from the Internet Archive, and 
 Victor collection) are a folder per item, each with an `item.json` and a `cover.jpg`. They
 import with a small adapter.
 
+## What is built
+
+Step 1, under Node, with tests ([src/craftspace.test.ts](src/craftspace.test.ts), `pnpm test`):
+- **Things and collections** ([src/things.ts](src/things.ts)): a thing's id, title, pictures,
+  facets, text, date, what it opens, links and popularity.
+- **SpaceCraft's scoring** ([src/score.ts](src/score.ts)), ported from its C#: 1 for a word
+  found in one of the thing's words, 0.85 for a one-letter difference in words of five letters
+  or more, averaged over the search's words. Facet values count as words, so "pdp10" finds
+  what runs on the PDP-10.
+- **SpaceCraft's magnet field** ([src/magnet.ts](src/magnet.ts)), in two dimensions, with its
+  defaults: the ring, the hole, the orbit, ejection and deflection, softness and the score
+  range. Scores are kept until the search changes. `MAGNET_SHEET` gives each parameter's
+  category, description and range for the generated sheet.
+- **The Machine Room's catalog** as a collection ([src/sources/catalog.ts](src/sources/catalog.ts)):
+  81 things from the catalog files, with their pictures, tags, folders and the URLs that open
+  them. The page adds the Apple apps on top.
+- **SpaceCraft's collections** ([src/sources/spacecraft.ts](src/sources/spacecraft.ts),
+  [src/node.ts](src/node.ts)): its science fiction collection reads as 1,269 things, and a
+  magnet for "asimov" pulls 57 of them.
+
 ## Order of work
 
 1. **The object model and the catalog adapter**, under Node, with tests.

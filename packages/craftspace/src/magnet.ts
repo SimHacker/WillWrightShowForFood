@@ -1,0 +1,183 @@
+/**
+ * A magnet: a search that pulls the things matching it, SpaceCraft's MagnetView.cs
+ * (CalculateMagneticForce) in two dimensions, with its parameters and defaults.
+ *
+ * A thing whose score is in [scoreMin, scoreMax] is pulled: inside the hole (holeRadius) by
+ * holeStrength (negative pushes it out), in the ring from the hole to `radius` by `strength`,
+ * both times its score. `softness` (0 to 1) rounds the edges of the hole and the ring. An orbit
+ * band of `orbitWidth` around the hole's edge pushes it sideways by `orbitForce`, so it
+ * circles. A thing scoring under scoreMin is pushed away instead, within ejectRadius by
+ * ejectStrength, or within deflectRadius by deflectStrength when another magnet pulls it, the
+ * push strongest for a score of 0. Above scoreMax, nothing.
+ */
+import { score as scoreThing, thingWords, scoreWords, words } from "./score.js";
+import type { Thing } from "./things.js";
+
+export interface MagnetParams {
+	enabled: boolean;
+	strength: number;
+	radius: number;
+	softness: number;
+	holeRadius: number;
+	holeStrength: number;
+	orbitForce: number;
+	orbitWidth: number;
+	ejectStrength: number;
+	ejectRadius: number;
+	deflectStrength: number;
+	deflectRadius: number;
+	scoreMin: number;
+	scoreMax: number;
+}
+
+/** SpaceCraft's defaults (MagnetView.cs). */
+export const MAGNET_DEFAULTS: MagnetParams = {
+	enabled: true,
+	strength: 15,
+	radius: 500,
+	softness: 0,
+	holeRadius: 0,
+	holeStrength: -15,
+	orbitForce: 0,
+	orbitWidth: 4,
+	ejectStrength: 10,
+	ejectRadius: 10,
+	deflectStrength: 2,
+	deflectRadius: 7,
+	scoreMin: 0.8,
+	scoreMax: 1
+};
+
+/** Each parameter's meaning and range, for the sheet generated from them. */
+export const MAGNET_SHEET: Record<keyof MagnetParams, { category: string; description: string; min?: number; max?: number; step?: number }> = {
+	enabled: { category: "Magnet", description: "Pulls things when on" },
+	strength: { category: "Field", description: "How hard it pulls things in its ring", min: -100, max: 100, step: 0.5 },
+	radius: { category: "Field", description: "How far it reaches", min: 0, max: 5000, step: 1 },
+	softness: { category: "Field", description: "How rounded the edges of the hole and the ring are", min: 0, max: 1, step: 0.01 },
+	holeRadius: { category: "Hole", description: "The hole at its center", min: 0, max: 1000, step: 0.5 },
+	holeStrength: { category: "Hole", description: "The pull inside the hole; negative pushes out", min: -100, max: 100, step: 0.5 },
+	orbitForce: { category: "Orbit", description: "The sideways push along the hole's edge", min: -100, max: 100, step: 0.5 },
+	orbitWidth: { category: "Orbit", description: "The width of the orbit band", min: 0, max: 200, step: 0.5 },
+	ejectStrength: { category: "Eject", description: "The push on things that don't match", min: 0, max: 100, step: 0.5 },
+	ejectRadius: { category: "Eject", description: "How far the push reaches", min: 0, max: 1000, step: 0.5 },
+	deflectStrength: { category: "Eject", description: "The push instead, on things another magnet pulls", min: 0, max: 100, step: 0.5 },
+	deflectRadius: { category: "Eject", description: "How far that push reaches", min: 0, max: 1000, step: 0.5 },
+	scoreMin: { category: "Scores", description: "The lowest score it pulls", min: 0, max: 1, step: 0.01 },
+	scoreMax: { category: "Scores", description: "The highest score it pulls", min: 0, max: 1, step: 0.01 }
+};
+
+export interface Vec {
+	x: number;
+	y: number;
+}
+
+/** GLSL's smoothstep, with SpaceCraft's answer when the edges meet. */
+function smoothStep(e0: number, e1: number, x: number): number {
+	if (e1 <= e0) return x >= e1 ? 1 : 0;
+	const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+	return t * t * (3 - 2 * t);
+}
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+export class Magnet {
+	params: MagnetParams;
+	position: Vec;
+	#search = "";
+	#searchWords: string[] = [];
+	#scores = new Map<string, number>();
+
+	constructor(public id: string, search = "", params: Partial<MagnetParams> = {}, position: Vec = { x: 0, y: 0 }) {
+		this.params = { ...MAGNET_DEFAULTS, ...params };
+		this.position = { ...position };
+		this.search = search;
+	}
+
+	get search(): string {
+		return this.#search;
+	}
+	/** A new search forgets every score. */
+	set search(s: string) {
+		if (s === this.#search) return;
+		this.#search = s;
+		this.#searchWords = words(s);
+		this.#scores.clear();
+	}
+
+	/** The thing's score for this magnet's search, kept until the search changes. */
+	score(thing: Thing): number {
+		let s = this.#scores.get(thing.id);
+		if (s === undefined) {
+			s = this.#searchWords.length ? scoreWords(this.#searchWords, thingWords(thing)) : 0;
+			this.#scores.set(thing.id, s);
+		}
+		return s;
+	}
+
+	/** Does it pull the thing: on, and its score in range. */
+	pulls(thing: Thing): boolean {
+		if (!this.params.enabled || !this.#searchWords.length) return false;
+		const s = this.score(thing);
+		return s >= this.params.scoreMin && s <= this.params.scoreMax;
+	}
+
+	/** The force on a thing at `at`. `pulledElsewhere`: another magnet pulls it. */
+	force(thing: Thing, at: Vec, pulledElsewhere = false): Vec {
+		const p = this.params;
+		if (!p.enabled || !this.#searchWords.length) return { x: 0, y: 0 };
+		const s = this.score(thing);
+		const dx = this.position.x - at.x;
+		const dy = this.position.y - at.y;
+		const d = Math.hypot(dx, dy);
+		if (d < 0.0001) return { x: 0, y: 0 };
+		const ux = dx / d;
+		const uy = dy / d;
+		const inner = Math.max(0, p.holeRadius);
+		const outer = Math.max(inner, p.radius);
+		const soft = clamp01(p.softness);
+		const edge = 0.5 * soft;
+
+		if (s < p.scoreMin) {
+			const radius = pulledElsewhere ? p.deflectRadius : p.ejectRadius;
+			const strength = pulledElsewhere ? p.deflectStrength : p.ejectStrength;
+			if (strength <= 0.001 || d >= radius) return { x: 0, y: 0 };
+			const scoreFactor = clamp01(1 - s / Math.max(p.scoreMin, 0.0001));
+			const u = d / Math.max(radius, 0.0001);
+			const edgeFactor = edge > 0 ? 1 - smoothStep(1 - edge, 1, u) : u < 1 ? 1 : 0;
+			const f = strength * scoreFactor * edgeFactor;
+			return { x: -ux * f, y: -uy * f };
+		}
+		if (s > p.scoreMax) return { x: 0, y: 0 };
+
+		const m = clamp01(s);
+		let fx = 0;
+		let fy = 0;
+		if (d < inner && Math.abs(p.holeStrength) > 0.001) {
+			const u = d / Math.max(inner, 0.0001);
+			const edgeFactor = edge > 0 ? 1 - smoothStep(1 - edge, 1, u) : 1;
+			const f = p.holeStrength * edgeFactor * m;
+			fx = ux * f;
+			fy = uy * f;
+		} else if (d >= inner && d < outer) {
+			const u = (d - inner) / Math.max(outer - inner, 0.0001);
+			const a = inner > 0 && edge > 0 ? smoothStep(0, edge, u) : u > 0 ? 1 : 0;
+			const b = edge > 0 ? 1 - smoothStep(1 - edge, 1, u) : u < 1 ? 1 : 0;
+			const f = p.strength * clamp01(a * b) * m;
+			fx = ux * f;
+			fy = uy * f;
+		}
+		if (Math.abs(p.orbitForce) > 0.001 && p.orbitWidth > 0) {
+			const start = Math.max(0, inner - p.orbitWidth / 2);
+			const end = inner + p.orbitWidth / 2;
+			if (d > start && d < end) {
+				// Unity's tangent (toMagnet.z, -toMagnet.x) in the XZ plane, here (dy, -dx).
+				const f = p.orbitForce * m * Math.sin(((d - start) / p.orbitWidth) * Math.PI);
+				fx += uy * f;
+				fy += -ux * f;
+			}
+		}
+		return { x: fx, y: fy };
+	}
+}
+
+/** The score of one search against a thing, without a magnet. */
+export { scoreThing as score };
