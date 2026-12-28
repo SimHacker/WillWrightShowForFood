@@ -44,3 +44,9 @@ www.vitamoo.space {
 	import access-log.caddy micropolis-redirects
 	redir https://vitamoo.space{uri} permanent
 }
+
+# The other names, sent to the one each site is known by.
+micropolisweb.net, www.micropolisweb.net, micropolisweb.org, www.micropolisweb.org {
+	import access-log.caddy micropolis-redirects
+	redir https://micropolisweb.com{uri} permanent
+}
