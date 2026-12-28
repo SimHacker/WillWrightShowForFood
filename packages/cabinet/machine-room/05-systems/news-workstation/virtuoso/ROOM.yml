@@ -1,0 +1,12 @@
+# SPARCstation Virtuoso: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: virtuoso
+name: SPARCstation Virtuoso
+short: "Virtuoso 1.0"
+also: [applications]
+was: [applications/virtuoso]
+description: "Altsys Virtuoso 1.0, a PostScript drawing program for NeWS. On the NeWS workstation, resumed with Virtuoso running under OpenWindows 3 and the Open Window Manager on its color screen."
+tags: { by: altsys, system: sunos-4-1-4, window-system: news }
+picture: /packs/sparc/snaps/news-workstation/virtuoso.png?14b46fd5
+inherits: [machines/sparcstation]

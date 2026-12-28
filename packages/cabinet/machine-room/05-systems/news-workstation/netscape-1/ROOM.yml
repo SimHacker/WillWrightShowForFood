@@ -1,0 +1,12 @@
+# SPARCstation Netscape 1.0: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: netscape-1
+name: SPARCstation Netscape 1.0
+short: "Netscape 1.0"
+also: [applications]
+was: [applications/netscape-1]
+description: "Netscape Navigator 1.0 (Netscape Communications, December 1994), the first Netscape, a Motif program for X11. On the NeWS workstation, resumed with Netscape running under OpenWindows 3 on its color screen."
+tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1994 }
+picture: /packs/sparc/snaps/news-workstation/netscape-1.png?08e5f00a
+inherits: [machines/sparcstation]

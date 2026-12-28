@@ -1,0 +1,5 @@
+# Will Wright: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Will Wright"
+query: { tags: { by: will-wright } }

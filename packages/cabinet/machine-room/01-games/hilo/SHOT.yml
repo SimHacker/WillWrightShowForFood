@@ -1,0 +1,19 @@
+# PDP-7 HILO: its shot section.
+
+shot:
+  from: paper
+  steps:
+    - type: "\r"
+    - wait: "GUESS?"
+    - type: "49\r"
+    - wait: "GUESS?"
+    - type: "24\r"
+    - wait: "GUESS?"
+    - type: "36\r"
+    - wait: "GUESS?"
+    - type: "42\r"
+    - wait: "GUESS?"
+    - type: "45\r"
+    - wait: "GUESS?"
+    - type: "47\r"
+    - wait: "PLAY AGAIN"

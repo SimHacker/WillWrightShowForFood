@@ -1,0 +1,12 @@
+# SPARCstation SunOS 4.1.3 OpenBoot: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: sunos-4-1-3-openboot
+name: SPARCstation SunOS 4.1.3 OpenBoot
+short: "OpenBoot"
+also: [diagnostics, languages]
+was: [diagnostics/sunos-4-1-3-openboot]
+description: "The SPARCstation 1 boot PROM, ROM Rev. 2.9, stopped at the OpenBoot Forth prompt with the SunOS 4.1.3 disk attached."
+picture: /packs/sparc/snaps/openboot.png?32584906
+tags: { year: "1989", language: forth, by: [sun, mitch-bradley], system: sunos-4-1-3 }
+inherits: [machines/sparcstation]

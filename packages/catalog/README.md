@@ -5,6 +5,25 @@ live, so the tree a person browses is independent of the layout on disk. The des
 systems it borrows from, are in [CARTRIDGES.md §7a](../cabinet/CARTRIDGES.md#7a-the-catalog-one-browser-for-every-machine).
 Nothing in it knows about emulators; the cabinet is its first user.
 
+Entries and folders come in two forms, which load into the same catalog:
+- **catalog files**, `catalog.yml` anywhere, with `entries:` and `folders:` lists (below);
+- **a tree of rooms**, after MOOLLM's room skill
+  ([src/rooms.ts](src/rooms.ts)). A directory is a room, and its place in the tree is its place
+  in the outline. A folder is a hub (`type: hub`), and an entry is a room (`type: room`) with:
+  - `ROOM.yml`, its generic fields (`GENERIC_FIELDS`; `name` is the title, `short` the label);
+  - `RUNS.yml`, the Machine Room's own (`runs`, `inputs`, `mixins`);
+  - a capitalized file for each other section, kept for the application that asks for it by name
+    (`section`).
+
+  Order is in the directory names, big-endian (`01-games/`), not in an `order:` key. Shared
+  settings are a hub's `defaults:`, which reach the rooms inside it and the rooms that name it in
+  `inherits:`. The Machine Room's whole catalog is such a tree,
+  [packages/cabinet/machine-room/](../cabinet/machine-room/), read by `loadCatalog` in Node and
+  by `roomsFrom` from a glob in the page.
+
+Tag expressions (`topic:education and not system:squeakjs`, [src/expression.ts](src/expression.ts))
+are queries too: a folder's `query` can be one, and `find({ expr })` takes one.
+
 ```yaml
 # any catalog.yml, anywhere
 folders:
@@ -53,7 +72,7 @@ the folders they live in and ordered within each).
 
 ```ts
 import { Catalog, parseLaunch, launchUrl, effectiveValues, nest } from "@wwsff/catalog";
-import { loadCatalog } from "@wwsff/catalog/node";   // every catalog.yml under some directories
+import { loadCatalog } from "@wwsff/catalog/node";   // every catalog.yml and tree of rooms under some directories
 
 const catalog = new Catalog().add(yamlObject, "where/it/came/from.yml");
 catalog.tree("games");                    // nodes: folders, entries, links

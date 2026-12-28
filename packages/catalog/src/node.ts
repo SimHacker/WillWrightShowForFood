@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
 import { Catalog } from "./catalog.js";
+import { roomsFrom, ROOM_FILE } from "./rooms.js";
 
 const NAMES = new Set(["catalog.yml", "catalog.yaml", "catalog.json"]);
 const SKIP = new Set(["node_modules", "dist", "build", ".svelte-kit"]);
@@ -51,7 +52,49 @@ export function loadCatalogFiles(files: readonly string[], { base = process.cwd(
 	return catalog;
 }
 
-/** Find and load every catalog file under the directories. */
+/**
+ * Every tree of rooms under the directories (rooms.ts): a directory with a ROOM.yml whose parent
+ * has none is a tree's top. Each comes back with its files, by path from that top.
+ */
+export function findRoomTrees(dirs: readonly string[]): { top: string; files: Record<string, string> }[] {
+	const out: { top: string; files: Record<string, string> }[] = [];
+	const read = (top: string, dir: string, files: Record<string, string>) => {
+		for (const name of readdirSync(dir).sort()) {
+			if (name.startsWith(".") || SKIP.has(name)) continue;
+			const path = join(dir, name);
+			if (statSync(path).isDirectory()) read(top, path, files);
+			else if (name.endsWith(".yml")) files[relative(top, path)] = readFileSync(path, "utf8");
+		}
+	};
+	const walk = (dir: string, inRoom: boolean) => {
+		let names: string[];
+		try {
+			names = readdirSync(dir).sort();
+		} catch {
+			return;
+		}
+		const isRoom = names.includes(ROOM_FILE);
+		if (isRoom && !inRoom) {
+			const files: Record<string, string> = {};
+			read(dir, dir, files);
+			out.push({ top: dir, files });
+			return;
+		}
+		for (const name of names) {
+			if (name.startsWith(".") || SKIP.has(name)) continue;
+			const path = join(dir, name);
+			try {
+				if (statSync(path).isDirectory()) walk(path, isRoom);
+			} catch {}
+		}
+	};
+	for (const d of dirs) walk(d, false);
+	return out;
+}
+
+/** Find and load every catalog file and every tree of rooms under the directories. */
 export function loadCatalog(dirs: readonly string[], options: { base?: string; catalog?: Catalog } = {}): Catalog {
-	return loadCatalogFiles(findCatalogFiles(dirs), options);
+	const catalog = loadCatalogFiles(findCatalogFiles(dirs), options);
+	for (const { files } of findRoomTrees(dirs)) roomsFrom(files, catalog);
+	return catalog;
 }

@@ -1,0 +1,12 @@
+# PDP-10 TOPS-10: its shot section.
+
+shot:
+  from: paper
+  steps:
+    - start: true
+    - type: "dir *.mac\r"
+    - run: 20
+    - type: "type hello.mac\r"
+    - run: 20
+    - type: "run hello\r"
+    - run: 10

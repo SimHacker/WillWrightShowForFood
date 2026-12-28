@@ -1,0 +1,6 @@
+# Richard Bartle: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Richard Bartle"
+query: { tags: { by: richard-bartle } }
+description: "MUD, the first Multi-User Dungeon, written with Roy Trubshaw at Essex in 1978."

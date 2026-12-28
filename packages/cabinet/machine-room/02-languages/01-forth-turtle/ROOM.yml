@@ -1,0 +1,10 @@
+# PDP-7 Forth + Turtle: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: forth
+name: PDP-7 Forth + Turtle
+description: "Mitch Bradley's PDP-7 Forth, with turtle graphics on the 340. Type at the teletype: 4 0 DO 200 FD 90 RT LOOP"
+picture: /pictures/shots/forth.svg?a4850c83
+tags: { year: 2026, by: mitch-bradley, language: forth, system: forth }
+was: [forth]
+inherits: [machines/pdp-7]

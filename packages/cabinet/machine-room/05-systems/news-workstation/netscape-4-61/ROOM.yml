@@ -1,0 +1,12 @@
+# SPARCstation Netscape Navigator 4.61: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: netscape-4-61
+name: SPARCstation Netscape Navigator 4.61
+short: "Netscape Navigator 4.61"
+also: [applications]
+was: [applications/netscape-4-61]
+description: "Netscape Navigator 4.61 (Netscape Communications, 1999), the last Navigator for SunOS 4. On the NeWS workstation, resumed with Navigator running under OpenWindows 3 on its color screen."
+tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1999 }
+picture: /packs/sparc/snaps/news-workstation/netscape-4-61.png?db7d1edf
+inherits: [machines/sparcstation]

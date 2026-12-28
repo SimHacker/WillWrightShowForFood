@@ -1,0 +1,3 @@
+# SPARCstation Mark Weiser's SDI: what the Machine Room boots, its own interface.
+
+runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip, input: [sunview] }

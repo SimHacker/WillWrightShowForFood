@@ -1,0 +1,5 @@
+# TOPS-10: a hub of the Machine Room's catalog.
+
+type: hub
+name: "TOPS-10"
+query: { tags: { system: tops-10 } }

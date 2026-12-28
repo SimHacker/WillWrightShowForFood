@@ -1,0 +1,3 @@
+# SqueakJS Scratch 1.4: what the Machine Room boots, its own interface.
+
+runs: { machine: squeak, world: scratch }

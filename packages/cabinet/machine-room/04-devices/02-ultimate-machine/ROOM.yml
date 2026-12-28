@@ -1,0 +1,10 @@
+# PDP-7 Ultimate Machine: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: ultimate
+name: PDP-7 Ultimate Machine
+description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: PDP-7 device 56, drawn on the 340 by Forth. Click the switch with the light pen."
+picture: /pictures/shots/ultimate.svg?6b439a7a
+tags: { year: 2026, language: forth, system: forth }
+was: [ultimate]
+inherits: [machines/pdp-7]

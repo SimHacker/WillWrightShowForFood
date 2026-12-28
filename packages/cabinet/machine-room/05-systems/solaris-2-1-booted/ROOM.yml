@@ -1,0 +1,11 @@
+# SPARCstation Solaris 2.1: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: solaris-2-1-booted
+name: SPARCstation Solaris 2.1
+was: [systems/solaris-2-1]
+description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) from power on, on its own disk, booting by itself: log in as root and start OpenWindows 3.1. A SPARCstation 2 with 64 MB and a cgthree."
+guide: packages/cabinet/guides/sparc-solaris.md
+tags: { by: sun, system: solaris-2-1, window-system: [news, x11], year: 1992 }
+picture: /packs/sparc/snaps/solaris21/solaris-2-1-login.png?40e69ca5 # where it boots to: the login prompt
+inherits: [machines/sparcstation]

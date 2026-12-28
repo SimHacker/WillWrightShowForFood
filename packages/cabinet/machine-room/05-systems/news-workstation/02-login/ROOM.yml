@@ -1,0 +1,11 @@
+# SPARCstation NeWS Workstation Login: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: news-workstation-login
+name: SPARCstation NeWS Workstation Login
+short: "Login prompt"
+description: "Don's NeWS workstation booted from power on to the login prompt on the monochrome console, the bwtwo, nobody logged in yet. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows 3 on the color screen, the cgthree, in a node of its own below, hidden; openwin starts it on the console."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
+picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?05ab4fb6
+inherits: [machines/sparcstation]

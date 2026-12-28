@@ -1,11 +1,11 @@
 /**
- * The catalog the page browses (packages/cabinet/CARTRIDGES.md §7a): every catalog.yml under
- * packages/cabinet, and an entry per Apple app in APPS.yml. Only the entries load with the
+ * The catalog the page browses (packages/cabinet/CARTRIDGES.md §7a): the tree of rooms under
+ * packages/cabinet/machine-room/, and an entry per Apple app in APPS.yml. Only the entries load with the
  * page; a disk image is a URL fetched when it goes in a drive, and each machine is imported
  * when an entry needs it (machines.js).
  */
 import { load as loadYaml } from 'js-yaml';
-import { Catalog } from '@wwsff/catalog';
+import { Catalog, roomsFrom } from '@wwsff/catalog';
 import { appEntries } from '@wwsff/cabinet/disk-catalog';
 import disksYaml from '../../../../packages/cabinet/disks/apple2/DISKS.yml?raw';
 import appsYaml from '../../../../packages/cabinet/disks/apple2/APPS.yml?raw';
@@ -14,7 +14,10 @@ import picturesYaml from '../../static/pictures/SOURCES.yml?raw';
 /** Where the catalog is served; an entry's URL is this plus its path. */
 export const CATALOG_BASE = '/machine/';
 
-const files = import.meta.glob(['../../../../packages/cabinet/**/catalog.yml', '!**/node_modules/**', '!**/dist/**'], {
+// The catalog's tree of rooms (packages/catalog/src/rooms.ts, after MOOLLM's room skill): a
+// directory for every folder and every entry, its ROOM.yml and RUNS.yml and section files.
+const ROOMS = '../../../../packages/cabinet/machine-room/';
+const roomFiles = import.meta.glob(['../../../../packages/cabinet/machine-room/**/*.yml'], {
 	query: '?raw',
 	import: 'default',
 	eager: true
@@ -40,12 +43,10 @@ const built = appEntries(
 
 function build() {
 	const catalog = new Catalog();
-	for (const [path, text] of Object.entries(files)) {
-		try {
-			catalog.add(loadYaml(/** @type {string} */ (text)), sourceOf(path));
-		} catch (e) {
-			catalog.problems.push({ source: sourceOf(path), message: e instanceof Error ? e.message : String(e) });
-		}
+	try {
+		roomsFrom(Object.fromEntries(Object.entries(roomFiles).map(([path, text]) => [path.slice(ROOMS.length), /** @type {string} */ (text)])), catalog);
+	} catch (e) {
+		catalog.problems.push({ source: 'packages/cabinet/machine-room', message: e instanceof Error ? e.message : String(e) });
 	}
 	catalog.add({ entries: built.entries }, 'packages/cabinet/disks/apple2/APPS.yml');
 	for (const message of built.problems) catalog.problems.push({ source: 'packages/cabinet/disks/apple2/APPS.yml', message });

@@ -1,0 +1,21 @@
+# PDP-7: a hub of the Machine Room's catalog.
+
+# Saved filters: folders whose children are whatever matches.
+
+type: hub
+name: "PDP-7"
+query: { tags: { machine: pdp7 } }
+# The PDP-7 programs, as catalog entries (CARTRIDGES.md §7a). `runs.program` is the id in
+# apps/ties/src/lib/cabinet-programs.js, which still holds how each one boots.
+# `size` is the tube's side in CSS pixels, as cabinet-url.js reads it. `was` keeps the old
+# /machine/<program>/ links working. `order` puts the Forth programs in the order they build on
+# each other: Forth and its turtle, the light pen, the Ultimate Machine the pen switches off, the
+# hand tracker, the hand that switches it off, then the Turing machines.
+defaults:
+  picture: /pictures/pdp7-panel.jpg # the PDP-7's nameplate and lights, until an entry has a picture of its own
+  tags: { machine: pdp7 }
+  runs: { machine: pdp7 }
+  inputs:
+    size: { type: integer, min: 256, max: 2048, default: 640, title: Tube Size }
+    cpu: { type: string, values: [compile, resolve, interpret, pdp7], default: compile, title: CPU }
+    forth: { type: string, values: [hardware, software], default: hardware, title: Forth }

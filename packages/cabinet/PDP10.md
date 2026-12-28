@@ -861,7 +861,7 @@ is decided before step 1 ships; none of this is built yet.
 
 ## In the browser
 
-The Machine Room's PDP-10 entries are in [its/catalog.yml](its/catalog.yml): ITS at DDT's star
+The Machine Room's PDP-10 entries are rooms of the catalog ([machine-room/](machine-room/), inheriting machines/pdp-10): ITS at DDT's star
 prompt, MACSYMA, MacLisp and Logo, each logged in and started after the boot, TOPS-10's monitor
 and MUD. HHTEST, which only halts at 201, is a test (its/README.md), not an entry. The page (`apps/ties/src/lib/machines/Pdp10Machine.svelte`) runs the halves engine
 in a Web Worker (`its-worker.js`) and shows the console teletype as paper. Its outline has the

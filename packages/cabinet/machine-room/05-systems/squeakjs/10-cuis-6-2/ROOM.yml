@@ -1,0 +1,10 @@
+# SqueakJS Cuis 6.2: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-cuis-6-2
+name: SqueakJS Cuis 6.2
+short: "Cuis 6.2 (2023)"
+also: [languages]
+description: "Cuis 6.2 (2023) in SqueakJS: Juan Vuletich's Cuis, Smalltalk-80 kept small and clear."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg, juan-vuletich], system: squeakjs, language: smalltalk, year: 2023, topic: [smalltalk-80, minimalism, live-programming] }

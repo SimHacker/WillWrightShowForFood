@@ -1,0 +1,6 @@
+# PDP-7 Light Pen Test: its shot section.
+
+shot:
+  from: 340
+  steps:
+    - demo: true

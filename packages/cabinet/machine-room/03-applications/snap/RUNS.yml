@@ -1,0 +1,3 @@
+# Snap!, by Jens Mönig and Brian Harvey: what the Machine Room boots, its own interface.
+
+runs: { machine: snap }

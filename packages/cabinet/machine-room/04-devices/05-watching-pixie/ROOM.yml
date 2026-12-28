@@ -1,0 +1,9 @@
+# PDP-7 Watching PIXIE: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: watch
+name: PDP-7 Watching PIXIE
+description: "One PDP-7 watching another: a second PDP-7 runs PIXIE's house demo, and Forth on this one draws a map of its core on the 340, lighting each instruction as it runs, so the busiest code glows. Device 53, the telemeter."
+tags: { year: 2026, language: forth, system: forth }
+was: [watch]
+inherits: [machines/pdp-7]

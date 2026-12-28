@@ -1,0 +1,11 @@
+# SPARCstation NeWS 1.1: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: news11
+name: SPARCstation NeWS 1.1
+short: "Desktop"
+description: "NeWS 1.1 (Sun, 1988) on the color screen, set up as Don ran it in 1989: his pie menus, with the root menu a pie, tab windows, snapping windows, the keypad's function keys, the journalling menus and his user.ps and .NeWS additions. Right-click the background: PSIBER is the top slice, NeMACS is in Applications. Windows move with the middle button on their frames; the left brings one to the top and the right pops up its menu. On the NeWS workstation, resumed with news11 started from the console."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
+picture: /packs/sparc/snaps/news-workstation/news11.png?f1b91a80
+inherits: [machines/sparcstation]

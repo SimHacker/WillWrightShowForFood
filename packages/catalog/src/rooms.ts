@@ -10,6 +10,11 @@
  *   machine-room/games/zork/RUNS.yml         the Machine Room's own: runs, inputs, mixins
  *   machine-room/games/zork/ANGEL.yml        any other section, by its capitalized name
  *
+ * Shared defaults, as MOOLLM's rooms have them: a hub's `defaults:` (tags, runs, inputs,
+ * picture, mixins) reach the rooms inside it, and the rooms that name it in `inherits:`, a
+ * prototype's way. The SPARCstation's shared settings are the defaults of its machine's folder,
+ * and every SPARCstation room inherits machines/sparcstation.
+ *
  * The generic fields are the catalog's (GENERIC_FIELDS), with MOOLLM's names where they differ:
  * a room's `name` is the catalog's `title`, and the catalog's short `name` (its label in its own
  * folder) is `short`. An application asks for its own file by name, as MOOLLM finds a skill's
@@ -23,7 +28,7 @@
  *
  * `roomsFrom` builds a catalog from the files, given as path → text (from the disk, or from a
  * bundler's glob in a page); `roomsOf` writes a catalog's rooms as path → text, which is how the
- * tree was first made from the old catalog.yml files.
+ * catalog's whole tree can be written from any catalog.
  */
 import { parse, stringify } from "yaml";
 import { Catalog, type CatalogFile, type Entry, type Folder } from "./catalog.js";
@@ -64,16 +69,20 @@ export function roomsFrom(files: Record<string, string>, catalog = new Catalog()
 		m.set(name, text);
 		dirs.set(dir, m);
 	}
-	const file: CatalogFile = { folders: [], entries: [] };
+	const file: CatalogFile = { folders: [] };
+	/** Each hub's defaults, by outline path: what it gives the rooms inside it and the rooms that inherit it. */
+	const defaultsAt = new Map<string, Record<string, unknown>>();
+	const entries: { entry: Record<string, unknown>; inherits: string[] }[] = [];
 	for (const [dir, m] of [...dirs].sort((a, b) => a[0].localeCompare(b[0]))) {
 		const roomText = m.get(ROOM_FILE);
 		if (!roomText) continue;
 		const room = (parse(roomText) ?? {}) as Record<string, unknown>;
-		const { type, name, short, ...rest } = room;
+		const { type, name, short, defaults, inherits, ...rest } = room;
 		const own = orderOf(dir.split("/").pop() ?? "");
 		if (rest.order === undefined && own !== undefined) rest.order = own;
 		const path = outlinePath(dir);
 		if (type === "hub") {
+			if (defaults && typeof defaults === "object") defaultsAt.set(path, defaults as Record<string, unknown>);
 			const folder: Record<string, unknown> = { ...rest, path };
 			if (typeof name === "string") folder.title = name;
 			if (dir === "") file.root = { ...folder, path: undefined };
@@ -89,10 +98,42 @@ export function roomsFrom(files: Record<string, string>, catalog = new Catalog()
 			if (fname === RUNS_FILE) Object.assign(entry, value ?? {});
 			else entry[fname.replace(/\.yml$/, "").toLowerCase()] = value;
 		}
-		file.entries!.push(entry);
+		entries.push({ entry, inherits: (Array.isArray(inherits) ? inherits : inherits ? [inherits] : []).map((p) => outlinePath(String(p).replace(/^\/+|\/+$/g, ""))) });
 	}
-	return catalog.add(file, "rooms");
+	catalog.add(file, "rooms");
+	// An entry's defaults: those of every hub it is inside, outermost first, then those of the
+	// hubs it inherits, in the order it names them; each later one wins where they overlap.
+	for (const { entry, inherits } of entries) {
+		const path = String(entry.path);
+		const chain: Record<string, unknown>[] = [];
+		const parts = path.split("/");
+		for (let k = 0; k < parts.length; k++) {
+			const d = defaultsAt.get(parts.slice(0, k).join("/"));
+			if (d) chain.push(d);
+		}
+		for (const h of inherits) {
+			const d = defaultsAt.get(h);
+			if (d) chain.push(d);
+			else catalog.problems.push({ source: "rooms", message: `${path} inherits ${h}, which has no defaults` });
+		}
+		catalog.addEntry(entry, "rooms", mergeDefaults(chain));
+	}
+	return catalog;
 }
+
+/** Defaults one over another: maps (tags, runs, inputs) merged key by key, lists joined, the rest replaced. */
+function mergeDefaults(chain: Record<string, unknown>[]): Record<string, unknown> {
+	const out: Record<string, unknown> = {};
+	for (const d of chain)
+		for (const [k, v] of Object.entries(d)) {
+			const prev = out[k];
+			if (Array.isArray(v) && Array.isArray(prev)) out[k] = [...new Set([...prev, ...v])];
+			else if (v && typeof v === "object" && !Array.isArray(v) && prev && typeof prev === "object" && !Array.isArray(prev)) out[k] = { ...(prev as object), ...(v as object) };
+			else out[k] = v;
+		}
+	return out;
+}
+
 
 /** One room's YAML, its keys in the order a reader wants them. */
 function yaml(header: string, obj: Record<string, unknown>): string {

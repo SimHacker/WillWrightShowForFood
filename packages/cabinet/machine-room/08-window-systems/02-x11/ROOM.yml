@@ -1,0 +1,6 @@
+# X11: a hub of the Machine Room's catalog.
+
+type: hub
+name: "X11"
+query: { tags: { window-system: x11 } }
+description: "The X Window System, version 11: OpenWindows's X11 side, with olwm or the Open Window Manager."

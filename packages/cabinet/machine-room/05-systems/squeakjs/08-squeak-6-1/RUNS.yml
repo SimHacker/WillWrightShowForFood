@@ -1,0 +1,3 @@
+# SqueakJS Squeak 6.1 alpha: what the Machine Room boots, its own interface.
+
+runs: { machine: squeak, world: squeak-6-1 }

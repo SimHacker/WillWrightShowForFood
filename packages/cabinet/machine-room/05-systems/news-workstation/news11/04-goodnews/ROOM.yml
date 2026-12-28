@@ -1,0 +1,12 @@
+# SPARCstation GoodNeWS on NeWS 1.1: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: goodnews
+name: SPARCstation GoodNeWS on NeWS 1.1
+short: "GoodNeWS 1.2"
+also: [applications]
+description: "GoodNeWS 1.2 (Arthur van Hoff, Turing Institute, 1989), a desktop for NeWS 1.1 with its own windows, menus, terminal and drawing tool, the start of the line that led to HyperNeWS and HyperLook. Its C programs rebuilt for SPARC in 2026. The right button on the background is its root menu: Terminals, Tools, Demos (Pete's movie, Cheryl's picture, chess, Scrabble), Manuals and NeWS 1.1's own menu. On the NeWS workstation, resumed with GoodNeWS on NeWS 1.1 on the color screen, its Console and drawing tool open."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: arthur-van-hoff, system: sunos-4-1-4, window-system: news, year: 1989 }
+picture: /packs/sparc/snaps/news-workstation/goodnews.png?8b607a1d
+inherits: [machines/sparcstation]

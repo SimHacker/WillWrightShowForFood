@@ -1,0 +1,6 @@
+# Vanessa Freudenberg: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Vanessa Freudenberg"
+query: { tags: { by: vanessa-freudenberg } }
+description: "SqueakJS, her Squeak VM in JavaScript, and every world it runs."

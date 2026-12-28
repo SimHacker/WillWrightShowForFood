@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The PDP-10 running an entry of packages/cabinet/its/catalog.yml: ITS on the cabinet's KA10,
+	 * The PDP-10 running a PDP-10 entry of the catalog (packages/cabinet/machine-room/): ITS on the cabinet's KA10,
 	 * logged in and at the entry's program, or a RIM tape on the bare machine. The console
 	 * teletype is the screen; under it the toolbar, then the outline: the programs and what to
 	 * type into them, the console (paper or a glass screen, its baud rate, speaking and its bell),
@@ -654,10 +654,10 @@
 		{ id: 'stats', label: 'Stats', note: 'the worker’s last report', text: JSON.stringify(pdp10.stats, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2) ?? 'null' }
 	];
 
-	/** The data switches as a music seed, an entry's `switches:` in its/catalog.yml. */
+	/** The data switches as a music seed, an entry's `switches:`, in its RUNS.yml. */
 	const seed = {
 		machine: 'pdp10',
-		where: "an entry's runs in packages/cabinet/its/catalog.yml",
+		where: "an entry's RUNS.yml in packages/cabinet/machine-room/",
 		text: () => `switches: "${dataSwitchesSeedText(pdp10.switches)}"`,
 		digits: () => dataSwitchesSeedText(pdp10.switches),
 		/** @param {string} text */

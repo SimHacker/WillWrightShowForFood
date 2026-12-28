@@ -1,0 +1,10 @@
+# PDP-7 HILO: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: hilo
+name: PDP-7 HILO
+description: "A number guessing game on the PDP-7's teletype, written for this cabinet in 2026."
+picture: /pictures/shots/hilo.svg?268c8c9d
+tags: { year: 2026, system: paper-tape }
+was: [hilo]
+inherits: [machines/pdp-7]

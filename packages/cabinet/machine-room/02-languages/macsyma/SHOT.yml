@@ -1,0 +1,3 @@
+# PDP-10 MACSYMA: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "diff(x^3,x);\r" }, { wait: "(C2)" }, { type: "expand((x+1)^5);\r" }, { wait: "(C3)" }, { type: "integrate(1/(1+x^2),x);\r" }, { wait: "(C4)" }] }

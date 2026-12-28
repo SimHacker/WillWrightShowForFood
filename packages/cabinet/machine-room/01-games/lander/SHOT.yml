@@ -1,0 +1,32 @@
+# PDP-7 LANDER: its shot section.
+
+shot:
+  from: paper
+  cols: 80
+  steps:
+    - type: "\r"
+    - wait: "BURN?"
+    - type: "0\r"
+    - wait: "BURN?"
+    - type: "0\r"
+    - wait: "BURN?"
+    - type: "0\r"
+    - wait: "BURN?"
+    - type: "3\r"
+    - wait: "BURN?"
+    - type: "6\r"
+    - wait: "BURN?"
+    - type: "7\r"
+    - wait: "BURN?"
+    - type: "6\r"
+    - wait: "BURN?"
+    - type: "6\r"
+    - wait: "BURN?"
+    - type: "7\r"
+    - wait: "BURN?"
+    - type: "7\r"
+    - wait: "BURN?"
+    - type: "6\r"
+    - wait: "BURN?"
+    - type: "6\r"
+    - wait: "LANDING."

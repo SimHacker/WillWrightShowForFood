@@ -1,0 +1,10 @@
+# SqueakJS Squeak 6.0, 64 bit: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-6-0
+name: SqueakJS Squeak 6.0, 64 bit
+short: "Squeak 6.0, 64 bit (2022)"
+also: [languages]
+description: "Squeak 6.0, 64 bit (2022) in SqueakJS: Squeak now, 64 bit."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2022, topic: [64-bit, morphic, live-programming] }

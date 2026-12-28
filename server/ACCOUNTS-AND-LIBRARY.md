@@ -32,7 +32,7 @@ Markers: **[decided]**, **[proposed]**, **[open]**.
 |---|---|
 | Sign-in | `apps/ties/src/lib/server/auth.js`: username and bcrypt password, sessions in the `hyperties` database (`db/init/001_auth.sql`). `/api/auth/login`, `logout`, `session`. No roles, no page links to it, no login page. |
 | Disk packs | `/data/releases/hyperties/packs/{its,tops10,sparc}`, linked into every release, served by Caddy at `/packs/`. Put there from a laptop by `sparc-packs-upload.sh` over `gcloud compute ssh`. |
-| Catalog | Compiled in: `apps/ties/src/lib/catalog.js` globs every `catalog.yml` under `packages/cabinet` at build time. A new snapshot on the server shows on the page only after a rebuild. |
+| Catalog | Compiled in: `apps/ties/src/lib/catalog.js` globs the catalog's tree of rooms, `packages/cabinet/machine-room/`, at build time. A new snapshot on the server shows on the page only after a rebuild. |
 | Snapshots in the page | `SnapshotsPanel.svelte`: save, load, rename, delete, download as a zip and load a zip, all in the browser's own storage (OPFS). Nothing goes to the server. |
 | The disk | `wwsff-data`, 100 GB, daily GCP snapshots kept 14 days ([README.md](README.md#snapshots)). |
 
@@ -114,7 +114,7 @@ What moves out of the app and the releases:
 
 | Now | Moves to |
 |---|---|
-| Entries in the four `catalog.yml` under `packages/cabinet`, compiled in by `catalog.js` | each split into a cartridge (`cartridges/<id>/`) and an item in the list at its path; `also:` becomes more items; `folders:` become lists |
+| The rooms of `packages/cabinet/machine-room/`, compiled in by `catalog.js` | each split into a cartridge (`cartridges/<id>/`) and an item in the list at its path; `also:` becomes more items; `folders:` become lists |
 | `packages/cabinet/disks/apple2` (45 MB of disks and ROMs, bundled by Vite), `DISKS.yml`, `APPS.yml` | each disk under `disks/<id>/`; each Apple app a cartridge naming its disks |
 | `/data/releases/hyperties/packs/{its,tops10,sparc}` | each disk under `disks/<id>/`; each snapshot in its cartridge's `snapshots/` |
 | `sparcstation/recipes/*.yml` that save snapshots | each a cartridge's recording, from its parent's snapshot |

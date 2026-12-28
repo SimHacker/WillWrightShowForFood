@@ -1,0 +1,3 @@
+# CraftSpace, the catalog as a space: what the Machine Room boots, its own interface.
+
+runs: { machine: craftspace }

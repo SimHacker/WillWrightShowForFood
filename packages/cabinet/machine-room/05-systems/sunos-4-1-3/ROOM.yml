@@ -1,0 +1,5 @@
+# SPARCstation SunOS 4.1.3: a hub of the Machine Room's catalog.
+
+type: hub
+name: SPARCstation SunOS 4.1.3
+description: "Sun's SunOS 4.1.3 on a SPARCstation 1 with 16 MB and a cgthree, booted from power on or resumed from a snapshot, and the snapshots made from it: the OpenWindows 3 desktop, OpenBoot's Forth prompt, and SimCity, HyperLook Edition, on the desktop."

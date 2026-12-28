@@ -1,0 +1,6 @@
+# OpenBoot: a hub of the Machine Room's catalog.
+
+type: hub
+name: "OpenBoot"
+query: { tags: { system: openboot } }
+description: "The boot PROM's Forth, before any system is booted."

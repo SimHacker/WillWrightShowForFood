@@ -1,0 +1,7 @@
+# PDP-7 DUEL: its shot section.
+
+shot:
+  from: 340
+  steps:
+    - switches: 0o60023 # left ship forward and fire; right ship forward, fire and turn left
+    - run: 1.5

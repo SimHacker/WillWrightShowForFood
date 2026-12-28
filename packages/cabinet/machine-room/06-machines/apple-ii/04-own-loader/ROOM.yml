@@ -1,0 +1,6 @@
+# Own Loader: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Own Loader"
+query: { tags: { system: own-loader } }
+description: "Disks that boot their own code, with no system a person could use under them."

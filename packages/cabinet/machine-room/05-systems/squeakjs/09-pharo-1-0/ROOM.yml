@@ -1,0 +1,10 @@
+# SqueakJS Pharo 1.0: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-pharo-1-0
+name: SqueakJS Pharo 1.0
+short: "Pharo 1.0 (2010)"
+also: [languages]
+description: "Pharo 1.0 (2010) in SqueakJS: Pharo's first release, the fork of Squeak for professional development."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2010, topic: [pharo, live-programming], org: inria }

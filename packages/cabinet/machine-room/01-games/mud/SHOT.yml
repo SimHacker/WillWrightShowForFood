@@ -1,0 +1,16 @@
+# PDP-10 MUD: its shot section.
+
+shot:
+  from: paper
+  steps:
+    - start: true
+    - type: "run mud\r"
+    - wait: "call you"
+    - type: "visitor\r"
+    - wait: "sex"
+    - type: "m\r"
+    - wait: "password"
+    - type: "xyzzy\r"
+    - run: 10
+    - type: "w\r"
+    - run: 10

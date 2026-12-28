@@ -1,0 +1,10 @@
+# SqueakJS Squeak 6.1 alpha: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-6-1
+name: SqueakJS Squeak 6.1 alpha
+short: "Squeak 6.1 alpha (2024)"
+also: [languages]
+description: "Squeak 6.1 alpha (2024) in SqueakJS: Squeak trunk, as it is being made."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2024, topic: [morphic, live-programming] }

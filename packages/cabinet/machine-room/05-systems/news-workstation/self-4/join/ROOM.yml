@@ -1,0 +1,12 @@
+# SPARCstation Self, Joining a World: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: self-4-guest
+name: SPARCstation Self, Joining a World
+short: "Join: opened by a world's invite link"
+also: [languages]
+description: "The page for someone invited into another person's Self 4.0 world: the link they send opens it. This workstation runs no Self of its own, though it has one; the inviter's Self opens a window onto its world here, with a hand for you in it, so you both work on the same objects. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen."
+guide: packages/cabinet/guides/sparc-self.md
+tags: { language: self, by: [sun, david-ungar, randall-smith], system: sunos-4-1-4, window-system: x11, year: 1995, multiplayer: joiner }
+picture: /packs/sparc/snaps/news-workstation/simcitynet-x11-guest.png?c5d95f40
+inherits: [machines/sparcstation]

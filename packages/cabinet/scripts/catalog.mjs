@@ -1,4 +1,4 @@
-// The cabinet's catalog: its catalog.yml files plus an entry per Apple disk (CARTRIDGES.md §7a).
+// The cabinet's catalog: its tree of rooms (machine-room/) plus an entry per Apple disk (CARTRIDGES.md §7a).
 //
 //   node scripts/catalog.mjs             the tree
 //   node scripts/catalog.mjs <path>      the tree under a path

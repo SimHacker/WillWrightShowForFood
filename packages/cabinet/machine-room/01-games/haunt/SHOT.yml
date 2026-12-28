@@ -1,0 +1,3 @@
+# PDP-10 Haunt: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "wait\r" }, { wait: "stopped in front" }, { type: "enter bus\r" }, { wait: "END OF THE LINE" }, { type: "get off\r" }, { wait: "CHEZ MOOSE" }] }

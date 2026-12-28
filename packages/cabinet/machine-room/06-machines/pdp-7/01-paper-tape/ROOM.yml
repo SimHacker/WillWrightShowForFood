@@ -1,0 +1,6 @@
+# Paper Tape: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Paper Tape"
+query: { tags: { system: paper-tape } }
+description: "Programs read into the bare machine from paper tape, with nothing under them."

@@ -1,0 +1,6 @@
+# Jens Mönig and Brian Harvey: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Jens Mönig and Brian Harvey"
+query: { tags: { by: [jens-moenig, brian-harvey] } }
+description: "Snap!, Berkeley's block programming language."

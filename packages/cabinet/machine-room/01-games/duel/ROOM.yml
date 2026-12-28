@@ -1,0 +1,10 @@
+# PDP-7 DUEL: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: duel
+name: PDP-7 DUEL
+description: "Spacewar for two on a PDP-7, DECUS 7-40, from paper tape via the RIM loader. A control is active with its switch down."
+picture: /pictures/shots/duel.svg?2ea6e1f1
+tags: { year: 1968, publisher: decus, system: paper-tape }
+was: [duel]
+inherits: [machines/pdp-7]

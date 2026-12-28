@@ -1,0 +1,13 @@
+# SPARCstation Self: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: self-4
+name: SPARCstation Self
+short: "Self 4.0"
+also: [languages]
+was: [languages/self-4]
+description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, at its Morphic welcome window. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. On the NeWS workstation, resumed with Self's world open on both color screens, one above the other, under OpenWindows 3 and olwm: go off the side of one and you come in on the other. Each screen has a hand of its own in the world, and what you move on one moves on both."
+guide: packages/cabinet/guides/sparc-self.md
+tags: { language: self, by: [sun, david-ungar, randall-smith], system: sunos-4-1-4, window-system: x11, year: 1995, multiplayer: network }
+picture: /packs/sparc/snaps/news-workstation/self-4.png?939ed998
+inherits: [machines/sparcstation]

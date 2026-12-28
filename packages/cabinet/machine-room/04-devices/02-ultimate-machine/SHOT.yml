@@ -1,0 +1,6 @@
+# PDP-7 Ultimate Machine: its shot section.
+
+shot:
+  from: 340
+  steps:
+    - demo: true

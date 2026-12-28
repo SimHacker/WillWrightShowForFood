@@ -1,0 +1,3 @@
+# SPARCstation PizzaTool: what the Machine Room boots, its own interface.
+
+runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/pizzatool.zip, input: [openwindows, tnt] }

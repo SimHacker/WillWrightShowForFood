@@ -1,0 +1,3 @@
+# CraftSpace: science fiction from the Internet Archive: what the Machine Room boots, its own interface.
+
+runs: { machine: craftspace, collection: /packs/craftspace/scifi/ }

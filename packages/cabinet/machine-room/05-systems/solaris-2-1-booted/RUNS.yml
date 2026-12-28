@@ -1,0 +1,3 @@
+# SPARCstation Solaris 2.1: what the Machine Room boots, its own interface.
+
+runs: { system: solaris21 }

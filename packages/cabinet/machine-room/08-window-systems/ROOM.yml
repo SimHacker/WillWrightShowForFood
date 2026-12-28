@@ -1,0 +1,7 @@
+# Window Systems: a hub of the Machine Room's catalog.
+
+# Categories across the machines, each a saved filter on a tag.
+
+type: hub
+name: Window Systems
+description: "The window systems the programs draw with, whatever machine they are on."

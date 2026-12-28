@@ -1,0 +1,5 @@
+# DOS 3.3: a hub of the Machine Room's catalog.
+
+type: hub
+name: "DOS 3.3"
+query: { tags: { system: dos-3-3 } }

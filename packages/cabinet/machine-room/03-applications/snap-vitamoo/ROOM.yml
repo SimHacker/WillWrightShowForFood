@@ -1,0 +1,10 @@
+# Snap!, by Jens Mönig and Brian Harvey, with VitaMoo: a room of the Machine Room's catalog, from web/catalog.yml.
+
+type: room
+id: snap-vitamoo
+name: Snap!, by Jens Mönig and Brian Harvey, with VitaMoo
+description: "Snap! beside VitaMoo's dancing Sims, in one page. A Snap! script calls the formations, the crowd and the dances by broadcasting VitaMoo's commands, hears every command the show carries out, and reads the show from variables and from titan://vitamoo/."
+picture: /pictures/shots/vitamoo.jpg
+also: [languages]
+tags: { by: [jens-moenig, brian-harvey, don-hopkins, will-wright, dave-tristram], system: browser, year: 2026 }
+guide: packages/cabinet/guides/snap-vitamoo.md

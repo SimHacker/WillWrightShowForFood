@@ -3,7 +3,7 @@
 The PDP-10 page of the Machine Room (`/machine/systems/its/`) boots MIT's ITS on the cabinet's
 KA10 (`src/ka10`, the halves rung) in a Web Worker, the way the PDP-10/its project's
 `build/build.tcl` boots it on SIMH's `pdp10-ka`: DSKDMP off paper tape, `its`, Altmode G, then
-`KA ITS 1652 IN OPERATION`. `catalog.yml` is its entries; `ftp/` is a separate study of ITS's
+`KA ITS 1652 IN OPERATION`. Its catalog entries are rooms in [machine-room/](../machine-room/); `ftp/` is a separate study of ITS's
 FTP program.
 
 ## What is here

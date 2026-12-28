@@ -1,0 +1,10 @@
+# SqueakJS Scratch 1.4: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-scratch
+name: SqueakJS Scratch 1.4
+short: "Scratch 1.4 (2009)"
+also: [languages, applications]
+description: "Scratch 1.4 (2009) in SqueakJS: MIT's Scratch 1.4, written in Squeak, as it was before Scratch moved to the web."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg, mit], system: squeakjs, language: smalltalk, year: 2009, topic: [blocks, visual-programming, education, children, end-user-programming], org: mit }

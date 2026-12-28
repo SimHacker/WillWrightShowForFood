@@ -1,0 +1,3 @@
+# SPARCstation GoodNeWS on NeWS 1.1: what the Machine Room boots, its own interface.
+
+runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/goodnews.zip, input: [goodnews] }

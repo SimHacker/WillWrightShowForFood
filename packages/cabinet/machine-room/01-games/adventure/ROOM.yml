@@ -1,0 +1,9 @@
+# PDP-10 Adventure: a room of the Machine Room's catalog, from its/catalog.yml.
+
+type: room
+id: adventure
+name: PDP-10 Adventure
+description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads it in an instant, logged in as GUEST and standing at the end of a road; another login boots ITS and types :adventure."
+picture: /pictures/shots/adventure.svg?974f50a1
+tags: { year: "1977", system: its, by: crowther-woods }
+inherits: [machines/pdp-10]

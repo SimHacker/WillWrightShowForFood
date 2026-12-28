@@ -20,7 +20,7 @@ the detailed docs rather than repeating them. As of 17 December 2026.
 | Screens, pointer lock, workstations and rooms | `apps/ties` (`SparcMachine.svelte`) | [../WORKSTATIONS.md](../WORKSTATIONS.md) |
 | The virtual network and Titan | `src/net/` | [../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md), [../TINY-TITAN.md](../TINY-TITAN.md) |
 | Multi Player SimCity for X11 | `news-workstation/simcitynet.tcl`, `packages/simcitynet` | [../SIMCITYNET.md](../SIMCITYNET.md) |
-| The catalog the page lists | `sparcstation/catalog.yml`, `../catalog.yml`, `../guides/sparc-*.md` | |
+| The catalog the page lists | `../machine-room/` (the SPARCstation's rooms, and `06-machines/sparcstation/ROOM.yml` for what they share), `../guides/sparc-*.md` | |
 | The HyperTIES site and its server | `apps/ties`, `server/`, `scripts/` | [../../../apps/ties/SERVER.md](../../../apps/ties/SERVER.md), [../../../server/README.md](../../../server/README.md) |
 
 The big files are not in git. The work directory, `~/GroundUp/git/sparcstation` (`SPARC_WORK`),

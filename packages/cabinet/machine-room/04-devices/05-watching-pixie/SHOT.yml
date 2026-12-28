@@ -1,0 +1,7 @@
+# PDP-7 Watching PIXIE: its shot section.
+
+shot:
+  from: 340
+  refresh: 1200000
+  steps:
+    - run: 8

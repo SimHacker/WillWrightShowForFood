@@ -1,0 +1,8 @@
+# ITS: a hub of the Machine Room's catalog.
+
+# Inside a machine, its systems: every entry on the machine goes in one, so the machine's
+# folder holds only these.
+
+type: hub
+name: "ITS"
+query: { tags: { system: its } }

@@ -1,0 +1,10 @@
+# SqueakJS: a hub of the Machine Room's catalog.
+
+type: hub
+name: SqueakJS
+description: "Vanessa Freudenberg's Squeak virtual machine in JavaScript, running every Squeak from 1996 on, Etoys, Scratch, Cuis and Pharo in the page, each world a click away in its Worlds panel, with the VM's object memory, garbage collector and interpreter shown live in its Internals panel."
+# SqueakJS, Vanessa Freudenberg's Squeak VM in JavaScript, as an operating system of its own
+# (SQUEAK.md): each entry a world from squeak/WORLDS.yml, run by apps/ties/src/lib/machines/SqueakMachine.svelte,
+# whose Worlds panel opens any of the others in the same page. The library entry starts there.
+defaults:
+  picture: /pictures/squeakjs.png

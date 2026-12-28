@@ -1,0 +1,6 @@
+# Forth: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Forth"
+query: { tags: { system: forth } }
+description: "The cabinet's PDP-7 Forth, and what is built on it."

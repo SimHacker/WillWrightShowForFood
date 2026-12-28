@@ -1,0 +1,12 @@
+# SPARCstation PSIBER on NeWS 1.1: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: news11-psiber
+name: SPARCstation PSIBER on NeWS 1.1
+short: "PSIBER"
+also: [languages]
+description: "PSIBER, Don Hopkins's PostScript debugger, on the NeWS 1.1 it was written for: the CyberSpace Deck of March 1990 (litecyber.ps) through NeWS 1.1's psh, chosen from the root pie's top slice. PostScript typed into the Deck's text runs in the debugged process. On the NeWS workstation, resumed with the Deck swept out across the color screen under NeWS 1.1."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
+picture: /packs/sparc/snaps/news-workstation/news11-psiber.png?367e5051
+inherits: [machines/sparcstation]

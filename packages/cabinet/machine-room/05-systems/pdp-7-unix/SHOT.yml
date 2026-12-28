@@ -1,0 +1,14 @@
+# PDP-7 UNIX: its shot section.
+
+shot:
+  from: paper
+  steps:
+    - wait: "login: "
+    - type: "ken\r"
+    - wait: "password: "
+    - type: "ken\r"
+    - wait: "@ "
+    - type: "ls\r"
+    - wait: "@ "
+    - type: "date\r"
+    - wait: "@ "

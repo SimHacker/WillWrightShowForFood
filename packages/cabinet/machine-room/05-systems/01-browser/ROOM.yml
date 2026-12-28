@@ -1,0 +1,6 @@
+# The Browser: a hub of the Machine Room's catalog.
+
+type: hub
+name: "The Browser"
+query: { tags: { system: browser } }
+description: "Programs that run in the page itself, natively, with no emulated machine under them: Micropolis, Snap!, Sketchpad, VitaMoo."

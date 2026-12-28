@@ -1,0 +1,3 @@
+# PDP-10 Zork: its shot section.
+
+shot: { from: paper, steps: [{ type: ":zork\r" }, { wait: "West of House" }, { run: 2 }, { start: true }, { type: "look\r" }, { wait: "mailbox" }, { type: "open mailbox\r" }, { wait: "leaflet" }, { type: "read leaflet\r" }, { wait: "contained within" }] }

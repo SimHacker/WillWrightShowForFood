@@ -1,0 +1,6 @@
+# Heinz Lemke: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Heinz Lemke"
+query: { tags: { by: heinz-lemke } }
+description: "PIXIE / SYMELEC, his circuit editor of 1972 for the PDP-7 and its 340 display."

@@ -1,0 +1,5 @@
+# Multi Player SimCity for X11: a hub of the Machine Room's catalog.
+
+type: hub
+name: Multi Player SimCity for X11
+description: "Play starts a game; Add Player in its SimCity menu puts another player's windows on another X display. Join is the page a game's invite link opens for the player it invites: its SimCity windows come from the host's game. You can open Join yourself, and it waits for a host to add it."

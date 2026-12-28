@@ -1,0 +1,5 @@
+# Devices: a hub of the Machine Room's catalog.
+
+type: hub
+name: Devices
+description: "Devices built on the PDP-7 for this cabinet, drawn and driven by Forth and worked with the light pen."

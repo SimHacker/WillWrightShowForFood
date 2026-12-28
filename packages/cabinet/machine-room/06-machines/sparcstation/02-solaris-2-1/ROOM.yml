@@ -1,0 +1,5 @@
+# Solaris 2.1: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Solaris 2.1"
+query: { tags: { system: solaris-2-1 } }

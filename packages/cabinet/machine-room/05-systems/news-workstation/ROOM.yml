@@ -1,0 +1,5 @@
+# SPARCstation NeWS Workstation: a hub of the Machine Room's catalog.
+
+type: hub
+name: SPARCstation NeWS Workstation
+description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, three screens and two disks on SunOS 4.1.4, booted from power on or resumed from a snapshot, and every snapshot made from it: each starts from the workstation and adds a program running."

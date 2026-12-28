@@ -1,0 +1,12 @@
+# SPARCstation GNU Emacs 18: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: emacs18
+name: SPARCstation GNU Emacs 18
+short: "GNU Emacs 18"
+also: [applications]
+description: "GNU Emacs 18.57 with Don Hopkins's TNT interface of 1991 (after Chris Maio's): Emacs drawing its own window through The NeWS Toolkit, its PostScript half tnt.ps loaded into the server, built on the machine against OpenWindows 3's libraries. Drag out a selection with the left button and hold the pointer below the window: it scrolls on a timer. On the NeWS workstation, resumed under OpenWindows 3 visiting RMS came to town, as GNU Emacs 18 in the root pie's Emacs pie starts it."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: [gnu, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1991 }
+picture: /packs/sparc/snaps/news-workstation/emacs18.png?3170c0ca
+inherits: [machines/sparcstation]

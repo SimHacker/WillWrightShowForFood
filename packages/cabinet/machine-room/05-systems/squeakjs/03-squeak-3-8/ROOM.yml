@@ -1,0 +1,10 @@
+# SqueakJS Squeak 3.8: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-3-8
+name: SqueakJS Squeak 3.8
+short: "Squeak 3.8 (2006)"
+also: [languages]
+description: "Squeak 3.8 (2006) in SqueakJS: Squeak as most people met it, with its tools, Morphic and Etoys."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2006, topic: [morphic, etoys, education, live-programming] }

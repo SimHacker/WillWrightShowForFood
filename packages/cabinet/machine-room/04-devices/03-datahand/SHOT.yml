@@ -1,0 +1,8 @@
+# PDP-7 DataHand: its shot section.
+
+shot:
+  from: 340
+  refresh: 600000 # one frame of the waving hand; two overlay
+  steps:
+    - type: "DATAHAND\r"
+    - run: 4

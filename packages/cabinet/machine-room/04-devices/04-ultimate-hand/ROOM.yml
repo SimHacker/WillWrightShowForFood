@@ -1,0 +1,10 @@
+# PDP-7 Ultimate Hand: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: ultimate-hand
+name: PDP-7 Ultimate Hand
+description: "Minsky's Ultimate Machine on the PDP-7's 340 display, and you are its hand. Show the camera your hand, then touch the switch."
+picture: /pictures/shots/ultimate-hand.svg?02b20723
+tags: { year: 2026, language: forth, needs: camera, system: forth }
+was: [ultimate-hand]
+inherits: [machines/pdp-7]

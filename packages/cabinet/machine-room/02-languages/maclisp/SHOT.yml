@@ -1,0 +1,3 @@
+# PDP-10 MacLisp: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "(defun fact (n) (cond ((zerop n) 1) (t (times n (fact (sub1 n))))))\r" }, { wait: "FACT" }, { type: "(fact 30)\r" }, { wait: "2652528598" }] }

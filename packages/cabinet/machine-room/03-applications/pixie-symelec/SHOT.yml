@@ -1,0 +1,6 @@
+# PDP-7 PIXIE / SYMELEC: its shot section.
+
+shot:
+  from: 340
+  steps:
+    - demo: true

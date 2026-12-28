@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The SPARCstation 1 running an entry of packages/cabinet/sparcstation/catalog.yml: SunOS
+	 * The SPARCstation 1 running a SPARCstation entry of the catalog (packages/cabinet/machine-room/): SunOS
 	 * 4.1.3, the SunOS 4.1.4 NeWS workstation (with its source disk), Solaris 2.1, the OpenBoot monitor, or a saved
 	 * desktop, on the cabinet's sun4c in a
 	 * worker (sparc-worker.js). The screen is the frame buffer. Under it, the toolbar and the

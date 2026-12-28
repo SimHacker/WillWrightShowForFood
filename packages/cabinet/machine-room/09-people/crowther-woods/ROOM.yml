@@ -1,0 +1,5 @@
+# Will Crowther and Don Woods: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Will Crowther and Don Woods"
+query: { tags: { by: crowther-woods } }

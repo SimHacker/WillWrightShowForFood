@@ -30,7 +30,8 @@ import { mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseDocument } from "yaml";
+import { parse, parseDocument } from "yaml";
+import { catalogText, editRoomFile, readRoomFile, roomDirs, roomsCatalog } from "./rooms.mjs";
 import { Cabinet } from "../dist/cabinet.js";
 import { assembleHilo, bootHilo } from "../dist/hilo.js";
 import {
@@ -79,7 +80,8 @@ import { APPLE_HZ } from "../dist/angel/angel.js";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CABINET = join(HERE, "..");
 const SHOTS = join(CABINET, "../../apps/ties/static/pictures/shots");
-const CATALOGS = ["its/catalog.yml", "tapes/catalog.yml", "disks/apple2/APPS.yml"];
+// The pictures' recipes: each room's SHOT.yml (machine-room/), and the Apple apps' `shot` in APPS.yml.
+const APPS = "disks/apple2/APPS.yml";
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -538,59 +540,73 @@ const PICTURERS = {
 	pdp7: { paper: pdp7Paper, 340: pdp7Screen },
 };
 
-const catalogText = (doc) =>
-	doc
-		.toString({ lineWidth: 0, flowCollectionPadding: true })
-		.split("\n")
-		.map((line) => (/^\s*(-\s+)?(title|description|about):/.test(line) ? line : line.replace(/\[ ([^[\]]*?) \]/g, "[$1]")))
-		.join("\n");
-
 let failed = 0;
-for (const rel of CATALOGS) {
-	const file = join(CABINET, rel);
+/**
+ * One picture: made by its machine's picturer from its shot, written to the shots, and its URL
+ * given to `set` (which says whether that changed the catalog).
+ */
+async function picture(id, entry, shot, set) {
+	const file = id.replace(":", "-");
+	const from = shot.from ?? "paper";
+	const make = PICTURERS[entry.runs?.machine]?.[from];
+	if (!make) {
+		console.error(`${id}: no way yet to picture ${from} on ${entry.runs?.machine}`);
+		failed++;
+		return false;
+	}
+	try {
+		// Paper comes back as lines; a screen as its SVG.
+		const got = await make(entry, shot);
+		if (dry) {
+			const said = got.png ? `${got.png.length} bytes of PNG` : typeof got === "string" ? `${(got.match(/<(line|circle) /g) ?? []).length} strokes` : got.slice(-Number(shot.rows ?? 36)).join("\n");
+			console.log(`== ${id}\n${said}`);
+			return false;
+		}
+		const [bytes, ext] = got.png ? [got.png, "png"] : [typeof got === "string" ? got : paperSvg(got, { cols: shot.cols, rows: shot.rows }), "svg"];
+		mkdirSync(SHOTS, { recursive: true });
+		writeFileSync(join(SHOTS, `${file}.${ext}`), bytes);
+		const url = `/pictures/shots/${file}.${ext}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
+		console.log(`${id}: ${url}`);
+		return set(url);
+	} catch (e) {
+		console.error(e.message);
+		failed++;
+		return false;
+	}
+}
+
+/** Set a YAML map's picture, before its tags if it has none yet. */
+function setPictureOn(doc, map, url) {
+	if (map.get("picture") === url) return false;
+	if (map.has("picture")) map.set("picture", url);
+	else {
+		const at = map.items.findIndex((p) => p.key?.value === "tags");
+		map.items.splice(at < 0 ? map.items.length : at, 0, doc.createPair("picture", url));
+	}
+	return true;
+}
+
+// The rooms: each with a SHOT.yml, its picture written into its ROOM.yml.
+const catalog = roomsCatalog();
+for (const [id, dir] of roomDirs()) {
+	const shot = readRoomFile(dir, "SHOT.yml");
+	if (!shot || (wanted.size && !wanted.has(id))) continue;
+	const entry = catalog.entry(id);
+	if (!entry) continue;
+	await picture(id, entry, shot, (url) => editRoomFile(dir, "ROOM.yml", (doc) => setPictureOn(doc, doc.contents, url)));
+}
+
+// The Apple apps, in APPS.yml.
+{
+	const file = join(CABINET, APPS);
 	const doc = parseDocument(readFileSync(file, "utf8"));
-	const defaults = doc.get("defaults")?.toJSON() ?? {};
 	let changed = false;
-	const apps = !doc.has("entries");
-	for (const node of doc.get(apps ? "apps" : "entries").items) {
+	for (const node of doc.get("apps").items) {
 		const raw = node.toJSON();
 		// An Apple app's catalog id is apple2:<id> (src/apple2/disk-catalog.ts), its picture apple2-<id>.
-		const id = apps ? `apple2:${raw.id}` : raw.id;
-		const file = id.replace(":", "-");
+		const id = `apple2:${raw.id}`;
 		if (!raw.shot || (wanted.size && !wanted.has(id))) continue;
-		const entry = { ...raw, runs: apps ? { machine: "apple2" } : { ...defaults.runs, ...raw.runs } };
-		const from = raw.shot.from ?? "paper";
-		const make = PICTURERS[entry.runs.machine]?.[from];
-		if (!make) {
-			console.error(`${raw.id}: no way yet to picture ${from} on ${entry.runs.machine}`);
-			failed++;
-			continue;
-		}
-		try {
-			// Paper comes back as lines; a screen as its SVG.
-			const got = await make(entry, raw.shot);
-			if (dry) {
-				const said = got.png ? `${got.png.length} bytes of PNG` : typeof got === "string" ? `${(got.match(/<(line|circle) /g) ?? []).length} strokes` : got.slice(-Number(raw.shot.rows ?? 36)).join("\n");
-				console.log(`== ${id}\n${said}`);
-				continue;
-			}
-			const [bytes, ext] = got.png ? [got.png, "png"] : [typeof got === "string" ? got : paperSvg(got, { cols: raw.shot.cols, rows: raw.shot.rows }), "svg"];
-			mkdirSync(SHOTS, { recursive: true });
-			writeFileSync(join(SHOTS, `${file}.${ext}`), bytes);
-			const url = `/pictures/shots/${file}.${ext}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
-			if (node.get("picture") !== url) {
-				if (node.has("picture")) node.set("picture", url);
-				else {
-					const at = node.items.findIndex((p) => p.key?.value === "tags");
-					node.items.splice(at < 0 ? node.items.length : at, 0, doc.createPair("picture", url));
-				}
-				changed = true;
-			}
-			console.log(`${id}: ${url}`);
-		} catch (e) {
-			console.error(e.message);
-			failed++;
-		}
+		if (await picture(id, { ...raw, runs: { machine: "apple2" } }, raw.shot, (url) => setPictureOn(doc, node, url))) changed = true;
 	}
 	if (changed) writeFileSync(file, catalogText(doc));
 }

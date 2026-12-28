@@ -1,0 +1,10 @@
+# SqueakJS, by Vanessa Freudenberg: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs
+name: SqueakJS, by Vanessa Freudenberg
+short: "Library: every world"
+also: [languages]
+description: "SqueakJS, Vanessa Freudenberg's Squeak VM in JavaScript, with its Worlds panel open: every Squeak world the Machine Room keeps, from Squeak 1.13 of 1996 to Squeak 6, Etoys, Scratch 1.4, Cuis and Pharo, one click each, in this page. Starts in Squeak 3.8."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2013, topic: [smalltalk-80, virtual-machine, javascript, live-programming, object-memory, garbage-collection] }

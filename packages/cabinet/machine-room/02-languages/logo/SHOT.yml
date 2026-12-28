@@ -1,0 +1,3 @@
+# PDP-10 Logo: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "MAKE \"X\" 7\r" }, { run: 1 }, { type: "PRINT PRODUCT :X :X\r" }, { wait: "49" }] }

@@ -1,0 +1,3 @@
+# SPARCstation SunOS 4.1.3: what the Machine Room boots, its own interface.
+
+runs: { system: sunos413 }

@@ -9,7 +9,7 @@
 #   bash packages/cabinet/scripts/sparc-packs-upload.sh [FILE...]
 #
 # With no FILE, everything the page needs: the PROMs, NVRAMs and disks below, and every snapshot
-# and picture sparcstation/catalog.yml names. A FILE is a path in the work directory (SPARC_WORK,
+# and picture the catalog's SPARCstation rooms name (machine-room/, scripts/rooms.mjs). A FILE is a path in the work directory (SPARC_WORK,
 # ~/GroundUp/git/sparcstation), such as snaps/news-workstation/self-4.zip; sparc-snap.mjs
 # publish and rebuild send the snapshots they made this way.
 set -euo pipefail
@@ -53,10 +53,10 @@ else
 	# it is made (a disabled entry's) is left out.
 	while IFS= read -r rel; do
 		[[ -f "$W/$rel" ]] && FILES+=("$rel")
-	done < <(cd "$HERE/.." && node -e '
-		const { parse } = require("yaml");
-		const c = parse(require("fs").readFileSync("sparcstation/catalog.yml", "utf8"));
-		for (const e of c.entries) {
+	done < <(cd "$HERE/.." && node --input-type=module -e '
+		const { roomsCatalog } = await import("./scripts/rooms.mjs");
+		for (const e of roomsCatalog().entries) {
+			if (e.runs?.machine !== "sparc") continue;
 			if (e.runs?.snapshot) console.log(e.runs.snapshot);
 			if (e.picture?.startsWith("/packs/sparc/")) console.log(e.picture.slice(13).split("?")[0]);
 		}')

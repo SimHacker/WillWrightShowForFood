@@ -1,0 +1,12 @@
+# SPARCstation SunOS 4.1.3: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: sunos-4-1-3-snapshotted
+name: SPARCstation SunOS 4.1.3
+short: "Desktop"
+was: [systems/sunos-4-1-3-desktop, systems/sunos-4-1-3-snapshotted]
+description: "SunOS 4.1.3 on a SPARCstation 1, resumed with OpenWindows 3 on its cgthree and the mouse set to move the cursor a pixel for a pixel (xset m 1 1)."
+guide: packages/cabinet/guides/sparc-openwindows.md
+picture: /packs/sparc/snaps/sunos413-desktop.png?8efe981e
+tags: { by: sun, system: sunos-4-1-3, window-system: [news, x11], year: 1993 }
+inherits: [machines/sparcstation]

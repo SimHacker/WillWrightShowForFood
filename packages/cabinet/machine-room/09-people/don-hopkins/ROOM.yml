@@ -1,0 +1,5 @@
+# Don Hopkins: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Don Hopkins"
+query: { tags: { by: don-hopkins } }

@@ -1,0 +1,10 @@
+# SqueakJS Squeak 5.0: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-5-0
+name: SqueakJS Squeak 5.0
+short: "Squeak 5.0 (2015)"
+also: [languages]
+description: "Squeak 5.0 (2015) in SqueakJS: The Spur object memory, the faster VM's image format."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2015, topic: [spur, virtual-machine, live-programming] }

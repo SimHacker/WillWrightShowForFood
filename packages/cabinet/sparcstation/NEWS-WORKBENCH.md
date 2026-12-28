@@ -41,7 +41,7 @@ The machine is a SPARCstation 2 with 64 MB, a bwtwo console and two cgthrees, in
 and 3. Most entries use the first cgthree and leave the second alone: nothing draws on it, and
 the page draws it only when its view is opened. `simcity-x11-two.zip` runs OpenWindows on both.
 Its snapshots are in `snaps/news-workstation/`, each named for its entry, as the catalog's
-pattern says ([catalog.yml](catalog.yml)). `news-workstation-snapshotted.zip` is logged in as
+pattern says ([the SPARCstation's hub](../machine-room/06-machines/sparcstation/ROOM.yml)). `news-workstation-snapshotted.zip` is logged in as
 `don` on the console with OpenWindows 3 up on the cgthree, saved 400 seconds after a fresh
 boot of the two disks. `simcity-hyperlook.zip` is that desktop with SimCity, HyperLook Edition
 running; `simcitynet-x11.zip` and `self-4.zip` are the same machine under olwm, with Multi

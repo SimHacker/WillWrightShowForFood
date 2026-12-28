@@ -1,0 +1,5 @@
+# SunOS 4.1.4: a hub of the Machine Room's catalog.
+
+type: hub
+name: "SunOS 4.1.4"
+query: { tags: { system: sunos-4-1-4 } }

@@ -1,0 +1,13 @@
+# SPARCstation OpenBoot: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: openboot
+name: SPARCstation OpenBoot
+short: "OpenBoot"
+also: [diagnostics, languages]
+was: [diagnostics/openboot]
+description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
+guide: packages/cabinet/guides/sparc-openboot.md
+tags: { year: "1990", language: forth, by: [sun, mitch-bradley], system: openboot }
+picture: /packs/sparc/snaps/news-workstation/openboot.png?82412484
+inherits: [machines/sparcstation]

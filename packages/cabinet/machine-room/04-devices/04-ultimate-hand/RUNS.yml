@@ -1,0 +1,3 @@
+# PDP-7 Ultimate Hand: what the Machine Room boots, its own interface.
+
+runs: { program: ultimate-hand }

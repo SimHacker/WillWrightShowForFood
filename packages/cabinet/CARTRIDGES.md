@@ -561,7 +561,8 @@ cartridge and its one item at once, and `also:` lists it in more places with no 
 split gives each listing its own words, and leaves the cartridge one object.
 
 **An entry declares where it appears.** The tree the user browses is independent of where files
-sit on disk. A `catalog.yml` holds one entry, or `entries:` and `folders:` lists, and can sit beside
+sit on disk. The Machine Room's own catalog is a tree of rooms, after MOOLLM's room skill
+([machine-room/](machine-room/), [packages/catalog](../catalog/README.md)). A `catalog.yml` holds one entry, or `entries:` and `folders:` lists, and can sit beside
 the thing it describes, in another package, at a URL, in a `gh:` repo, or in the browser's own
 storage:
 

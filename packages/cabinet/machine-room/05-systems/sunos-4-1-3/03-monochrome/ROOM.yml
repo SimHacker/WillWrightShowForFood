@@ -1,0 +1,11 @@
+# SPARCstation SunOS 4.1.3 Monochrome: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: sunos-4-1-3-monochrome-booted
+name: SPARCstation SunOS 4.1.3 Monochrome
+short: "Monochrome, booted from power on"
+was: [systems/sunos-4-1-3-bwtwo, systems/sunos-4-1-3-monochrome-booted]
+description: "SunOS 4.1.3 from power on, on a SPARCstation 1 with a bwtwo, Sun's monochrome frame buffer: OpenWindows 3 in black and white."
+guide: packages/cabinet/guides/sparc-sunos.md
+tags: { by: sun, system: sunos-4-1-3, window-system: [news, x11], year: 1993 }
+inherits: [machines/sparcstation]

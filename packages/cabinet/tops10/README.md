@@ -1,7 +1,7 @@
 # TOPS-10 6.03 and Essex MUD
 
 DEC's TOPS-10 6.03 for the KA10, with Roy Trubshaw and Richard Bartle's MUD built on its packs,
-for the PDP-10 page's `mud` entry (`its/catalog.yml`, `runs: { boot: tops10, program: mud }`).
+for the PDP-10 page's `mud` entry (its room in [machine-room/](../machine-room/), `runs: { boot: tops10, program: mud }`).
 PDP10.md's "MUD on a KA10, under TOPS-10" says what MUD needed to run on a KA10 and why.
 
 MUD's sources: "Released by Richard Bartle exclusively for not for profit use 18 May 2020 under

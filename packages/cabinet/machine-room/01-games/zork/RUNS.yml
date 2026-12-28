@@ -1,0 +1,3 @@
+# PDP-10 Zork: what the Machine Room boots, its own interface.
+
+runs: { program: zork, snapshot: snaps/zork.zip, snapshotAt: ddt }

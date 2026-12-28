@@ -1,0 +1,6 @@
+# Ivan Sutherland: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Ivan Sutherland"
+query: { tags: { by: ivan-sutherland } }
+description: "Sketchpad, his 1963 thesis at MIT, on the TX-2."

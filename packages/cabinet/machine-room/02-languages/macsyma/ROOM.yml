@@ -1,0 +1,9 @@
+# PDP-10 MACSYMA: a room of the Machine Room's catalog, from its/catalog.yml.
+
+type: room
+id: macsyma
+name: PDP-10 MACSYMA
+description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads it in an instant, logged in as GUEST at its (C1) prompt; another login boots ITS and types :macsym."
+picture: /pictures/shots/macsyma.svg?9bdc9f9c
+tags: { year: "1968", system: its, by: mit }
+inherits: [machines/pdp-10]

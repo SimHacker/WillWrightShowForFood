@@ -1,6 +1,6 @@
 /**
  * What the PDP-10 page offers on ITS, and MUD on TOPS-10, by the `runs.program` of an entry in
- * packages/cabinet/its/catalog.yml: how each program is started after logging in, how to leave
+ * the ITS entries' RUNS.yml files (packages/cabinet/machine-room/): how each program is started after logging in, how to leave
  * it, and lines to type into it, simple ones first and the long ones last. Each program's list was
  * run in order, in one session, on the cabinet's KA10 (packages/cabinet/its/README.md).
  * In `keys`, \r is Return, \x1a is Control-Z and \x1b is Altmode.

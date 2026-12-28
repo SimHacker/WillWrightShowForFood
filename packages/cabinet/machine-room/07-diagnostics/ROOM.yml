@@ -1,0 +1,5 @@
+# Diagnostics: a hub of the Machine Room's catalog.
+
+type: hub
+name: Diagnostics
+description: "Test programs that run on a bare machine and say by how they stop whether it passed."

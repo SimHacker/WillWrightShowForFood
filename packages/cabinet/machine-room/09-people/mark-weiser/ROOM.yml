@@ -1,0 +1,6 @@
+# Mark Weiser: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Mark Weiser"
+query: { tags: { by: mark-weiser } }
+description: "SDI, his missile defense game for SunView, with his pie menus."

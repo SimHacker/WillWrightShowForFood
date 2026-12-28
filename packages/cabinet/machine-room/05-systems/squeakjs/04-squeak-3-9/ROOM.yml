@@ -1,0 +1,10 @@
+# SqueakJS Squeak 3.9: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-3-9
+name: SqueakJS Squeak 3.9
+short: "Squeak 3.9 (2008)"
+also: [languages]
+description: "Squeak 3.9 (2008) in SqueakJS: The last of the 3.x line, cleaned up."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2008, topic: [morphic, live-programming] }

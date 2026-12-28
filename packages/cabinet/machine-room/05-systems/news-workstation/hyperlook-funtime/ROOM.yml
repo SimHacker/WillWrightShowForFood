@@ -1,0 +1,13 @@
+# SPARCstation HyperLook Funtime: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: hyperlook-funtime
+name: SPARCstation HyperLook Funtime
+short: "HyperLook Funtime"
+also: [applications]
+description: "HyperLook 1.5 (The Turing Institute, 1992), Arthur van Hoff's HyperCard for NeWS, restored and upcycled: its stacks and classes decoded from the shipped tokens to plain, commented PostScript, its bugs fixed, and the stack editor back in: Meta-E puts any stack in edit mode, to select, move, size, copy, paste and delete its objects, change their properties and scripts, and save it. At its own window, on the NeWS workstation under OpenWindows 3 and the Open Window Manager on its color screen."
+intro: "Click the screen first. HyperLook's own window, at the top right, has Tools, Draw, Open and Exit. Meta-E (Option-E on a Mac, Alt-E elsewhere) over a stack puts it in edit mode, and again takes it out."
+guide: packages/cabinet/guides/sparc-hyperlook.md
+tags: { by: [arthur-van-hoff, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1992 }
+picture: /packs/sparc/snaps/news-workstation/hyperlook-funtime.png?fed9e80f
+inherits: [machines/sparcstation]

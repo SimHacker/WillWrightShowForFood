@@ -1,0 +1,15 @@
+# The workstation's applications, each to be a snapshot of it running, made with the next
+# published disks (build.sh finish): FrameMaker, Virtuoso, the Netscapes and Mosaic are on the
+# work disk only. Until then, not listed.
+# SPARCstation FrameMaker: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: framemaker
+name: SPARCstation FrameMaker
+short: "FrameMaker 2.1.1"
+also: [applications]
+was: [applications/framemaker]
+description: "FrameMaker 2.1.1 for OPEN LOOK (Frame Technology), the NeWS version of the document processor, with a document open. On the NeWS workstation, resumed with FrameMaker running under OpenWindows 3 and the Open Window Manager on its color screen."
+tags: { by: frame-technology, system: sunos-4-1-4, window-system: news }
+picture: /packs/sparc/snaps/news-workstation/framemaker.png?425ac929
+inherits: [machines/sparcstation]

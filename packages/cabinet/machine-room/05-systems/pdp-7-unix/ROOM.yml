@@ -1,0 +1,10 @@
+# PDP-7 UNIX: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: unix
+name: PDP-7 UNIX
+description: "PDP-7 UNIX, Thompson and Ritchie, from the pdp7-unix restoration: booted off an emulated RB09 disk. Log in as ken or dmr, the password the same."
+picture: /pictures/shots/unix.svg?76b25893
+tags: { year: 1969, by: [ken-thompson, dennis-ritchie], system: unix }
+was: [unix]
+inherits: [machines/pdp-7]

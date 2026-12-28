@@ -1,0 +1,10 @@
+# SqueakJS SpeechPlugin demo: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-speech-plugin
+name: SqueakJS SpeechPlugin demo
+short: "SpeechPlugin demo (2016)"
+also: [languages]
+description: "SpeechPlugin demo (2016) in SqueakJS: Fabio Niephaus's speech plugin, Squeak speaking through the browser."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2016, topic: [speech, plugins, javascript], org: hpi }

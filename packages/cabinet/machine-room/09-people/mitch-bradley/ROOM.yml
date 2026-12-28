@@ -1,0 +1,6 @@
+# Mitch Bradley: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Mitch Bradley"
+query: { tags: { by: mitch-bradley } }
+description: "Forthmacs, Sun's OpenBoot, which became Open Firmware (IEEE 1275), and this cabinet's PDP-7 Forth."

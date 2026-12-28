@@ -1,0 +1,9 @@
+# PDP-10 MUD: a room of the Machine Room's catalog, from its/catalog.yml.
+
+type: room
+id: mud
+name: PDP-10 MUD
+description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
+picture: /pictures/shots/mud.svg?40008d23
+tags: { year: "1978", system: tops-10, by: [essex, roy-trubshaw, richard-bartle], multiplayer: timesharing } # players on the terminals of one machine
+inherits: [machines/pdp-10]

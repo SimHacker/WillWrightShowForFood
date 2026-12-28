@@ -1,0 +1,10 @@
+# SqueakJS Etoys: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-etoys
+name: SqueakJS Etoys
+short: "Etoys (2010)"
+also: [languages, applications]
+description: "Etoys (2010) in SqueakJS: Alan Kay's Etoys, for children: scripting objects you draw, as on the One Laptop per Child."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg, alan-kay], system: squeakjs, language: smalltalk, year: 2010, topic: [etoys, education, children, end-user-programming, olpc], org: viewpoints }

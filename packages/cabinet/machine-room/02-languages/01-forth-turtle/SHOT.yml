@@ -1,0 +1,10 @@
+# PDP-7 Forth + Turtle: its shot section.
+
+shot:
+  from: 340
+  steps:
+    - run: 1
+    - type: ": SQ 4 0 DO 200 FD 90 RT LOOP ;\r"
+    - run: 1
+    - type: "CS 36 0 DO SQ 10 RT LOOP\r"
+    - run: 10

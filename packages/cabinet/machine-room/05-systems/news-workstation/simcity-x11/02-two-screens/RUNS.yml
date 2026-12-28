@@ -1,0 +1,3 @@
+# SPARCstation Multi Player SimCity for X11 on Two Screens: what the Machine Room boots, its own interface.
+
+runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join, input: [simcity-x11] }

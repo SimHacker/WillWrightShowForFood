@@ -1,0 +1,10 @@
+# SqueakJS Squeak 1.13: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-1-13
+name: SqueakJS Squeak 1.13
+short: "Squeak 1.13 (1996)"
+also: [languages]
+description: "Squeak 1.13 (1996) in SqueakJS: Squeak as Dan Ingalls, Ted Kaehler, John Maloney, Scott Wallace and Alan Kay released it from Apple in 1996: Smalltalk-80, open again, and written in itself."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg, dan-ingalls, alan-kay], system: squeakjs, language: smalltalk, year: 1996, topic: [smalltalk-80, open-source, live-programming, mvc], org: apple }

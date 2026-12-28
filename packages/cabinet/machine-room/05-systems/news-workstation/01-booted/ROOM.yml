@@ -1,0 +1,12 @@
+# SPARCstation NeWS Workstation: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: news-workstation-booted
+name: SPARCstation NeWS Workstation
+short: "Booted from power on"
+was: [systems/news-workstation-boot, systems/news-workstation-booted]
+description: "Don's NeWS workstation from power on: the boot PROM's self-test, then SunOS 4.1.4 booting by itself to the login on the monochrome console, the bwtwo. The color screen, the cgthree, is in a node of its own below, hidden. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows on the color screen, openwin on the console. What the machine writes is kept in this browser for the next boot."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
+picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?28495b57 # where it boots to: the login prompt
+inherits: [machines/sparcstation]

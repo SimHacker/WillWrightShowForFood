@@ -1,0 +1,5 @@
+# 1960s: a hub of the Machine Room's catalog.
+
+type: hub
+name: "1960s"
+query: { tags: { year: ["1960", "1961", "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969"] } }

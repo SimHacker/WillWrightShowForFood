@@ -1,0 +1,10 @@
+# PDP-7 Light Pen Test: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: lp370
+name: PDP-7 Light Pen Test
+description: "Type 370 light pen test for the PDP-7's 340 display, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
+picture: /pictures/shots/lp370.svg?a6eaf633
+tags: { year: 1964, by: c-stein, publisher: dec, system: paper-tape }
+was: [lp370, devices/light-pen-test]
+inherits: [machines/pdp-7]

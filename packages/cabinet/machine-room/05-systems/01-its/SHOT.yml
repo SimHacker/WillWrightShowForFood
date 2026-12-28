@@ -1,0 +1,3 @@
+# PDP-10 ITS: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: ":peek\r" }, { wait: "Null time" }, { run: 1 }] }

@@ -1,0 +1,3 @@
+# Snap!, by Jens Mönig and Brian Harvey, with VitaMoo: what the Machine Room boots, its own interface.
+
+runs: { machine: snap, with: [vitamoo] }

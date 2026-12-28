@@ -1,0 +1,5 @@
+# ProDOS: a hub of the Machine Room's catalog.
+
+type: hub
+name: "ProDOS"
+query: { tags: { system: prodos } }

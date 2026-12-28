@@ -1,0 +1,10 @@
+# PDP-7 DataHand: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: hand
+name: PDP-7 DataHand
+description: "A hand tracker as PDP-7 device 57: each bone a 3D turtle move (yaw, pitch, length), drawn by Forth on the 340. Allow the camera and hold up your hand."
+picture: /pictures/shots/hand.svg?0866e824
+tags: { year: 2026, language: forth, needs: camera, system: forth }
+was: [hand]
+inherits: [machines/pdp-7]

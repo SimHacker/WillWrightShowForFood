@@ -1,0 +1,38 @@
+# SPARCstation: a hub of the Machine Room's catalog.
+
+type: hub
+name: "SPARCstation"
+query: { tags: { machine: sparc } }
+# The SPARCstation's entries (SPARCSTATION.md): a SPARCstation 1 or 2 on the cabinet's sun4c
+# (src/sparc), booting the disk images MAME boots. The page fetches them at /packs/sparc/
+# (the work directory in dev, the data disk on the live site). `runs.system` is sunos413,
+# newsws (the NeWS workstation, two disks, an SS2 with 64 MB) or solaris21; `runs.fb` is cgthree (8-bit color, the default) or bwtwo (monochrome).
+# `runs.screens` gives a machine more than one frame buffer, one a slot from SBus slot 1, the
+# first the console: [bwtwo, cgthree] is a monochrome console and a color screen. `runs.show`
+# names the screens shown above the toolbar at the start (the console if there is no list); the
+# rest are in their own outline nodes, closed, and cost nothing until opened. `runs.desktop` is
+# the screen the Sun mouse starts on. A snapshot runs only on the frame buffers it was saved with.
+#
+# The pattern, for every entry here:
+# - Everything runs on the NeWS workstation, Don's nicest NeWS configuration, except Solaris 2.1,
+#   which has its own disk.
+# - Titles follow CARTRIDGES.md's naming: the machine, the system, then the thing. How it starts
+#   is not in the title: the catalog shows 🥾 before an entry that boots from power on and 📸
+#   before one that resumes a snapshot (`runs.snapshot`), so the NeWS workstation's boot and its
+#   desktop are both "SPARCstation SunOS 4.1.4 NeWS Workstation". A window system or screen other
+#   than OpenWindows 3 on the color screen ends the title ("... NeWS 1.1 Monochrome").
+# - A program is "SPARCstation SunOS 4.1.4 <its own name>", a snapshot of it running on the
+#   workstation, under OpenWindows 3 on the color screen. OpenBoot has no system.
+# - The id names the snapshot, snaps/<system disk>/<id>.zip, and the recipe that saves it. The
+#   path is the tree: the NeWS workstation is a folder, systems/news-workstation/, and every
+#   snapshot made from it sits inside, a subclass of it, a family in a folder of its own
+#   (simcity-x11/). Its slug and its `name` (the tree's label there) say only what it adds to
+#   the workstation; `also` lists it in its category, and `was` keeps its old paths working.
+# - The description says what it is, then "On the NeWS workstation, resumed with ..." and what
+#   is running where.
+# The SunOS 4.1.3 entries: the first disk, with SimCity's HyperLook Edition; every program on it
+# is on the workstation too.
+defaults:
+  picture: /pictures/sparcstation-logo.png # the logo OpenBoot draws, for entries that boot; a snapshot's picture is its main screen
+  tags: { machine: sparc }
+  runs: { machine: sparc, fb: cgthree }

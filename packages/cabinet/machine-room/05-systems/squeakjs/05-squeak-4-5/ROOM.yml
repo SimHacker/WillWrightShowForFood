@@ -1,0 +1,10 @@
+# SqueakJS Squeak 4.5: a room of the Machine Room's catalog, from squeak/catalog.yml.
+
+type: room
+id: squeakjs-squeak-4-5
+name: SqueakJS Squeak 4.5
+short: "Squeak 4.5 (2014)"
+also: [languages]
+description: "Squeak 4.5 (2014) in SqueakJS: Squeak, relicensed as open source, with the modern tools."
+guide: packages/cabinet/guides/squeak.md
+tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2014, topic: [open-source, morphic, live-programming] }

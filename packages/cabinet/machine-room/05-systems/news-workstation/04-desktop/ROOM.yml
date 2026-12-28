@@ -1,0 +1,12 @@
+# SPARCstation NeWS Workstation: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: news-workstation-snapshotted
+name: SPARCstation NeWS Workstation
+short: "Desktop"
+was: [systems/news, systems/news-workstation-snapshotted]
+description: "Don's NeWS workstation at the desktop, logged in, with OpenWindows 3 and TNT's pie menus. Right-click the background for a pie menu of things to play with: SimCity, HyperLook, PSIBER, NeWS eyes, Pizzatool, Self, NeMACS, Mosaic and more."
+guide: packages/cabinet/guides/sparc-workbench.md
+tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
+picture: /packs/sparc/snaps/news-workstation/news-workstation-snapshotted.png?5a382ac3
+inherits: [machines/sparcstation]

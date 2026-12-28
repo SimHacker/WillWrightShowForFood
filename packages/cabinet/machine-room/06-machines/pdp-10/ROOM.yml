@@ -1,0 +1,19 @@
+# PDP-10: a hub of the Machine Room's catalog.
+
+type: hub
+name: "PDP-10"
+query: { tags: { machine: pdp10 } }
+# The PDP-10's entries (CARTRIDGES.md §7a): MIT's ITS on the cabinet's KA10 (src/ka10), booted
+# the way the PDP-10/its project's build.tcl boots it on SIMH, and a program typed after logging
+# in. `runs.boot` is `its` (DSKDMP off paper tape, then the packs), `tops10` (DEC's TOPS-10 6.03
+# from its own packs, ../tops10/README.md) or `tape` (a RIM tape run on the bare machine until it
+# halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js. `runs.snapshotAt: ddt`
+# says the snapshot is at DDT and the page types the program's start after loading it, so the
+# program's opening prints, and is read aloud, as after a boot.
+# README.md says where the tapes and packs come from and where the packs are served.
+defaults:
+  picture: /pictures/ka10-panel.jpg # the KA10's console, until an entry has a picture of its own
+  tags: { machine: pdp10 }
+  runs: { machine: pdp10, boot: its }
+  inputs:
+    login: { type: string, default: guest, title: Login Name }

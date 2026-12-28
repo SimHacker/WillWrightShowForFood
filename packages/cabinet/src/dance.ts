@@ -775,7 +775,7 @@ export function switchesSeedWord(text: string): number | null {
 	return m ? parseInt(m[1]!, 8) : null;
 }
 
-/** The PDP-10's 36 data switches as a music seed: twelve octal digits (its/catalog.yml `switches`). */
+/** The PDP-10's 36 data switches as a music seed: twelve octal digits (an ITS entry's `switches`, in its RUNS.yml). */
 export const dataSwitchesSeedText = (word: number): string => `0o${Math.max(0, Math.floor(word)).toString(8).padStart(12, "0").slice(-12)}`;
 
 /** The 36-bit word a pasted `0o000000000017`, `switches: "0o…",` or plain octal names; null if none. */

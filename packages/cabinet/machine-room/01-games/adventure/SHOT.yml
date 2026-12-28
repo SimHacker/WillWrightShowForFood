@@ -1,0 +1,3 @@
+# PDP-10 Adventure: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "IN\r" }, { wait: "BUILDING" }, { type: "TAKE LAMP\r" }, { wait: "OK" }] }

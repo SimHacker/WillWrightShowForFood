@@ -1,0 +1,13 @@
+# SPARCstation HyperLook Happy: a room of the Machine Room's catalog, from sparcstation/catalog.yml.
+
+type: room
+id: hyperlook-happy
+name: SPARCstation HyperLook Happy
+short: "HyperLook Happy"
+also: [applications]
+description: "The HyperLook Happy demo (1992): a happy face component, whose mood a slider sets, and HappyProps, its property sheet, on HyperLook Funtime beside HyperLook's own window. Every window is open to the stack editor (Meta-E), and a face's Info opens HappyProps under ObjectProps. On the NeWS workstation, resumed with them running under OpenWindows 3 and the Open Window Manager on its color screen."
+intro: "Click the screen first. Meta-E over a window puts it in edit mode; double click the face there for its properties."
+guide: packages/cabinet/guides/sparc-hyperlook.md
+tags: { system: sunos-4-1-4, window-system: news, year: 1992 }
+picture: /packs/sparc/snaps/news-workstation/hyperlook-happy.png?d74d6ca0
+inherits: [machines/sparcstation]

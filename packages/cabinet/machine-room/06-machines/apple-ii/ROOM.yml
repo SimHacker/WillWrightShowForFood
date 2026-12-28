@@ -1,0 +1,5 @@
+# Apple ][: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Apple ]["
+query: { tags: { machine: apple2 } }

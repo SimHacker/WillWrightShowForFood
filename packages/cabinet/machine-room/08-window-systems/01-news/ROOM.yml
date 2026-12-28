@@ -1,0 +1,6 @@
+# NeWS: a hub of the Machine Room's catalog.
+
+type: hub
+name: "NeWS"
+query: { tags: { window-system: news } }
+description: "Sun's Network extensible Window System: PostScript in the server, programs as PostScript sent to it. NeWS 1.1, and X11/NeWS in OpenWindows 2 and 3."

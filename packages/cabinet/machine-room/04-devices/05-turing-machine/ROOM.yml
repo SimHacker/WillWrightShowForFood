@@ -1,0 +1,10 @@
+# PDP-7 Turing Machine: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: turing
+name: PDP-7 Turing Machine
+description: "Turing machines on PDP-7 device 54, the tape drawn on the 340 by its 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
+picture: /pictures/shots/turing.svg?172473be
+tags: { year: 2026, language: forth, system: forth }
+was: [turing]
+inherits: [machines/pdp-7]

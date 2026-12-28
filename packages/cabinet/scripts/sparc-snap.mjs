@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPARCstation snapshots from the page, for making cabinets of them (sparcstation/catalog.yml).
+// SPARCstation snapshots from the page, for making cabinets of them (the catalog's SPARCstation rooms, machine-room/).
 //
 //   node scripts/sparc-snap.mjs latest                     the newest snapshot zips in ~/Downloads
 //   node scripts/sparc-snap.mjs show ZIP [--out DIR] [--seconds S] [--hd PATH] [--hd1 PATH]
@@ -26,11 +26,11 @@
 // installs it, points catalog entry ID at it, and uploads it to the live site's packs
 // (sparc-packs-upload.sh), unless --no-upload. ZIP latest is the newest snapshot zip in
 // ~/Downloads, as the page's Snapshots node saves them (Save + Download, or Download). An entry
-// already in sparcstation/catalog.yml keeps everything but its snapshot; the page fetches the
+// already in the catalog keeps everything but its snapshot (its RUNS.yml); the page fetches the
 // new zip by its sha1, with no deploy. A new entry needs --title and --description, and takes
 // its runs, tags and guide from --from ENTRY, or from the entry the page saved the snapshot
 // on; its path is --path, or that entry's folder and ID. A new entry is in the catalog, which
-// the site is built from: --deploy commits catalog.yml, pushes, and deploys hyperties.
+// the site is built from: --deploy commits the catalog's rooms, pushes, and deploys hyperties.
 //
 // rebuild plays the recipes (sparcstation/RECIPES.md) that save the snapshots named, and every
 // recipe that starts from one of them and saves a snapshot too, base first, then publishes what
@@ -49,13 +49,16 @@ import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { parse, parseDocument } from "yaml";
+import { catalogText, editRoomFile, readRoomFile, roomDirs, roomsCatalog, ROOMS } from "./rooms.mjs";
 
 const W = process.env.SPARC_WORK ?? join(homedir(), "GroundUp/git/sparcstation");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PROM = join(HERE, "sparc-prom.mjs");
 const CABINET = dirname(HERE);
 const REPO = resolve(CABINET, "../..");
-const CATALOG = join(CABINET, "sparcstation/catalog.yml");
+// The catalog is a tree of rooms (machine-room/, scripts/rooms.mjs); an entry's room is ROOM.yml,
+// what it boots is RUNS.yml beside it.
+const CATALOG = ROOMS;
 const RECIPES = join(CABINET, "sparcstation/recipes");
 // sparc-prom.mjs counts emulated seconds in SPARCstation 1 cycles, 20 MHz, on either model.
 const HARNESS_HZ = 20_000_000;
@@ -181,7 +184,7 @@ function mainScreen(runs) {
 
 /** Puts the main screen of catalog entry `id`, as the recipe saved it beside `zip`, in the zip as PICTURE.png. */
 function addPicture(zip, id) {
-	const entry = parse(readFileSync(CATALOG, "utf8")).entries.find((e) => e.id === id);
+	const entry = roomsCatalog().entry(id);
 	const png = zip.replace(/\.zip$/, `.s${mainScreen(entry?.runs ?? {}) + 1}.png`);
 	if (!existsSync(png)) return console.log(`no picture for ${id}: no ${png}`);
 	const dir = mkdtempSync(join(tmpdir(), "sparc-picture-"));
@@ -192,7 +195,7 @@ function addPicture(zip, id) {
 
 /** A recipe's `picture: id`, the entry's main screen, as snaps/<disk>/<id>.png with ?<sha1 prefix>. */
 function installPicture(out, id, disk) {
-	const entry = parse(readFileSync(CATALOG, "utf8")).entries.find((e) => e.id === id);
+	const entry = roomsCatalog().entry(id);
 	if (!entry) return console.log(`picture: ${id} is not in the catalog`), null;
 	const many = join(out, `${id}.picture.s${mainScreen(entry.runs ?? {}) + 1}.png`);
 	const png = existsSync(many) ? many : join(out, `${id}.picture.png`);
@@ -203,16 +206,18 @@ function installPicture(out, id, disk) {
 	return `${rel}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
 }
 
-/** Points catalog entry `id`'s picture at `picture`. @returns {boolean} whether catalog.yml changed */
+/** Points catalog entry `id`'s picture at `picture`. @returns {boolean} whether the catalog changed */
 function setPicture(id, picture) {
-	const doc = parseDocument(readFileSync(CATALOG, "utf8"));
-	const node = doc.get("entries").items.find((n) => n.get("id") === id);
+	const dir = roomDirs().get(id);
 	const url = `/packs/sparc/${picture}`;
-	if (!node || node.get("picture") === url) return false;
-	node.set("picture", url);
-	writeFileSync(CATALOG, catalogText(doc));
-	console.log(`catalog: ${id} pictured ${url}`);
-	return true;
+	if (!dir) return false;
+	const changed = editRoomFile(dir, "ROOM.yml", (doc) => {
+		if (doc.get("picture") === url) return false;
+		doc.set("picture", url);
+		return true;
+	});
+	if (changed) console.log(`catalog: ${id} pictured ${url}`);
+	return changed;
 }
 
 /** The snapshot zips in ~/Downloads, newest first. */
@@ -236,58 +241,76 @@ function latest() {
 	for (const { f, t } of downloads()) console.log(`${new Date(t).toISOString()}  ${f}`);
 }
 
-/** The catalog's style: one line each, `{ maps }` padded, `[sequences]` not. Prose is left alone. */
-const catalogText = (doc) =>
-	doc
-		.toString({ lineWidth: 0, flowCollectionPadding: true })
-		.split("\n")
-		.map((line) => (/^\s*(-\s+)?(title|description|about):/.test(line) ? line : line.replace(/\[ ([^[\]]*?) \]/g, "[$1]")))
-		.join("\n");
 /** The frame buffers an entry runs with, as a snapshot's slots list them. */
 const screensOf = (runs) => (Array.isArray(runs.screens) ? runs.screens : [runs.fb ?? "cgthree"]);
 
 /**
  * Points catalog entry `id` at `rel`, making the entry if it is new; with `write` false, only
  * throws if it could not.
- * @returns {boolean} whether catalog.yml changed
+ * @returns {boolean} whether the catalog changed
  */
 function catalogEntry(id, rel, snap, write = true, picture = null) {
-	const doc = parseDocument(readFileSync(CATALOG, "utf8"));
-	const seq = doc.get("entries");
-	const at = seq.items.findIndex((n) => n.get("id") === id);
+	const catalog = roomsCatalog();
+	const dirs = roomDirs();
 	const slots = (snap.requires?.slots ?? []).filter(Boolean);
 	const fits = (runs, who) => {
 		if (screensOf(runs).join(",") !== slots.join(","))
 			throw new Error(`${who} runs on ${screensOf(runs).join(", ")}, and the snapshot was saved with ${slots.join(", ")}`);
 	};
-	if (at >= 0) {
-		const runs = seq.items[at].get("runs");
-		fits(runs.toJSON(), `entry ${id}`);
-		const url = picture && `/packs/sparc/${picture}`;
-		if (runs.get("snapshot") === rel && (!url || seq.items[at].get("picture") === url)) return false;
+	const url = picture && `/packs/sparc/${picture}`;
+	const entry = catalog.entry(id);
+	if (entry && dirs.has(id)) {
+		fits(entry.runs ?? {}, `entry ${id}`);
+		if (entry.runs?.snapshot === rel && (!url || entry.picture === url)) return false;
 		if (!write) return true;
-		runs.set("snapshot", rel);
-		if (url) seq.items[at].set("picture", url);
-		writeFileSync(CATALOG, catalogText(doc));
+		const dir = dirs.get(id);
+		editRoomFile(dir, "RUNS.yml", (doc) => {
+			if (!doc.has("runs")) doc.set("runs", doc.createNode({}, { flow: true }));
+			doc.get("runs").set("snapshot", rel);
+			return true;
+		});
+		if (url) editRoomFile(dir, "ROOM.yml", (doc) => (doc.set("picture", url), true));
 		console.log(`catalog: ${id} now resumes ${rel}${url ? `, pictured ${url}` : ""}`);
 		return true;
 	}
 	const fromId = opt("--from", snap.entry);
 	const title = opt("--title", null);
 	const description = opt("--description", null);
-	const fromAt = seq.items.findIndex((n) => n.get("id") === fromId);
-	const from = fromAt >= 0 ? seq.items[fromAt].toJSON() : null;
-	if (!from) throw new Error(`${id} is not in the catalog; a new entry takes its machine from --from ENTRY${fromId ? ` (there is no entry ${fromId})` : ""}`);
+	const from = fromId ? catalog.entry(fromId) : null;
+	if (!from || !dirs.has(fromId)) throw new Error(`${id} is not in the catalog; a new entry takes its machine from --from ENTRY${fromId ? ` (there is no entry ${fromId})` : ""}`);
 	const path = opt("--path", `${from.path.split("/")[0]}/${id}`);
 	if (!title || !description) throw new Error(`${id} is not in the catalog; a new entry needs --title and --description (its path would be ${path}, its machine ${fromId}'s)`);
-	fits(from.runs, `entry ${fromId}`);
+	fits(from.runs ?? {}, `entry ${fromId}`);
 	if (!write) return true;
-	const node = doc.createNode({ id, title, path, description, ...(from.guide ? { guide: from.guide } : {}), ...(picture ? { picture: `/packs/sparc/${picture}` } : {}), tags: from.tags, runs: { ...from.runs, snapshot: rel } });
-	for (const key of ["tags", "runs"]) node.get(key).flow = true;
-	seq.items.splice(fromAt + 1, 0, node);
-	writeFileSync(CATALOG, catalogText(doc));
-	console.log(`catalog: new entry ${id} at ${path}, after ${fromId}, resuming ${rel}`);
+	// The new room goes in the directory of its path's folder, beside its siblings, taking its
+	// tags and what it inherits from the entry it was made from.
+	const fromRoom = readRoomFile(dirs.get(fromId), "ROOM.yml") ?? {};
+	const fromRuns = readRoomFile(dirs.get(fromId), "RUNS.yml")?.runs ?? {};
+	const dir = join(dirOfPath(path.split("/").slice(0, -1).join("/")), path.split("/").pop());
+	editRoomFile(dir, "ROOM.yml", (doc) => {
+		const room = { type: "room", id, name: title, description, ...(from.guide ? { guide: from.guide } : {}), ...(url ? { picture: url } : {}), tags: fromRoom.tags ?? {}, ...(fromRoom.inherits ? { inherits: fromRoom.inherits } : {}) };
+		doc.contents = doc.createNode(room);
+		for (const key of ["tags", "inherits"]) if (doc.get(key)) doc.get(key).flow = true;
+		return true;
+	}, `${title}: a room of the Machine Room's catalog, made by sparc-snap.mjs.`);
+	editRoomFile(dir, "RUNS.yml", (doc) => {
+		doc.contents = doc.createNode({ runs: { ...fromRuns, snapshot: rel } });
+		doc.get("runs").flow = true;
+		return true;
+	}, `${title}: what the Machine Room boots, its own interface.`);
+	console.log(`catalog: new entry ${id} at ${path}, from ${fromId}, resuming ${rel}`);
 	return true;
+}
+
+/** The directory of an outline path in the tree of rooms, its order numbers included. */
+function dirOfPath(path) {
+	let dir = ROOMS;
+	for (const seg of path.split("/").filter(Boolean)) {
+		const names = existsSync(dir) ? readdirSync(dir) : [];
+		const name = names.find((n) => n === seg || n.replace(/^\d+-/, "") === seg) ?? seg;
+		dir = join(dir, name);
+	}
+	return dir;
 }
 
 function upload(rels) {
@@ -309,7 +332,7 @@ function finishPublishing(rels, ids, changed) {
 	else upload(rels);
 	if (!changed) return console.log("The catalog is as it was: the live site fetches the new zips by their sha1, no deploy needed.");
 	if (rest.includes("--deploy")) deploy(ids);
-	else console.log(`catalog.yml changed: commit it and deploy (bash scripts/deploy-remote.sh hyperties), or publish again with --deploy.`);
+	else console.log(`the catalog changed (machine-room/): commit it and deploy (bash scripts/deploy-remote.sh hyperties), or publish again with --deploy.`);
 }
 
 function publish(zipArg, id) {

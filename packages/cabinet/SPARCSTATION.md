@@ -129,7 +129,7 @@ What it does:
 
 - **The page** ([In the page](#in-the-page)): the Machine Room's Operating Systems folder has
   SunOS 4.1.3 on the cgthree, SunOS 4.1.3 on the bwtwo and Solaris 2.1, from
-  [sparcstation/catalog.yml](sparcstation/catalog.yml). `/packs/sparc/` is the disks, PROMs,
+  the catalog's SPARCstation rooms ([machine-room/](machine-room/), inheriting machines/sparcstation, whose hub keeps the pattern every entry follows). `/packs/sparc/` is the disks, PROMs,
   NVRAM and snapshots. The dev server (`npm run dev` in `apps/ties`) serves them from the work
   directory (`SPARC_WORK`, by default `~/GroundUp/git/sparcstation`). The live site serves the
   same paths from the data disk (`bash packages/cabinet/scripts/sparc-packs-upload.sh`).

@@ -1,0 +1,10 @@
+# PDP-7 LANDER: a room of the Machine Room's catalog, from tapes/catalog.yml.
+
+type: room
+id: lander
+name: PDP-7 LANDER
+description: "A lunar landing game on the PDP-7's teletype: type the fuel to burn each second. Written for this cabinet in 2026."
+picture: /pictures/shots/lander.svg?521e19f2
+tags: { year: 2026, system: paper-tape }
+was: [lander]
+inherits: [machines/pdp-7]

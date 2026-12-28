@@ -1,0 +1,3 @@
+# SqueakJS Squeak 5.0: what the Machine Room boots, its own interface.
+
+runs: { machine: squeak, world: squeak-5-0 }
