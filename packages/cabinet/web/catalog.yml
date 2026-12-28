@@ -7,7 +7,7 @@ entries:
     path: applications/sketchpad
     description: "Ivan Sutherland's drawing program of 1963, rebuilt by Alex Warth at Ink & Switch. Draw, say what must be true of the drawing, and it solves for it. Beside it are its own data structures, live, and Alex's videos explaining how it works."
     picture: /pictures/shots/sketchpad.png
-    tags: { by: [alex-warth, ivan-sutherland], system: browser, year: 2023 }
+    tags: { by: [alex-warth, ivan-sutherland], system: browser, year: 2023, topic: [constraints, drawing, live-programming] }
     runs: { machine: sketchpad }
     was: [sketchpad]
   - id: micropolis
@@ -40,7 +40,7 @@ entries:
     description: "Berkeley's block programming language, as it is released, with one addition: its web blocks reach the Machine Room's machines by titan:// URLs. The base cartridge: other things plug into it (runs.with), each on titan:// under its own name."
     picture: /pictures/shots/snap.png
     also: [languages]
-    tags: { by: [jens-moenig, brian-harvey], system: browser, year: 2026 }
+    tags: { by: [jens-moenig, brian-harvey], system: browser, year: 2026, topic: [blocks, visual-programming, education, live-programming] }
     runs: { machine: snap }
   - id: snap-micropolis
     title: Snap!, by Jens Mönig and Brian Harvey, with Micropolis

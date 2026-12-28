@@ -16,7 +16,7 @@ entries:
     also: [languages]
     description: "SqueakJS, Vanessa Freudenberg's Squeak VM in JavaScript, with its Worlds panel open: every Squeak world the Machine Room keeps, from Squeak 1.13 of 1996 to Squeak 6, Etoys, Scratch 1.4, Cuis and Pharo, one click each, in this page. Starts in Squeak 3.8."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2013 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2013, topic: [smalltalk-80, virtual-machine, javascript, live-programming, object-memory, garbage-collection] }
     runs: { machine: squeak, world: squeak-3-8 }
   - id: squeakjs-squeak-1-13
     title: SqueakJS Squeak 1.13
@@ -26,7 +26,7 @@ entries:
     also: [languages]
     description: "Squeak 1.13 (1996) in SqueakJS: Squeak as Dan Ingalls, Ted Kaehler, John Maloney, Scott Wallace and Alan Kay released it from Apple in 1996: Smalltalk-80, open again, and written in itself."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg, dan-ingalls, alan-kay], system: squeakjs, language: smalltalk, year: 1996 }
+    tags: { by: [vanessa-freudenberg, dan-ingalls, alan-kay], system: squeakjs, language: smalltalk, year: 1996, topic: [smalltalk-80, open-source, live-programming, mvc], org: apple }
     runs: { machine: squeak, world: squeak-1-13 }
   - id: squeakjs-squeak-2-8
     title: SqueakJS Squeak 2.8
@@ -36,7 +36,7 @@ entries:
     also: [languages]
     description: "Squeak 2.8 (2000) in SqueakJS: Morphic, the Squeak years at Disney: the world full of demos, sound and 3D."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg, dan-ingalls, alan-kay], system: squeakjs, language: smalltalk, year: 2000 }
+    tags: { by: [vanessa-freudenberg, dan-ingalls, alan-kay], system: squeakjs, language: smalltalk, year: 2000, topic: [morphic, sound, 3d, live-programming], org: disney }
     runs: { machine: squeak, world: squeak-2-8 }
   - id: squeakjs-squeak-3-8
     title: SqueakJS Squeak 3.8
@@ -46,7 +46,7 @@ entries:
     also: [languages]
     description: "Squeak 3.8 (2006) in SqueakJS: Squeak as most people met it, with its tools, Morphic and Etoys."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2006 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2006, topic: [morphic, etoys, education, live-programming] }
     runs: { machine: squeak, world: squeak-3-8 }
   - id: squeakjs-squeak-3-9
     title: SqueakJS Squeak 3.9
@@ -56,7 +56,7 @@ entries:
     also: [languages]
     description: "Squeak 3.9 (2008) in SqueakJS: The last of the 3.x line, cleaned up."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2008 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2008, topic: [morphic, live-programming] }
     runs: { machine: squeak, world: squeak-3-9 }
   - id: squeakjs-squeak-4-5
     title: SqueakJS Squeak 4.5
@@ -66,7 +66,7 @@ entries:
     also: [languages]
     description: "Squeak 4.5 (2014) in SqueakJS: Squeak, relicensed as open source, with the modern tools."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2014 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2014, topic: [open-source, morphic, live-programming] }
     runs: { machine: squeak, world: squeak-4-5 }
   - id: squeakjs-squeak-5-0
     title: SqueakJS Squeak 5.0
@@ -76,7 +76,7 @@ entries:
     also: [languages]
     description: "Squeak 5.0 (2015) in SqueakJS: The Spur object memory, the faster VM's image format."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2015 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2015, topic: [spur, virtual-machine, live-programming] }
     runs: { machine: squeak, world: squeak-5-0 }
   - id: squeakjs-squeak-6-0
     title: SqueakJS Squeak 6.0, 64 bit
@@ -86,7 +86,7 @@ entries:
     also: [languages]
     description: "Squeak 6.0, 64 bit (2022) in SqueakJS: Squeak now, 64 bit."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2022 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2022, topic: [64-bit, morphic, live-programming] }
     runs: { machine: squeak, world: squeak-6-0 }
   - id: squeakjs-squeak-6-1
     title: SqueakJS Squeak 6.1 alpha
@@ -96,7 +96,7 @@ entries:
     also: [languages]
     description: "Squeak 6.1 alpha (2024) in SqueakJS: Squeak trunk, as it is being made."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2024 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2024, topic: [morphic, live-programming] }
     runs: { machine: squeak, world: squeak-6-1 }
   - id: squeakjs-pharo-1-0
     title: SqueakJS Pharo 1.0
@@ -106,7 +106,7 @@ entries:
     also: [languages]
     description: "Pharo 1.0 (2010) in SqueakJS: Pharo's first release, the fork of Squeak for professional development."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2010 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2010, topic: [pharo, live-programming], org: inria }
     runs: { machine: squeak, world: pharo-1-0 }
   - id: squeakjs-cuis-6-2
     title: SqueakJS Cuis 6.2
@@ -116,7 +116,7 @@ entries:
     also: [languages]
     description: "Cuis 6.2 (2023) in SqueakJS: Juan Vuletich's Cuis, Smalltalk-80 kept small and clear."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg, juan-vuletich], system: squeakjs, language: smalltalk, year: 2023 }
+    tags: { by: [vanessa-freudenberg, juan-vuletich], system: squeakjs, language: smalltalk, year: 2023, topic: [smalltalk-80, minimalism, live-programming] }
     runs: { machine: squeak, world: cuis-6-2 }
   - id: squeakjs-speech-plugin
     title: SqueakJS SpeechPlugin demo
@@ -126,7 +126,7 @@ entries:
     also: [languages]
     description: "SpeechPlugin demo (2016) in SqueakJS: Fabio Niephaus's speech plugin, Squeak speaking through the browser."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2016 }
+    tags: { by: [vanessa-freudenberg], system: squeakjs, language: smalltalk, year: 2016, topic: [speech, plugins, javascript], org: hpi }
     runs: { machine: squeak, world: speech-plugin }
   - id: squeakjs-etoys
     title: SqueakJS Etoys
@@ -136,7 +136,7 @@ entries:
     also: [languages, applications]
     description: "Etoys (2010) in SqueakJS: Alan Kay's Etoys, for children: scripting objects you draw, as on the One Laptop per Child."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg, alan-kay], system: squeakjs, language: smalltalk, year: 2010 }
+    tags: { by: [vanessa-freudenberg, alan-kay], system: squeakjs, language: smalltalk, year: 2010, topic: [etoys, education, children, end-user-programming, olpc], org: viewpoints }
     runs: { machine: squeak, world: etoys }
   - id: squeakjs-scratch
     title: SqueakJS Scratch 1.4
@@ -146,5 +146,5 @@ entries:
     also: [languages, applications]
     description: "Scratch 1.4 (2009) in SqueakJS: MIT's Scratch 1.4, written in Squeak, as it was before Scratch moved to the web."
     guide: packages/cabinet/guides/squeak.md
-    tags: { by: [vanessa-freudenberg, mit], system: squeakjs, language: smalltalk, year: 2009 }
+    tags: { by: [vanessa-freudenberg, mit], system: squeakjs, language: smalltalk, year: 2009, topic: [blocks, visual-programming, education, children, end-user-programming], org: mit }
     runs: { machine: squeak, world: scratch }
