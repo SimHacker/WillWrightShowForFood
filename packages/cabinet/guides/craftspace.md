@@ -39,7 +39,7 @@ let go, or let go in place and click one.
 - **On a magnet**: strength, reach, swirl, softness, pickiness and a hole, each a pull-out: keep
   pulling past the label and the setting grows as you go, and the things move while you pull.
   Let go to keep it, or move back into the pie and away to put it back. Also off and delete.
-- **On a magnet's knobs**: point near a magnet and its knobs appear around it: strength, reach,
+- **On a magnet's knobs**: point near a magnet and a row of knobs appears under it: strength, reach,
   swirl, spin, softness and pickiness. Drag one to turn it (right or up turns it up). A right press
   on a knob gives its own pie: bounce (it swings by itself, faster the further you pull), stop,
   highest, reset, lowest, middle.
@@ -65,7 +65,7 @@ let go, or let go in place and click one.
   bold, and the guides it shares with its system and with everything, smaller. Each opens in a
   new tab.
 - **Stacks**: a thing listed in several places in the catalog has others stacked behind it and a
-  blue badge with the number. Click the badge and its places fan out around it; click one to go
+  blue badge with the number. Click the badge for a pie menu of its places, and choose one to go
   there. Dashed pink lines show which magnets are pulling it.
 - **Drag** a picture to move it. Let go while moving and it flies off with the speed you gave
   it, over the others, until it slows down and lands. Pictures never cover each other.

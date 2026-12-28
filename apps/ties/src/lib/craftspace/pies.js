@@ -37,8 +37,17 @@ function pullSetting(label, about, get, set, at, wake) {
 }
 
 /**
+ * The places a thing is listed in, as a pie: each slice goes there.
+ * @param {any} t @param {(url: string) => void} go
+ */
+export function placesPie(t, go) {
+	const places = t.links.filter((/** @type {any} */ l) => l.rel === 'in');
+	return pie({ count: Math.max(4, places.length), center: { radius: 14 }, labels: { radius: 70 }, label: `${t.label ?? t.title}: its places` }, places.map((/** @type {any} */ pl) => ({ label: (pl.title ?? pl.url).split(': ').pop(), about: pl.title, action: () => go(pl.url) })));
+}
+
+/**
  * The pie on a thing.
- * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string) => void, extra?: any[], extraLabel?: string }} c
+ * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, onplace?: ((url: string) => void) | null, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string) => void, extra?: any[], extraLabel?: string }} c
  */
 export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
@@ -50,7 +59,7 @@ export function thingPie(c) {
 		{ label: 'Land here', about: 'Your avatar hops over and lands on it', action: () => (presences.hopTo(me, b), wake()) },
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: b.pinned ? 'Unpin' : 'Pin', about: 'Pinned, it stays where it is', action: () => ((b.pinned = !b.pinned), wake()) },
-		places.length > 1 ? { label: `Places (${places.length})`, about: 'Show every place it is listed in', action: () => (c.opened.clear(), c.opened.add(t.id), wake()) } : undefined,
+		places.length > 1 ? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) } : undefined,
 		{
 			label: 'Kick',
 			about: 'Pull out further for a harder kick, away from where you are',

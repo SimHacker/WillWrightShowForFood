@@ -125,6 +125,9 @@
 		return [...found.values()].map((e) => entryThing(catalog, e, { base: CATALOG_BASE }));
 	}
 
+	/** The Map above a folder's page: closed at first, then as the reader leaves it. */
+	let mapOpen = $state(false);
+
 	let view = $state(/** @type {'tree' | 'list' | 'facet'} */ ('tree'));
 	let text = $state('');
 	/** @type {Record<string, string>} */
@@ -641,8 +644,12 @@
 		{:else if folder}
 			{@const here = folderThings(folder)}
 			{@const ids = new Set(here.map((t) => t.id))}
-			<!-- One space for the whole catalog: every folder is a view of it, what is elsewhere shrunk to dots. -->
-			<div class="space">
+			<!-- The Map: one space for the whole catalog, every folder a view of it, what is elsewhere
+			     shrunk to dots. Closed at first, so the page reads as it always has; it stays open
+			     from folder to folder once opened, and is built only when open. -->
+			<details class="space" bind:open={mapOpen}>
+				<summary title="The whole catalog as a space you move around in, arranged by magnets (CraftSpace)">Map</summary>
+				{#if mapOpen}
 				<CraftSpaceView
 					things={catalogThings}
 					id="catalog"
@@ -663,7 +670,8 @@
 						];
 					}}
 				/>
-			</div>
+				{/if}
+			</details>
 			<div class="folder">{@render contents(folder)}</div>
 		{/if}
 
@@ -1064,6 +1072,11 @@
 	}
 	.space {
 		padding: 0 1rem 0.5rem;
+	}
+	.space summary {
+		cursor: pointer;
+		font-weight: 600;
+		margin: 0.25rem 0;
 	}
 	.folder .contents {
 		padding: 0.25rem 0 0.75rem;

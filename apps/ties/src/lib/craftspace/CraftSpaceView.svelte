@@ -26,8 +26,8 @@
 	// (until a hand takes over). Near enough, a thing shows its card: title, description, tags.
 	//
 	// A thing listed in several places (its links with rel "in") is a stack: one thing, with the
-	// others behind it and a badge saying how many. Click the badge and its places fan out around
-	// it as chips joined to it by lines; click a chip to go there (`onplace`). Lines also run
+	// others behind it and a badge saying how many. Click the badge for a pie menu of its places;
+	// choose one to go there (`onplace`). Lines also run
 	// from a thing in focus to every magnet that pulls it, so you see what draws it where.
 	//
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
@@ -37,7 +37,7 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { magnetPie, spacePie, thingPie } from './pies.js';
+	import { magnetPie, placesPie, spacePie, thingPie } from './pies.js';
 	import { KNOBS, anyBouncing, bounceStep, fraction, isBouncing, knobPie, setFraction } from './knobs.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -128,7 +128,7 @@
 		const w = toWorld(p.x, p.y);
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
-		const ctx = { space, presences, me, focus, opened, onopen, wake, addMagnet };
+		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet };
 		const made = magnet
 			? magnetPie({ space, magnet, wake })
 			: body
@@ -343,7 +343,7 @@
 		// What draws each thing in focus, or with its places open: a line to every magnet pulling it.
 		for (const b of space.bodies) {
 			if (b.hidden) continue;
-			const fw = Math.max(focus.weight(b.thing.id), opened.has(b.thing.id) ? 1 : 0);
+			const fw = focus.weight(b.thing.id);
 			if (fw < 0.1) continue;
 			for (const m of space.magnets) {
 				if (!m.pulls(b.thing)) continue;
@@ -487,38 +487,13 @@
 			const cy = (b.y - cam.y) * cam.scale + H / 2;
 			const bx = cx + px / 2;
 			const by = cy - px / 2;
-			const open = opened.has(b.thing.id);
-			if (open) {
-				const r = px / 2 + 60 + places.length * 14;
-				g.font = '12px system-ui, sans-serif';
-				places.forEach((pl, i) => {
-					const a = (i / places.length) * 2 * Math.PI - Math.PI / 2;
-					// Kept inside the view, so every place can be reached.
-					const x = Math.min(W - 60, Math.max(60, cx + Math.cos(a) * r));
-					const y = Math.min(H - 14, Math.max(14, cy + Math.sin(a) * r));
-					g.strokeStyle = 'rgba(127,212,255,0.8)';
-					g.lineWidth = 1.5;
-					g.beginPath();
-					g.moveTo(cx, cy);
-					g.lineTo(x, y);
-					g.stroke();
-					// The place's own name; the folders above it are in its card.
-					const t = (pl.title ?? pl.url).split(': ').pop() ?? '';
-					const tw = g.measureText(t).width + 12;
-					g.fillStyle = 'rgba(16,40,60,0.95)';
-					g.fillRect(x - tw / 2, y - 10, tw, 20);
-					g.strokeRect(x - tw / 2, y - 10, tw, 20);
-					g.fillStyle = '#bfe9ff';
-					g.fillText(t, x, y + 4);
-					hits.push({ kind: 'chip', x: x - tw / 2, y: y - 10, w: tw, h: 20, id: b.thing.id, url: pl.url });
-				});
-			}
+			// A badge: how many places; a click on it gives a pie menu of them.
 			g.beginPath();
 			g.arc(bx, by, 10, 0, 2 * Math.PI);
-			g.fillStyle = open ? '#7fd4ff' : '#2a6f99';
+			g.fillStyle = '#2a6f99';
 			g.fill();
 			g.font = 'bold 11px system-ui, sans-serif';
-			g.fillStyle = open ? '#000' : '#fff';
+			g.fillStyle = '#fff';
 			g.fillText(String(places.length), bx, by + 4);
 			hits.push({ kind: 'badge', x: bx - 11, y: by - 11, w: 22, h: 22, id: b.thing.id });
 		}
@@ -534,7 +509,7 @@
 	}
 
 	/**
-	 * A magnet's knobs, around it: each a dial whose pink arc is how far it is turned, yellow
+	 * A magnet's knobs, in a row under it: each a dial whose pink arc is how far it is turned, yellow
 	 * while it bounces. Drag one to turn it; a right press on one for its pie.
 	 * @param {CanvasRenderingContext2D} g @param {any} m
 	 */
@@ -543,10 +518,9 @@
 		const cy = (m.position.y - cam.y) * cam.scale + H / 2;
 		g.textAlign = 'center';
 		KNOBS.forEach((k, i) => {
-			// Evenly around the magnet, the top left free for its name.
-			const a = -Math.PI / 2 + ((i + 1) * 2 * Math.PI) / (KNOBS.length + 1);
-			const x = cx + Math.cos(a) * 84;
-			const y = cy + Math.sin(a) * 84;
+			// A row of dials under the magnet: controls to grab, not a menu.
+			const x = cx + (i - (KNOBS.length - 1) / 2) * 52;
+			const y = cy + Math.max(46, space.o.baseSize * space.o.magnetBody * cam.scale + 30);
 			const f = fraction(m, k);
 			g.beginPath();
 			g.arc(x, y, 14, 0, 2 * Math.PI);
@@ -709,10 +683,9 @@
 			const h = hits[i];
 			if (p.x < h.x || p.x > h.x + h.w || p.y < h.y || p.y > h.y + h.h) continue;
 			if (h.kind === 'badge') {
-				// One fan open at a time: opening this one closes any other.
-				const was = opened.has(h.id);
-				opened.clear();
-				if (!was) opened.add(h.id);
+				// Its places, as a pie menu: flick toward one and let go to go there.
+				const b = space.bodies.find((x) => x.thing.id === h.id);
+				if (b) pieAt = { x: e.clientX, y: e.clientY, pie: placesPie(b.thing, (url) => (onplace ? onplace(url) : window.open(url, '_blank', 'noopener'))), lock: lockFor(e) };
 			} else if (h.url) {
 				if (h.open) window.open(h.url, '_blank', 'noopener');
 				else if (onplace) onplace(h.url);
@@ -722,8 +695,6 @@
 			return;
 		}
 		const w = toWorld(p.x, p.y);
-		// A press anywhere but on a badge or a chip closes an open fan of places.
-		opened.clear();
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		if (magnet) drag = { kind: 'magnet', magnet, x: p.x, y: p.y, ox: magnet.position.x, oy: magnet.position.y, moved: false, last: [] };
