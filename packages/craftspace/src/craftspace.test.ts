@@ -387,3 +387,24 @@ test("a word magnet can search the title, the description, or both", async () =>
 	text.field = "text";
 	assert.equal(text.score(t), 0);
 });
+
+test("a thing in a crowd, its card open and an avatar standing on it, rests: no quiver", async () => {
+	const { Space, Presences } = await import("./index.js");
+	const things = Array.from({ length: 40 }, (_, i) => thing({ id: `q${i}`, facets: { k: [i % 3 ? "a" : "b"] } }));
+	for (const at of [0, 5, 13, 27]) {
+		const s = new Space(things);
+		s.grid();
+		s.magnetsFor("k");
+		const b = s.bodies[at]!;
+		const ps = new Presences(s);
+		ps.land(ps.add({ id: "me" }), b.thing.id);
+		for (let i = 0; i < 800; i++) (b.openH = 60), s.step(), ps.step();
+		let moved = 0;
+		for (let i = 0; i < 60; i++) {
+			const x = b.x, y = b.y;
+			(b.openH = 60), s.step(), ps.step();
+			moved += Math.hypot(b.x - x, b.y - y);
+		}
+		assert.ok(moved < 0.5, `${b.thing.id} moved ${moved.toFixed(2)} in 60 steps at rest`);
+	}
+});

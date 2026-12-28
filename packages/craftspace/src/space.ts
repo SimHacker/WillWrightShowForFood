@@ -20,6 +20,9 @@ import { FAR, Magnet, type MagnetParams, type Vec } from "./magnet.js";
 import type { Thing } from "./things.js";
 import { rng, world as worldOf, type DeepPartial, type WorldParams } from "./world.js";
 
+/** How far a thing pressed against others must move in a step before it does: static friction. */
+const STICTION = 1;
+
 export interface Body {
 	thing: Thing;
 	x: number;
@@ -398,13 +401,23 @@ export class Space {
 			b.y += b.vy;
 			if (W.walls.on) bounced[i]! |= this.#walls(b);
 		});
-		this.#unoverlap();
+		const touching = this.#unoverlap();
 		// After the overlap pass, the walls again, and each thing's speed is how far it really
 		// moved, so things pressed together lose the speed they can't use and come to rest.
 		let fastest = 0;
 		this.bodies.forEach((b, i) => {
 			if (b.pinned || b.stuck) return;
 			if (W.walls.on && !W.walls.wrap) bounced[i]! |= this.#walls(b);
+			// Static friction: a thing pressed against others that would move only a hair stays
+			// put. Otherwise a steady pull into a crowd, undone by the overlap pass each step,
+			// leaves it quivering by a pixel or so and the space never comes to rest. Fizz is meant
+			// to jiggle, so not while it is on.
+			if (touching[i] && !bounced[i] && !W.fizz && Math.hypot(b.x - px[i]!, b.y - py[i]!) < STICTION && this.#clear(b, px[i]!, py[i]!)) {
+				b.x = px[i]!;
+				b.y = py[i]!;
+				b.vx = b.vy = 0;
+				return;
+			}
 			// A wrap jumps across the space, and a bounce keeps the speed the wall gave it.
 			if (!(W.walls.on && W.walls.wrap)) {
 				if (!(bounced[i]! & 1)) b.vx = b.x - px[i]!;
@@ -418,6 +431,19 @@ export class Space {
 		return inflating ? Math.max(fastest, this.o.restSpeed * 2) : fastest;
 	}
 
+	/** Whether `b` put at (x, y) would overlap no other thing shown and no magnet. */
+	#clear(b: Body, x: number, y: number): boolean {
+		const mr = this.o.baseSize * this.o.magnetBody;
+		for (const m of this.magnets) if (m.params.enabled && Math.hypot(x - m.position.x, y - m.position.y) < mr + b.size / 2) return false;
+		const A = this.box({ ...b, x, y });
+		for (const o of this.bodies) {
+			if (o === b || o.hidden) continue;
+			const B = this.box(o);
+			if (A.hw + B.hw - Math.abs(B.cx - A.cx) > 0 && A.hh + B.hh - Math.abs(B.cy - A.cy) > 0) return false;
+		}
+		return true;
+	}
+
 	/**
 	 * No two things overlap: any two that do move apart along the axis where they overlap least,
 	 * each half the way, or all of it when the other can't move (pinned, stuck, or held). A few
@@ -426,12 +452,13 @@ export class Space {
 	 * on its way across a crowd; the soft push keeps them apart at rest. The soft push in `step` keeps things moving apart smoothly;
 	 * this makes sure the pictures never cover each other.
 	 */
-	#unoverlap(passes = 3): void {
+	#unoverlap(passes = 3): Uint8Array {
 		const n = this.bodies.length;
+		const touching = new Uint8Array(n);
 		const mr = this.o.baseSize * this.o.magnetBody;
-		for (let k = 0; k < passes; k++) {
-			let moved = false;
-			// Out of every magnet's solid circle: a thing is pushed straight away from its center.
+		// Out of every magnet's solid circle: a thing is pushed straight away from its center.
+		const offMagnets = (): boolean => {
+			let out = false;
 			for (const b of this.bodies) {
 				if (b.hidden || b.pinned || b.stuck) continue;
 				for (const m of this.magnets) {
@@ -445,9 +472,15 @@ export class Space {
 					const a = d > 0.001 ? Math.atan2(dy, dx) : (b.thing.id.length * 2.399) % (2 * Math.PI);
 					b.x = m.position.x + Math.cos(a) * min;
 					b.y = m.position.y + Math.sin(a) * min;
-					moved = true;
+					touching[this.bodies.indexOf(b)] = 1;
+					out = true;
 				}
 			}
+			return out;
+		};
+		for (let k = 0; k < passes; k++) {
+			let moved = false;
+			if (offMagnets()) moved = true;
 			for (let i = 0; i < n; i++) {
 				const a = this.bodies[i]!;
 				if (a.flying || a.hidden || a.orbiting) continue;
@@ -480,11 +513,15 @@ export class Space {
 						a.y -= sy * oy * sa;
 						b.y += sy * oy * sb;
 					}
+					touching[i] = touching[j] = 1;
 					moved = true;
 				}
 			}
 			if (!moved) break;
 		}
+		// The magnets last: a thing may share a crowd's edge, but never sits on a magnet.
+		offMagnets();
+		return touching;
 	}
 
 	/**

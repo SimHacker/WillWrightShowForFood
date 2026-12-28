@@ -141,6 +141,8 @@ export class Presences {
 		for (const a of this.avatars) {
 			const b = this.platform(a);
 			if (b) {
+				// Standing still is no push: the platform rests as any other thing does.
+				if (!a.thrust.x && !a.thrust.y) continue;
 				const p = pushes.get(b) ?? { x: 0, y: 0 };
 				pushes.set(b, { x: p.x + a.thrust.x, y: p.y + a.thrust.y });
 			} else if (!a.hovering) {

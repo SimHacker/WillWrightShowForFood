@@ -3,6 +3,7 @@
 type: room
 id: simcity-hyperlook
 name: SPARCstation SimCity, HyperLook Edition
+enabled: false # hidden: the SunOS 4.1.4 and HyperLook Funtime entries are the ones listed (Don, 28 December 2026)
 short: "SimCity, HyperLook Edition"
 also: [games]
 was: [games/simcity-hyperlook]
