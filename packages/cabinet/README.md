@@ -124,6 +124,10 @@ few metadata fields connect them. The cabinet's package is called a cartridge.
   interface, which let the AI Lab's PDP-10 map PDP-11 memory and device registers into its own
   address space. [CORE-LINKS.md](CORE-LINKS.md) extends it to machines that disagree on word
   size, byte order and character set.
+- [KEEP-AND-SHARE.md: mirrors, accounts, and snapshots from the browser to GitHub](KEEP-AND-SHARE.md):
+  designed. A copy of everything the room loads from elsewhere, accounts joined to GitHub and
+  others, and every snapshot saved in the browser, on hyperties.org, or in your own repo, a
+  branch with one commit for each save.
 - [PRESERVATION.md: what preservation asks of the cabinet](PRESERVATION.md): read against
   David Rosenthal's 2015 report on emulation for the Mellon Foundation, including cartridges as
   Internet Archive items. [FOR-MUSEUMS.md](FOR-MUSEUMS.md) is an open letter to museums and

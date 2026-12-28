@@ -498,7 +498,8 @@ hatched.
 ## 7. Git: your own repo, a pull request, CI, deploy
 
 A cartridge directory is plain files, so git is the store and GitHub is the sharing. The page
-offers three destinations:
+offers three destinations ([KEEP-AND-SHARE.md](KEEP-AND-SHARE.md) extends them to every
+snapshot, with hyperties.org between the browser and GitHub):
 
 | Where | Who | How |
 |---|---|---|

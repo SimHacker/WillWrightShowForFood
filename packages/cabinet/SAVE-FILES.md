@@ -265,6 +265,7 @@ old one, unless told to change it in place. A chain of saves is a history you ca
   YAML) and commits as it is, no Git LFS. A demo is a cabinet that names its cartridge, and a link can open
   it already running. The cartridge itself stays free of the image.
 - **As a file you pass around**: a zip of the same directory. Download it, upload it, or drop it on the page.
+- **On hyperties.org and in your GitHub repo**: the tiers of [KEEP-AND-SHARE.md](KEEP-AND-SHARE.md#3-snapshots-in-three-tiers), where a save that keeps evolving is a branch, one commit for each save.
 
 ## The nest
 
