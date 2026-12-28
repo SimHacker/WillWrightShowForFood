@@ -92,6 +92,11 @@ The buttons act on everything at once:
   something that has stuck. Crystals grow from the magnets.
 - **Reset** forgets your arrangement and starts again.
 
+**Why some things are bigger**: every thing starts at one base size, and a thing a magnet pulls
+grows by how well it matches the magnet's search, up to twice the size for a perfect match. The
+big ones are the best matches. The **Sizes** panel sets how much a match grows a thing (0 keeps
+everything one size) and the base size.
+
 Below the space are panels for every effect (gravity, walls, swirl, fizz, wind, home, crystal and
 the world), each setting a slider. The World panel's **center pull** draws things no magnet holds
 toward the middle so they don't drift away; set it to zero to turn it off. A button that turns an effect on opens its panel.

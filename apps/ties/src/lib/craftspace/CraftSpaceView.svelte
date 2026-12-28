@@ -100,7 +100,7 @@
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
 	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
 	 */
-	const PANELS = ['Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
+	const PANELS = ['Sizes', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
 	/** @type {Record<string, boolean>} */
 	let panels = $state({});
 	let tick = $state(0);
@@ -895,7 +895,11 @@
 				<summary>{cat}</summary>
 				{#if panels[cat] && space}
 					{#key tick}
-						{#if cat === 'Crystal'}
+						{#if cat === 'Sizes'}
+							<!-- A thing's size: the base, grown by how well it matches a magnet that pulls it. -->
+							<label class="row" title="A thing a magnet pulls grows by how well it matches: 1 doubles a perfect match, 0 keeps everything one size"><span>How much a match grows it</span><input type="range" min="0" max="3" step="0.05" value={space.o.grow} oninput={(e) => ((space.o.grow = Number(e.currentTarget.value)), wake())} /><output>{space.o.grow}</output></label>
+							<label class="row" title="Every thing's size before any magnet grows it"><span>Base size</span><input type="range" min="16" max="200" step="1" value={space.o.baseSize} oninput={(e) => ((space.o.baseSize = Number(e.currentTarget.value)), wake())} /><output>{space.o.baseSize}</output></label>
+						{:else if cat === 'Crystal'}
 							<label class="row"><span>Stickiness</span><input type="range" min="0" max="1" step="0.01" value={space.aggregate.stickiness} oninput={(e) => ((space.aggregate.stickiness = Number(e.currentTarget.value)), wake())} /><output>{space.aggregate.stickiness}</output></label>
 							<label class="row"><span>Grow from magnets</span><input type="checkbox" checked={space.aggregate.magnetSeeds} onchange={(e) => ((space.aggregate.magnetSeeds = e.currentTarget.checked), wake())} /></label>
 							<label class="row"><span>On</span><input type="checkbox" checked={crystal} onchange={toggleCrystal} /></label>
