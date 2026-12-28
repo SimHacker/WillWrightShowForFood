@@ -212,8 +212,9 @@ export function magnetPie(c) {
 	const { magnet: m, wake } = c;
 	const p = m.params;
 	const d = MAGNET_DEFAULTS;
+	// Each setting's label says its value now: the pie is made when it opens.
 	const setting = (label, key, scale, extra = {}) => ({
-		label,
+		label: `${label} ${round(p[key], 2)}`,
 		about: `${label}: stronger, weaker, positive${extra.negative ? ', negative' : ''}, zero, its default`,
 		submenu: settingPie({ label, get: () => p[key], set: (v) => (p[key] = v), scale, fallback: d[key], wake, ...extra })
 	});
@@ -233,9 +234,9 @@ export function magnetPie(c) {
 		setting('Strength', 'strength', 20, { negative: true }),
 		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on', action: () => ((p.enabled = !p.enabled), wake()) },
 		setting('Reach', 'radius', 3000),
-		{ label: 'Spin', about: 'Turn its rings: clockwise, counterclockwise, faster, slower, stop', submenu: spinPie({ get: () => p.spin, set: (v) => ((p.spin = v), (p.orbitals ||= 2)), wake }) },
+		{ label: `Spin ${round(p.spin * 1000, 1)}`, about: 'Turn its rings: clockwise, counterclockwise, faster, slower, stop', submenu: spinPie({ get: () => p.spin, set: (v) => ((p.spin = v), (p.orbitals ||= 2)), wake }) },
 		{
-			label: 'Swirl',
+			label: `Swirl ${round(p.orbitForce, 2)}`,
 			about: 'Send what it holds circling: stronger, weaker, either way',
 			submenu: settingPie({ label: 'Swirl', get: () => p.orbitForce, set: (v) => ((p.orbitForce = v), (p.holeRadius = Math.max(p.holeRadius, 60)), (p.orbitWidth = Math.max(p.orbitWidth, 120))), scale: 4, negative: true, fallback: d.orbitForce, wake })
 		},
