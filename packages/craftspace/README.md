@@ -300,6 +300,32 @@ Besides the magnets, the space has a world of forces on everything at once
 There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
 and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
 
+**To do: city layouts that grow.** A layout for many things, like a city: blocks of a set number
+of things, streets between them, and other topologies (hex grids, irregular grids). It is
+shaped by Perlin noise or by layers from a game like SimCity (land value, terrain, zones).
+Streets are two-sided, things lining both sides like the two strands of DNA, as in the city rule
+of Dave Ackley's Movable Feast Machine. Ackley's machine runs on cells, each seeing only a
+small neighborhood; here the same idea runs on connected things instead. Each thing looks only
+a few links deep to recognize the pattern around it, and decides from that how many neighbors
+to connect to. It is diffusion-limited aggregation made context-sensitive: what sticks where
+depends on what is already there.
+
+Prior work to read first:
+- Michael Batty and Paul Longley, *Fractal Cities* (1994): DLA, and the dielectric breakdown
+  model that generalizes it, as models of how cities grow.
+- Yoav Parish and Pascal Müller, "Procedural Modeling of Cities" (SIGGRAPH 2001): street
+  networks grown by L-systems that check global goals and local constraints as they grow.
+- Chen, Esch, Wonka, Müller and Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH
+  2008): streets that follow a tensor field.
+- Runions, Lane and Prusinkiewicz's space colonization algorithm (2007): branching structures
+  that grow toward what is left to reach.
+- Maxim Gumin's Wave Function Collapse (2016): layouts made from local neighborhood
+  constraints.
+- Jeff Jones's Physarum transport networks (2010): networks formed by agents following trails.
+
+There is no single established name for this. "Constrained" or "rule-based aggregation" comes
+closest.
+
 Later, **pipelines**, as in Factorio: magnets and filters chained so that things flow from
 one to the next, sorted on the way, with each stage a station you can see and rewire.
 
