@@ -352,6 +352,26 @@ Besides the magnets, the space has a world of forces on everything at once
 There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
 and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
 
+**To do: magnets as fields, orbitals and pie menus.** Don Hopkins, 28 December 2026. A magnet's
+pull is a transfer function from distance (and angle) to force, as SpaceCraft's was. The
+ring, hole and orbit built now are the first terms of it. The field it grows into:
+- **A pocket at the center.** The hole can close to a point, or open into a flat disk of normal
+  space inside a ring of gravity pulling inward: a pocket universe that things can be put in,
+  and kept in, apart from the space outside.
+- **Orbital rings.** Swirl makes orbits that things lock into. Each ring holds as many as fit
+  around it. When it is full, the next thing pops out into the next ring up, which is larger and
+  holds more, as electrons fill shells.
+- **Slices.** A ring can be cut into slices, equal or not. Each slice pulls inward, so the things
+  in it stack up toward the center. Stop the rotation, and the things hold where they are, at
+  any point around the ring, as a satellite sits at a Lagrange point.
+- **Pie menus made of fields.** A magnet with slices is a pie menu laid out by physics: its
+  slices are places to put things, and dragging a thing into a slice snaps it there softly,
+  falling into place rather than jumping.
+- **Stacks you can drag.** In a slice, a thing is dragged up and down its stack, as PSIBER's
+  stacks were edited by dragging, but continuously, with the physics keeping it in order.
+- **Snap dragging, softly.** A thing dropped near a ring or a slice is caught by it and pulled
+  into place. A thing thrown in free fall can be snapped into orbit as it passes.
+
 **To do: magnets as a simplicial complex, and things as cursors between them, two ways.** Don
 Hopkins, 28 December 2026. The magnets are the vertices of a simplicial complex projected onto
 the plane, and each thing is a cursor that interpolates between them: where it sits is a blend of
