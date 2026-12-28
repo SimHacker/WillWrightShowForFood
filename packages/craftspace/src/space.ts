@@ -79,6 +79,8 @@ export interface SpaceOptions {
 	gap?: number;
 	/** A thrown thing flies over the others until it is slower than this. */
 	flying?: number;
+	/** A magnet's solid circle, as a fraction of the base size: things gather around it, not on it. */
+	magnetBody?: number;
 	world?: DeepPartial<WorldParams>;
 }
 
@@ -94,7 +96,7 @@ export class Space {
 
 	constructor(things: readonly Thing[], o: SpaceOptions = {}) {
 		const { world: w, ...rest } = o;
-		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, ...rest };
+		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
 		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false }));
@@ -386,8 +388,26 @@ export class Space {
 	 */
 	#unoverlap(passes = 3): void {
 		const n = this.bodies.length;
+		const mr = this.o.baseSize * this.o.magnetBody;
 		for (let k = 0; k < passes; k++) {
 			let moved = false;
+			// Out of every magnet's solid circle: a thing is pushed straight away from its center.
+			for (const b of this.bodies) {
+				if (b.hidden || b.pinned || b.stuck) continue;
+				for (const m of this.magnets) {
+					if (!m.params.enabled) continue;
+					const dx = b.x - m.position.x;
+					const dy = b.y - m.position.y;
+					const d = Math.hypot(dx, dy);
+					const min = mr + b.size / 2 + this.o.gap;
+					if (d >= min) continue;
+					// Exactly on the center, it leaves along a direction its id fixes, the same everywhere.
+					const a = d > 0.001 ? Math.atan2(dy, dx) : (b.thing.id.length * 2.399) % (2 * Math.PI);
+					b.x = m.position.x + Math.cos(a) * min;
+					b.y = m.position.y + Math.sin(a) * min;
+					moved = true;
+				}
+			}
 			for (let i = 0; i < n; i++) {
 				const a = this.bodies[i]!;
 				if (a.flying || a.hidden || a.orbiting) continue;

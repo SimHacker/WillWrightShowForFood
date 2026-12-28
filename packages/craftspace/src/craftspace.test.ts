@@ -338,3 +338,19 @@ test("orbitals: a magnet's things take slots on rings, the inner ring full befor
 	for (let i = 0; i < 100; i++) s.step();
 	assert.ok(s.bodies.some((b, i) => Math.hypot(b.x - before[i]![0]!, b.y - before[i]![1]!) > 10));
 });
+
+test("magnets are solid: things gather around them, none sits on one", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 24 }, (_, i) => thing({ id: `c${i}`, facets: { machine: [i % 2 ? "a" : "b"] } }));
+	const s = new Space(things);
+	s.magnetsFor("machine");
+	s.settle(3000);
+	const mr = s.o.baseSize * s.o.magnetBody;
+	for (const b of s.bodies)
+		for (const m of s.magnets) assert.ok(Math.hypot(b.x - m.position.x, b.y - m.position.y) >= mr + b.size / 2 - 0.5, `${b.thing.id} is on magnet ${m.search}`);
+	// And they still cluster near their own.
+	for (const b of s.bodies) {
+		const own = s.magnets.find((m) => m.search === b.thing.facets.machine![0])!;
+		assert.ok(Math.hypot(b.x - own.position.x, b.y - own.position.y) < b.size * 5, `${b.thing.id} is near its magnet`);
+	}
+});

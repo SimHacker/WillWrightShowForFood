@@ -126,7 +126,7 @@
 	function openPie(e) {
 		const p = local(e);
 		const w = toWorld(p.x, p.y);
-		const magnet = space.magnetAt(w, 22 / cam.scale);
+		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		const ctx = { space, presences, me, focus, opened, onopen, wake, addMagnet };
 		const made = magnet
@@ -329,9 +329,13 @@
 			g.lineWidth = 2 / cam.scale;
 			g.strokeRect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0);
 		}
+		// Each magnet's ring is its solid circle: things gather around it, not on it.
+		const magnetR = space.o.baseSize * space.o.magnetBody;
 		for (const m of space.magnets) {
 			g.beginPath();
-			g.arc(m.position.x, m.position.y, 18 / cam.scale, 0, 2 * Math.PI);
+			g.arc(m.position.x, m.position.y, Math.max(18 / cam.scale, magnetR), 0, 2 * Math.PI);
+			g.fillStyle = 'rgba(255,79,216,0.07)';
+			g.fill();
 			g.strokeStyle = m.params.enabled ? '#ff4fd8' : '#666';
 			g.lineWidth = 4 / cam.scale;
 			g.stroke();
@@ -707,7 +711,7 @@
 			return;
 		}
 		const w = toWorld(p.x, p.y);
-		const magnet = space.magnetAt(w, 22 / cam.scale);
+		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		if (magnet) drag = { kind: 'magnet', magnet, x: p.x, y: p.y, ox: magnet.position.x, oy: magnet.position.y, moved: false, last: [] };
 		else if (body) {
