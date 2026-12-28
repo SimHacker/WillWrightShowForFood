@@ -1,9 +1,10 @@
 # The worlds SqueakJS runs in the Machine Room (SQUEAK.md): each a Squeak image and the files it
 # needs, as Vanessa Freudenberg's launcher (squeak.js.org/run) and her Etoys and Scratch pages
 # load them, with the options they pass to SqueakJS.runSqueak. `from` is where each file came
-# from; scripts/squeak-mirror.mjs fetches them (from the Wayback Machine when the original is
-# gone: freudenbergs.de, where most were, no longer answers) into the packs, and the page loads
-# them from /packs/squeak/<id>/.
+# from; scripts/squeak-mirror.mjs fetches them into the packs, and the page loads them from
+# /packs/squeak/<id>/. freudenbergs.de, where most were, no longer answers, so the mirror tries
+# the Wayback Machine, then each world's `fallback`: the same files in Squeak's own releases on
+# files.squeak.org (Etoys from Etoys To Go 5.0, its example projects and locales as templates).
 worlds:
   - id: squeak-1-13
     title: Squeak 1.13
@@ -11,6 +12,9 @@ worlds:
     about: "Squeak as Dan Ingalls, Ted Kaehler, John Maloney, Scott Wallace and Alan Kay released it from Apple in 1996: Smalltalk-80, open again, and written in itself"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [Squeak1.13u.image, Squeak1.13u.changes, SqueakV1.sources]
+    fallback:
+      - { url: https://files.squeak.org/1.13/1.13.tar.gz, take: { Squeak-1.13/image/Squeak1.13u.image: Squeak1.13u.image, Squeak-1.13/image/Squeak1.13u.changes: Squeak1.13u.changes } }
+      - { url: https://files.squeak.org/sources_files/SqueakV1.sources.gz, take: { "-": SqueakV1.sources } }
     options: { swapButtons: true }
   - id: squeak-2-8
     title: Squeak 2.8
@@ -18,6 +22,8 @@ worlds:
     about: "Morphic, the Squeak years at Disney: the world full of demos, sound and 3D"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [Squeak2.8.image, Squeak2.8.changes, SqueakV2.sources]
+    fallback:
+      - { url: https://files.squeak.org/2.8/Squeak2.8-win.zip, take: { Squeak2.8.image: Squeak2.8.image, Squeak2.8.changes: Squeak2.8.changes, SqueakV2.sources: SqueakV2.sources } }
     options: { swapButtons: true }
   - id: squeak-3-8
     title: Squeak 3.8
@@ -25,6 +31,9 @@ worlds:
     about: "Squeak as most people met it, with its tools, Morphic and Etoys"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [Squeak3.8.1-6747full.image, Squeak3.8.1-6747full.changes, SqueakV3.sources]
+    fallback:
+      - { url: https://files.squeak.org/3.8/Squeak3.8.1-6747-full.zip, take: { Squeak3.8.1-6747full.image: Squeak3.8.1-6747full.image, Squeak3.8.1-6747full.changes: Squeak3.8.1-6747full.changes } }
+      - { url: https://files.squeak.org/3.8/SqueakV3.sources.gz, take: { "-": SqueakV3.sources } }
     options: { swapButtons: true }
   - id: squeak-3-9
     title: Squeak 3.9
@@ -32,6 +41,9 @@ worlds:
     about: "The last of the 3.x line, cleaned up"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [Squeak3.9.1-final-7075.image, Squeak3.9.1-final-7075.changes, SqueakV39.sources]
+    fallback:
+      - { url: https://files.squeak.org/3.9/Squeak3.9.1-final-7075.zip, take: { Squeak3.9.1-final-7075.image: Squeak3.9.1-final-7075.image, Squeak3.9.1-final-7075.changes: Squeak3.9.1-final-7075.changes } }
+      - { url: https://files.squeak.org/3.9/SqueakV39.sources.gz, take: { "-": SqueakV39.sources } }
     options: { swapButtons: true }
   - id: squeak-4-5
     title: Squeak 4.5
@@ -39,11 +51,14 @@ worlds:
     about: "Squeak, relicensed as open source, with the modern tools"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [Squeak4.5-13680.image, Squeak4.5-13680.changes, SqueakV41.sources]
+    fallback:
+      - { url: https://files.squeak.org/4.5/Squeak4.5-13680.zip, take: { Squeak4.5-13680.image: Squeak4.5-13680.image, Squeak4.5-13680.changes: Squeak4.5-13680.changes } }
+      - { url: https://files.squeak.org/4.5/SqueakV41.sources.gz, take: { "-": SqueakV41.sources } }
   - id: squeak-5-0
     title: Squeak 5.0
     year: 2015
     about: "The Spur object memory, the faster VM's image format"
-    from: https://freudenbergs.de/vanessa/squeakjs
+    from: https://files.squeak.org/5.0
     zip: [Squeak5.0-15113.zip, SqueakV50.sources.zip]
   - id: squeak-6-0
     title: Squeak 6.0, 64 bit
@@ -85,6 +100,10 @@ worlds:
     about: "Alan Kay's Etoys, for children: scripting objects you draw, as on the One Laptop per Child"
     from: https://freudenbergs.de/vanessa/squeakjs
     files: [etoys.image, Etoys/EtoysV5.stc]
+    fallback:
+      - url: https://files.squeak.org/etoys/Etoys-To-Go-5.0.zip
+        take: { "Etoys-To-Go 5.0.app/Contents/Resources/etoys.image": etoys.image, "Etoys-To-Go 5.0.app/Contents/Resources/EtoysV5.stc": Etoys/EtoysV5.stc }
+        tree: { "Etoys-To-Go 5.0.app/Contents/Resources/ExampleEtoys": Etoys/ExampleEtoys, "Etoys-To-Go 5.0.app/Contents/Resources/locale": Etoys/locale }
     templates: { /Etoys: Etoys }
     options: { appName: Etoys, fixedWidth: 1200, fixedHeight: 900, root: /Etoys }
   - id: scratch

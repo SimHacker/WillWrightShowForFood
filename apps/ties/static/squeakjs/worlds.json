@@ -3,11 +3,27 @@
   "id": "squeak-1-13",
   "title": "Squeak 1.13",
   "year": 1996,
+  "about": "Squeak as Dan Ingalls, Ted Kaehler, John Maloney, Scott Wallace and Alan Kay released it from Apple in 1996: Smalltalk-80, open again, and written in itself",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "Squeak1.13u.image",
    "Squeak1.13u.changes",
    "SqueakV1.sources"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/1.13/1.13.tar.gz",
+    "take": {
+     "Squeak-1.13/image/Squeak1.13u.image": "Squeak1.13u.image",
+     "Squeak-1.13/image/Squeak1.13u.changes": "Squeak1.13u.changes"
+    }
+   },
+   {
+    "url": "https://files.squeak.org/sources_files/SqueakV1.sources.gz",
+    "take": {
+     "-": "SqueakV1.sources"
+    }
+   }
   ],
   "options": {
    "swapButtons": true
@@ -17,11 +33,22 @@
   "id": "squeak-2-8",
   "title": "Squeak 2.8",
   "year": 2000,
+  "about": "Morphic, the Squeak years at Disney: the world full of demos, sound and 3D",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "Squeak2.8.image",
    "Squeak2.8.changes",
    "SqueakV2.sources"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/2.8/Squeak2.8-win.zip",
+    "take": {
+     "Squeak2.8.image": "Squeak2.8.image",
+     "Squeak2.8.changes": "Squeak2.8.changes",
+     "SqueakV2.sources": "SqueakV2.sources"
+    }
+   }
   ],
   "options": {
    "swapButtons": true
@@ -31,11 +58,27 @@
   "id": "squeak-3-8",
   "title": "Squeak 3.8",
   "year": 2006,
+  "about": "Squeak as most people met it, with its tools, Morphic and Etoys",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "Squeak3.8.1-6747full.image",
    "Squeak3.8.1-6747full.changes",
    "SqueakV3.sources"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/3.8/Squeak3.8.1-6747-full.zip",
+    "take": {
+     "Squeak3.8.1-6747full.image": "Squeak3.8.1-6747full.image",
+     "Squeak3.8.1-6747full.changes": "Squeak3.8.1-6747full.changes"
+    }
+   },
+   {
+    "url": "https://files.squeak.org/3.8/SqueakV3.sources.gz",
+    "take": {
+     "-": "SqueakV3.sources"
+    }
+   }
   ],
   "options": {
    "swapButtons": true
@@ -45,11 +88,27 @@
   "id": "squeak-3-9",
   "title": "Squeak 3.9",
   "year": 2008,
+  "about": "The last of the 3.x line, cleaned up",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "Squeak3.9.1-final-7075.image",
    "Squeak3.9.1-final-7075.changes",
    "SqueakV39.sources"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/3.9/Squeak3.9.1-final-7075.zip",
+    "take": {
+     "Squeak3.9.1-final-7075.image": "Squeak3.9.1-final-7075.image",
+     "Squeak3.9.1-final-7075.changes": "Squeak3.9.1-final-7075.changes"
+    }
+   },
+   {
+    "url": "https://files.squeak.org/3.9/SqueakV39.sources.gz",
+    "take": {
+     "-": "SqueakV39.sources"
+    }
+   }
   ],
   "options": {
    "swapButtons": true
@@ -59,18 +118,35 @@
   "id": "squeak-4-5",
   "title": "Squeak 4.5",
   "year": 2014,
+  "about": "Squeak, relicensed as open source, with the modern tools",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "Squeak4.5-13680.image",
    "Squeak4.5-13680.changes",
    "SqueakV41.sources"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/4.5/Squeak4.5-13680.zip",
+    "take": {
+     "Squeak4.5-13680.image": "Squeak4.5-13680.image",
+     "Squeak4.5-13680.changes": "Squeak4.5-13680.changes"
+    }
+   },
+   {
+    "url": "https://files.squeak.org/4.5/SqueakV41.sources.gz",
+    "take": {
+     "-": "SqueakV41.sources"
+    }
+   }
   ]
  },
  {
   "id": "squeak-5-0",
   "title": "Squeak 5.0",
   "year": 2015,
-  "from": "https://freudenbergs.de/vanessa/squeakjs",
+  "about": "The Spur object memory, the faster VM's image format",
+  "from": "https://files.squeak.org/5.0",
   "zip": [
    "Squeak5.0-15113.zip",
    "SqueakV50.sources.zip"
@@ -80,6 +156,7 @@
   "id": "squeak-6-0",
   "title": "Squeak 6.0, 64 bit",
   "year": 2022,
+  "about": "Squeak now, 64 bit",
   "from": "https://files.squeak.org/6.0/Squeak6.0-22104-64bit",
   "zip": [
    "Squeak6.0-22104-64bit.zip"
@@ -92,6 +169,7 @@
   "id": "squeak-6-1",
   "title": "Squeak 6.1 alpha",
   "year": 2024,
+  "about": "Squeak trunk, as it is being made",
   "from": "https://files.squeak.org/6.1alpha/Squeak6.1alpha-23630-32bit",
   "zip": [
    "Squeak6.1alpha-23630-32bit.zip"
@@ -104,6 +182,7 @@
   "id": "pharo-1-0",
   "title": "Pharo 1.0",
   "year": 2010,
+  "about": "Pharo's first release, the fork of Squeak for professional development",
   "from": "https://files.pharo.org",
   "zip": [
    "image/10/latest.zip",
@@ -117,6 +196,7 @@
   "id": "cuis-6-2",
   "title": "Cuis 6.2",
   "year": 2023,
+  "about": "Juan Vuletich's Cuis, Smalltalk-80 kept small and clear",
   "from": "https://cdn.jsdelivr.net/gh/Cuis-Smalltalk/Cuis6-2@6f984e8c/CuisImage",
   "files": [
    "32BitImages/Cuis6.2-32.image",
@@ -131,6 +211,7 @@
   "id": "speech-plugin",
   "title": "SpeechPlugin demo",
   "year": 2016,
+  "about": "Fabio Niephaus's speech plugin, Squeak speaking through the browser",
   "from": "https://www.hpi.uni-potsdam.de/hirschfeld/artefacts/squeakjs",
   "zip": [
    "SpeechPluginDemo.zip"
@@ -140,10 +221,24 @@
   "id": "etoys",
   "title": "Etoys",
   "year": 2010,
+  "about": "Alan Kay's Etoys, for children: scripting objects you draw, as on the One Laptop per Child",
   "from": "https://freudenbergs.de/vanessa/squeakjs",
   "files": [
    "etoys.image",
    "Etoys/EtoysV5.stc"
+  ],
+  "fallback": [
+   {
+    "url": "https://files.squeak.org/etoys/Etoys-To-Go-5.0.zip",
+    "take": {
+     "Etoys-To-Go 5.0.app/Contents/Resources/etoys.image": "etoys.image",
+     "Etoys-To-Go 5.0.app/Contents/Resources/EtoysV5.stc": "Etoys/EtoysV5.stc"
+    },
+    "tree": {
+     "Etoys-To-Go 5.0.app/Contents/Resources/ExampleEtoys": "Etoys/ExampleEtoys",
+     "Etoys-To-Go 5.0.app/Contents/Resources/locale": "Etoys/locale"
+    }
+   }
   ],
   "templates": {
    "/Etoys": "Etoys"
@@ -159,6 +254,7 @@
   "id": "scratch",
   "title": "Scratch 1.4",
   "year": 2009,
+  "about": "MIT's Scratch 1.4, written in Squeak, as it was before Scratch moved to the web",
   "from": "https://freudenbergs.de/vanessa/squeakjs/scratch",
   "files": [
    "Scratch.image"
