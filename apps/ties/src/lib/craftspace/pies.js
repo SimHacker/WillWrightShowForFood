@@ -10,31 +10,10 @@
  * an agent); this module is one way in.
  */
 import { pie } from '@hyperties/pie';
+import { MAGNET_DEFAULTS } from '@wwsff/craftspace';
 
 const SMOOTH = (step = 40) => ({ step, smooth: true });
 const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
-
-/**
- * A pull-out that sets a value live: from `from` (the value now) toward `from * scale(n)`,
- * shown in its label as it goes, put back if not chosen.
- * @param {string} label @param {string} about @param {() => number} get @param {(v: number) => void} set
- * @param {(n: number, base: number) => number} at what the value is at pull n @param {() => void} wake
- */
-function pullSetting(label, about, get, set, at, wake) {
-	const base = get();
-	let last = base;
-	return {
-		label,
-		about,
-		pull: { ...SMOOTH(), text: (n) => `${label} ${round(at(n, base), 2)}` },
-		preview: (n) => {
-			last = n === null ? base : at(n, base);
-			set(last);
-			wake();
-		},
-		action: () => (set(last), wake())
-	};
-}
 
 /**
  * The link pie: what a click on a thing gives, so a click never opens anything by itself. Open
@@ -100,23 +79,115 @@ export function thingPie(c) {
 }
 
 /**
- * The pie on a magnet: its strength, reach and swirl pulled out live.
+ * One setting's pie, the same for every setting so its directions are learned once (the
+ * pie-menu-design skill: eight slices, opposites opposite, distance as a value, live feedback):
+ *   N stronger (pull out for more)      S weaker (pull out for less)
+ *   E positive (pull out: the amount)    W negative (pull out: the amount), if it can be
+ *   NE double     SW half     NW zero     SE its default
+ * Every pull-out shows its value as it goes and puts it back if left unchosen.
+ * @param {{ label: string, get: () => number, set: (v: number) => void, scale: number, negative?: boolean, max?: number, fallback: number, wake: () => void }} o
+ */
+export function settingPie(o) {
+	const base = o.get();
+	const clamp = (v) => (o.max === undefined ? v : Math.min(o.max, v));
+	const live = (label, about, at) => {
+		let last = base;
+		return {
+			label,
+			about,
+			pull: { ...SMOOTH(), text: (n) => `${label} ${round(clamp(at(n)), 3)}` },
+			preview: (n) => {
+				last = n === null ? base : clamp(at(n));
+				o.set(last);
+				o.wake();
+			},
+			action: () => (o.set(last), o.wake())
+		};
+	};
+	const now = (label, about, v) => ({ label, about, action: () => (o.set(clamp(v)), o.wake()) });
+	const mag = Math.abs(base) || o.scale;
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 78 }, label: `${o.label}: ${round(base, 3)}` }, [
+		live('Stronger', 'Pull out to make it stronger', (n) => (base >= 0 ? 1 : -1) * mag * (1 + n)),
+		now('Double', 'Twice as strong', base * 2 || o.scale),
+		live('Positive', 'Pull out: further is more', (n) => n * o.scale),
+		now('Default', `Back to ${o.fallback}`, o.fallback),
+		live('Weaker', 'Pull out to make it weaker', (n) => base / (1 + n)),
+		now('Half', 'Half as strong', base / 2),
+		o.negative ? live('Negative', 'Pull out: further is more, the other way', (n) => -n * o.scale) : undefined,
+		now('Zero', 'Set it to zero', 0)
+	]);
+}
+
+/**
+ * Spin's pie: clockwise and counterclockwise opposite, faster up, slower down.
+ * @param {{ get: () => number, set: (v: number) => void, wake: () => void }} o
+ */
+function spinPie(o) {
+	const base = o.get();
+	const live = (label, about, at) => {
+		let last = base;
+		return {
+			label,
+			about,
+			pull: { ...SMOOTH(), text: (n) => `${label} ${round(at(n) * 1000, 1)}` },
+			preview: (n) => ((last = n === null ? base : at(n)), o.set(last), o.wake()),
+			action: () => (o.set(last), o.wake())
+		};
+	};
+	const now = (label, about, v) => ({ label, about, action: () => (o.set(v), o.wake()) });
+	const mag = Math.abs(base) || 0.005;
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 82 }, label: `Spin: ${round(base * 1000, 1)}` }, [
+		live('Faster', 'Pull out to turn faster', (n) => (base >= 0 ? 1 : -1) * mag * (1 + n)),
+		now('Reverse', 'Turn the other way', -base),
+		live('Clockwise', 'Pull out: further is faster', (n) => n * 0.01),
+		now('Default', 'No spin', 0),
+		live('Slower', 'Pull out to turn slower', (n) => base / (1 + n)),
+		undefined,
+		live('Counterclockwise', 'Pull out: further is faster', (n) => -n * 0.01),
+		now('Stop', 'Hold them still', 0)
+	]);
+}
+
+/**
+ * The pie on a magnet, a tree: each setting a submenu of the same shape (settingPie).
+ *   N Strength   NE on/off   E Reach   SE Spin   S Swirl   SW Delete   W Shape   NW Orbitals
+ * Delete asks again, its Yes in a different direction from the way in.
  * @param {{ space: any, magnet: any, wake: () => void }} c
  */
 export function magnetPie(c) {
 	const { magnet: m, wake } = c;
 	const p = m.params;
-	return pie({ count: 10, center: { radius: 14 }, labels: { radius: 84 }, label: `Magnet: ${m.search}` }, [
-		pullSetting('Strength', 'Pull out to pull harder', () => p.strength, (v) => (p.strength = v), (n, base) => base * Math.max(0.1, n), wake),
-		pullSetting('Reach', 'Pull out to reach further', () => p.radius, (v) => (p.radius = v), (n, base) => base * Math.max(0.1, n), wake),
-		pullSetting('Swirl', 'Pull out to send what it holds circling', () => p.orbitForce, (v) => ((p.orbitForce = v), (p.holeRadius = Math.max(p.holeRadius, 60)), (p.orbitWidth = Math.max(p.orbitWidth, 120))), (n) => n * 3, wake),
-		pullSetting('Softness', 'Pull out to round its edges', () => p.softness, (v) => (p.softness = Math.min(1, v)), (n) => Math.min(1, n), wake),
-		{ label: 'Delete', about: 'Take this magnet away', action: () => ((c.space.magnets = c.space.magnets.filter((x) => x !== m)), wake()) },
-		pullSetting('Pickiness', 'Pull out to pull only the best matches', () => p.scoreMin, (v) => (p.scoreMin = Math.min(1, v)), (n) => Math.min(1, n), wake),
+	const d = MAGNET_DEFAULTS;
+	const setting = (label, key, scale, extra = {}) => ({
+		label,
+		about: `${label}: stronger, weaker, positive${extra.negative ? ', negative' : ''}, zero, its default`,
+		submenu: settingPie({ label, get: () => p[key], set: (v) => (p[key] = v), scale, fallback: d[key], wake, ...extra })
+	});
+	const shape = pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Shape' }, [
+		setting('Hole', 'holeRadius', 80),
+		setting('Softness', 'softness', 1, { max: 1 }),
+		undefined,
+		setting('Pickiness', 'scoreMin', 1, { max: 1 })
+	]);
+	const confirm = pie({ count: 4, center: { radius: 14 }, labels: { radius: 60 }, label: `Delete ${m.search}?` }, [
+		{ label: 'Yes, delete', about: 'Take this magnet away', action: () => ((c.space.magnets = c.space.magnets.filter((x) => x !== m)), wake()) },
+		undefined,
+		undefined,
+		undefined
+	]);
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 84 }, label: `Magnet: ${m.search}` }, [
+		setting('Strength', 'strength', 20, { negative: true }),
 		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on', action: () => ((p.enabled = !p.enabled), wake()) },
-		pullSetting('Hole', 'Pull out for a hole at its centre that pushes out', () => p.holeRadius, (v) => (p.holeRadius = v), (n) => n * 80, wake),
-		{ label: p.orbitals ? 'No orbitals' : 'Orbitals', about: 'What it pulls takes slots on rings around it, the inner ring filling first', action: () => ((p.orbitals = p.orbitals ? 0 : 2), wake()) },
-		pullSetting('Spin', 'Pull out to turn its rings faster; let go at the start to hold them still', () => p.spin, (v) => ((p.spin = v), (p.orbitals ||= 2)), (n) => (n < 0.25 ? 0 : (n - 0.25) * 0.02), wake)
+		setting('Reach', 'radius', 3000),
+		{ label: 'Spin', about: 'Turn its rings: clockwise, counterclockwise, faster, slower, stop', submenu: spinPie({ get: () => p.spin, set: (v) => ((p.spin = v), (p.orbitals ||= 2)), wake }) },
+		{
+			label: 'Swirl',
+			about: 'Send what it holds circling: stronger, weaker, either way',
+			submenu: settingPie({ label: 'Swirl', get: () => p.orbitForce, set: (v) => ((p.orbitForce = v), (p.holeRadius = Math.max(p.holeRadius, 60)), (p.orbitWidth = Math.max(p.orbitWidth, 120))), scale: 4, negative: true, fallback: d.orbitForce, wake })
+		},
+		{ label: 'Delete', about: 'Take this magnet away (asks again)', submenu: confirm },
+		{ label: 'Shape', about: 'Its hole, softness and pickiness', submenu: shape },
+		{ label: p.orbitals ? 'No orbitals' : 'Orbitals', about: 'What it pulls takes slots on rings around it, the inner ring filling first', action: () => ((p.orbitals = p.orbitals ? 0 : 2), wake()) }
 	]);
 }
 

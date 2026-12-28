@@ -36,9 +36,14 @@ Press the right button on anything, at any distance, for its pie menu; flick tow
 let go, or let go in place and click one.
 - **On a thing**: land here (your avatar hops over), open in a new tab, pin, its places, kick,
   a magnet for its topic, its guide, focus.
-- **On a magnet**: strength, reach, swirl, softness, pickiness and a hole, each a pull-out: keep
-  pulling past the label and the setting grows as you go, and the things move while you pull.
-  Let go to keep it, or move back into the pie and away to put it back. Also off and delete.
+- **On a magnet**, a tree of pies. North is **Strength**, east **Reach**, south **Swirl**,
+  southeast **Spin**, west **Shape** (hole, softness, pickiness), northeast on or off, northwest
+  orbitals, southwest **Delete** (it asks again, its Yes the other way). Every setting's own pie
+  has the same shape, so you learn it once: north stronger and south weaker, east positive and
+  west negative (both pulled out: further is more), northeast double, southwest half, northwest
+  zero, southeast its default. Spin's pie has clockwise east and counterclockwise west, faster
+  north, slower south, stop, reverse and default. Pulled-out values show as you go, and the
+  things move while you pull.
 - **Orbitals**, in a magnet's pie: what it pulls takes slots on rings around it, the inner ring
   filling first. Spin turns the rings; at zero they hold still.
 - **A collection's own**, in a slice of the thing's pie: in the catalog, Run here, Its folder,
