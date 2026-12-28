@@ -316,3 +316,25 @@ test("presences: an avatar stands on a thing, steers it, hops to another and lan
 	ps.step();
 	assert.deepEqual(ps.where(me), at);
 });
+
+test("orbitals: a magnet's things take slots on rings, the inner ring full before the next, and hold still with no spin", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `o${i}`, title: "orbit" }));
+	const s = new Space(things);
+	const m = s.addMagnet("orbit", { x: 0, y: 0 }, { orbitals: 2, spin: 0 });
+	for (let i = 0; i < 1500; i++) s.step();
+	const r = s.bodies.map((b) => Math.hypot(b.x - m.position.x, b.y - m.position.y)).sort((a, b) => a - b);
+	// Rings: the distances cluster at a few radii, the first about two sizes out.
+	const size = s.bodies[0]!.size;
+	assert.ok(Math.abs(r[0]! - size * 2) < size * 0.4, `first ring at ${r[0]!.toFixed(0)}, size ${size}`);
+	const rings = new Set(r.map((d) => Math.round(d / (size * 1.15))));
+	assert.ok(rings.size >= 2 && rings.size <= 4, `${rings.size} rings`);
+	// No spin: still.
+	const before = s.bodies.map((b) => [b.x, b.y]);
+	s.step();
+	s.bodies.forEach((b, i) => assert.ok(Math.hypot(b.x - before[i]![0]!, b.y - before[i]![1]!) < 0.5));
+	// Spin turns them.
+	m.params.spin = 0.02;
+	for (let i = 0; i < 100; i++) s.step();
+	assert.ok(s.bodies.some((b, i) => Math.hypot(b.x - before[i]![0]!, b.y - before[i]![1]!) > 10));
+});

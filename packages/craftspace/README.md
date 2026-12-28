@@ -315,6 +315,13 @@ Step 2, in the Machine Room ([apps/ties/src/lib/craftspace/CraftSpaceView.svelte
   with the whole catalog as its collection, and a space at the foot of every catalog folder,
   arranged by the facet that sorts its entries best.
 
+Pie menus on things, magnets and the space, by a right press from any distance, with live
+pull-outs; a collection's own items in a slice of their own (the catalog's Run here, Its folder,
+Guide here, By; the books' Read it, Same author, Same year, Same subject). Knobs around a magnet
+when the pointer is near: strength, reach, swirl, spin, softness and pickiness, dragged to turn,
+each with a pie of its own (bounce, stop, highest, reset, lowest, middle). Orbitals: a magnet's
+things on rings of slots, the inner ring filled first, turning at its spin or held still.
+
 Presences ([src/presence.ts](src/presence.ts)): no global selection; each person has an avatar
 standing on one thing, steering it as a puck or a turtle, hopping and jumping between things,
 hovering in mid-air, landing; several avatars on one thing add their pushes; one soul can have
@@ -351,6 +358,12 @@ Besides the magnets, the space has a world of forces on everything at once
 
 There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
 and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
+
+**To do: cards that inflate.** When you come close enough for a thing to open its card below its
+picture, its collision shape grows smoothly, continuously, down to fit the card's text, and
+pushes the things around it out of the way. The one you were at before deflates, maybe faster,
+leaving small bubbles of room that take up the pushing as the new one grows. The inflate and
+deflate rates, and some jiggle, are settings to tune until it feels good.
 
 **To do: magnets as fields, orbitals and pie menus.** Don Hopkins, 28 December 2026. A magnet's
 pull is a transfer function from distance (and angle) to force, as SpaceCraft's was. The

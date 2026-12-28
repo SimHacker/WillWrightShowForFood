@@ -32,7 +32,24 @@
 	{#await loaded}
 		<p class="hint">Loading the collection…</p>
 	{:then { things, initial }}
-		<CraftSpaceView {things} {initial} {facet} id={entry?.id ?? 'machine-room'} height="calc(100vh - 160px)" onopen={open} />
+		<CraftSpaceView
+			{things}
+			{initial}
+			{facet}
+			id={entry?.id ?? 'machine-room'}
+			height="calc(100vh - 160px)"
+			onopen={open}
+			thingItemsLabel={pack ? 'Archive' : 'Catalog'}
+			thingItems={(t, ctx) =>
+				pack
+					? [
+							t.opens ? { label: 'Read it', about: 'Open the book at the Internet Archive', action: () => open(t) } : undefined,
+							t.facets.creator?.[0] ? { label: 'Same author', about: `A magnet for ${t.facets.creator[0]}`, action: () => ctx.addMagnet(t.facets.creator?.[0] ?? '', 'creator') } : undefined,
+							t.facets.year?.[0] ? { label: `Same year`, about: `A magnet for ${t.facets.year[0]}`, action: () => ctx.addMagnet(t.facets.year?.[0] ?? '', 'year') } : undefined,
+							t.facets.subject?.[0] ? { label: 'Same subject', about: `A magnet for ${t.facets.subject[0]}`, action: () => ctx.addMagnet(t.facets.subject?.[0] ?? '', 'subject') } : undefined
+						]
+					: [t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => (location.href = /** @type {string} */ (t.opens)) } : undefined]}
+		/>
 	{:catch e}
 		<p class="hint">The collection did not load: {e.message}</p>
 	{/await}

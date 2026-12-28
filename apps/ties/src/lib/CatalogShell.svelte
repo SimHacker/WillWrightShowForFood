@@ -651,6 +651,17 @@
 					height="62vh"
 					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
 					onplace={(url) => goto(keep(url))}
+					thingItemsLabel="Catalog"
+					thingItems={(t) => {
+						const parent = t.opens?.replace(/[^/]+\/$/, '');
+						const guide = t.links.find((l) => l.rel === 'guide');
+						return [
+							t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => goto(keep(/** @type {string} */ (t.opens))) } : undefined,
+							parent ? { label: 'Its folder', about: 'Go to the folder it lives in', action: () => goto(keep(parent)) } : undefined,
+							guide ? { label: 'Guide here', about: 'Open its guide in this tab', action: () => goto(guide.url) } : undefined,
+							t.facets.by?.[0] ? { label: `By ${t.facets.by[0]}`, about: 'Everything by the same people', action: () => goto(keep(`${CATALOG_BASE}people/${t.facets.by?.[0]}/`)) } : undefined
+						];
+					}}
 				/>
 			</div>
 			<div class="folder">{@render contents(folder)}</div>

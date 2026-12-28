@@ -39,6 +39,15 @@ let go, or let go in place and click one.
 - **On a magnet**: strength, reach, swirl, softness, pickiness and a hole, each a pull-out: keep
   pulling past the label and the setting grows as you go, and the things move while you pull.
   Let go to keep it, or move back into the pie and away to put it back. Also off and delete.
+- **On a magnet's knobs**: point near a magnet and its knobs appear around it: strength, reach,
+  swirl, spin, softness and pickiness. Drag one to turn it (right or up turns it up). A right press
+  on a knob gives its own pie: bounce (it swings by itself, faster the further you pull), stop,
+  highest, reset, lowest, middle.
+- **Orbitals**, in a magnet's pie: what it pulls takes slots on rings around it, the inner ring
+  filling first. Spin turns the rings; at zero they hold still.
+- **A collection's own**, in a slice of the thing's pie: in the catalog, Run here, Its folder,
+  Guide here, and everything by the same people; for the books, Read it, and magnets for the same
+  author, year or subject.
 - **On the empty space**: gravity, a whirlpool here (pull out for stronger), explode here (pull
   out for bigger), shake (pull out for harder), a grid, a magnet here for any words or a
   `facet:value`, crystal growth and fizz.

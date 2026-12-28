@@ -38,18 +38,21 @@
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
 	import { magnetPie, spacePie, thingPie } from './pies.js';
+	import { KNOBS, anyBouncing, bounceStep, fraction, isBouncing, knobPie, setFraction } from './knobs.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
 
 	/**
-	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, height?: string }}
+	 * `thingItems` gives the collection's own pie items for a thing, put in a slice of their own
+	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
+	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More' } = $props();
 
 	/** Stacks opened to show their places, by thing id. */
 	const opened = new Set();
-	/** Where the badges and chips were drawn, in screen pixels, for clicking; `open` chips open in a new tab. @type {{ kind: 'badge' | 'chip', x: number, y: number, w: number, h: number, id: string, url?: string, open?: boolean }[]} */
+	/** Where the badges and chips were drawn, in screen pixels, for clicking; `open` chips open in a new tab. @type {{ kind: 'badge' | 'chip' | 'knob', x: number, y: number, w: number, h: number, id: string, url?: string, open?: boolean, magnet?: any, knob?: any }[]} */
 	let hits = [];
 	/** @param {import('@wwsff/craftspace').Thing} t */
 	const placesOf = (t) => t.links.filter((l) => l.rel === 'in');
@@ -95,6 +98,8 @@
 	const held = new Set();
 	let spaceDown = 0;
 	let standingOn = $state('');
+	/** The magnet whose knobs are showing: the one the pointer is near, or being turned. @type {any} */
+	let knobMagnet = null;
 	/** The pie up, where it was opened, and what it is on. @type {{ x: number, y: number, pie: any, lock: boolean } | null} */
 	let pieAt = $state(null);
 
@@ -117,7 +122,7 @@
 		const made = magnet
 			? magnetPie({ space, magnet, wake })
 			: body
-				? thingPie({ ...ctx, body })
+				? thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 				: spacePie({ space, at: w, wake, addMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
@@ -214,7 +219,11 @@
 		if (show.trim()) chosen = bestFacet(space.shown().map((b) => b.thing), facets) ?? chosen;
 		space.magnets = [];
 		if (chosen) space.magnetsFor(chosen);
-		if (ease) fit(true);
+		// A new view fits the camera to what it shows; F follows your avatar again.
+		if (ease) {
+			follow = false;
+			fit(true);
+		}
 		wake();
 	}
 	$effect(() => {
@@ -260,6 +269,7 @@
 		if (!space || !canvas?.isConnected) return void (running = false);
 		let fastest = 0;
 		keysToThrust();
+		bounceStep(space.magnets);
 		for (let i = 0; i < 3; i++) {
 			presences.step();
 			fastest = Math.max(fastest, space.step());
@@ -281,7 +291,7 @@
 			if (Math.abs(camTo.x - cam.x) * cam.scale < 0.5 && Math.abs(camTo.y - cam.y) * cam.scale < 0.5 && Math.abs(Math.log(camTo.scale / cam.scale)) < 0.002) camTo = null;
 		}
 		draw();
-		const moving = fastest > space.o.restSpeed || drag || fading || flying || held.size || (camTo && !follow) || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
+		const moving = fastest > space.o.restSpeed || drag || fading || flying || held.size || anyBouncing(space.magnets) || (camTo && !follow) || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
 		idleFrames = moving ? 0 : idleFrames + 1;
 		if (idleFrames > 20) {
 			running = false;
@@ -498,6 +508,38 @@
 			const sy = (m.position.y - cam.y) * cam.scale + H / 2 - 24;
 			label(g, m.search, sx, sy, 200, '#ff4fd8');
 		}
+		if (knobMagnet && !pieAt && space.magnets.includes(knobMagnet)) knobs(g, knobMagnet);
+	}
+
+	/**
+	 * A magnet's knobs, around it: each a dial whose pink arc is how far it is turned, yellow
+	 * while it bounces. Drag one to turn it; a right press on one for its pie.
+	 * @param {CanvasRenderingContext2D} g @param {any} m
+	 */
+	function knobs(g, m) {
+		const cx = (m.position.x - cam.x) * cam.scale + W / 2;
+		const cy = (m.position.y - cam.y) * cam.scale + H / 2;
+		g.textAlign = 'center';
+		KNOBS.forEach((k, i) => {
+			// Evenly around the magnet, the top left free for its name.
+			const a = -Math.PI / 2 + ((i + 1) * 2 * Math.PI) / (KNOBS.length + 1);
+			const x = cx + Math.cos(a) * 84;
+			const y = cy + Math.sin(a) * 84;
+			const f = fraction(m, k);
+			g.beginPath();
+			g.arc(x, y, 14, 0, 2 * Math.PI);
+			g.fillStyle = 'rgba(20,10,30,0.92)';
+			g.fill();
+			g.beginPath();
+			g.arc(x, y, 11, -Math.PI / 2, -Math.PI / 2 + f * 2 * Math.PI);
+			g.strokeStyle = isBouncing(m, k.key) ? '#ffe94f' : '#ff4fd8';
+			g.lineWidth = 4;
+			g.stroke();
+			g.font = '10px system-ui, sans-serif';
+			g.fillStyle = '#f2d8ff';
+			g.fillText(k.label, x, y + 26);
+			hits.push({ kind: 'knob', x: x - 15, y: y - 15, w: 30, h: 30, id: k.key, magnet: m, knob: k });
+		});
 	}
 
 	/**
@@ -600,7 +642,7 @@
 
 	/** @type {import('@wwsff/craftspace').Body | undefined} */
 	let hover;
-	/** @type {{ kind: 'body' | 'magnet' | 'pan', body?: any, magnet?: any, x: number, y: number, ox: number, oy: number, moved: boolean, last: { x: number, y: number, t: number }[], wasPinned?: boolean } | null} */
+	/** @type {{ kind: 'body' | 'magnet' | 'pan' | 'knob', body?: any, magnet?: any, knob?: any, f?: number, x: number, y: number, ox: number, oy: number, moved: boolean, last: { x: number, y: number, t: number }[], wasPinned?: boolean } | null} */
 	let drag = null;
 	/** Pointers down, for a pinch. @type {Map<number, { x: number, y: number }>} */
 	const pointers = new Map();
@@ -614,6 +656,17 @@
 
 	/** @param {PointerEvent} e */
 	function down(e) {
+		const at = local(e);
+		const knobHit = hits.find((h) => h.kind === 'knob' && at.x >= h.x && at.x <= h.x + h.w && at.y >= h.y && at.y <= h.y + h.h);
+		if (knobHit) {
+			e.preventDefault();
+			if (e.button === 2) pieAt = { x: e.clientX, y: e.clientY, pie: knobPie(knobHit.magnet, knobHit.knob, wake), lock: lockFor(e) };
+			else {
+				canvas.setPointerCapture(e.pointerId);
+				drag = { kind: 'knob', magnet: knobHit.magnet, knob: knobHit.knob, f: fraction(knobHit.magnet, knobHit.knob), x: at.x, y: at.y, ox: 0, oy: 0, moved: false, last: [] };
+			}
+			return wake();
+		}
 		if (e.button === 2) {
 			e.preventDefault();
 			return openPie(e);
@@ -674,6 +727,9 @@
 				hover = h;
 				canvas.style.cursor = h ? 'pointer' : 'grab';
 			}
+			// The magnet near the pointer shows its knobs; they stay while the pointer is among them.
+			const nearMagnet = space.magnets.find((m) => Math.hypot((m.position.x - w.x) * cam.scale, (m.position.y - w.y) * cam.scale) < 95);
+			if (nearMagnet !== knobMagnet && (nearMagnet || !knobMagnet || Math.hypot((knobMagnet.position.x - w.x) * cam.scale, (knobMagnet.position.y - w.y) * cam.scale) > 110)) knobMagnet = nearMagnet ?? null;
 			focus.pointAt(space.bodies.map((b) => ({ id: b.thing.id, x: b.x, y: b.y })), w, 140 / cam.scale);
 			if (h) focus.raise(h.thing.id, 1);
 			wake();
@@ -686,6 +742,9 @@
 			follow = false;
 			cam.x = drag.ox - dx;
 			cam.y = drag.oy - dy;
+		} else if (drag.kind === 'knob') {
+			// Right or up turns it up, left or down turns it down: 200 pixels from end to end.
+			setFraction(drag.magnet, drag.knob, drag.f + (p.x - drag.x - (p.y - drag.y)) / 200);
 		} else if (drag.kind === 'magnet') {
 			drag.magnet.position = { x: drag.ox + dx, y: drag.oy + dy };
 		} else {

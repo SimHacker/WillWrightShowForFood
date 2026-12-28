@@ -39,6 +39,8 @@ export interface Body {
 	group: string;
 	/** Not in the current view: it shrinks to a dot, no magnet pulls it, and it overlaps nothing. */
 	hidden: boolean;
+	/** Held in a slot of a magnet's orbitals: the slots are spaced apart, so it skips the overlap pass. */
+	orbiting: boolean;
 }
 
 export interface Arrangement {
@@ -95,7 +97,7 @@ export class Space {
 		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
-		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false }));
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false }));
 		this.grid();
 	}
 
@@ -261,6 +263,9 @@ export class Space {
 		const gust = 1 + W.gusts * Math.sin(this.t * 0.013) * Math.sin(this.t * 0.0071 + 1.3);
 		const fx = new Float64Array(this.bodies.length);
 		const fy = new Float64Array(this.bodies.length);
+		// Orbitals: a magnet's slots for the things it pulls, by body.
+		const slots = this.#orbitals();
+		for (const b of this.bodies) b.orbiting = slots.has(b);
 		this.bodies.forEach((b, i) => {
 			const pulling = b.hidden ? [] : this.magnets.filter((m) => m.pulls(b.thing));
 			let best = 0;
@@ -269,7 +274,13 @@ export class Space {
 				const sc = m.score(b.thing);
 				if (sc > best) (best = sc), (b.group = m.id);
 			}
-			for (const m of b.hidden ? [] : this.magnets) {
+			const slot = slots.get(b);
+			if (slot) {
+				// Held in a slot of a ring: a spring to it, softly, and no other magnet's pull.
+				fx[i]! += (slot.x - b.x) * 0.08;
+				fy[i]! += (slot.y - b.y) * 0.08;
+			}
+			for (const m of b.hidden || slot ? [] : this.magnets) {
 				const f = m.force(b.thing, b, pulling.length > 0 && !pulling.includes(m));
 				// Arrival: the pull eases off within `arrive` of the magnet, so the things it
 				// gathers come to rest around it instead of overshooting it (SpaceCraft had
@@ -379,10 +390,10 @@ export class Space {
 			let moved = false;
 			for (let i = 0; i < n; i++) {
 				const a = this.bodies[i]!;
-				if (a.flying || a.hidden) continue;
+				if (a.flying || a.hidden || a.orbiting) continue;
 				for (let j = i + 1; j < n; j++) {
 					const b = this.bodies[j]!;
-					if (b.flying || b.hidden) continue;
+					if (b.flying || b.hidden || b.orbiting) continue;
 					// Things on their way to different magnets pass through each other.
 					if (a.group !== b.group && a.group && b.group) continue;
 					const min = (a.size + b.size) / 2 + this.o.gap;
@@ -411,6 +422,40 @@ export class Space {
 			}
 			if (!moved) break;
 		}
+	}
+
+	/**
+	 * The slots of every magnet with orbitals, for the bodies it pulls best: ring after ring,
+	 * each holding as many as fit around it (a thing's size apart), best scores innermost, evenly
+	 * spaced, turned by the magnet's phase. A body pulled by several such magnets takes the one
+	 * that pulls it most.
+	 */
+	#orbitals(): Map<Body, Vec> {
+		const out = new Map<Body, Vec>();
+		const claimed = new Map<Body, number>();
+		for (const m of this.magnets) {
+			const p = m.params;
+			if (!p.enabled || !p.orbitals) continue;
+			m.phase += p.spin;
+			const mine = this.bodies
+				.filter((b) => !b.hidden && !b.pinned && m.pulls(b.thing))
+				.filter((b) => (claimed.get(b) ?? -1) < m.score(b.thing))
+				.sort((a, b) => m.score(b.thing) - m.score(a.thing) || a.thing.id.localeCompare(b.thing.id));
+			let i = 0;
+			for (let ring = 0; i < mine.length; ring++) {
+				const size = Math.max(...mine.slice(i, i + 8).map((b) => b.size));
+				const r = size * (p.orbitals + ring * 1.15);
+				const fit = Math.max(1, Math.floor((2 * Math.PI * r) / (size * 1.15)));
+				const here = mine.slice(i, i + fit);
+				here.forEach((b, j) => {
+					const a = m.phase + (j / here.length) * 2 * Math.PI + ring * 0.3;
+					out.set(b, { x: m.position.x + Math.cos(a) * r, y: m.position.y + Math.sin(a) * r });
+					claimed.set(b, m.score(b.thing));
+				});
+				i += fit;
+			}
+		}
+		return out;
 	}
 
 	/** Bounce a body off the walls, or wrap it around them. Returns 1 if it bounced across, 2 down, 3 both. */

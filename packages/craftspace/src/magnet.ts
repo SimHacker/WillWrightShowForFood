@@ -28,6 +28,14 @@ export interface MagnetParams {
 	deflectRadius: number;
 	scoreMin: number;
 	scoreMax: number;
+	/**
+	 * Orbitals: 0 is off; otherwise the things it pulls take slots on rings around it, the first
+	 * ring this many thing-sizes out, each ring holding as many as fit and the rest spilling to
+	 * the next ring out, best matches innermost (space.ts places them).
+	 */
+	orbitals: number;
+	/** How fast the rings turn, radians per step; 0 holds every thing where it is. */
+	spin: number;
 }
 
 /** SpaceCraft's defaults (MagnetView.cs). */
@@ -45,7 +53,9 @@ export const MAGNET_DEFAULTS: MagnetParams = {
 	deflectStrength: 2,
 	deflectRadius: 7,
 	scoreMin: 0.8,
-	scoreMax: 1
+	scoreMax: 1,
+	orbitals: 0,
+	spin: 0
 };
 
 /** Each parameter's meaning and range, for the sheet generated from them. */
@@ -63,7 +73,9 @@ export const MAGNET_SHEET: Record<keyof MagnetParams, { category: string; descri
 	deflectStrength: { category: "Eject", description: "The push instead, on things another magnet pulls", min: 0, max: 100, step: 0.5 },
 	deflectRadius: { category: "Eject", description: "How far that push reaches", min: 0, max: 1000, step: 0.5 },
 	scoreMin: { category: "Scores", description: "The lowest score it pulls", min: 0, max: 1, step: 0.01 },
-	scoreMax: { category: "Scores", description: "The highest score it pulls", min: 0, max: 1, step: 0.01 }
+	scoreMax: { category: "Scores", description: "The highest score it pulls", min: 0, max: 1, step: 0.01 },
+	orbitals: { category: "Orbitals", description: "Rings of slots for what it pulls, the first this many thing-sizes out; 0 is off", min: 0, max: 6, step: 0.1 },
+	spin: { category: "Orbitals", description: "How fast the rings turn; 0 holds them still", min: -0.05, max: 0.05, step: 0.001 }
 };
 
 export interface Vec {
@@ -91,6 +103,8 @@ export class Magnet {
 	#search = "";
 	#searchWords: string[] = [];
 	#scores = new Map<string, number>();
+	/** The rings' turn so far, in radians. */
+	phase = 0;
 
 	constructor(public id: string, search = "", params: Partial<MagnetParams> = {}, position: Vec = { x: 0, y: 0 }, facet?: string) {
 		this.params = { ...MAGNET_DEFAULTS, ...params };

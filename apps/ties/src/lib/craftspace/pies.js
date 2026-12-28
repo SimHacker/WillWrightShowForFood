@@ -38,7 +38,7 @@ function pullSetting(label, about, get, set, at, wake) {
 
 /**
  * The pie on a thing.
- * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string) => void }} c
+ * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string) => void, extra?: any[], extraLabel?: string }} c
  */
 export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
@@ -68,7 +68,10 @@ export function thingPie(c) {
 		},
 		topic ? { label: `Magnet: ${topic}`, about: `A magnet for its ${t.facets.topic ? 'topic' : 'system'}, ${topic}, beside it`, action: () => c.addMagnet(topic, { x: b.x + b.size * 2, y: b.y }, t.facets.topic ? 'topic' : 'system') } : undefined,
 		guide ? { label: 'Guide', about: `Open its guide, ${guide.title}`, action: () => window.open(guide.url, '_blank', 'noopener') } : undefined,
-		{ label: c.focus.pinned().includes(t.id) ? 'Unfocus' : 'Focus', about: 'Keep it in full focus', action: () => (c.focus.toggle(t.id), wake()) }
+		// The collection's own: what this kind of thing offers, from the page that shows it.
+		c.extra?.length
+			? { label: c.extraLabel ?? 'More', about: 'What this collection offers for it', submenu: pie({ count: Math.max(4, c.extra.length), center: { radius: 14 }, labels: { radius: 70 }, label: c.extraLabel ?? 'More' }, c.extra) }
+			: { label: c.focus.pinned().includes(t.id) ? 'Unfocus' : 'Focus', about: 'Keep it in full focus', action: () => (c.focus.toggle(t.id), wake()) }
 	]);
 }
 
@@ -79,7 +82,7 @@ export function thingPie(c) {
 export function magnetPie(c) {
 	const { magnet: m, wake } = c;
 	const p = m.params;
-	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 76 }, label: `Magnet: ${m.search}` }, [
+	return pie({ count: 10, center: { radius: 14 }, labels: { radius: 84 }, label: `Magnet: ${m.search}` }, [
 		pullSetting('Strength', 'Pull out to pull harder', () => p.strength, (v) => (p.strength = v), (n, base) => base * Math.max(0.1, n), wake),
 		pullSetting('Reach', 'Pull out to reach further', () => p.radius, (v) => (p.radius = v), (n, base) => base * Math.max(0.1, n), wake),
 		pullSetting('Swirl', 'Pull out to send what it holds circling', () => p.orbitForce, (v) => ((p.orbitForce = v), (p.holeRadius = Math.max(p.holeRadius, 60)), (p.orbitWidth = Math.max(p.orbitWidth, 120))), (n) => n * 3, wake),
@@ -87,7 +90,9 @@ export function magnetPie(c) {
 		{ label: 'Delete', about: 'Take this magnet away', action: () => ((c.space.magnets = c.space.magnets.filter((x) => x !== m)), wake()) },
 		pullSetting('Pickiness', 'Pull out to pull only the best matches', () => p.scoreMin, (v) => (p.scoreMin = Math.min(1, v)), (n) => Math.min(1, n), wake),
 		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on', action: () => ((p.enabled = !p.enabled), wake()) },
-		pullSetting('Hole', 'Pull out for a hole at its centre that pushes out', () => p.holeRadius, (v) => (p.holeRadius = v), (n) => n * 80, wake)
+		pullSetting('Hole', 'Pull out for a hole at its centre that pushes out', () => p.holeRadius, (v) => (p.holeRadius = v), (n) => n * 80, wake),
+		{ label: p.orbitals ? 'No orbitals' : 'Orbitals', about: 'What it pulls takes slots on rings around it, the inner ring filling first', action: () => ((p.orbitals = p.orbitals ? 0 : 2), wake()) },
+		pullSetting('Spin', 'Pull out to turn its rings faster; let go at the start to hold them still', () => p.spin, (v) => ((p.spin = v), (p.orbitals ||= 2)), (n) => (n < 0.25 ? 0 : (n - 0.25) * 0.02), wake)
 	]);
 }
 
