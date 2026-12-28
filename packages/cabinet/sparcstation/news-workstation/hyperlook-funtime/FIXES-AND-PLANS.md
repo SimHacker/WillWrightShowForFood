@@ -196,8 +196,9 @@ Wrong documentation strings, dead code, and slips that do no harm.
      (`probe-funtime-editor.yml`, `probe-funtime-sheets.yml`): the Tools pulldown's label changed
      through PullDownProps; the Exit button's and a SimCity scenario button's ButtonProps, the
      scenario's drawing in the graphics editor; a new PieMenu's PieMenuProps;
-   - to do: the selection drawn brighter (it is inverted, which shows faintly on SimCity's grey);
-     on the name line, the menu of objects of the class the sheet has already edited; sheets for
+   - the selection drawn as the manual's Figure 106 has it, in bright colors: a yellow band edged
+     in magenta round the object and big magenta ears at its corners, easy to grab to resize;
+   - to do: on the name line, the menu of objects of the class the sheet has already edited; sheets for
      SimCity's other classes; double buffering, on by default once it works. A probe's shell
      line must stay under 256 characters (SunOS's terminal input limit), or it never runs.
 2. **Funtime on the published disks**: done (27 December 2026). `build.sh finish` put it on the

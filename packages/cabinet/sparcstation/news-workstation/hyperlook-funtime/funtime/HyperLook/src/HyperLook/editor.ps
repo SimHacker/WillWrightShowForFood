@@ -33,10 +33,11 @@
 %                   (the right keypad's arrows) nudge by a grid step
 %   Delete          clears the selection
 %
-% The selection is drawn inverted (setrasteropcode 5, as HyperNeWS 1.4 drew it), a frame and
-% four corners just outside each selected object, so drawing it again takes it away. It is
-% drawn outside the object because some objects (SimCity's TNT panels) are canvases of their
-% own over the stack's, which hide what is drawn under them. Drags are drawn as outlines on
+% The selection is drawn as the manual draws it (Figure 106), in bright colors: a yellow band edged
+% in magenta round each selected object, and big magenta ears at its corners for resizing, all
+% just outside the object, because some objects (SimCity's TNT panels) are canvases of their own
+% over the stack's, which hide what is drawn under them. A change of selection has the stack draw
+% the area again (RedrawSelection). Drags are drawn as outlines on
 % an overlay, as Stack.class drags a stack.
 %
 % STATE
@@ -109,7 +110,7 @@
     % Put the handlers back, drop the selection, the hand cursor.   % --
     /EditModeOff {
         EditMode? {
-            XorSelection
+            RedrawSelection
             /Selection [ ] promote
             Saved { dup null eq { pop MyCanvas exch undef } { MyCanvas 3 1 roll put } ifelse } forall
             /Saved null promote
@@ -125,34 +126,54 @@
 
     /ObjRect { begin Matrix 4 get Matrix 5 get Width Height end } def    % obj -- x y w h
 
-    % The inverted frame and corners round one object, added to the path.   % obj --
-    /SelPath {
+    % The selection, as the manual draws it (Figure 106, "A selected object"): a double
+    % rectangle round the object with resize corners, here in bright colors, the corners big
+    % ears that stick out past it so they are easy to grab: a yellow band 4 points wide edged
+    % in magenta, 2 to 6 points outside the object, and magenta ears 12 points square centered
+    % on its outer corners. It is drawn outside the object because some objects (SimCity's TNT
+    % panels) are canvases of their own over the stack's, which hide what is drawn under them.
+    /BAND 1 0.85 0 rgbcolor def
+    /EDGE 0.85 0 0.55 rgbcolor def
+    /EARS [ 0.85 0 0.55 rgbcolor 0 0 0 rgbcolor ] def
+
+    % The area the selection of one object covers, ears and all, added to the path.   % obj --
+    /SelBounds {
         ObjRect 4 dict begin
             /h exch def /w exch def /y exch def /x exch def
-            x 3 sub y 3 sub w 6 add h 6 add rectpath           % the frame, 1 point wide,
-            x 2 sub y 2 sub w 4 add h 4 add rectpath           % by the even-odd rule
-            x 8 sub y 8 sub 5 5 rectpath                       % the corners, just outside it
-            x w add 3 add y 8 sub 5 5 rectpath
-            x 8 sub y h add 3 add 5 5 rectpath
-            x w add 3 add y h add 3 add 5 5 rectpath
+            x 14 sub y 14 sub w 28 add h 28 add rectpath
         end
     } def
 
-    % Invert the selection on the stack canvas: drawing it twice takes it away.   % --
-    /XorSelection {
+    % Have the stack draw the selection's area again: drawing the stack draws the selection as
+    % it is then (DrawSelect), so calling this before a change and after it takes the old
+    % selection away and shows the new.                           % --
+    /RedrawSelection {
         EditMode? Hilited? and Selection length 0 gt and MyStack /Showing? get and {
             gsave
-                MyCanvas setcanvas
-                DrawSelection
+                MyCanvas setcanvas initmatrix newpath
+                Selection { SelBounds } forall
+                extenddamageall
             grestore
         } if
     } def
 
-    % The selection in the current clip, in canvas coordinates.   % --
+    % Each selected object's band, its edges and its ears, in canvas coordinates.   % --
     /DrawSelection {
-        initmatrix newpath
-        Selection { SelPath } forall
-        5 setrasteropcode 0 setgray eofill
+        initmatrix
+        Selection {
+            ObjRect 4 dict begin
+                /h exch def /w exch def /y exch def /x exch def
+                newpath x 6 sub y 6 sub w 12 add h 12 add rectpath
+                x 2 sub y 2 sub w 4 add h 4 add rectpath
+                gsave BAND setcolor eofill grestore
+                EDGE setcolor 1 setlinewidth stroke
+                newpath
+                [ x 6 sub y 6 sub  x w add 6 add y 6 sub  x 6 sub y h add 6 add  x w add 6 add y h add 6 add ]
+                aload pop 4 { 6 sub exch 6 sub exch 12 12 rectpath } repeat
+                gsave EARS 0 get setcolor fill grestore
+                EARS 1 get setcolor stroke
+            end
+        } forall
     } def
 
     % StackFrame's Draw, after the objects: the selection over them, in its clip.   % --
@@ -162,11 +183,11 @@
         } if
     } def
 
-    /HideHilite { Hilited? { XorSelection /Hilited? false promote } if } def
-    /ShowHilite { Hilited? not { /Hilited? true promote XorSelection } if } def
+    /HideHilite { Hilited? { RedrawSelection /Hilited? false promote } if } def
+    /ShowHilite { Hilited? not { /Hilited? true promote RedrawSelection } if } def
 
     % Change the selection: off, set, on.                          % array --
-    /SetSelection { XorSelection /Selection exch promote XorSelection } def
+    /SetSelection { RedrawSelection /Selection exch promote RedrawSelection } def
 
     /Selected? { false exch Selection { 1 index eq { exch pop true exch } if } forall pop } def  % obj -- bool
 
@@ -215,7 +236,7 @@
             MyStack send ] [ exch { dup Self eq { pop } if } forall ]
     } def
 
-    % The selected object with a corner within 6 points of the pointer, and the corner
+    % The selected object with an ear (a resize corner) under the pointer, and the corner
     % opposite it, which stays put while it is sized.             % x y -- obj fx fy true | false
     /CornerHit {
         12 dict begin
@@ -227,7 +248,9 @@
                 [ [ x y x w add y h add ] [ x w add y x y h add ]
                   [ x y h add x w add y ] [ x w add y h add x y ] ] {
                     aload pop /oy exch def /ox exch def /cy exch def /cx exch def
-                    cx px sub abs 6 le cy py sub abs 6 le and { /found true def exit } if
+                    % The ear's center: 6 points out from the corner, away from the opposite one.
+                    cx cx ox gt {6} {-6} ifelse add px sub abs 8 le
+                    cy cy oy gt {6} {-6} ifelse add py sub abs 8 le and { /found true def exit } if
                 } forall
                 found { exit } if
             } forall
@@ -296,12 +319,12 @@
             erasepage MyCanvas setcanvas
             Delta /dy exch def /dx exch def
             dx 0 ne dy 0 ne or {
-                XorSelection
+                RedrawSelection
                 Selection {
                     dup /Matrix get dup 4 get dx add exch 5 get dy add 2 array astore
                     /Move 3 -1 roll Send
                 } forall
-                XorSelection
+                RedrawSelection
                 MyStack /Updated? true put
             } if
         end
@@ -319,9 +342,9 @@
             erasepage MyCanvas setcanvas
             Corner fx fy points2rect                            % x y w h
             dup 1 lt { pop 1 } if exch dup 1 lt { pop 1 } if exch
-            XorSelection
+            RedrawSelection
             4 array astore /Reshape obj Send
-            XorSelection
+            RedrawSelection
             MyStack /Updated? true put
         end
     } def
@@ -384,7 +407,7 @@
     /EditSelectAll { AllObjects SetSelection } def
 
     /EditClear {
-        Copy1 XorSelection /Selection [ ] promote
+        Copy1 RedrawSelection /Selection [ ] promote
         { NIL /ClearObj 3 -1 roll Send } forall
         MyStack /Updated? true put
     } def
@@ -424,32 +447,32 @@
     /EditNudge {
         Selection length 0 gt {
             EditorGrid 1 max mul exch EditorGrid 1 max mul exch
-            XorSelection
+            RedrawSelection
             Selection {
                 3 copy /Matrix get dup 4 get 4 -1 roll add exch 5 get 3 -1 roll add
                 2 array astore /Move 3 -1 roll Send
             } forall
             pop pop
-            XorSelection
+            RedrawSelection
             MyStack /Updated? true put
         } { pop pop beep } ifelse
     } def
 
-    /EditToFront { Copy1 XorSelection { NIL /ToFront 3 -1 roll Send } forall XorSelection MyStack /Updated? true put } def
-    /EditToBack { Copy1 XorSelection { NIL /ToBack 3 -1 roll Send } forall XorSelection MyStack /Updated? true put } def
+    /EditToFront { Copy1 RedrawSelection { NIL /ToFront 3 -1 roll Send } forall RedrawSelection MyStack /Updated? true put } def
+    /EditToBack { Copy1 RedrawSelection { NIL /ToBack 3 -1 roll Send } forall RedrawSelection MyStack /Updated? true put } def
 
     % Line the others up with the first: proc takes the first's   % proc --
     % rectangle and an object's, and gives that object's new x y.
     /Align {
         Selection length 1 gt {
-            XorSelection
+            RedrawSelection
             Selection 0 get ObjRect 4 array astore
             Selection 1 Selection length 1 sub getinterval {
                 dup ObjRect 4 array astore 2 index exch 4 index exec    % proc first obj x y
                 2 array astore /Move 3 -1 roll Send
             } forall
             pop pop
-            XorSelection
+            RedrawSelection
             MyStack /Updated? true put
         } { pop beep } ifelse
     } def
