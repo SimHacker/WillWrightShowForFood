@@ -1,8 +1,8 @@
 # micropolisweb.com and vitamoo.space: static sites, served from the releases their deploys make
 # (apps/micropolisweb and apps/vitamoo-space, scripts/deploy-app.sh), as hyperties.org's files are.
 #
-# Imported by the ingress Caddyfile (apps/ebike-safari/deploy/Caddyfile). This directory is
-# mounted into Caddy, so a change here is a graceful reload (scripts/reload-ingress.sh).
+# Imported by hyperties-node.Caddyfile beside it, which the ingress Caddyfile imports. This
+# directory is mounted into Caddy, so a change here is a graceful reload (scripts/reload-ingress.sh).
 #
 # Pages on other sites mount these sites' scripts across origins (hyperties.org's Machine Room
 # imports /vitamoo/embed/vitamoo.js and /embed/micropolis.js), so every response allows any

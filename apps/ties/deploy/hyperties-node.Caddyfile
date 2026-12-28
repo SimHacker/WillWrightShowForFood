@@ -78,3 +78,6 @@ hyperties.net, hyperties.link, www.hyperties.org, www.hyperties.net, www.hyperti
 	import access-log.caddy hyperties-redirects
 	redir https://hyperties.org{uri} permanent
 }
+
+# micropolisweb.com and vitamoo.space, served from their releases on this VM.
+import micropolis-sites.caddy
