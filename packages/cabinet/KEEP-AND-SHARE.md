@@ -127,6 +127,8 @@ memory. It can come from Hard Hat Mack, a guess-the-number game on the PDP-7's t
 Lander. Soulvenirs collect like stickers on a travel trunk, earn badges, and become family album
 pages: YAML Jazz metadata, a Markdown description for the story, and the pictures and clips,
 which import and export everywhere.
+- **Most importantly, it is a snapshot you can jump back into**: your own game, as you left it,
+  resumed with one click.
 - **Kept in the same tiers as snapshots**: the browser, hyperties.org, and your GitHub repo.
 - **The snapshot is the trip's record**: the soulvenir points at the snapshot it was read from,
   so you can go back to the moment it came from.
