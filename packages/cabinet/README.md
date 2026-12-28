@@ -20,8 +20,12 @@ Don Hopkins, 28 December 2026:
 > modern context of typescript in the web browser, the de-facto universal solvent Ubik.
 
 Ubik is the product in Philip K. Dick's 1969 novel *Ubik*, sold in a spray can and good for
-anything. The browser plays that part here: whatever a program first ran on, it can run
-there.
+anything. In the novel the world decays backward: cigarettes go stale, coins turn into old
+coins, a new car turns into an old model. A spray of Ubik stops the decay and brings things
+back. The browser plays that part here. Whatever a program first ran on, it can run in the
+browser. Bringing an old program there fights the decay that would otherwise lose it, and
+gives it a modern form while keeping its character and meaning. That is what this project
+calls upcycling.
 
 What runs today includes:
 - a DEC PDP-7 from the 1960s with its vector display and light pen, running PIXIE, UNIX's
