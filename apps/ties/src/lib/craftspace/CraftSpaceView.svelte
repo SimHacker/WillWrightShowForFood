@@ -2,7 +2,12 @@
 	// CraftSpace in a page (packages/craftspace): a collection of things as pictures on a plane,
 	// arranged by magnets and the world's physics, and moved by hand.
 	//
-	// - Drag a thing to move it; let go with a flick and it flies. Click it to open it.
+	// - Drag a thing to move it; let go with a flick and it flies. Click it to open it;
+	//   shift-click to select it (or deselect it).
+	// - Focus (packages/craftspace/src/focus.ts): things near the pointer come into focus, the
+	//   nearest most, and fade when it moves on; selected things stay in focus. A label shows as
+	//   much as its thing's focus: none or a faint short one, up to the whole title, large and
+	//   opaque.
 	// - Drag a magnet (a labeled ring) to move what it pulls. Drag the background to pan, and
 	//   use the wheel or a pinch to zoom. Double click the background to fit everything in view.
 	// - The bar: magnets for a facet's values, a search that adds a magnet, and the world's
@@ -14,7 +19,7 @@
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
 	import { onMount } from 'svelte';
-	import { Space } from '@wwsff/craftspace';
+	import { Focus, labelFor, Space } from '@wwsff/craftspace';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
@@ -40,6 +45,7 @@
 
 	/** @type {Space} */
 	let space;
+	const focus = new Focus();
 	const cam = { x: 0, y: 0, scale: 1 };
 	let W = 0;
 	let H = 0;
@@ -128,8 +134,9 @@
 		if (!space) return void (running = false);
 		let fastest = 0;
 		for (let i = 0; i < 3; i++) fastest = Math.max(fastest, space.step());
+		const fading = focus.step();
 		draw();
-		const moving = fastest > space.o.restSpeed || drag || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
+		const moving = fastest > space.o.restSpeed || drag || fading || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
 		idleFrames = moving ? 0 : idleFrames + 1;
 		if (idleFrames > 20) {
 			running = false;
@@ -180,9 +187,10 @@
 				const k = Math.min(s / iw, s / ih);
 				g.drawImage(p.img, b.x - (iw * k) / 2, b.y - (ih * k) / 2, iw * k, ih * k);
 			}
-			if (b === hover || b === drag?.body) {
-				g.strokeStyle = '#ffe94f';
-				g.lineWidth = 3 / cam.scale;
+			const fw = b === drag?.body ? 1 : focus.weight(b.thing.id);
+			if (fw > 0.15) {
+				g.strokeStyle = `rgba(255,233,79,${fw})`;
+				g.lineWidth = (1 + 3 * fw) / cam.scale;
 				g.strokeRect(x - 2 / cam.scale, y - 2 / cam.scale, s + 4 / cam.scale, s + 4 / cam.scale);
 			}
 			if (b.stuck && space.aggregate.on) {
@@ -192,15 +200,30 @@
 			}
 		}
 		g.restore();
-		// Labels in screen space, so they stay readable at any zoom.
-		g.font = '12px system-ui, sans-serif';
+		// Labels in screen space, so they stay readable at any zoom, each as much as its focus.
+		// A thing big on the screen gets a faint label of its own; the most focused are drawn last,
+		// on top.
 		g.textAlign = 'center';
+		const labeled = [];
 		for (const b of space.bodies) {
 			const px = b.size * cam.scale;
-			if (px < 90 && b !== hover) continue;
+			let w = focus.weight(b.thing.id);
+			if (b === drag?.body) w = 1;
+			if (px >= 90) w = Math.max(w, 0.2);
+			const l = labelFor(b.thing.title, w);
+			if (l) labeled.push({ b, l, w, px });
+		}
+		labeled.sort((a, b) => a.w - b.w);
+		for (const { b, l, px } of labeled) {
 			const sx = (b.x - cam.x) * cam.scale + W / 2;
-			const sy = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + 13;
-			label(g, b.thing.title, sx, sy, Math.max(px, 120));
+			const sy = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + l.size + 2;
+			g.font = `${Math.round(l.size)}px system-ui, sans-serif`;
+			const t = l.text;
+			const tw = g.measureText(t).width;
+			g.fillStyle = `rgba(0,0,0,${l.background})`;
+			g.fillRect(sx - tw / 2 - 4, sy - l.size, tw + 8, l.size + 5);
+			g.fillStyle = `rgba(232,232,238,${l.alpha})`;
+			g.fillText(t, sx, sy);
 		}
 		g.font = 'bold 13px system-ui, sans-serif';
 		for (const m of space.magnets) {
@@ -273,12 +296,16 @@
 			return;
 		}
 		if (!drag) {
-			const h = space?.bodyAt(toWorld(p.x, p.y));
+			if (!space) return;
+			const w = toWorld(p.x, p.y);
+			const h = space.bodyAt(w);
 			if (h !== hover) {
 				hover = h;
 				canvas.style.cursor = h ? 'pointer' : 'grab';
-				wake();
 			}
+			focus.pointAt(space.bodies.map((b) => ({ id: b.thing.id, x: b.x, y: b.y })), w, 140 / cam.scale);
+			if (h) focus.raise(h.thing.id, 1);
+			wake();
 			return;
 		}
 		const dx = (p.x - drag.x) / cam.scale;
@@ -309,7 +336,8 @@
 		if (d.kind === 'body') {
 			d.body.pinned = !!d.wasPinned;
 			if (!d.moved) {
-				if (onopen) onopen(d.body.thing);
+				if (e.shiftKey) focus.toggle(d.body.thing.id);
+				else if (onopen) onopen(d.body.thing);
 			} else if (d.last.length >= 2) {
 				// A flick: the speed of the last few moves, kept.
 				const a = d.last[0];

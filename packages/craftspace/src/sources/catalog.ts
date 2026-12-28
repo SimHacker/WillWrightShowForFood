@@ -45,6 +45,7 @@ export function entryThing(catalog: Catalog, entry: Entry, o: CatalogSourceOptio
 	return {
 		id: entry.id,
 		title: entry.title,
+		...(entry.name ? { label: entry.name } : {}),
 		pictures: entry.picture ? [{ url: entry.picture.startsWith("/") ? origin + entry.picture : entry.picture, role: "screen" }] : [],
 		facets: { ...entry.tags, folder: [...folders], runnable: [entry.runs ? "yes" : "no"] },
 		text: [entry.description, entry.intro, entry.name].filter((t): t is string => !!t),

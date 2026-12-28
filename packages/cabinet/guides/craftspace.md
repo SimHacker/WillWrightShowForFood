@@ -18,9 +18,12 @@ collections that Don Hopkins built with Ben Cerveny in Unity. The design and the
 
 ## Things and magnets
 
-- **Click** a picture to open that entry.
+- **Point** at things to bring them into focus: the nearest grow a bright outline and a label,
+  which shows the whole title when you are right on it and fades when you move on.
+- **Click** a picture to open that entry. **Shift-click** selects it, keeping it in focus
+  until you shift-click it again.
 - **Drag** a picture to move it. Let go while moving and it flies off with the speed you gave
-  it.
+  it, over the others, until it slows down and lands. Pictures never cover each other.
 - **Magnets** are the pink rings with names. Drag one, and what it pulls follows it.
 - **Magnets for** picks a facet and puts a magnet on each of its most common values: by
   system (SunOS, ITS, SqueakJS, the browser...), by topic (Morphic, education, live

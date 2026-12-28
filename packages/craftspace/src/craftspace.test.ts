@@ -155,11 +155,12 @@ test("a space settles its things around magnets for a facet, the same way every 
 	const t = new Space(things);
 	t.restore(s.arrangement());
 	assert.deepEqual(t.arrangement(), s.arrangement());
-	// Nothing overlaps much once settled.
+	// Nothing overlaps once settled: every pair is apart on at least one axis.
 	for (let i = 0; i < s.bodies.length; i++)
 		for (let j = i + 1; j < s.bodies.length; j++) {
 			const a = s.bodies[i]!, b = s.bodies[j]!;
-			assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.size + b.size) / 2 * 0.6, `${a.thing.id} and ${b.thing.id} overlap`);
+			const min = (a.size + b.size) / 2 - 0.5;
+			assert.ok(Math.abs(a.x - b.x) >= min || Math.abs(a.y - b.y) >= min, `${a.thing.id} and ${b.thing.id} overlap`);
 		}
 });
 
@@ -211,7 +212,7 @@ test("diffusion-limited aggregation: wandering things stick to a pinned seed and
 	assert.ok(stuck > 10, `only ${stuck} stuck`);
 	// Every stuck thing touches another stuck thing: one connected crystal.
 	for (const b of s.bodies.filter((b) => b.stuck && !b.pinned))
-		assert.ok(s.bodies.some((o) => o !== b && o.stuck && Math.abs(o.x - b.x) < (o.size + b.size) / 2 + 3 && Math.abs(o.y - b.y) < (o.size + b.size) / 2 + 3), `${b.thing.id} touches the crystal`);
+		assert.ok(s.bodies.some((o) => o !== b && o.stuck && Math.abs(o.x - b.x) < (o.size + b.size) / 2 + 5 && Math.abs(o.y - b.y) < (o.size + b.size) / 2 + 5), `${b.thing.id} touches the crystal`);
 });
 
 test("phones tilted together set gravity", async () => {
@@ -227,4 +228,21 @@ test("a facet magnet matches its value exactly, not as words", async () => {
 	assert.equal(m.score(thing({ id: "a", facets: { system: ["sunos-4-1-3"] } })), 1);
 	assert.equal(m.score(thing({ id: "b", facets: { system: ["sunos-4-1-4"] } })), 0);
 	assert.equal(new Magnet("i", "its", {}, { x: 0, y: 0 }, "system").score(thing({ text: ["its own"], facets: { system: ["squeakjs"] } })), 0);
+});
+
+test("focus: pointing raises the nearest most, weights fade, selection pins", async () => {
+	const { Focus, labelFor } = await import("./focus.js");
+	const f = new Focus();
+	f.pointAt([{ id: "near", x: 10, y: 0 }, { id: "far", x: 80, y: 0 }, { id: "out", x: 500, y: 0 }], { x: 0, y: 0 }, 100);
+	const [a, b] = f.list();
+	assert.equal(a!.id, "near");
+	assert.equal(b!.id, "far");
+	assert.ok(a!.weight > b!.weight && f.weight("out") === 0);
+	f.toggle("out");
+	for (let i = 0; i < 100; i++) f.step();
+	assert.deepEqual(f.list().map((x) => [x.id, x.weight]), [["out", 1]]);
+	// Labels: none out of focus, short when barely in it, whole when in focus.
+	assert.equal(labelFor("A very long title for an entry in the catalog", 0.05), null);
+	assert.ok(labelFor("A very long title for an entry in the catalog", 0.2)!.text.endsWith("…"));
+	assert.equal(labelFor("A very long title for an entry in the catalog", 0.9)!.text, "A very long title for an entry in the catalog");
 });

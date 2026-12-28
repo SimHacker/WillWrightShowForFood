@@ -24,6 +24,8 @@ export interface Thing {
 	/** Unique within its collection. */
 	id: string;
 	title: string;
+	/** A short name, for a label with little room: "HyperLook Clocks" for "SPARCstation HyperLook Clocks". */
+	label?: string;
 	pictures: Picture[];
 	/** Facets, each a list of values: machine, system, year, by, subject, folder. */
 	facets: Record<string, string[]>;

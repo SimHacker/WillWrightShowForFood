@@ -33,6 +33,10 @@ export interface Body {
 	home: Vec;
 	/** Stuck to the growing crystal, in diffusion-limited aggregation. */
 	stuck: boolean;
+	/** Thrown (by a flick, a poke, an explosion, a shake): it flies over the others until it slows. */
+	flying: boolean;
+	/** The magnet that pulls it hardest, or "" for none. */
+	group: string;
 }
 
 export interface Arrangement {
@@ -67,6 +71,10 @@ export interface SpaceOptions {
 	restSpeed?: number;
 	/** Within this many body sizes of a magnet, its pull eases off. */
 	arrive?: number;
+	/** The least space between two things, on the plane. */
+	gap?: number;
+	/** A thrown thing flies over the others until it is slower than this. */
+	flying?: number;
 	world?: DeepPartial<WorldParams>;
 }
 
@@ -82,10 +90,10 @@ export class Space {
 
 	constructor(things: readonly Thing[], o: SpaceOptions = {}) {
 		const { world: w, ...rest } = o;
-		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, ...rest };
+		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
-		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false }));
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "" }));
 		this.grid();
 	}
 
@@ -121,7 +129,13 @@ export class Space {
 			b.vx += (dx / d) * f;
 			b.vy += (dy / d) * f;
 			b.stuck = false;
+			this.#launch(b);
 		}
+	}
+
+	/** A thrown thing flies over the others while it is fast. */
+	#launch(b: Body): void {
+		if (Math.hypot(b.vx, b.vy) > this.o.flying) b.flying = true;
 	}
 
 	/** The opposite: pull everything within `radius` toward a point. */
@@ -138,6 +152,7 @@ export class Space {
 			b.vx += Math.cos(a) * f;
 			b.vy += Math.sin(a) * f;
 			b.stuck = false;
+			this.#launch(b);
 		}
 	}
 
@@ -165,6 +180,7 @@ export class Space {
 		b.vx += vx;
 		b.vy += vy;
 		b.stuck = false;
+		this.#launch(b);
 	}
 
 	/** Lay the bodies out in a square grid around the origin, in their order. */
@@ -226,6 +242,12 @@ export class Space {
 		const fy = new Float64Array(this.bodies.length);
 		this.bodies.forEach((b, i) => {
 			const pulling = this.magnets.filter((m) => m.pulls(b.thing));
+			let best = 0;
+			b.group = "";
+			for (const m of pulling) {
+				const sc = m.score(b.thing);
+				if (sc > best) (best = sc), (b.group = m.id);
+			}
 			for (const m of this.magnets) {
 				const f = m.force(b.thing, b, pulling.length > 0 && !pulling.includes(m));
 				// Arrival: the pull eases off within `arrive` of the magnet, so the things it
@@ -284,8 +306,12 @@ export class Space {
 				fy[j]! += py;
 			}
 		}
-		let fastest = 0;
+		const px = new Float64Array(this.bodies.length);
+		const py = new Float64Array(this.bodies.length);
+		const bounced = new Uint8Array(this.bodies.length);
 		this.bodies.forEach((b, i) => {
+			px[i] = b.x;
+			py[i] = b.y;
 			if (b.pinned || b.stuck) return void (b.vx = b.vy = 0);
 			// Forces move a heavy thing less; gravity moves everything alike.
 			const m = this.massOf(b);
@@ -293,15 +319,77 @@ export class Space {
 			b.vy = (b.vy + fy[i]! / m + W.gravity.y) * damping;
 			b.x += b.vx;
 			b.y += b.vy;
-			if (W.walls.on) this.#walls(b);
+			if (W.walls.on) bounced[i]! |= this.#walls(b);
+		});
+		this.#unoverlap();
+		// After the overlap pass, the walls again, and each thing's speed is how far it really
+		// moved, so things pressed together lose the speed they can't use and come to rest.
+		let fastest = 0;
+		this.bodies.forEach((b, i) => {
+			if (b.pinned || b.stuck) return;
+			if (W.walls.on && !W.walls.wrap) bounced[i]! |= this.#walls(b);
+			// A wrap jumps across the space, and a bounce keeps the speed the wall gave it.
+			if (!(W.walls.on && W.walls.wrap)) {
+				if (!(bounced[i]! & 1)) b.vx = b.x - px[i]!;
+				if (!(bounced[i]! & 2)) b.vy = b.y - py[i]!;
+			}
+			if (b.flying && Math.hypot(b.vx, b.vy) < this.o.flying) b.flying = false;
 			fastest = Math.max(fastest, Math.hypot(b.vx, b.vy));
 		});
 		if (this.aggregate.on) this.#aggregate();
 		return fastest;
 	}
 
-	/** Bounce a body off the walls, or wrap it around them. */
-	#walls(b: Body): void {
+	/**
+	 * No two things overlap: any two that do move apart along the axis where they overlap least,
+	 * each half the way, or all of it when the other can't move (pinned, stuck, or held). A few
+	 * passes settle chains of them. A thrown thing flies over the others until it slows below
+	 * `flying`, and things pulled to different magnets pass through each other, so nothing jams
+	 * on its way across a crowd; the soft push keeps them apart at rest. The soft push in `step` keeps things moving apart smoothly;
+	 * this makes sure the pictures never cover each other.
+	 */
+	#unoverlap(passes = 3): void {
+		const n = this.bodies.length;
+		for (let k = 0; k < passes; k++) {
+			let moved = false;
+			for (let i = 0; i < n; i++) {
+				const a = this.bodies[i]!;
+				if (a.flying) continue;
+				for (let j = i + 1; j < n; j++) {
+					const b = this.bodies[j]!;
+					if (b.flying) continue;
+					// Things on their way to different magnets pass through each other.
+					if (a.group !== b.group && a.group && b.group) continue;
+					const min = (a.size + b.size) / 2 + this.o.gap;
+					const dx = b.x - a.x;
+					const dy = b.y - a.y;
+					const ox = min - Math.abs(dx);
+					const oy = min - Math.abs(dy);
+					if (ox <= 0 || oy <= 0) continue;
+					const fixedA = a.pinned || a.stuck;
+					const fixedB = b.pinned || b.stuck;
+					if (fixedA && fixedB) continue;
+					const sa = fixedA ? 0 : fixedB ? 1 : 0.5;
+					const sb = 1 - sa;
+					// Along the axis of least overlap; two at one place part by their order.
+					if (ox < oy) {
+						const sx = dx > 0 || (dx === 0 && j > i) ? 1 : -1;
+						a.x -= sx * ox * sa;
+						b.x += sx * ox * sb;
+					} else {
+						const sy = dy > 0 || (dy === 0 && j > i) ? 1 : -1;
+						a.y -= sy * oy * sa;
+						b.y += sy * oy * sb;
+					}
+					moved = true;
+				}
+			}
+			if (!moved) break;
+		}
+	}
+
+	/** Bounce a body off the walls, or wrap it around them. Returns 1 if it bounced across, 2 down, 3 both. */
+	#walls(b: Body): number {
 		const w = this.world.walls;
 		const h = b.size / 2;
 		if (w.wrap) {
@@ -311,12 +399,14 @@ export class Space {
 			else if (b.x > w.x1) b.x -= wd;
 			if (b.y < w.y0) b.y += ht;
 			else if (b.y > w.y1) b.y -= ht;
-			return;
+			return 0;
 		}
-		if (b.x - h < w.x0) (b.x = w.x0 + h), (b.vx = Math.abs(b.vx) * w.bounce);
-		else if (b.x + h > w.x1) (b.x = w.x1 - h), (b.vx = -Math.abs(b.vx) * w.bounce);
-		if (b.y - h < w.y0) (b.y = w.y0 + h), (b.vy = Math.abs(b.vy) * w.bounce);
-		else if (b.y + h > w.y1) (b.y = w.y1 - h), (b.vy = -Math.abs(b.vy) * w.bounce);
+		let hit = 0;
+		if (b.x - h < w.x0) (b.x = w.x0 + h), (b.vx = Math.abs(b.vx) * w.bounce), (hit |= 1);
+		else if (b.x + h > w.x1) (b.x = w.x1 - h), (b.vx = -Math.abs(b.vx) * w.bounce), (hit |= 1);
+		if (b.y - h < w.y0) (b.y = w.y0 + h), (b.vy = Math.abs(b.vy) * w.bounce), (hit |= 2);
+		else if (b.y + h > w.y1) (b.y = w.y1 - h), (b.vy = -Math.abs(b.vy) * w.bounce), (hit |= 2);
+		return hit;
 	}
 
 	/** One round of diffusion-limited aggregation: free things touching stuck ones stick. */
@@ -332,7 +422,7 @@ export class Space {
 		for (const b of this.bodies) {
 			if (b.stuck) continue;
 			for (const s of stuck) {
-				const touch = (b.size + s.size) / 2 + 2;
+				const touch = (b.size + s.size) / 2 + this.o.gap + 2;
 				if (Math.abs(b.x - s.x) < touch && Math.abs(b.y - s.y) < touch && this.#rand() < A.stickiness) {
 					b.stuck = true;
 					b.vx = b.vy = 0;
