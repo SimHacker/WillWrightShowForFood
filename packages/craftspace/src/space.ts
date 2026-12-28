@@ -38,7 +38,7 @@ export interface Body {
 export interface Arrangement {
 	version: 1;
 	bodies: Record<string, { x: number; y: number; pinned?: boolean; stuck?: boolean }>;
-	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams> }[];
+	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams>; facet?: string }[];
 	world?: DeepPartial<WorldParams>;
 	/** Diffusion-limited aggregation's settings, when it was on. */
 	aggregate?: Aggregate;
@@ -194,7 +194,7 @@ export class Space {
 		const r = Math.max(200, grown * Math.sqrt(this.bodies.length) * 1.2);
 		this.magnets = top.map(([value], i) => {
 			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
-			return new Magnet(`${facet}:${value}`, value, { radius: r * 3, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r });
+			return new Magnet(`${facet}:${value}`, value, { radius: r * 3, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r }, facet);
 		});
 		return this.magnets;
 	}
@@ -386,7 +386,7 @@ export class Space {
 		return {
 			version: 1,
 			bodies,
-			magnets: this.magnets.map((m) => ({ id: m.id, search: m.search, x: m.position.x, y: m.position.y, params: { ...m.params } })),
+			magnets: this.magnets.map((m) => ({ id: m.id, search: m.search, x: m.position.x, y: m.position.y, params: { ...m.params }, ...(m.facet ? { facet: m.facet } : {}) })),
 			world: structuredClone(this.world),
 			...(this.aggregate.on ? { aggregate: { ...this.aggregate } } : {})
 		};
@@ -403,7 +403,7 @@ export class Space {
 			b.pinned = !!at.pinned;
 			b.stuck = !!at.stuck;
 		}
-		this.magnets = a.magnets.map((m) => new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }));
+		this.magnets = a.magnets.map((m) => new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }, m.facet));
 		this.world = worldOf(a.world);
 		this.#rand = rng(this.world.seed);
 		this.aggregate = a.aggregate ? { ...a.aggregate } : { ...this.aggregate, on: false };

@@ -24,6 +24,8 @@ export const MACHINES = {
 	// and each entry plugs in its own (Snap! alone, with Micropolis, with VitaMoo), so it reboots.
 	snap: { name: 'snap', title: 'Snap!', fresh: true, reboot: true, adapter: () => import('./machines/SnapMachine.svelte') },
 	// SqueakJS, Vanessa Freudenberg's Squeak VM: each entry a world of its own (packages/cabinet/squeak/WORLDS.yml).
+	// CraftSpace (packages/craftspace): the catalog itself as a space of pictures, arranged by magnets.
+	craftspace: { name: 'craftspace', title: 'CraftSpace', fresh: false, adapter: () => import('./machines/CraftSpaceMachine.svelte') },
 	squeak: { name: 'squeak', title: 'SqueakJS', fresh: true, reboot: true, adapter: () => import('./machines/SqueakMachine.svelte') }
 };
 

@@ -220,3 +220,11 @@ test("phones tilted together set gravity", async () => {
 	assert.ok(Math.abs(g.x - 1) < 1e-9 && Math.abs(g.y) < 1e-9);
 	assert.deepEqual(tiltGravity([]), { x: 0, y: 0 });
 });
+
+test("a facet magnet matches its value exactly, not as words", async () => {
+	const { Magnet } = await import("./magnet.js");
+	const m = new Magnet("s", "sunos-4-1-3", {}, { x: 0, y: 0 }, "system");
+	assert.equal(m.score(thing({ id: "a", facets: { system: ["sunos-4-1-3"] } })), 1);
+	assert.equal(m.score(thing({ id: "b", facets: { system: ["sunos-4-1-4"] } })), 0);
+	assert.equal(new Magnet("i", "its", {}, { x: 0, y: 0 }, "system").score(thing({ text: ["its own"], facets: { system: ["squeakjs"] } })), 0);
+});

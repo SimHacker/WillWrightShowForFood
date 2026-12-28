@@ -55,3 +55,20 @@ export function facetCounts(things: readonly Thing[]): Record<string, Record<str
 		}
 	return out;
 }
+
+/**
+ * The facet that best sorts a collection into groups: of the facets given, the one whose two
+ * to eight most common values cover the most things. Ties go to the earlier facet.
+ */
+export function bestFacet(things: readonly Thing[], facets: readonly string[]): string | undefined {
+	const counts = facetCounts(things);
+	let best: string | undefined;
+	let cover = 0;
+	for (const f of facets) {
+		const values = Object.values(counts[f] ?? {}).sort((a, b) => b - a);
+		if (values.length < 2) continue;
+		const c = values.slice(0, 8).reduce((s, n) => s + n, 0);
+		if (c > cover) (best = f), (cover = c);
+	}
+	return best;
+}

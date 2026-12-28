@@ -82,13 +82,20 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export class Magnet {
 	params: MagnetParams;
 	position: Vec;
+	/**
+	 * A magnet for one value of a facet: it scores 1 for the things with exactly that value and
+	 * 0 for the rest, instead of searching their words, so "sunos-4-1-3" doesn't pull SunOS
+	 * 4.1.4 and "its" doesn't pull everything whose description says "its".
+	 */
+	facet: string | undefined;
 	#search = "";
 	#searchWords: string[] = [];
 	#scores = new Map<string, number>();
 
-	constructor(public id: string, search = "", params: Partial<MagnetParams> = {}, position: Vec = { x: 0, y: 0 }) {
+	constructor(public id: string, search = "", params: Partial<MagnetParams> = {}, position: Vec = { x: 0, y: 0 }, facet?: string) {
 		this.params = { ...MAGNET_DEFAULTS, ...params };
 		this.position = { ...position };
+		this.facet = facet;
 		this.search = search;
 	}
 
@@ -107,7 +114,8 @@ export class Magnet {
 	score(thing: Thing): number {
 		let s = this.#scores.get(thing.id);
 		if (s === undefined) {
-			s = this.#searchWords.length ? scoreWords(this.#searchWords, thingWords(thing)) : 0;
+			if (this.facet) s = (thing.facets[this.facet] ?? []).some((v) => v.toLowerCase() === this.#search.toLowerCase()) ? 1 : 0;
+			else s = this.#searchWords.length ? scoreWords(this.#searchWords, thingWords(thing)) : 0;
 			this.#scores.set(thing.id, s);
 		}
 		return s;

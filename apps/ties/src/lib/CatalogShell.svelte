@@ -14,6 +14,8 @@
 	import GuideDoc from './GuideDoc.svelte';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
 	import SnapshotNotice from './SnapshotNotice.svelte';
+	import CraftSpaceView from './craftspace/CraftSpaceView.svelte';
+	import { bestFacet, entryThing } from '@wwsff/craftspace';
 
 	/** @typedef {import('@wwsff/catalog').CatalogNode} CatalogNode */
 	/** @typedef {import('@wwsff/catalog').Entry} Entry */
@@ -97,6 +99,23 @@
 			runningNow = m.name;
 			return mod;
 		});
+
+	/**
+	 * Every entry under a folder, its subfolders' and the ones listed in it too, once each, as
+	 * CraftSpace things, for the folder's space.
+	 * @param {CatalogNode} node
+	 */
+	function folderThings(node) {
+		/** @type {Map<string, import('@wwsff/catalog').Entry>} */
+		const found = new Map();
+		/** @param {CatalogNode} n */
+		const walk = (n) => {
+			if (n.entry) found.set(n.entry.id, n.entry);
+			for (const c of n.children) walk(c);
+		};
+		walk(node);
+		return [...found.values()].map((e) => entryThing(catalog, e, { base: CATALOG_BASE }));
+	}
 
 	let view = $state(/** @type {'tree' | 'list' | 'facet'} */ ('tree'));
 	let text = $state('');
@@ -612,7 +631,16 @@
 		{:else if entry}
 			<p class="wait">No machine runs <code>{String(entry.runs?.machine ?? 'nothing')}</code> yet.</p>
 		{:else if folder}
+			{@const things = folderThings(folder)}
 			<div class="folder">{@render contents(folder)}</div>
+			{#if things.length > 1}
+				<details class="space" open>
+					<summary>Space: everything here, arranged by magnets</summary>
+					{#key folder.path}
+						<CraftSpaceView {things} id={`folder:${folder.path}`} facet={bestFacet(things, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'} height="420px" onopen={(t) => t.opens && goto(keep(t.opens))} />
+					{/key}
+				</details>
+			{/if}
 		{/if}
 
 		{#if peek}
@@ -1009,6 +1037,14 @@
 	}
 	.folder {
 		padding: 0 1rem;
+	}
+	.space {
+		padding: 0 1rem 1rem;
+	}
+	.space summary {
+		cursor: pointer;
+		font-weight: 600;
+		margin: 0.5rem 0;
 	}
 	.folder .contents {
 		padding: 0.25rem 0 0.75rem;

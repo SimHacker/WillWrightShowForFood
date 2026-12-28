@@ -148,6 +148,85 @@ Every arrangement is a snapshot, saved in the three tiers like any other.
 The videos and write-ups are in the
 [eBike Safari lineage](../../repo-shows/ebike-safari/ebike-safari.md#lineage--one-server-idea-many-clients).
 
+## What the lineage teaches CraftSpace
+
+Each earlier project solved part of what CraftSpace needs. These are the lessons, with where
+each is written up.
+
+**DreamScape: one world, same hands.** In DreamScape the user was a head on the screen, and an
+autonomous butterfly shared the world with it. Both could grab the same objects and use the
+same tools. The butterfly could even pick up the head and fly off with the presentation. Tools
+were objects in the room: a flower that painted petals as you dragged it, a duplicator,
+wind blown across the background by dragging. Parts snapped together into trees you could
+inspect and edit
+([DreamScape, 1995](https://github.com/SimHacker/moollm/blob/main/designs/interface-to-agency/dreamscape.md)).
+- So in CraftSpace, magnets, tractor beams and wind are things in the space too, not settings
+  hidden in a dialog. You pick them up, move them, and combine them.
+- An agent or a Snap! script moves things with the same commands a person uses, in plain
+  sight.
+
+**iLoci: kiss to connect.** In iLoci you made a memory palace of places on the iPhone, and
+joined two places by pushing them together until they touched. Pushing them together again
+broke the link. Each place held a picture, a title, a description and a link, and the whole
+palace uploaded as a website. The app also served its own `iloki://` URLs to the web pages it
+showed, which is the same arrangement as `titan://` here
+([iLoci](https://github.com/SimHacker/moollm/blob/main/designs/iloci.md),
+[Kissing rooms](https://github.com/SimHacker/moollm/blob/main/designs/webtop/KISSING-ROOMS.md)).
+- So CraftSpace joins two things by kissing them: push one against the other. The kiss is its
+  own undo.
+- An ordered row of things, a **skein**, can be linked pair by pair in one command.
+- A collection or a saved arrangement publishes as a page anyone can browse.
+
+**MediaGraph: steering is the fun.** MediaGraph put songs on a map joined by roads, with a pie
+menu on each song and a cellular automaton underneath. You flicked to launch yourself along a
+road, and could grab the view in flight, brake, pan, or throw it somewhere else. Don calls that
+flick navigation the best gestural interface he has made
+([MediaGraph video](https://www.youtube.com/watch?v=2KfeHNIXYUc)). SpaceCraft carried the same
+feel: what people enjoyed most there was steering the platform they were on, both as a Logo
+turtle (turn, then go forward) and as a puck pushed around a table.
+- So in CraftSpace you are always somewhere. You stand on a thing, a platform of any shape, and
+  can walk around on it at any zoom.
+- From there you steer it, as a turtle or as a puck. You can reach for other things with
+  grappling hooks, tractor beams and magnets, and push with propulsion.
+- To go somewhere else, you jump. Higher and faster takes you further, so a long trip takes
+  only a moment.
+- A pie menu is the launcher: the direction picks where to go, and how far you pull out sets
+  how hard.
+
+**Interruptible flight: never take the controls away.** A flight across the space is not a
+cutscene. You can pause anywhere in the air, look around, then carry on or change course. You
+can grab the view in mid-flight and take over, with no mode to switch. For that to work, every
+point between things has to be a real place with an address, where you can stop, link and come
+back to
+([the aimable, interruptible cannon](https://github.com/SimHacker/moollm/blob/main/designs/pie-stack-views/PIE-MENU-MEMORY-PALACES.md#kinetic-navigation-the-aimable-interruptible-cannon)).
+- So CraftSpace's animations, the physics included, always yield to a hand. A drag takes a thing
+  out of the simulation at once; letting go gives it back, with the speed of the throw. That
+  part is built.
+- The same goes for the camera when it flies you somewhere.
+
+**Memory palaces and adventure maps: places you build.** The method of loci remembers by
+putting things in places, and an adventure map joins places with exits. Editing either should
+feel like arranging furniture, not writing configuration. MOOLLM builds its palaces out of
+directories: rooms are folders, things are files, and exits are links
+([Pie Menu Memory Palaces](https://github.com/SimHacker/moollm/blob/main/designs/pie-stack-views/PIE-MENU-MEMORY-PALACES.md)).
+- So any CraftSpace arrangement can be a palace: regions you name, things placed in them, and
+  kissed links as the paths between them.
+- A catalog folder is already a room of this kind.
+
+**Graph editors that arrange themselves.** The things on your platform keep moving. They bounce
+around, find other things they relate to, and pull together. Things in a sorted order (by year,
+by title, by score) line up into strands, like DNA, that you can see and follow. Magnets,
+fizz and crystal growth are the first of these behaviors; strands and kissed links are next.
+
+**An interface to agency, not interfaces instead of agents.** Anything an agent can do in
+CraftSpace, a person can do through the interface, and no command is reachable only by asking
+an agent
+([An interface to agency](https://github.com/SimHacker/moollm/blob/main/designs/INTERFACE-TO-AGENCY.md)).
+- Every command, from a pie menu, the keyboard, a phone, Snap! or an agent, is one message on
+  CraftSpace's event bus.
+- Whatever an agent does happens in the open: things move where you can see them, and you can
+  grab them back.
+
 The collections SpaceCraft made (science fiction from the Internet Archive, and a Bret
 Victor collection) are a folder per item, each with an `item.json` and a `cover.jpg`. They
 import with a small adapter.
@@ -171,6 +250,19 @@ Step 1, under Node, with tests ([src/craftspace.test.ts](src/craftspace.test.ts)
 - **SpaceCraft's collections** ([src/sources/spacecraft.ts](src/sources/spacecraft.ts),
   [src/node.ts](src/node.ts)): its science fiction collection reads as 1,269 things, and a
   magnet for "asimov" pulls 57 of them.
+
+Step 2, in the Machine Room ([apps/ties/src/lib/craftspace/CraftSpaceView.svelte](../../apps/ties/src/lib/craftspace/CraftSpaceView.svelte)):
+- **The space** ([src/space.ts](src/space.ts), [src/world.ts](src/world.ts)): things settle around
+  magnets, deterministically. A magnet for a facet's value matches that value exactly, and a
+  search magnet matches words. The world's forces and actions are in
+  [Physics to play with](#physics-to-play-with).
+- **The view**: pictures drawn at their several sizes, panning, zooming, pinching, dragging and
+  flicking things, dragging magnets, and clicking to open. The arrangement is kept in the
+  browser.
+- **CraftSpace in the catalog**: an app under the browser system
+  ([/machine/applications/craftspace/](https://hyperties.org/machine/applications/craftspace/)),
+  with the whole catalog as its collection, and a space at the foot of every catalog folder,
+  arranged by the facet that sorts its entries best.
 
 ## Order of work
 

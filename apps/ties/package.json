@@ -27,6 +27,7 @@
     "@hyperties/pie": "link:../../../MicropolisCore/packages/pie",
     "@wwsff/cabinet": "workspace:*",
     "@wwsff/catalog": "workspace:*",
+    "@wwsff/craftspace": "workspace:*",
     "@wwsff/ecg": "workspace:*",
     "@wwsff/pixie": "workspace:*",
     "@wwsff/simcitynet": "workspace:*",

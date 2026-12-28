@@ -1,0 +1,44 @@
+# CraftSpace
+
+CraftSpace shows a collection of things as pictures spread over a plane that you can pan and
+zoom. Searches act like magnets: each one pulls the things that match it, and the better a
+thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog:
+every machine, operating system, program and world in it, each with its picture.
+
+CraftSpace is a fresh start on SpaceCraft, an explorer for the Internet Archive's book
+collections that Don Hopkins built with Ben Cerveny in Unity. The design and the code are in
+[packages/craftspace](../../craftspace/README.md).
+
+## Moving around
+
+- **Pan** by dragging the background. **Zoom** with the wheel, or pinch on a touch screen.
+- **Double click** the background to fit everything in view, or press **Fit**.
+- Far away a thing is a square of its picture's average color. Closer, it is its picture,
+  and closer still its title shows.
+
+## Things and magnets
+
+- **Click** a picture to open that entry.
+- **Drag** a picture to move it. Let go while moving and it flies off with the speed you gave
+  it.
+- **Magnets** are the pink rings with names. Drag one, and what it pulls follows it.
+- **Magnets for** picks a facet and puts a magnet on each of its most common values: by
+  system (SunOS, ITS, SqueakJS, the browser...), by topic (Morphic, education, live
+  programming...), by year, by who made them, or by folder.
+- **Search magnet** adds a magnet for any words. It pulls everything whose title,
+  description or tags contain them.
+
+## The world
+
+The buttons act on everything at once:
+- **Shake** kicks every thing in a random direction. **Explode** blows everything away from
+  the middle of the view. **Scatter** throws things to random places. **Grid** lines them up.
+- **Gravity** pulls everything down inside walls, with big things heavier than small ones,
+  so the small ones roll between them.
+- **Swirl** puts a whirlpool in the middle of the view.
+- **Fizz** makes everything jiggle, so a crowded space keeps finding better arrangements.
+- **Crystal** runs diffusion-limited aggregation: things wander, and stick when they touch
+  something that has stuck. Crystals grow from the magnets.
+- **Reset** forgets your arrangement and starts again.
+
+Your arrangement is kept in this browser, so the space opens as you left it.
