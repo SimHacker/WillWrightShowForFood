@@ -124,6 +124,8 @@ few metadata fields connect them. The cabinet's package is called a cartridge.
   interface, which let the AI Lab's PDP-10 map PDP-11 memory and device registers into its own
   address space. [CORE-LINKS.md](CORE-LINKS.md) extends it to machines that disagree on word
   size, byte order and character set.
+- [CraftSpace](../craftspace/README.md): designed. Any collection as a space you move through,
+  steered from phones, with searches as magnets; the Machine Room's catalog and snapshots first.
 - [KEEP-AND-SHARE.md: mirrors, accounts, and snapshots from the browser to GitHub](KEEP-AND-SHARE.md):
   designed. A copy of everything the room loads from elsewhere, accounts joined to GitHub and
   others, and every snapshot saved in the browser, on hyperties.org, or in your own repo, a
