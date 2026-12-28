@@ -310,6 +310,20 @@
 		else if (ev.detail < 2) peek = node;
 	}
 
+	/**
+	 * Show an entry in the catalog without leaving the page: the tree opened down to it and
+	 * scrolled to it, and its description shown over the page as a click on it shows it.
+	 * @param {string} id
+	 */
+	function showInCatalog(id) {
+		const e = catalog.entry(id);
+		if (!e) return;
+		sidebar = true;
+		openTo(e.path);
+		peek = { path: e.path, slug: e.path.split('/').pop() ?? e.id, title: e.title, entry: e, children: [] };
+		requestAnimationFrame(() => document.querySelector('.peeked')?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+	}
+
 	/** @param {CatalogNode} node */
 	function go(node) {
 		peek = null;
@@ -660,7 +674,7 @@
 					things={catalogThings}
 					id="catalog"
 					visible={folder.path ? (t) => ids.has(t.id) : null}
-					facet={folder.path ? (bestFacet(here, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder') : 'machine'}
+					facet={folder.path ? (bestFacet(here, folder.path.startsWith('people') ? ['system', 'machine', 'topic', 'year', 'folder'] : ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder') : 'machine'}
 					height="62vh"
 					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
 					onplace={(url) => goto(keep(url))}
@@ -670,6 +684,7 @@
 						const guide = t.links.find((l) => l.rel === 'guide');
 						return [
 							t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => goto(keep(/** @type {string} */ (t.opens))) } : undefined,
+							{ label: 'Show in catalog', about: 'Show it in the catalog tree, with its description, without leaving this page', action: () => showInCatalog(t.id) },
 							parent ? { label: 'Its folder', about: 'Go to the folder it lives in', action: () => goto(keep(parent)) } : undefined,
 							guide ? { label: 'Guide here', about: 'Open its guide in this tab', action: () => goto(guide.url) } : undefined,
 							t.facets.by?.[0] ? { label: `By ${t.facets.by[0]}`, about: 'Everything by the same people', action: () => goto(keep(`${CATALOG_BASE}people/${t.facets.by?.[0]}/`)) } : undefined

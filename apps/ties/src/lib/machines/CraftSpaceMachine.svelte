@@ -48,7 +48,10 @@
 							t.facets.year?.[0] ? { label: `Same year`, about: `A magnet for ${t.facets.year[0]}`, action: () => ctx.addMagnet(t.facets.year?.[0] ?? '', 'year') } : undefined,
 							t.facets.subject?.[0] ? { label: 'Same subject', about: `A magnet for ${t.facets.subject[0]}`, action: () => ctx.addMagnet(t.facets.subject?.[0] ?? '', 'subject') } : undefined
 						]
-					: [t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => (location.href = /** @type {string} */ (t.opens)) } : undefined]}
+					: [
+							t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => (location.href = /** @type {string} */ (t.opens)) } : undefined,
+							t.opens ? { label: 'Show in catalog', about: 'Go to the catalog folder it is in', action: () => (location.href = /** @type {string} */ (t.opens).replace(/[^/]+\/$/, '')) } : undefined
+						]}
 		/>
 	{:catch e}
 		<p class="hint">The collection did not load: {e.message}</p>
