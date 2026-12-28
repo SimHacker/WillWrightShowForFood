@@ -22,6 +22,23 @@ is marked `% Fixed` with who fixed it and when.
    reference for anything that should look the same.
 5. **Commit** the source, its `changes/` file and the probe together.
 
+## Improvements are options
+
+Funtime recreates what was lost (the stack editor, the property sheets, editable stacks) as
+closely as the manual, its screen snapshots and the surviving sources allow. It is still a
+recreation, not the original. On top of it go the things HyperLook never shipped:
+- double buffering, which Don had written for an editor and lost;
+- pie menus as components anyone can use, in the editor and the property sheets, beyond the
+  ones Don made for SimCity;
+- fixes for the bugs the commenting found.
+
+Each improvement is an option, on by default, that can be switched off to see the system as it
+was. A bug fix that changes what people see gets an option too, when the old behavior is worth
+seeing. The options are properties: the editor's on its own sheet
+([EDITOR.md](EDITOR.md#7a-the-make-over-pie-menus-pulled-out-previewed-live-proposed-don-26-december-2026)),
+and a stack's on its own (`DoubleBuffered?`). `changes/` records each one, so `check` still
+proves the rest of every source is as shipped.
+
 ## Fixed
 
 Each fix has a `% Fixed (Claude Opus 5.5, medium effort, 26 December 2026):` comment at its site
