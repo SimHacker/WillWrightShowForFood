@@ -148,6 +148,10 @@ Every arrangement is a snapshot, saved in the three tiers like any other.
 The videos and write-ups are in the
 [eBike Safari lineage](../../repo-shows/ebike-safari/ebike-safari.md#lineage--one-server-idea-many-clients).
 
+What SpaceCraft's own notes planned beyond books (software as things, an Apple ][ cloud,
+SimCity across versions, six ways to arrange a collection, many screens and many hands) is in
+[FROM-SPACECRAFT.md](FROM-SPACECRAFT.md).
+
 ## What the lineage teaches CraftSpace
 
 Each earlier project solved part of what CraftSpace needs. These are the lessons, with where
