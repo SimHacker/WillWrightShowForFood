@@ -46,7 +46,7 @@
 
 	/** Stacks opened to show their places, by thing id. */
 	const opened = new Set();
-	/** Where the badges and chips were drawn, in screen pixels, for clicking. @type {{ kind: 'badge' | 'chip', x: number, y: number, w: number, h: number, id: string, url?: string }[]} */
+	/** Where the badges and chips were drawn, in screen pixels, for clicking; `open` chips open in a new tab. @type {{ kind: 'badge' | 'chip', x: number, y: number, w: number, h: number, id: string, url?: string, open?: boolean }[]} */
 	let hits = [];
 	/** @param {import('@wwsff/craftspace').Thing} t */
 	const placesOf = (t) => t.links.filter((l) => l.rel === 'in');
@@ -341,9 +341,10 @@
 			g.fillText(t, sx, sy);
 		}
 		g.textAlign = 'left';
-		for (const { b, px } of cards) card(g, b, px);
-		// Badges on stacks, and the places of the open ones fanned out around them.
 		hits = [];
+		for (const { b, px } of cards) card(g, b, px);
+		for (const { b, px } of cards) sprout(g, b, px);
+		// Badges on stacks, and the places of the open ones fanned out around them.
 		g.textAlign = 'center';
 		for (const b of space.bodies) {
 			if (b.hidden) continue;
@@ -435,6 +436,39 @@
 		}
 	}
 
+	/**
+	 * A thing's guides, sprouting beside its picture: its own first and larger, the shared ones
+	 * smaller, each opening in a new tab. Drawn after every card, so no card covers them.
+	 * @param {CanvasRenderingContext2D} g @param {import('@wwsff/craftspace').Body} b @param {number} px
+	 */
+	function sprout(g, b, px) {
+		const left = (b.x - cam.x) * cam.scale + W / 2 - px / 2;
+		const guides = b.thing.links.filter((l) => l.rel === 'guide' || l.rel === 'guide-shared');
+		let gy = (b.y - cam.y) * cam.scale + H / 2 - px / 2;
+		const gx = left + px + 14;
+		for (const l of guides) {
+			const own = l.rel === 'guide';
+			const size = own ? 14 : 11;
+			g.font = `${own ? 'bold ' : ''}${size}px system-ui, sans-serif`;
+			const t = `📖 ${l.title ?? 'Guide'}`;
+			const tw = g.measureText(t).width + 14;
+			const hh = size + 12;
+			g.strokeStyle = own ? 'rgba(255,233,79,0.9)' : 'rgba(255,233,79,0.45)';
+			g.lineWidth = 1;
+			g.beginPath();
+			g.moveTo(left + px, gy + hh / 2);
+			g.lineTo(gx, gy + hh / 2);
+			g.stroke();
+			g.fillStyle = own ? 'rgba(48,42,10,0.95)' : 'rgba(30,28,12,0.85)';
+			g.fillRect(gx, gy, tw, hh);
+			g.strokeRect(gx, gy, tw, hh);
+			g.fillStyle = own ? '#ffe94f' : '#d8cf8a';
+			g.fillText(t, gx + 7, gy + size + 3);
+			hits.push({ kind: 'chip', x: gx, y: gy, w: tw, h: hh, id: b.thing.id, url: l.url, open: true });
+			gy += hh + 6;
+		}
+	}
+
 	/** Text broken into lines that fit a width. @param {CanvasRenderingContext2D} g @param {string} text @param {number} width */
 	function wrap(g, text, width) {
 		const out = [];
@@ -498,7 +532,8 @@
 				if (opened.has(h.id)) opened.delete(h.id);
 				else opened.add(h.id);
 			} else if (h.url) {
-				if (onplace) onplace(h.url);
+				if (h.open) window.open(h.url, '_blank', 'noopener');
+				else if (onplace) onplace(h.url);
 				else window.open(h.url, '_blank', 'noopener');
 			}
 			wake();

@@ -20,6 +20,10 @@ export interface CatalogSourceOptions {
 	all?: boolean;
 	/** The saved-search folders each entry appears in, by entry id (catalogCollection finds them). */
 	queryPlaces?: Map<string, string[]>;
+	/** Guides for every thing, smaller than its own: the collection's general guide. */
+	generalGuides?: string[];
+	/** Guides shared by the things of each system, by system (catalogCollection finds them). */
+	systemGuides?: Map<string, string[]>;
 	id?: string;
 	title?: string;
 }
@@ -51,7 +55,19 @@ export function entryThing(catalog: Catalog, entry: Entry, o: CatalogSourceOptio
 	place(entry.path.split("/").slice(0, -1).join("/"));
 	for (const also of entry.also) place(also);
 	for (const path of o.queryPlaces?.get(entry.id) ?? []) place(path);
-	if (entry.guide) links.push({ rel: "guide", url: o.guideUrl ? o.guideUrl(entry.guide) : entry.guide, title: "Guide" });
+	// Its guides: its own, then the ones shared by its system's things, then the general ones,
+	// each once ("guide" for its own, "guide-shared" for the rest, drawn smaller).
+	const guideUrl = (g: string) => (o.guideUrl ? o.guideUrl(g) : g);
+	const guideTitle = (g: string) => g.split("/").pop()!.replace(/\.md$/, "").replace(/-/g, " ");
+	const seen = new Set<string>();
+	const guide = (g: string, rel: string) => {
+		if (!g || seen.has(g)) return;
+		seen.add(g);
+		links.push({ rel, url: guideUrl(g), title: guideTitle(g) });
+	};
+	if (entry.guide) guide(entry.guide, "guide");
+	for (const sys of entry.tags.system ?? []) for (const g of o.systemGuides?.get(sys) ?? []) guide(g, "guide-shared");
+	for (const g of o.generalGuides ?? []) guide(g, "guide-shared");
 	const year = entry.tags.year?.[0];
 	return {
 		id: entry.id,
@@ -71,7 +87,7 @@ export function catalogCollection(catalog: Catalog, o: CatalogSourceOptions = {}
 	return {
 		id: o.id ?? "machine-room",
 		title: o.title ?? "Machine Room",
-		things: catalog.find({ all: o.all }).map((e) => entryThing(catalog, e, { ...o, queryPlaces: o.queryPlaces ?? queryPlaces(catalog) }))
+		things: catalog.find({ all: o.all }).map((e) => entryThing(catalog, e, { ...o, queryPlaces: o.queryPlaces ?? queryPlaces(catalog), systemGuides: o.systemGuides ?? systemGuides(catalog) }))
 	};
 }
 
@@ -89,5 +105,28 @@ export function queryPlaces(catalog: Catalog): Map<string, string[]> {
 			out.set(e.id, list);
 		}
 	}
+	return out;
+}
+
+/**
+ * The guides each system's things share: for every system, the guides at least two of its
+ * entries have, most used first. A thing then sprouts them beside its own.
+ */
+export function systemGuides(catalog: Catalog): Map<string, string[]> {
+	const counts = new Map<string, Map<string, number>>();
+	for (const e of catalog.find({})) {
+		if (!e.guide) continue;
+		for (const sys of e.tags.system ?? []) {
+			const m = counts.get(sys) ?? new Map<string, number>();
+			m.set(e.guide, (m.get(e.guide) ?? 0) + 1);
+			counts.set(sys, m);
+		}
+	}
+	const out = new Map<string, string[]>();
+	for (const [sys, m] of counts)
+		out.set(
+			sys,
+			[...m].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([g]) => g)
+		);
 	return out;
 }

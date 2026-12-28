@@ -22,6 +22,12 @@ collections that Don Hopkins built with Ben Cerveny in Unity. The design and the
   which shows the whole title when you are right on it and fades when you move on.
 - **Click** a picture to open that entry in a new tab, so the space stays as you left it. **Shift-click** selects it, keeping it in focus
   until you shift-click it again.
+- **Show** takes a tag expression and shows only what matches: `topic:education`,
+  `by:don-hopkins`, `(system:its or system:tops-10) zork`, `topic:education -system:squeakjs`.
+  The rest shrink to dots. Empty, it shows the page's own view again.
+- **Guides** sprout beside a thing when you come close enough to see its card: its own guide in
+  bold, and the guides it shares with its system and with everything, smaller. Each opens in a
+  new tab.
 - **Stacks**: a thing listed in several places in the catalog has others stacked behind it and a
   blue badge with the number. Click the badge and its places fan out around it; click one to go
   there. Dashed pink lines show which magnets are pulling it.

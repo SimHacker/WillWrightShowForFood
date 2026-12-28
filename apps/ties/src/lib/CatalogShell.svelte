@@ -12,6 +12,7 @@
 	import { appleApps, catalog, CATALOG_BASE, entryForProgram, pictureCredit, startOf } from './catalog.js';
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
+	import { githubUrl, guidePage } from './repo-docs.js';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
 	import SnapshotNotice from './SnapshotNotice.svelte';
 	import CraftSpaceView from './craftspace/CraftSpaceView.svelte';
@@ -101,7 +102,11 @@
 		});
 
 	/** The whole catalog as CraftSpace things, once. */
-	const catalogThings = catalogCollection(catalog, { base: CATALOG_BASE }).things;
+	const catalogThings = catalogCollection(catalog, {
+		base: CATALOG_BASE,
+		guideUrl: (g) => guidePage(g) || githubUrl(g),
+		generalGuides: ['packages/cabinet/guides/machine-room.md']
+	}).things;
 
 	/**
 	 * Every entry under a folder, its subfolders' and the ones listed in it too, once each, as
