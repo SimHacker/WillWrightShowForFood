@@ -668,7 +668,7 @@
 			     shrunk to dots. Closed at first, so the page reads as it always has; it stays open
 			     from folder to folder once opened, and is built only when open. -->
 			<details class="space" bind:open={mapOpen}>
-				<summary title="The whole catalog as a space you move around in, arranged by magnets (CraftSpace)">Map</summary>
+				<summary title="The whole catalog as a space you move around in, arranged by magnets (CraftSpace)">CraftSpace Map</summary>
 				{#if mapOpen}
 				<CraftSpaceView
 					things={catalogThings}

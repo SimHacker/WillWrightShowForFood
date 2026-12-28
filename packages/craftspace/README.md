@@ -320,10 +320,14 @@ pull-outs; a collection's own items in a slice of their own (the catalog's Run h
 Guide here, By; the books' Read it, Same author, Same year, Same subject). Knobs around a magnet
 when the pointer is near: strength, reach, swirl, spin, softness and pickiness, dragged to turn,
 each with a pie of its own (bounce, stop, highest, reset, lowest, middle). Orbitals: a magnet's
-things on rings of slots, the inner ring filled first, turning at its spin or held still.
+things roll like marbles in troughs an equal radius step apart, the inner filled first, held as
+hard as the magnet's strength; with snap, dips (8, 16, 24 and on) each thing settles in, turning
+at its spin; smooth, they roll freely, bounce off each other and are pushed by a thing dragged
+into them.
 
 Presences ([src/presence.ts](src/presence.ts)): no global selection; each person has an avatar
-standing on one thing, steering it as a puck or a turtle, hopping and jumping between things,
+standing on one thing, steering it as a puck or a turtle with a push that grows while it is held
+and a brake, hopping to the nearest neighbor in a direction and jumping between things,
 hovering in mid-air, landing; several avatars on one thing add their pushes; one soul can have
 several avatars. In the view: your avatar, the keys, the camera following you until you pan.
 

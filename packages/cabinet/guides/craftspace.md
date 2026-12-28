@@ -22,11 +22,21 @@ You have an avatar, the green arrow, standing on one thing at a time: its platfo
 around it. There is no selection; the thing you stand on is the one you drive, and it shows
 itself fully: its label, and its card and guides when you come close. Click the space first so
 it takes the keys.
-- **Arrows** push the thing you stand on, and you ride along. **T** switches between pushing it
-  like a puck and steering it like a turtle (left and right turn, up goes forward).
-- **Alt and an arrow** hops to the nearest thing that way, and lands there.
-- **Space** jumps along the way you face; hold it longer to go further. In flight the arrows
-  steer you, and **H** stops you in mid-air to look around, and sends you on again.
+- **Arrows** hop to the next thing that way: of the things in that quarter of the circle around
+  you, the nearest, as SpaceCraft's arrow keys moved the selection. You fly straight to it and
+  land on it.
+- **Shift and an arrow** pushes the thing you stand on, and you ride along (with **Caps Lock**
+  on, the arrows push and Shift and an arrow hops). Hold it longer and the push grows smoothly
+  stronger, up to six times a tap. While you push it, no magnet pulls it and it shoves the
+  others aside. **B** brakes. **T** switches between pushing it like a puck and steering it like
+  a turtle (left and right turn, up goes forward).
+- **W A S D** pan the view, and **Q** and **E** (or **,** and **.**) zoom out and in.
+- **+** and **−** make the thing you stand on bigger and smaller; **0** gives it its own size
+  again.
+- **Space** jumps along the way you face; hold it longer to go further. In flight Shift and the
+  arrows steer you, and **H** stops you in mid-air to look around, and sends you on again.
+- Standing still, your avatar has no effect on anything: the thing under it rests as any other
+  does.
 - **F** has the camera follow you again after you have panned away. **Enter** gives the link
   pie for the thing you stand on.
 
@@ -34,7 +44,8 @@ it takes the keys.
 
 Press the right button on anything, at any distance, for its pie menu; flick toward an item and
 let go, or let go in place and click one.
-- **On a thing**: land here (your avatar hops over), open in a new tab, pin, its places, kick,
+- **On a thing**: land here (your avatar hops over), open in a new tab, **Size** (north bigger,
+  south smaller, both pulled out for more; west its own size again; east pin or unpin), its places, kick,
   **Magnet for…** (a magnet beside it for any of its tags, or for words), its guides, and the
   collection's own slice.
 - **On a magnet**, a tree of pies. North is **Strength**, east **Reach**, south **Swirl**,
@@ -45,8 +56,14 @@ let go, or let go in place and click one.
   zero, southeast its default. Spin's pie has clockwise east and counterclockwise west, faster
   north, slower south, stop, reverse and default. Pulled-out values show as you go, and the
   things move while you pull.
-- **Orbitals**, in a magnet's pie: what it pulls takes slots on rings around it, the inner ring
-  filling first. Spin turns the rings; at zero they hold still.
+- **Orbitals**, in a magnet's pie (northwest): what it pulls rolls like marbles in circular
+  troughs around it, the inner trough filling first, the best matches innermost. Pull out
+  **Radius** (north) to spread the troughs: they stay an equal step apart, so all of them spread
+  as you pull. The magnet's **Strength** sets how hard the troughs hold. **Snap** puts dips in
+  the troughs, 8 in the first, 16 in the second, 8 more in each one out, and each thing settles in
+  a dip of its own; **Smooth** (east) takes the dips away, so the things roll freely, bounce off
+  each other, and can be grabbed and pushed into the others. Spin turns the dips, or with smooth
+  troughs drives the things around; at zero they hold still.
 - **A collection's own**, in a slice of the thing's pie: in the catalog, Run here, Its folder,
   Guide here, and everything by the same people; for the books, Read it, and magnets for the same
   author, year or subject.
@@ -95,7 +112,11 @@ The buttons act on everything at once:
 **Why some things are bigger**: every thing starts at one base size, and a thing a magnet pulls
 grows by how well it matches the magnet's search, up to twice the size for a perfect match. The
 big ones are the best matches. The **Sizes** panel sets how much a match grows a thing (0 keeps
-everything one size) and the base size.
+everything one size) and the base size. Any one thing can be made bigger or smaller by hand,
+with **Size** in its pie or **+** and **−** while you stand on it, and it keeps that size.
+
+**Friction**, in the **World** panel: a thing moving slower than it stops, so nothing quivers at
+rest. Raise it to make things settle sooner.
 
 Below the space are panels for every effect (gravity, walls, swirl, fizz, wind, home, crystal and
 the world), each setting a slider. The World panel's **center pull** draws things no magnet holds

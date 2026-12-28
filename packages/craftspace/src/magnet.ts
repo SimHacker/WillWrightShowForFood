@@ -29,11 +29,18 @@ export interface MagnetParams {
 	scoreMin: number;
 	scoreMax: number;
 	/**
-	 * Orbitals: 0 is off; otherwise the things it pulls take slots on rings around it, the first
-	 * ring this many thing-sizes out, each ring holding as many as fit and the rest spilling to
-	 * the next ring out, best matches innermost (space.ts places them).
+	 * Orbitals: 0 is off; otherwise the things it pulls roll like marbles in circular troughs
+	 * around it, this many thing-sizes apart (the first trough one step out, the next two steps,
+	 * and so on), each holding as many as fit and the rest spilling to the next one out, best
+	 * matches innermost. The trough holds them as hard as `strength` pulls (space.ts).
 	 */
 	orbitals: number;
+	/**
+	 * Dips in the troughs, so the things settle at even turns of the circle: 8 in the first
+	 * trough, 16 in the second, 8 more in each one out. Off, the troughs are smooth: the things
+	 * roll freely, bounce off each other, and can be pushed around.
+	 */
+	snap: boolean;
 	/** How fast the rings turn, radians per step; 0 holds every thing where it is. */
 	spin: number;
 }
@@ -58,6 +65,7 @@ export const MAGNET_DEFAULTS: MagnetParams = {
 	scoreMin: 0.8,
 	scoreMax: 1,
 	orbitals: 0,
+	snap: true,
 	spin: 0
 };
 
@@ -77,7 +85,8 @@ export const MAGNET_SHEET: Record<keyof MagnetParams, { category: string; descri
 	deflectRadius: { category: "Eject", description: "How far that push reaches", min: 0, max: 1000, step: 0.5 },
 	scoreMin: { category: "Scores", description: "The lowest score it pulls", min: 0, max: 1, step: 0.01 },
 	scoreMax: { category: "Scores", description: "The highest score it pulls", min: 0, max: 1, step: 0.01 },
-	orbitals: { category: "Orbitals", description: "Rings of slots for what it pulls, the first this many thing-sizes out; 0 is off", min: 0, max: 6, step: 0.1 },
+	orbitals: { category: "Orbitals", description: "Troughs around it for what it pulls, this many thing-sizes apart; 0 is off", min: 0, max: 6, step: 0.1 },
+	snap: { category: "Orbitals", description: "Dips in the troughs, so things settle at even turns; off, they roll freely" },
 	spin: { category: "Orbitals", description: "How fast the rings turn; 0 holds them still", min: -0.05, max: 0.05, step: 0.001 }
 };
 

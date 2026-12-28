@@ -60,10 +60,20 @@ const SMOOTH = (step = 40) => ({ step, smooth: true });
 const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 
 /**
- * A new ordinary browser window, with its tabs, address bar and menus: asking for every bar
- * keeps the browser from making it a bare popup, while the size still applies.
+ * Open a page in a new ordinary browser window, with its tabs, address bar and menus. The
+ * features of window.open give either a tab or a bare popup window; a Shift-click on a link
+ * gives the browser's own new window, so this clicks a link with Shift held.
+ * @param {string} url
  */
-const NORMAL_WINDOW = 'noopener,toolbar=yes,location=yes,menubar=yes,status=yes,scrollbars=yes,resizable=yes,width=1200,height=900';
+function openWindow(url) {
+	const a = document.createElement('a');
+	a.href = url;
+	a.target = '_blank';
+	a.rel = 'noopener';
+	document.body.append(a);
+	a.dispatchEvent(new MouseEvent('click', { shiftKey: true, bubbles: true, cancelable: true }));
+	a.remove();
+}
 
 /**
  * The link pie: what a click on a thing gives, so a click never opens anything by itself. Open
@@ -76,7 +86,7 @@ export function linkPie(c) {
 		url ? { label: 'Open here', about: 'Open it in this tab', action: () => (location.href = url) } : undefined,
 		url ? { label: 'New tab', about: 'Open it in a new tab', action: () => window.open(url, '_blank', 'noopener') } : undefined,
 		c.body ? { label: 'Land here', about: 'Your avatar hops over and lands on it; nothing opens', action: () => (c.presences.hopTo(c.me, c.body), c.wake()) } : undefined,
-		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => window.open(url, '_blank', NORMAL_WINDOW) } : undefined
+		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => openWindow(url) } : undefined
 	]);
 }
 
@@ -87,6 +97,31 @@ export function linkPie(c) {
 export function placesPie(t, go) {
 	const places = t.links.filter((/** @type {any} */ l) => l.rel === 'in');
 	return pie({ count: Math.max(4, places.length), center: { radius: 14 }, labels: { radius: 70 }, label: `${t.label ?? t.title}: its places` }, places.map((/** @type {any} */ pl) => ({ label: (pl.title ?? pl.url).split(': ').pop(), about: pl.title, action: () => go(pl.url) })));
+}
+
+/**
+ * A thing's size and pin: north bigger, south smaller (pull out for more), west its own size
+ * again (as the magnets make it: the better it matches them, the bigger), east pin or unpin.
+ * @param {any} b @param {() => void} wake
+ */
+function sizePie(b, wake) {
+	const base = b.scale;
+	const sized = (label, about, at) => {
+		let last = base;
+		return {
+			label,
+			about,
+			pull: { ...SMOOTH(), text: (n) => `${label} ×${round(at(n), 2)}` },
+			preview: (n) => ((b.scale = n === null ? base : (last = at(n))), wake()),
+			action: () => ((b.scale = last), wake())
+		};
+	};
+	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: `Size ×${round(base, 2)}` }, [
+		sized('Bigger', 'Pull out to make it bigger', (n) => Math.min(6, base * (1.25 + n * 0.5))),
+		{ label: b.pinned ? 'Unpin' : 'Pin', about: 'Pinned, it stays where it is', action: () => ((b.pinned = !b.pinned), wake()) },
+		sized('Smaller', 'Pull out to make it smaller', (n) => Math.max(0.25, base / (1.25 + n * 0.5))),
+		{ label: 'Own size', about: 'As the magnets make it: the better it matches them, the bigger', action: () => ((b.scale = 1), wake()) }
+	]);
 }
 
 /**
@@ -102,7 +137,7 @@ export function thingPie(c) {
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 70 }, label: t.label ?? t.title }, [
 		{ label: 'Land here', about: 'Your avatar hops over and lands on it', action: () => (presences.hopTo(me, b), wake()) },
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
-		{ label: b.pinned ? 'Unpin' : 'Pin', about: 'Pinned, it stays where it is', action: () => ((b.pinned = !b.pinned), wake()) },
+		{ label: `Size · ${b.pinned ? 'pinned' : 'pin'}`, about: 'Make it bigger or smaller (pull out for more), its own size again, or pin it where it is', submenu: sizePie(b, wake) },
 		places.length > 1 ? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) } : undefined,
 		{
 			label: 'Kick',
@@ -242,7 +277,32 @@ export function magnetPie(c) {
 		},
 		{ label: 'Delete', about: 'Take this magnet away (asks again)', submenu: confirm },
 		{ label: 'Shape', about: 'Its hole, softness and pickiness', submenu: shape },
-		{ label: p.orbitals ? 'No orbitals' : 'Orbitals', about: 'What it pulls takes slots on rings around it, the inner ring filling first', action: () => ((p.orbitals = p.orbitals ? 0 : 2), wake()) }
+		{ label: p.orbitals ? `Orbitals ${round(p.orbitals, 1)}` : 'Orbitals', about: 'What it pulls rolls in troughs around it: their radius, snap, on or off', submenu: orbitalsPie(p, wake) }
+	]);
+}
+
+/**
+ * The orbitals pie: north pulls the troughs out, every one an equal step further, so they all
+ * spread as you pull; east turns the dips on or off (off, the things roll like marbles and can
+ * be pushed around); south switches the orbitals off or on; west back to the default radius.
+ * How hard the troughs hold is the magnet's Strength.
+ * @param {any} p @param {() => void} wake
+ */
+function orbitalsPie(p, wake) {
+	const base = p.orbitals;
+	let last = base || 2;
+	const radius = (n) => round(1.15 + n * 0.85, 2);
+	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: `Orbitals ${round(base, 1)}` }, [
+		{
+			label: 'Radius',
+			about: 'Pull out to spread the troughs, each an equal step further',
+			pull: { ...SMOOTH(), text: (n) => `Radius ${radius(n)}` },
+			preview: (n) => ((p.orbitals = n === null ? base : (last = radius(n))), wake()),
+			action: () => ((p.orbitals = last), wake())
+		},
+		{ label: p.snap ? 'Smooth' : 'Snap', about: p.snap ? 'No dips: they roll freely, bounce, and can be pushed' : 'Dips in the troughs: they settle at even turns', action: () => ((p.snap = !p.snap), (p.orbitals ||= 2), wake()) },
+		{ label: base ? 'Off' : 'On', about: 'Switch the orbitals off or on', action: () => ((p.orbitals = base ? 0 : 2), wake()) },
+		{ label: 'Default', about: 'Troughs two sizes apart', action: () => ((p.orbitals = 2), wake()) }
 	]);
 }
 

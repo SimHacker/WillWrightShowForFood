@@ -317,18 +317,18 @@ test("presences: an avatar stands on a thing, steers it, hops to another and lan
 	assert.deepEqual(ps.where(me), at);
 });
 
-test("orbitals: a magnet's things take slots on rings, the inner ring full before the next, and hold still with no spin", async () => {
+test("orbitals: a magnet's things roll in troughs a radius step apart, the inner full before the next, settle in dips and hold still with no spin", async () => {
 	const { Space } = await import("./space.js");
 	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `o${i}`, title: "orbit" }));
 	const s = new Space(things);
 	const m = s.addMagnet("orbit", { x: 0, y: 0 }, { orbitals: 2, spin: 0 });
 	for (let i = 0; i < 1500; i++) s.step();
-	const r = s.bodies.map((b) => Math.hypot(b.x - m.position.x, b.y - m.position.y)).sort((a, b) => a - b);
-	// Rings: the distances cluster at a few radii, the first about two sizes out.
 	const size = s.bodies[0]!.size;
-	assert.ok(Math.abs(r[0]! - size * 2) < size * 0.4, `first ring at ${r[0]!.toFixed(0)}, size ${size}`);
-	const rings = new Set(r.map((d) => Math.round(d / (size * 1.15))));
-	assert.ok(rings.size >= 2 && rings.size <= 4, `${rings.size} rings`);
+	const r = s.bodies.map((b) => Math.hypot(b.x - m.position.x, b.y - m.position.y));
+	// Every thing sits in a trough, at 2, 4 or 6 sizes out: 8 dips in the first, 16 in the second.
+	for (const d of r) assert.ok(Math.abs(d / (size * 2) - Math.round(d / (size * 2))) < 0.05, `off its trough at ${d.toFixed(0)}`);
+	const count = (k: number) => r.filter((d) => Math.round(d / (size * 2)) === k).length;
+	assert.deepEqual([count(1), count(2), count(3)], [8, 16, 6]);
 	// No spin: still.
 	const before = s.bodies.map((b) => [b.x, b.y]);
 	s.step();
@@ -337,6 +337,33 @@ test("orbitals: a magnet's things take slots on rings, the inner ring full befor
 	m.params.spin = 0.02;
 	for (let i = 0; i < 100; i++) s.step();
 	assert.ok(s.bodies.some((b, i) => Math.hypot(b.x - before[i]![0]!, b.y - before[i]![1]!) > 10));
+	// Pulled out, the troughs spread.
+	m.params.spin = 0;
+	m.params.orbitals = 3;
+	for (let i = 0; i < 1500; i++) s.step();
+	assert.ok(Math.min(...s.bodies.map((b) => Math.hypot(b.x, b.y))) > size * 2.8);
+});
+
+test("orbitals without snap: marbles in a smooth trough, one held and moved pushes the others along", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 6 }, (_, i) => thing({ id: `m${i}`, title: "marble" }));
+	const s = new Space(things);
+	const m = s.addMagnet("marble", { x: 0, y: 0 }, { orbitals: 3, spin: 0, snap: false });
+	for (let i = 0; i < 1500; i++) s.step();
+	const angle = (b: any) => Math.atan2(b.y, b.x);
+	const [held, ...rest] = s.bodies as any[];
+	const before = rest.map(angle);
+	// Hold one and sweep it around the trough: it shoves the rest.
+	held.pinned = true;
+	const r = Math.hypot(held.x, held.y);
+	for (let i = 0; i < 400; i++) {
+		const a = angle(held) + 0.01;
+		(held.x = Math.cos(a) * r), (held.y = Math.sin(a) * r);
+		s.step();
+	}
+	assert.ok(rest.some((b, i) => Math.abs(angle(b) - before[i]!) > 0.3), "the others moved");
+	for (const a of rest) for (const b of s.bodies) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.size * 0.95, "no two overlap");
+	void m;
 });
 
 test("magnets are solid: things gather around them, none sits on one", async () => {
@@ -406,5 +433,60 @@ test("a thing in a crowd, its card open and an avatar standing on it, rests: no 
 			moved += Math.hypot(b.x - x, b.y - y);
 		}
 		assert.ok(moved < 0.5, `${b.thing.id} moved ${moved.toFixed(2)} in 60 steps at rest`);
+	}
+});
+
+test("an avatar standing still changes nothing: the same space with and without it moves the same", async () => {
+	const { Space, Presences } = await import("./index.js");
+	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `s${i}`, facets: { k: [i % 3 ? "a" : "b"] } }));
+	const run = (aboard: boolean) => {
+		const s = new Space(things);
+		s.grid();
+		s.magnetsFor("k");
+		const ps = new Presences(s);
+		if (aboard) ps.land(ps.add({ id: "me" }), s.bodies[7]!.thing.id);
+		for (let i = 0; i < 600; i++) s.step(), ps.step();
+		return s.arrangement();
+	};
+	assert.deepEqual(run(true), run(false));
+});
+
+test("a push held down grows stronger and moves a thing out of a crowd its magnet holds; the brake stops it", async () => {
+	const { Space, Presences } = await import("./index.js");
+	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `p${i}`, title: "crowd" }));
+	const s = new Space(things);
+	s.addMagnet("crowd", { x: 0, y: 0 });
+	s.settle(3000);
+	const ps = new Presences(s);
+	const me = ps.add({ id: "me" });
+	const b = s.bodies[0]!;
+	ps.land(me, b.thing.id);
+	const x0 = b.x;
+	assert.equal(ps.power(me), 1);
+	for (let i = 0; i < 300; i++) ps.pushPuck(me, 1, 0), ps.step(), s.step();
+	assert.ok(ps.power(me) > 5.9, `full power ${ps.power(me).toFixed(1)}`);
+	assert.ok(b.x - x0 > b.size * 3, `pushed ${(b.x - x0).toFixed(0)}`);
+	for (let i = 0; i < 30; i++) ps.brake(me), ps.step(), s.step();
+	assert.ok(Math.hypot(b.vx, b.vy) < 1, `braked to ${Math.hypot(b.vx, b.vy).toFixed(2)}`);
+});
+
+test("a hop goes to the nearest neighbor in that direction and lands on it", async () => {
+	const { Space, Presences } = await import("./index.js");
+	const things = Array.from({ length: 25 }, (_, i) => thing({ id: `g${i}` }));
+	const s = new Space(things);
+	s.grid();
+	const ps = new Presences(s);
+	const me = ps.add({ id: "me" });
+	const mid = s.bodies.reduce((a, b) => (Math.hypot(b.x, b.y) < Math.hypot(a.x, a.y) ? b : a));
+	ps.land(me, mid.thing.id);
+	for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
+		const from = ps.platform(me)!;
+		const to = ps.nextInDirection(me, dx, dy)!;
+		// One step over: the next one along, not further.
+		const gap = Math.hypot(to.x - from.x, to.y - from.y);
+		assert.ok(gap < from.size * 2, `hopped ${gap.toFixed(0)}`);
+		ps.hopOnto(me, to);
+		for (let i = 0; i < 200 && !me.on; i++) ps.step(), s.step();
+		assert.equal(me.on, to.thing.id);
 	}
 });

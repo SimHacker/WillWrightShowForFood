@@ -22,6 +22,20 @@ import { rng, world as worldOf, type DeepPartial, type WorldParams } from "./wor
 
 /** How far a thing pressed against others must move in a step before it does: static friction. */
 const STICTION = 1;
+/** How hard a trough holds its things per unit of the magnet's strength: 0.03 at the default 15. */
+const ORBIT_PULL = 0.002;
+
+/** A body's trough: its magnet, its radius, and how many dips it has. */
+interface Trough {
+	magnet: Magnet;
+	r: number;
+	dips: number;
+	/** The angle of its own dip, with snap. */
+	dip: number;
+}
+
+/** An angle brought into (-π, π]. */
+const turn = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
 
 export interface Body {
 	thing: Thing;
@@ -42,7 +56,11 @@ export interface Body {
 	group: string;
 	/** Not in the current view: it shrinks to a dot, no magnet pulls it, and it overlaps nothing. */
 	hidden: boolean;
-	/** Held in a slot of a magnet's orbitals: the slots are spaced apart, so it skips the overlap pass. */
+	/** Its own size, set by hand: its size from the magnets times this (1 is as they make it). */
+	scale: number;
+	/** Steps left under an avatar's push: while driven, no magnet pulls it and it shoves the others aside. */
+	driven: number;
+	/** Rolling in a trough of a magnet's orbitals: it bounces off the others there like a marble, instead of the overlap pass. */
 	orbiting: boolean;
 	/**
 	 * Its card: how far below its picture its solid shape should reach (`openH`, set by whoever
@@ -56,7 +74,7 @@ export interface Body {
 
 export interface Arrangement {
 	version: 1;
-	bodies: Record<string, { x: number; y: number; pinned?: boolean; stuck?: boolean }>;
+	bodies: Record<string, { x: number; y: number; pinned?: boolean; stuck?: boolean; scale?: number }>;
 	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams>; facet?: string; field?: "title" | "text" | "all" }[];
 	world?: DeepPartial<WorldParams>;
 	/** Diffusion-limited aggregation's settings, when it was on. */
@@ -114,7 +132,7 @@ export class Space {
 		this.o = { baseSize: 64, grow: 1, damping: 0.85, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, inflate: 0.06, deflate: 0.12, jiggle: 0.55, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
-		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false, openH: 0, extraH: 0, extraV: 0 }));
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false, scale: 1, driven: 0, openH: 0, extraH: 0, extraV: 0 }));
 		this.grid();
 	}
 
@@ -267,7 +285,7 @@ export class Space {
 			}
 			let best = 0;
 			for (const m of this.magnets) if (m.pulls(b.thing)) best = Math.max(best, m.score(b.thing));
-			b.size = this.o.baseSize * (1 + this.o.grow * best);
+			b.size = this.o.baseSize * (1 + this.o.grow * best) * b.scale;
 		}
 	}
 
@@ -302,7 +320,7 @@ export class Space {
 		const fy = new Float64Array(this.bodies.length);
 		// Orbitals: a magnet's slots for the things it pulls, by body.
 		const slots = this.#orbitals();
-		for (const b of this.bodies) b.orbiting = slots.has(b);
+		for (const b of this.bodies) b.orbiting = slots.has(b) && !b.pinned;
 		this.bodies.forEach((b, i) => {
 			const pulling = b.hidden ? [] : this.magnets.filter((m) => m.pulls(b.thing));
 			let best = 0;
@@ -313,11 +331,13 @@ export class Space {
 			}
 			const slot = slots.get(b);
 			if (slot) {
-				// Held in a slot of a ring: a spring to it, softly, and no other magnet's pull.
-				fx[i]! += (slot.x - b.x) * 0.08;
-				fy[i]! += (slot.y - b.y) * 0.08;
+				// In a trough: held to its radius as hard as the magnet pulls, and no other magnet's pull.
+				const f = this.#trough(b, slot);
+				fx[i]! += f.x;
+				fy[i]! += f.y;
 			}
-			for (const m of b.hidden || slot ? [] : this.magnets) {
+			// Driven by an avatar, it goes where it is pushed: no magnet pulls it meanwhile.
+			for (const m of b.hidden || slot || b.driven > 0 ? [] : this.magnets) {
 				const f = m.force(b.thing, b, pulling.length > 0 && !pulling.includes(m));
 				// Arrival: the pull eases off within `arrive` of the magnet, so the things it
 				// gathers come to rest around it instead of overshooting it (SpaceCraft had
@@ -332,7 +352,7 @@ export class Space {
 			// A hidden thing stays where it was, a dot marking where it is in the whole.
 			if (b.hidden) return;
 			// With no magnets at all nothing gathers, so a grid stays a grid.
-			if (!pulling.length && this.magnets.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
+			if (!pulling.length && !b.driven && this.magnets.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
 				fx[i]! -= b.x * centering;
 				fy[i]! -= b.y * centering;
 			}
@@ -365,6 +385,8 @@ export class Space {
 			for (let j = i + 1; j < this.bodies.length; j++) {
 				const b = this.bodies[j]!;
 				if (b.hidden) continue;
+				// Two marbles in troughs part as marbles do (#marbles), round, not as boxes.
+				if (a.orbiting && b.orbiting) continue;
 				const A = this.box(a);
 				const B = this.box(b);
 				const dx = B.cx - A.cx;
@@ -380,10 +402,13 @@ export class Space {
 				// Two at exactly the same place separate along a direction their order fixes.
 				const px = d < 0.01 ? (j - i) * 0.1 : dx * push;
 				const py = d < 0.01 ? 0 : dy * push;
-				fx[i]! -= px;
-				fy[i]! -= py;
-				fx[j]! += px;
-				fy[j]! += py;
+				// A driven thing isn't pushed back: it pushes the other aside.
+				const ka = a.driven && !b.driven ? 0 : b.driven && !a.driven ? 2 : 1;
+				const kb = 2 - ka;
+				fx[i]! -= px * ka;
+				fy[i]! -= py * ka;
+				fx[j]! += px * kb;
+				fy[j]! += py * kb;
 			}
 		}
 		const px = new Float64Array(this.bodies.length);
@@ -397,10 +422,15 @@ export class Space {
 			const m = this.massOf(b);
 			b.vx = (b.vx + fx[i]! / m + W.gravity.x) * damping;
 			b.vy = (b.vy + fy[i]! / m + W.gravity.y) * damping;
+			// Friction: a thing slower than it stops, so nothing quivers at rest (not while fizz,
+			// which is meant to jiggle, is on).
+			if (!W.fizz && Math.hypot(b.vx, b.vy) < W.friction) b.vx = b.vy = 0;
+			if (b.driven > 0) b.driven--;
 			b.x += b.vx;
 			b.y += b.vy;
 			if (W.walls.on) bounced[i]! |= this.#walls(b);
 		});
+		this.#marbles();
 		const touching = this.#unoverlap();
 		// After the overlap pass, the walls again, and each thing's speed is how far it really
 		// moved, so things pressed together lose the speed they can't use and come to rest.
@@ -412,7 +442,7 @@ export class Space {
 			// put. Otherwise a steady pull into a crowd, undone by the overlap pass each step,
 			// leaves it quivering by a pixel or so and the space never comes to rest. Fizz is meant
 			// to jiggle, so not while it is on.
-			if (touching[i] && !bounced[i] && !W.fizz && Math.hypot(b.x - px[i]!, b.y - py[i]!) < STICTION && this.#clear(b, px[i]!, py[i]!)) {
+			if (touching[i] && !bounced[i] && !b.driven && !W.fizz && Math.hypot(b.x - px[i]!, b.y - py[i]!) < STICTION && this.#clear(b, px[i]!, py[i]!)) {
 				b.x = px[i]!;
 				b.y = py[i]!;
 				b.vx = b.vy = 0;
@@ -501,7 +531,8 @@ export class Space {
 					const fixedA = a.pinned || a.stuck;
 					const fixedB = b.pinned || b.stuck;
 					if (fixedA && fixedB) continue;
-					const sa = fixedA ? 0 : fixedB ? 1 : 0.5;
+					// A driven thing shoves the other aside, moving only a little itself.
+					const sa = fixedA ? 0 : fixedB ? 1 : a.driven && !b.driven ? 0.1 : b.driven && !a.driven ? 0.9 : 0.5;
 					const sb = 1 - sa;
 					// Along the axis of least overlap; two at one place part by their order.
 					if (ox < oy) {
@@ -525,37 +556,128 @@ export class Space {
 	}
 
 	/**
-	 * The slots of every magnet with orbitals, for the bodies it pulls best: ring after ring,
-	 * each holding as many as fit around it (a thing's size apart), best scores innermost, evenly
-	 * spaced, turned by the magnet's phase. A body pulled by several such magnets takes the one
-	 * that pulls it most.
+	 * The trough of every magnet with orbitals, for the bodies it pulls best: the troughs one
+	 * radius step apart (`orbitals` thing-sizes), each holding as many as fit around it (a
+	 * thing's size apart, and with dips no more than its dips), best scores innermost. A body
+	 * pulled by several such magnets takes the one that pulls it most. A held body (pinned) keeps
+	 * its place in the order, so grabbing one doesn't reshuffle the rest.
 	 */
-	#orbitals(): Map<Body, Vec> {
-		const out = new Map<Body, Vec>();
+	#orbitals(): Map<Body, Trough> {
+		const out = new Map<Body, Trough>();
 		const claimed = new Map<Body, number>();
 		for (const m of this.magnets) {
 			const p = m.params;
 			if (!p.enabled || !p.orbitals) continue;
 			m.phase += p.spin;
 			const mine = this.bodies
-				.filter((b) => !b.hidden && !b.pinned && m.pulls(b.thing))
+				.filter((b) => !b.hidden && m.pulls(b.thing))
 				.filter((b) => (claimed.get(b) ?? -1) < m.score(b.thing))
 				.sort((a, b) => m.score(b.thing) - m.score(a.thing) || a.thing.id.localeCompare(b.thing.id));
+			if (!mine.length) continue;
+			const size = Math.max(...mine.slice(0, 8).map((b) => b.size));
+			const step = size * Math.max(1.15, p.orbitals);
 			let i = 0;
 			for (let ring = 0; i < mine.length; ring++) {
-				const size = Math.max(...mine.slice(i, i + 8).map((b) => b.size));
-				const r = size * (p.orbitals + ring * 1.15);
-				const fit = Math.max(1, Math.floor((2 * Math.PI * r) / (size * 1.15)));
+				const r = step * (ring + 1);
+				const dips = 8 * (ring + 1);
+				const fits = Math.max(1, Math.floor((2 * Math.PI * r) / (size * 1.15)));
+				const fit = p.snap ? Math.min(fits, dips) : fits;
 				const here = mine.slice(i, i + fit);
-				here.forEach((b, j) => {
-					const a = m.phase + (j / here.length) * 2 * Math.PI + ring * 0.3;
-					out.set(b, { x: m.position.x + Math.cos(a) * r, y: m.position.y + Math.sin(a) * r });
+				for (const b of here) {
+					out.set(b, { magnet: m, r, dips, dip: 0 });
 					claimed.set(b, m.score(b.thing));
-				});
+				}
+				if (p.snap) this.#dips(here, out, m, dips);
 				i += fit;
 			}
 		}
 		return out;
+	}
+
+	/**
+	 * Each body in a trough with dips takes a dip of its own, the nearest one free, those nearest
+	 * a dip choosing first: two never settle in one dip, wedged against each other.
+	 */
+	#dips(here: Body[], out: Map<Body, Trough>, m: Magnet, dips: number): void {
+		const unit = (2 * Math.PI) / dips;
+		const at = (b: Body) => turn(Math.atan2(b.y - m.position.y, b.x - m.position.x) - m.phase) / unit;
+		const taken = new Set<number>();
+		const order = here.map((b) => ({ b, u: at(b) })).sort((x, y) => Math.abs(x.u - Math.round(x.u)) - Math.abs(y.u - Math.round(y.u)));
+		for (const { b, u } of order) {
+			// The free dips, nearest first.
+			let pick = Math.round(u);
+			for (let k = 0, best = Infinity; k < dips; k++) {
+				const c = Math.floor(u) - Math.floor(dips / 2) + k;
+				if (taken.has(((c % dips) + dips) % dips) || Math.abs(c - u) >= best) continue;
+				(best = Math.abs(c - u)), (pick = c);
+			}
+			taken.add(((pick % dips) + dips) % dips);
+			out.get(b)!.dip = m.phase + pick * unit;
+		}
+	}
+
+	/**
+	 * A body's push in its trough: toward the trough's radius, as hard as the magnet's strength,
+	 * and around it either into the nearest dip (snap; the dips turn with the spin) or, smooth,
+	 * toward the spin's speed (none with no spin: it rolls on until it slows).
+	 */
+	#trough(b: Body, t: Trough): Vec {
+		const m = t.magnet;
+		const p = m.params;
+		const k = ORBIT_PULL * Math.max(0, p.strength);
+		const dx = b.x - m.position.x;
+		const dy = b.y - m.position.y;
+		const d = Math.hypot(dx, dy);
+		const ux = d > 0.001 ? dx / d : 1;
+		const uy = d > 0.001 ? dy / d : 0;
+		const fr = (t.r - d) * k;
+		let ft = 0;
+		if (p.snap) ft = k * t.r * turn(t.dip - Math.atan2(dy, dx));
+		else if (p.spin) ft = (p.spin * t.r - (b.vx * -uy + b.vy * ux)) * 0.05;
+		return { x: ux * fr - uy * ft, y: uy * fr + ux * ft };
+	}
+
+	/**
+	 * Things in troughs are marbles: two that touch part along the line between them, by their
+	 * masses, and bounce a little; a held thing doesn't move, so it pushes the others along.
+	 */
+	#marbles(passes = 3): void {
+		const list = this.bodies.filter((b) => !b.hidden && (b.orbiting || (b.pinned && this.bodies.some((o) => o.orbiting))));
+		if (list.length < 2) return;
+		const bounce = 0.5;
+		for (let k = 0; k < passes; k++) {
+			let moved = false;
+			for (let i = 0; i < list.length; i++) {
+				const a = list[i]!;
+				for (let j = i + 1; j < list.length; j++) {
+					const b = list[j]!;
+					const fixedA = a.pinned || a.stuck;
+					const fixedB = b.pinned || b.stuck;
+					if (fixedA && fixedB) continue;
+					if (!a.orbiting && !b.orbiting) continue;
+					const dx = b.x - a.x;
+					const dy = b.y - a.y;
+					const d = Math.hypot(dx, dy);
+					const min = (a.size + b.size) / 2 + this.o.gap;
+					if (d >= min) continue;
+					const nx = d > 0.001 ? dx / d : 1;
+					const ny = d > 0.001 ? dy / d : 0;
+					const ma = this.massOf(a);
+					const mb = this.massOf(b);
+					const wa = fixedA ? 0 : fixedB ? 1 : mb / (ma + mb);
+					const wb = 1 - wa;
+					// Coming together, they bounce: the speed they meet at, partly given back.
+					const vn = k ? 0 : Math.min(0, (b.vx - a.vx) * nx + (b.vy - a.vy) * ny) * bounce;
+					const over = min - d - vn;
+					a.x -= nx * over * wa;
+					a.y -= ny * over * wa;
+					b.x += nx * over * wb;
+					b.y += ny * over * wb;
+					moved = true;
+				}
+			}
+			if (!moved) break;
+		}
 	}
 
 	/** Bounce a body off the walls, or wrap it around them. Returns 1 if it bounced across, 2 down, 3 both. */
@@ -645,7 +767,7 @@ export class Space {
 	arrangement(): Arrangement {
 		const bodies: Arrangement["bodies"] = {};
 		for (const b of this.bodies)
-			bodies[b.thing.id] = { x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, ...(b.pinned ? { pinned: true } : {}), ...(b.stuck ? { stuck: true } : {}) };
+			bodies[b.thing.id] = { x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, ...(b.pinned ? { pinned: true } : {}), ...(b.stuck ? { stuck: true } : {}), ...(b.scale !== 1 ? { scale: b.scale } : {}) };
 		return {
 			version: 1,
 			bodies,
@@ -665,6 +787,7 @@ export class Space {
 			b.vx = b.vy = 0;
 			b.pinned = !!at.pinned;
 			b.stuck = !!at.stuck;
+			b.scale = at.scale ?? 1;
 		}
 		this.magnets = a.magnets.map((m) => {
 			const mg = new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }, m.facet);

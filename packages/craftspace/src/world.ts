@@ -14,6 +14,8 @@
  *   space keeps finding better arrangements.
  * - **Home**: a spring back to where each thing was when the space was last arranged, so
  *   after a shake or an explosion everything finds its way back.
+ * - **Friction**: a thing moving slower than this stops, so things come to rest instead of
+ *   quivering (not while fizz is on).
  * - **Center**: a gentle pull toward the middle on things no magnet holds, while magnets hold
  *   others, so they don't drift away; 0 turns it off.
  * - **Walls**: a box around the space, which things bounce off (`bounce` sets how much of
@@ -37,6 +39,8 @@ export interface WorldParams {
 	walls: { on: boolean; wrap: boolean; x0: number; y0: number; x1: number; y1: number; bounce: number };
 	/** The pull toward the center on things no magnet holds, while magnets hold others; 0 is off. */
 	center: number;
+	/** A thing slower than this, in points per step, stops. */
+	friction: number;
 	seed: number;
 }
 
@@ -50,6 +54,7 @@ export const WORLD_DEFAULTS: WorldParams = {
 	home: 0,
 	walls: { on: false, wrap: false, x0: -1500, y0: -1000, x1: 1500, y1: 1000, bounce: 0.6 },
 	center: 0.002,
+	friction: 0.1,
 	seed: 1
 };
 
@@ -71,6 +76,7 @@ export const WORLD_SHEET: Record<string, { category: string; description: string
 	"walls.wrap": { category: "Walls", description: "Things leaving one side come back at the other" },
 	"walls.bounce": { category: "Walls", description: "How much speed a thing keeps when it bounces", min: 0, max: 1.2, step: 0.05 },
 	center: { category: "World", description: "The pull to the center on things no magnet holds (0 is off)", min: 0, max: 0.02, step: 0.0005 },
+	friction: { category: "World", description: "A thing slower than this stops, so nothing quivers at rest", min: 0, max: 2, step: 0.01 },
 	seed: { category: "World", description: "The seed for the world's randomness", min: 0, max: 1e9, step: 1 }
 };
 

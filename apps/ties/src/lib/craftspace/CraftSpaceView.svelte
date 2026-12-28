@@ -289,8 +289,9 @@
 		// Gone from the page (another page's view has taken over the space): stop.
 		if (!space || !canvas?.isConnected) return void (running = false);
 		let fastest = 0;
-		keysToThrust();
+		keysToCamera();
 		for (let i = 0; i < 3; i++) {
+			keysToThrust();
 			presences.step();
 			fastest = Math.max(fastest, space.step());
 		}
@@ -701,28 +702,42 @@
 		wake();
 	}
 
-	// Keys, while the space has the focus (click it first).
-	// Arrows push the thing you stand on (puck), or turn and thrust (turtle; T switches). Space
-	// jumps along your heading, held longer for further. Alt with an arrow hops to the nearest
-	// thing that way. H stops in mid-air and goes on. F follows you with the camera again. Enter
-	// opens the thing you stand on.
+	// Keys, while the space has the focus (click it first), as in SpaceCraft (InputManager.cs):
+	// - Arrows hop to the neighbor that way: the nearest thing in that quarter of the circle.
+	// - Shift and arrows push the thing you stand on (puck), or turn and thrust (turtle; T
+	//   switches); Caps Lock pushes without Shift, and Shift then hops. Held longer, the push
+	//   grows smoothly stronger. B brakes.
+	// - W A S D pan the view, Q and E zoom out and in (and , and .).
+	// - + and − make the thing you stand on bigger and smaller; 0 its own size again.
+	// - Space jumps along your heading, held longer for further. H stops in mid-air and goes on.
+	//   F follows you with the camera again. Enter opens the thing you stand on.
+
+	const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+	/** Whether the arrows push now: Shift, or Caps Lock without Shift. */
+	let pushing = false;
+	/** @param {KeyboardEvent} e */
+	const pushMode = (e) => e.shiftKey !== e.getModifierState('CapsLock');
+	/** The thing you stand on, a size bigger or smaller (k), or its own size (0). @param {number} k */
+	function resize(k) {
+		const b = presences.platform(me);
+		if (!b) return;
+		b.scale = k ? Math.min(6, Math.max(0.25, b.scale * k)) : 1;
+	}
 
 	/** @param {KeyboardEvent} e */
 	function keydown(e) {
 		if (!me) return;
 		const k = e.key;
-		if (k.startsWith('Arrow') && e.altKey) {
+		pushing = pushMode(e);
+		if (k in ARROWS) {
 			e.preventDefault();
-			const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
-			const to = d && presences.nextInDirection(me, d[0], d[1]);
-			if (to) presences.hopTo(me, to);
 			follow = true;
-			return wake();
-		}
-		if (k.startsWith('Arrow')) {
-			e.preventDefault();
-			held.add(k);
-			follow = true;
+			if (pushing) held.add(k);
+			else if (!e.repeat) {
+				const d = ARROWS[/** @type {keyof typeof ARROWS} */ (k)];
+				const to = presences.nextInDirection(me, d[0], d[1]);
+				if (to) presences.hopOnto(me, to);
+			}
 			return wake();
 		}
 		if (k === ' ') {
@@ -731,9 +746,15 @@
 			return;
 		}
 		const lower = k.toLowerCase();
-		if (lower === 'h') presences.hover(me);
+		if ('wasdqe,.b'.includes(lower) && lower.length === 1 && !e.metaKey && !e.ctrlKey) {
+			held.add(lower);
+			if (lower === 'b') follow = true;
+		} else if (lower === 'h') presences.hover(me);
 		else if (lower === 'f') follow = true;
 		else if (lower === 't') steering = steering === 'puck' ? 'turtle' : 'puck';
+		else if (k === '+' || k === '=') resize(1.25);
+		else if (k === '-' || k === '_') resize(1 / 1.25);
+		else if (k === '0') resize(0);
 		else if (k === 'Enter' && me.on) {
 			const b = presences.platform(me);
 			if (b) {
@@ -747,7 +768,11 @@
 
 	/** @param {KeyboardEvent} e */
 	function keyup(e) {
-		if (e.key.startsWith('Arrow')) held.delete(e.key);
+		pushing = pushMode(e);
+		held.delete(e.key);
+		held.delete(e.key.toLowerCase());
+		// Out of push mode, the arrows held stop pushing.
+		if (!pushing) for (const a of Object.keys(ARROWS)) held.delete(a);
 		if (e.key === ' ' && spaceDown) {
 			e.preventDefault();
 			// Held longer, a harder jump: a quarter second is a short hop, a second the longest.
@@ -759,12 +784,28 @@
 		}
 	}
 
-	/** The held arrows, as this frame's push. */
+	/** The held arrows, as this step's push, and B as its brake. */
 	function keysToThrust() {
 		if (!me || !held.size) return;
+		if (held.has('b')) presences.brake(me);
 		const L = held.has('ArrowLeft'), R = held.has('ArrowRight'), U = held.has('ArrowUp'), D = held.has('ArrowDown');
+		if (!(L || R || U || D)) return;
 		if (steering === 'puck') presences.pushPuck(me, (R ? 1 : 0) - (L ? 1 : 0), (D ? 1 : 0) - (U ? 1 : 0));
 		else presences.steerTurtle(me, (R ? 1 : 0) - (L ? 1 : 0), (U ? 1 : 0) - (D ? 0.5 : 0));
+	}
+
+	/** W A S D pan the view, by a share of what shows; Q and E (, and .) zoom about its middle. */
+	function keysToCamera() {
+		if (!held.size) return;
+		const dx = (held.has('d') ? 1 : 0) - (held.has('a') ? 1 : 0);
+		const dy = (held.has('s') ? 1 : 0) - (held.has('w') ? 1 : 0);
+		const z = (held.has('e') || held.has('.') ? 1 : 0) - (held.has('q') || held.has(',') ? 1 : 0);
+		if (!dx && !dy && !z) return;
+		follow = false;
+		camTo = null;
+		cam.x += (dx * 12) / cam.scale;
+		cam.y += (dy * 12) / cam.scale;
+		if (z) zoomAt(W / 2, H / 2, Math.exp(z * 0.03));
 	}
 
 	// The bar.
@@ -868,13 +909,13 @@
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}</span>
-		<span class="note keys" title="Click the space first">Right press for pie menus on anything · Arrows push your thing ({steering}, T switches) · Space jumps · Alt+arrow hops · H hovers · F follows · Enter opens</span>
+		<span class="note keys" title="Click the space first">Right press: pie menus · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>
 	</div>
 	<div class="stage" bind:this={box} style:height>
 		<canvas
 			bind:this={canvas}
 			tabindex="0"
-			aria-label="The space: arrows push the thing you stand on, Space jumps, Alt and an arrow hops, H hovers, F follows, T switches puck and turtle, Enter opens"
+			aria-label="The space: arrows hop to the next thing, Shift and arrows push the thing you stand on, B brakes, W A S D pan, Q and E zoom, plus and minus resize, Space jumps, H hovers, F follows, T switches puck and turtle, Enter opens"
 			onkeydown={keydown}
 			onkeyup={keyup}
 			onblur={() => held.clear()}

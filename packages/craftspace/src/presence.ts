@@ -8,7 +8,13 @@
  * - as a **puck**: push in a direction and the thing goes that way;
  * - as a **turtle**: turn, then thrust along the heading.
  * Every avatar on a thing pushes it, and their pushes add up, so people steering together move
- * it together, or rock it if they pull against each other.
+ * it together, or rock it if they pull against each other. A push held down grows smoothly
+ * stronger (up to `maxPower` times, over `ramp` steps), and while pushed a thing goes where it is
+ * pushed: no magnet pulls it, and it shoves the others aside. Braking slows the thing (or, in
+ * flight, the avatar) to a stop. An avatar standing still has no effect on anything.
+ *
+ * An avatar **hops** to a neighbor: the nearest thing in a direction (within the quarter of the
+ * circle around it), flying straight to it and landing on it, wherever it has moved meanwhile.
  *
  * An avatar **jumps**: it leaves its thing along its heading, at a speed that sets how far it
  * goes, and flies. In flight it can be steered, stopped in mid-air to look around, and sent on
@@ -41,11 +47,19 @@ export interface Avatar {
 	left: string | null;
 	/** Steps since it jumped. */
 	airtime: number;
+	/** Steps it has pushed without letting go, for the push's ramp. */
+	pushing: number;
+	/** The thing it is hopping to, by id: it flies to it and lands on it. */
+	target: string | null;
+	/** Braking this step. */
+	braking: boolean;
 }
 
 export interface PresenceOptions {
-	/** How hard a push moves a thing. */
+	/** How hard a push moves an avatar in flight. */
 	push?: number;
+	/** How hard a push (a tap's, before the ramp) moves the thing an avatar stands on. */
+	shove?: number;
 	/** How fast a turtle turns, radians per step. */
 	turn?: number;
 	/** Drag on a flying avatar, per step. */
@@ -54,6 +68,16 @@ export interface PresenceOptions {
 	landSpeed?: number;
 	/** The jump's speed for a jump of power 1. */
 	jumpSpeed?: number;
+	/** Steps of pushing without letting go to reach full power. */
+	ramp?: number;
+	/** A push held for `ramp` steps is this many times as strong as a tap. */
+	maxPower?: number;
+	/** Steps a thing stays driven after the last push. */
+	drive?: number;
+	/** Speed kept each step while braking. */
+	brake?: number;
+	/** Fastest a hop flies, per step. */
+	hopSpeed?: number;
 }
 
 export class Presences {
@@ -61,11 +85,11 @@ export class Presences {
 	o: Required<PresenceOptions>;
 
 	constructor(public space: Space, o: PresenceOptions = {}) {
-		this.o = { push: 1.5, turn: 0.08, airDrag: 0.97, landSpeed: 2, jumpSpeed: 26, ...o };
+		this.o = { push: 1.5, shove: 0.4, turn: 0.08, airDrag: 0.97, landSpeed: 2, jumpSpeed: 26, ramp: 240, maxPower: 6, drive: 20, brake: 0.8, hopSpeed: 30, ...o };
 	}
 
 	add(a: Partial<Avatar> & { id: string; soul?: string }): Avatar {
-		const av: Avatar = { soul: a.id, name: a.id, color: "#7fffd4", on: null, x: 0, y: 0, vx: 0, vy: 0, heading: -Math.PI / 2, hovering: false, thrust: { x: 0, y: 0 }, left: null, airtime: 0, ...a };
+		const av: Avatar = { soul: a.id, name: a.id, color: "#7fffd4", on: null, x: 0, y: 0, vx: 0, vy: 0, heading: -Math.PI / 2, hovering: false, thrust: { x: 0, y: 0 }, left: null, airtime: 0, pushing: 0, target: null, braking: false, ...a };
 		this.avatars.push(av);
 		return av;
 	}
@@ -96,6 +120,18 @@ export class Presences {
 		a.x = a.y = a.vx = a.vy = 0;
 		a.hovering = false;
 		a.left = null;
+		a.target = null;
+	}
+
+	/** Brake this step: the thing it stands on, or itself in flight, slows to a stop. */
+	brake(a: Avatar): void {
+		a.braking = true;
+	}
+
+	/** How strong its push is now: a tap is 1, growing smoothly while it is held. */
+	power(a: Avatar): number {
+		const t = Math.min(1, a.pushing / this.o.ramp);
+		return 1 + (this.o.maxPower - 1) * t * t * (3 - 2 * t);
 	}
 
 	/** Push as a puck: in a direction, this step. */
@@ -116,6 +152,7 @@ export class Presences {
 		const b = this.platform(a);
 		a.left = a.on;
 		a.airtime = 0;
+		a.target = null;
 		a.on = null;
 		a.x = p.x;
 		a.y = p.y;
@@ -140,12 +177,40 @@ export class Presences {
 		const pushes = new Map<Body, Vec>();
 		for (const a of this.avatars) {
 			const b = this.platform(a);
+			const pushed = !!(a.thrust.x || a.thrust.y);
+			a.pushing = pushed ? a.pushing + 1 : 0;
 			if (b) {
+				if (a.braking && !b.pinned) {
+					b.vx *= this.o.brake;
+					b.vy *= this.o.brake;
+					b.driven = Math.max(b.driven, this.o.drive);
+				}
 				// Standing still is no push: the platform rests as any other thing does.
-				if (!a.thrust.x && !a.thrust.y) continue;
-				const p = pushes.get(b) ?? { x: 0, y: 0 };
-				pushes.set(b, { x: p.x + a.thrust.x, y: p.y + a.thrust.y });
+				if (pushed) {
+					const k = this.power(a);
+					const p = pushes.get(b) ?? { x: 0, y: 0 };
+					pushes.set(b, { x: p.x + a.thrust.x * k, y: p.y + a.thrust.y * k });
+				}
+			} else if (a.target) {
+				// Hopping: straight to the thing, slowing as it comes near, and onto it.
+				const to = this.space.bodies.find((o) => o.thing.id === a.target);
+				if (!to || to.hidden) a.target = null;
+				else {
+					const dx = to.x - a.x;
+					const dy = to.y - a.y;
+					const d = Math.hypot(dx, dy);
+					if (d < Math.max(2, to.size * 0.05)) this.land(a, to.thing.id);
+					else {
+						const v = Math.min(this.o.hopSpeed, Math.max(this.o.landSpeed, d * 0.25));
+						a.vx = (dx / d) * v;
+						a.vy = (dy / d) * v;
+						a.x += a.vx;
+						a.y += a.vy;
+						a.heading = Math.atan2(dy, dx);
+					}
+				}
 			} else if (!a.hovering) {
+				if (a.braking) (a.vx *= this.o.brake), (a.vy *= this.o.brake);
 				a.vx = (a.vx + a.thrust.x * this.o.push) * this.o.airDrag;
 				a.vy = (a.vy + a.thrust.y * this.o.push) * this.o.airDrag;
 				a.x += a.vx;
@@ -158,19 +223,21 @@ export class Presences {
 					const under = this.space.bodyAt({ x: a.x, y: a.y }) ?? this.nearest({ x: a.x, y: a.y }, this.space.o.baseSize * 1.5);
 					if (under && under.thing.id !== a.left) this.land(a, under.thing.id);
 				}
-			} else if (a.thrust.x || a.thrust.y) {
+			} else if (pushed) {
 				// Hovering, a push sends it on.
 				a.hovering = false;
 				a.vx = a.thrust.x * this.o.push * 4;
 				a.vy = a.thrust.y * this.o.push * 4;
 			}
 			a.thrust = { x: 0, y: 0 };
+			a.braking = false;
 		}
 		for (const [b, p] of pushes) {
 			if (b.pinned || b.hidden) continue;
-			b.vx += p.x * this.o.push;
-			b.vy += p.y * this.o.push;
+			b.vx += p.x * this.o.shove;
+			b.vy += p.y * this.o.shove;
 			b.stuck = false;
+			b.driven = this.o.drive;
 			if (Math.hypot(b.vx, b.vy) > this.space.o.flying) b.flying = true;
 			b.home = { x: b.x, y: b.y };
 		}
@@ -188,25 +255,46 @@ export class Presences {
 		return best;
 	}
 
-	/** The shown thing nearest in a direction from an avatar, for hopping to it. */
+	/**
+	 * The neighbor in a direction: of the shown things in that quarter of the circle around the
+	 * avatar (further along the direction than across it), the nearest, as SpaceCraft's arrow
+	 * keys chose (CollectionLayoutGrid.GetNextItemId). Things at least as big as the one it
+	 * stands on come first, so a hop doesn't stop on a dot.
+	 */
 	nextInDirection(a: Avatar, dx: number, dy: number): Body | undefined {
 		const p = this.where(a);
 		const len = Math.hypot(dx, dy) || 1;
 		const ux = dx / len;
 		const uy = dy / len;
+		const min = (this.platform(a)?.size ?? this.space.o.baseSize) * 0.5;
 		let best: Body | undefined;
-		let score = Infinity;
+		let bestBig: Body | undefined;
+		let d0 = Infinity;
+		let d1 = Infinity;
 		for (const b of this.space.bodies) {
 			if (b.hidden || b.thing.id === a.on) continue;
 			const vx = b.x - p.x;
 			const vy = b.y - p.y;
 			const along = vx * ux + vy * uy;
-			if (along <= 0) continue;
 			const across = Math.abs(vx * uy - vy * ux);
-			const s = along + across * 2.5;
-			if (s < score) (score = s), (best = b);
+			if (along <= 0 || across >= along) continue;
+			const d = Math.hypot(vx, vy);
+			if (d < d0) (d0 = d), (best = b);
+			if (b.size >= min && d < d1) (d1 = d), (bestBig = b);
 		}
-		return best;
+		return bestBig ?? best;
+	}
+
+	/** Hop to a thing: fly straight to it and land on it. */
+	hopOnto(a: Avatar, b: Body): void {
+		const p = this.where(a);
+		a.left = a.on;
+		a.on = null;
+		a.x = p.x;
+		a.y = p.y;
+		a.hovering = false;
+		a.target = b.thing.id;
+		a.heading = Math.atan2(b.y - p.y, b.x - p.x);
 	}
 
 	/** Aim an avatar's heading at a thing and jump just hard enough to reach it. */
