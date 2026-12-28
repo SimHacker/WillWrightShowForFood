@@ -466,7 +466,16 @@ export class Catalog {
 	/** A child node worth showing: an enabled entry, or a folder that is declared or holds one. */
 	#shows(node: CatalogNode, all: boolean | undefined): boolean {
 		if (node.entry && listed(node.entry, all)) return true;
-		return node.children.length > 0 || (!node.entry && this.#folders.has(node.path));
+		// A folder with nothing listed in it shows only while it holds no entries at all, a
+		// folder still to be filled; one whose entries are all unlisted is unlisted too.
+		return node.children.length > 0 || (!node.entry && this.#folders.has(node.path) && !this.#holdsEntries(node.path));
+	}
+
+	/** Whether any entry, listed or not, lives in a folder or under it. */
+	#holdsEntries(path: string): boolean {
+		const under = path ? `${path}/` : "";
+		for (const p of this.#byPath.keys()) if (p.startsWith(under) && p !== path) return true;
+		return false;
 	}
 
 	#node(path: string, link: boolean, entry: Entry | undefined, all?: boolean): CatalogNode {
