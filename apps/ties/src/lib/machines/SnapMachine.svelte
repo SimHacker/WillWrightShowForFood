@@ -560,6 +560,13 @@
 		margin: 0;
 		padding-left: 1.1rem;
 	}
+	.machines li {
+		margin: 0.2rem 0;
+		line-height: 1.6;
+	}
+	.machines button {
+		padding: 0.1rem 0.5rem;
+	}
 	.machines span {
 		opacity: 0.7;
 	}

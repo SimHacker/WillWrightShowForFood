@@ -68,6 +68,12 @@
 		outline: 2px solid #2563eb;
 		outline-offset: 2px;
 	}
+	/* Buttons never run together, side by side or line above line: a little room on every side.
+	   :where() gives it no weight, so a component that sets its own margin (a toolbar's tight row)
+	   keeps it. */
+	:global(:where(button)) {
+		margin: 2px;
+	}
 	:global(button::-moz-focus-inner) {
 		border: 0;
 	}

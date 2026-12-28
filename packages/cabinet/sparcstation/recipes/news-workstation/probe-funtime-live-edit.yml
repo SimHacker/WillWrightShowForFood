@@ -1,0 +1,28 @@
+recipe: probe-funtime-live-edit
+about: >
+  The published SimCity on Funtime, as the Machine Room serves it: resumes its snapshot on the
+  published disks, presses Meta-E over the scenario chooser as a person would (the Type 5's
+  left diamond key), clicks a scenario button, and pictures what edit mode shows, and the right
+  button's menu there. Saves nothing.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcity-funtime.zip }
+steps:
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [260, 600]
+    note: the chooser's "Select a Scenario" title, which does nothing, so the stack has the keyboard
+  - wait: 2
+  - type: "{MetaLeft+KeyE}"
+  - wait: 5
+  - wait: { stable: 3, screen: 2 }
+  - shot: meta-e
+  - home
+  - click: [97, 720]
+    note: the Dullsville scenario button
+  - wait: 3
+  - wait: { stable: 3, screen: 2 }
+  - shot: clicked
+  - home
+  - drag: { from: [260, 600], to: [260, 600], button: right }
+  - wait: 2
+  - shot: menu
