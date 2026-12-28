@@ -55,6 +55,16 @@ This is driven by Soul City, the MOOLLM world whose characters travel into games
 bridges. The aim is bridges to all games, past and present, and the Apple ][ cloud is where
 many of them start.
 
+**The first batch** (queued, Don, 28 December 2026): ten or more important, beautiful games, such
+as Bill Budge's Pinball Construction Set and Raster Blaster, the best Pac-Man and the best Space
+Invaders, Hard Hat Mack, Lode Runner, Choplifter, Karateka. Then a pipeline: a tool that boots a
+disk, finds its title and play screens, takes the pictures, and writes the entry, so the
+thousands of preserved disks can follow.
+
+**Cracker screens as art.** Many preserved disks boot first into the screen of the group that
+cracked them, with its name, its greetings and its art. Those screens are kept and shown as part
+of the history, the way Amsterdam's STRAAT museum shows graffiti: the patina of piracy.
+
 Then a magnet for "apple2" gathers a large, colorful cloud of them. Inside that cloud, magnets
 for genres, years and publishers sort them further.
 

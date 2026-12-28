@@ -352,6 +352,20 @@ Besides the magnets, the space has a world of forces on everything at once
 There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
 and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
 
+**To do: magnets as a simplicial complex, and things as cursors between them, two ways.** Don
+Hopkins, 28 December 2026. The magnets are the vertices of a simplicial complex projected onto
+the plane, and each thing is a cursor that interpolates between them: where it sits is a blend of
+the magnets it is between, in generalized barycentric coordinates, as the liminal addresses of
+[Pie Menu Memory Palaces](https://github.com/SimHacker/moollm/blob/main/designs/pie-stack-views/PIE-MENU-MEMORY-PALACES.md#n-handles-generalized-barycentric-coordinates)
+are. It works both ways:
+- **Meaning to place**: a thing's tag weights, how much it is "tops-10" or "education", set where
+  the magnets pull it, as now.
+- **Place to meaning**: moving a thing moves its weights. As a thing approaches the "tops-10"
+  magnet, its "tops-10" weight approaches 1. Dragging a thing between two magnets says it is
+  partly each, and that can be saved as data about the thing, not only as a position.
+- **Driven dynamically**: an agent, a Snap! script or a phone can move the cursor, and the weights
+  follow; or set the weights, and the thing moves.
+
 **To do: city layouts that grow.** A layout for many things, like a city: blocks of a set number
 of things, streets between them, and other topologies (hex grids, irregular grids). It is
 shaped by Perlin noise or by layers from a game like SimCity (land value, terrain, zones).
