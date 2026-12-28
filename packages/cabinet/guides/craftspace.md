@@ -2,7 +2,7 @@
 
 CraftSpace shows a collection of things as pictures spread over a plane that you can pan and
 zoom. Searches act like magnets: each one pulls the things that match it, and the better a
-thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog, starting as a grid with no magnets, for you to add them:
+thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog, starting with a magnet for each machine, each thing on exactly one:
 every machine, operating system, program and world in it, each with its picture.
 
 CraftSpace is a fresh start on SpaceCraft, an explorer for the Internet Archive's book
@@ -35,7 +35,8 @@ it takes the keys.
 Press the right button on anything, at any distance, for its pie menu; flick toward an item and
 let go, or let go in place and click one.
 - **On a thing**: land here (your avatar hops over), open in a new tab, pin, its places, kick,
-  a magnet for its topic, its guide, focus.
+  **Magnet for…** (a magnet beside it for any of its tags, or for words), its guides, and the
+  collection's own slice.
 - **On a magnet**, a tree of pies. North is **Strength**, east **Reach**, south **Swirl**,
   southeast **Spin**, west **Shape** (hole, softness, pickiness), northeast on or off, northwest
   orbitals, southwest **Delete** (it asks again, its Yes the other way). Every setting's own pie
@@ -50,8 +51,9 @@ let go, or let go in place and click one.
   Guide here, and everything by the same people; for the books, Read it, and magnets for the same
   author, year or subject.
 - **On the empty space**: gravity, a whirlpool here (pull out for stronger), explode here (pull
-  out for bigger), shake (pull out for harder), a grid, a magnet here for any words or a
-  `facet:value`, crystal growth and fizz.
+  out for bigger), shake (pull out for harder), a grid, **Magnet here** (a pie: Words, for
+  words in the title, the description or both; and a slice for each tag, such as system, topic or
+  year, with its values), crystal growth and fizz.
 
 ## Things and magnets
 
@@ -63,12 +65,11 @@ let go, or let go in place and click one.
 - **Show** takes a tag expression and shows only what matches: `topic:education`,
   `by:don-hopkins`, `(system:its or system:tops-10) zork`, `topic:education -system:squeakjs`.
   The rest shrink to dots. Empty, it shows the page's own view again.
-- **Guides** sprout beside a thing when you come close enough to see its card: its own guide in
-  bold, and the guides it shares with its system and with everything, smaller. Each opens in a
-  new tab.
-- **Stacks**: a thing listed in several places in the catalog has others stacked behind it and a
-  blue badge with the number. Click the badge for a pie menu of its places, and choose one to go
-  there. Dashed pink lines show which magnets are pulling it.
+- **Guides** are in a thing's pie: its own guide first, then the ones it shares with its system
+  and with everything, each with a link pie for how to open it.
+- **Stacks**: a thing listed in several places in the catalog has others stacked behind it. Its
+  pie's **Places** is a pie of them; choose one to go there. Dashed pink lines show which
+  magnets are pulling it.
 - **Drag** a picture to move it. Let go while moving and it flies off with the speed you gave
   it, over the others, until it slows down and lands. Pictures never cover each other.
 - **Magnets** are the pink rings with names. Drag one, and what it pulls follows it.
@@ -92,6 +93,7 @@ The buttons act on everything at once:
 - **Reset** forgets your arrangement and starts again.
 
 Below the space are panels for every effect (gravity, walls, swirl, fizz, wind, home, crystal and
-the world's seed), each setting a slider. A button that turns an effect on opens its panel.
+the world), each setting a slider. The World panel's **center pull** draws things no magnet holds
+toward the middle so they don't drift away; set it to zero to turn it off. A button that turns an effect on opens its panel.
 
 Your arrangement is kept in this browser, so the space opens as you left it.

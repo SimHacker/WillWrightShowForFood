@@ -54,7 +54,7 @@ export interface Body {
 export interface Arrangement {
 	version: 1;
 	bodies: Record<string, { x: number; y: number; pinned?: boolean; stuck?: boolean }>;
-	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams>; facet?: string }[];
+	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams>; facet?: string; field?: "title" | "text" | "all" }[];
 	world?: DeepPartial<WorldParams>;
 	/** Diffusion-limited aggregation's settings, when it was on. */
 	aggregate?: Aggregate;
@@ -78,7 +78,6 @@ export interface SpaceOptions {
 	/** How much bigger a full match makes it. */
 	grow?: number;
 	damping?: number;
-	centering?: number;
 	separation?: number;
 	restSpeed?: number;
 	/** Within this many body sizes of a magnet, its pull eases off. */
@@ -109,7 +108,7 @@ export class Space {
 
 	constructor(things: readonly Thing[], o: SpaceOptions = {}) {
 		const { world: w, ...rest } = o;
-		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, inflate: 0.06, deflate: 0.12, jiggle: 0.55, ...rest };
+		this.o = { baseSize: 64, grow: 1, damping: 0.85, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, inflate: 0.06, deflate: 0.12, jiggle: 0.55, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
 		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false, openH: 0, extraH: 0, extraV: 0 }));
@@ -292,7 +291,8 @@ export class Space {
 		this.sizes();
 		this.t++;
 		const inflating = this.#inflate();
-		const { damping, centering, separation } = this.o;
+		const { damping, separation } = this.o;
+		const centering = this.world.center;
 		const W = this.world;
 		const gust = 1 + W.gusts * Math.sin(this.t * 0.013) * Math.sin(this.t * 0.0071 + 1.3);
 		const fx = new Float64Array(this.bodies.length);
@@ -612,7 +612,7 @@ export class Space {
 		return {
 			version: 1,
 			bodies,
-			magnets: this.magnets.map((m) => ({ id: m.id, search: m.search, x: m.position.x, y: m.position.y, params: { ...m.params }, ...(m.facet ? { facet: m.facet } : {}) })),
+			magnets: this.magnets.map((m) => ({ id: m.id, search: m.search, x: m.position.x, y: m.position.y, params: { ...m.params }, ...(m.facet ? { facet: m.facet } : {}), ...(m.field !== "all" ? { field: m.field } : {}) })),
 			world: structuredClone(this.world),
 			...(this.aggregate.on ? { aggregate: { ...this.aggregate } } : {})
 		};
@@ -629,7 +629,11 @@ export class Space {
 			b.pinned = !!at.pinned;
 			b.stuck = !!at.stuck;
 		}
-		this.magnets = a.magnets.map((m) => new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }, m.facet));
+		this.magnets = a.magnets.map((m) => {
+			const mg = new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }, m.facet);
+			if (m.field) mg.field = m.field;
+			return mg;
+		});
 		this.world = worldOf(a.world);
 		this.#rand = rng(this.world.seed);
 		this.aggregate = a.aggregate ? { ...a.aggregate } : { ...this.aggregate, on: false };

@@ -100,6 +100,11 @@ export class Magnet {
 	 * 4.1.4 and "its" doesn't pull everything whose description says "its".
 	 */
 	facet: string | undefined;
+	/**
+	 * Where a word search looks: the title, the description (the thing's text), or both and the
+	 * tags too ("all", the default).
+	 */
+	field: "title" | "text" | "all" = "all";
 	#search = "";
 	#searchWords: string[] = [];
 	#scores = new Map<string, number>();
@@ -129,7 +134,10 @@ export class Magnet {
 		let s = this.#scores.get(thing.id);
 		if (s === undefined) {
 			if (this.facet) s = (thing.facets[this.facet] ?? []).some((v) => v.toLowerCase() === this.#search.toLowerCase()) ? 1 : 0;
-			else s = this.#searchWords.length ? scoreWords(this.#searchWords, thingWords(thing)) : 0;
+			else if (!this.#searchWords.length) s = 0;
+			else if (this.field === "title") s = scoreWords(this.#searchWords, words(`${thing.title} ${thing.label ?? ""}`));
+			else if (this.field === "text") s = scoreWords(this.#searchWords, thing.text.flatMap((t) => words(t)));
+			else s = scoreWords(this.#searchWords, thingWords(thing));
 			this.#scores.set(thing.id, s);
 		}
 		return s;

@@ -374,3 +374,16 @@ test("a card inflates its thing's shape smoothly, pushing the one below away, an
 	for (let i = 0; i < 200; i++) s.step();
 	assert.ok(top.extraH < 1, "deflated");
 });
+
+test("a word magnet can search the title, the description, or both", async () => {
+	const { Magnet } = await import("./magnet.js");
+	const t = thing({ id: "w", title: "Robots of Dawn", text: ["A detective story on Aurora"] });
+	const m = new Magnet("m", "aurora");
+	assert.equal(m.score(t), 1);
+	const title = new Magnet("t", "aurora");
+	title.field = "title";
+	assert.equal(title.score(t), 0);
+	const text = new Magnet("x", "robots");
+	text.field = "text";
+	assert.equal(text.score(t), 0);
+});

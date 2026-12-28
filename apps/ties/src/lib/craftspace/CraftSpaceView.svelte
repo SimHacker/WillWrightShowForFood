@@ -26,8 +26,7 @@
 	// (until a hand takes over). Near enough, a thing shows its card: title, description, tags.
 	//
 	// A thing listed in several places (its links with rel "in") is a stack: one thing, with the
-	// others behind it and a badge saying how many. Click the badge for a pie menu of its places;
-	// choose one to go there (`onplace`). Lines also run
+	// others behind it. Its pie's Places is a pie of them; choose one to go there (`onplace`). Lines also run
 	// from a thing in focus to every magnet that pulls it, so you see what draws it where.
 	//
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
@@ -37,7 +36,7 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { linkPie, magnetPie, placesPie, spacePie, thingPie } from './pies.js';
+	import { linkPie, magnetPie, spacePie, thingPie } from './pies.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
@@ -51,7 +50,7 @@
 
 	/** Stacks opened to show their places, by thing id. */
 	const opened = new Set();
-	/** Where the badges and chips were drawn, in screen pixels, for clicking; `open` chips open in a new tab. @type {{ kind: 'badge' | 'chip', x: number, y: number, w: number, h: number, id: string, url?: string, title?: string, open?: boolean }[]} */
+	/** Where the guides' links were drawn, in screen pixels, for clicking; a click gives the link pie. @type {{ kind: 'chip', x: number, y: number, w: number, h: number, id: string, url?: string, title?: string, open?: boolean }[]} */
 	let hits = [];
 	/** @param {import('@wwsff/craftspace').Thing} t */
 	const placesOf = (t) => t.links.filter((l) => l.rel === 'in');
@@ -110,12 +109,17 @@
 	/** The pie up, where it was opened, and what it is on. @type {{ x: number, y: number, pie: any, lock: boolean } | null} */
 	let pieAt = $state(null);
 
-	/** A magnet for words, or for one value of a facet ("system:its"), at a place. @param {string} q @param {{x:number,y:number}} at @param {string} [facet] */
-	function addMagnet(q, at, facet) {
+	/**
+	 * A magnet for words, or for one value of a facet ("system:its"), at a place; a word magnet
+	 * looks in the title, the description, or both and the tags (`field`).
+	 * @param {string} q @param {{x:number,y:number}} at @param {string} [facet] @param {'title' | 'text' | 'all'} [field]
+	 */
+	function addMagnet(q, at, facet, field) {
 		const m = /^([a-z][\w-]*):(.+)$/i.exec(q.trim());
 		const mg = space.addMagnet(m ? m[2] : q.trim(), at);
 		if (m) mg.facet = m[1];
 		else if (facet) mg.facet = facet;
+		if (field && !mg.facet) mg.field = field;
 		wake();
 	}
 
@@ -130,7 +134,7 @@
 			? magnetPie({ space, magnet, wake })
 			: body
 				? thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 
@@ -479,28 +483,6 @@
 			carded.add(b);
 		}
 		for (const b of space.bodies) if (!carded.has(b)) b.openH = 0;
-		for (const { b, px } of cards) sprout(g, b, px);
-		// Badges on stacks, and the places of the open ones fanned out around them.
-		g.textAlign = 'center';
-		for (const b of space.bodies) {
-			if (b.hidden) continue;
-			const places = placesOf(b.thing);
-			const px = b.size * cam.scale;
-			if (places.length < 2 || px < 20) continue;
-			const cx = (b.x - cam.x) * cam.scale + W / 2;
-			const cy = (b.y - cam.y) * cam.scale + H / 2;
-			const bx = cx + px / 2;
-			const by = cy - px / 2;
-			// A badge: how many places; a click on it gives a pie menu of them.
-			g.beginPath();
-			g.arc(bx, by, 10, 0, 2 * Math.PI);
-			g.fillStyle = '#2a6f99';
-			g.fill();
-			g.font = 'bold 11px system-ui, sans-serif';
-			g.fillStyle = '#fff';
-			g.fillText(String(places.length), bx, by + 4);
-			hits.push({ kind: 'badge', x: bx - 11, y: by - 11, w: 22, h: 22, id: b.thing.id });
-		}
 		g.textAlign = 'left';
 		g.textAlign = 'center';
 		g.font = 'bold 13px system-ui, sans-serif';
@@ -546,39 +528,6 @@
 			g.fillText(l.text, left + 6, y - 4);
 		}
 		return h;
-	}
-
-	/**
-	 * A thing's guides, sprouting beside its picture: its own first and larger, the shared ones
-	 * smaller, each opening in a new tab. Drawn after every card, so no card covers them.
-	 * @param {CanvasRenderingContext2D} g @param {import('@wwsff/craftspace').Body} b @param {number} px
-	 */
-	function sprout(g, b, px) {
-		const left = (b.x - cam.x) * cam.scale + W / 2 - px / 2;
-		const guides = b.thing.links.filter((l) => l.rel === 'guide' || l.rel === 'guide-shared');
-		let gy = (b.y - cam.y) * cam.scale + H / 2 - px / 2;
-		const gx = left + px + 14;
-		for (const l of guides) {
-			const own = l.rel === 'guide';
-			const size = own ? 14 : 11;
-			g.font = `${own ? 'bold ' : ''}${size}px system-ui, sans-serif`;
-			const t = `📖 ${l.title ?? 'Guide'}`;
-			const tw = g.measureText(t).width + 14;
-			const hh = size + 12;
-			g.strokeStyle = own ? 'rgba(255,233,79,0.9)' : 'rgba(255,233,79,0.45)';
-			g.lineWidth = 1;
-			g.beginPath();
-			g.moveTo(left + px, gy + hh / 2);
-			g.lineTo(gx, gy + hh / 2);
-			g.stroke();
-			g.fillStyle = own ? 'rgba(48,42,10,0.95)' : 'rgba(30,28,12,0.85)';
-			g.fillRect(gx, gy, tw, hh);
-			g.strokeRect(gx, gy, tw, hh);
-			g.fillStyle = own ? '#ffe94f' : '#d8cf8a';
-			g.fillText(t, gx + 7, gy + size + 3);
-			hits.push({ kind: 'chip', x: gx, y: gy, w: tw, h: hh, id: b.thing.id, url: l.url, title: l.title, open: true });
-			gy += hh + 6;
-		}
 	}
 
 	/** Text broken into lines that fit a width. @param {CanvasRenderingContext2D} g @param {string} text @param {number} width */
@@ -640,15 +589,11 @@
 			drag = null;
 			return;
 		}
-		// Badges and chips first: they are drawn on top.
+		// The guides' links beside a card first: they are drawn on top.
 		for (let i = hits.length - 1; i >= 0; i--) {
 			const h = hits[i];
 			if (p.x < h.x || p.x > h.x + h.w || p.y < h.y || p.y > h.y + h.h) continue;
-			if (h.kind === 'badge') {
-				// Its places, as a pie menu: flick toward one and let go to go there.
-				const b = space.bodies.find((x) => x.thing.id === h.id);
-				if (b) pieAt = { x: e.clientX, y: e.clientY, pie: placesPie(b.thing, (url) => (onplace ? onplace(url) : window.open(url, '_blank', 'noopener'))), lock: lockFor(e) };
-			} else if (h.url) {
+			if (h.url) {
 				if (h.open) pieAt = { x: e.clientX, y: e.clientY, pie: linkPie({ url: h.url, title: h.title, presences, me, onplace, wake }), lock: false };
 				else if (onplace) onplace(h.url);
 				else window.open(h.url, '_blank', 'noopener');

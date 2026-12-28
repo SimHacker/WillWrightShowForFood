@@ -9,8 +9,52 @@
  * Every action is also a command any other controller could send (the keyboard, a phone, Snap!,
  * an agent); this module is one way in.
  */
-import { pie } from '@hyperties/pie';
-import { MAGNET_DEFAULTS } from '@wwsff/craftspace';
+import { pie, withMore } from '@hyperties/pie';
+import { facetCounts, MAGNET_DEFAULTS } from '@wwsff/craftspace';
+
+/** Facets not worth a magnet. */
+const NOT_MAGNETS = new Set(['runnable']);
+
+/**
+ * A word magnet's pie: where the words are looked for. North both, east the title, west the
+ * description; each asks for the words (offering what is in the bar's search field).
+ * @param {(q: string, field: 'title' | 'text' | 'all') => void} make @param {string} [suggest]
+ */
+function wordsPie(make, suggest = '') {
+	const ask = (field, where) => () => {
+		const q = prompt(`A magnet for words in ${where}:`, suggest);
+		if (q?.trim()) make(q.trim(), field);
+	};
+	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Words' }, [
+		{ label: 'Title and description', about: 'Words found in the title, the description or the tags', action: ask('all', 'the title, the description or the tags') },
+		{ label: 'Title', about: 'Words found in the title only', action: ask('title', 'the title') },
+		undefined,
+		{ label: 'Description', about: 'Words found in the description only', action: ask('text', 'the description') }
+	]);
+}
+
+/**
+ * The pie for making a magnet: Words north, then a slice for each facet the things shown have
+ * (system, topic, year, who made it...), most common first, each a pie of its values, most
+ * common first, the rest behind More.
+ * @param {any[]} things @param {(q: string, facet?: string, field?: 'title' | 'text' | 'all') => void} make @param {string} [suggest]
+ */
+export function newMagnetPie(things, make, suggest = '') {
+	const counts = facetCounts(things);
+	const facets = Object.entries(counts)
+		.filter(([f, vs]) => !NOT_MAGNETS.has(f) && Object.keys(vs).length >= 1)
+		.sort((a, b) => Object.values(b[1]).reduce((x, y) => x + y, 0) - Object.values(a[1]).reduce((x, y) => x + y, 0))
+		.slice(0, 7);
+	const facetItem = ([f, vs]) => {
+		const values = Object.entries(vs).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+		const items = values.map(([v, n]) => ({ label: v, about: `A magnet for ${f}:${v} (${n})`, action: () => make(v, f) }));
+		return { label: f, about: `A magnet for one ${f}: ${values.slice(0, 5).map(([v]) => v).join(', ')}${values.length > 5 ? '…' : ''}`, submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 80, fit: true }, label: f }, withMore(items, 8)) };
+	};
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 80 }, label: 'New magnet' }, [
+		{ label: 'Words', about: 'A magnet for words you type, in the title, the description or both', submenu: wordsPie((q, field) => make(q, undefined, field), suggest) },
+		...facets.map(facetItem)
+	]);
+}
 
 const SMOOTH = (step = 40) => ({ step, smooth: true });
 const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
@@ -41,14 +85,14 @@ export function placesPie(t, go) {
 
 /**
  * The pie on a thing.
- * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, onplace?: ((url: string) => void) | null, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string) => void, extra?: any[], extraLabel?: string }} c
+ * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, onplace?: ((url: string) => void) | null, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, extra?: any[], extraLabel?: string }} c
  */
 export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
 	const t = b.thing;
-	const guide = t.links.find((l) => l.rel === 'guide');
+	// Its guides: its own first, then those it shares; each a link pie.
+	const guides = t.links.filter((/** @type {any} */ l) => l.rel === 'guide' || l.rel === 'guide-shared');
 	const places = t.links.filter((l) => l.rel === 'in');
-	const topic = t.facets.topic?.[0] ?? t.facets.system?.[0];
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 70 }, label: t.label ?? t.title }, [
 		{ label: 'Land here', about: 'Your avatar hops over and lands on it', action: () => (presences.hopTo(me, b), wake()) },
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
@@ -69,8 +113,12 @@ export function thingPie(c) {
 				wake();
 			}
 		},
-		topic ? { label: `Magnet: ${topic}`, about: `A magnet for its ${t.facets.topic ? 'topic' : 'system'}, ${topic}, beside it`, action: () => c.addMagnet(topic, { x: b.x + b.size * 2, y: b.y }, t.facets.topic ? 'topic' : 'system') } : undefined,
-		guide ? { label: 'Guide', about: `Open its guide, ${guide.title}`, action: () => window.open(guide.url, '_blank', 'noopener') } : undefined,
+		{
+			label: 'Magnet for…',
+			about: 'A magnet beside it for any of its tags, or for words',
+			submenu: newMagnetPie([t], (q, facet, field) => c.addMagnet(q, { x: b.x + b.size * 2, y: b.y }, facet, field), t.label ?? t.title)
+		},
+		guides.length ? { label: guides.length > 1 ? `Guides (${guides.length})` : 'Guide', about: guides.map((g) => g.title).join(', '), submenu: guides.length > 1 ? pie({ count: Math.max(4, guides.length), center: { radius: 14 }, labels: { radius: 70 }, label: 'Guides' }, guides.map((g) => ({ label: g.title, about: g.rel === 'guide' ? 'Its own guide' : 'A guide it shares', submenu: linkPie({ url: g.url, title: g.title, presences, me, wake }) }))) : linkPie({ url: guides[0].url, title: guides[0].title, presences, me, wake }) } : undefined,
 		// The collection's own: what this kind of thing offers, from the page that shows it.
 		c.extra?.length
 			? { label: c.extraLabel ?? 'More', about: 'What this collection offers for it', submenu: pie({ count: Math.max(4, c.extra.length), center: { radius: 14 }, labels: { radius: 70 }, label: c.extraLabel ?? 'More' }, c.extra) }
@@ -207,7 +255,7 @@ function explode(c) {
 
 /**
  * The pie on the space itself, where it was pressed.
- * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}) => void }} c
+ * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string }} c
  */
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
@@ -232,10 +280,7 @@ export function spacePie(c) {
 			},
 			action: () => wake()
 		},
-		{ label: 'Magnet here', about: 'A new magnet here, for words you type', action: () => {
-			const q = prompt('A magnet for what? (words, or facet:value)');
-			if (q) c.addMagnet(q, at);
-		} },
+		{ label: 'Magnet here', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(s.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet(q, at, facet, field), c.suggest ?? '') },
 		{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
 		{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() }
 	]);

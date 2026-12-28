@@ -654,7 +654,7 @@
 					things={catalogThings}
 					id="catalog"
 					visible={folder.path ? (t) => ids.has(t.id) : null}
-					facet={folder.path ? (bestFacet(here, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder') : ''}
+					facet={folder.path ? (bestFacet(here, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder') : 'machine'}
 					height="62vh"
 					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
 					onplace={(url) => goto(keep(url))}
