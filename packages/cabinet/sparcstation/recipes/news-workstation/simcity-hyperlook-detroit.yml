@@ -1,10 +1,10 @@
 recipe: simcity-hyperlook-detroit
 about: >
-  SimCity, HyperLook Edition with the Detroit 1972 crime scenario loaded, from the
-  simcity-hyperlook snapshot: its thumbnail in the scenario chooser clicked, the city's windows
-  open. Its picture has a pie menu up over the map; the snapshot does not.
+  SimCity on HyperLook Funtime with the Detroit 1972 crime scenario loaded, from the
+  simcity-funtime snapshot: its thumbnail in the scenario chooser clicked, the city's windows
+  open, every one of them open to the stack editor (Meta-E). Its picture has a pie menu up over the map; the snapshot does not.
 include: [lib.yml]
-from: { snapshot: snaps/news-workstation/simcity-hyperlook.zip }
+from: { snapshot: snaps/news-workstation/simcity-funtime.zip }
 steps:
   - home  # HyperLook moved the cursor when its windows opened, so the recipe's idea of it is stale
   - click: [424, 826]

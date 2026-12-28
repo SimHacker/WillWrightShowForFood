@@ -1,0 +1,27 @@
+recipe: probe-funtime-cam-edit
+about: >
+  The published Cellular Automata Machine on HyperLook Funtime, as the Machine Room serves it:
+  resumes its snapshot, presses Meta-E over the CAM window as a person would (the Type 5's left
+  diamond key), clicks the CAM's picture, and pictures what edit mode shows. Saves nothing.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/cam.zip }
+steps:
+  - wait: 4
+  - home
+  - click: [880, 300]
+    note: the CAM window's text, which does nothing, so the stack has the keyboard
+  - wait: 2
+  - type: "{MetaLeft+KeyE}"
+  - wait: 5
+  - wait: 4
+  - shot: meta-e
+  - home
+  - click: [700, 120]
+    note: the CAM's picture
+  - wait: 3
+  - wait: 4
+  - shot: clicked
+  - home
+  - drag: { from: [880, 300], to: [880, 300], button: right }
+  - wait: 2
+  - shot: menu

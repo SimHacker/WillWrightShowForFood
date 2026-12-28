@@ -159,16 +159,17 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook-funtime.zip, input: [hyperlook] }
     picture: /packs/sparc/snaps/news-workstation/hyperlook-funtime.png?e8ee2377
   - id: simcity-hyperlook-detroit
-    title: SPARCstation SimCity, HyperLook Edition, Detroit 1972
-    path: systems/news-workstation/simcity-hyperlook/detroit
+    title: SPARCstation SimCity, HyperLook Funtime, Detroit 1972
+    path: systems/news-workstation/simcity-funtime/detroit
+    was: [systems/news-workstation/simcity-hyperlook/detroit]
     name: "Detroit 1972: Crime"
     also: [games]
-    description: "SimCity, HyperLook Edition (DUX Software, 1992) playing the Detroit 1972 scenario: the automobile capital in recession, with ten years to bring crime down and rebuild its industry."
-    intro: "Click the screen first, which also turns the sound on. The right button over the map pops up the editor's pie menu of tools."
+    description: "SimCity, HyperLook Edition (DUX Software, 1992) on HyperLook Funtime, playing the Detroit 1972 scenario: the automobile capital in recession, with ten years to bring crime down and rebuild its industry. Every window of the game is open to the stack editor: Meta-E over one puts it in edit mode."
+    intro: "Click the screen first, which also turns the sound on. The right button over the map pops up the editor's pie menu of tools; Meta-E over a window puts it in edit mode."
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip, input: [simcity-hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?ee8d7997
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?8b1358b5
   - id: sunview-sdi
     title: SPARCstation Mark Weiser's SDI
     path: systems/news-workstation/sdi
@@ -375,10 +376,34 @@ entries:
     name: "Cellular Automata Machine"
     also: [applications]
     was: [applications/cam]
-    description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, in HyperLook 1.5 beside HyperLook's own window (Tools, Draw, Open, Exit). On the NeWS workstation, resumed with them running under OpenWindows 3 and the Open Window Manager on its color screen."
+    description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, on HyperLook Funtime beside HyperLook's own window (Tools, Draw, Open, Exit). Every one of its windows is open to the stack editor: Meta-E (Option-E on a Mac, Alt-E elsewhere) over a window puts it in edit mode, and double clicking an object shows its properties. On the NeWS workstation, resumed with them running under OpenWindows 3 and the Open Window Manager on its color screen."
+    intro: "Click the screen first. Meta-E over a window puts it in edit mode, and again takes it out; the right button there has the editor's menus."
+    guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/cam.zip, input: [hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/cam.png?864411f9
+    picture: /packs/sparc/snaps/news-workstation/cam.png?74715844
+  - id: hyperlook-clocks
+    title: SPARCstation HyperLook Clocks
+    path: systems/news-workstation/hyperlook-clocks
+    name: "HyperLook Clocks"
+    also: [applications]
+    description: "The HyperLook Clocks demo (Don Hopkins, 1992): a clock component with its own property sheet, NeatClocks and RoundClock, on HyperLook Funtime beside HyperLook's own window. Every window is open to the stack editor (Meta-E), and Props over a clock opens the ClockEditor, with drawing editors for the face and the hour and minute hands. On the NeWS workstation, resumed with them running under OpenWindows 3 and the Open Window Manager on its color screen."
+    intro: "Click the screen first. Point at a clock and press Props (Command-I on a Mac, Alt-Enter elsewhere) for the ClockEditor; Meta-E over a window puts it in edit mode."
+    guide: packages/cabinet/guides/sparc-hyperlook.md
+    tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook-clocks.zip, input: [hyperlook] }
+    picture: /packs/sparc/snaps/news-workstation/hyperlook-clocks.png?2b785de2
+  - id: hyperlook-happy
+    title: SPARCstation HyperLook Happy
+    path: systems/news-workstation/hyperlook-happy
+    name: "HyperLook Happy"
+    also: [applications]
+    description: "The HyperLook Happy demo (1992): a happy face component, whose mood a slider sets, and HappyProps, its property sheet, on HyperLook Funtime beside HyperLook's own window. Every window is open to the stack editor (Meta-E), and a face's Info opens HappyProps under ObjectProps. On the NeWS workstation, resumed with them running under OpenWindows 3 and the Open Window Manager on its color screen."
+    intro: "Click the screen first. Meta-E over a window puts it in edit mode; double click the face there for its properties."
+    guide: packages/cabinet/guides/sparc-hyperlook.md
+    tags: { system: sunos-4-1-4, window-system: news, year: 1992 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook-happy.zip, input: [hyperlook] }
+    picture: /packs/sparc/snaps/news-workstation/hyperlook-happy.png?2269111c
   - id: solaris-2-1-booted
     title: SPARCstation Solaris 2.1
     path: systems/solaris-2-1-booted

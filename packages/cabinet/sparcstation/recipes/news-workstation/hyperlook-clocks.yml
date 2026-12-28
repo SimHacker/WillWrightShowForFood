@@ -1,0 +1,37 @@
+recipe: hyperlook-clocks
+about: >
+  The HyperLook Clocks demo (Don Hopkins, 1992), a clock component with its own property sheet,
+  on HyperLook Funtime: NeatClocks and RoundClock shown beside HyperLook's own window. Every
+  window can be edited (Meta-E), and Props over a clock opens the ClockEditor, with its drawing
+  editors for the face and the hands.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: mkdir -p ~/stacks; cp /usr/local/hyperlook-funtime-stacks/HyperLook-Clocks/* ~/stacks/
+    note: the demo's files where HyperLook finds them, its README says, before HyperLook starts
+  - wait: 3
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
+  - mark: hyperlook
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+    note: the Introduction's Done button
+  - wait: { stable: 3, screen: 2 }
+  - home  # HyperLook moves the cursor when its window opens, so the recipe's idea of it is stale
+  - point: found
+  - click: left
+    note: Done, which leaves HyperLook's own window up, at the top right
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - click: [150, 30]
+  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack NeatClocks
+  - wait: 30
+  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack RoundClock
+  - wait: 30
+    note: the clocks tick, so the screen never settles; fixed waits
+  - home
+  - shot: hyperlook-clocks
+  - save: hyperlook-clocks

@@ -1,7 +1,10 @@
 recipe: cam
 about: >
-  Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, on the HyperLook 1.5 runtime. Under OpenWindows 3 and the Open Window Manager: HyperLook starts first, Done on its licence window leaves its own window up, then CAM starts in it from the shell jet; waited for
-  for a fixed time: its Lava Lamp keeps the screen moving.
+  Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, on HyperLook
+  Funtime, where every one of its windows can be edited (Meta-E): Funtime's HyperLook starts
+  first and Done on its Introduction leaves its own window up, then the Funtime build of CAM
+  (/usr/local/hyperlook-funtime-stacks/CAM) starts in it from the shell jet. Waited for for a
+  fixed time: its Lava Lamp keeps the screen moving.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
@@ -10,10 +13,10 @@ steps:
   - mark: desktop
   - click: [150, 30]
     note: into the top jet term, so it takes the keys
-  - shell: xset m 1 1; clear; hyperlook &
+  - shell: xset m 1 1; clear; env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hyperlook &
   - mark: hyperlook
   - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
-    note: the licence window's Done button
+    note: the Introduction's Done button
   - wait: { stable: 3, screen: 2 }
   - home  # HyperLook moves the cursor when its window opens, so the recipe's idea of it is stale
   - point: found
@@ -22,7 +25,7 @@ steps:
   - wait: { stable: 3, screen: 2 }
   - home
   - click: [150, 30]
-  - shell: cam &
+  - shell: cd /usr/local/hyperlook-funtime-stacks/CAM; env HLHOME=/home/HyperLook-Funtime ./cam &
   - mark: started
   - wait: 300
     note: the Lava Lamp keeps the screen moving, so it never settles; a fixed wait
