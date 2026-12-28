@@ -16,6 +16,20 @@ collections that Don Hopkins built with Ben Cerveny in Unity. The design and the
 - Far away a thing is a square of its picture's average color. Closer, it is its picture,
   and closer still its title shows.
 
+## You are somewhere
+
+You have an avatar, the green arrow, standing on one thing at a time: its platform, outlined
+around it. There is no selection; the thing you stand on is the one you drive, and it shows
+itself fully: its label, and its card and guides when you come close. Click the space first so
+it takes the keys.
+- **Arrows** push the thing you stand on, and you ride along. **T** switches between pushing it
+  like a puck and steering it like a turtle (left and right turn, up goes forward).
+- **Alt and an arrow** hops to the nearest thing that way, and lands there.
+- **Space** jumps along the way you face; hold it longer to go further. In flight the arrows
+  steer you, and **H** stops you in mid-air to look around, and sends you on again.
+- **F** has the camera follow you again after you have panned away. **Enter** opens the thing
+  you stand on.
+
 ## Things and magnets
 
 - **Point** at things to bring them into focus: the nearest grow a bright outline and a label,

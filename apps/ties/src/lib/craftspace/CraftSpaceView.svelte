@@ -1,7 +1,7 @@
 <script module>
 	// Spaces by id, kept for the page's life, so every view with the same id is the same space:
 	// going from one catalog folder to another changes what shows, not where everything is.
-	/** @type {Map<string, { space: import('@wwsff/craftspace').Space, cam: { x: number, y: number, scale: number }, facet: string }>} */
+	/** @type {Map<string, { space: import('@wwsff/craftspace').Space, cam: { x: number, y: number, scale: number }, facet: string, presences: import('@wwsff/craftspace').Presences }>} */
 	const kept = new Map();
 </script>
 
@@ -33,7 +33,7 @@
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
 	import { onMount } from 'svelte';
-	import { bestFacet, Focus, labelFor, Space } from '@wwsff/craftspace';
+	import { bestFacet, Focus, labelFor, Presences, Space } from '@wwsff/craftspace';
 	import { matcher } from '@wwsff/catalog';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -76,6 +76,22 @@
 
 	/** @type {Space} */
 	let space;
+	/**
+	 * Who is where (packages/craftspace/src/presence.ts): your avatar, standing on a thing or
+	 * flying between them. There is no global selection; the thing you stand on is the one you
+	 * drive. @type {Presences}
+	 */
+	let presences;
+	/** @type {import('@wwsff/craftspace').Avatar} */
+	let me;
+	/** The camera follows your avatar until you pan the view yourself; F follows again. */
+	let follow = $state(true);
+	/** Puck or turtle, for the arrow keys. */
+	let steering = $state(/** @type {'puck' | 'turtle'} */ ('puck'));
+	/** The keys held down, and when Space went down, for a jump's power. */
+	const held = new Set();
+	let spaceDown = 0;
+	let standingOn = $state('');
 	const focus = new Focus();
 	let cam = { x: 0, y: 0, scale: 1 };
 	/** Where the camera is easing to, until a hand takes over. @type {{ x: number, y: number, scale: number } | null} */
@@ -124,6 +140,8 @@
 		if (k && k.space.bodies.length === things.length) {
 			space = k.space;
 			cam = k.cam;
+			presences = k.presences;
+			me = presences.get('you') ?? presences.add({ id: 'you', name: 'you', color: '#7fffd4' });
 			count = things.length;
 			readWorld();
 			applyVisible(true);
@@ -142,7 +160,11 @@
 			space.restore(arr);
 			readWorld();
 		} else space.magnetsFor(chosen);
-		kept.set(id, { space, cam, facet: chosen });
+		presences = new Presences(space);
+		me = presences.add({ id: 'you', name: 'you', color: '#7fffd4' });
+		const first = space.shown()[0];
+		if (first) presences.land(me, first.thing.id);
+		kept.set(id, { space, cam, facet: chosen, presences });
 		fit();
 		wake();
 	}
@@ -201,7 +223,19 @@
 		// Gone from the page (another page's view has taken over the space): stop.
 		if (!space || !canvas?.isConnected) return void (running = false);
 		let fastest = 0;
-		for (let i = 0; i < 3; i++) fastest = Math.max(fastest, space.step());
+		keysToThrust();
+		for (let i = 0; i < 3; i++) {
+			presences.step();
+			fastest = Math.max(fastest, space.step());
+		}
+		const flying = me && !me.on && !me.hovering;
+		standingOn = me?.on ?? '';
+		// The thing you stand on is in full focus, so it shows itself: its label, its card, its guides.
+		if (me?.on) focus.raise(me.on, 1);
+		if (follow && me) {
+			const p = presences.where(me);
+			camTo = { x: p.x, y: p.y, scale: cam.scale };
+		}
 		const fading = focus.step();
 		if (camTo) {
 			// The camera eases toward where it is going; the scale in proportion, so zooming feels even.
@@ -211,7 +245,7 @@
 			if (Math.abs(camTo.x - cam.x) * cam.scale < 0.5 && Math.abs(camTo.y - cam.y) * cam.scale < 0.5 && Math.abs(Math.log(camTo.scale / cam.scale)) < 0.002) camTo = null;
 		}
 		draw();
-		const moving = fastest > space.o.restSpeed || drag || fading || camTo || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
+		const moving = fastest > space.o.restSpeed || drag || fading || flying || held.size || (camTo && !follow) || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
 		idleFrames = moving ? 0 : idleFrames + 1;
 		if (idleFrames > 20) {
 			running = false;
@@ -306,6 +340,36 @@
 				g.lineWidth = 1.5 / cam.scale;
 				g.strokeRect(x, y, s, s);
 			}
+		}
+		// The avatars: an arrow pointing the way each faces, its platform outlined in its color.
+		for (const a of presences?.avatars ?? []) {
+			const p = presences.where(a);
+			const pb = presences.platform(a);
+			if (pb) {
+				g.strokeStyle = a.color;
+				g.lineWidth = 3 / cam.scale;
+				g.setLineDash([8 / cam.scale, 4 / cam.scale]);
+				g.strokeRect(pb.x - pb.size / 2 - 5 / cam.scale, pb.y - pb.size / 2 - 5 / cam.scale, pb.size + 10 / cam.scale, pb.size + 10 / cam.scale);
+				g.setLineDash([]);
+			}
+			const r = 13 / cam.scale;
+			g.save();
+			g.translate(p.x, p.y);
+			g.rotate(a.heading);
+			g.beginPath();
+			g.moveTo(r * 1.4, 0);
+			g.lineTo(-r, r);
+			g.lineTo(-r * 0.5, 0);
+			g.lineTo(-r, -r);
+			g.closePath();
+			g.fillStyle = a.color;
+			g.globalAlpha = a.hovering ? 0.6 : 1;
+			g.fill();
+			g.globalAlpha = 1;
+			g.lineWidth = 2 / cam.scale;
+			g.strokeStyle = '#000';
+			g.stroke();
+			g.restore();
 		}
 		g.restore();
 		// Labels in screen space, so they stay readable at any zoom, each as much as its focus.
@@ -579,6 +643,7 @@
 		const dy = (p.y - drag.y) / cam.scale;
 		if (Math.hypot(p.x - drag.x, p.y - drag.y) > 4) drag.moved = true;
 		if (drag.kind === 'pan') {
+			follow = false;
 			cam.x = drag.ox - dx;
 			cam.y = drag.oy - dy;
 		} else if (drag.kind === 'magnet') {
@@ -633,6 +698,69 @@
 		const p = local(/** @type {any} */ (e));
 		zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015));
 		wake();
+	}
+
+	// Keys, while the space has the focus (click it first).
+	// Arrows push the thing you stand on (puck), or turn and thrust (turtle; T switches). Space
+	// jumps along your heading, held longer for further. Alt with an arrow hops to the nearest
+	// thing that way. H stops in mid-air and goes on. F follows you with the camera again. Enter
+	// opens the thing you stand on.
+
+	/** @param {KeyboardEvent} e */
+	function keydown(e) {
+		if (!me) return;
+		const k = e.key;
+		if (k.startsWith('Arrow') && e.altKey) {
+			e.preventDefault();
+			const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+			const to = d && presences.nextInDirection(me, d[0], d[1]);
+			if (to) presences.hopTo(me, to);
+			follow = true;
+			return wake();
+		}
+		if (k.startsWith('Arrow')) {
+			e.preventDefault();
+			held.add(k);
+			follow = true;
+			return wake();
+		}
+		if (k === ' ') {
+			e.preventDefault();
+			if (!e.repeat) spaceDown = performance.now();
+			return;
+		}
+		const lower = k.toLowerCase();
+		if (lower === 'h') presences.hover(me);
+		else if (lower === 'f') follow = true;
+		else if (lower === 't') steering = steering === 'puck' ? 'turtle' : 'puck';
+		else if (k === 'Enter' && me.on) {
+			const b = presences.platform(me);
+			if (b && onopen) onopen(b.thing);
+		} else return;
+		e.preventDefault();
+		wake();
+	}
+
+	/** @param {KeyboardEvent} e */
+	function keyup(e) {
+		if (e.key.startsWith('Arrow')) held.delete(e.key);
+		if (e.key === ' ' && spaceDown) {
+			e.preventDefault();
+			// Held longer, a harder jump: a quarter second is a short hop, a second the longest.
+			const power = Math.min(1, 0.15 + (performance.now() - spaceDown) / 1000);
+			spaceDown = 0;
+			presences.jump(me, power);
+			follow = true;
+			wake();
+		}
+	}
+
+	/** The held arrows, as this frame's push. */
+	function keysToThrust() {
+		if (!me || !held.size) return;
+		const L = held.has('ArrowLeft'), R = held.has('ArrowRight'), U = held.has('ArrowUp'), D = held.has('ArrowDown');
+		if (steering === 'puck') presences.pushPuck(me, (R ? 1 : 0) - (L ? 1 : 0), (D ? 1 : 0) - (U ? 1 : 0));
+		else presences.steerTurtle(me, (R ? 1 : 0) - (L ? 1 : 0), (U ? 1 : 0) - (D ? 0.5 : 0));
 	}
 
 	// The bar.
@@ -732,11 +860,18 @@
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}</span>
+		<span class="note keys" title="Click the space first">Arrows push your thing ({steering}, T switches) · Space jumps · Alt+arrow hops · H hovers · F follows · Enter opens</span>
 	</div>
 	<div class="stage" bind:this={box} style:height>
 		<canvas
 			bind:this={canvas}
-			onpointerdown={down}
+			tabindex="0"
+			aria-label="The space: arrows push the thing you stand on, Space jumps, Alt and an arrow hops, H hovers, F follows, T switches puck and turtle, Enter opens"
+			onkeydown={keydown}
+			onkeyup={keyup}
+			onblur={() => held.clear()}
+			onpointerdown={(e) => (canvas.focus({ preventScroll: true }), down(e))}
+			onclick={() => canvas.focus({ preventScroll: true })}
 			onpointermove={move}
 			onpointerup={up}
 			onpointercancel={up}

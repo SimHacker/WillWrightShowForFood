@@ -315,6 +315,11 @@ Step 2, in the Machine Room ([apps/ties/src/lib/craftspace/CraftSpaceView.svelte
   with the whole catalog as its collection, and a space at the foot of every catalog folder,
   arranged by the facet that sorts its entries best.
 
+Presences ([src/presence.ts](src/presence.ts)): no global selection; each person has an avatar
+standing on one thing, steering it as a puck or a turtle, hopping and jumping between things,
+hovering in mid-air, landing; several avatars on one thing add their pushes; one soul can have
+several avatars. In the view: your avatar, the keys, the camera following you until you pan.
+
 ## Order of work
 
 1. **The object model and the catalog adapter**, under Node, with tests.

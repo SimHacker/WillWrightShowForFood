@@ -270,3 +270,49 @@ test("a catalog thing knows every place it is listed in: its folder, its also fo
 	const places = lcp!.links.filter((l) => l.rel === "in").map((l) => l.url);
 	assert.deepEqual(places, ["/machine/games/simulations/", "/machine/applications/", "/machine/people/david-crane/", "/machine/machines/apple-ii/"]);
 });
+
+test("presences: an avatar stands on a thing, steers it, hops to another and lands there", async () => {
+	const { Space } = await import("./space.js");
+	const { Presences } = await import("./presence.js");
+	const things = Array.from({ length: 9 }, (_, i) => thing({ id: `p${i}` }));
+	const s = new Space(things);
+	const ps = new Presences(s);
+	const me = ps.add({ id: "me" });
+	ps.land(me, "p4");
+	const b = s.bodies[4]!;
+	const x0 = b.x;
+	// Pushing right, as a puck, moves the thing right, with the avatar aboard.
+	for (let i = 0; i < 20; i++) {
+		ps.pushPuck(me, 1, 0);
+		ps.step();
+		s.step();
+	}
+	assert.ok(b.x > x0 + 20, `the thing moved (${(b.x - x0).toFixed(1)})`);
+	assert.equal(me.on, "p4");
+	// Two avatars pushing the same way move it faster than one; against each other, not at all.
+	const t = new Space(things);
+	const two = new Presences(t);
+	const a1 = two.add({ id: "a1" }), a2 = two.add({ id: "a2" });
+	two.land(a1, "p4"), two.land(a2, "p4");
+	assert.deepEqual(two.aboard("p4").map((a) => a.id), ["a1", "a2"]);
+	two.pushPuck(a1, 1, 0), two.pushPuck(a2, -1, 0), two.step();
+	assert.equal(t.bodies[4]!.vx, 0);
+	// Hopping to the thing to the right lands there.
+	for (let i = 0; i < 200; i++) s.step();
+	const target = ps.nextInDirection(me, 1, 0)!;
+	assert.ok(target, "something to the right");
+	ps.hopTo(me, target);
+	assert.equal(me.on, null);
+	for (let i = 0; i < 300 && !me.on; i++) {
+		ps.step();
+		s.step();
+	}
+	assert.equal(me.on, target.thing.id, "landed where it aimed");
+	// Hovering stops it in mid-air.
+	ps.jump(me, 1);
+	ps.step();
+	ps.hover(me, true);
+	const at = ps.where(me);
+	ps.step();
+	assert.deepEqual(ps.where(me), at);
+});
