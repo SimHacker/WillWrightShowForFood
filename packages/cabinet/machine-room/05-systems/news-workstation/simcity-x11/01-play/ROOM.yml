@@ -8,6 +8,6 @@ also: [games]
 was: [games/simcitynet-x11]
 description: "SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), rebuilt from source in 2026, the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its color screen."
 guide: packages/cabinet/guides/multi-player-simcity.md
-tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
+tags: { game: simcity, by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
 picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?69d7df0f
 inherits: [machines/sparcstation]

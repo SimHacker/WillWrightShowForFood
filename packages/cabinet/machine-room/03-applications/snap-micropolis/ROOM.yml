@@ -6,5 +6,5 @@ name: Snap!, by Jens Mönig and Brian Harvey, with Micropolis
 description: "Snap! beside SimCity's simulator, in one page. A Snap! script reads the city (titan://micropolis/population) and runs its commands, and the room's other machines open from here."
 picture: /pictures/shots/snap-micropolis.jpg
 also: [languages, games]
-tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], system: browser, year: 2026 }
+tags: { game: simcity, by: [jens-moenig, brian-harvey, will-wright, don-hopkins], system: browser, year: 2026 }
 guide: packages/cabinet/guides/snap-micropolis.md

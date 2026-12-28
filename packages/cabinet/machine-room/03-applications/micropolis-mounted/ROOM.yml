@@ -5,5 +5,5 @@ id: micropolis-mounted
 name: Micropolis, Don Hopkins' Web Edition
 description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com's own code, loaded and mounted in this page, sharing memory with the Machine Room: the way in for live views of the engine's maps and structures."
 picture: /pictures/shots/micropolis.jpg
-tags: { by: [will-wright, don-hopkins], system: browser, year: 2026 }
+tags: { game: simcity, by: [will-wright, don-hopkins], system: browser, year: 2026 }
 also: [games]

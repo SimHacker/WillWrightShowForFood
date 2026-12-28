@@ -9,6 +9,6 @@ also: [games]
 description: "SimCity, HyperLook Edition (DUX Software, 1992) on HyperLook Funtime, playing the Detroit 1972 scenario: the automobile capital in recession, with ten years to bring crime down and rebuild its industry. Every window of the game is open to the stack editor: Meta-E over one puts it in edit mode."
 intro: "Click the screen first, which also turns the sound on. The right button over the map pops up the editor's pie menu of tools; Meta-E over a window puts it in edit mode."
 guide: packages/cabinet/guides/sparc-hyperlook.md
-tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
+tags: { game: simcity, by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
 picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?ba3d4156
 inherits: [machines/sparcstation]
