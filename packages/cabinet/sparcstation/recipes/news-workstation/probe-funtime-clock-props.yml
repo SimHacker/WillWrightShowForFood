@@ -32,15 +32,25 @@ steps:
   - wait: { stable: 3, screen: 2 }
   - home
   - click: [150, 30]
-  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack NeatClocks
+  - shell: env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/showstack NeatClocks &
+    note: in the background, or the terminal never takes the next line
   - wait: 30
-  - shell: "echo 'NIL /StartEditMode (NeatClocks) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - shell: "  echo 'NIL /StartEditMode (NeatClocks) FindStack Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 8
   - home
   - click: [765, 200]
     note: the clock on Turing's face, in edit mode, selects it
   - wait: 3
-  - click: [150, 30]
-  - shell: "echo 'NIL /EditOnProps (NeatClocks) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - click: [400, 400]
+    note: into the bottom jet term, where the answers below show
+  - shell: "  echo '(NeatClocks) FindStack /ObjectDict get /#StackEditor get {EditMode? == Selection ==} exch send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+    note: leading spaces on each line after a click, which can eat the first character typed
+  - wait: 5
+  - shell: "echo '(NeatClocks) FindStack /ObjectDict get dup /AlanTuring get exch /#StackEditor get /SelectObject exch send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+    note: select Turing's clock by name, in case the click did not
+  - wait: 5
+  - shell: "echo '(NeatClocks) FindStack /ObjectDict get /AlanTuring get /superclasses exch send {/OnProps known ==} forall' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
+  - wait: 5
+  - shell: "  echo 'NIL /EditOnProps (NeatClocks) FindStack /ObjectDict get /#StackEditor get Send' | env HLHOME=/home/HyperLook-Funtime /home/HyperLook-Funtime/bin/hlpsh"
   - wait: 20
   - shot: clock-props
