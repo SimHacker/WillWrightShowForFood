@@ -5,7 +5,7 @@ them, all at once, and we can see inside all of it. When something can be improv
 on whichever side is closest: the program, the emulated device or the host. The emulated 1960s machine behaves as the original did; everything
 around it is ours to design.
 
-This page sets out the design principles. [DESIGN.md](DESIGN.md) is the plan, and [README.md](README.md) is what
+What the Machine Room is for, in Don Hopkins's words, opens the [README](README.md). This page sets out the design principles. [DESIGN.md](DESIGN.md) is the plan, and [README.md](README.md) is what
 runs today.
 
 ## Tribute, accessibility and fun beat realism

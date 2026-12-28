@@ -1,8 +1,38 @@
-# @wwsff/cabinet
+# @wwsff/cabinet: the Machine Room
 
-An emulator, written in TypeScript, that runs in the browser. It runs a PDP-7 with a Type 340
-display and light pen, and an Apple II. The PDP-7 was the first machine, built to run PIXIE, and
-its CPU is a port of SIMH's.
+The Machine Room, at [hyperties.org/machine/](https://hyperties.org/machine/), is a place in
+the web browser for running old and new software, simulating it, and making things with it. It
+brings together many different programs and machines and joins them deeply, so they work with
+each other. Most of what it contains comes from real work: Don Hopkins's own life's work, and
+the life's work of other people, made and used over decades. Little of it is invented for the
+Machine Room. It documents each of those works, runs or simulates it, and then reimagines and
+rebuilds it in TypeScript in the browser.
+
+Don Hopkins, 28 December 2026:
+
+> Machine Room's goal is not to simulate this or that, [...] or anything specific like that,
+> it's to be an emulation, simulation, and just doing stuff environment, that deeply
+> integrates many different things, and draws from my life's work and other people's life's
+> work, not just making stuff up. and is interactive historical (and contemporary) executable
+> simulation literature. At the same level (not production level, but on the literary level,
+> I'll let others deconstruct that) as masterpieces of social commentary like GTA-6. All the
+> things it draws from it can document, simulate, and then reimagine and reimplement in the
+> modern context of typescript in the web browser, the de-facto universal solvent Ubik.
+
+Ubik is the product in Philip K. Dick's 1969 novel *Ubik*, sold in a spray can and good for
+anything. The browser plays that part here: whatever a program first ran on, it can run
+there.
+
+What runs today includes:
+- a DEC PDP-7 from the 1960s with its vector display and light pen, running PIXIE, UNIX's
+  first version and Forth;
+- PDP-10s running MIT's ITS and DEC's TOPS-10;
+- an Apple II;
+- a SPARCstation 2 running SunOS with NeWS, HyperLook and SimCity;
+- Snap!, Micropolis (the open-source SimCity) and VitaMoo (a 3D dance stage for characters
+  from The Sims), running natively in the browser.
+
+The catalog at [/machine/](https://hyperties.org/machine/) lists them all.
 
 **The Machine Room and its cabinets.** A cabinet is one machine: a backplane (the `Cabinet`
 class) with one CPU and the devices plugged into it. The Machine Room is the whole, and the
