@@ -111,6 +111,43 @@ The first source adapter reads what hyperties.org already has:
 With all of the Machine Room in the space, a magnet for "pie menus" pulls in the programs,
 the people and the papers together. A magnet for "1972" pulls PIXIE, the PDP-7 and Smalltalk-72.
 
+**In the catalog itself.** CraftSpace is one of the Machine Room's own programs, an app on its
+"browser" operating system, the one for programs that run natively in the web page. It also
+serves the Machine Room's catalog. When you select a folder in the catalog, the panel on the
+right shows the folder's description and its picked examples, as it does now, and below them
+every entry in the folder as a CraftSpace, arranged by magnets. The arrangement starts from a
+saved snapshot of a CraftSpace, so each folder opens the way it was last curated, and anyone
+can rearrange it and save their own. So the Machine Room uses one of its own machines as its
+catalog.
+
+**Any arrangement, many ways to arrange.** A CraftSpace starts from any arrangement: a
+snapshot, a grid, a timeline, positions from a map. Magnets are one way to arrange things;
+others come after them:
+- dragging things by hand;
+- pinning things in place;
+- grouping by a facet, such as by machine or by decade;
+- laying out along a road between related things;
+- rooms joined by doors.
+
+Every arrangement is a snapshot, saved in the three tiers like any other.
+
+**Where it comes from.** CraftSpace is where several of Don Hopkins's earlier projects meet:
+- **DreamScape** (1995): a ScriptX demo shown at Apple's WWDC. Rooms in a map, connected by
+  "kissing" them together, filled with objects that have behaviors.
+- **iLoci** (2008–09): the method of loci on the iPhone. You remember things by placing them
+  in rooms of an imagined building, with rooms joined by kissing them together and pie menus
+  to get around.
+- **MediaGraph** (2010–13): songs placed on maps and connected by roads, built in Unity at
+  the Stupid Fun Club. It has per-song pie menus and flick gestures to fly from song to song.
+- **Memory palaces**: places built to hold and recall knowledge, which MOOLLM's adventures
+  build out of directories
+  ([Pie Menu Memory Palaces](https://github.com/SimHacker/moollm/blob/main/designs/pie-stack-views/PIE-MENU-MEMORY-PALACES.md)).
+- **Adventure map editors**: rooms placed on a map and joined by exits, as in a text
+  adventure, edited by direct manipulation.
+
+The videos and write-ups are in the
+[eBike Safari lineage](../../repo-shows/ebike-safari/ebike-safari.md#lineage--one-server-idea-many-clients).
+
 The collections SpaceCraft made (science fiction from the Internet Archive, and a Bret
 Victor collection) are a folder per item, each with an `item.json` and a `cover.jpg`. They
 import with a small adapter.
@@ -138,13 +175,56 @@ Step 1, under Node, with tests ([src/craftspace.test.ts](src/craftspace.test.ts)
 ## Order of work
 
 1. **The object model and the catalog adapter**, under Node, with tests.
-2. **The space in a Machine Room panel**: the grid, pictures at their several sizes, panning
-   and zooming with the mouse and touch.
+2. **The space in the catalog's folder panel**: the folder's entries in a grid, pictures at
+   their several sizes, panning and zooming with the mouse and touch, starting from a saved
+   arrangement. Also a page of its own, as an app in the catalog under the browser.
 3. **Highlight, selection and inspection**, with pie menus on an item.
 4. **Magnets and the force simulation**, and the generated sheets for their parameters.
 5. **Phones as controllers**, over the rooms server, joined by QR code; then tilting.
 6. **Several screens**, in one room.
 7. **More adapters**: SpaceCraft's collections, then an importer for Internet Archive
    collections, kept as a separate layer.
+
+## Physics to play with
+
+Besides the magnets, the space has a world of forces on everything at once
+([src/world.ts](src/world.ts)). All are off until someone turns them on:
+- **Gravity**, in any direction, set from the sliders or by tilting phones together, as in
+  SpaceCraft.
+- **Mass** that grows with a thing's size, so good matches push small things aside and the
+  small ones roll into the valleys between them.
+- **Wind** with gusts, and a **swirl**: a whirlpool around a point.
+- **Fizz**: a random jiggle, so a packed space keeps finding better arrangements.
+- **Home**: a spring back to the last arrangement, so after a shake everything finds its
+  way back.
+- **Walls** to bounce off, or to wrap around.
+- **Diffusion-limited aggregation**: things wander, and stick when they touch a stuck thing,
+  so crystals grow from seeds: pinned things, or things a magnet has gathered.
+
+There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
+and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
+
+Later, **pipelines**, as in Factorio: magnets and filters chained so that things flow from
+one to the next, sorted on the way, with each stage a station you can see and rewire.
+
+**Pie menus control all of it.** You pull out from the center and twist around an item for
+the thing or setting you want, with real-time feedback as you go: a magnet's strength grows as
+you pull out, and a whirlpool turns as you twist. CraftSpace is meant to show what pie menus
+can do: useful, fun, and fast to learn.
+
+## A demo for the Internet Archive
+
+The first full demo is SpaceCraft's own: the science fiction books its Unity demo shows,
+taken from its content folders, in a CraftSpace of their own in the catalog. It's saved as a
+snapshot in a good starting arrangement. The demo is for Brewster Kahle, Ben Cerveny, Jason
+Scott and the other people at the Internet Archive.
+
+SpaceCraft's Unity version had a polished feel: how things moved, eased and bounced. The demo
+has to match that, and go further:
+- **Pie menus**, applied with care for how they feel in the hand, on items, magnets and the
+  space itself.
+- **Commands for everything**, organized in categories that are useful and also fun. Each is
+  a message on CraftSpace's event bus, so a phone, a pie menu, the keyboard, a Snap! script (by
+  broadcast or `titan://craftspace/`) or an agent can call any of them the same way.
 
 ↑ [packages](../) · [CARTRIDGES](../cabinet/CARTRIDGES.md) · [KEEP-AND-SHARE](../cabinet/KEEP-AND-SHARE.md) · [VIRTUAL-NETWORK](../cabinet/VIRTUAL-NETWORK.md)

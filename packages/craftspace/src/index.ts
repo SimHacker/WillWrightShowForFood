@@ -3,3 +3,5 @@ export { words, thingWords, scoreWords, score, EXACT, NEAR, NEAR_MATCH_LENGTH } 
 export { Magnet, MAGNET_DEFAULTS, MAGNET_SHEET, type MagnetParams, type Vec } from "./magnet.js";
 export { catalogCollection, entryThing, type CatalogSourceOptions } from "./sources/catalog.js";
 export { spacecraftCollection, itemThing, type SpaceCraftItem } from "./sources/spacecraft.js";
+export { Space, type Body, type Arrangement, type SpaceOptions, type Aggregate } from "./space.js";
+export { world, WORLD_DEFAULTS, WORLD_SHEET, tiltGravity, rng, getPath, setPath, type WorldParams, type DeepPartial } from "./world.js";

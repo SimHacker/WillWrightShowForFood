@@ -130,3 +130,93 @@ test("SpaceCraft's item folders read as a collection", () => {
 	assert.deepEqual(odd.facets.creator, ["1984"]);
 	assert.equal(odd.popularity, 12);
 });
+
+test("a space settles its things around magnets for a facet, the same way every time", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `t${i}`, title: `thing ${i}`, facets: { machine: [i % 3 === 0 ? "pdp7" : i % 3 === 1 ? "sparc" : "apple2"] } }));
+	const run = () => {
+		const s = new Space(things);
+		s.magnetsFor("machine");
+		const steps = s.settle(3000);
+		return { s, steps };
+	};
+	const { s, steps } = run();
+	assert.equal(s.magnets.length, 3);
+	assert.ok(steps < 3000, "it settles");
+	// Each thing ends nearer its own machine's magnet than the others'.
+	for (const b of s.bodies) {
+		const own = s.magnets.find((m) => m.search === b.thing.facets.machine![0])!;
+		const dOwn = Math.hypot(b.x - own.position.x, b.y - own.position.y);
+		for (const m of s.magnets) if (m !== own) assert.ok(dOwn < Math.hypot(b.x - m.position.x, b.y - m.position.y), `${b.thing.id} is nearest its own magnet`);
+	}
+	// Deterministic: the same inputs, the same arrangement.
+	assert.deepEqual(run().s.arrangement(), s.arrangement());
+	// An arrangement restores.
+	const t = new Space(things);
+	t.restore(s.arrangement());
+	assert.deepEqual(t.arrangement(), s.arrangement());
+	// Nothing overlaps much once settled.
+	for (let i = 0; i < s.bodies.length; i++)
+		for (let j = i + 1; j < s.bodies.length; j++) {
+			const a = s.bodies[i]!, b = s.bodies[j]!;
+			assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.size + b.size) / 2 * 0.6, `${a.thing.id} and ${b.thing.id} overlap`);
+		}
+});
+
+test("the world: gravity drops things to the floor, where walls stop them", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 12 }, (_, i) => thing({ id: `g${i}` }));
+	const s = new Space(things, { world: { gravity: { x: 0, y: 0.5 }, walls: { on: true, x0: -500, y0: -500, x1: 500, y1: 500, bounce: 0.3 } } });
+	for (let i = 0; i < 1500; i++) s.step();
+	for (const b of s.bodies) assert.ok(b.y > 200, `${b.thing.id} fell (y ${b.y.toFixed(0)})`);
+	for (const b of s.bodies) assert.ok(b.y + b.size / 2 <= 500 + 0.001 && b.x - b.size / 2 >= -500 - 0.001, `${b.thing.id} is inside the walls`);
+});
+
+test("the world: wrapping walls send a thing round to the other side", async () => {
+	const { Space } = await import("./space.js");
+	const s = new Space([thing({ id: "w" })], { world: { walls: { on: true, wrap: true, x0: -100, y0: -100, x1: 100, y1: 100 } } });
+	s.poke(s.bodies[0]!, 30, 0);
+	for (let i = 0; i < 6; i++) s.step();
+	assert.ok(s.bodies[0]!.x < 100 && s.bodies[0]!.x >= -100);
+});
+
+test("the world: fizz and a spring home bring a shaken space back, the same way for the same seed", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 16 }, (_, i) => thing({ id: `h${i}` }));
+	const run = (seed: number) => {
+		const s = new Space(things, { world: { fizz: 0.2, home: 0.02, seed } });
+		const homes = s.bodies.map((b) => ({ ...b.home }));
+		s.shake(60);
+		s.explode({ x: 0, y: 0 }, 80, 2000);
+		for (let i = 0; i < 1500; i++) s.step();
+		return { s, homes };
+	};
+	const { s, homes } = run(7);
+	s.bodies.forEach((b, i) => assert.ok(Math.hypot(b.x - homes[i]!.x, b.y - homes[i]!.y) < 40, `${b.thing.id} came home`));
+	assert.deepEqual(run(7).s.arrangement(), s.arrangement());
+	assert.notDeepEqual(run(8).s.arrangement(), s.arrangement());
+});
+
+test("diffusion-limited aggregation: wandering things stick to a pinned seed and the crystal grows", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 40 }, (_, i) => thing({ id: `d${i}` }));
+	const s = new Space(things, { baseSize: 20, world: { fizz: 3, walls: { on: true, x0: -300, y0: -300, x1: 300, y1: 300, bounce: 1 }, seed: 3 } });
+	s.scatter();
+	const seed = s.bodies[0]!;
+	seed.x = seed.y = 0;
+	seed.pinned = true;
+	s.aggregate = { on: true, stickiness: 1, magnetSeeds: false };
+	for (let i = 0; i < 6000; i++) s.step();
+	const stuck = s.bodies.filter((b) => b.stuck).length;
+	assert.ok(stuck > 10, `only ${stuck} stuck`);
+	// Every stuck thing touches another stuck thing: one connected crystal.
+	for (const b of s.bodies.filter((b) => b.stuck && !b.pinned))
+		assert.ok(s.bodies.some((o) => o !== b && o.stuck && Math.abs(o.x - b.x) < (o.size + b.size) / 2 + 3 && Math.abs(o.y - b.y) < (o.size + b.size) / 2 + 3), `${b.thing.id} touches the crystal`);
+});
+
+test("phones tilted together set gravity", async () => {
+	const { tiltGravity } = await import("./world.js");
+	const g = tiltGravity([{ tiltX: 90, tiltZ: 0 }, { tiltX: 0, tiltZ: 0 }], 2);
+	assert.ok(Math.abs(g.x - 1) < 1e-9 && Math.abs(g.y) < 1e-9);
+	assert.deepEqual(tiltGravity([]), { x: 0, y: 0 });
+});

@@ -1,0 +1,412 @@
+/**
+ * A space: things as bodies on a plane, magnets pulling them, and a small force simulation
+ * that settles them. The same inputs give the same arrangement on every screen: no randomness,
+ * a fixed step, bodies in a fixed order.
+ *
+ * Each step, every body feels the magnets that pull it (or push it away), a push from any
+ * body it overlaps so pictures don't pile up, and, if no magnet pulls it, a gentle pull toward
+ * the center so nothing drifts off. Velocity is damped, and a body someone is dragging, or has pinned, doesn't move.
+ * The space is settled when nothing moves faster than `restSpeed`.
+ *
+ * The world (world.ts) adds forces on everything: gravity, wind, a whirlpool, a jiggle, a
+ * spring home, walls; and diffusion-limited aggregation, in which wandering things stick to
+ * whatever stuck thing they touch, so crystals grow. Actions (explode, shake, scatter, freeze)
+ * act on everything at once.
+ *
+ * An arrangement is the positions, the magnets and the world, plain data, saved and restored
+ * like any other snapshot.
+ */
+import { Magnet, type MagnetParams, type Vec } from "./magnet.js";
+import type { Thing } from "./things.js";
+import { rng, world as worldOf, type DeepPartial, type WorldParams } from "./world.js";
+
+export interface Body {
+	thing: Thing;
+	x: number;
+	y: number;
+	vx: number;
+	vy: number;
+	/** Its size on the plane: bigger the better it matches the magnets. */
+	size: number;
+	pinned: boolean;
+	/** Where its spring home pulls it: where it was when the space was last arranged. */
+	home: Vec;
+	/** Stuck to the growing crystal, in diffusion-limited aggregation. */
+	stuck: boolean;
+}
+
+export interface Arrangement {
+	version: 1;
+	bodies: Record<string, { x: number; y: number; pinned?: boolean; stuck?: boolean }>;
+	magnets: { id: string; search: string; x: number; y: number; params?: Partial<MagnetParams> }[];
+	world?: DeepPartial<WorldParams>;
+	/** Diffusion-limited aggregation's settings, when it was on. */
+	aggregate?: Aggregate;
+}
+
+/**
+ * Diffusion-limited aggregation: things that aren't stuck wander (the world's fizz moves them),
+ * and one that touches a stuck thing sticks to it, with `stickiness` its chance each step. The
+ * first stuck things are the seeds: the pinned things, and, with `magnetSeeds`, whatever comes
+ * within its own size of a magnet that pulls it.
+ */
+export interface Aggregate {
+	on: boolean;
+	stickiness: number;
+	magnetSeeds: boolean;
+}
+
+export interface SpaceOptions {
+	/** A body's size with no magnet pulling it. */
+	baseSize?: number;
+	/** How much bigger a full match makes it. */
+	grow?: number;
+	damping?: number;
+	centering?: number;
+	separation?: number;
+	restSpeed?: number;
+	/** Within this many body sizes of a magnet, its pull eases off. */
+	arrive?: number;
+	world?: DeepPartial<WorldParams>;
+}
+
+export class Space {
+	bodies: Body[] = [];
+	magnets: Magnet[] = [];
+	o: Required<Omit<SpaceOptions, "world">>;
+	world: WorldParams;
+	aggregate: Aggregate = { on: false, stickiness: 1, magnetSeeds: true };
+	/** Steps taken, for the gusts. */
+	t = 0;
+	#rand: () => number;
+
+	constructor(things: readonly Thing[], o: SpaceOptions = {}) {
+		const { world: w, ...rest } = o;
+		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, ...rest };
+		this.world = worldOf(w);
+		this.#rand = rng(this.world.seed);
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false }));
+		this.grid();
+	}
+
+	/** Change the world; a new seed starts its randomness over. */
+	setWorld(w: DeepPartial<WorldParams>): void {
+		const seed = this.world.seed;
+		this.world = worldOf({ ...this.world, ...w, gravity: { ...this.world.gravity, ...w.gravity }, wind: { ...this.world.wind, ...w.wind }, swirl: { ...this.world.swirl, ...w.swirl }, walls: { ...this.world.walls, ...w.walls } });
+		if (this.world.seed !== seed) this.#rand = rng(this.world.seed);
+	}
+
+	/** Where everything is now becomes home, for the spring home. */
+	setHome(): void {
+		for (const b of this.bodies) b.home = { x: b.x, y: b.y };
+	}
+
+	/** A body's mass: 1 at the base size, growing with its area by the world's `mass`. */
+	massOf(b: Body): number {
+		const area = (b.size / this.o.baseSize) ** 2;
+		return Math.max(0.05, 1 + this.world.mass * (area - 1));
+	}
+
+	// Actions on everything at once.
+
+	/** Push everything within `radius` of a point away from it, hardest at the center. */
+	explode(at: Vec, strength = 40, radius = 800): void {
+		for (const b of this.bodies) {
+			if (b.pinned) continue;
+			const dx = b.x - at.x;
+			const dy = b.y - at.y;
+			const d = Math.hypot(dx, dy) || 0.001;
+			if (d >= radius) continue;
+			const f = (strength * (1 - d / radius)) / this.massOf(b);
+			b.vx += (dx / d) * f;
+			b.vy += (dy / d) * f;
+			b.stuck = false;
+		}
+	}
+
+	/** The opposite: pull everything within `radius` toward a point. */
+	implode(at: Vec, strength = 40, radius = 800): void {
+		this.explode(at, -strength, radius);
+	}
+
+	/** Shake the space: a random kick to every thing. */
+	shake(amount = 20): void {
+		for (const b of this.bodies) {
+			if (b.pinned) continue;
+			const a = this.#rand() * 2 * Math.PI;
+			const f = (amount * (0.5 + this.#rand())) / this.massOf(b);
+			b.vx += Math.cos(a) * f;
+			b.vy += Math.sin(a) * f;
+			b.stuck = false;
+		}
+	}
+
+	/** Throw everything to random places within the walls (or around the center), at rest. */
+	scatter(): void {
+		const w = this.world.walls;
+		const r = Math.max(400, this.o.baseSize * Math.sqrt(this.bodies.length) * 2);
+		const [x0, y0, x1, y1] = w.on ? [w.x0, w.y0, w.x1, w.y1] : [-r, -r, r, r];
+		for (const b of this.bodies) {
+			if (b.pinned) continue;
+			b.x = x0 + this.#rand() * (x1 - x0);
+			b.y = y0 + this.#rand() * (y1 - y0);
+			b.vx = b.vy = 0;
+			b.stuck = false;
+		}
+	}
+
+	/** Stop everything where it is. */
+	freeze(): void {
+		for (const b of this.bodies) b.vx = b.vy = 0;
+	}
+
+	/** A push on one thing, as a flick of a finger gives it. */
+	poke(b: Body, vx: number, vy: number): void {
+		b.vx += vx;
+		b.vy += vy;
+		b.stuck = false;
+	}
+
+	/** Lay the bodies out in a square grid around the origin, in their order. */
+	grid(gap = 1.25): void {
+		const n = this.bodies.length;
+		const cols = Math.max(1, Math.ceil(Math.sqrt(n)));
+		const step = this.o.baseSize * gap;
+		const rows = Math.ceil(n / cols);
+		this.bodies.forEach((b, i) => {
+			b.x = ((i % cols) - (cols - 1) / 2) * step;
+			b.y = (Math.floor(i / cols) - (rows - 1) / 2) * step;
+			b.vx = b.vy = 0;
+		});
+		this.setHome();
+	}
+
+	/**
+	 * A magnet for each of the most common values of a facet, `count` at most, placed evenly on
+	 * a circle in order of how common they are. Their reach covers the whole space.
+	 */
+	magnetsFor(facet: string, count = 8): Magnet[] {
+		const counts = new Map<string, number>();
+		for (const b of this.bodies) for (const v of b.thing.facets[facet] ?? []) counts.set(v, (counts.get(v) ?? 0) + 1);
+		const top = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
+		// Room for each magnet's cluster: its things at their grown size, packed, around a circle.
+		const grown = this.o.baseSize * (1 + this.o.grow);
+		const r = Math.max(200, grown * Math.sqrt(this.bodies.length) * 1.2);
+		this.magnets = top.map(([value], i) => {
+			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
+			return new Magnet(`${facet}:${value}`, value, { radius: r * 3, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r });
+		});
+		return this.magnets;
+	}
+
+	addMagnet(search: string, at: Vec = { x: 0, y: 0 }, params: Partial<MagnetParams> = {}): Magnet {
+		const r = Math.max(200, this.o.baseSize * Math.sqrt(this.bodies.length));
+		const m = new Magnet(`search:${search}:${this.magnets.length}`, search, { radius: r * 3, strength: 2, ...params }, at);
+		this.magnets.push(m);
+		return m;
+	}
+
+	/** Each body's size: the base, grown by its best score among the magnets that pull it. */
+	sizes(): void {
+		for (const b of this.bodies) {
+			let best = 0;
+			for (const m of this.magnets) if (m.pulls(b.thing)) best = Math.max(best, m.score(b.thing));
+			b.size = this.o.baseSize * (1 + this.o.grow * best);
+		}
+	}
+
+	/** One step of the simulation. Returns the fastest body's speed. */
+	step(): number {
+		this.sizes();
+		this.t++;
+		const { damping, centering, separation } = this.o;
+		const W = this.world;
+		const gust = 1 + W.gusts * Math.sin(this.t * 0.013) * Math.sin(this.t * 0.0071 + 1.3);
+		const fx = new Float64Array(this.bodies.length);
+		const fy = new Float64Array(this.bodies.length);
+		this.bodies.forEach((b, i) => {
+			const pulling = this.magnets.filter((m) => m.pulls(b.thing));
+			for (const m of this.magnets) {
+				const f = m.force(b.thing, b, pulling.length > 0 && !pulling.includes(m));
+				// Arrival: the pull eases off within `arrive` of the magnet, so the things it
+				// gathers come to rest around it instead of overshooting it (SpaceCraft had
+				// Unity's friction for that).
+				const d = Math.hypot(m.position.x - b.x, m.position.y - b.y);
+				const ease = Math.min(1, d / (this.o.arrive * b.size));
+				fx[i]! += f.x * ease;
+				fy[i]! += f.y * ease;
+			}
+			// Things no magnet pulls drift to the center, so nothing is lost off the edge, unless
+			// gravity, wind or walls are what hold the space together.
+			if (!pulling.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
+				fx[i]! -= b.x * centering;
+				fy[i]! -= b.y * centering;
+			}
+			fx[i]! += W.wind.x * gust;
+			fy[i]! += W.wind.y * gust;
+			if (W.swirl.strength) {
+				const dx = b.x - W.swirl.x;
+				const dy = b.y - W.swirl.y;
+				const d = Math.hypot(dx, dy);
+				if (d > 0.001 && d < W.swirl.radius) {
+					// Around the center, strongest halfway out, a little inward so it doesn't fling.
+					const f = W.swirl.strength * Math.sin((d / W.swirl.radius) * Math.PI);
+					fx[i]! += (-dy / d) * f - (dx / d) * f * 0.1;
+					fy[i]! += (dx / d) * f - (dy / d) * f * 0.1;
+				}
+			}
+			if (W.fizz) {
+				fx[i]! += (this.#rand() * 2 - 1) * W.fizz;
+				fy[i]! += (this.#rand() * 2 - 1) * W.fizz;
+			}
+			if (W.home) {
+				fx[i]! += (b.home.x - b.x) * W.home;
+				fy[i]! += (b.home.y - b.y) * W.home;
+			}
+		});
+		// Overlapping bodies push each other apart, by how much they overlap.
+		for (let i = 0; i < this.bodies.length; i++) {
+			const a = this.bodies[i]!;
+			for (let j = i + 1; j < this.bodies.length; j++) {
+				const b = this.bodies[j]!;
+				const dx = b.x - a.x;
+				const dy = b.y - a.y;
+				const min = (a.size + b.size) / 2;
+				if (Math.abs(dx) >= min || Math.abs(dy) >= min) continue;
+				const d = Math.hypot(dx, dy) || 0.001;
+				const push = ((min - d) / d) * separation;
+				// Two at exactly the same place separate along a direction their order fixes.
+				const px = d < 0.01 ? (j - i) * 0.1 : dx * push;
+				const py = d < 0.01 ? 0 : dy * push;
+				fx[i]! -= px;
+				fy[i]! -= py;
+				fx[j]! += px;
+				fy[j]! += py;
+			}
+		}
+		let fastest = 0;
+		this.bodies.forEach((b, i) => {
+			if (b.pinned || b.stuck) return void (b.vx = b.vy = 0);
+			// Forces move a heavy thing less; gravity moves everything alike.
+			const m = this.massOf(b);
+			b.vx = (b.vx + fx[i]! / m + W.gravity.x) * damping;
+			b.vy = (b.vy + fy[i]! / m + W.gravity.y) * damping;
+			b.x += b.vx;
+			b.y += b.vy;
+			if (W.walls.on) this.#walls(b);
+			fastest = Math.max(fastest, Math.hypot(b.vx, b.vy));
+		});
+		if (this.aggregate.on) this.#aggregate();
+		return fastest;
+	}
+
+	/** Bounce a body off the walls, or wrap it around them. */
+	#walls(b: Body): void {
+		const w = this.world.walls;
+		const h = b.size / 2;
+		if (w.wrap) {
+			const wd = w.x1 - w.x0;
+			const ht = w.y1 - w.y0;
+			if (b.x < w.x0) b.x += wd;
+			else if (b.x > w.x1) b.x -= wd;
+			if (b.y < w.y0) b.y += ht;
+			else if (b.y > w.y1) b.y -= ht;
+			return;
+		}
+		if (b.x - h < w.x0) (b.x = w.x0 + h), (b.vx = Math.abs(b.vx) * w.bounce);
+		else if (b.x + h > w.x1) (b.x = w.x1 - h), (b.vx = -Math.abs(b.vx) * w.bounce);
+		if (b.y - h < w.y0) (b.y = w.y0 + h), (b.vy = Math.abs(b.vy) * w.bounce);
+		else if (b.y + h > w.y1) (b.y = w.y1 - h), (b.vy = -Math.abs(b.vy) * w.bounce);
+	}
+
+	/** One round of diffusion-limited aggregation: free things touching stuck ones stick. */
+	#aggregate(): void {
+		const A = this.aggregate;
+		for (const b of this.bodies) if (b.pinned) b.stuck = true;
+		if (A.magnetSeeds)
+			for (const b of this.bodies)
+				if (!b.stuck)
+					for (const m of this.magnets)
+						if (m.pulls(b.thing) && Math.hypot(b.x - m.position.x, b.y - m.position.y) < b.size) b.stuck = true;
+		const stuck = this.bodies.filter((b) => b.stuck);
+		for (const b of this.bodies) {
+			if (b.stuck) continue;
+			for (const s of stuck) {
+				const touch = (b.size + s.size) / 2 + 2;
+				if (Math.abs(b.x - s.x) < touch && Math.abs(b.y - s.y) < touch && this.#rand() < A.stickiness) {
+					b.stuck = true;
+					b.vx = b.vy = 0;
+					break;
+				}
+			}
+		}
+	}
+
+	/** Steps until settled, `max` at most. Returns the steps taken. */
+	settle(max = 2000): number {
+		for (let n = 1; n <= max; n++) if (this.step() < this.o.restSpeed) return n;
+		return max;
+	}
+
+	/** The topmost body under a point, the last drawn first. */
+	bodyAt(p: Vec): Body | undefined {
+		for (let i = this.bodies.length - 1; i >= 0; i--) {
+			const b = this.bodies[i]!;
+			if (Math.abs(p.x - b.x) <= b.size / 2 && Math.abs(p.y - b.y) <= b.size / 2) return b;
+		}
+		return undefined;
+	}
+
+	magnetAt(p: Vec, r = 24): Magnet | undefined {
+		return this.magnets.find((m) => Math.hypot(p.x - m.position.x, p.y - m.position.y) <= r);
+	}
+
+	/** The bounds of everything, for fitting it to a view. */
+	bounds(): { x0: number; y0: number; x1: number; y1: number } {
+		let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+		for (const b of this.bodies) {
+			x0 = Math.min(x0, b.x - b.size / 2);
+			y0 = Math.min(y0, b.y - b.size / 2);
+			x1 = Math.max(x1, b.x + b.size / 2);
+			y1 = Math.max(y1, b.y + b.size / 2);
+		}
+		for (const m of this.magnets) {
+			x0 = Math.min(x0, m.position.x - 40);
+			y0 = Math.min(y0, m.position.y - 20);
+			x1 = Math.max(x1, m.position.x + 40);
+			y1 = Math.max(y1, m.position.y + 20);
+		}
+		return Number.isFinite(x0) ? { x0, y0, x1, y1 } : { x0: -100, y0: -100, x1: 100, y1: 100 };
+	}
+
+	arrangement(): Arrangement {
+		const bodies: Arrangement["bodies"] = {};
+		for (const b of this.bodies)
+			bodies[b.thing.id] = { x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, ...(b.pinned ? { pinned: true } : {}), ...(b.stuck ? { stuck: true } : {}) };
+		return {
+			version: 1,
+			bodies,
+			magnets: this.magnets.map((m) => ({ id: m.id, search: m.search, x: m.position.x, y: m.position.y, params: { ...m.params } })),
+			world: structuredClone(this.world),
+			...(this.aggregate.on ? { aggregate: { ...this.aggregate } } : {})
+		};
+	}
+
+	/** Put the bodies and magnets where an arrangement says. Things it doesn't name keep their places. */
+	restore(a: Arrangement): void {
+		for (const b of this.bodies) {
+			const at = a.bodies[b.thing.id];
+			if (!at) continue;
+			b.x = at.x;
+			b.y = at.y;
+			b.vx = b.vy = 0;
+			b.pinned = !!at.pinned;
+			b.stuck = !!at.stuck;
+		}
+		this.magnets = a.magnets.map((m) => new Magnet(m.id, m.search, m.params ?? {}, { x: m.x, y: m.y }));
+		this.world = worldOf(a.world);
+		this.#rand = rng(this.world.seed);
+		this.aggregate = a.aggregate ? { ...a.aggregate } : { ...this.aggregate, on: false };
+		this.setHome();
+	}
+}
