@@ -295,8 +295,8 @@
 	};
 
 	/**
-	 * The tree item being looked at. A click shows it over the page without leaving the one
-	 * running; a double click, or Run, goes there.
+	 * The entry being looked at. A click on an entry shows it over the page without leaving the
+	 * one running; a double click, or Run, goes there. A click on a folder goes straight there.
 	 * @type {CatalogNode | null}
 	 */
 	let peek = $state(null);
@@ -306,7 +306,8 @@
 	function look(ev, node) {
 		if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
 		ev.preventDefault();
-		if (ev.detail < 2) peek = node;
+		if (!node.entry) go(node);
+		else if (ev.detail < 2) peek = node;
 	}
 
 	/** @param {CatalogNode} node */
@@ -687,7 +688,7 @@
 			<div class="peek" role="dialog" aria-label="About {p.title}">
 				<div class="peekbar">
 					<button class="run" disabled={peekHere} onclick={() => go(p)} title={peekHere ? 'This is the page you are on' : 'Double-click in the tree does the same'}
-						>{peekHere ? (p.entry ? 'Running' : 'Open') : p.entry ? 'Run' : 'Open'}</button
+						>{peekHere ? 'Running' : 'Run'}</button
 					>
 					<span class="where">{#each where as c, i (c.path)}{#if i}/{/if}{c.title}{/each}{#if where.length}:{/if}</span>
 					<button class="close" onclick={() => (peek = null)} title="Close (Escape)" aria-label="Close">✕</button>
