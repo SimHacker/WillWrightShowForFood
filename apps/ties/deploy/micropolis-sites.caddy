@@ -1,0 +1,46 @@
+# micropolisweb.com and vitamoo.space: static sites, served from the releases their deploys make
+# (apps/micropolisweb and apps/vitamoo-space, scripts/deploy-app.sh), as hyperties.org's files are.
+#
+# Imported by the ingress Caddyfile (apps/ebike-safari/deploy/Caddyfile). This directory is
+# mounted into Caddy, so a change here is a graceful reload (scripts/reload-ingress.sh).
+#
+# Pages on other sites mount these sites' scripts across origins (hyperties.org's Machine Room
+# imports /vitamoo/embed/vitamoo.js and /embed/micropolis.js), so every response allows any
+# origin, as GitHub Pages did when it served them.
+
+(micropolis-static) {
+	encode zstd gzip
+	header Access-Control-Allow-Origin "*"
+	@immutable path /_app/immutable/* /vitamoo/_app/immutable/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@documents not path /_app/immutable/* /vitamoo/_app/immutable/*
+	header @documents Cache-Control "public, max-age=600"
+	root * /data/releases/{args[0]}/current
+	# SvelteKit's static adapter writes page.html for /page; GitHub Pages found them the same way.
+	try_files {path} {path}.html {path}/index.html
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+micropolisweb.com {
+	import access-log.caddy micropolisweb.com
+	import micropolis-static micropolisweb
+}
+
+vitamoo.space {
+	import access-log.caddy vitamoo.space
+	import micropolis-static vitamoo-space
+}
+
+www.micropolisweb.com {
+	import access-log.caddy micropolis-redirects
+	redir https://micropolisweb.com{uri} permanent
+}
+
+www.vitamoo.space {
+	import access-log.caddy micropolis-redirects
+	redir https://vitamoo.space{uri} permanent
+}

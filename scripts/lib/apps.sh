@@ -34,6 +34,8 @@ app_alias() {
 	case "$1" in
 	hyperties) echo ties ;;
 	ebike | safari) echo ebike-safari ;;
+	vitamoo | vitamoo.space | vitamoospace) echo vitamoo-space ;;
+	micropolisweb.com | micropolis) echo micropolisweb ;;
 	*) echo "$1" ;;
 	esac
 }
@@ -64,7 +66,7 @@ resolve_apps() {
 	[[ $ok -eq 1 ]] || {
 		echo >&2
 		echo "Apps providing ${phase}: $(tr '\n' ' ' <<<"$available")" >&2
-		echo "Also accepted: hyperties (=ties), ebike or safari (=ebike-safari)" >&2
+		echo "Also accepted: hyperties (=ties), ebike or safari (=ebike-safari), vitamoo or vitamoo.space (=vitamoo-space), micropolis or micropolisweb.com (=micropolisweb)" >&2
 		return 2
 	}
 	printf '%s\n' "${resolved[@]}"

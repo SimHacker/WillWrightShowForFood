@@ -52,6 +52,8 @@ while [[ $# -gt 0 ]]; do
 		echo "  hyperties     — swaps a symlink. Caddy follows it per request, so nothing restarts."
 		echo "  ebike-safari  — recreates the viewer container from its image. Brief 502s."
 		echo "  rooms         — recreates the room server. Rooms end; pages rejoin, open WebRTC carries on."
+		echo "  micropolisweb — swaps a symlink (micropolisweb.com: the gh-pages files, VitaMoo built here at /vitamoo)."
+		echo "  vitamoo-space — swaps a symlink (vitamoo.space, built here from MicropolisCore)."
 		echo
 		echo "None of them recreates Caddy, so none interrupts TLS for the other sites."
 		echo "A Caddyfile change is scripts/reload-ingress.sh, which is a graceful reload."
