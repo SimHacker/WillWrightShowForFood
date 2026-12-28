@@ -637,7 +637,7 @@
 				<details class="space" open>
 					<summary>Space: everything here, arranged by magnets</summary>
 					{#key folder.path}
-						<CraftSpaceView {things} id={`folder:${folder.path}`} facet={bestFacet(things, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'} height="420px" onopen={(t) => t.opens && goto(keep(t.opens))} />
+						<CraftSpaceView {things} id={`folder:${folder.path}`} facet={bestFacet(things, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'} height="420px" onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')} />
 					{/key}
 				</details>
 			{/if}

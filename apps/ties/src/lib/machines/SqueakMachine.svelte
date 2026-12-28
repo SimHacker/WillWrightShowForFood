@@ -81,6 +81,10 @@
 		const options = { ...(it.options ?? {}), url: base, files: it.files, zip: it.zip, templates: it.templates, fullscreen: false, embedded: true };
 		if (options.root === undefined) options.root = `/${it.id}`;
 		const canvas = w.document.getElementById('sqCanvas');
+		// The canvas fills the frame by CSS, but SqueakJS takes Squeak's screen size from the
+		// canvas's own pixels, which are 300 by 150 until set: so they are set to the frame's size.
+		canvas.width = Math.max(640, canvas.clientWidth);
+		canvas.height = Math.max(480, canvas.clientHeight);
 		try {
 			if (restoring) {
 				options.files = (it.files ?? []).filter((f) => !f.endsWith('.image'));

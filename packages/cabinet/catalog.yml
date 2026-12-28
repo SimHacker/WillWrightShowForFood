@@ -79,6 +79,7 @@ folders:
   - { path: people, title: People and Companies, order: 9, description: "Who made them." }
   - { path: people/don-hopkins, title: "Don Hopkins", query: { tags: { by: don-hopkins } } }
   - { path: people/will-wright, title: "Will Wright", query: { tags: { by: will-wright } } }
+  - { path: people/ben-cerveny, title: "Ben Cerveny", query: { tags: { by: ben-cerveny } } }
   - { path: people/sun, title: "Sun Microsystems", query: { tags: { by: sun } } }
   - { path: people/heinz-lemke, title: "Heinz Lemke", query: { tags: { by: heinz-lemke } }, description: "PIXIE / SYMELEC, his circuit editor of 1972 for the PDP-7 and its 340 display." }
   - { path: people/ivan-sutherland, title: "Ivan Sutherland", query: { tags: { by: ivan-sutherland } }, description: "Sketchpad, his 1963 thesis at MIT, on the TX-2." }

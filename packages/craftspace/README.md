@@ -329,6 +329,10 @@ closest.
 Later, **pipelines**, as in Factorio: magnets and filters chained so that things flow from
 one to the next, sorted on the way, with each stage a station you can see and rewire.
 
+**To do: ways to open.** A click opens a thing in a new tab. Pie menus on a thing, and the
+usual modifier keys, will offer the other ways: the same tab, a new window, a panel beside the
+space.
+
 **Pie menus control all of it.** You pull out from the center and twist around an item for
 the thing or setting you want, with real-time feedback as you go: a magnet's strength grows as
 you pull out, and a whirlpool turns as you twist. CraftSpace is meant to show what pie menus
