@@ -359,11 +359,14 @@ Besides the magnets, the space has a world of forces on everything at once
 There are also actions that hit everything at once: explode, implode, shake, scatter, freeze,
 and a poke for one thing. Randomness is seeded, so every screen shows the same motion.
 
-**To do: cards that inflate.** When you come close enough for a thing to open its card below its
+**Cards that inflate (built, to tune).** When you come close enough for a thing to open its card below its
 picture, its collision shape grows smoothly, continuously, down to fit the card's text, and
 pushes the things around it out of the way. The one you were at before deflates, maybe faster,
 leaving small bubbles of room that take up the pushing as the new one grows. The inflate and
-deflate rates, and some jiggle, are settings to tune until it feels good.
+deflate rates, and some jiggle, are settings to tune until it feels good (`inflate`, `deflate`,
+`jiggle` in the space's options). Built: a thing's solid shape is a box that reaches down over
+its card, springing toward the card's height and back. Still to do: the bubbles of room a
+deflating card leaves for the next one to grow into.
 
 **To do: magnets as fields, orbitals and pie menus.** Don Hopkins, 28 December 2026. A magnet's
 pull is a transfer function from distance (and angle) to force, as SpaceCraft's was. The

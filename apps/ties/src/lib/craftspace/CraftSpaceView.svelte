@@ -466,7 +466,15 @@
 		}
 		g.textAlign = 'left';
 		hits = [];
-		for (const { b, px } of cards) card(g, b, px);
+		// Each card says how far below its picture its thing's shape should reach, so the shape
+		// inflates to make room for it and pushes the others aside; with no card, it deflates.
+		const carded = new Set();
+		for (const { b, px } of cards) {
+			const h = card(g, b, px);
+			b.openH = (6 + h) / cam.scale;
+			carded.add(b);
+		}
+		for (const b of space.bodies) if (!carded.has(b)) b.openH = 0;
 		for (const { b, px } of cards) sprout(g, b, px);
 		// Badges on stacks, and the places of the open ones fanned out around them.
 		g.textAlign = 'center';
@@ -590,6 +598,7 @@
 			g.fillStyle = l.color;
 			g.fillText(l.text, left + 6, y - 4);
 		}
+		return h;
 	}
 
 	/**

@@ -354,3 +354,23 @@ test("magnets are solid: things gather around them, none sits on one", async () 
 		assert.ok(Math.hypot(b.x - own.position.x, b.y - own.position.y) < b.size * 5, `${b.thing.id} is near its magnet`);
 	}
 });
+
+test("a card inflates its thing's shape smoothly, pushing the one below away, and deflates again", async () => {
+	const { Space } = await import("./space.js");
+	const s = new Space([thing({ id: "top" }), thing({ id: "below" })]);
+	const [top, below] = s.bodies as [any, any];
+	top.x = 0, top.y = 0, below.x = 0, below.y = 80;
+	top.pinned = false;
+	for (let i = 0; i < 50; i++) s.step();
+	const y0 = below.y;
+	top.openH = 150;
+	const seen: number[] = [];
+	for (let i = 0; i < 200; i++) (s.step(), seen.push(top.extraH));
+	assert.ok(Math.abs(top.extraH - 150) < 2, `inflated to ${top.extraH}`);
+	assert.ok(seen[2]! < 150 && seen[2]! > 0, "grows smoothly, not at once");
+	assert.ok(below.y - top.y >= top.size / 2 + 150 + below.size / 2 - 1 || Math.abs(below.x - top.x) >= (top.size + below.size) / 2 - 1, "the one below was pushed out of the card's way");
+	assert.ok(below.y !== y0 || below.x !== 0);
+	top.openH = 0;
+	for (let i = 0; i < 200; i++) s.step();
+	assert.ok(top.extraH < 1, "deflated");
+});

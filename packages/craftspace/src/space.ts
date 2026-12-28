@@ -41,6 +41,14 @@ export interface Body {
 	hidden: boolean;
 	/** Held in a slot of a magnet's orbitals: the slots are spaced apart, so it skips the overlap pass. */
 	orbiting: boolean;
+	/**
+	 * Its card: how far below its picture its solid shape should reach (`openH`, set by whoever
+	 * draws the card, 0 when no card shows), and how far it reaches now (`extraH`), growing toward
+	 * it as a spring does, with `extraV` its speed, so it inflates and deflates smoothly, with a jiggle.
+	 */
+	openH: number;
+	extraH: number;
+	extraV: number;
 }
 
 export interface Arrangement {
@@ -81,6 +89,11 @@ export interface SpaceOptions {
 	flying?: number;
 	/** A magnet's solid circle, as a fraction of the base size: things gather around it, not on it. */
 	magnetBody?: number;
+	/** How fast a card's shape inflates, and deflates: the spring's pull each step. */
+	inflate?: number;
+	deflate?: number;
+	/** How springy: 0 is no jiggle, toward 1 bouncier. */
+	jiggle?: number;
 	world?: DeepPartial<WorldParams>;
 }
 
@@ -96,10 +109,10 @@ export class Space {
 
 	constructor(things: readonly Thing[], o: SpaceOptions = {}) {
 		const { world: w, ...rest } = o;
-		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, ...rest };
+		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, magnetBody: 0.75, inflate: 0.06, deflate: 0.12, jiggle: 0.55, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
-		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false }));
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false, orbiting: false, openH: 0, extraH: 0, extraV: 0 }));
 		this.grid();
 	}
 
@@ -256,10 +269,29 @@ export class Space {
 		}
 	}
 
+	/** A body's solid box: its picture's square, reaching down over its card when one is open. */
+	box(b: Body): { cx: number; cy: number; hw: number; hh: number } {
+		return { cx: b.x, cy: b.y + b.extraH / 2, hw: b.size / 2, hh: (b.size + b.extraH) / 2 };
+	}
+
+	/** Cards inflating and deflating: each body's reach below it springs toward its target. */
+	#inflate(): boolean {
+		let busy = false;
+		for (const b of this.bodies) {
+			const target = b.hidden ? 0 : b.openH;
+			const k = target > b.extraH ? this.o.inflate : this.o.deflate;
+			b.extraV = (b.extraV + (target - b.extraH) * k) * this.o.jiggle;
+			b.extraH = Math.max(0, b.extraH + b.extraV);
+			if (Math.abs(target - b.extraH) > 0.5 || Math.abs(b.extraV) > 0.1) busy = true;
+		}
+		return busy;
+	}
+
 	/** One step of the simulation. Returns the fastest body's speed. */
 	step(): number {
 		this.sizes();
 		this.t++;
+		const inflating = this.#inflate();
 		const { damping, centering, separation } = this.o;
 		const W = this.world;
 		const gust = 1 + W.gusts * Math.sin(this.t * 0.013) * Math.sin(this.t * 0.0071 + 1.3);
@@ -329,12 +361,18 @@ export class Space {
 			for (let j = i + 1; j < this.bodies.length; j++) {
 				const b = this.bodies[j]!;
 				if (b.hidden) continue;
-				const dx = b.x - a.x;
-				const dy = b.y - a.y;
-				const min = (a.size + b.size) / 2;
-				if (Math.abs(dx) >= min || Math.abs(dy) >= min) continue;
+				const A = this.box(a);
+				const B = this.box(b);
+				const dx = B.cx - A.cx;
+				const dy = B.cy - A.cy;
+				const ox = A.hw + B.hw - Math.abs(dx);
+				const oy = A.hh + B.hh - Math.abs(dy);
+				if (ox <= 0 || oy <= 0) continue;
 				const d = Math.hypot(dx, dy) || 0.001;
-				const push = ((min - d) / d) * separation;
+				// Apart along the line between them, by how much they overlap: for two squares, the
+				// overlap of their sizes along that line; with a card open, of their boxes.
+				const over = a.extraH || b.extraH ? Math.min(ox, oy) : (a.size + b.size) / 2 - d;
+				const push = (over / d) * separation;
 				// Two at exactly the same place separate along a direction their order fixes.
 				const px = d < 0.01 ? (j - i) * 0.1 : dx * push;
 				const py = d < 0.01 ? 0 : dy * push;
@@ -375,7 +413,8 @@ export class Space {
 			fastest = Math.max(fastest, Math.hypot(b.vx, b.vy));
 		});
 		if (this.aggregate.on) this.#aggregate();
-		return fastest;
+		// A card still inflating or deflating keeps the space from settling.
+		return inflating ? Math.max(fastest, this.o.restSpeed * 2) : fastest;
 	}
 
 	/**
@@ -416,11 +455,12 @@ export class Space {
 					if (b.flying || b.hidden || b.orbiting) continue;
 					// Things on their way to different magnets pass through each other.
 					if (a.group !== b.group && a.group && b.group) continue;
-					const min = (a.size + b.size) / 2 + this.o.gap;
-					const dx = b.x - a.x;
-					const dy = b.y - a.y;
-					const ox = min - Math.abs(dx);
-					const oy = min - Math.abs(dy);
+					const A = this.box(a);
+					const B = this.box(b);
+					const dx = B.cx - A.cx;
+					const dy = B.cy - A.cy;
+					const ox = A.hw + B.hw + this.o.gap - Math.abs(dx);
+					const oy = A.hh + B.hh + this.o.gap - Math.abs(dy);
 					if (ox <= 0 || oy <= 0) continue;
 					const fixedA = a.pinned || a.stuck;
 					const fixedB = b.pinned || b.stuck;
@@ -533,7 +573,8 @@ export class Space {
 		for (let i = this.bodies.length - 1; i >= 0; i--) {
 			const b = this.bodies[i]!;
 			if (b.hidden) continue;
-			if (Math.abs(p.x - b.x) <= b.size / 2 && Math.abs(p.y - b.y) <= b.size / 2) return b;
+			const B = this.box(b);
+			if (Math.abs(p.x - B.cx) <= B.hw && Math.abs(p.y - B.cy) <= B.hh) return b;
 		}
 		return undefined;
 	}
