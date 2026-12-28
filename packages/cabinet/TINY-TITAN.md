@@ -1,13 +1,38 @@
-# tiny-titan: the Titan end of PIXIE's link
+# tiny-titan: the hub every emulated machine in the Machine Room connects to
 
-tiny-titan stands in for the Titan end of Wiseman's link, well enough that 1972 PIXIE on our
-emulated PDP-7 uploads its drawings to it.
+tiny-titan is a small program in the Machine Room that every emulated machine can talk to. It
+started as a stand-in for one particular computer at the other end of one particular cable,
+and grew into the hub for all of them. This section tells that story; the rest of the file
+says what tiny-titan does now and what it is planned to do.
 
-Titan was Cambridge's Atlas 2, a room-sized machine that ran the university. PIXIE's PDP-7 was
-its satellite. Over Neil Wiseman's custom link, the PDP-7 stored drawings in the Titan filestore
-and fetched them back. In the cabinet, the Titan end is [one TypeScript
-file](src/plugins/tiny-titan.ts) with no dependencies beyond the bus types. It implements only
-what the one surviving caller, SYMELEC's `LTPX`, dialed.
+**The cable.** In the late 1960s, Cambridge University's Computer Laboratory had two
+computers side by side:
+- **Titan**, a room-sized mainframe that ran the university's computing (more under
+  [The name](#the-name));
+- a **DEC PDP-7** minicomputer with a **Type 340** vector display and a light pen, used for
+  interactive graphics.
+
+[Neil Wiseman](../../characters/neil-wiseman/README.md), who led the lab's graphics group,
+designed a high-speed data link between the two machines. His Cambridge obituary called it
+"probably the world's first distributed system." The PDP-7 did the drawing and the
+interaction; Titan, much bigger, stored the files.
+
+**PIXIE.** [PIXIE](../../characters/heinz-lemke/README.md) was the drawing system Heinz Lemke,
+Neil Wiseman and John Hiles built on that PDP-7 in 1969. It is the earliest known program with
+radial (pie) menus. Its 1972 version saved its drawings to Titan over Wiseman's link and loaded
+them back. The program listing of that version survives on paper, and the Machine Room runs it
+on an emulated PDP-7. The part of the listing that saves a drawing is a routine called `LTPX`,
+in SYMELEC, PIXIE's program for drawing electronic circuits.
+
+**Why it matters.** Titan was switched off in 1973, and nobody has written an emulator of it.
+So when the emulated PIXIE saves a drawing, something has to answer at Titan's end of the
+cable, or the save never finishes. tiny-titan is that something: [one TypeScript
+file](src/plugins/tiny-titan.ts) that speaks the link's protocol well enough that the original
+1972 code, unchanged, sends its drawings to it. It implements only what `LTPX` asks for.
+
+That made tiny-titan the first thing an emulated machine in the Machine Room talked to. It
+became the place where all the emulated machines meet: networks, files, drawings, messages,
+copy and paste (below).
 
 ## The name
 
@@ -17,8 +42,8 @@ service from 1964 to October 1973. It had 128K words of 48-bit core and ran the 
 Supervisor, written by David Barron, David Hartley, Roger Needham and Barry Landy of the
 Mathematical Laboratory with a Ferranti team. The Titan Supervisor was arguably the first
 time-sharing system ever sold; CTSS and PLATO were one-of-a-kind research systems. Neil
-Wiseman's link joined the PDP-7 to it, and the cabinet's first emulated PDP-7 talked to Titan
-before it talked to anything else. So Titan is the name of the room's hub.
+Wiseman's link joined the PDP-7 to it, and the Machine Room's first emulated PDP-7 talked to
+Titan before it talked to anything else. So Titan is the name of the room's hub.
 
 The name also fits the Greek myth. The Titans were the elder gods, displaced by the younger
 Olympians. The machines in the room are elder gods too, and Titan is the place where they meet.
@@ -29,32 +54,40 @@ The "tiny" is its size, not its power, as the "micro" in microcomputer is.
 
 ## What it is, and isn't
 
-tiny-titan does not emulate or simulate the Titan. It has none of the Atlas 2: no 48-bit words, no
-extracodes, no supervisor, no discs. By the cabinet's definitions
+tiny-titan does not emulate or simulate Titan itself. It has none of the Atlas 2's machinery:
+no 48-bit words, no instruction set, no operating system, no disks. By the Machine Room's definitions
 ([README](README.md#simulation-vs-emulation): emulation reproduces an interface so the original
 program runs; simulation models a process), it is two things:
 
-- **An emulator of the PDP-7 side of Wiseman's link interface:** the IOTs, the flag, the skips.
-  It passes the cabinet's test: SYMELEC's unmodified `LTPX` runs against it.
-- **A fake server for the far end.** `BlockletHost` answers the `/LTPIX` session the way user
-  HL1470's Titan programs did. It plays the master role that Lang's [Planning Document
-  10](reference/cambridge-supervisor/pd10-titan-pdp7-link.md) gives Titan: the PDP-7 asks, and
-  Titan's header decides the direction. It is the real protocol with no machine behind it.
+- **An emulator of the PDP-7's side of the link.** The PDP-7 drove the link with special
+  input/output instructions: send a word, read a word, and skip the next instruction if the
+  link has something ready (`LSF`, "skip on link flag"). tiny-titan answers those
+  instructions, so PIXIE's unchanged `LTPX` runs against it. That is the Machine Room's test
+  of an emulator: the original program runs.
+- **A stand-in for the program at Titan's end.** `BlockletHost` answers a save from PIXIE the
+  way the programs on Titan did. The PIXIE listing was assembled by Titan user HL1470, so this
+  plays that user's programs. It follows the rules of the Cambridge lab's Planning Document 10
+  ([PD10, 1965](reference/cambridge-supervisor/pd10-titan-pdp7-link.md)), which made Titan the
+  master of the link: the PDP-7 asks, and Titan's reply says which way the data goes. It is the
+  real protocol, with no Titan behind it.
 
 It comes in stages:
 
-- **Stub**, with no port: `LSF` always skips. The browser applet runs this.
-- **Loopback**, with `EchoPort`.
-- **Listener**, with `BlockletHost`: it records what PIXIE sends.
+- **Stub**: nothing is connected, and the link always reports that it is ready, so a program
+  waiting on it never hangs. The PDP-7 page in the browser runs this.
+- **Loopback** (`EchoPort`): whatever the PDP-7 sends comes straight back, for testing.
+- **Listener** (`BlockletHost`): it records the drawings PIXIE saves.
 
-Serving back and the filestore are the next stages. If an Atlas 2 emulator ever exists, it docks
-behind `TitanPort` and tiny-titan shrinks to the link card.
+The next stages send saved drawings back to PIXIE, and keep them as files. If someone writes an
+emulator of the Atlas 2, it plugs in at tiny-titan's far end (`TitanPort`), and tiny-titan
+becomes just the link between the two emulated machines.
 
 ## What it does now
 
 Three layers, each portable on its own.
 
-**`TinyTitan`** is the cabinet device. It claims device codes 22–23. The IOTs come from the
+**`TinyTitan`** is the link as a device on the emulated PDP-7, at device codes 22–23. Its
+instructions (on the PDP-7, IOTs: input/output transfers) come from the
 [SYMELEC listing](../../characters/heinz-lemke/sources/pixie-assembler-listing-1972/symelec-listing.txt).
 No DEC manual documents them, because the hardware was Wiseman's Cambridge interface, not a
 catalog item:
