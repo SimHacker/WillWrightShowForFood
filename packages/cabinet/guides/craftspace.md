@@ -89,4 +89,7 @@ The buttons act on everything at once:
   something that has stuck. Crystals grow from the magnets.
 - **Reset** forgets your arrangement and starts again.
 
+Below the space are panels for every effect (gravity, walls, swirl, fizz, wind, home, crystal and
+the world's seed), each setting a slider. A button that turns an effect on opens its panel.
+
 Your arrangement is kept in this browser, so the space opens as you left it.

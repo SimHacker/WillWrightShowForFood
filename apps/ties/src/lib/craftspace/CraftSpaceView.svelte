@@ -33,7 +33,7 @@
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
 	import { onMount } from 'svelte';
-	import { bestFacet, Focus, labelFor, Presences, Space } from '@wwsff/craftspace';
+	import { bestFacet, Focus, getPath, labelFor, Presences, setPath, Space, WORLD_SHEET } from '@wwsff/craftspace';
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
@@ -98,6 +98,16 @@
 	const held = new Set();
 	let spaceDown = 0;
 	let standingOn = $state('');
+	/**
+	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
+	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
+	 */
+	const PANELS = ['Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
+	/** @type {Record<string, boolean>} */
+	let panels = $state({});
+	let tick = $state(0);
+	/** The sheet's settings of one panel. @param {string} cat */
+	const settingsOf = (cat) => Object.entries(WORLD_SHEET).filter(([, d]) => d.category === cat);
 	/** The magnet whose knobs are showing: the one the pointer is near, or being turned. @type {any} */
 	let knobMagnet = null;
 	/** The pie up, where it was opened, and what it is on. @type {{ x: number, y: number, pie: any, lock: boolean } | null} */
@@ -878,6 +888,7 @@
 	}
 	function toggleGravity() {
 		gravity = !gravity;
+		if (gravity) panels.Gravity = panels.Walls = true;
 		const b = space.bounds();
 		const pad = 200;
 		space.setWorld(
@@ -889,16 +900,19 @@
 	}
 	function toggleSwirl() {
 		swirl = !swirl;
+		if (swirl) panels.Swirl = true;
 		space.setWorld({ swirl: { x: cam.x, y: cam.y, strength: swirl ? 1.5 : 0, radius: Math.max(400, W / cam.scale) } });
 		wake();
 	}
 	function toggleFizz() {
 		fizz = !fizz;
+		if (fizz) panels.Fizz = true;
 		space.setWorld({ fizz: fizz ? 1.5 : 0 });
 		wake();
 	}
 	function toggleCrystal() {
 		crystal = !crystal;
+		if (crystal) panels.Crystal = true;
 		space.aggregate = { on: crystal, stickiness: 1, magnetSeeds: true };
 		if (crystal) {
 			if (!fizz) toggleFizz();
@@ -981,6 +995,36 @@
 			}}
 		></canvas>
 	</div>
+	<!-- The physics panels: every setting of an effect, from the world's own sheet. -->
+	<div class="panels">
+		{#each PANELS as cat (cat)}
+			<details class="panel" bind:open={panels[cat]}>
+				<summary>{cat}</summary>
+				{#if panels[cat] && space}
+					{#key tick}
+						{#if cat === 'Crystal'}
+							<label class="row"><span>Stickiness</span><input type="range" min="0" max="1" step="0.01" value={space.aggregate.stickiness} oninput={(e) => ((space.aggregate.stickiness = Number(e.currentTarget.value)), wake())} /><output>{space.aggregate.stickiness}</output></label>
+							<label class="row"><span>Grow from magnets</span><input type="checkbox" checked={space.aggregate.magnetSeeds} onchange={(e) => ((space.aggregate.magnetSeeds = e.currentTarget.checked), wake())} /></label>
+							<label class="row"><span>On</span><input type="checkbox" checked={crystal} onchange={toggleCrystal} /></label>
+						{:else}
+							{#each settingsOf(cat) as [path, d] (path)}
+								{@const v = getPath(space.world, path)}
+								<label class="row" title={d.description}>
+									<span>{d.description}</span>
+									{#if typeof v === 'boolean'}
+										<input type="checkbox" checked={v} onchange={(e) => (setPath(space.world, path, e.currentTarget.checked), wake(), tick++)} />
+									{:else}
+										<input type="range" min={d.min} max={d.max} step={d.step} value={Number(v)} oninput={(e) => (setPath(space.world, path, Number(e.currentTarget.value)), wake())} />
+										<output>{Number(Number(v).toPrecision(4))}</output>
+									{/if}
+								</label>
+							{/each}
+						{/if}
+					{/key}
+				{/if}
+			</details>
+		{/each}
+	</div>
 </div>
 
 {#if pieAt}
@@ -1017,6 +1061,37 @@
 	.note {
 		opacity: 0.7;
 		margin-left: 4px;
+	}
+	.panels {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 4px;
+	}
+	.panel {
+		background: #1b1e26;
+		border-radius: 6px;
+		padding: 2px 8px;
+		font-size: 0.85em;
+	}
+	.panel[open] {
+		flex: 1 1 22em;
+		padding-bottom: 6px;
+	}
+	.panel summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.panel .row {
+		display: grid;
+		grid-template-columns: 1fr 9em 3.5em;
+		align-items: center;
+		gap: 6px;
+		margin: 2px 0;
+	}
+	.panel output {
+		font-variant-numeric: tabular-nums;
+		opacity: 0.8;
 	}
 	.stage {
 		position: relative;
