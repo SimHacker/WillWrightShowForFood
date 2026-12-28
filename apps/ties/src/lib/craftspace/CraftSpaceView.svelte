@@ -35,6 +35,9 @@
 	import { onMount } from 'svelte';
 	import { bestFacet, Focus, labelFor, Presences, Space } from '@wwsff/craftspace';
 	import { matcher } from '@wwsff/catalog';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
+	import { magnetPie, spacePie, thingPie } from './pies.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
@@ -92,6 +95,39 @@
 	const held = new Set();
 	let spaceDown = 0;
 	let standingOn = $state('');
+	/** The pie up, where it was opened, and what it is on. @type {{ x: number, y: number, pie: any, lock: boolean } | null} */
+	let pieAt = $state(null);
+
+	/** A magnet for words, or for one value of a facet ("system:its"), at a place. @param {string} q @param {{x:number,y:number}} at @param {string} [facet] */
+	function addMagnet(q, at, facet) {
+		const m = /^([a-z][\w-]*):(.+)$/i.exec(q.trim());
+		const mg = space.addMagnet(m ? m[2] : q.trim(), at);
+		if (m) mg.facet = m[1];
+		else if (facet) mg.facet = facet;
+		wake();
+	}
+
+	/** A right press: the pie for what is under it, from any distance. @param {PointerEvent} e */
+	function openPie(e) {
+		const p = local(e);
+		const w = toWorld(p.x, p.y);
+		const magnet = space.magnetAt(w, 22 / cam.scale);
+		const body = magnet ? undefined : space.bodyAt(w);
+		const ctx = { space, presences, me, focus, opened, onopen, wake, addMagnet };
+		const made = magnet
+			? magnetPie({ space, magnet, wake })
+			: body
+				? thingPie({ ...ctx, body })
+				: spacePie({ space, at: w, wake, addMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
+	}
+
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
+	function pieChose(_id, item) {
+		pieAt = null;
+		const a = /** @type {any} */ (item)?.action;
+		if (typeof a === 'function') a();
+	}
 	const focus = new Focus();
 	let cam = { x: 0, y: 0, scale: 1 };
 	/** Where the camera is easing to, until a hand takes over. @type {{ x: number, y: number, scale: number } | null} */
@@ -578,6 +614,10 @@
 
 	/** @param {PointerEvent} e */
 	function down(e) {
+		if (e.button === 2) {
+			e.preventDefault();
+			return openPie(e);
+		}
 		camTo = null;
 		canvas.setPointerCapture(e.pointerId);
 		const p = local(e);
@@ -860,7 +900,7 @@
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}</span>
-		<span class="note keys" title="Click the space first">Arrows push your thing ({steering}, T switches) · Space jumps · Alt+arrow hops · H hovers · F follows · Enter opens</span>
+		<span class="note keys" title="Click the space first">Right press for pie menus on anything · Arrows push your thing ({steering}, T switches) · Space jumps · Alt+arrow hops · H hovers · F follows · Enter opens</span>
 	</div>
 	<div class="stage" bind:this={box} style:height>
 		<canvas
@@ -871,6 +911,7 @@
 			onkeyup={keyup}
 			onblur={() => held.clear()}
 			onpointerdown={(e) => (canvas.focus({ preventScroll: true }), down(e))}
+			oncontextmenu={(e) => e.preventDefault()}
 			onclick={() => canvas.focus({ preventScroll: true })}
 			onpointermove={move}
 			onpointerup={up}
@@ -882,6 +923,10 @@
 		></canvas>
 	</div>
 </div>
+
+{#if pieAt}
+	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => (pieAt = null)} />
+{/if}
 
 <style>
 	.craftspace {

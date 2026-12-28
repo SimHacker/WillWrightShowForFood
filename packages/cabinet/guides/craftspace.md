@@ -30,6 +30,19 @@ it takes the keys.
 - **F** has the camera follow you again after you have panned away. **Enter** opens the thing
   you stand on.
 
+## Pie menus
+
+Press the right button on anything, at any distance, for its pie menu; flick toward an item and
+let go, or let go in place and click one.
+- **On a thing**: land here (your avatar hops over), open in a new tab, pin, its places, kick,
+  a magnet for its topic, its guide, focus.
+- **On a magnet**: strength, reach, swirl, softness, pickiness and a hole, each a pull-out: keep
+  pulling past the label and the setting grows as you go, and the things move while you pull.
+  Let go to keep it, or move back into the pie and away to put it back. Also off and delete.
+- **On the empty space**: gravity, a whirlpool here (pull out for stronger), explode here (pull
+  out for bigger), shake (pull out for harder), a grid, a magnet here for any words or a
+  `facet:value`, crystal growth and fizz.
+
 ## Things and magnets
 
 - **Point** at things to bring them into focus: the nearest grow a bright outline and a label,
