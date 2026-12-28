@@ -25,6 +25,7 @@ Olympians. The machines in the room are elder gods too, and Titan is the place w
 
 "tiny-titan" is a diminutive in the line of Mini-Me and TinyMUD: a room-sized mainframe that
 ran a university, now one small TypeScript file, and the hub of every machine in the room.
+The "tiny" is its size, not its power, as the "micro" in microcomputer is.
 
 ## What it is, and isn't
 
