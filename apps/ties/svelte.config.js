@@ -26,6 +26,10 @@ export default {
 		// served from its own origin, where absolute paths are correct and relative ones are
 		// merely harmless, so this stays on for both.
 		paths: { relative: true },
+		// Every few minutes the page asks whether a newer build is deployed; once there is one,
+		// the next link followed loads the whole page afresh instead of asking for code chunks
+		// the deploy removed.
+		version: { pollInterval: 120000 },
 		prerender: {
 			// The packs (disks, snapshots and their pictures) are on the data disk beside the
 			// releases, never in the build, so a link into them is not a broken one.

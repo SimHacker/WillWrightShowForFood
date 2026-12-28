@@ -13,6 +13,7 @@
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
 	import { githubUrl, guidePage } from './repo-docs.js';
+	import { reloadForNewBuild, staleBuild } from './new-build.js';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
 	import SnapshotNotice from './SnapshotNotice.svelte';
 	import CraftSpaceView from './craftspace/CraftSpaceView.svelte';
@@ -629,7 +630,11 @@
 					{:then mod}
 						<mod.default {entry} {values} />
 					{:catch e}
-						<p class="wait">The {machine.title} did not load: {e instanceof Error ? e.message : e}</p>
+						{#if staleBuild(e) && reloadForNewBuild()}
+							<p class="wait">A newer version of the site is here: loading it…</p>
+						{:else}
+							<p class="wait">The {machine.title} did not load: {e instanceof Error ? e.message : e}</p>
+						{/if}
 					{/await}
 				{/key}
 			</div>
