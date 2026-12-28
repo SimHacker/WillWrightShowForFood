@@ -259,6 +259,20 @@
   "files": [
    "Scratch.image"
   ],
+  "fallback": [
+   {
+    "url": "http://download.scratch.mit.edu/scratch-1.4.0.7.src.tar.gz",
+    "take": {
+     "scratch-1.4.0.7.src/Scratch.image": "Scratch.image"
+    },
+    "tree": {
+     "scratch-1.4.0.7.src/Projects": "Projects",
+     "scratch-1.4.0.7.src/Media": "Media",
+     "scratch-1.4.0.7.src/Help": "Help",
+     "scratch-1.4.0.7.src/locale": "locale"
+    }
+   }
+  ],
   "templates": {
    "Projects": "Projects",
    "Media": "Media",

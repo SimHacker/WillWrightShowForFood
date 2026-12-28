@@ -4,7 +4,8 @@
 # from; scripts/squeak-mirror.mjs fetches them into the packs, and the page loads them from
 # /packs/squeak/<id>/. freudenbergs.de, where most were, no longer answers, so the mirror tries
 # the Wayback Machine, then each world's `fallback`: the same files in Squeak's own releases on
-# files.squeak.org (Etoys from Etoys To Go 5.0, its example projects and locales as templates).
+# files.squeak.org (Etoys from Etoys To Go 5.0, its example projects and locales as templates;
+# Scratch from MIT's Scratch 1.4 source release, with its projects, media, help and locales).
 worlds:
   - id: squeak-1-13
     title: Squeak 1.13
@@ -112,5 +113,9 @@ worlds:
     about: "MIT's Scratch 1.4, written in Squeak, as it was before Scratch moved to the web"
     from: https://freudenbergs.de/vanessa/squeakjs/scratch
     files: [Scratch.image]
+    fallback:
+      - url: http://download.scratch.mit.edu/scratch-1.4.0.7.src.tar.gz
+        take: { scratch-1.4.0.7.src/Scratch.image: Scratch.image }
+        tree: { scratch-1.4.0.7.src/Projects: Projects, scratch-1.4.0.7.src/Media: Media, scratch-1.4.0.7.src/Help: Help, scratch-1.4.0.7.src/locale: locale }
     templates: { Projects: Projects, Media: Media, Help: Help, locale: locale }
     options: { appName: Scratch, root: /Scratch }

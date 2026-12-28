@@ -59,11 +59,11 @@ let go, or let go in place and click one.
 - **Orbitals**, in a magnet's pie (northwest): what it pulls rolls like marbles in circular
   troughs around it, the inner trough filling first, the best matches innermost. Pull out
   **Radius** (north) to spread the troughs: they stay an equal step apart, so all of them spread
-  as you pull. The magnet's **Strength** sets how hard the troughs hold. **Snap** puts dips in
-  the troughs, 8 in the first, 16 in the second, 8 more in each one out, and each thing settles in
-  a dip of its own; **Smooth** (east) takes the dips away, so the things roll freely, bounce off
-  each other, and can be grabbed and pushed into the others. Spin turns the dips, or with smooth
-  troughs drives the things around; at zero they hold still.
+  as you pull. The magnet's **Strength** sets how hard the troughs hold. The troughs start
+  smooth: the things roll freely, bounce off each other, and can be grabbed and pushed into the
+  others. **Snap** (east) puts dips in them, 8 in the first, 16 in the second, 8 more in each one
+  out, and each thing settles in a dip of its own; **Smooth** takes the dips away again. Spin
+  turns the dips, or with smooth troughs drives the things around; at zero they hold still.
 - **A collection's own**, in a slice of the thing's pie: in the catalog, Run here, Its folder,
   Guide here, and everything by the same people; for the books, Read it, and magnets for the same
   author, year or subject.

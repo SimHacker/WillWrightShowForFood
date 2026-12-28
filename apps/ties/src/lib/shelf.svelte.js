@@ -13,8 +13,10 @@
 // the next step, as instances made from the place on the shelf.
 
 /**
- * @typedef {{ id: string, title: string, name?: string, shortName?: string, hint?: string, group: string, essential?: boolean, held?: boolean }} ShelfPlace
+ * @typedef {{ id: string, title: string, name?: string, shortName?: string, hint?: string, group: string, essential?: boolean, required?: boolean, held?: boolean }} ShelfPlace
  *   essential: out at the start whatever the stack says (this page's own guide);
+ *   required: what the program can't be used without (a teletype program's teletype): out at
+ *     every visit, even if it was put away before; putting it away lasts only for this visit;
  *   held: out now whatever anyone says (a node that has the screen in it).
  * @typedef {{ title: string, about?: string }} ShelfGroup
  * @typedef {{ start?: Record<string, boolean>, top?: string[], groups?: Record<string, ShelfGroup> }} ShelfPlan
@@ -42,6 +44,8 @@ export class Shelf {
 	places = $state([]);
 	/** What starts out, the menu's order and the groups' names, from the stack. @type {ShelfPlan} */
 	plan = $state({});
+	/** Required places put away this visit, not kept. @type {Record<string, boolean>} */
+	#awayNow = $state({});
 
 	/** @param {string} key where this browser keeps the person's choices */
 	constructor(key) {
@@ -76,6 +80,7 @@ export class Shelf {
 		const p = this.place(id);
 		if (!p) return true;
 		if (p.held) return true;
+		if (p.required) return !this.#awayNow[id];
 		return this.choices[id] ?? this.startsOut(p);
 	}
 
@@ -94,18 +99,21 @@ export class Shelf {
 
 	/** @param {string} id */
 	bring(id) {
+		this.#awayNow = { ...this.#awayNow, [id]: false };
 		this.choices = { ...this.choices, [id]: true };
 		this.#save();
 	}
 
 	/** @param {string} id */
 	putAway(id) {
+		if (this.place(id)?.required) return void (this.#awayNow = { ...this.#awayNow, [id]: true });
 		this.choices = { ...this.choices, [id]: false };
 		this.#save();
 	}
 
 	/** Everything the page has, out at once: the whole outline, for whoever wants it all. */
 	bringAll() {
+		this.#awayNow = {};
 		this.choices = Object.fromEntries(this.places.map((p) => [p.id, true]));
 		this.#save();
 	}
@@ -117,6 +125,7 @@ export class Shelf {
 
 	/** Back to what this machine and program start with. */
 	reset() {
+		this.#awayNow = {};
 		this.choices = {};
 		this.#save();
 	}

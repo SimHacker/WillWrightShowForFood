@@ -37,8 +37,8 @@ export interface MagnetParams {
 	orbitals: number;
 	/**
 	 * Dips in the troughs, so the things settle at even turns of the circle: 8 in the first
-	 * trough, 16 in the second, 8 more in each one out. Off, the troughs are smooth: the things
-	 * roll freely, bounce off each other, and can be pushed around.
+	 * trough, 16 in the second, 8 more in each one out. Off (the default), the troughs are
+	 * smooth: the things roll freely, bounce off each other, and can be pushed around.
 	 */
 	snap: boolean;
 	/** How fast the rings turn, radians per step; 0 holds every thing where it is. */
@@ -65,7 +65,7 @@ export const MAGNET_DEFAULTS: MagnetParams = {
 	scoreMin: 0.8,
 	scoreMax: 1,
 	orbitals: 0,
-	snap: true,
+	snap: false,
 	spin: 0
 };
 

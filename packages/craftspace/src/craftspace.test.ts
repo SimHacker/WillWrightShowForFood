@@ -321,7 +321,7 @@ test("orbitals: a magnet's things roll in troughs a radius step apart, the inner
 	const { Space } = await import("./space.js");
 	const things = Array.from({ length: 30 }, (_, i) => thing({ id: `o${i}`, title: "orbit" }));
 	const s = new Space(things);
-	const m = s.addMagnet("orbit", { x: 0, y: 0 }, { orbitals: 2, spin: 0 });
+	const m = s.addMagnet("orbit", { x: 0, y: 0 }, { orbitals: 2, spin: 0, snap: true });
 	for (let i = 0; i < 1500; i++) s.step();
 	const size = s.bodies[0]!.size;
 	const r = s.bodies.map((b) => Math.hypot(b.x - m.position.x, b.y - m.position.y));

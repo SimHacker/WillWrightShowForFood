@@ -231,7 +231,7 @@
 	}
 </script>
 
-<Outline id="pdp10-zork-map" {move} title="Zork's map" hint="The dungeon, drawn as you find it, from the game's source and its memory" {summary} resize={false}>
+<Outline id="pdp10-zork-map" {move} opened title="Zork's map" hint="The dungeon, drawn as you find it, from the game's source and its memory" {summary} resize={false}>
 	<div class="zork-map" {@attach watched}>
 		<p class="bar">
 			<button type="button" onclick={() => zoom(0.8)} aria-label="Closer" title="Closer">+</button>

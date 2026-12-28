@@ -3,7 +3,7 @@
  * background press (PlacesPie.svelte) and the Places submenu on every frame's view menu
  * (Outline.svelte). See PlacesPie.svelte for what is listed and how.
  */
-import { fromList, withMore } from '@hyperties/pie';
+import { fromList, pie, withMore } from '@hyperties/pie';
 import { goTo, inside } from './places.svelte.js';
 import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
 import { placeName, placeShortName } from './place-names.js';
@@ -52,6 +52,17 @@ export function placesMenu(shelf) {
 				? 'On: a pie opened with the mouse takes the pointer while it is up and gives it back where you pressed. Choose to turn it off'
 				: 'Off: pies follow the pointer where it is. Choose to let a pie take the pointer while it is up, so it can be drawn wherever it fits',
 			action: { pref: 'pie-lock' }
+		},
+		{
+			label: 'Factory settings',
+			about: 'Reset every option on every page of this site to how it first came (asks yes or no)',
+			// No north, where a flick lands first; Yes south, the other way.
+			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Reset everything?' }, [
+				{ label: 'No', about: 'Keep everything as it is', action: { pref: 'none' } },
+				undefined,
+				{ label: 'Yes, reset all', about: 'Forget every setting this site keeps in this browser, on every page (and Sketchpad drawings and saved music seeds), and reload', action: { pref: 'factory' } },
+				undefined
+			])
 		}
 	];
 	const hasPage = groups.some((g) => g.id === 'page');
@@ -66,6 +77,13 @@ export function placesMenu(shelf) {
 	return make(withMore(items, 8, 'More', (rest) => make(rest, 'More')), 'Go to');
 }
 
+/** Every setting forgotten, on every page: the page reloads with ?reset, which app.html handles before anything reads them. */
+function factoryReset() {
+	const url = new URL(location.href);
+	url.searchParams.set('reset', '');
+	location.href = url.toString();
+}
+
 /**
  * Do what a base-menu item says. False if the item is not one of the base menu's.
  * @param {Shelf | undefined} shelf @param {Item | undefined} item
@@ -74,6 +92,8 @@ export function choosePlace(shelf, item) {
 	const act = /** @type {{ goto?: string, shelf?: string, pref?: string } | undefined} */ (item?.action);
 	if (!act || typeof act !== 'object') return false;
 	if (act.pref === 'pie-lock') return setPieLock(!piePrefs.lock), true;
+	if (act.pref === 'none') return true;
+	if (act.pref === 'factory') return factoryReset(), true;
 	if (act.shelf === 'all') return shelf?.bringAll(), true;
 	if (act.shelf === 'reset') return shelf?.reset(), true;
 	if (!act.goto) return false;
