@@ -16,6 +16,11 @@
  * file by its capitalized name: RUNS.yml is the Machine Room's. Sections and RUNS.yml are kept
  * as they are; nothing here reads them.
  *
+ * Order is in the names, big-endian, so a directory listing sorts the way the outline does: a
+ * room with an order has it as a fixed-width number in front of its directory's name,
+ * `01-games/`, `07-squeak-6-0/`. The number is not part of the path (the URL stays
+ * /machine/games/); it is the room's `order`, so no `order:` key needs keeping in step.
+ *
  * `roomsFrom` builds a catalog from the files, given as path → text (from the disk, or from a
  * bundler's glob in a page); `roomsOf` writes a catalog's rooms as path → text, which is how the
  * tree was first made from the old catalog.yml files.
@@ -28,6 +33,15 @@ export const ROOM_FILE = "ROOM.yml";
 export const RUNS_FILE = "RUNS.yml";
 
 const SECTION_FILE = /^[A-Z][A-Z0-9-]*\.yml$/;
+/** A directory name's order and slug: `01-games` is order 1, slug games. */
+const ORDERED = /^(\d+)-(.+)$/;
+const slugOf = (seg: string) => ORDERED.exec(seg)?.[2] ?? seg;
+const orderOf = (seg: string) => {
+	const m = ORDERED.exec(seg);
+	return m ? Number(m[1]) : undefined;
+};
+/** A directory's path in the outline: its names without their order numbers. */
+const outlinePath = (dir: string) => dir.split("/").filter(Boolean).map(slugOf).join("/");
 
 const HEADER = (what: string) =>
 	`# ${what}\n# A room of the Machine Room's catalog (packages/catalog/src/rooms.ts, after MOOLLM's room skill).\n`;
@@ -56,14 +70,17 @@ export function roomsFrom(files: Record<string, string>, catalog = new Catalog()
 		if (!roomText) continue;
 		const room = (parse(roomText) ?? {}) as Record<string, unknown>;
 		const { type, name, short, ...rest } = room;
+		const own = orderOf(dir.split("/").pop() ?? "");
+		if (rest.order === undefined && own !== undefined) rest.order = own;
+		const path = outlinePath(dir);
 		if (type === "hub") {
-			const folder: Record<string, unknown> = { ...rest, path: dir };
+			const folder: Record<string, unknown> = { ...rest, path };
 			if (typeof name === "string") folder.title = name;
 			if (dir === "") file.root = { ...folder, path: undefined };
 			else file.folders!.push(folder);
 			continue;
 		}
-		const entry: Record<string, unknown> = { ...rest, path: dir };
+		const entry: Record<string, unknown> = { ...rest, path };
 		if (typeof name === "string") entry.title = name;
 		if (typeof short === "string") entry.name = short;
 		for (const [fname, text] of m) {
@@ -90,7 +107,6 @@ function hubRoom(f: Folder | { title?: string; description?: string; featured?: 
 		type: "hub",
 		name: folder.title || undefined,
 		description: folder.description,
-		order: folder.order,
 		featured: folder.featured,
 		query: folder.query?.expr ?? (folder.query && (folder.query.tags || folder.query.text || folder.query.runnable !== undefined) ? folder.query : undefined)
 	});
@@ -106,7 +122,6 @@ function entryRoom(e: Entry): Record<string, string> {
 		short: e.name,
 		description: e.description,
 		intro: e.intro,
-		order: e.order,
 		tags: e.tags,
 		picture: e.picture,
 		guide: e.guide,
@@ -121,6 +136,24 @@ function entryRoom(e: Entry): Record<string, string> {
 	if (Object.keys(runs).length) out[RUNS_FILE] = yaml(`# ${e.title}: what the Machine Room boots (its own interface, as RUNS).\n`, runs);
 	for (const [k, v] of Object.entries(e.sections ?? {})) out[`${k.toUpperCase()}.yml`] = yaml(`# ${e.title}: its ${k} section.\n`, { [k]: v }).replace(new RegExp(`^${k}:\\n`, "m"), "");
 	return out;
+}
+
+/** Two digits, or more when needed: the width an order number is written with. */
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * Each outline path's directory: every segment with its order in front when it has one, from
+ * the folder or entry at that path.
+ */
+export function dirOf(catalog: Catalog, path: string): string {
+	const parts = path.split("/");
+	return parts
+		.map((seg, i) => {
+			const at = parts.slice(0, i + 1).join("/");
+			const order = catalog.folders.find((f) => f.path === at)?.order ?? catalog.entry(at)?.order;
+			return order === undefined ? seg : `${pad(order)}-${seg}`;
+		})
+		.join("/");
 }
 
 /** A catalog's rooms, as path → text, with a hub for every folder, declared or implied. */
@@ -142,8 +175,8 @@ export function roomsOf(catalog: Catalog, root?: { title?: string; description?:
 	// below it gets a hub too, with no name, so its title is still made from its slug.
 	for (const path of [...hubs].sort()) {
 		if (!path) continue;
-		out[`${path}/${ROOM_FILE}`] = hubRoom(declared.get(path) ?? { title: "" }, path);
+		out[`${dirOf(catalog, path)}/${ROOM_FILE}`] = hubRoom(declared.get(path) ?? { title: "" }, path);
 	}
-	for (const e of catalog.entries) for (const [name, text] of Object.entries(entryRoom(e))) out[`${e.path}/${name}`] = text;
+	for (const e of catalog.entries) for (const [name, text] of Object.entries(entryRoom(e))) out[`${dirOf(catalog, e.path)}/${name}`] = text;
 	return out;
 }

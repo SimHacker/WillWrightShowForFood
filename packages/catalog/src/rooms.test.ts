@@ -37,10 +37,12 @@ test("a small catalog goes to rooms and back unchanged", () => {
 		]
 	});
 	const files = roomsOf(c);
-	assert.ok(files["games/simulations/lcp/ROOM.yml"]!.includes("name: Little Computer People"));
-	assert.ok(files["games/simulations/lcp/RUNS.yml"]!.includes("lcp.dsk"));
-	assert.ok(files["games/simulations/lcp/ANGEL.yml"]!.includes("ANGEL.yml"));
-	assert.ok(files["games/simulations/ROOM.yml"]!.includes("type: hub"), "an implied folder is a hub too");
+	// Games has order 1, so its directory is 01-games: the order is in the name.
+	assert.ok(files["01-games/simulations/lcp/ROOM.yml"]!.includes("name: Little Computer People"));
+	assert.ok(!files["01-games/ROOM.yml"]!.includes("order:"));
+	assert.ok(files["01-games/simulations/lcp/RUNS.yml"]!.includes("lcp.dsk"));
+	assert.ok(files["01-games/simulations/lcp/ANGEL.yml"]!.includes("ANGEL.yml"));
+	assert.ok(files["01-games/simulations/ROOM.yml"]!.includes("type: hub"), "an implied folder is a hub too");
 	same(c, roomsFrom(files));
 });
 
