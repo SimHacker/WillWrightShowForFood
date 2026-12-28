@@ -497,6 +497,7 @@ export class Catalog {
 				...this.find({ ...folder.query, all })
 					.filter((e) => !held.has(e.id))
 					.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
+					.sort(byPath)
 					.sort(byHome(this.#folders))
 			];
 			return node;
@@ -506,7 +507,10 @@ export class Catalog {
 			if (this.#shows(n, all)) node.children.push(n);
 		}
 		for (const e of this.#also.get(path) ?? []) if (listed(e, all)) node.children.push(this.#node(e.path, true, e));
-		node.children.sort(byOrder(this.#folders));
+		// By path first, so the order never depends on which file listed what first; then by order
+		// and title. The second sort is stable, and its comparison ranks entries by order only within
+		// one machine, so it needs a fixed starting order to give a fixed result.
+		node.children.sort(byPath).sort(byOrder(this.#folders));
 		return node;
 	}
 
@@ -565,6 +569,11 @@ export class Catalog {
  */
 export function byTitle(a: { title: string; entry?: Entry }, b: { title: string; entry?: Entry }): number {
 	return a.title.localeCompare(b.title, undefined, { numeric: true }) || Number(!!a.entry?.runs?.snapshot) - Number(!!b.entry?.runs?.snapshot);
+}
+
+/** By path, then link after own: a fixed order to sort from. */
+function byPath(a: CatalogNode, b: CatalogNode): number {
+	return a.path.localeCompare(b.path) || Number(!!a.link) - Number(!!b.link);
 }
 
 /**

@@ -376,9 +376,22 @@ closest.
 Later, **pipelines**, as in Factorio: magnets and filters chained so that things flow from
 one to the next, sorted on the way, with each stage a station you can see and rewire.
 
-**To do: ways to open.** A click opens a thing in a new tab. Pie menus on a thing, and the
-usual modifier keys, will offer the other ways: the same tab, a new window, a panel beside the
-space.
+**To do: ways to open.** A click opens a thing in a new tab for now. A link's pie menu (Don,
+28 December 2026), the same on every link in the Machine Room:
+- **north, the top item: full page view.** The page opens over everything, pushed onto a stack
+  of full page views you can flip between and dismiss, and you go there. The stack is a simple
+  layer window manager: rooms you step into and back out of.
+- **east: a new tab.**
+- **west: a new window.**
+- **south: append to the outline**, the page's panels, as a pull-down: in linear mode the south
+  slice opens a short list.
+
+Later, the outline takes a **containment protocol**, after OpenLaszlo's: instead of being told
+"append this", it is asked to "contain this", and it looks at the thing and at its own folders
+and sorts it in, into folders and folders inside those. A video goes into a tree of times by the
+timestamp in its name, as Leela's recordings do. Or think of a World of Warcraft character
+whose typed bags take potions, spells, weapons and food as each is picked up, each into the
+bag for its kind.
 
 **Pie menus control all of it.** You pull out from the center and twist around an item for
 the thing or setting you want, with real-time feedback as you go: a magnet's strength grows as

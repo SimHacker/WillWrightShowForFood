@@ -1,4 +1,5 @@
 export { matcher, parseExpression, type Taggable } from "./expression.js";
+export { roomsFrom, roomsOf, ROOM_FILE, RUNS_FILE } from "./rooms.js";
 export {
 	Catalog,
 	GENERIC_FIELDS,
