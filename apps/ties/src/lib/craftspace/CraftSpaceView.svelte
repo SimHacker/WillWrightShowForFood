@@ -1,3 +1,10 @@
+<script module>
+	// Spaces by id, kept for the page's life, so every view with the same id is the same space:
+	// going from one catalog folder to another changes what shows, not where everything is.
+	/** @type {Map<string, { space: import('@wwsff/craftspace').Space, cam: { x: number, y: number, scale: number }, facet: string }>} */
+	const kept = new Map();
+</script>
+
 <script>
 	// CraftSpace in a page (packages/craftspace): a collection of things as pictures on a plane,
 	// arranged by magnets and the world's physics, and moved by hand.
@@ -14,7 +21,9 @@
 	//   actions and forces.
 	//
 	// The arrangement is kept in this browser under `id`, so the space opens as it was left;
-	// `initial` is the arrangement to start from when there is none.
+	// `initial` is the arrangement to start from when there is none. `visible`, a test on a thing,
+	// says what this view shows: the rest shrink to dots, and the camera eases over to what shows
+	// (until a hand takes over). Near enough, a thing shows its card: title, description, tags.
 	//
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
@@ -27,7 +36,7 @@
 	/**
 	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, height?: string }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, height = '480px' } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, height = '480px', visible = null } = $props();
 
 	const KEY = `craftspace:${id}`;
 	/** @type {HTMLCanvasElement} */
@@ -46,7 +55,9 @@
 	/** @type {Space} */
 	let space;
 	const focus = new Focus();
-	const cam = { x: 0, y: 0, scale: 1 };
+	let cam = { x: 0, y: 0, scale: 1 };
+	/** Where the camera is easing to, until a hand takes over. @type {{ x: number, y: number, scale: number } | null} */
+	let camTo = null;
 	let W = 0;
 	let H = 0;
 	let dpr = 1;
@@ -87,8 +98,19 @@
 	}
 
 	function load() {
+		const k = kept.get(id);
+		if (k && k.space.bodies.length === things.length) {
+			space = k.space;
+			cam = k.cam;
+			count = things.length;
+			readWorld();
+			applyVisible(true);
+			wake();
+			return;
+		}
 		space = new Space(things, { baseSize: 64 });
-		count = things.length;
+		space.setVisible(visible);
+		count = space.shown().length;
 		let arr = null;
 		try {
 			arr = JSON.parse(localStorage.getItem(KEY) ?? 'null');
@@ -98,9 +120,29 @@
 			space.restore(arr);
 			readWorld();
 		} else space.magnetsFor(chosen);
+		kept.set(id, { space, cam, facet: chosen });
 		fit();
 		wake();
 	}
+
+	/** Show what `visible` accepts, magnets for what shows, and ease the camera over to it. */
+	function applyVisible(ease = false) {
+		if (!space) return;
+		space.setVisible(visible);
+		count = space.shown().length;
+		space.magnets = [];
+		if (chosen) space.magnetsFor(chosen);
+		if (ease) fit(true);
+		wake();
+	}
+	$effect(() => {
+		visible;
+		facet;
+		if (space) {
+			chosen = facet;
+			applyVisible(true);
+		}
+	});
 
 	/** The toggles from the world, after a restore. */
 	function readWorld() {
@@ -110,14 +152,15 @@
 		crystal = space.aggregate.on;
 	}
 
-	function fit() {
+	/** Fit what shows in view: at once, or eased toward over the next frames. @param {boolean} [ease] */
+	function fit(ease = false) {
 		if (!space || !W || !H) return;
 		const b = space.bounds();
 		const w = b.x1 - b.x0 || 1;
 		const h = b.y1 - b.y0 || 1;
-		cam.scale = Math.min(W / w, H / h) * 0.9;
-		cam.x = (b.x0 + b.x1) / 2;
-		cam.y = (b.y0 + b.y1) / 2;
+		const to = { scale: Math.min(W / w, H / h) * 0.9, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
+		if (ease) camTo = to;
+		else Object.assign(cam, to), (camTo = null);
 	}
 
 	/** @param {number} sx @param {number} sy */
@@ -131,12 +174,20 @@
 	}
 
 	function frame() {
-		if (!space) return void (running = false);
+		// Gone from the page (another page's view has taken over the space): stop.
+		if (!space || !canvas?.isConnected) return void (running = false);
 		let fastest = 0;
 		for (let i = 0; i < 3; i++) fastest = Math.max(fastest, space.step());
 		const fading = focus.step();
+		if (camTo) {
+			// The camera eases toward where it is going; the scale in proportion, so zooming feels even.
+			cam.x += (camTo.x - cam.x) * 0.12;
+			cam.y += (camTo.y - cam.y) * 0.12;
+			cam.scale *= Math.pow(camTo.scale / cam.scale, 0.12);
+			if (Math.abs(camTo.x - cam.x) * cam.scale < 0.5 && Math.abs(camTo.y - cam.y) * cam.scale < 0.5 && Math.abs(Math.log(camTo.scale / cam.scale)) < 0.002) camTo = null;
+		}
 		draw();
-		const moving = fastest > space.o.restSpeed || drag || fading || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
+		const moving = fastest > space.o.restSpeed || drag || fading || camTo || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
 		idleFrames = moving ? 0 : idleFrames + 1;
 		if (idleFrames > 20) {
 			running = false;
@@ -149,7 +200,7 @@
 	}
 
 	function draw() {
-		const g = canvas.getContext('2d');
+		const g = canvas?.getContext('2d');
 		if (!g) return;
 		g.setTransform(dpr, 0, 0, dpr, 0, 0);
 		g.fillStyle = '#14161c';
@@ -178,6 +229,13 @@
 			const y = b.y - s / 2;
 			const url = b.thing.pictures[0]?.url;
 			const p = url ? picture(url) : null;
+			if (b.hidden) {
+				g.globalAlpha = 0.35;
+				g.fillStyle = p?.color ?? '#556';
+				g.fillRect(x, y, s, s);
+				g.globalAlpha = 1;
+				continue;
+			}
 			if (px < 6 || !p?.ok) {
 				g.fillStyle = p?.color ?? '#556';
 				g.fillRect(x, y, s, s);
@@ -205,8 +263,15 @@
 		// on top.
 		g.textAlign = 'center';
 		const labeled = [];
+		/** Big enough on the screen, a thing shows its card under it instead of a label. */
+		const cards = [];
 		for (const b of space.bodies) {
+			if (b.hidden) continue;
 			const px = b.size * cam.scale;
+			if (px >= 200) {
+				cards.push({ b, px });
+				continue;
+			}
 			let w = focus.weight(b.thing.id);
 			if (b === drag?.body) w = 1;
 			if (px >= 90) w = Math.max(w, 0.2);
@@ -225,12 +290,66 @@
 			g.fillStyle = `rgba(232,232,238,${l.alpha})`;
 			g.fillText(t, sx, sy);
 		}
+		g.textAlign = 'left';
+		for (const { b, px } of cards) card(g, b, px);
+		g.textAlign = 'center';
 		g.font = 'bold 13px system-ui, sans-serif';
 		for (const m of space.magnets) {
 			const sx = (m.position.x - cam.x) * cam.scale + W / 2;
 			const sy = (m.position.y - cam.y) * cam.scale + H / 2 - 24;
 			label(g, m.search, sx, sy, 200, '#ff4fd8');
 		}
+	}
+
+	/**
+	 * A thing's card, under its picture: its title, its description wrapped to the picture's
+	 * width, and its tags.
+	 * @param {CanvasRenderingContext2D} g @param {import('@wwsff/craftspace').Body} b @param {number} px
+	 */
+	function card(g, b, px) {
+		const left = (b.x - cam.x) * cam.scale + W / 2 - px / 2;
+		let y = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + 6;
+		const width = px;
+		const lines = [];
+		g.font = 'bold 15px system-ui, sans-serif';
+		for (const l of wrap(g, b.thing.title, width - 12)) lines.push({ text: l, font: 'bold 15px system-ui, sans-serif', color: '#fff', h: 19 });
+		g.font = '13px system-ui, sans-serif';
+		const about = b.thing.text[0] ?? '';
+		const maxLines = Math.max(2, Math.floor(px / 40));
+		const wrapped = wrap(g, about, width - 12);
+		for (const l of wrapped.slice(0, maxLines)) lines.push({ text: l, font: '13px system-ui, sans-serif', color: '#dde', h: 17 });
+		if (wrapped.length > maxLines) lines[lines.length - 1].text += '…';
+		const tags = Object.entries(b.thing.facets)
+			.filter(([k]) => k !== 'folder' && k !== 'runnable')
+			.flatMap(([k, vs]) => vs.map((v) => `${k}:${v}`))
+			.join('  ');
+		g.font = '11px system-ui, sans-serif';
+		for (const l of wrap(g, tags, width - 12).slice(0, 2)) lines.push({ text: l, font: '11px system-ui, sans-serif', color: '#ff9fe8', h: 15 });
+		const h = lines.reduce((s, l) => s + l.h, 0) + 10;
+		g.fillStyle = 'rgba(10,12,18,0.88)';
+		g.fillRect(left, y, width, h);
+		y += 4;
+		for (const l of lines) {
+			y += l.h;
+			g.font = l.font;
+			g.fillStyle = l.color;
+			g.fillText(l.text, left + 6, y - 4);
+		}
+	}
+
+	/** Text broken into lines that fit a width. @param {CanvasRenderingContext2D} g @param {string} text @param {number} width */
+	function wrap(g, text, width) {
+		const out = [];
+		let line = '';
+		for (const word of text.split(/\s+/).filter(Boolean)) {
+			const next = line ? `${line} ${word}` : word;
+			if (g.measureText(next).width > width && line) {
+				out.push(line);
+				line = word;
+			} else line = next;
+		}
+		if (line) out.push(line);
+		return out;
 	}
 
 	/** @param {CanvasRenderingContext2D} g @param {string} text @param {number} x @param {number} y @param {number} max @param {string} [color] */
@@ -263,6 +382,7 @@
 
 	/** @param {PointerEvent} e */
 	function down(e) {
+		camTo = null;
 		canvas.setPointerCapture(e.pointerId);
 		const p = local(e);
 		pointers.set(e.pointerId, p);
@@ -362,6 +482,7 @@
 	/** @param {WheelEvent} e */
 	function wheel(e) {
 		e.preventDefault();
+		camTo = null;
 		const p = local(/** @type {any} */ (e));
 		zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015));
 		wake();

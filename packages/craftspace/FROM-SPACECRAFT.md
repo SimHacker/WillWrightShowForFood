@@ -1,8 +1,9 @@
 # What SpaceCraft planned, and what CraftSpace can now do with it
 
 SpaceCraft was an explorer for the Internet Archive's book collections that Don Hopkins built
-with Ben Cerveny in Unity in 2025 ([README](README.md)). Its design notes planned much more than
-books. They planned software as items in the space: games and applications you would find among
+with Ben Cerveny, Aki Rodić, and Max Carlson in Unity in 2025 ([README](README.md)). 
+Its design notes planned much more than books.
+They planned software as items in the space: games and applications you would find among
 the books, preview from a distance, and run in place, through emulators in the browser. In 2025
 that was a to-do list item at priority 4. The Machine Room now runs a PDP-7, PDP-10s, an Apple ][,
 a SPARCstation, Squeak and Snap! in the browser, so most of it is within reach.
@@ -43,6 +44,16 @@ The plan: take the most interesting few hundred, and make each a catalog entry w
 - keywords for magnets: genre, publisher, year, author, the Apple model it needs, and topics
   (adventure, simulation, education, programming, graphics, music);
 - what boots it.
+
+The important, interesting and popular ones get more, as Little Computer People has now:
+- a guide;
+- a Screen Angel that reads the screen and knows the program's moves;
+- where possible, a bridge that reads the game's people and state off its disks and writes them
+  back.
+
+This is driven by Soul City, the MOOLLM world whose characters travel into games through such
+bridges. The aim is bridges to all games, past and present, and the Apple ][ cloud is where
+many of them start.
 
 Then a magnet for "apple2" gathers a large, colorful cloud of them. Inside that cloud, magnets
 for genres, years and publishers sort them further.

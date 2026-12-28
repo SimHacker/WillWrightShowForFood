@@ -152,6 +152,53 @@ What SpaceCraft's own notes planned beyond books (software as things, an Apple ]
 SimCity across versions, six ways to arrange a collection, many screens and many hands) is in
 [FROM-SPACECRAFT.md](FROM-SPACECRAFT.md).
 
+## One catalog, one continuous space [designed]
+
+Don Hopkins, 28 December 2026: the Machine Room's catalog becomes one CraftSpace, and every page
+of the catalog is a view of it.
+
+- **One space for everything.** The catalog's entries, folders, people, snapshots, guides and
+  design documents are all things in one space. The top of the catalog shows all of it.
+- **Views by tag expression, not separate pages.** A folder's page, a person's page or a
+  search is the same space with a tag expression saying what to show: `machine:sparc`,
+  `by:vanessa-freudenberg`, `topic:education and not system:squeakjs`. Things that don't match
+  don't vanish. They shrink to dots and drift aside, and come back when the expression changes.
+  Moving from folder to folder changes the expression and the camera, never starts over.
+- **Zooming in shows more.** A thing is a dot from far away, then its picture, then its
+  catalog card (title, description, tags, guide, the links the catalog pages show now), then
+  its contents.
+  - From the card it opens: in a new tab, in a window over the space, full screen, or as a
+    live running machine right there.
+  - A machine's contents are things too: its cartridges, its disks, its snapshots, the files on
+  its hard disk.
+- **The design documents are things.** Every guide and design document, with keywords, is in
+  the space. Its card fetches its markdown from GitHub and formats it in place, so reading it is
+  transclusion. Its links lead to the things they name.
+- **Don't repeat yourself.** What the catalog's static pages show now (description, tags,
+  guide, featured entries, credits) comes from the same entry data and is shown on the things
+  themselves. The pages become configurations of the one space: a tag expression, a camera, an
+  arrangement.
+
+Built so far:
+- One space shared by every catalog page, at the top of the page. Each folder is a view of it:
+  what is outside the folder stays where it was as a dot, and the camera eases over to the
+  folder's things.
+- Magnets for the facet that sorts the folder best.
+- The catalog card when zoomed in.
+
+Next: tag expressions for views, documents as things, opening a running machine in place.
+
+**To do, planned with Don first: the catalog's structure as a generic interface.** The outline,
+the keywords, the pictures and the organizing all move into CraftSpace, so it knows little about
+what it browses, and any app can use them for any kind of thing. Think of it as a base class, or
+a mixin, for a standard set of files (YAML, JSON) in a directory. An app like the Machine Room
+adds its own on top, the way MOOLLM looks for a file named in capitals after a skill, or COM's
+QueryInterface asks an object for an interface by name. Keywords, thumbnails and categories are
+generic; what boots a machine is the Machine Room's own. This may need changes, or it may be
+another way of seeing what is there now, and the catalog files can be split and remapped
+mechanically to upgrade the whole catalog at once. With no users but ourselves yet, now is the
+time for changes that cut across everything.
+
 ## What the lineage teaches CraftSpace
 
 Each earlier project solved part of what CraftSpace needs. These are the lessons, with where

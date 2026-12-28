@@ -37,6 +37,8 @@ export interface Body {
 	flying: boolean;
 	/** The magnet that pulls it hardest, or "" for none. */
 	group: string;
+	/** Not in the current view: it shrinks to a dot, no magnet pulls it, and it overlaps nothing. */
+	hidden: boolean;
 }
 
 export interface Arrangement {
@@ -93,7 +95,7 @@ export class Space {
 		this.o = { baseSize: 64, grow: 1, damping: 0.85, centering: 0.002, separation: 0.5, restSpeed: 0.05, arrive: 2, gap: 2, flying: 3, ...rest };
 		this.world = worldOf(w);
 		this.#rand = rng(this.world.seed);
-		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "" }));
+		this.bodies = things.map((thing) => ({ thing, x: 0, y: 0, vx: 0, vy: 0, size: this.o.baseSize, pinned: false, home: { x: 0, y: 0 }, stuck: false, flying: false, group: "", hidden: false }));
 		this.grid();
 	}
 
@@ -203,11 +205,13 @@ export class Space {
 	 */
 	magnetsFor(facet: string, count = 8): Magnet[] {
 		const counts = new Map<string, number>();
-		for (const b of this.bodies) for (const v of b.thing.facets[facet] ?? []) counts.set(v, (counts.get(v) ?? 0) + 1);
-		const top = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
+		for (const b of this.shown()) for (const v of b.thing.facets[facet] ?? []) counts.set(v, (counts.get(v) ?? 0) + 1);
+		// A value nearly everything shown has sorts nothing, so it gets no magnet.
+		const shown = this.shown().length;
+		const top = [...counts].filter(([, n]) => n < shown * 0.9 || counts.size === 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
 		// Room for each magnet's cluster: its things at their grown size, packed, around a circle.
 		const grown = this.o.baseSize * (1 + this.o.grow);
-		const r = Math.max(200, grown * Math.sqrt(this.bodies.length) * 1.2);
+		const r = Math.max(200, grown * Math.sqrt(this.shown().length) * 1.2);
 		this.magnets = top.map(([value], i) => {
 			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
 			return new Magnet(`${facet}:${value}`, value, { radius: r * 3, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r }, facet);
@@ -222,9 +226,26 @@ export class Space {
 		return m;
 	}
 
-	/** Each body's size: the base, grown by its best score among the magnets that pull it. */
+	/**
+	 * Show only the things a test accepts: the others shrink to dots and drift, out of the
+	 * magnets' reach, until a later view shows them again. With no test, everything shows.
+	 */
+	setVisible(test: ((t: Thing) => boolean) | null): void {
+		for (const b of this.bodies) b.hidden = test ? !test(b.thing) : false;
+	}
+
+	/** The bodies the view shows. */
+	shown(): Body[] {
+		return this.bodies.filter((b) => !b.hidden);
+	}
+
+	/** Each body's size: the base, grown by its best score among the magnets that pull it; a dot when hidden. */
 	sizes(): void {
 		for (const b of this.bodies) {
+			if (b.hidden) {
+				b.size = this.o.baseSize * 0.12;
+				continue;
+			}
 			let best = 0;
 			for (const m of this.magnets) if (m.pulls(b.thing)) best = Math.max(best, m.score(b.thing));
 			b.size = this.o.baseSize * (1 + this.o.grow * best);
@@ -241,14 +262,14 @@ export class Space {
 		const fx = new Float64Array(this.bodies.length);
 		const fy = new Float64Array(this.bodies.length);
 		this.bodies.forEach((b, i) => {
-			const pulling = this.magnets.filter((m) => m.pulls(b.thing));
+			const pulling = b.hidden ? [] : this.magnets.filter((m) => m.pulls(b.thing));
 			let best = 0;
 			b.group = "";
 			for (const m of pulling) {
 				const sc = m.score(b.thing);
 				if (sc > best) (best = sc), (b.group = m.id);
 			}
-			for (const m of this.magnets) {
+			for (const m of b.hidden ? [] : this.magnets) {
 				const f = m.force(b.thing, b, pulling.length > 0 && !pulling.includes(m));
 				// Arrival: the pull eases off within `arrive` of the magnet, so the things it
 				// gathers come to rest around it instead of overshooting it (SpaceCraft had
@@ -260,6 +281,8 @@ export class Space {
 			}
 			// Things no magnet pulls drift to the center, so nothing is lost off the edge, unless
 			// gravity, wind or walls are what hold the space together.
+			// A hidden thing stays where it was, a dot marking where it is in the whole.
+			if (b.hidden) return;
 			if (!pulling.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
 				fx[i]! -= b.x * centering;
 				fy[i]! -= b.y * centering;
@@ -289,8 +312,10 @@ export class Space {
 		// Overlapping bodies push each other apart, by how much they overlap.
 		for (let i = 0; i < this.bodies.length; i++) {
 			const a = this.bodies[i]!;
+			if (a.hidden) continue;
 			for (let j = i + 1; j < this.bodies.length; j++) {
 				const b = this.bodies[j]!;
+				if (b.hidden) continue;
 				const dx = b.x - a.x;
 				const dy = b.y - a.y;
 				const min = (a.size + b.size) / 2;
@@ -354,10 +379,10 @@ export class Space {
 			let moved = false;
 			for (let i = 0; i < n; i++) {
 				const a = this.bodies[i]!;
-				if (a.flying) continue;
+				if (a.flying || a.hidden) continue;
 				for (let j = i + 1; j < n; j++) {
 					const b = this.bodies[j]!;
-					if (b.flying) continue;
+					if (b.flying || b.hidden) continue;
 					// Things on their way to different magnets pass through each other.
 					if (a.group !== b.group && a.group && b.group) continue;
 					const min = (a.size + b.size) / 2 + this.o.gap;
@@ -442,6 +467,7 @@ export class Space {
 	bodyAt(p: Vec): Body | undefined {
 		for (let i = this.bodies.length - 1; i >= 0; i--) {
 			const b = this.bodies[i]!;
+			if (b.hidden) continue;
 			if (Math.abs(p.x - b.x) <= b.size / 2 && Math.abs(p.y - b.y) <= b.size / 2) return b;
 		}
 		return undefined;
@@ -455,6 +481,7 @@ export class Space {
 	bounds(): { x0: number; y0: number; x1: number; y1: number } {
 		let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
 		for (const b of this.bodies) {
+			if (b.hidden) continue;
 			x0 = Math.min(x0, b.x - b.size / 2);
 			y0 = Math.min(y0, b.y - b.size / 2);
 			x1 = Math.max(x1, b.x + b.size / 2);

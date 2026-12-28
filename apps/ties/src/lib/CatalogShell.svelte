@@ -15,7 +15,7 @@
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
 	import SnapshotNotice from './SnapshotNotice.svelte';
 	import CraftSpaceView from './craftspace/CraftSpaceView.svelte';
-	import { bestFacet, entryThing } from '@wwsff/craftspace';
+	import { bestFacet, catalogCollection, entryThing } from '@wwsff/craftspace';
 
 	/** @typedef {import('@wwsff/catalog').CatalogNode} CatalogNode */
 	/** @typedef {import('@wwsff/catalog').Entry} Entry */
@@ -99,6 +99,9 @@
 			runningNow = m.name;
 			return mod;
 		});
+
+	/** The whole catalog as CraftSpace things, once. */
+	const catalogThings = catalogCollection(catalog, { base: CATALOG_BASE }).things;
 
 	/**
 	 * Every entry under a folder, its subfolders' and the ones listed in it too, once each, as
@@ -631,16 +634,20 @@
 		{:else if entry}
 			<p class="wait">No machine runs <code>{String(entry.runs?.machine ?? 'nothing')}</code> yet.</p>
 		{:else if folder}
-			{@const things = folderThings(folder)}
+			{@const here = folderThings(folder)}
+			{@const ids = new Set(here.map((t) => t.id))}
+			<!-- One space for the whole catalog: every folder is a view of it, what is elsewhere shrunk to dots. -->
+			<div class="space">
+				<CraftSpaceView
+					things={catalogThings}
+					id="catalog"
+					visible={folder.path ? (t) => ids.has(t.id) : null}
+					facet={bestFacet(here, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'}
+					height="62vh"
+					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
+				/>
+			</div>
 			<div class="folder">{@render contents(folder)}</div>
-			{#if things.length > 1}
-				<details class="space" open>
-					<summary>Space: everything here, arranged by magnets</summary>
-					{#key folder.path}
-						<CraftSpaceView {things} id={`folder:${folder.path}`} facet={bestFacet(things, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'} height="420px" onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')} />
-					{/key}
-				</details>
-			{/if}
 		{/if}
 
 		{#if peek}
@@ -1039,12 +1046,7 @@
 		padding: 0 1rem;
 	}
 	.space {
-		padding: 0 1rem 1rem;
-	}
-	.space summary {
-		cursor: pointer;
-		font-weight: 600;
-		margin: 0.5rem 0;
+		padding: 0 1rem 0.5rem;
 	}
 	.folder .contents {
 		padding: 0.25rem 0 0.75rem;

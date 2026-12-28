@@ -246,3 +246,17 @@ test("focus: pointing raises the nearest most, weights fade, selection pins", as
 	assert.ok(labelFor("A very long title for an entry in the catalog", 0.2)!.text.endsWith("…"));
 	assert.equal(labelFor("A very long title for an entry in the catalog", 0.9)!.text, "A very long title for an entry in the catalog");
 });
+
+test("a view shows some things; the rest shrink to dots outside the magnets' reach", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 20 }, (_, i) => thing({ id: `v${i}`, facets: { machine: [i < 10 ? "sparc" : "pdp7"] } }));
+	const s = new Space(things);
+	s.setVisible((t) => t.facets.machine![0] === "sparc");
+	s.magnetsFor("machine");
+	assert.equal(s.magnets.length, 1, "magnets only for what is shown");
+	s.settle(3000);
+	assert.equal(s.shown().length, 10);
+	for (const b of s.bodies.filter((b) => b.hidden)) assert.ok(b.size < 10);
+	s.setVisible(null);
+	assert.equal(s.shown().length, 20);
+});
