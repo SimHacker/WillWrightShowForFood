@@ -25,6 +25,11 @@
 	// says what this view shows: the rest shrink to dots, and the camera eases over to what shows
 	// (until a hand takes over). Near enough, a thing shows its card: title, description, tags.
 	//
+	// A thing listed in several places (its links with rel "in") is a stack: one thing, with the
+	// others behind it and a badge saying how many. Click the badge and its places fan out around
+	// it as chips joined to it by lines; click a chip to go there (`onplace`). Lines also run
+	// from a thing in focus to every magnet that pulls it, so you see what draws it where.
+	//
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
 	import { onMount } from 'svelte';
@@ -36,7 +41,14 @@
 	/**
 	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, height?: string }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, height = '480px', visible = null } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null } = $props();
+
+	/** Stacks opened to show their places, by thing id. */
+	const opened = new Set();
+	/** Where the badges and chips were drawn, in screen pixels, for clicking. @type {{ kind: 'badge' | 'chip', x: number, y: number, w: number, h: number, id: string, url?: string }[]} */
+	let hits = [];
+	/** @param {import('@wwsff/craftspace').Thing} t */
+	const placesOf = (t) => t.links.filter((l) => l.rel === 'in');
 
 	const KEY = `craftspace:${id}`;
 	/** @type {HTMLCanvasElement} */
@@ -222,6 +234,23 @@
 			g.lineWidth = 4 / cam.scale;
 			g.stroke();
 		}
+		// What draws each thing in focus, or with its places open: a line to every magnet pulling it.
+		for (const b of space.bodies) {
+			if (b.hidden) continue;
+			const fw = Math.max(focus.weight(b.thing.id), opened.has(b.thing.id) ? 1 : 0);
+			if (fw < 0.1) continue;
+			for (const m of space.magnets) {
+				if (!m.pulls(b.thing)) continue;
+				g.strokeStyle = `rgba(255,79,216,${0.15 + 0.6 * fw})`;
+				g.lineWidth = (1 + 2 * fw) / cam.scale;
+				g.setLineDash([6 / cam.scale, 4 / cam.scale]);
+				g.beginPath();
+				g.moveTo(b.x, b.y);
+				g.lineTo(m.position.x, m.position.y);
+				g.stroke();
+			}
+			g.setLineDash([]);
+		}
 		for (const b of space.bodies) {
 			const s = b.size;
 			const px = s * cam.scale;
@@ -235,6 +264,15 @@
 				g.fillRect(x, y, s, s);
 				g.globalAlpha = 1;
 				continue;
+			}
+			// A stack: the thing's other places as cards behind it.
+			const n = placesOf(b.thing).length;
+			if (n > 1 && px >= 12) {
+				const off = Math.min(6, 2 + n) / cam.scale;
+				for (let k = Math.min(3, n - 1); k >= 1; k--) {
+					g.fillStyle = `rgba(120,120,140,${0.5 - k * 0.1})`;
+					g.fillRect(x + k * off, y - k * off, s, s);
+				}
 			}
 			if (px < 6 || !p?.ok) {
 				g.fillStyle = p?.color ?? '#556';
@@ -292,6 +330,54 @@
 		}
 		g.textAlign = 'left';
 		for (const { b, px } of cards) card(g, b, px);
+		// Badges on stacks, and the places of the open ones fanned out around them.
+		hits = [];
+		g.textAlign = 'center';
+		for (const b of space.bodies) {
+			if (b.hidden) continue;
+			const places = placesOf(b.thing);
+			const px = b.size * cam.scale;
+			if (places.length < 2 || px < 20) continue;
+			const cx = (b.x - cam.x) * cam.scale + W / 2;
+			const cy = (b.y - cam.y) * cam.scale + H / 2;
+			const bx = cx + px / 2;
+			const by = cy - px / 2;
+			const open = opened.has(b.thing.id);
+			if (open) {
+				const r = px / 2 + 60 + places.length * 14;
+				g.font = '12px system-ui, sans-serif';
+				places.forEach((pl, i) => {
+					const a = (i / places.length) * 2 * Math.PI - Math.PI / 2;
+					// Kept inside the view, so every place can be reached.
+					const x = Math.min(W - 60, Math.max(60, cx + Math.cos(a) * r));
+					const y = Math.min(H - 14, Math.max(14, cy + Math.sin(a) * r));
+					g.strokeStyle = 'rgba(127,212,255,0.8)';
+					g.lineWidth = 1.5;
+					g.beginPath();
+					g.moveTo(cx, cy);
+					g.lineTo(x, y);
+					g.stroke();
+					// The place's own name; the folders above it are in its card.
+					const t = (pl.title ?? pl.url).split(': ').pop() ?? '';
+					const tw = g.measureText(t).width + 12;
+					g.fillStyle = 'rgba(16,40,60,0.95)';
+					g.fillRect(x - tw / 2, y - 10, tw, 20);
+					g.strokeRect(x - tw / 2, y - 10, tw, 20);
+					g.fillStyle = '#bfe9ff';
+					g.fillText(t, x, y + 4);
+					hits.push({ kind: 'chip', x: x - tw / 2, y: y - 10, w: tw, h: 20, id: b.thing.id, url: pl.url });
+				});
+			}
+			g.beginPath();
+			g.arc(bx, by, 10, 0, 2 * Math.PI);
+			g.fillStyle = open ? '#7fd4ff' : '#2a6f99';
+			g.fill();
+			g.font = 'bold 11px system-ui, sans-serif';
+			g.fillStyle = open ? '#000' : '#fff';
+			g.fillText(String(places.length), bx, by + 4);
+			hits.push({ kind: 'badge', x: bx - 11, y: by - 11, w: 22, h: 22, id: b.thing.id });
+		}
+		g.textAlign = 'left';
 		g.textAlign = 'center';
 		g.font = 'bold 13px system-ui, sans-serif';
 		for (const m of space.magnets) {
@@ -390,6 +476,20 @@
 			const [a, b] = [...pointers.values()];
 			pinch = Math.hypot(a.x - b.x, a.y - b.y);
 			drag = null;
+			return;
+		}
+		// Badges and chips first: they are drawn on top.
+		for (let i = hits.length - 1; i >= 0; i--) {
+			const h = hits[i];
+			if (p.x < h.x || p.x > h.x + h.w || p.y < h.y || p.y > h.y + h.h) continue;
+			if (h.kind === 'badge') {
+				if (opened.has(h.id)) opened.delete(h.id);
+				else opened.add(h.id);
+			} else if (h.url) {
+				if (onplace) onplace(h.url);
+				else window.open(h.url, '_blank', 'noopener');
+			}
+			wake();
 			return;
 		}
 		const w = toWorld(p.x, p.y);

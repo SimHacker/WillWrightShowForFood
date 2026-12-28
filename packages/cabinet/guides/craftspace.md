@@ -22,6 +22,9 @@ collections that Don Hopkins built with Ben Cerveny in Unity. The design and the
   which shows the whole title when you are right on it and fades when you move on.
 - **Click** a picture to open that entry in a new tab, so the space stays as you left it. **Shift-click** selects it, keeping it in focus
   until you shift-click it again.
+- **Stacks**: a thing listed in several places in the catalog has others stacked behind it and a
+  blue badge with the number. Click the badge and its places fan out around it; click one to go
+  there. Dashed pink lines show which magnets are pulling it.
 - **Drag** a picture to move it. Let go while moving and it flies off with the speed you gave
   it, over the others, until it slows down and lands. Pictures never cover each other.
 - **Magnets** are the pink rings with names. Drag one, and what it pulls follows it.

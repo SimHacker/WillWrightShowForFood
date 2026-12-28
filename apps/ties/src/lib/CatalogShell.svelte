@@ -645,6 +645,7 @@
 					facet={bestFacet(here, ['system', 'machine', 'topic', 'by', 'year', 'folder']) ?? 'folder'}
 					height="62vh"
 					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
+					onplace={(url) => goto(keep(url))}
 				/>
 			</div>
 			<div class="folder">{@render contents(folder)}</div>

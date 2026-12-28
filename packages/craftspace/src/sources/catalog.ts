@@ -18,6 +18,8 @@ export interface CatalogSourceOptions {
 	guideUrl?: (path: string) => string;
 	/** Disabled entries too. */
 	all?: boolean;
+	/** The saved-search folders each entry appears in, by entry id (catalogCollection finds them). */
+	queryPlaces?: Map<string, string[]>;
 	id?: string;
 	title?: string;
 }
@@ -40,6 +42,15 @@ export function entryThing(catalog: Catalog, entry: Entry, o: CatalogSourceOptio
 	const folders = new Set(folderTitles(catalog, entry.path + "/x"));
 	for (const also of entry.also) for (const t of folderTitles(catalog, also + "/x")) folders.add(t);
 	const links: Link[] = [];
+	// Its places: the folder it lives in, then every folder it is also listed in.
+	const place = (path: string) => {
+		if (!path || links.some((l) => l.rel === "in" && l.url === `${origin}${base}${path}/`)) return;
+		const title = folderTitles(catalog, path + "/x").join(": ") || path;
+		links.push({ rel: "in", url: `${origin}${base}${path}/`, title });
+	};
+	place(entry.path.split("/").slice(0, -1).join("/"));
+	for (const also of entry.also) place(also);
+	for (const path of o.queryPlaces?.get(entry.id) ?? []) place(path);
 	if (entry.guide) links.push({ rel: "guide", url: o.guideUrl ? o.guideUrl(entry.guide) : entry.guide, title: "Guide" });
 	const year = entry.tags.year?.[0];
 	return {
@@ -60,6 +71,23 @@ export function catalogCollection(catalog: Catalog, o: CatalogSourceOptions = {}
 	return {
 		id: o.id ?? "machine-room",
 		title: o.title ?? "Machine Room",
-		things: catalog.find({ all: o.all }).map((e) => entryThing(catalog, e, o))
+		things: catalog.find({ all: o.all }).map((e) => entryThing(catalog, e, { ...o, queryPlaces: o.queryPlaces ?? queryPlaces(catalog) }))
 	};
+}
+
+/**
+ * The saved-search folders (a folder with a `query`, such as people/don-hopkins for everything
+ * by Don) each entry appears in, by entry id: places an entry is listed in without naming them.
+ */
+export function queryPlaces(catalog: Catalog): Map<string, string[]> {
+	const out = new Map<string, string[]>();
+	for (const f of catalog.folders) {
+		if (!f.query) continue;
+		for (const e of catalog.find(f.query)) {
+			const list = out.get(e.id) ?? [];
+			list.push(f.path);
+			out.set(e.id, list);
+		}
+	}
+	return out;
 }

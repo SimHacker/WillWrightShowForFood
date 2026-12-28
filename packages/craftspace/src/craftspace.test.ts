@@ -260,3 +260,13 @@ test("a view shows some things; the rest shrink to dots outside the magnets' rea
 	s.setVisible(null);
 	assert.equal(s.shown().length, 20);
 });
+
+test("a catalog thing knows every place it is listed in: its folder, its also folders, its saved searches", () => {
+	const c = new Catalog().add({
+		folders: [{ path: "games", title: "Games" }, { path: "people/david-crane", title: "David Crane", query: { tags: { by: "david-crane" } } }, { path: "machines/apple-ii", title: "Apple ][", query: { tags: { machine: "apple2" } } }],
+		entries: [{ id: "lcp", title: "Little Computer People", path: "games/simulations/lcp", also: ["applications"], tags: { by: "david-crane", machine: "apple2" }, runs: { disk: "x" } }]
+	});
+	const [lcp] = catalogCollection(c).things;
+	const places = lcp!.links.filter((l) => l.rel === "in").map((l) => l.url);
+	assert.deepEqual(places, ["/machine/games/simulations/", "/machine/applications/", "/machine/people/david-crane/", "/machine/machines/apple-ii/"]);
+});
