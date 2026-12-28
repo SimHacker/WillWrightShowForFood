@@ -50,7 +50,7 @@ export function thingPie(c) {
 		{ label: 'Land here', about: 'Your avatar hops over and lands on it', action: () => (presences.hopTo(me, b), wake()) },
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: b.pinned ? 'Unpin' : 'Pin', about: 'Pinned, it stays where it is', action: () => ((b.pinned = !b.pinned), wake()) },
-		places.length > 1 ? { label: `Places (${places.length})`, about: 'Show every place it is listed in', action: () => (c.opened.has(t.id) ? c.opened.delete(t.id) : c.opened.add(t.id), wake()) } : undefined,
+		places.length > 1 ? { label: `Places (${places.length})`, about: 'Show every place it is listed in', action: () => (c.opened.clear(), c.opened.add(t.id), wake()) } : undefined,
 		{
 			label: 'Kick',
 			about: 'Pull out further for a harder kick, away from where you are',

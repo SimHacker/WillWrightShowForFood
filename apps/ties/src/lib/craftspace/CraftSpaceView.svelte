@@ -709,8 +709,10 @@
 			const h = hits[i];
 			if (p.x < h.x || p.x > h.x + h.w || p.y < h.y || p.y > h.y + h.h) continue;
 			if (h.kind === 'badge') {
-				if (opened.has(h.id)) opened.delete(h.id);
-				else opened.add(h.id);
+				// One fan open at a time: opening this one closes any other.
+				const was = opened.has(h.id);
+				opened.clear();
+				if (!was) opened.add(h.id);
 			} else if (h.url) {
 				if (h.open) window.open(h.url, '_blank', 'noopener');
 				else if (onplace) onplace(h.url);
@@ -720,6 +722,8 @@
 			return;
 		}
 		const w = toWorld(p.x, p.y);
+		// A press anywhere but on a badge or a chip closes an open fan of places.
+		opened.clear();
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		if (magnet) drag = { kind: 'magnet', magnet, x: p.x, y: p.y, ox: magnet.position.x, oy: magnet.position.y, moved: false, last: [] };
