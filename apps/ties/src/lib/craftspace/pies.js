@@ -37,6 +37,21 @@ function pullSetting(label, about, get, set, at, wake) {
 }
 
 /**
+ * The link pie: what a click on a thing gives, so a click never opens anything by itself. Open
+ * it here, in a new tab or a new window, or just land on it; north is the most direct.
+ * @param {{ url?: string, title?: string, body?: any, presences: any, me: any, onplace?: ((url: string) => void) | null, wake: () => void }} c
+ */
+export function linkPie(c) {
+	const url = c.url;
+	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: c.title ?? url ?? '' }, [
+		url ? { label: 'Open here', about: 'Open it in this tab', action: () => (location.href = url) } : undefined,
+		url ? { label: 'New tab', about: 'Open it in a new tab', action: () => window.open(url, '_blank', 'noopener') } : undefined,
+		c.body ? { label: 'Land here', about: 'Your avatar hops over and lands on it; nothing opens', action: () => (c.presences.hopTo(c.me, c.body), c.wake()) } : undefined,
+		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => window.open(url, '_blank', 'noopener,popup,width=1200,height=900') } : undefined
+	]);
+}
+
+/**
  * The places a thing is listed in, as a pie: each slice goes there.
  * @param {any} t @param {(url: string) => void} go
  */

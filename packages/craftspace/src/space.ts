@@ -4,8 +4,8 @@
  * a fixed step, bodies in a fixed order.
  *
  * Each step, every body feels the magnets that pull it (or push it away), a push from any
- * body it overlaps so pictures don't pile up, and, if no magnet pulls it, a gentle pull toward
- * the center so nothing drifts off. Velocity is damped, and a body someone is dragging, or has pinned, doesn't move.
+ * body it overlaps so pictures don't pile up, and, if no magnet pulls it while others pull
+ * other things, a gentle pull toward the center so nothing drifts off. Velocity is damped, and a body someone is dragging, or has pinned, doesn't move.
  * The space is settled when nothing moves faster than `restSpeed`.
  *
  * The world (world.ts) adds forces on everything: gravity, wind, a whirlpool, a jiggle, a
@@ -328,7 +328,8 @@ export class Space {
 			// gravity, wind or walls are what hold the space together.
 			// A hidden thing stays where it was, a dot marking where it is in the whole.
 			if (b.hidden) return;
-			if (!pulling.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
+			// With no magnets at all nothing gathers, so a grid stays a grid.
+			if (!pulling.length && this.magnets.length && !W.walls.on && !W.gravity.x && !W.gravity.y) {
 				fx[i]! -= b.x * centering;
 				fy[i]! -= b.y * centering;
 			}
@@ -453,8 +454,10 @@ export class Space {
 				for (let j = i + 1; j < n; j++) {
 					const b = this.bodies[j]!;
 					if (b.flying || b.hidden || b.orbiting) continue;
-					// Things on their way to different magnets pass through each other.
+					// Things on their way to different magnets pass through each other, and so do
+					// things on their way home (the spring home is on), until they get there.
 					if (a.group !== b.group && a.group && b.group) continue;
+					if (this.world.home && (Math.hypot(a.x - a.home.x, a.y - a.home.y) > a.size || Math.hypot(b.x - b.home.x, b.y - b.home.y) > b.size)) continue;
 					const A = this.box(a);
 					const B = this.box(b);
 					const dx = B.cx - A.cx;

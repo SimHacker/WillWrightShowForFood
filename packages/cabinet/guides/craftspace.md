@@ -2,7 +2,7 @@
 
 CraftSpace shows a collection of things as pictures spread over a plane that you can pan and
 zoom. Searches act like magnets: each one pulls the things that match it, and the better a
-thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog:
+thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog, starting as a grid with no magnets, for you to add them:
 every machine, operating system, program and world in it, each with its picture.
 
 CraftSpace is a fresh start on SpaceCraft, an explorer for the Internet Archive's book
@@ -27,8 +27,8 @@ it takes the keys.
 - **Alt and an arrow** hops to the nearest thing that way, and lands there.
 - **Space** jumps along the way you face; hold it longer to go further. In flight the arrows
   steer you, and **H** stops you in mid-air to look around, and sends you on again.
-- **F** has the camera follow you again after you have panned away. **Enter** opens the thing
-  you stand on.
+- **F** has the camera follow you again after you have panned away. **Enter** gives the link
+  pie for the thing you stand on.
 
 ## Pie menus
 
@@ -39,10 +39,6 @@ let go, or let go in place and click one.
 - **On a magnet**: strength, reach, swirl, softness, pickiness and a hole, each a pull-out: keep
   pulling past the label and the setting grows as you go, and the things move while you pull.
   Let go to keep it, or move back into the pie and away to put it back. Also off and delete.
-- **On a magnet's knobs**: point near a magnet and a row of knobs appears under it: strength, reach,
-  swirl, spin, softness and pickiness. Drag one to turn it (right or up turns it up). A right press
-  on a knob gives its own pie: bounce (it swings by itself, faster the further you pull), stop,
-  highest, reset, lowest, middle.
 - **Orbitals**, in a magnet's pie: what it pulls takes slots on rings around it, the inner ring
   filling first. Spin turns the rings; at zero they hold still.
 - **A collection's own**, in a slice of the thing's pie: in the catalog, Run here, Its folder,
@@ -56,8 +52,9 @@ let go, or let go in place and click one.
 
 - **Point** at things to bring them into focus: the nearest grow a bright outline and a label,
   which shows the whole title when you are right on it and fades when you move on.
-- **Click** a picture to open that entry in a new tab, so the space stays as you left it. **Shift-click** selects it, keeping it in focus
-  until you shift-click it again.
+- **Click** a picture for its link pie: open it here, in a new tab or a new window, or just land
+  on it. A click never opens anything by itself. **Shift-click** keeps it in focus until you
+  shift-click it again.
 - **Show** takes a tag expression and shows only what matches: `topic:education`,
   `by:don-hopkins`, `(system:its or system:tops-10) zork`, `topic:education -system:squeakjs`.
   The rest shrink to dots. Empty, it shows the page's own view again.
