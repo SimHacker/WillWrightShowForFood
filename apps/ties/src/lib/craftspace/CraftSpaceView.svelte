@@ -160,8 +160,13 @@
 	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function pieChose(_id, item) {
 		pieAt = null;
+		refocus();
 		const a = /** @type {any} */ (item)?.action;
 		if (typeof a === 'function') a();
+	}
+	/** A pie's slices are page elements, so clicking one leaves the keyboard on the page: give it back to the space. */
+	function refocus() {
+		requestAnimationFrame(() => canvas?.isConnected && canvas.focus({ preventScroll: true }));
 	}
 	const focus = new Focus();
 	let cam = { x: 0, y: 0, scale: 1 };
@@ -1057,7 +1062,7 @@
 </div>
 
 {#if pieAt}
-	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed ?? true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => ((pieAt = null), (pieClosedAt = performance.now()))} />
+	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed ?? true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => ((pieAt = null), (pieClosedAt = performance.now()), refocus())} />
 {/if}
 
 <style>
