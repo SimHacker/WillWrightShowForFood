@@ -5,4 +5,5 @@
 type: hub
 name: Emacs Exploratorium
 query: { tags: { topic: emacs } }
+guide: packages/cabinet/guides/emacs-exploratorium.md
 description: "The Emacs Exploratorium: every Emacs in the Machine Room, on whatever machine, running: EMACS 163 on ITS, the first, written in TECO; UniPress Emacs 2.20 (NeMACS) with Don Hopkins's NeWS driver, GNU Emacs 18.57 with his TNT interface, and Lucid Emacs 19.9, the Emacs Lucid made for Energize, which became XEmacs."

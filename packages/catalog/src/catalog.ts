@@ -110,6 +110,8 @@ export interface Folder {
 	query?: Query;
 	/** Entries picked out at the top of the folder, by id or path. */
 	featured?: string[];
+	/** A markdown file in the repo the folder's page shows under its description: its stories. */
+	guide?: string;
 	source?: string | undefined;
 }
 
@@ -301,6 +303,8 @@ export class Catalog {
 		if (featured?.length) folder.featured = featured;
 		const description = typeof raw.description === "string" ? raw.description : prior?.description;
 		if (description) folder.description = description;
+		const guide = typeof raw.guide === "string" ? raw.guide : prior?.guide;
+		if (guide) folder.guide = guide;
 		const order = typeof raw.order === "number" ? raw.order : prior?.order;
 		if (order !== undefined) folder.order = order;
 		const query = normalizeQuery(raw.query) ?? prior?.query;

@@ -644,6 +644,13 @@
 			{#if !solo && (entry?.description ?? folder?.folder?.description)}
 				<p class="about">{entry?.description ?? folder?.folder?.description}</p>
 			{/if}
+			{#if !solo && !entry && folder?.folder?.guide}
+				<!-- A hub's guide: the stories of what it gathers (the Emacs Exploratorium's). -->
+				<details class="guide">
+					<summary>Stories</summary>
+					<GuideDoc at={folder.folder.guide} />
+				</details>
+			{/if}
 			<!-- A page that runs a machine keeps its height for the machine; the tags are in the catalog's lists. -->
 			{#if entry && !solo && !machine}{@render chips(entry)}{/if}
 			{#if entry?.enabled === false}{@render notYet()}{/if}

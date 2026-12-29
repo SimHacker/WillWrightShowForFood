@@ -148,6 +148,7 @@ function hubRoom(f: Folder | { title?: string; description?: string; featured?: 
 		type: "hub",
 		name: folder.title || undefined,
 		description: folder.description,
+		guide: folder.guide,
 		featured: folder.featured,
 		query: folder.query?.expr ?? (folder.query && (folder.query.tags || folder.query.text || folder.query.runnable !== undefined) ? folder.query : undefined)
 	});
