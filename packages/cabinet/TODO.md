@@ -166,8 +166,10 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
 - **Re-implement the CAM-6 Forth environment**, as Mitch's Forth was done here: the original
   Toffoli–Margolus CAM-6 Forth vocabulary (rule definitions, plane and table words, the
   run/step/display controls), rebuilt on Mitch's PDP-7 Forth and driving the CAM6 device. Don's
-  CAM6 simulator (`CAM6/javascript/CAM6.js` with `jsforth.js`) is the reference: its rules should
-  run unchanged and produce the same tables
+  CAM6 simulator (`CAM6/javascript/CAM6.js`) is the reference: its rules are JavaScript (the
+  `jsforth.js` beside it was never used), and the Forth versions must produce the same tables. The
+  cells show on the raster display's 8-bit color map and on MicropolisCore's `tile-renderer`,
+  SimCity's tile engine, as a PDP-7 display device
   ([DESIGN.md, CAM on the PDP-7](DESIGN.md#cam-on-the-pdp-7-a-cam-off)).
 
 - **Skewmorphic lineprinter viewer (student project).** Link each authoritative line in the

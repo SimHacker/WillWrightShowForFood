@@ -1247,9 +1247,16 @@ with invitations (`characters/rudy-rucker`, `characters/norman-margolus`). John 
 so his half of CelLab comes from fourmilab.ch; check its terms when we harvest.
 
 The rule compiler, ported. Toffoli and Margolus defined CAM-6 rules in Forth. Don cloned their
-rule compiler in Mitch's Forth decades ago, and his CAM6 simulator (`CAM6/javascript/CAM6.js`,
-with `jsforth.js`) runs the same rules in the browser. It gets ported once more, into Mitch's
-PDP-7 Forth.
+rule compiler in Mitch's Forth decades ago. His CAM6 simulator (`CAM6/javascript/CAM6.js`, 2013)
+writes its rules in JavaScript; the `jsforth.js` beside it was never used, only kept to play with.
+Now that the cabinet has Forths of its own, Mitch's PDP-7 Forth and Don's Apple ][ Forth, the rule
+compiler goes into the PDP-7 Forth, and CAM6.js's rules are the reference its tables must match.
+
+Displays for the cells. The CAM device draws on the cabinet's fictional raster display, an 8-bit
+frame buffer with a color map in core ([Raster](#raster-a-vanilla-virtual-video-display-and-a-cell-renderer)),
+and on a tile engine, a picture per cell state, which suits cellular automata. The tile engine is
+Micropolis's own: MicropolisCore's `packages/tile-renderer`, which draws SimCity's map, made a
+PDP-7 display device.
 
 A CAM6 cabinet. A CAM-6 device for the PDP-7, with IOT instructions to load a rule table, step
 the planes, and read and write cells. It runs off-the-shelf CAM-6 rule tables, defined in Mitch's
