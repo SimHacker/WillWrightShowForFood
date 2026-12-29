@@ -114,7 +114,7 @@
 	let tick = $state(0);
 	/** The sheet's settings of one panel. @param {string} cat */
 	const settingsOf = (cat) => Object.entries(WORLD_SHEET).filter(([, d]) => d.category === cat);
-	/** The pie up, where it was opened, and what it is on. @type {{ x: number, y: number, pie: any, lock: boolean } | null} */
+	/** The pie up, where it was opened, what it is on, and whether a held press opened it. @type {{ x: number, y: number, pie: any, lock: boolean, pressed?: boolean } | null} */
 	let pieAt = $state(null);
 
 	/**
@@ -146,9 +146,14 @@
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 
-	/** The link pie for a thing, at a place on the page. @param {any} body @param {number} x @param {number} y @param {boolean} [lock] */
-	function showLinkPie(body, x, y, lock = false) {
-		pieAt = { x, y, pie: linkPie({ body, url: body.thing.opens, title: body.thing.label ?? body.thing.title, presences, me, onplace, wake }), lock };
+	/**
+	 * The link pie for a thing, at a place on the page: opened by a held press (`pressed`, and the
+	 * pointer locked by `lock`, so the pie tracks the press even when it is drawn in from an edge),
+	 * or by a click, when it waits for the next click.
+	 * @param {any} body @param {number} x @param {number} y @param {boolean} [lock] @param {boolean} [pressed]
+	 */
+	function showLinkPie(body, x, y, lock = false, pressed = false) {
+		pieAt = { x, y, pie: linkPie({ body, url: body.thing.opens, title: body.thing.label ?? body.thing.title, presences, me, onplace, wake }), lock, pressed };
 		wake();
 	}
 
@@ -510,12 +515,16 @@
 			const sx = (b.x - cam.x) * cam.scale + W / 2;
 			const sy = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + l.size + 2;
 			g.font = `${Math.round(l.size)}px system-ui, sans-serif`;
-			const t = l.text;
-			const tw = g.measureText(t).width;
-			g.fillStyle = `rgba(0,0,0,${l.background})`;
-			g.fillRect(sx - tw / 2 - 4, sy - l.size, tw + 8, l.size + 5);
-			g.fillStyle = `rgba(232,232,238,${l.alpha})`;
-			g.fillText(t, sx, sy);
+			// A long label wraps at a width, centered under its picture, as a card's description does.
+			const lines = wrap(g, l.text, LABEL_WIDTH);
+			lines.forEach((t, i) => {
+				const ly = sy + i * (l.size + 4);
+				const tw = g.measureText(t).width;
+				g.fillStyle = `rgba(0,0,0,${l.background})`;
+				g.fillRect(sx - tw / 2 - 4, ly - l.size, tw + 8, l.size + 5);
+				g.fillStyle = `rgba(232,232,238,${l.alpha})`;
+				g.fillText(t, sx, ly);
+			});
 		}
 		g.textAlign = 'left';
 		hits = [];
@@ -575,6 +584,9 @@
 		return h;
 	}
 
+	/** How wide a thing's label may run before it wraps, in screen pixels. */
+	const LABEL_WIDTH = 240;
+
 	/** Text broken into lines that fit a width. @param {CanvasRenderingContext2D} g @param {string} text @param {number} width */
 	function wrap(g, text, width) {
 		const out = [];
@@ -606,7 +618,7 @@
 
 	/** @type {import('@wwsff/craftspace').Body | undefined} */
 	let hover;
-	/** @type {{ kind: 'body' | 'magnet' | 'pan', body?: any, magnet?: any, x: number, y: number, ox: number, oy: number, moved: boolean, last: { x: number, y: number, t: number }[], wasPinned?: boolean } | null} */
+	/** @type {{ kind: 'body' | 'magnet' | 'pan', body?: any, magnet?: any, x: number, y: number, ox: number, oy: number, moved: boolean, last: { x: number, y: number, t: number }[], wasPinned?: boolean, hold?: ReturnType<typeof setTimeout> } | null} */
 	let drag = null;
 	/** Pointers down, for a pinch. @type {Map<number, { x: number, y: number }>} */
 	const pointers = new Map();
@@ -618,8 +630,18 @@
 		return { x: e.clientX - r.left, y: e.clientY - r.top };
 	}
 
+	/** When a pie was last closed by a press outside it: that press's release opens nothing. */
+	let pieClosedAt = 0;
+
 	/** @param {PointerEvent} e */
 	function down(e) {
+		// A press while a pie is up, or the one that just closed it, only closes it.
+		const dismissing = pieAt !== null || performance.now() - pieClosedAt < 400;
+		if (pieAt) (pieAt = null), (pieClosedAt = performance.now());
+		if (dismissing && e.button !== 2) {
+			dismissPress = e.pointerId;
+			return;
+		}
 		if (e.button === 2) {
 			e.preventDefault();
 			return openPie(e);
@@ -653,6 +675,20 @@
 		else if (body) {
 			drag = { kind: 'body', body, x: p.x, y: p.y, ox: body.x, oy: body.y, moved: false, last: [], wasPinned: body.pinned };
 			body.pinned = true;
+			// Held still a moment, the press opens the thing's pie, as a right press does: the pie
+			// takes the pointer from here, so the card stays where it was.
+			const held = drag;
+			const at = { x: e.clientX, y: e.clientY, id: e.pointerId, lock: lockFor(e) };
+			held.hold = setTimeout(() => {
+				if (drag !== held || held.moved) return;
+				drag = null;
+				body.pinned = !!held.wasPinned;
+				pointers.delete(at.id);
+				try {
+					canvas.releasePointerCapture(at.id);
+				} catch {}
+				showLinkPie(body, at.x, at.y, at.lock, true);
+			}, HOLD_MS);
 		} else drag = { kind: 'pan', x: p.x, y: p.y, ox: cam.x, oy: cam.y, moved: false, last: [] };
 		wake();
 	}
@@ -701,13 +737,23 @@
 		wake();
 	}
 
+	/** How long a press on a thing is held still before it opens the thing's pie. */
+	const HOLD_MS = 280;
+	/** The pointer whose press closed a pie: its release is ignored. */
+	let dismissPress = -1;
+
 	/** @param {PointerEvent} e */
 	function up(e) {
+		if (e.pointerId === dismissPress) {
+			dismissPress = -1;
+			return;
+		}
 		pointers.delete(e.pointerId);
 		if (pointers.size < 2) pinch = 0;
 		const d = drag;
 		drag = null;
 		if (!d) return;
+		if (d.hold) clearTimeout(d.hold);
 		if (d.kind === 'body') {
 			d.body.pinned = !!d.wasPinned;
 			if (!d.moved) {
@@ -1011,7 +1057,7 @@
 </div>
 
 {#if pieAt}
-	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => (pieAt = null)} />
+	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed ?? true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => ((pieAt = null), (pieClosedAt = performance.now()))} />
 {/if}
 
 <style>
