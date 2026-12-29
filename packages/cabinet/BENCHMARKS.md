@@ -106,6 +106,12 @@ The device runs one Forth thread cell per fetch of NEXT. From [FORTH-DEVICE.md](
 
 These are cycles of the emulated machine, not host time.
 
+In host time the device was slower than Mitch's kernel running under the Korz compiler (Don,
+December 2026): the device's work ran beside the compiled blocks instead of inside them, and
+Mitch's tagged threaded code, whose thread cells are PDP-7 instructions, already compiles into
+tight JavaScript with the rest of the PDP-7's code. Inlining the device's slots into compiled
+blocks ([FORTH-DEVICE.md](FORTH-DEVICE.md)) is what would change that.
+
 ## Apple ][
 
 Times a real Apple ][+. Node 20.19, Apple M4 Max. The Korz figures are the quicker round after a
