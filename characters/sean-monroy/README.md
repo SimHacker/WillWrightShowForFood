@@ -15,6 +15,20 @@ Edo Japan, about a resurrected five-year-old zombie samurai master out to avenge
 personalities to match. He has also designed shirts for the Weed for Warriors Project, raising
 awareness and money so veterans can get alternative medicine.
 
+## Clownabis
+
+In 2021 and 2022 Don hired Sean to design a character, Clownabis: a white-faced clown with a big
+round nose, a huge smile, a joint, a cloud of smoke and an afro of buds whose color and style give
+him away even when only the sideburns show. It came out great.
+
+Then they worked out a face mask of him together. Don's notes on the mockup show how they went
+about it: draw every piece whole and on its own layer, "Full Smiling Mouth, Full Round Nose, Left and
+right Sideburn Pieces, Full Smoke Cloud, Full Joint", so the pieces can be scaled and moved to fit
+any mask from any printer, with room off to the side "for the joint to stick out. And later on we
+can plug in pipes and different kinds of joints and bongs and vaporizers." The mouth only had to
+look "clownishly plausible, not anatomically correct." Sean was ready to make the rest of the
+cast.
+
 - Studio: <https://420friendlyillustrations.com/>
 - Instagram: <https://www.instagram.com/420friendlyillustration/>
 - LinkedIn: <https://www.linkedin.com/in/seanmonroy/>
