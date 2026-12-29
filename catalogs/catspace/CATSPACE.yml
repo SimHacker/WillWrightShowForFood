@@ -6,6 +6,8 @@
 #   node packages/craftspace/scripts/media-pack.mjs catalogs/catspace/CATSPACE.yml MEDIA_DIR
 #
 # An item: id (lower case, unique), file (in MEDIA_DIR), title, cat (one cat, or a list of the
+# cats in it), kind, activity, place, mood, tags, keywords (extra words a search should find), year
+# or date, caption. Older note, still true: cat may be one cat, or a list of the
 # cats in it: a photo of Emacs and Pip together sits between their two magnets), kind, tags, year
 # or date, caption, and for a video opens (its YouTube page) and video (its embed URL, which plays
 # in the space when you zoom in; file is then its still).
@@ -19,10 +21,24 @@ cats:
   - { id: napoleon, name: Napoleon, sex: male, coat: tuxedo, about: "A male tuxedo Maine Coon." }
   - { id: nelson, name: Nelson, sex: male, coat: black chocolate, about: "A male black chocolate Maine Coon." }
 
+# Facets are what the magnets pull by: one magnet per value. cat and kind are checked against
+# their values; the others are free, with suggested values below so the clusters mean something.
+# A search magnet also reads each item's caption and story, so describe what's in the picture in
+# plain words: who, doing what, where, and anything funny.
 facets:
   cat: { values: [Emacs, Pip, Napoleon, Nelson] }
   kind: { values: [photo, video, meme] }
-  tags: {}
+  activity:
+    suggested: [sleeping, napping-together, grooming, playing, hunting, pouncing, eating, drinking,
+                stretching, yawning, staring, watching-birds, climbing, hiding, cuddling, kneading,
+                zoomies, sitting-on-keyboard, helping, judging, posing, meowing]
+  place:
+    suggested: [window, windowsill, couch, bed, desk, keyboard, laptop, box, basket, cat-tree,
+                floor, rug, kitchen, garden, balcony, stairs, bag, lap, shelf, sink]
+  mood:
+    suggested: [proud, regal, sleepy, curious, playful, grumpy, startled, affectionate, smug,
+                silly, serene, dramatic]
+  tags: {}   # anything else: with-don, with-another-cat, kitten, sunlight, snow, toy, laser, box-fort
   year: {}
 
 items: []
@@ -34,4 +50,5 @@ items: []
 #    kind: photo
 #    tags: [maine-coon, proud]
 #    year: 2026
-#    caption: "..."
+#    keywords: [whiskers, afternoon]
+#    caption: "Emacs on the windowsill in the afternoon sun, chest out, looking like he owns the street."

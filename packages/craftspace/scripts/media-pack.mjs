@@ -59,7 +59,9 @@ for (const item of spec.items ?? []) {
 		...(item.label ? { label: item.label } : {}),
 		pictures: name ? [{ url: `/packs/craftspace/${id}/media/${name}`, role: item.kind === "video" ? "still" : "picture" }] : [],
 		facets,
-		text: [item.caption, item.story].filter(Boolean),
+		// What a search magnet reads: the caption and story, then the item's keywords and its facet
+		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
+		text: [item.caption, item.story, [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
 		...(item.year || item.date ? { date: String(item.date ?? item.year) } : {}),
 		...(item.opens ? { opens: item.opens } : {}),
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
