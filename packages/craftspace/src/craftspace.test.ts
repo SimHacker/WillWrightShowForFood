@@ -519,3 +519,11 @@ test("magnets around a circle, from a list of searches: one in the middle, the r
 	assert.deepEqual(one[0]!.position, { x: 0, y: 0 });
 	assert.ok(mean("alan-kay") < mean("don-hopkins"), "what the middle magnet pulls gathers in the middle");
 });
+
+test("a magnet for a value with spaces can be quoted, as in a Show expression", async () => {
+	const { Space } = await import("./space.js");
+	const s = new Space([thing({ id: "q1", facets: { collection: ["Pie Menus"] } })]);
+	const [m] = s.magnetsAround([], 'collection:"Pie Menus"');
+	assert.equal(m!.facet, "collection");
+	assert.equal(m!.search, "Pie Menus");
+});

@@ -273,8 +273,10 @@ export class Space {
 		const r = this.ringRadius();
 		const make = (q: string, at: Vec, i: number) => {
 			const fv = /^([a-z][\w-]*):(.+)$/i.exec(q);
+			// A value with spaces comes quoted, as in a Show expression: collection:"Pie Menus".
+			const value = fv?.[2]?.replace(/^"(.*)"$/, "$1");
 			return fv
-				? new Magnet(`${fv[1]}:${fv[2]}`, fv[2], { radius: FAR, strength: 2, scoreMin: 0.8 }, at, fv[1])
+				? new Magnet(`${fv[1]}:${value}`, value!, { radius: FAR, strength: 2, scoreMin: 0.8 }, at, fv[1])
 				: new Magnet(`search:${q}:${i}`, q, { radius: FAR, strength: 2 }, at);
 		};
 		this.magnets = list.map((q, i) => {
