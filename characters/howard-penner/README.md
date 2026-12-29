@@ -8,7 +8,10 @@ Mouse Photoshop. He taught Don too, and the kids of their friends, to use it wel
 (while properly hating Adobe). He studied art and astronomy at UC Berkeley, and calls what he does
 now "production imaging: pixel and vector wrangling and pin-striping".
 
-He came up with the idea for The Sims' plumb bob, and designed ConnectedTV's bold logo. He and Don
+He designed The Sims' plumb bob. Don had already put a crude programmer-art arrow over the selected
+Sim, and it shows up in some of the first Sims trailers; when they talked about how to make it pop and
+sparkle, Howard came up with the faceted, spinning plumb bob: practical, eye-catching, iconic. He also
+designed ConnectedTV's bold logo. He and Don
 have been close friends for decades, along with two more of the best digital artists there are,
 [Bert Monroy](../bert-monroy/README.md) and his son [Sean Monroy](../sean-monroy/README.md).
 
@@ -31,7 +34,7 @@ LinkedIn: <https://www.linkedin.com/in/howardpenner/>
 
 ![ConnectedTV's logo, designed by Howard](connectedtv-logo.png)
 
-![A Sims plumb bob worn on a cap: the plumb bob was Howard's idea](plumb-bob-hat.png)
+![A Sims plumb bob worn on a cap: Howard designed the faceted, spinning plumb bob](plumb-bob-hat.png)
 
 **Role:** **Art lead** for Urban Safari / Repo Show — swag, sticker packs, generative repo art, merch, **motion / overlay show graphics** (Pop-Up Video–style annotations on narration), and other visual production as needed.
 
