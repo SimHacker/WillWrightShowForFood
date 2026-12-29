@@ -556,7 +556,7 @@ before.
 
 **DOCTOR.** `:lisp games;doc` runs KMP's DOCTOR (`GAMES; DOC`). It keeps the lab's rule, no games
 from 9am to 8pm on weekdays unless you are one of its WINNER list (TNP, KMP, CSTACY, GLS and
-others), so its snapshot is made with `--now` set to an evening; once loaded it keeps listening.
+others), so its snapshot is made with `--now` set after hours; once loaded it keeps listening.
 
 ## MacLisp, fast and in view
 

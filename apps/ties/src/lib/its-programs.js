@@ -285,7 +285,7 @@ export const PROGRAMS = [
 		id: 'doctor',
 		title: 'DOCTOR',
 		about:
-			"Kent Pitman's DOCTOR on ITS, a psychiatrist in MacLisp in the line of Joseph Weizenbaum's ELIZA of 1966, at MIT, where Weizenbaum taught him. Describe your problems in sentences ending with a period, and it answers. The lab kept games off the machine from 9am to 8pm on weekdays, and DOCTOR still checks: the snapshot was made in the evening, so it is already running; a new boot in working hours is turned away, unless you log in as KMP or another of its regulars. Control-Z goes back to DDT.",
+			"Kent Pitman's DOCTOR on ITS, a psychiatrist in MacLisp in the line of Joseph Weizenbaum's ELIZA of 1966, at MIT, where Weizenbaum taught him. Describe your problems in sentences ending with a period, and it answers. The lab kept games off the machine from 9am to 8pm on weekdays, and DOCTOR still checks: the snapshot was made after hours, so it is already running; a new boot in working hours is turned away, unless you log in as KMP or another of its regulars. Control-Z goes back to DDT.",
 		start: [{ keys: ':lisp games;doc\r', wait: 'PROBLEMS' }],
 		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop DOCTOR and come back to DDT' },
 		lines: [
@@ -296,7 +296,7 @@ export const PROGRAMS = [
 		],
 		asks: [
 			{ id: 'problems', when: 'DESCRIBE YOUR PROBLEMS\\s*\\.?\\s*$', say: 'DOCTOR is listening. Type a sentence ending with a period and press Return.' },
-			{ id: 'hours', when: 'time of day to be playing games', say: 'DOCTOR keeps the AI Lab\'s rule: no games from 9am to 8pm on weekdays, except for its regulars, KMP among them. Log in as KMP, or start from the snapshot, which was made in the evening.' }
+			{ id: 'hours', when: 'time of day to be playing games', say: 'DOCTOR keeps the AI Lab\'s rule: no games from 9am to 8pm on weekdays, except for its regulars, KMP among them. Log in as KMP, or start from the snapshot, which was made after hours.' }
 		],
 		see: [VIDEOS.itsLiveCoding]
 	},

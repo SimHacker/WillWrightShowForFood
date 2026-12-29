@@ -73,7 +73,7 @@ or `--expect`):
 | `zork.zip` | `--cmd '' --cmd '' --cmd '' --check ':zork' --expect 'West of House'` (GUEST's directory and `_MSGS_` are on the packs now) |
 | `emacs.zip` | `--type-ms 30 --cmd '' --cmd '' --cmd '' --cmd ':tctyp imlac height 24 width 79 scroll scrlcount 1' --wait '*' --cmd ':teachemacs' --wait 'EMACS tutorial' --paper-from ':teachemacs' --check '^L' --expect 'EMACS tutorial'` |
 | `animal.zip` | `--type-ms 30` and five `--cmd ''`, then `--cmd ':games;animal' --wait 'Which are you?' --paper-from ':games;animal' --check 'guy.' --expect 'Howdy'` |
-| `doctor.zip` | `--type-ms 30 --now 2026-12-29T21:30:00-05:00` and five `--cmd ''`, then `--cmd ':lisp games;doc' --wait 'PROBLEMS' --paper-from ':lisp games;doc' --check 'I feel sad about old computers.' --expect 'COMPUTERS'`: made in the evening, past DOCTOR's working-hours check |
+| `doctor.zip` | `--type-ms 30 --now 2026-12-29T21:30:00-05:00` and five `--cmd ''`, then `--cmd ':lisp games;doc' --wait 'PROBLEMS' --paper-from ':lisp games;doc' --check 'I feel sad about old computers.' --expect 'COMPUTERS'`: made after hours, past DOCTOR's working-hours check |
 | `teco.zip` | `--type-ms 30 --cmd :teco --wait '&'`, then Minsky's program a line at a time (`MINSKY_UTM` in apps/ties/src/lib/its-programs.js), `--paper-from :teco --check 'ht\e\e' --expect yyAyyAyy` |
 
 Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot
