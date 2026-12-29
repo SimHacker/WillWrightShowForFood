@@ -16,8 +16,11 @@ Room, framing X windows on the emulated OpenWindows 3 workstation
 - **[David Rosenthal](../../../characters/david-rosenthal/README.md)** wrote the ICCCM, X's
   conventions for clients and window managers, and was also one of NeWS's architects, with James
   Gosling. ([Wikipedia](https://en.wikipedia.org/wiki/David_S._H._Rosenthal))
-- **[Jim Gettys](https://en.wikipedia.org/wiki/Jim_Gettys)**, an original X architect, later
-  worked on the One Laptop per Child and its Sugar interface, built on GTK and Cairo.
+- **[Jim Gettys](https://en.wikipedia.org/wiki/Jim_Gettys)**, an original X architect and the
+  author of Xlib, later worked on the One Laptop per Child and its Sugar interface, built on GTK
+  and Cairo.
+- **[Keith Packard](https://en.wikipedia.org/wiki/Keith_Packard)** and **Carl Worth** began Cairo,
+  as Xr.
 - **Niels Mayer** wrote WINTERP, XLisp with Motif, which he called "client-side NeWS without the
   PostScript imaging model". ([WINTERP](http://nielsmayer.com/winterp/))
 - **[Brad Myers](../../../characters/brad-myers/README.md)**, at Carnegie Mellon, teaches
@@ -125,11 +128,16 @@ over other applications' windows.
 
 ## What X left that is good
 
-Cairo, which began as Xr, an X rendering extension, and became an independent 2D graphics library
-used by browsers and GTK. Don used it for Micropolis's first tile engine, a C++ module wrapped with
+Cairo, the 2D graphics library with the PDF imaging model, begun by Keith Packard and Carl Worth as
+Xr, "cross-device rendering for vector graphics", for X, and now independent of it and used by
+browsers and GTK. Jim Gettys, who wrote Xlib and designed the RandR extension with Packard,
+co-wrote with him the 2004 paper on the rearchitecture of X that presents Cairo, but Cairo itself
+is Packard and Worth's. Don used it for Micropolis's first tile engine, a C++ module wrapped with
 SWIG so Python GTK applications could pass it a Cairo context to draw cities on directly.
 
 - [Cairo](https://en.wikipedia.org/wiki/Cairo_(graphics))
+- [Gettys and Packard, "The (Re)Architecture of the X Window System" (2004)](https://www.kernel.org/doc/ols/2004/ols2004v1-pages-227-238.pdf)
+- [Keith Packard's papers and talks, Xr among them](https://www.keithp.com/~keithp/talks)
 - [MicropolisCore](https://github.com/SimHacker/MicropolisCore)
 
 ## The originals on Hacker News
@@ -146,7 +154,7 @@ SWIG so Python GTK applications could pass it a Cairo context to draw cities on 
 | 4 November 2021 | How X Window Managers Work | [The long one: Wayland, HyperLook as window manager, the browser](https://news.ycombinator.com/item?id=29105919) |
 | 10 October 2023 | Firefox tooltip bug fixed after 22 years | [Synchronous input](https://news.ycombinator.com/item?id=37829387) |
 | 28 November 2023 | RHEL 10, Wayland and Xorg | [The frame should come first](https://news.ycombinator.com/item?id=38445174) |
-| 25 June 2025 | Ancient X11 scaling technology | [Cairo, Jim Gettys and Micropolis](https://news.ycombinator.com/item?id=44375165) |
+| 25 June 2025 | Ancient X11 scaling technology | [Cairo and Micropolis's tile engine](https://news.ycombinator.com/item?id=44375165) |
 | 16 March 2026 | Separating the Wayland compositor and window manager | [Everything old is new again](https://news.ycombinator.com/item?id=47397280) |
 
 ↑ [NEWS-HISTORY.md](NEWS-HISTORY.md) · [NEWS-HACKERS.md](NEWS-HACKERS.md) · [SPARCSTATION.md](../SPARCSTATION.md)
