@@ -35,6 +35,9 @@ export interface Thing {
 	date?: string;
 	/** What following the thing opens, by URL: a running machine, an Archive item. */
 	opens?: string;
+	/** A video that plays in the space itself when you zoom in on the thing: an embed URL
+	 *  (YouTube's /embed/ form) or a video file. Its picture is the video's still. [designed] */
+	video?: string;
 	links: Link[];
 	/** A number that says how much it is used, where the source knows one (downloads). */
 	popularity?: number;

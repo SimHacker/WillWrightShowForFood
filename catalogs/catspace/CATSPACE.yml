@@ -1,0 +1,37 @@
+# CatSpace: Don Hopkins's cats, as a HyperTIES CraftSpace. Every photo, video and meme of them,
+# keyworded. This file is the manifest: the pictures themselves stay out of git, in a media
+# directory, and packages/craftspace/scripts/media-pack.mjs makes the pack the page loads
+# (/packs/craftspace/catspace/), one magnet for each cat.
+#
+#   node packages/craftspace/scripts/media-pack.mjs catalogs/catspace/CATSPACE.yml MEDIA_DIR
+#
+# An item: id (lower case, unique), file (in MEDIA_DIR), title, cat (one cat, or a list of the
+# cats in it: a photo of Emacs and Pip together sits between their two magnets), kind, tags, year
+# or date, caption, and for a video opens (its YouTube page) and video (its embed URL, which plays
+# in the space when you zoom in; file is then its still).
+
+id: catspace
+title: "CatSpace: Emacs, Pip, Napoleon and Nelson"
+
+cats:
+  - { id: emacs, name: Emacs, about: "A Maine Coon, named for the editor: the fifth generation of the Emacs Exploratorium." }
+  - { id: pip, name: Pip }
+  - { id: napoleon, name: Napoleon }
+  - { id: nelson, name: Nelson }
+
+facets:
+  cat: { values: [Emacs, Pip, Napoleon, Nelson] }
+  kind: { values: [photo, video, meme] }
+  tags: {}
+  year: {}
+
+items: []
+# For example, once the photos are in MEDIA_DIR:
+#  - id: emacs-proud-1
+#    file: emacs-proud-1.jpg
+#    title: "Emacs, proudly"
+#    cat: Emacs
+#    kind: photo
+#    tags: [maine-coon, proud]
+#    year: 2026
+#    caption: "..."

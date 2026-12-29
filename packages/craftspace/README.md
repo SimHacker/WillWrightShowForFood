@@ -91,6 +91,9 @@ between screens.
     people want done.
   - **The QR code is the room's join link**, the same one-click invitation the Machine Room
     uses.
+- **Videos play where they are.** A thing with a `video` shows its still from far away; zoom
+  in until it fills enough of the screen and the video plays in its place, over the canvas, so
+  CatSpace's cat videos are watched inside the space [designed].
 - **Any collection, through adapters.** A collection is a list of objects. Each object has an
   id, a title, one or more pictures, facets (tags), text to search, dates, links, and what it
   opens. A source adapter turns some store into that list. Importing from the Internet Archive
