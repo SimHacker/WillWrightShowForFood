@@ -132,6 +132,6 @@ function.
   composition named after a hunebed. This repo's Amsterdam canal runs
   straight through his biography.
 
-Don and Kees go back to the turn of the century, introduced by Howard
-Penner in Berkeley — and it was Don who forwarded Kees's résumé to
-Will Wright. It worked.
+Don and Kees go back to the turn of the century. [Howard Penner](../howard-penner/README.md)
+introduced them in Berkeley and recommended Kees highly; Kees sent Don his résumé, Don showed it to
+Will Wright, and Will wisely hired him to do the procedural graphics in Spore.

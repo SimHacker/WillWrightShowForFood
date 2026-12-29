@@ -12,6 +12,10 @@ He came up with the idea for The Sims' plumb bob, and designed ConnectedTV's bol
 have been close friends for decades, along with two more of the best digital artists there are,
 [Bert Monroy](../bert-monroy/README.md) and his son [Sean Monroy](../sean-monroy/README.md).
 
+Howard is also why Spore's creatures look the way they do, one step removed: he introduced Don to
+[Kees van Prooijen](../kees-van-prooijen/README.md) and recommended him highly, Don showed Kees's
+résumé to Will Wright, and Will hired Kees to do Spore's procedural graphics.
+
 > **Howard could use a hand right now.** His friends have set up a fundraiser to help him move to
 > a safe home in the Bay Area, near his work and his friends. If anything here has made you smile,
 > this is a good place to say thanks:
