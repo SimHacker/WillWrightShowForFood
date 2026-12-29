@@ -35,7 +35,10 @@ Type these in the shell jet. Each one starts in the background with `&`.
 | `hyperlook &` | the HyperLook 1.5 runtime by itself, with its licence and Info window |
 | `/usr/openwin/demo/pizzatool &` | PizzaTool (1991), Don's program for designing a pizza and ordering it by fax: Topping... picks what's on it, Preview... shows it round, in a hollow window. Drag the pizza to spin it. Saved spinning, beside RasterRap, as a page of its own |
 | `emacs file` | NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, `emacs.ps` |
+| `emacs18 file &` | GNU Emacs 18.57 with Don's TNT interface (1991), drawing its own TNT window |
+| `lemacs file &` | Lucid Emacs 19.9 (Lucid, 1994), the Emacs Lucid made for its Energize environment, which became XEmacs: an X window with a menubar, scrollbars and dialog boxes. The root pie's Emacs pie starts all three Emacses |
 | `self` | Self 4.0 (Sun Labs, 1995), in the foreground in a `cmdtool`; its windows need olwm, see [Self](sparc-self.md) |
+| `lcc`, `lucid-c` | Lucid C++ 3.1p1 and Lucid C 3.1 (1993), installed from Lucid's demo CD and waiting for license keys, as Energize 2.5 in `/home/lucid/energize` is; `/home/lucid/README.txt` says how to put keys in ([lucid/README.md](../sparcstation/news-workstation/lucid/README.md)) |
 | `gcc`, `g++`, `gmake` | gcc 2.7.2.3 with libg++ 2.7.2, and GNU make 3.79.1, built on this machine |
 | `simcity-keygen type host name email` | the key generator for SimCity's later Unix versions, built on this machine. `simcity-keygen 1 ss1 "Don Hopkins" don@donhopkins.com` gives `AUEUAFTT8P` |
 
@@ -60,6 +63,8 @@ whole city has not been tried. NeMACS opening its own NeWS window has not been t
 | `/usr/local/psiber` | PSIBER, the CyberSpace Deck; `psiber` loads it into OpenWindows |
 | `/usr/local/ties` | HyperTIES: its PostScript, MLisp, databases and C. The Forth parts need Sun Forth for SPARC, which is missing |
 | `/usr/local/bin/emacs` | NeMACS, built on this machine against NeWS 1.1 |
+| `/usr/local/lib/lemacs-19.9` | Lucid Emacs 19.9: its source and Lisp library and the SunOS 4.1 executable, from the [Lucid Demo Pack CD](https://archive.org/details/lucid_demo_pack_cdrom) of February 1994 |
+| `/usr/local/lucid`, `/home/lucid` | Lucid C 3.1, Lucid C++ 3.1p1 and Energize 2.5 with ObjectStore 2.0.1, from the same CD, installed with placeholder keys; the CD's Energize kit, manuals and video demos in `/home/lucid/cd` |
 | `/usr/local/news` | the TNT 3.0.2 pie menus and tab windows (`pie.ps`, `tab.ps`, `winit.ps`) and `owm.ps` |
 | `/usr/NeWS` | the NeWS 1.1 SPARC runtime: `news_server` (Don's August 1989 build), `cps`, `psh`, `lib/NeWS`; `news11` starts it |
 | `/usr/local/self-4.0` | the Self 4.0 release: the VM (4.0.5) and its world (4.0.2), and `Self.built`, the VM built here from `/src/self-4.0` |

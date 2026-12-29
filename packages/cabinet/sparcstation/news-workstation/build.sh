@@ -48,6 +48,12 @@
 #                      in: /home/HyperLook-Funtime, /home/SimCity-Funtime (its scripts made as
 #                      InstallSimCity makes them, the patched sim) and the demo stacks in
 #                      /usr/local/hyperlook-funtime-stacks
+#   build.sh lemacs    onto the system work image again: Lucid Emacs 19.9, its source and the
+#                      SunOS 4.1 executable from Lucid's 1994 demo CD, in /usr/local/lib/lemacs-19.9
+#   build.sh lucid     onto the system work image again: Lucid C 3.1 and Lucid C++ 3.1p1's
+#                      kits in /usr/local/lucid, which machine.sh
+#                      'sh /usr/local/lucid/make-lucid.sh' installs, and the rest of the demo
+#                      CD's SunOS part (Energize 2.5, manuals, demos) in /home/lucid
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
 #                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
@@ -871,7 +877,77 @@ emacs18() {
 	$U check "$SYS"
 }
 
+# Lucid Emacs 19.9 (Lucid, Inc., January 1994), from the Lucid Demo Pack CD (archive.org item
+# lucid_demo_pack_cdrom, in $W/dl/lucid): its source distribution and its SunOS 4.1 executable
+# unpacked into one directory, /usr/local/lib/lemacs-19.9, as its README.executables says, where
+# the executable finds its Lisp library beside it. X and the Lucid widgets are linked in, so
+# it needs nothing else on the machine. bin/lemacs runs it. Also onto a work image: build.sh lemacs.
+lemacs() {
+	local CD=$W/dl/lucid/lucid_demo_pack.iso L=Lucid_EMACS_19.9/tar_files
+	bsdtar -xf "$CD" -C "$T" "$L"
+	tar -xzf "$T/$L/lemacs-19.9.tar.gz" -C "$T"
+	tar -xzf "$T/$L/lemacs-19.9-sun4.tar.gz" -C "$T"
+	cp "$T/$L/README" "$T/lemacs-19.9/README.CD"
+	cp "$T/$L/XKeysymDB" "$T/lemacs-19.9/etc/XKeysymDB"
+	chmod -R a+rX "$T/lemacs-19.9"
+	test -x "$T/lemacs-19.9/lemacs"
+	pack "$T/lemacs-19.9" "$T/lemacs.tar"
+	$U rm "$SYS" /usr/local/lib/lemacs-19.9 2>/dev/null || true
+	install_tar "$SYS" "$T/lemacs.tar" /usr/local/lib/lemacs-19.9 0 10
+	$U chmod "$SYS" 777 /usr/local/lib/lemacs-19.9/lock
+	$U rm "$SYS" /usr/local/bin/lemacs 2>/dev/null || true
+	$U put "$SYS" "$HERE/bin/lemacs" /usr/local/bin/lemacs --gid 10 --mode 755
+	$U check "$SYS"
+}
+
+# Lucid C 3.1 and Lucid C++ 3.1p1 for SunOS 4.1, and Energize 2.5, from the Lucid Demo Pack CD
+# (archive.org item lucid_demo_pack_cdrom, in $W/dl/lucid). The two compiler kits go in
+# /usr/local/lucid as their tar files unpack, each an INSTALL-lcc and lcc.tar.Z, with their
+# manuals; make-lucid.sh installs them on the machine: machine.sh
+# 'sh /usr/local/lucid/make-lucid.sh'. The CD's README, password request form and its Energize
+# folder (the installer, the 30 MB kit, the manuals and the video demos) go in /home/lucid/cd,
+# and lucid/'s make-energize.sh, install-keys.sh and README.txt in /home/lucid:
+# machine.sh 'sh /home/lucid/make-energize.sh' installs Energize in /home/lucid/energize, and
+# install-keys.sh puts keys in once there are some (lucid/README.md). Running this again puts
+# the kits back uninstalled, so both make- scripts run again after it.
+# Also onto a work image: build.sh lucid.
+lucid() {
+	local CD=$W/dl/lucid/lucid_demo_pack.iso
+	mkdir -p "$T/lucid" "$T/lucidcd"
+	bsdtar -xf "$CD" -C "$T/lucidcd" README README.ps PASSWORD_REQUEST Energize2.5_SunOS Lucid_C_SunOS Lucid_C++_SunOS
+	tar -xf "$T/lucidcd/Lucid_C_SunOS/prod/lcc-ansi-c-3.1.tar" -C "$T/lucid"
+	tar -xf "$T/lucidcd/Lucid_C++_SunOS/prod/lcc-sun4-3.1.p1.tar" -C "$T/lucid"
+	mkdir -p "$T/lucid/docs/c" "$T/lucid/docs/c++"
+	cp "$T/lucidcd/Lucid_C_SunOS/docs/"* "$T/lucid/docs/c/"
+	cp "$T/lucidcd/Lucid_C++_SunOS/docs/"* "$T/lucid/docs/c++/"
+	cp "$T/lucidcd/Lucid_C_SunOS/prod/README" "$T/lucid/docs/c/README.CD"
+	cp "$T/lucidcd/Lucid_C++_SunOS/prod/README" "$T/lucid/docs/c++/README.CD"
+	cp "$HERE/lucid/make-lucid.sh" "$T/lucid/make-lucid.sh"
+	rm -rf "$T/lucidcd/Lucid_C_SunOS" "$T/lucidcd/Lucid_C++_SunOS"
+	chmod -R u+w,a+rX "$T/lucid" "$T/lucidcd"
+	pack "$T/lucid" "$T/lucid.tar"
+	pack "$T/lucidcd" "$T/lucidcd.tar"
+	$U rm "$SYS" /usr/local/lucid 2>/dev/null || true
+	$U rm "$SYS" /home/lucid/cd 2>/dev/null || true
+	install_tar "$SYS" "$T/lucid.tar" /usr/local/lucid 0 10
+	install_tar "$SYS" "$T/lucidcd.tar" /home/lucid/cd 0 10
+	for f in make-energize.sh install-keys.sh README.txt; do
+		mode=755
+		case $f in *.txt) mode=644 ;; esac
+		$U rm "$SYS" "/home/lucid/$f" 2>/dev/null || true
+		$U put "$SYS" "$HERE/lucid/$f" "/home/lucid/$f" --gid 10 --mode $mode
+	done
+	# lcc is Lucid C++ 3.1p1's driver, which compiles C too; lucid-c is Lucid C 3.1's.
+	for f in lcc lucid-c; do
+		$U rm "$SYS" "/usr/local/bin/$f" 2>/dev/null || true
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+	$U rm "$SYS" /usr/local/bin/demangle 2>/dev/null || true
+	$U ln "$SYS" /usr/local/lucid/lucid-c-sun4-3.1p1/bin/demangle /usr/local/bin/demangle
+	$U check "$SYS"
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid" >&2; exit 2 ;;
 esac

@@ -8,6 +8,6 @@ also: [applications]
 was: [applications/nemacs]
 description: "NeMACS, UniPress Emacs 2.20 with its NeWS interface, in its own NeWS windows, as NeMACS in the root pie's Emacs pie starts it: the driver begins the Lite 3 0 package and emacs.ps makes the frames. Drag a frame by its tab or edge with the left or middle button; the right button is its pie menu. On the NeWS workstation, resumed under OpenWindows 3 with Don's letter of August 1988 to James Gosling and the NeWS team about text selection in NeMACS open in a frame, and beside it in pageview Gosling's paper A Redisplay Algorithm, the redisplay UniPress Emacs kept from his Emacs."
 guide: packages/cabinet/guides/sparc-workbench.md
-tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
+tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989, topic: emacs }
 picture: /packs/sparc/snaps/news-workstation/nemacs.png?2dd788cc
 inherits: [machines/sparcstation]

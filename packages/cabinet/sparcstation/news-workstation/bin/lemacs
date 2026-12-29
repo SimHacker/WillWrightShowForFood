@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lucid Emacs 19.9 (Lucid, Inc., January 1994), the SunOS 4.1 executable from Lucid's demo CD,
+# its Lisp library beside it in /usr/local/lib/lemacs-19.9 (build.sh lemacs): an X client with
+# its own menubar, scrollbars and dialog boxes, on the server DISPLAY names. Without DISPLAY
+# it runs in the terminal it was started from.
+DISPLAY=${DISPLAY-unix:0}; export DISPLAY
+XKEYSYMDB=${XKEYSYMDB-/usr/local/lib/lemacs-19.9/etc/XKeysymDB}; export XKEYSYMDB
+exec /usr/local/lib/lemacs-19.9/lemacs "$@"

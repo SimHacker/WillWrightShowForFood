@@ -1,0 +1,17 @@
+recipe: lucid
+about: >
+  The Lucid Demo Pack CD (1994) on the NeWS workstation, as build.sh lucid, make-lucid.sh and
+  make-energize.sh installed it (news-workstation/lucid/README.md): the shell jet in
+  /home/lucid, ready for su and sh install-keys.sh, and Lucid Emacs 19.9 visiting README.txt
+  there. The catalog's lucid.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - shell: "cd /home/lucid; clear; lemacs -geometry 82x44+250+70 README.txt >& /tmp/lemacs.out &"
+    note: the jet runs csh and stays in /home/lucid
+  - wait: 60
+    note: the 5 MB executable pages in and the frame maps
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - mark: lucid
+  - shot: lucid
+  - save: lucid

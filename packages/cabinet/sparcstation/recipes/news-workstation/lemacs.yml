@@ -1,0 +1,17 @@
+recipe: lemacs
+about: >
+  Lucid Emacs 19.9 (Lucid, 1994) on OpenWindows 3, as Lucid Emacs 19 in the root pie's Emacs
+  pie starts it (news-workstation/bin/lemacs, installed by build.sh lemacs from Lucid's demo
+  CD): an X client with its menubar and scrollbars, here visiting its own NEWS, which describes
+  them. The catalog's lemacs.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - shell: "(cd; lemacs -geometry 90x46+120+60 /usr/local/lib/lemacs-19.9/etc/NEWS) >& /tmp/lemacs.out &"
+    note: the jet runs csh
+  - wait: 60
+    note: the 5 MB executable pages in and the frame maps
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - mark: lemacs
+  - shot: lemacs
+  - save: lemacs

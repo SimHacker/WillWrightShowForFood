@@ -68,6 +68,9 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   nemacs file &      NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, in
                      its own windows, under OpenWindows or news11 (the root
                      pie's NeMACS opens this file)
+  emacs18 file &     GNU Emacs 18.57 with Don's TNT interface (1991)
+  lemacs file &      Lucid Emacs 19.9 (Lucid, 1994): menubar, scrollbars,
+                     mouse; the Emacs pie of the root menu has all three
   self               Self 4.0 (Sun Labs, 1995); run it in a jet
   psiber             PSIBER, the CyberSpace Deck of March 1990, under news11
                      (also the PSIBER item on its root pie); click one corner

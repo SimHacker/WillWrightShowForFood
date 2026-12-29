@@ -19,6 +19,7 @@ const loaders = import.meta.glob(
 		'../../../../packages/cabinet/*.md',
 		'../../../../packages/cabinet/tapes/**/*.md',
 		'../../../../packages/cabinet/guides/**/*.md',
+		'../../../../packages/cabinet/sparcstation/news-workstation/lucid/*.md',
 		'../../../../repo-shows/pixie-pie-menus-pdp7/**/*.md',
 		'../../../../repo-shows/ben-and-heinz-pie-menus/**/*.md',
 		'!**/node_modules/**'

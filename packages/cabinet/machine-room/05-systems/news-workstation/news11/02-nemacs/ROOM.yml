@@ -7,6 +7,6 @@ short: "NeMACS"
 also: [applications]
 description: "NeMACS, UniPress Emacs 2.20 with its NeWS interface, on the NeWS 1.1 it was written for, chosen from the Applications pie, with README.txt visited in its frame. The same Emacs, emacs.ps and launcher as on OpenWindows 3. On the NeWS workstation, resumed under NeWS 1.1 on the color screen."
 guide: packages/cabinet/guides/sparc-workbench.md
-tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
+tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989, topic: emacs }
 picture: /packs/sparc/snaps/news-workstation/news11-nemacs.png?e03e5e62
 inherits: [machines/sparcstation]

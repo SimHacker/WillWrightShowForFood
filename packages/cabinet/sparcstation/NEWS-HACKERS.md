@@ -441,6 +441,23 @@ in `/usr/emacs` without its 1991 objects and executables, and
 `cc`, in about 370 emulated seconds; `emacs18` runs it, and the root pie's Emacs pie has it
 beside NeMACS ([emacs18.yml](recipes/news-workstation/emacs18.yml)).
 
+### Lucid Emacs 19
+
+Lucid Emacs 19.9 (January 1994) is the Emacs Lucid, Inc. made for its Energize C and C++
+environment and gave away; after Lucid closed it went on as XEmacs. It is a plain X client, with
+its own menubar, scrollbars and dialog boxes drawn by Lucid's widget library, `lwlib`.
+[build.sh](news-workstation/build.sh) `lemacs` takes it from the
+[Lucid Demo Pack CD](https://archive.org/details/lucid_demo_pack_cdrom) (February 1994, put on
+the Internet Archive by jwz): the source distribution and the ready-made SunOS 4.1 executable,
+unpacked together into `/usr/local/lib/lemacs-19.9` as the CD's `README.executables` says, so
+the executable finds its Lisp library beside it. X and `lwlib` are linked into the executable,
+so nothing is built on the machine. [lemacs](news-workstation/bin/lemacs) runs it, and the root
+pie's Emacs pie has it beside the other two ([lemacs.yml](recipes/news-workstation/lemacs.yml)).
+
+The same CD's Lucid C 3.1, Lucid C++ 3.1p1 and Energize 2.5 are installed beside it and wait
+for license keys: [lucid/README.md](news-workstation/lucid/README.md) says how they were
+installed, what Lucid's FLEXlm license files hold, and what is left to do.
+
 The NeMACS snapshot shows NeMACS with Don's letter of 17 August 1988 to James Gosling and the
 NeWS team about text selection in NeMACS, and beside it in `pageview` Gosling's "A Redisplay
 Algorithm", the redisplay UniPress Emacs kept from his Emacs and rms rewrote for GNU Emacs. The

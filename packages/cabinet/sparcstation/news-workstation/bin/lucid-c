@@ -1,0 +1,5 @@
+#!/bin/sh
+# Lucid C 3.1 (Lucid, 1993), the ANSI and K&R C compiler, installed by make-lucid.sh in
+# /usr/local/lucid. Run by its full path, so it finds its lib, bin and include beside it.
+# It asks Lucid's license manager first: lib/license.dat there holds the key.
+exec /usr/local/lucid/lucid-c-sun4-3.1/lcc "$@"

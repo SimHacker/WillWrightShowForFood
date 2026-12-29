@@ -1,0 +1,8 @@
+# Emacs: a hub of the Machine Room's catalog.
+
+# A category across the machines, a saved filter on a tag: every room tagged topic: emacs.
+
+type: hub
+name: Emacs
+query: { tags: { topic: emacs } }
+description: "Every Emacs in the Machine Room, on whatever machine: UniPress Emacs 2.20 (NeMACS) with Don Hopkins's NeWS driver, GNU Emacs 18.57 with his TNT interface, and Lucid Emacs 19.9, the Emacs Lucid made for Energize, which became XEmacs."

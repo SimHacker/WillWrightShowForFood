@@ -69,6 +69,7 @@
 "Emacs" MENU
 	"NeMACS"	DEFAULT	exec /usr/local/bin/nemacs ~/README.txt
 	"GNU Emacs 18"		exec /usr/local/bin/emacs18 ~/README.txt
+	"Lucid Emacs 19"		exec /usr/local/bin/lemacs ~/README.txt
 "Emacs" END
 
 "Workspace" MENU

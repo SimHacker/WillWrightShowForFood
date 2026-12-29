@@ -1,0 +1,12 @@
+# SPARCstation Lucid Demo Pack: a room of the Machine Room's catalog.
+
+type: room
+id: lucid
+name: SPARCstation Lucid Demo Pack
+short: "Lucid Demo Pack"
+also: [applications]
+description: "The Lucid Demo Pack CD of February 1994 on the NeWS workstation: Lucid Emacs 19.9 running, and Lucid C 3.1, Lucid C++ 3.1 and Energize 2.5 with ObjectStore installed and waiting for license keys. Resumed with a shell in /home/lucid and Lucid Emacs visiting README.txt there, which says how to put keys in (su, then sh install-keys.sh) and what Lucid's license files hold."
+guide: packages/cabinet/sparcstation/news-workstation/lucid/README.md
+tags: { by: lucid, system: sunos-4-1-4, window-system: x11, year: 1994, topic: emacs }
+picture: /packs/sparc/snaps/news-workstation/lucid.png?d775e31c
+inherits: [machines/sparcstation]
