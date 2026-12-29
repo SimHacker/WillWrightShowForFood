@@ -1,8 +1,11 @@
 # /packs/media/patreon/ on hyperties.org: what is there, made by packages/cabinet/scripts/media-upload.sh.
 # The files are not in git; this says what each one is. Don't edit: upload again.
 url: https://hyperties.org/packs/media/patreon/
-uploaded: 2026-12-29T16:41:58Z
+uploaded: 2026-12-29T17:12:08Z
 files:
+  - { path: "ebike-de-pijp-flood-fill.png", bytes: 556220, sha1: e8d1ae52a91f4f6c630e66159f6696a875b0e115 }
+  - { path: "ebike-roundabout-backwards-schipluidenlaan.png", bytes: 335350, sha1: e756b5f23f7fa51242f9e7e4ae333974bfa6e768 }
+  - { path: "ebike-vondelpark-rose-garden.png", bytes: 376411, sha1: f1fb95074507a8d30d4ac95c5d926abc1aea1c7c }
   - { path: "hyperlook-simcity-monster.png", bytes: 57105, sha1: 1a32aceeb68fb7ee3780e5709332bcc4c2862539 }
   - { path: "miyamoto-controller.png", bytes: 449648, sha1: dfd89df515e30b791458a2701da3271ae68162a7 }
   - { path: "miyamoto-ds-friends-1.png", bytes: 250362, sha1: 26c7d49fa9f85909cddce64a9cccb78e79660479 }
