@@ -29,6 +29,24 @@ NeWS servers on its disk ([NEWS-HACKERS.md](NEWS-HACKERS.md), [NEWS-WORKBENCH.md
 - **[Mitch Bradley](../../../characters/mitch-bradley/README.md)**, Sun's Forth guru, author of
   Open Firmware, was Don's boss as a summer intern before he joined the NeWS group.
 
+## Before SunDew: send a program, not a data structure
+
+[Alan Kay](../../../characters/alan-kay/README.md) told the idea's origin at Xerox PARC, in a 2021
+Quora discussion with Don. When Gary Starkweather's laser printer came to the networked Altos, PARC's
+graphics people designed a printing standard, a data structure the printer parsed. Within weeks new
+documents needed more than it could say: "a sad realization that sending a data structure to a
+server is a terrible idea if the degrees of freedom needed on the sending side are large", and then
+"a happy realization, that sending a program to a server is a very good idea".
+
+John Warnock and Martin Newell were experimenting with JAM, for "John And Martin", a small language
+for resolution-independent images. Sending JAM programs to the printer, run in a protected space
+with access to a bit buffer, matched any application to any printer without either knowing the
+other. JAM led through Interpress at PARC to PostScript at Adobe. Alan's key point: "sending a
+program, not a data structure" is a very big idea, and it scales.
+
+- [Alan Kay and Don on NeWS, HyperCard and HyperLook (Medium)](https://donhopkins.medium.com/alan-kay-on-should-web-browsers-have-stuck-to-being-document-viewers-and-a-discussion-of-news-5cb92c7b3445)
+- [Martin Newell](https://en.wikipedia.org/wiki/Martin_Newell_(computer_scientist)), [Interpress](https://en.wikipedia.org/wiki/Interpress)
+
 ## 1985: SunDew, programs instead of messages
 
 Gosling presented SunDew at the Alvey workshop on window management at Cosener's House, Abingdon,
@@ -139,6 +157,29 @@ other: a free playable demo, unlocked by buying a license over the phone, in 199
 - [The SimCity for HyperLook announcement](https://donhopkins.com/home/catalog/hyperlook/SimCity.README)
 - [HyperLook's Funtime, running in the Machine Room](news-workstation/hyperlook-funtime/README.md)
 - [Alan Kay and Don on HyperCard, NeWS and HyperLook](https://donhopkins.medium.com/alan-kay-on-should-web-browsers-have-stuck-to-being-document-viewers-and-a-discussion-of-news-5cb92c7b3445)
+
+## Alan Kay on NeWS and HyperLook
+
+Asked about NeWS in that discussion, Alan said he "liked NEWS as far as it went". The PostScript
+imaging model was a good thing to use, as Gosling had in the Andrew system at Carnegie Mellon, but
+PostScript "was not well set up to be a general programming language", and Sun, tied to university
+Unix and C, didn't make NeWS's high level high-level enough. What Sun should have tried: a
+Smalltalk from the "Blue Book", with the PostScript imaging model as the next step after BitBlt. And
+Sun missed the significance of HyperCard.
+
+When Don described HyperLook, its message delegation from button to card to background to stack and
+then over the network to the client, and PdB and class.ps, Alan answered: "This work is so good --
+for any time -- and especially for its time". His one regret was that the group "missed the
+significance for personal computing of the design of Hypertalk in Hypercard", the best example ever
+given to millions of end users of a system where they "could see their own faces".
+
+Don's reading of Alan's point: use PostScript as the bytecode under a higher-level, user-friendly
+scripting language. Leigh Klotz at Xerox, who licensed and extended PdB, later noted that its author,
+Arthur van Hoff, went to First Person and wrote "a very similar language syntax for something called
+Oak, and it compiled to bytecodes instead of PostScript. Oak got renamed Java."
+
+- [The whole discussion (Medium)](https://donhopkins.medium.com/alan-kay-on-should-web-browsers-have-stuck-to-being-document-viewers-and-a-discussion-of-news-5cb92c7b3445)
+- [Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay)
 
 ## Why it lost
 

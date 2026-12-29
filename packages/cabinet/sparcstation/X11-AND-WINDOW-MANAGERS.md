@@ -28,6 +28,27 @@ Room, framing X windows on the emulated OpenWindows 3 workstation
 - **[Brad Myers](../../../characters/brad-myers/README.md)**, at Carnegie Mellon, teaches
   interaction techniques, pie menus among them.
 
+## Where windows came from
+
+In the same 2021 exchange, Alan Kay set the history of windows straight for Don, David Rosenthal and
+James Gosling. The first real windowing system he knew of was in
+[Ivan Sutherland](../../../characters/ivan-sutherland/README.md)'s Sketchpad, about 1962, whose
+logical paper was about a third of a mile on a side, clipped, zoomed and panned in real time;
+Sketchpad III soon had four windows, front, side, top and 3D, of the same object. Multiple views of
+the same objects, editable from any of them, were a goal from the start.
+
+Sutherland and [Bob Sproull](https://en.wikipedia.org/wiki/Bob_Sproull)'s 1968 paper "A Clipping
+Divider", with Danny Cohen's midpoint algorithm for fast clipping, had much of what PARC later
+called model-view-controller. A view had two ends, like a telescope: the rectangle on the screen
+was the "viewport", and the end in the virtual world was "the window", a usage PARC later turned
+around. In 1967 Alan and Ed Cheadle's Flex Machine, a desktop computer, had multiple windows too.
+David Rosenthal then wrote it up on his blog.
+
+- [Sketchpad](https://en.wikipedia.org/wiki/Sketchpad)
+- [David Rosenthal, "History of Window Systems" (2021)](https://blog.dshr.org/2021/03/history-of-window-systems.html)
+- [David Rosenthal, "X Window System At 40" (2024)](https://blog.dshr.org/2024/07/x-window-system-at-40.html)
+- [The exchange (Medium)](https://donhopkins.medium.com/alan-kay-on-should-web-browsers-have-stuck-to-being-document-viewers-and-a-discussion-of-news-5cb92c7b3445)
+
 ## 1986: theta menus on X10
 
 Don started programming X10 in June 1986. His first X10 program tested pie menus, which he then
