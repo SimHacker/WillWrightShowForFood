@@ -11,5 +11,5 @@ description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on Ne
 intro: "One player. Click the screen first, which also turns the sound on, then pick a scenario in the chooser, or New City. HyperLook's own window, at the top right, has its Tools and opens other stacks. Meta-E over a SimCity window puts it in edit mode, and again takes it out; the right button there has the editor's menus."
 guide: packages/cabinet/guides/sparc-hyperlook.md
 tags: { game: simcity, by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?1409a567
+picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?3c23a22b
 inherits: [machines/sparcstation]

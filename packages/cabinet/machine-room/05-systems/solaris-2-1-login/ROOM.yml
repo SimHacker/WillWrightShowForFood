@@ -6,5 +6,5 @@ name: SPARCstation Solaris 2.1 Login
 description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) booted from power on to the console's login prompt on a bwtwo, Sun's monochrome frame buffer, nobody logged in yet: log in as root. A SPARCstation 2 with 64 MB, on its own disk."
 guide: packages/cabinet/guides/sparc-solaris.md
 tags: { by: sun, system: solaris-2-1, window-system: [news, x11], year: 1992 }
-picture: /packs/sparc/snaps/solaris21/solaris-2-1-login.png?c5a6f3bf
+picture: /packs/sparc/snaps/solaris21/solaris-2-1-login.png?de3497c6
 inherits: [machines/sparcstation]
