@@ -41,6 +41,12 @@ export interface WorldParams {
 	center: number;
 	/** A thing slower than this, in points per step, stops. */
 	friction: number;
+	/**
+	 * A thing's card, its title, description and tags below its picture: it opens as you zoom in,
+	 * from nothing when the picture is `from` pixels across on screen to all of it at `to`, eased,
+	 * and opens as far as `height` of its full height, pushing the others aside as it grows.
+	 */
+	cards: { from: number; to: number; height: number };
 	seed: number;
 }
 
@@ -55,6 +61,7 @@ export const WORLD_DEFAULTS: WorldParams = {
 	walls: { on: false, wrap: false, x0: -1500, y0: -1000, x1: 1500, y1: 1000, bounce: 0.6 },
 	center: 0.002,
 	friction: 0.1,
+	cards: { from: 110, to: 260, height: 1 },
 	seed: 1
 };
 
@@ -71,11 +78,14 @@ export const WORLD_SHEET: Record<string, { category: string; description: string
 	"swirl.x": { category: "Swirl", description: "The whirlpool's center, across", min: -5000, max: 5000, step: 1 },
 	"swirl.y": { category: "Swirl", description: "The whirlpool's center, down", min: -5000, max: 5000, step: 1 },
 	fizz: { category: "Fizz", description: "The random jiggle on every thing", min: 0, max: 5, step: 0.05 },
+	"cards.from": { category: "Cards", description: "How big a picture is on screen, in pixels, when its card starts to open", min: 20, max: 600, step: 5 },
+	"cards.to": { category: "Cards", description: "How big it is when its card is all the way open", min: 40, max: 1200, step: 5 },
+	"cards.height": { category: "Cards", description: "How far a card opens, as a part of its full height", min: 0, max: 1.5, step: 0.05 },
 	home: { category: "Home", description: "The spring back to where things were arranged", min: 0, max: 0.2, step: 0.001 },
 	"walls.on": { category: "Walls", description: "A box around the space" },
 	"walls.wrap": { category: "Walls", description: "Things leaving one side come back at the other" },
 	"walls.bounce": { category: "Walls", description: "How much speed a thing keeps when it bounces", min: 0, max: 1.2, step: 0.05 },
-	center: { category: "World", description: "The pull to the center on things no magnet holds (0 is off)", min: 0, max: 0.02, step: 0.0005 },
+	center: { category: "World", description: "A gentle pull toward the middle on the things no magnet holds, so they gather instead of drifting off; not a magnet, and 0 turns it off", min: 0, max: 0.02, step: 0.0005 },
 	friction: { category: "World", description: "A thing slower than this stops, so nothing quivers at rest", min: 0, max: 2, step: 0.01 },
 	seed: { category: "World", description: "The seed for the world's randomness", min: 0, max: 1e9, step: 1 }
 };
@@ -88,7 +98,8 @@ export function world(p: DeepPartial<WorldParams> = {}): WorldParams {
 		gravity: { ...WORLD_DEFAULTS.gravity, ...p.gravity },
 		wind: { ...WORLD_DEFAULTS.wind, ...p.wind },
 		swirl: { ...WORLD_DEFAULTS.swirl, ...p.swirl },
-		walls: { ...WORLD_DEFAULTS.walls, ...p.walls }
+		walls: { ...WORLD_DEFAULTS.walls, ...p.walls },
+		cards: { ...WORLD_DEFAULTS.cards, ...p.cards }
 	} as WorldParams;
 }
 

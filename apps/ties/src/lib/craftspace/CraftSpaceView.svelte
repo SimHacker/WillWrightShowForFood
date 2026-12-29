@@ -108,7 +108,7 @@
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
 	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
 	 */
-	const PANELS = ['Sizes', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
+	const PANELS = ['Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
 	/** @type {Record<string, boolean>} */
 	let panels = $state({});
 	let tick = $state(0);
@@ -502,13 +502,17 @@
 		const labeled = [];
 		/** Big enough on the screen, a thing shows its card under it instead of a label. */
 		const cards = [];
+		// A card opens as the picture grows on screen, from cards.from pixels to cards.to, eased:
+		// no pop, and its growing reach pushes the others aside through the space's inflate spring.
+		const cw = space.world.cards;
 		for (const b of space.bodies) {
 			if (b.hidden) continue;
 			const px = b.size * cam.scale;
-			if (px >= 200) {
-				cards.push({ b, px });
-				continue;
-			}
+			const f = Math.min(1, Math.max(0, (px - cw.from) / Math.max(1, cw.to - cw.from)));
+			const open = f * f * (3 - 2 * f) * cw.height;
+			if (open > 0.002) cards.push({ b, px, open });
+			// Its label shows until the card has opened far enough to show the title itself.
+			if (open > 0.15) continue;
 			let w = focus.weight(b.thing.id);
 			if (b === drag?.body) w = 1;
 			if (px >= 90) w = Math.max(w, 0.2);
@@ -518,7 +522,8 @@
 		labeled.sort((a, b) => a.w - b.w);
 		for (const { b, l, px } of labeled) {
 			const sx = (b.x - cam.x) * cam.scale + W / 2;
-			const sy = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + l.size + 2;
+			// The label hangs from the picture's bottom edge, so it is plainly that picture's.
+			const sy = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + l.size + 1;
 			g.font = `${Math.round(l.size)}px system-ui, sans-serif`;
 			// A long label wraps at a width, centered under its picture, as a card's description does.
 			const lines = wrap(g, l.text, LABEL_WIDTH);
@@ -526,7 +531,7 @@
 				const ly = sy + i * (l.size + 4);
 				const tw = g.measureText(t).width;
 				g.fillStyle = `rgba(0,0,0,${l.background})`;
-				g.fillRect(sx - tw / 2 - 4, ly - l.size, tw + 8, l.size + 5);
+				g.fillRect(sx - tw / 2 - 4, ly - l.size - (i ? 3 : 1), tw + 8, l.size + (i ? 7 : 5));
 				g.fillStyle = `rgba(232,232,238,${l.alpha})`;
 				g.fillText(t, sx, ly);
 			});
@@ -536,9 +541,9 @@
 		// Each card says how far below its picture its thing's shape should reach, so the shape
 		// inflates to make room for it and pushes the others aside; with no card, it deflates.
 		const carded = new Set();
-		for (const { b, px } of cards) {
-			const h = card(g, b, px);
-			b.openH = (6 + h) / cam.scale;
+		for (const { b, px, open } of cards) {
+			const h = card(g, b, px, open);
+			b.openH = h / cam.scale;
 			carded.add(b);
 		}
 		for (const b of space.bodies) if (!carded.has(b)) b.openH = 0;
@@ -557,9 +562,17 @@
 	 * width, and its tags.
 	 * @param {CanvasRenderingContext2D} g @param {import('@wwsff/craftspace').Body} b @param {number} px
 	 */
-	function card(g, b, px) {
+	/**
+	 * A thing's card under its picture, `open` of the way (0 to 1 and over): the full title, the
+	 * description and the tags, touching the picture, with one outline round picture and card so
+	 * they read as one thing. Returns the height drawn.
+	 * @param {CanvasRenderingContext2D} g @param {any} b @param {number} px @param {number} open
+	 */
+	function card(g, b, px, open = 1) {
 		const left = (b.x - cam.x) * cam.scale + W / 2 - px / 2;
-		let y = (b.y - cam.y) * cam.scale + H / 2 + px / 2 + 6;
+		const top = (b.y - cam.y) * cam.scale + H / 2 - px / 2;
+		const y0 = top + px;
+		let y = y0;
 		const width = px;
 		const lines = [];
 		g.font = 'bold 15px system-ui, sans-serif';
@@ -576,9 +589,14 @@
 			.join('  ');
 		g.font = '11px system-ui, sans-serif';
 		for (const l of wrap(g, tags, width - 12).slice(0, 2)) lines.push({ text: l, font: '11px system-ui, sans-serif', color: '#ff9fe8', h: 15 });
-		const h = lines.reduce((s, l) => s + l.h, 0) + 10;
-		g.fillStyle = 'rgba(10,12,18,0.88)';
-		g.fillRect(left, y, width, h);
+		const full = lines.reduce((s, l) => s + l.h, 0) + 10;
+		const h = full * open;
+		g.save();
+		g.beginPath();
+		g.rect(left, y0, width, h);
+		g.clip();
+		g.fillStyle = 'rgba(10,12,18,0.92)';
+		g.fillRect(left, y0, width, h);
 		y += 4;
 		for (const l of lines) {
 			y += l.h;
@@ -586,6 +604,10 @@
 			g.fillStyle = l.color;
 			g.fillText(l.text, left + 6, y - 4);
 		}
+		g.restore();
+		g.strokeStyle = `rgba(159,232,160,${Math.min(0.7, 0.2 + open)})`;
+		g.lineWidth = 2;
+		g.strokeRect(left - 1, top - 1, width + 2, px + h + 2);
 		return h;
 	}
 

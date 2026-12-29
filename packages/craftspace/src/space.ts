@@ -139,7 +139,7 @@ export class Space {
 	/** Change the world; a new seed starts its randomness over. */
 	setWorld(w: DeepPartial<WorldParams>): void {
 		const seed = this.world.seed;
-		this.world = worldOf({ ...this.world, ...w, gravity: { ...this.world.gravity, ...w.gravity }, wind: { ...this.world.wind, ...w.wind }, swirl: { ...this.world.swirl, ...w.swirl }, walls: { ...this.world.walls, ...w.walls } });
+		this.world = worldOf({ ...this.world, ...w, gravity: { ...this.world.gravity, ...w.gravity }, wind: { ...this.world.wind, ...w.wind }, swirl: { ...this.world.swirl, ...w.swirl }, walls: { ...this.world.walls, ...w.walls }, cards: { ...this.world.cards, ...w.cards } });
 		if (this.world.seed !== seed) this.#rand = rng(this.world.seed);
 	}
 
