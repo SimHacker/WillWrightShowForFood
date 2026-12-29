@@ -20,15 +20,18 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   base, plus Sun's NeWS 1.1 server source (`NeWS/SUN/src`) and the OpenWindows 2.0 X11/NeWS
   source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
   on any disk.
-- **The hidden source disk,** `disks/news-workstation-hidden.hd` (`build.sh hidden`,
-  `hiddenfinish`): the private source disk plus OpenWindows 3.1's source, X11/NeWS 3.1 included,
-  from the Solaris 2.1 source CD ([zenfish/solaris-2.1.src](https://github.com/zenfish/solaris-2.1.src/tree/main/solaris2.1/ow)),
-  built for Solaris 2 and not built here. It is in no machine by default. On the server it is
-  under `/packs/sparc/hidden/`, at a path given only to the people Don shares it with; a link to
-  any NeWS workstation page with `#sd2=<that path>` puts it in SCSI slot 2. Its `.mountpoint`
-  says `/hidden ro`; in a machine resumed from a snapshot, root mounts it with
-  `mount -r /dev/sd2h /hidden` (SunOS finds the disk the first time it is touched; checked by
-  `probe-slot-disk.yml`). Locally it is mounted straight from the file, as the others are.
+- **The private source disk,** `disks/news-workstation-hidden.hd` (`build.sh hidden`,
+  `hiddenfinish`): the private source disk above, with the Lucid Demo Pack CD whole in
+  `lucid-demo-pack-1994` and OpenWindows 3.1's source, X11/NeWS 3.1 included, in `openwin-3.1`
+  (from the Solaris 2.1 source CD, [zenfish/solaris-2.1.src](https://github.com/zenfish/solaris-2.1.src/tree/main/solaris2.1/ow);
+  built for Solaris 2, not built here). It is in no machine by default. On the server it is
+  `/packs/sparc/private/<code>/disk.hd`, and the code is the secret, given only to the people
+  Don shares it with: typed into the page's private disk field (The disk, kept in the browser),
+  or in a link as `#private=<code>`, it puts the disk in SCSI slot 2. Its `.mountpoint` says
+  `/private ro`; in a machine resumed from a snapshot, root mounts it with
+  `mount -r /dev/sd2h /private` (SunOS finds the disk the first time it is touched;
+  `probe-slot-disk.yml`). A wrong code, or a disk taken away, leaves the slot empty and the
+  machine starts without it. Locally it is mounted straight from the file, as the others are.
 - **Optional disks** (12 December 2026): SCSI targets 1, 2 and 0 are slots, `sd1`, `sd2` and
   `sd3` to SunOS (its `GENERIC` config), and any image can go in one: a recipe's
   `machine: disks:`, and later the page. At boot `/etc/rc.disks` (`news-workstation/rc.disks`,
@@ -38,6 +41,13 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   A disk is swapped from power on, or into a snapshot taken with the slot empty, never under
   a running system that has it mounted. The page puts a disk in slot 2 or 0 when its address
   says `sd2=` or `sd3=`, a path under `/packs/sparc/`, in the hash or the query.
+  - **Snapshots with disks mounted** (Don, 29 December 2026) [designed]: before a snapshot is
+    saved, the page syncs and unmounts the slot disks in the machine and records in the
+    snapshot which disk was mounted where; after it loads, the page mounts them again. So a
+    snapshot never depends on an optional disk, and a source disk can change without making
+    the snapshots again. The public source disk becomes one of these: in no snapshot, mounted
+    on /src when the page loads. NFS from Titan goes the same way later (unmount before, mount
+    after), and ND if we must.
   - **Disks in the browser's own storage** (Don, 12 December 2026): a slot whose disk is a file
     in the origin private file system, beside the page's snapshots (`cabinet-snapshots`, in
     `src/save/shelf.ts`), read and written block by block where it lies: a `BlockDevice`

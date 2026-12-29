@@ -957,7 +957,8 @@ lucid() {
 # 2.1 source CD's ow/, github.com/zenfish/solaris-2.1.src, in $W/dl/ow3-src; built for SunOS 5,
 # so not built here). It goes in no machine by default: on the server it sits at a path only
 # those with its link know, and the page puts it in SCSI slot 2 when the address says sd2=
-# (NEWS-WORKBENCH.md). Its .mountpoint puts it on /hidden, read-only.
+# (NEWS-WORKBENCH.md). Its .mountpoint puts it on /private, read-only. On the server it is
+# private/<code>/disk.hd, and the code is the secret: the page's private disk field, or #private=.
 #   build.sh hidden        disks/news-workstation-hidden-work.hd: made from sunos414-src.hd the
 #                          first time, then OpenWindows 3.1's source and the .mountpoint put on it
 #   build.sh hiddenfinish  disks/news-workstation-hidden.hd, packed, and its .sha1
@@ -975,7 +976,7 @@ hidden() {
 	pack "$T/lucidcd-all" "$T/lucidcd-all.tar"
 	$U rm "$HID" /lucid-demo-pack-1994 $P 2>/dev/null || true
 	install_tar "$HID" "$T/lucidcd-all.tar" /lucid-demo-pack-1994 0 10 $P
-	printf '/hidden ro\n' > "$T/mountpoint"
+	printf '/private ro\n' > "$T/mountpoint"
 	$U rm "$HID" /.mountpoint $P 2>/dev/null || true
 	$U put "$HID" "$T/mountpoint" /.mountpoint --mode 644 $P
 	# The public source disk does not carry it.

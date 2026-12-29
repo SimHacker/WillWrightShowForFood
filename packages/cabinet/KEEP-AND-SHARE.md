@@ -170,3 +170,20 @@ entries.
 6. **More connected accounts,** wherever another site offers a way to connect.
 
 ↑ [README](README.md) · [CARTRIDGES](CARTRIDGES.md) · [SAVE-FILES](SAVE-FILES.md) · [PRESERVATION](PRESERVATION.md) · [SQUEAK](SQUEAK.md) · [SNAP](SNAP.md)
+
+
+## Private disks, for everyone (Don, 29 December 2026) [designed]
+
+An account comes with storage on the server, and with it disk images of your own: a `/private`
+disk for your machines, made, filled, mounted and unmounted from the page, where the page lets you
+manage your disk images and where each is mounted in your own machines. Today there is one, Don's
+private source disk, and it is mounted by typing its code into the SPARC page's private disk
+field (The disk). That is the start of a sharing system for every resource the Machine Room has,
+disks first, with the three kinds of visibility YouTube gives a video:
+
+- **private**: only you;
+- **unlisted**: anyone who has the link or the code;
+- **public**: anyone, and in the catalog if you put it there.
+
+Sharing is a fundamental capability, not a feature: snapshots, disks, cartridges, journals and
+collections all travel the same way, from one person to another, or out to everyone.

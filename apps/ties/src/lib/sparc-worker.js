@@ -919,6 +919,15 @@ function loop() {
 
 /** @param {{ system: string, model: 'ss1' | 'ss2', cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], desktop?: number[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
 async function boot(start) {
+	// A disk the address or a private code put in a spare slot (2 or 0) is optional: one that is
+	// not there, or a wrong code, is left out with a word, and the machine starts without it.
+	const optional = (/** @type {{ id: number }} */ d) => d.id === 2 || d.id === 0;
+	const there = await Promise.all(start.disks.map((d) => (optional(d) ? sizeOf(d.url).then(() => true, () => false) : true)));
+	const dropped = start.disks.filter((d, i) => !there[i]);
+	if (dropped.length) {
+		post({ type: 'phase', text: `No disk at ${dropped.map((d) => d.url.replace(/^.*\/packs\/sparc\//, '')).join(', ')}: starting without it` });
+		start = { ...start, disks: start.disks.filter((d, i) => there[i]) };
+	}
 	started = start;
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
 	const listed = [start.prom, start.nvram, ...start.cards.map((c) => c.fcode), ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);

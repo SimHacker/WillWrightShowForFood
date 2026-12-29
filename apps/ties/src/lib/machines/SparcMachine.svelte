@@ -1123,7 +1123,38 @@
 			const path = q.get(name);
 			if (path && /^[A-Za-z0-9][A-Za-z0-9_./-]*\.hd$/.test(path) && !path.includes('..')) out.push({ id, path });
 		}
+		// `private=<code>`: a private disk, kept on the server at private/<code>/disk.hd, the code
+		// its secret. It goes in slot 2 unless sd2= has taken it, and mounts on /private.
+		const code = q.get('private') ?? privateCode();
+		if (code && PRIVATE_CODE.test(code) && !out.some((d) => d.id === 2)) out.push({ id: 2, path: `private/${code}/disk.hd` });
 		return out;
+	}
+
+	/** A private disk's code: letters and digits, long enough not to guess. */
+	const PRIVATE_CODE = /^[a-z0-9]{16,64}$/;
+	const PRIVATE_KEY = 'sparc-private-disk';
+	/** The private disk code kept in this browser, from the disk panel's field. */
+	function privateCode() {
+		try {
+			return globalThis.localStorage?.getItem(PRIVATE_KEY) ?? '';
+		} catch {
+			return '';
+		}
+	}
+	let privateField = $state('');
+	let privateHad = $state(false);
+	$effect(() => {
+		privateHad = !!privateCode();
+	});
+	/** Keep a private disk code in this browser and start the machine again with the disk in it. */
+	function usePrivate() {
+		const code = privateField.trim().toLowerCase();
+		if (code && !PRIVATE_CODE.test(code)) return;
+		try {
+			if (code) localStorage.setItem(PRIVATE_KEY, code);
+			else localStorage.removeItem(PRIVATE_KEY);
+		} catch {}
+		location.reload();
 	}
 
 	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
@@ -2079,6 +2110,14 @@
 		{:else}
 			The disk is fetched as the machine reads it.
 		{/if}
+	</p>
+	<p class="note">
+		A private disk: type its code and the machine starts again with it in SCSI slot 2. In a shell,
+		<code>su</code>, then <code>mount -r /dev/sd2h /private</code>.
+	</p>
+	<p class="private-disk">
+		<input type="password" autocomplete="off" spellcheck="false" placeholder={privateHad ? 'a code is kept in this browser' : 'private disk code'} bind:value={privateField} aria-label="Private disk code" />
+		<button onclick={usePrivate}>{privateField.trim() ? 'Use it' : privateHad ? 'Forget it' : 'Use it'}</button>
 	</p>
 {/snippet}
 
