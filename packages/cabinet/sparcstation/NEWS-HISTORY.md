@@ -218,6 +218,12 @@ motherboard with Scheme in place of PostScript, built on Xerox PARC's Portable C
 - **The web.** Downloading code to the display to cut round trips is Ajax, and JavaScript in the
   browser is the extensible server NeWS was.
 
+- **Another lap of the wheel.** Myer and Sutherland's wheel of reincarnation, from 1968: put more
+  intelligence near the display and it becomes a computer of its own. X stopped the wheel low, with
+  a simple server and the smarts in clients; NeWS turned it up, a programmable PostScript server
+  beside the screen. The browser and the GPU are the next turns
+  ([X11-AND-WINDOW-MANAGERS.md](X11-AND-WINDOW-MANAGERS.md#x11-against-news-as-a-turn-of-the-wheel)).
+
 - [The Distillery](https://www.donhopkins.com/home/archive/news-tape/utilities/distillery/still.ps)
 - [Canvas 2D and PostScript](https://news.ycombinator.com/item?id=30558915)
 

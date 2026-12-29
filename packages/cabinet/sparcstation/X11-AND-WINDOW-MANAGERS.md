@@ -44,6 +44,27 @@ was the "viewport", and the end in the virtual world was "the window", a usage P
 around. In 1967 Alan and Ed Cheadle's Flex Machine, a desktop computer, had multiple windows too.
 David Rosenthal then wrote it up on his blog.
 
+The same year, T. H. Myer and Sutherland named the cycle window systems have gone round ever since,
+the wheel of reincarnation: give a display processor jumps, then subroutines, then a stack, "for
+just a little more money", until it is a whole computer that wants a display processor of its own.
+"We spent a long time trapped on that wheel before we finally broke free."
+
+- [Myer and Sutherland, "On the Design of Display Processors" (1968), cached with notes](../../../characters/ivan-sutherland/sources/1968-06-myer-sutherland-design-of-display-processors.md)
+- [The wheel, lap by lap, in the cabinet's lineage](../ARCHITECTURE-AND-LINEAGE.md#the-wheel-of-reincarnation)
+
+### X11 against NeWS, as a turn of the wheel
+
+The X-versus-NeWS argument of the late 1980s was an argument about where to stop the wheel. X kept
+the server near the bottom: fast, simple drawing and events, "mechanism, not policy", with every
+decision in clients across the network, the window manager among them. NeWS turned it up: the
+display server became a programmable computer, running PostScript that clients sent it, so the
+window manager, the toolkit and the interaction could live beside the screen.
+
+X won the market, and spent the next decades adding back what it had left out: extensions, the
+ICCCM, and then compositors and GPU drivers. The wheel kept turning anyway. Ajax put programs next
+to the display again, in the browser, and GPUs run command lists, the display lists of the 340's
+day. In Don's words on Hacker News in 2026, "Now you can go around it for just a few more tokens."
+
 - [Sketchpad](https://en.wikipedia.org/wiki/Sketchpad)
 - [David Rosenthal, "History of Window Systems" (2021)](https://blog.dshr.org/2021/03/history-of-window-systems.html)
 - [David Rosenthal, "X Window System At 40" (2024)](https://blog.dshr.org/2024/07/x-window-system-at-40.html)
