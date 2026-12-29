@@ -35,5 +35,6 @@ sources:
     - https://computerhistory.org/profile/bert-monroy/
 
 see_also:
+  - { path: ideas.md, why: "Questions to ask: who asked him whether Photoshop was worth buying, before Adobe had it" }
   - { path: ../sean-monroy/, why: "His son, just as talented" }
   - { path: ../howard-penner/, why: "Friends for decades; the three of them are among the best digital artists there are" }

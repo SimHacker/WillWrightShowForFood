@@ -1,7 +1,20 @@
 # Sean Monroy
 
-Sean Monroy is a visual artist, world class in Photoshop and Illustrator, and the son of
-[Bert Monroy](../bert-monroy/README.md): just as talented as his father. Don has known him, Bert and
-[Howard Penner](../howard-penner/README.md) for decades.
+Sean Monroy is an illustrator and graphic designer in San Francisco, world class in Photoshop and
+Illustrator, and the son of [Bert Monroy](../bert-monroy/README.md): just as talented as his father.
+Don has known him, Bert and [Howard Penner](../howard-penner/README.md) for decades.
 
-His own site and work will go here when he shares them.
+He draws comic books, logos, storyboards, manga and noir, and designs characters, with a specialty in
+pencil and ink. Since 2013 he has been lead designer at his own studio, 420 Friendly Illustrations,
+making logos, packaging and branding for cannabis companies, and his featured work includes pieces
+for *Adventure Time* and for *Godland* from Image Comics.
+
+His own stories: **Kid Ronin** (since 2002), an action-adventure set in a mystic world like ancient
+Edo Japan, about a resurrected five-year-old zombie samurai master out to avenge his family; and
+**The Weedies** (since 2009), a comedy whose characters are marijuana strains with the
+personalities to match. He has also designed shirts for the Weed for Warriors Project, raising
+awareness and money so veterans can get alternative medicine.
+
+- Studio: <https://420friendlyillustrations.com/>
+- Instagram: <https://www.instagram.com/420friendlyillustration/>
+- LinkedIn: <https://www.linkedin.com/in/seanmonroy/>

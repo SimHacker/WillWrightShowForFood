@@ -8,7 +8,7 @@ layer: invitation
 signifier: "👤"
 status: living
 real_being: true
-field: "Visual artist, world class in Photoshop and Illustrator; Bert Monroy's son, and just as talented"
+field: "Illustrator and graphic designer, world class in Photoshop and Illustrator: comics, characters, logos and storyboards; lead designer of 420 Friendly Illustrations; creator of Kid Ronin and The Weedies; Bert Monroy's son, and just as talented"
 home: characters/sean-monroy/
 
 representation:
@@ -17,7 +17,7 @@ representation:
   consent:
     state: not_asked
   authored_by: don-hopkins
-  note: "From Don, who has known him and his father for decades. No public sources gathered yet: add his own site and work when he shares them."
+  note: "From Don, who has known him and his father for decades, and from Sean's own public profiles."
   subject_rights: correction_edit_or_deletion_anytime
 
 invitation:
@@ -25,7 +25,10 @@ invitation:
 
 sources:
   wikipedia: null
-  web: []
+  web:
+    - https://420friendlyillustrations.com/
+    - https://www.instagram.com/420friendlyillustration/
+    - https://www.linkedin.com/in/seanmonroy/
 
 see_also:
   - { path: ../bert-monroy/, why: "His father" }
