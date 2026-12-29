@@ -29,7 +29,9 @@ Room, framing X windows on the emulated OpenWindows 3 workstation
 ## 1986: theta menus on X10
 
 Don started programming X10 in June 1986. His first X10 program tested pie menus, which he then
-called theta menus. He modified uwm, X10's window manager, to support pie menus defined in your
+called theta menus: given a menu name and its items on the command line, it popped up the menu,
+and a chosen item could only print its name. That made it clear the menus belonged in a program
+that could do things, like a window manager. He modified uwm, X10's window manager, to support pie menus defined in your
 `.uwmrc`, and joined it to Mitch Bradley's Forthmacs, so the window manager could be programmed
 interactively in Forth. That window manager ran the 1988 experiment comparing pie and linear menus.
 
