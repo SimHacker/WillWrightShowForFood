@@ -342,7 +342,9 @@ class Pdp10 {
 		const steps =
 			snapshot && runs.snapshotAt === 'ddt'
 				? [{ idle: 3 }, ...told, ...started]
-				: snapshot || boot === 'tape'
+				: snapshot
+				? (program?.resume ?? [])
+				: boot === 'tape'
 				? []
 				: boot === 'tops10'
 					? [...TOPS10_BOOT, ...started]

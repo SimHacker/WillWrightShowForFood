@@ -13,6 +13,7 @@
 //
 // A shot:
 //   from: paper            what is pictured: paper (the console's or teletype's last lines),
+//                          display (ITS's display console, 80 by 24, as the page draws it),
 //                          340 (the PDP-7's Type 340: every stroke of a refresh) or screen (an
 //                          Apple app's, disks/apple2/APPS.yml, as a PNG: apple2-<id>.png)
 //   rows: 36               paper: how many of the last lines; cols: how wide, longer lines cut
@@ -59,6 +60,7 @@ import {
 	wavingHand,
 } from "../dist/index.js";
 import { ItsMachine } from "../dist/ka10/its.js";
+import { ItsDisplay } from "../dist/ka10/its-display.js";
 import { Tops10Machine } from "../dist/ka10/tops10.js";
 import { keepTtyPresent, setSystemLog } from "../dist/ka10/its-symbols.js";
 import { assembleLander, bootLander } from "../dist/lander.js";
@@ -194,7 +196,8 @@ async function tops10Paper(entry, shot) {
 }
 
 /** ITS from the entry's snapshot, the shot's steps typed: the paper as the page would show it. */
-async function itsPaper(entry, shot) {
+/** An ITS entry's snapshot loaded and revived, with its held paper and a way to run it. */
+async function itsLoaded(entry) {
 	const snap = entry.runs?.snapshot;
 	if (!snap) throw new Error(`${entry.id}: a PDP-10 shot needs runs.snapshot`);
 	const store = await unpackZip(new Uint8Array(readFileSync(join(itsDir, snap))));
@@ -215,11 +218,31 @@ async function itsPaper(entry, shot) {
 	};
 	// ITS says it was revived a moment after the load; keys typed while it does are lost.
 	runFor(3);
+	return { m, held, runFor };
+}
+
+async function itsPaper(entry, shot) {
+	const { m, held, runFor } = await itsLoaded(entry);
 	const start = playKa10(m, entry, shot, runFor);
 	if (start >= 0) return plain(m.output.slice(start));
 	const printed = plain(m.output);
 	// The held paper's last line, the prompt, goes on with the first line printed after the load.
 	return held.length ? [...held.slice(0, -1), held.at(-1) + (printed[0] ?? ""), ...printed.slice(1)] : printed;
+}
+
+/**
+ * An ITS entry's display screen: what ITS sent after the load, cursor codes and all, drawn on
+ * the page's 80 by 24 ItsDisplay (pdp10.svelte.js DISPLAY), its rows as the picture's lines. A
+ * snapshot made in a screen editor starts with an empty screen, so the shot's steps type its
+ * redisplay (^L) first.
+ */
+async function itsDisplay(entry, shot) {
+	const { m, runFor } = await itsLoaded(entry);
+	const mark = m.output.length;
+	const start = playKa10(m, entry, shot, runFor);
+	const screen = new ItsDisplay({ cols: 80, rows: 24 });
+	screen.feed([...m.output.slice(start >= 0 ? start : mark)].map((c) => c.charCodeAt(0)));
+	return screen.screenLines();
 }
 
 const tapeText = (rel) => readFileSync(join(CABINET, "tapes", rel), "utf8");
@@ -536,7 +559,7 @@ async function appleScreen(entry, shot) {
 
 const PICTURERS = {
 	apple2: { screen: appleScreen },
-	pdp10: { paper: (entry, shot) => (entry.runs.boot === "tops10" ? tops10Paper(entry, shot) : itsPaper(entry, shot)) },
+	pdp10: { paper: (entry, shot) => (entry.runs.boot === "tops10" ? tops10Paper(entry, shot) : itsPaper(entry, shot)), display: itsDisplay },
 	pdp7: { paper: pdp7Paper, 340: pdp7Screen },
 };
 
@@ -562,7 +585,7 @@ async function picture(id, entry, shot, set) {
 			console.log(`== ${id}\n${said}`);
 			return false;
 		}
-		const [bytes, ext] = got.png ? [got.png, "png"] : [typeof got === "string" ? got : paperSvg(got, { cols: shot.cols, rows: shot.rows }), "svg"];
+		const [bytes, ext] = got.png ? [got.png, "png"] : [typeof got === "string" ? got : paperSvg(got, { cols: shot.cols, rows: shot.rows, screen: from === "display" }), "svg"];
 		mkdirSync(SHOTS, { recursive: true });
 		writeFileSync(join(SHOTS, `${file}.${ext}`), bytes);
 		const url = `/pictures/shots/${file}.${ext}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
@@ -589,7 +612,8 @@ function setPictureOn(doc, map, url) {
 // The rooms: each with a SHOT.yml, its picture written into its ROOM.yml.
 const catalog = roomsCatalog();
 for (const [id, dir] of roomDirs()) {
-	const shot = readRoomFile(dir, "SHOT.yml");
+	// SHOT.yml holds the room's `shot:` section.
+	const shot = readRoomFile(dir, "SHOT.yml")?.shot;
 	if (!shot || (wanted.size && !wanted.has(id))) continue;
 	const entry = catalog.entry(id);
 	if (!entry) continue;

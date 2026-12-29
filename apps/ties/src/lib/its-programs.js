@@ -37,8 +37,9 @@ import { VIDEOS } from './game-about.js';
  * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
  * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
  * `view`: the console the program needs, which the page switches to for it: a screen editor
- * needs the display.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean, view?: 'paper' | 'glass' | 'display' }} ItsProgram
+ * needs the display. `resume`: steps typed after a snapshot made inside the program loads,
+ * such as a screen editor's Control-L to draw the page's empty screen again.
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean, view?: 'paper' | 'glass' | 'display', resume?: ItsStep[] }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -179,16 +180,23 @@ export const PROGRAMS = [
 	{
 		id: 'emacs',
 		title: 'EMACS',
-		about: "EMACS 163 on ITS, the display editor Richard Stallman and Guy Steele built in 1976 out of TECO macros, the first Emacs. It needs a display, so the console switches to the Display view, and ITS is told it is one. Type to insert; Control-F, Control-B, Control-N and Control-P move; Control-X Control-C goes back to DDT. Altmode is Meta.",
-		start: [{ keys: ':emacs\r', wait: 'version 163' }],
+		about: "EMACS 163 on ITS, the display editor Richard Stallman and Guy Steele built in 1976 out of TECO macros, the first Emacs, here running its own tutorial, TEACH-EMACS. It needs a display, so the console switches to the Display view, and ITS is told it is one. Read the tutorial and do what it says: Control-V for the next screen, Control-F, Control-B, Control-N and Control-P to move. Control-X Control-C goes back to DDT. Altmode is Meta.",
+		start: [{ keys: ':teachemacs\r', wait: 'EMACS tutorial' }],
+		// The snapshot was made in the tutorial on a display; the page's screen starts empty, so
+		// Control-L has EMACS draw it again once ITS has revived.
+		resume: [{ idle: 3 }, { keys: '\x0c' }],
 		quit: { label: 'C-x C-c', keys: '\x18\x03', title: 'Leave EMACS for DDT' },
 		lines: [
+			{ label: 'C-v', keys: '\x16', title: 'The next screen of the tutorial' },
+			{ label: 'C-l', keys: '\x0c', title: 'Draw the screen again' },
 			{ label: 'C-_ H', keys: '\x1fH', title: "EMACS's help: then a letter, like C for what a key does" },
 			{ label: 'M-x', keys: '\x1bx', title: 'An extended command by name (Altmode X); end it with Return' },
-			{ label: 'C-x C-f', keys: '\x18\x06', title: 'Visit a file: type its name and Return' },
-			{ label: 'C-x C-b', keys: '\x18\x02', title: 'List the buffers' }
+			{ label: 'C-x C-b', keys: '\x18\x02', title: 'List the buffers' },
+			line(':emacs', 'From DDT, EMACS by itself, with an empty buffer')
 		],
-		view: 'display'
+		view: 'display',
+		// TEACH-EMACS writes its copy of the tutorial into the login's directory.
+		home: true
 	},
 	{
 		id: 'zork',

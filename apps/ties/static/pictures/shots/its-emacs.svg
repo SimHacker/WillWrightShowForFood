@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 500" width="666" height="500">
+<rect width="100%" height="100%" fill="#050805"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#9fe8a0">
+<text x="12" y="24">You are looking at the EMACS tutorial.  Comments on this document</text>
+<text x="12" y="40">should be mailed to BUG-EMACS.</text>
+<text x="12" y="72">EMACS commands generally involve the CONTROL key (sometimes labelled</text>
+<text x="12" y="88">CTRL or CTL) or the META key (sometimes labelled EDIT).  Rather than</text>
+<text x="12" y="104">write out META or CONTROL each time we want you to prefix a character,</text>
+<text x="12" y="120">we'll use the following abbreviations:</text>
+<text x="12" y="152"> C-&lt;chr&gt;  means hold the CONTROL key while typing the character &lt;chr&gt;</text>
+<text x="12" y="168">          Thus, C-F would be: hold the CONTROL key and type F.</text>
+<text x="12" y="184"> M-&lt;chr&gt;  means hold the META or EDIT key down while typing &lt;chr&gt;.</text>
+<text x="12" y="200">          If there is no META or EDIT key, type &lt;ALT&gt;, release it,</text>
+<text x="12" y="216">          then type the character &lt;chr&gt;.  "&lt;ALT&gt;" stands for the</text>
+<text x="12" y="232">          key labelled "ALT" or "ESC".</text>
+<text x="12" y="264">Important note: if you must exit at some point, type C-X C-C.</text>
+<text x="12" y="280">The characters "&gt;&gt;" at the left margin indicate directions for you to</text>
+<text x="12" y="296">try using a command.  For instance:</text>
+<text x="12" y="328">&gt;&gt;  Now type C-V (View next screen) to move to the next screen.</text>
+<text x="12" y="344">EMACS  (Fundamental)  Main:  DSK: ^Q ^Q ^Q ^Q ^Q 0; TEACH TEXT (1) --TOP--</text>
+</g>
+</svg>

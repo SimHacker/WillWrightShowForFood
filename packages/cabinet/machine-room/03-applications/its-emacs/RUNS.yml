@@ -1,3 +1,3 @@
 # PDP-10 EMACS: what the Machine Room boots, its own interface.
 
-runs: { program: emacs, snapshot: snaps/its.zip, snapshotAt: ddt }
+runs: { program: emacs, snapshot: snaps/emacs.zip }

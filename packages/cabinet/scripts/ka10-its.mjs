@@ -16,7 +16,7 @@
 // so the page loads it only onto the same) and page/console.json (the paper printed since login,
 // so the page shows the opening). It then loads the zip back into a fresh machine and types LOOK,
 // or --check TEXT, and waits for the last --wait, or --expect TEXT, to prove the snapshot
-// resumes. --paper-from TEXT starts the paper at the --cmd TEXT instead,
+// resumes; --check takes \e and ^X as --cmd does. --paper-from TEXT starts the paper at the --cmd TEXT instead,
 // leaving out the steps before it. its/README.md has the commands for each snapshot.
 //
 // workdir holds dskdmp.rim and the packs rp03.0 to rp03.3 from the PDP-10/its
@@ -46,7 +46,9 @@ const rung = flag("--rung", "simh");
 const fuzz = flag("--fuzz", "");
 const save = flag("--save", "");
 const paperFrom = flag("--paper-from", "");
-const checkText = flag("--check", "LOOK");
+const unescapeText = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 64));
+// The --check text takes the same \e and ^X as --cmd: ^L is a screen editor's redisplay.
+const checkText = unescapeText(flag("--check", "LOOK"));
 const expect = flag("--expect", "");
 const cmds = [];
 for (let i = args.indexOf("--cmd"); i >= 0; i = args.indexOf("--cmd")) {
@@ -178,7 +180,10 @@ if (save && ok) {
 	const store = new MemoryStore();
 	m.saveSnapshot(store, "its");
 	store.put("page/worker.json", JSON.stringify({ system: "its", packs: PACK_UNITS, up: true }));
-	store.put("page/console.json", JSON.stringify({ lines: lines.length ? lines : [""], told: null }));
+	// What ITS was told the console is, by a --cmd's :tctyp, so the page knows it after the load.
+	const tctyp = cmds.map((c) => c.text.match(/^:tctyp (\w+)/i)?.[1]?.toLowerCase()).filter(Boolean).at(-1);
+	const told = tctyp === "imlac" || tctyp === "timlac" ? "display" : tctyp === "glass" ? "glass" : tctyp === "printing" ? "paper" : null;
+	store.put("page/console.json", JSON.stringify({ lines: lines.length ? lines : [""], told }));
 	const bytes = await packZip(store, "auto");
 	mkdirSync(dirname(save), { recursive: true });
 	writeFileSync(save, bytes);
@@ -190,6 +195,9 @@ if (save && ok) {
 	const check = new ItsMachine({ rung, print: () => {} });
 	PACK_UNITS.forEach((name, u) => check.dp.attach(u, new FilePack(join(dir, name))));
 	check.loadSnapshot(await unpackZip(bytes));
+	// ITS prints that it was revived a moment after the load, and keys typed meanwhile are lost.
+	const revived = check.cpu.events.now + 3 * ticksPerSecond;
+	while (check.cpu.events.now < revived) check.cpu.run(10_000);
 	const mark = check.output.length;
 	check.cty.type(`${checkText}\r`);
 	const until = check.cpu.events.now + 10 * ticksPerSecond;

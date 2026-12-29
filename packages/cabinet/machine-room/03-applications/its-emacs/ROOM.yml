@@ -6,5 +6,6 @@ name: PDP-10 EMACS
 short: "EMACS 163"
 also: [applications]
 description: "EMACS 163 on ITS on a KA10 PDP-10: the first Emacs, Richard Stallman and Guy Steele's display editor of 1976, written in TECO macros. The console switches to its Display view, a SUPDUP-style 80 by 24 screen; a snapshot loads ITS in an instant, logged in as GUEST, and the page tells ITS the console is a display and types :emacs. Control-X Control-C goes back to DDT."
+picture: /pictures/shots/its-emacs.svg?bb0cd218
 tags: { year: "1976", system: its, by: mit, topic: emacs }
 inherits: [machines/pdp-10]
