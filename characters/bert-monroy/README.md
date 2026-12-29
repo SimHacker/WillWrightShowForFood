@@ -1,6 +1,7 @@
 # Bert Monroy
 
-Bert Monroy is a digital painter in Berkeley, working through his own studio, Bert Monroy, Inc., and one of the first Photoshop experts. He paints hyperrealist
+Bert Monroy is a digital painter in Berkeley, and one of the first Photoshop experts. His studio is
+Bert Monroy, Inc. He paints hyperrealist
 cityscapes entirely in the computer, pixel by pixel, the way a traditional painter builds up a
 canvas. With David Biedny he wrote the first book on Photoshop, *The Official Adobe Photoshop
 Handbook*, and he has taught it ever since: on TechTV's *The Screen Savers*, on his own web show
