@@ -514,9 +514,9 @@
 	$effect(() => pagePart('pdp10:views', () => ({ view: pdp10.view }), (v) => (pdp10.view = v.view)));
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, emacs: emacsPanel, teco: tecoPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, mud: mudPanel, monitor: monitorPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, emacs: emacsPanel, teco: tecoPanel, animal: animalPanel, doctor: doctorPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, mud: mudPanel, monitor: monitorPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, emacs: emacsBrief, teco: tecoBrief, zork: zorkBrief, adventure: adventureBrief, haunt: hauntBrief, mud: mudBrief, monitor: monitorBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, emacs: emacsBrief, teco: tecoBrief, animal: animalBrief, doctor: doctorBrief, zork: zorkBrief, adventure: adventureBrief, haunt: hauntBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -913,6 +913,8 @@
 {#snippet logoBrief()}{@render programBrief(byId('logo'))}{/snippet}
 {#snippet emacsBrief()}{@render programBrief(byId('emacs'))}{/snippet}
 {#snippet tecoBrief()}{@render programBrief(byId('teco'))}{/snippet}
+{#snippet animalBrief()}{@render programBrief(byId('animal'))}{/snippet}
+{#snippet doctorBrief()}{@render programBrief(byId('doctor'))}{/snippet}
 {#snippet zorkBrief()}{@render programBrief(byId('zork'))}{/snippet}
 {#snippet adventureBrief()}{@render programBrief(byId('adventure'))}{/snippet}
 {#snippet hauntBrief()}{@render programBrief(byId('haunt'))}{/snippet}
@@ -929,6 +931,8 @@
 {#snippet ddtPanel()}{@render programPanel(byId('ddt'))}{/snippet}
 {#snippet emacsPanel()}{@render programPanel(byId('emacs'))}{/snippet}
 {#snippet tecoPanel()}{@render programPanel(byId('teco'))}{/snippet}
+{#snippet animalPanel()}{@render programPanel(byId('animal'))}{/snippet}
+{#snippet doctorPanel()}{@render programPanel(byId('doctor'))}{/snippet}
 {#snippet macsymaPanel()}{@render programPanel(byId('macsyma'))}{/snippet}
 {#snippet lispPanel()}{@render programPanel(byId('lisp'))}{/snippet}
 {#snippet logoPanel()}{@render programPanel(byId('logo'))}{/snippet}

@@ -1,0 +1,3 @@
+# PDP-10 ANIMAL: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "guy.\r" }, { wait: "Read news?" }] }

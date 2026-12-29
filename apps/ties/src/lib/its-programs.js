@@ -265,6 +265,42 @@ export const PROGRAMS = [
 		]
 	},
 	{
+		id: 'animal',
+		title: 'ANIMAL',
+		about:
+			"ANIMAL II, Kent Pitman's animal guessing game on ITS, from about 1980, with the tree of animals the MIT AI Lab's players taught it over the years. Think of an animal and it asks questions until it guesses; if it's wrong, you teach it a new one. It knows players by their INQUIR entry, so the first time it meets the name Tourist it asks whether you're a guy or a girl. Answer in sentences ending with a period. Control-Z goes back to DDT.",
+		start: [{ keys: ':games;animal\r', wait: 'Which are you?' }],
+		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop ANIMAL and come back to DDT' },
+		lines: [line('guy.', 'Tell ANIMAL you are a guy'), line('girl.', 'Tell ANIMAL you are a girl'), line('yes.', 'Yes'), line('no.', 'No')],
+		baud: 9600,
+		home: true,
+		asks: [
+			{ id: 'sex', when: 'Which are you\\?\\s*$', say: "ANIMAL doesn't know the name Tourist, so it asks whether you're a guy or a girl. Answer in a sentence ending with a period, like guy." },
+			{ id: 'news', when: 'Read news\\?\\s*$', say: 'ANIMAL offers its news, the changes KMP made over the years. Answer yes. or no.' },
+			{ id: 'strangers', when: "don't play with strangers", say: 'ANIMAL plays only with people it finds in INQUIR, the lab\'s directory of users. GUEST has an entry on these packs; another login needs one too.' }
+		],
+		see: [VIDEOS.itsLiveCoding]
+	},
+	{
+		id: 'doctor',
+		title: 'DOCTOR',
+		about:
+			"Kent Pitman's DOCTOR on ITS, a psychiatrist in MacLisp in the line of Joseph Weizenbaum's ELIZA of 1966, at MIT, where Weizenbaum taught him. Describe your problems in sentences ending with a period, and it answers. The lab kept games off the machine from 9am to 8pm on weekdays, and DOCTOR still checks: the snapshot was made in the evening, so it is already running; a new boot in working hours is turned away, unless you log in as KMP or another of its regulars. Control-Z goes back to DDT.",
+		start: [{ keys: ':lisp games;doc\r', wait: 'PROBLEMS' }],
+		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop DOCTOR and come back to DDT' },
+		lines: [
+			line('I feel sad about old computers.', 'A first problem'),
+			line('My mother says I spend too much time on the terminal.', 'Family'),
+			line('I am afraid my program will never work.', 'Work'),
+			line('Nobody reads my email.', 'Loneliness')
+		],
+		asks: [
+			{ id: 'problems', when: 'DESCRIBE YOUR PROBLEMS\\s*\\.?\\s*$', say: 'DOCTOR is listening. Type a sentence ending with a period and press Return.' },
+			{ id: 'hours', when: 'time of day to be playing games', say: 'DOCTOR keeps the AI Lab\'s rule: no games from 9am to 8pm on weekdays, except for its regulars, KMP among them. Log in as KMP, or start from the snapshot, which was made in the evening.' }
+		],
+		see: [VIDEOS.itsLiveCoding]
+	},
+	{
 		id: 'zork',
 		title: 'ZORK',
 		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count. On paper and glass, Rubout prints a backslash and the letter it took back, as MDL does on a terminal that can't move its cursor; on the display it erases the letter.",

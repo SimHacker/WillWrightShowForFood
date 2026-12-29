@@ -1,0 +1,9 @@
+# PDP-10 DOCTOR: a room of the Machine Room's catalog.
+
+type: room
+id: doctor
+name: PDP-10 DOCTOR
+description: "Kent Pitman's DOCTOR on ITS on a KA10 PDP-10: a psychiatrist in MacLisp in the line of Joseph Weizenbaum's ELIZA, who taught him at MIT. Describe your problems in sentences ending with a period. It keeps the AI Lab's rule, no games from 9am to 8pm on weekdays except for its regulars; the snapshot was made in the evening, so it is already listening."
+picture: /pictures/shots/doctor.svg?65e56b73
+tags: { system: its, by: kmp, topic: eliza }
+inherits: [machines/pdp-10]

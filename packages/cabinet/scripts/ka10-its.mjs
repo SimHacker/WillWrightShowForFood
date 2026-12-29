@@ -3,7 +3,7 @@
 // `boot ptr` reads DSKDMP off paper tape, then `its` and Altmode G start the system.
 //
 //   node scripts/ka10-its.mjs [workdir] [--rung simh|halves] [--login NAME] [--history N] [--seconds S]
-//                             [--fuzz DIAL] [--type-ms N] [--cmd TEXT --wait TEXT]... [--save ZIP [--check TEXT] [--expect TEXT]]
+//                             [--fuzz DIAL] [--type-ms N] [--now ISO] [--cmd|--keys TEXT [--wait TEXT]]... [--commit DIR] [--save ZIP [--check TEXT] [--expect TEXT]]
 //
 // After logging in, each --cmd is typed with a Return and the console is run until it prints
 // the --wait that follows it, so `--cmd :macsym --wait "(C1)" --cmd "diff(x^3,x);" --wait "(C2)"`
@@ -53,13 +53,24 @@ const unescapeText = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, 
 // The --check text takes the same \e and ^X as --cmd: ^L is a screen editor's redisplay.
 const checkText = unescapeText(flag("--check", "LOOK"));
 const expect = flag("--expect", "");
+// --now ISO sets the date and time ITS reads from the clock at boot, running on from there in wall
+// time: DOCTOR and the other games keep working hours, and a snapshot can be made after them.
+const nowFlag = flag("--now", "");
+// --commit DIR writes each pack, with every block ITS wrote applied, into DIR under its own name, so
+// what this run did to the file system (INQUIR entries, accounts) becomes part of the image.
+const commitDir = flag("--commit", "");
+// --cmd TEXT types TEXT and a Return; --keys TEXT types TEXT alone. Either may take a --wait. They
+// run in the order given.
 const cmds = [];
-for (let i = args.indexOf("--cmd"); i >= 0; i = args.indexOf("--cmd")) {
-	const unescape = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 64));
-	const text = unescape(args[i + 1] ?? "");
+for (let i = 0; i < args.length; ) {
+	if (args[i] !== "--cmd" && args[i] !== "--keys") {
+		i++;
+		continue;
+	}
+	const text = unescapeText(args[i + 1] ?? "");
 	const w = args[i + 2] === "--wait" ? (args[i + 3] ?? "") : "";
+	cmds.push({ text, wait: w, ret: args[i] === "--cmd" });
 	args.splice(i, w ? 4 : 2);
-	cmds.push({ text, wait: w });
 }
 const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/work");
 
@@ -92,7 +103,10 @@ class FilePack {
 	}
 }
 
-const m = new ItsMachine({ rung, print: (ch) => process.stdout.write(String.fromCharCode(ch)) });
+const nowAt = nowFlag ? Date.parse(nowFlag) : NaN;
+const startedAt = Date.now();
+const now = Number.isNaN(nowAt) ? undefined : () => new Date(nowAt + (Date.now() - startedAt));
+const m = new ItsMachine({ rung, now, print: (ch) => process.stdout.write(String.fromCharCode(ch)) });
 const cpu = m.cpu;
 if (fuzz) {
 	if (rung !== "halves") throw new Error("--fuzz needs --rung halves");
@@ -100,10 +114,8 @@ if (fuzz) {
 }
 if (history) cpu.setHistory(history);
 // The unit order of build/build.tcl: the system pack is the third one written.
-m.dp.attach(0, new FilePack(join(dir, "rp03.2")));
-m.dp.attach(1, new FilePack(join(dir, "rp03.3")));
-m.dp.attach(2, new FilePack(join(dir, "rp03.0")));
-m.dp.attach(3, new FilePack(join(dir, "rp03.1")));
+const packs = PACK_UNITS.map((name) => new FilePack(join(dir, name)));
+packs.forEach((pack, u) => m.dp.attach(u, pack));
 m.pt.attach(new Uint8Array(readFileSync(join(dir, "dskdmp.rim"))));
 m.bootPtr();
 
@@ -155,7 +167,7 @@ if (ok) {
 		while (cpu.events.now < t + ticksPerSecond) cpu.run(10_000);
 		mark = m.output.length;
 		m.cty.type(`:login ${login}\r`);
-		ok = runUntil("Happy hacking", mark);
+		ok = runUntil("Happy", mark); // "Happy hacking", which a system message can split in two
 		const t2 = cpu.events.now;
 		while (cpu.events.now < t2 + 2 * ticksPerSecond) cpu.run(10_000);
 		report("login");
@@ -164,13 +176,14 @@ if (ok) {
 			if (!ok) break;
 			if (c.text === paperFrom) paperStart = m.output.length;
 			mark = m.output.length;
+			const typed = c.ret ? `${c.text}\r` : c.text;
 			if (typeMs > 0) {
-				for (const ch of `${c.text}\r`) {
+				for (const ch of typed) {
 					m.cty.type(ch);
 					const tk = cpu.events.now;
 					while (cpu.events.now < tk + (typeMs / 1000) * ticksPerSecond) cpu.run(1_000);
 				}
-			} else m.cty.type(`${c.text}\r`);
+			} else m.cty.type(typed);
 			if (c.wait) ok = runUntil(c.wait, mark);
 			else {
 				const t3 = cpu.events.now;
@@ -179,6 +192,20 @@ if (ok) {
 			report(JSON.stringify(c.text));
 		}
 	}
+}
+if (commitDir && ok) {
+	mkdirSync(commitDir, { recursive: true });
+	PACK_UNITS.forEach((name, u) => {
+		const pack = packs[u];
+		const bytes = Buffer.from(readFileSync(join(dir, name)));
+		const block = Buffer.alloc(BLOCK);
+		for (const [n, words] of pack.dirty) {
+			for (let i = 0; i < 128; i++) block.writeBigUInt64LE(words[i], i * 8);
+			block.copy(bytes, n * BLOCK);
+		}
+		writeFileSync(join(commitDir, name), bytes);
+		console.error(`[committed ${name}: ${pack.dirty.size} blocks written into ${join(commitDir, name)}]`);
+	});
 }
 if (save && ok) {
 	// The paper the page shows, from the program's opening on: plain lines, control codes dropped.

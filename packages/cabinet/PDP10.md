@@ -492,14 +492,14 @@ richer one than paper could be:
 - **His code is on the packs.** The ITS build makes `GUNNER`, `NETRTN` and `TBMOFF` from
   `src/cstacy/`; GUNNER logs in on every boot. The tour can show them running.
 
-**ANIMAL needs an INQUIR entry.** `:games;animal` runs Kent Pitman's ANIMAL II with the lab's
+**ANIMAL needs an INQUIR entry [built, 29 December 2026].** `:games;animal` runs Kent Pitman's ANIMAL II with the lab's
 learned tree (`GAMES; ANIMAL SAVE`), but it looks the player up in INQUIR and quits without one:
 "Hey! You should run :INQUIR. I don't play with strangers." The packs' INQUIR database
 (`src/inquir/_upd1_.*`) has only the daemons. The entries go into the packs
 ([Accounts, INQUIR and PWORD](#accounts-inquir-and-pword-planned)); the ANIMAL snapshot is made
 after that, once ANIMAL has said "Howdy".
 
-## Accounts, INQUIR and PWORD [planned]
+## Accounts, INQUIR and PWORD [INQUIR built; PWORD planned]
 
 (Don, 16 December 2026.) Logins for the home directories the packs already have, an INQUIR
 entry for Don, and PWORD as an option, so a visitor can apply for an account the way tourists
@@ -541,6 +541,22 @@ Then: boot the new packs and check `:whois a2deh` and ANIMAL's "Howdy". Upload t
 `warm.json`, and remake and upload every snapshot (its, macsyma, maclisp, logo, adventure,
 zork). Then ANIMAL's own entry and snapshot. Story users' mail and files
 ([the mystery room](sparcstation/NEWS-WORKBENCH.md)) go in by the same run.
+
+**Built (29 December 2026).** The packs now have INQUIR entries for GUEST ("Guest, Tourist", group
+T) and A2DEH ("Hopkins, Don", group T), and GUEST's directory with `_MSGS_`. One run of
+`ka10-its.mjs --type-ms 30 ... --commit DIR`, logged in as GUEST: `:print guest;..new. (udir)` and
+`:create guest;_msgs_ guest`; then for each entry TECO writes `INQUIR; .UPD1. >` (`i` the lines,
+`ewinquir;.upd1. >$hpef$$`), and `:job inqupd`, `:load inquir;inqupd bin` and `$g` merge it.
+INQUPD takes the first request in a file, so each entry is its own file and its own run. Then the
+build's shutdown (`:lock`, `5kill`, `y` after "GO DOWN?" and its line end, ^C, `q`, `:logout`) to
+SHUTDOWN COMPLETE, and `--commit` writes each pack with the blocks ITS wrote applied. `:whois
+a2deh` says "Don Hopkins", and ANIMAL says "Howdy, Tourist". The packs before it are kept in
+`its/dl/pdp10-ka-before-accounts/`. PWORD and PANDA wait: without them any name logs in, as
+before.
+
+**DOCTOR.** `:lisp games;doc` runs KMP's DOCTOR (`GAMES; DOC`). It keeps the lab's rule, no games
+from 9am to 8pm on weekdays unless you are one of its WINNER list (TNP, KMP, CSTACY, GLS and
+others), so its snapshot is made with `--now` set to an evening; once loaded it keeps listening.
 
 ## MacLisp, fast and in view
 

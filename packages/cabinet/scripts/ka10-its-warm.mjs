@@ -86,7 +86,7 @@ for (const session of SESSIONS) {
 	send("\x1bg", "IN OPERATION");
 	send("\x1a", "\n");
 	idle(1);
-	send(":login warm\r", "Happy hacking");
+	send(":login warm\r", "Happy");
 	idle(2);
 	for (const [keys, text] of session) send(keys, text);
 	idle(2);

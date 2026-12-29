@@ -1,0 +1,3 @@
+# PDP-10 DOCTOR: its shot section.
+
+shot: { from: paper, steps: [{ start: true }, { type: "I feel sad about old computers.\r" }, { wait: "COMPUTERS" }] }
