@@ -99,6 +99,14 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
 
 ## Could
 
+- **The Morris worm, on a sealed network of its own.** Its original source, recovered by
+  Sebastian Garcia in December 2026, is on the Internet Archive
+  ([morris_worm_source_code_release](https://archive.org/details/morris_worm_source_code_release);
+  his account: [Hunting for the Worm](https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm)).
+  It attacks VAXes running 4.3BSD and Sun-3s, so it needs a VAX or 68k emulator first, and a room
+  of them on a network nothing outside can reach ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)): the 1988
+  Internet in miniature, with the worm's fingerd overflow, sendmail attack and password guessing
+  to watch, slowed down.
 - **A SPARCstation 2**: sun4c in TypeScript, SunOS 4.1.3 and Solaris 2.2 with X11/NeWS. The plan,
   the emulators to check against, and why the SS2 and one CPU are in
   [SPARCSTATION.md](SPARCSTATION.md).

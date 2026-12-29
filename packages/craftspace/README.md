@@ -1,10 +1,15 @@
-# CraftSpace: explore any collection of things as a space [designed]
+# HyperTIES CraftSpace: explore any collection of things as a space [designed]
 
 CraftSpace shows a collection as a space you move through. Every object is a picture, and
 thousands of them are on the screen at once. Searches act like magnets: each one pulls the
 objects that match it, and makes them bigger the better they match. People steer from their
 phones, several at once, on one big screen or several. CraftSpace works on any collection: its
 first is the Machine Room's own catalog and snapshots on hyperties.org.
+
+It is part of HyperTIES ([hyperties.org](https://hyperties.org)), one of the ways HyperTIES maps
+what it holds. The Machine Room's catalog is the first collection; the next are Don Hopkins's own
+articles, design documents and software in these repositories, so the whole body of work can be
+browsed as one space, a webtop, the way gwern.net makes one site of a writer's essays and notes.
 
 CraftSpace is a fresh start on the interface of SpaceCraft. Don Hopkins built SpaceCraft with
 Ben Cerveny, in Unity, for exploring the Internet Archive's book collections. CraftSpace keeps
