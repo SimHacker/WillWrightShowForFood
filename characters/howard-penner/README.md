@@ -38,7 +38,7 @@ LinkedIn: <https://www.linkedin.com/in/howardpenner/>
 
 **Role:** **Art lead** for Urban Safari / Repo Show — swag, sticker packs, generative repo art, merch, **motion / overlay show graphics** (Pop-Up Video–style annotations on narration), and other visual production as needed.
 
-**Connection:** Tom Lord's friend; Don introduced Tom and Trina to Howard; Don keeps in touch (W.E.T. P.E.T.S. orbit). Trina saw Howard on Tom's birthday (Mar 2025). Prior CA tile work credited in [`../don-hopkins/media/cellular-automata-tiles/`](../don-hopkins/media/cellular-automata-tiles/cellular-automata-tiles.yml).
+**Connection:** Tom Lord's friend; Don introduced Tom and Trina to Howard; Don keeps in touch (W.E.T. P.E.T.S. orbit). Prior CA tile work credited in [`../don-hopkins/media/cellular-automata-tiles/`](../don-hopkins/media/cellular-automata-tiles/cellular-automata-tiles.yml).
 
 **Current work:**
 - Sticker packs from Will's SFC **WARNING moving machinery** gift ([`../will-wright/media/swag/`](../will-wright/media/swag/INDEX.yml))
