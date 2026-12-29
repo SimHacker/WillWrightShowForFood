@@ -34,6 +34,14 @@ optimizes best. The loop, one routine at a time:
 Then the next hottest routine. The machine never waits for the model: the model works between
 runs, and what it learns arrives as files.
 
+A hook needs no compiler. It is a slot on the routine's fetch address, and every Korz rung takes
+slots, the interpreter and the resolver as much as the compiler (the switch, `Pdp7`, does not), so
+a model-written routine runs at any of them. The model does what a JIT does, turning the guest's
+code into JavaScript, but in bigger pieces, a whole routine or a whole loop at a time instead of
+a basic block, and knowing what the JIT can't: how often each path runs, which values arrive,
+which memory is touched, where control goes. The compiler stays for everything nobody has
+written a hook for yet.
+
 ## Two systems and a file between them
 
 - **The deterministic system** is the emulator: a machine, a program, a session of inputs
