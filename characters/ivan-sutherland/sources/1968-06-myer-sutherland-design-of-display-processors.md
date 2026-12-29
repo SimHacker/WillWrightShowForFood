@@ -15,7 +15,6 @@ https://www2.cs.arizona.edu/~cscheid/reading/myer-sutherland-design-of-display-p
 
 ACM DL: https://dl.acm.org/doi/10.1145/363347.363368
 
-The Jargon File: [wheel of reincarnation](http://www.catb.org/jargon/html/W/wheel-of-reincarnation.html)
 
 This is the paper. Do not dump it here. The OCR that sometimes travels with it
 prepends a *different* CACM article (half-duplex ACK / alternation bits). That
