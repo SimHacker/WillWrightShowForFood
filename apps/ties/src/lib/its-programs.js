@@ -36,7 +36,9 @@ import { VIDEOS } from './game-about.js';
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
  * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
  * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean }} ItsProgram
+ * `view`: the console the program needs, which the page switches to for it: a screen editor
+ * needs the display.
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean, view?: 'paper' | 'glass' | 'display' }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -173,6 +175,20 @@ export const PROGRAMS = [
 			line('PRINT PIGS "THE QUICK BROWN FOX"', 'Pig Latin'),
 			line('LIST ALL', 'List every procedure defined')
 		]
+	},
+	{
+		id: 'emacs',
+		title: 'EMACS',
+		about: "EMACS 163 on ITS, the display editor Richard Stallman and Guy Steele built in 1976 out of TECO macros, the first Emacs. It needs a display, so the console switches to the Display view, and ITS is told it is one. Type to insert; Control-F, Control-B, Control-N and Control-P move; Control-X Control-C goes back to DDT. Altmode is Meta.",
+		start: [{ keys: ':emacs\r', wait: 'version 163' }],
+		quit: { label: 'C-x C-c', keys: '\x18\x03', title: 'Leave EMACS for DDT' },
+		lines: [
+			{ label: 'C-_ H', keys: '\x1fH', title: "EMACS's help: then a letter, like C for what a key does" },
+			{ label: 'M-x', keys: '\x1bx', title: 'An extended command by name (Altmode X); end it with Return' },
+			{ label: 'C-x C-f', keys: '\x18\x06', title: 'Visit a file: type its name and Return' },
+			{ label: 'C-x C-b', keys: '\x18\x02', title: 'List the buffers' }
+		],
+		view: 'display'
 	},
 	{
 		id: 'zork',

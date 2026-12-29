@@ -8,5 +8,5 @@ also: [applications]
 description: "PizzaTool, Don Hopkins's NeWS and TNT program for designing a pizza and ordering it by fax from Tony & Alba's, shipped with OpenWindows 3. The idea was David LaValle's, at NeXT in 1989, and Ben Stoltz built Sun's first one. Pick toppings and watch the price; the round pizza hangs in a hollow window. Spin it with the left button, and press the right button on it for a menu of styles. On the NeWS workstation, resumed with the pizza spinning as the cheese and eight toppings land on it, and its manual page and source code in the terminals. RasterRap is up beside it with a vandalized Mona Lisa: drag her onto the pizza. No fax machine is connected."
 guide: packages/cabinet/guides/sparc-pizzatool.md
 tags: { by: [don-hopkins, sun], system: sunos-4-1-4, window-system: news, year: 1991 }
-picture: /packs/sparc/snaps/news-workstation/pizzatool.png?36b74876
+picture: /packs/sparc/snaps/news-workstation/pizzatool.png?44aa33a9
 inherits: [machines/sparcstation]

@@ -327,6 +327,9 @@ class Pdp10 {
 		// opening prints, and is read aloud, as after a boot.
 		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
+		// A program that needs a display (its-programs.js `view`) gets one for this visit; the
+		// person's own choice stays kept for the others.
+		if (program?.view && boot === 'its') this.view = program.view;
 		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, false);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
