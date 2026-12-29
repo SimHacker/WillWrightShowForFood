@@ -1107,6 +1107,25 @@
 		}
 	}
 
+	/**
+	 * Disks the address puts in the empty SCSI slots: `sd2=` for target 2 and `sd3=` for target 0
+	 * (SunOS's names for them), each a path under /packs/sparc/, in the hash (which never reaches
+	 * the server) or the query. A disk only those who have the link know about, such as a source
+	 * disk kept off the public one (server/MEDIA.md, sparcstation/NEWS-WORKBENCH.md). In a machine
+	 * resumed from a snapshot, root mounts it: `sh /etc/rc.disks`, or `mount -r /dev/sd2h /hidden`.
+	 * @returns {{ id: number, path: string }[]}
+	 */
+	function slotDisks() {
+		const q = new URLSearchParams([...new URLSearchParams(location.hash.slice(1)), ...new URLSearchParams(location.search)]);
+		/** @type {{ id: number, path: string }[]} */
+		const out = [];
+		for (const [name, id] of /** @type {[string, number][]} */ ([['sd2', 2], ['sd3', 0]])) {
+			const path = q.get(name);
+			if (path && /^[A-Za-z0-9][A-Za-z0-9_./-]*\.hd$/.test(path) && !path.includes('..')) out.push({ id, path });
+		}
+		return out;
+	}
+
 	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
 	function machine() {
 		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
@@ -1218,7 +1237,7 @@
 			cards: cards.map((kind) => ({ kind, fcode: url(FCODE[kind]) })),
 			desktop,
 			ram: Number(entry.runs?.ram ?? files.ram),
-			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
+			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : []), ...slotDisks().map((d) => ({ id: d.id, url: url(d.path) }))],
 			prom: url(model.prom),
 			nvram: url(model.nvram),
 			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : ''

@@ -20,6 +20,15 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   base, plus Sun's NeWS 1.1 server source (`NeWS/SUN/src`) and the OpenWindows 2.0 X11/NeWS
   source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
   on any disk.
+- **The hidden source disk,** `disks/news-workstation-hidden.hd` (`build.sh hidden`,
+  `hiddenfinish`): the private source disk plus OpenWindows 3.1's source, X11/NeWS 3.1 included,
+  from the Solaris 2.1 source CD ([zenfish/solaris-2.1.src](https://github.com/zenfish/solaris-2.1.src/tree/main/solaris2.1/ow)),
+  built for Solaris 2 and not built here. It is in no machine by default. On the server it is
+  under `/packs/sparc/hidden/`, at a path given only to the people Don shares it with; a link to
+  any NeWS workstation page with `#sd2=<that path>` puts it in SCSI slot 2. Its `.mountpoint`
+  says `/hidden ro`; in a machine resumed from a snapshot, root mounts it with
+  `mount -r /dev/sd2h /hidden` (SunOS finds the disk the first time it is touched; checked by
+  `probe-slot-disk.yml`). Locally it is mounted straight from the file, as the others are.
 - **Optional disks** (12 December 2026): SCSI targets 1, 2 and 0 are slots, `sd1`, `sd2` and
   `sd3` to SunOS (its `GENERIC` config), and any image can go in one: a recipe's
   `machine: disks:`, and later the page. At boot `/etc/rc.disks` (`news-workstation/rc.disks`,
@@ -27,7 +36,8 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   its top (`/work ro`, say), and skips an empty slot. With no `.mountpoint`, `sd1` goes on `/src`
   and the others on `/sd2` and `/sd3`. No `fstab` line is needed. `probe-rc-disks.yml` tests it.
   A disk is swapped from power on, or into a snapshot taken with the slot empty, never under
-  a running system that has it mounted. To do: the page's choice of image for each slot.
+  a running system that has it mounted. The page puts a disk in slot 2 or 0 when its address
+  says `sd2=` or `sd3=`, a path under `/packs/sparc/`, in the hash or the query.
   - **Disks in the browser's own storage** (Don, 12 December 2026): a slot whose disk is a file
     in the origin private file system, beside the page's snapshots (`cabinet-snapshots`, in
     `src/save/shelf.ts`), read and written block by block where it lies: a `BlockDevice`
@@ -107,7 +117,6 @@ SunOS calls `sd1`, partition `h` (996 MB), mounted on `/src`:
 | `NeWS/` | Don's NeWS 1.1 tree, including `SUN/src` (the server) and `clientsrc` |
 | `openwin/x11news` | the OpenWindows 2.0 X11/NeWS source tape, 700-2824 |
 | `NeMACS/` | the built UniPress tree that was in `/usr/src/NeMACS` |
-| `openwin-3.1/` | OpenWindows 3.1's source, X11/NeWS 3.1 included, from the Solaris 2.1 source CD ([zenfish/solaris-2.1.src](https://github.com/zenfish/solaris-2.1.src/tree/main/solaris2.1/ow)), on the public disk too; built for Solaris 2, not built here (`build.sh owsrc`) |
 
 SunOS 4.1.4 probes SCSI at boot and has no way to rescan the bus later. A disk attached
 when the emulator starts can be mounted any time after that, with no further reboot.

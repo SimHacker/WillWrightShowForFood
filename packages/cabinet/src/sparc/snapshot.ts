@@ -176,9 +176,12 @@ export function loadSun4c(store: MemoryStore, m: Sun4c, shas: DiskShas = {}): Sp
 	if (snap.requires.ramWords !== m.ram.length) throw new Error(`snapshot RAM is ${snap.requires.ramWords} words, the machine has ${m.ram.length}`);
 	const slots = m.sbus.map(slotKind);
 	if (snap.requires.slots.some((k, i) => k !== slots[i])) throw new Error(`this snapshot's frame buffers are ${snap.requires.slots.join(", ")}, the machine's are ${slots.join(", ")}`);
+	// The disks the snapshot was made with must all be here, the same size. A disk in a slot the
+	// snapshot had empty is one plugged in since: the machine finds it when it next looks
+	// (rc.disks again, as root), as a drive added to a running machine would be.
 	const have = m.esp.targets.flatMap((t, id) => (t instanceof ScsiDisk ? [{ id, blocks: t.dev.blocks, disk: t }] : []));
-	if (have.length !== snap.requires.disks.length || have.some((d, i) => d.id !== snap.requires.disks[i]?.id || d.blocks !== snap.requires.disks[i]?.blocks))
-		throw new Error("the snapshot's disks are not the disks in this machine");
+	const missing = snap.requires.disks.some((r) => !have.some((d) => d.id === r.id && d.blocks === r.blocks));
+	if (missing) throw new Error("the snapshot's disks are not the disks in this machine");
 	for (const d of snap.requires.disks) {
 		const sha = shas[d.id];
 		if (d.sha1 && sha && d.sha1 !== sha) throw new Error(`the snapshot was made on another image of SCSI target ${d.id}, and needs making again on this one`);
@@ -206,7 +209,8 @@ export function loadSun4c(store: MemoryStore, m: Sun4c, shas: DiskShas = {}): Sp
 		const overlay = card instanceof Cgthree ? must(store, `sbus/${slot}/overlay.bin`) : null;
 		return { card, head, vram, colors, overlay };
 	});
-	const writes = have.map((d) => {
+	// Only the snapshot's own disks have state in it; a disk plugged in since starts as it is.
+	const writes = have.filter((d) => snap.requires.disks.some((r) => r.id === d.id)).map((d) => {
 		const sense = must(store, `scsi/${d.id}/sense.bin`);
 		const image = store.get(`scsi/${d.id}/disk.yml`) ?? null;
 		if (!store.has(`scsi/${d.id}/written.yml`)) return { disk: d.disk, sense, image, blocks: null as number[] | null, bin: null as Uint8Array | null };

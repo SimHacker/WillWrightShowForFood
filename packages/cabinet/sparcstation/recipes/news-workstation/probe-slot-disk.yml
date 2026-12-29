@@ -1,0 +1,19 @@
+recipe: probe-slot-disk
+about: >
+  A probe, saving nothing. A disk put in SCSI slot 2 of a snapshot that booted with the slot
+  empty: run /etc/rc.disks again as root and see whether SunOS finds and mounts it where its
+  .mountpoint says. The disk is the hidden source disk, .mountpoint /hidden ro
+  (disks/news-workstation-hidden.hd, build.sh hidden).
+include: [lib.yml]
+machine:
+  disks:   # a recipe's disks replace lib.yml's, so the two the snapshot has are named again
+    3: disks/news-workstation.hd
+    1: disks/news-workstation-src.hd
+    2: disks/news-workstation-hidden.hd
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: su
+  - wait: 3
+  - shell: "mkdir -p /hidden; mount -r /dev/sd2h /hidden; df | grep sd; cat /hidden/.mountpoint; ls /hidden /hidden/openwin-3.1 | head -12; ls /hidden/NeWS/SUN"
+  - wait: 15
+  - shot: slot

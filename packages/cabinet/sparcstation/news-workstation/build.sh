@@ -54,9 +54,8 @@
 #                      kits in /usr/local/lucid, which machine.sh
 #                      'sh /usr/local/lucid/make-lucid.sh' installs, and the rest of the demo
 #                      CD's SunOS part (Energize 2.5, manuals, demos) in /home/lucid
-#   build.sh owsrc     onto the source work image again: OpenWindows 3.1's source, X11/NeWS
-#                      included, from the Solaris 2.1 source CD (github.com/zenfish/solaris-2.1.src),
-#                      in /src/openwin-3.1; not built
+#   build.sh hidden    the hidden source disk's work image: the private source disk with
+#                      OpenWindows 3.1's source; hiddenfinish packs it (see hidden() below)
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
 #                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
@@ -950,23 +949,43 @@ lucid() {
 	$U check "$SYS"
 }
 
-# OpenWindows 3.1's source (Sun, 1992), X11/NeWS 3.1 included: the xnews server with Josh
-# Siegel's PostScript interpreter (bin/xnews: libnucleus, libNeWS, libcscript, libshapes, the
-# Folio and Type1 font rasterizers, the X11 server), the PostScript it loads (etc/NeWS, TNT in
-# etc/NeWS/tnt), libcps and libwire, XView, OLIT, the DeskSet, the clients, fonts and man pages.
-# It is the Solaris 2.1 source CD's ow/ (github.com/zenfish/solaris-2.1.src, solaris2.1/ow, in
-# $W/dl/ow3-src), built for SunOS 5 (config/OS/SunOSSVR4), so it is not built here: it is on the
-# source disk to read, beside the OpenWindows 3.0 that runs. Also onto a work image: build.sh owsrc.
-owsrc() {
-	local OW=$W/dl/ow3-src/repo/solaris2.1/ow P="--part h"
+# The hidden source disk: the private source disk (Sun's NeWS 1.1 server source, the OpenWindows
+# 2.0 X11/NeWS tape, sunos414-src.hd) with OpenWindows 3.1's source added (Sun, 1992, X11/NeWS
+# 3.1 included: the xnews server with Josh Siegel's PostScript interpreter, its PostScript in
+# etc/NeWS, libcps and libwire, XView, OLIT, the DeskSet, clients, fonts, man pages; the Solaris
+# 2.1 source CD's ow/, github.com/zenfish/solaris-2.1.src, in $W/dl/ow3-src; built for SunOS 5,
+# so not built here). It goes in no machine by default: on the server it sits at a path only
+# those with its link know, and the page puts it in SCSI slot 2 when the address says sd2=
+# (NEWS-WORKBENCH.md). Its .mountpoint puts it on /hidden, read-only.
+#   build.sh hidden        disks/news-workstation-hidden-work.hd: made from sunos414-src.hd the
+#                          first time, then OpenWindows 3.1's source and the .mountpoint put on it
+#   build.sh hiddenfinish  disks/news-workstation-hidden.hd, packed, and its .sha1
+hidden() {
+	local HID=$W/disks/news-workstation-hidden-work.hd OW=$W/dl/ow3-src/repo/solaris2.1/ow P="--part h"
+	[ -e "$HID" ] || cp -c "$W/disks/sunos414-src.hd" "$HID"
 	test -f "$OW/config/OWversion"
 	pack "$OW" "$T/owsrc.tar"
+	$U rm "$HID" /openwin-3.1 $P 2>/dev/null || true
+	install_tar "$HID" "$T/owsrc.tar" /openwin-3.1 0 10 $P
+	printf '/hidden ro\n' > "$T/mountpoint"
+	$U rm "$HID" /.mountpoint $P 2>/dev/null || true
+	$U put "$HID" "$T/mountpoint" /.mountpoint --mode 644 $P
+	# The public source disk does not carry it.
 	$U rm "$SRC" /openwin-3.1 $P 2>/dev/null || true
-	install_tar "$SRC" "$T/owsrc.tar" /openwin-3.1 0 10 $P
-	$U check "$SRC"
+	$U check "$HID"
+}
+
+hiddenfinish() {
+	local HID=$W/disks/news-workstation-hidden-work.hd out="$W/disks/news-workstation-hidden.hd"
+	rm -f "$out.new"
+	$U build "$HID" --out "$out.new" --zero-free --pack
+	$U check "$out.new"
+	mv "$out.new" "$out"
+	shasum "$out" | cut -d' ' -f1 >"$out.sha1"
+	echo "$out: $(cat "$out.sha1")"
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid | owsrc) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid|owsrc" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid | hidden | hiddenfinish) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid|hidden|hiddenfinish" >&2; exit 2 ;;
 esac
