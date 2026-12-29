@@ -34,11 +34,13 @@ facets:
                 zoomies, sitting-on-keyboard, helping, judging, posing, meowing]
   place:
     suggested: [window, windowsill, couch, bed, desk, keyboard, laptop, box, basket, cat-tree,
-                floor, rug, kitchen, garden, balcony, stairs, bag, lap, shelf, sink]
+                floor, rug, kitchen, garden, balcony, roof, turntable, stairs, bag, lap, shelf, sink]
   mood:
     suggested: [proud, regal, sleepy, curious, playful, grumpy, startled, affectionate, smug,
                 silly, serene, dramatic]
-  tags: {}   # anything else: with-don, with-another-cat, kitten, sunlight, snow, toy, laser, box-fort
+  tags:
+    suggested: [keyboard, turntable, roof, garden, gorilla, with-don, with-another-cat, kitten,
+                sunlight, snow, toy, laser, box-fort]   # anything else goes too
   year: {}
 
 items: []
