@@ -62,11 +62,17 @@ them:
   called it "undeniably dope", and the comments that summer are full of GFW listeners and "97.5
   The Brodeo".
 - **Web Soup**, G4's clip show, around 2010, and then **Conan**, around 2012.
+- **Panda**, whose "Gods of marketing" comment around 2012 drew a crowd of its own ("Pandas
+  comment brought me here"), and **Tosh.0** and **Viral Video Film School** in the same years.
 - **Empty Apartment Gaming**, **Giant Bomb** and gaming streamers through the 2010s.
 - **Chadtronic's Cursed Commercials**, in 2019, which sent a whole new generation, and **Friends at
   the Table**, Austin Walker's podcast, around the same time.
 
-It has tributes of its own now: an hour-long loop, a remix, a Gundam dancing to it.
+It has tributes of its own now: an hour-long loop, a remix, a punk cover by Top Buzzer, an
+animation, a Gundam dancing to it.
+
+- Top Buzzer's punk cover: https://www.youtube.com/watch?v=fTiXoOone3s
+- An animation: https://www.youtube.com/watch?v=wJkRGGgxaZs
 
 ## The store
 

@@ -12,7 +12,7 @@ what half a million people made of it: [wet-pets.md](wet-pets.md).
 
 ![A Sims plumb bob worn on a cap: the plumb bob was Howard's idea](plumb-bob-hat.png)
 
-His friends have set up a fundraiser to help him move to a safe home.
+His friends have set up a fundraiser to help him move to a safe home: <https://www.gofundme.com/f/help-howard-move-to-a-safe-home>
 
 
 **Role:** **Art lead** for Urban Safari / Repo Show — swag, sticker packs, generative repo art, merch, **motion / overlay show graphics** (Pop-Up Video–style annotations on narration), and other visual production as needed.
