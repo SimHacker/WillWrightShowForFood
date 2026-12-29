@@ -23,6 +23,8 @@ Room, framing X windows on the emulated OpenWindows 3 workstation
   as Xr.
 - **Niels Mayer** wrote WINTERP, XLisp with Motif, which he called "client-side NeWS without the
   PostScript imaging model". ([WINTERP](http://nielsmayer.com/winterp/))
+- **Simon Schneegans** wrote Gnome-Pie, OpenPie, Fly-Pie and Kando; his account of pie menus
+  on Wayland is [below](#what-wayland-did-to-pie-menus-simon-schneegans).
 - **[Brad Myers](../../../characters/brad-myers/README.md)**, at Carnegie Mellon, teaches
   interaction techniques, pie menus among them.
 
@@ -116,6 +118,36 @@ some ways. It should have been extensible, as NeWS was with PostScript, Emacs wi
 with Python and browsers with JavaScript.
 
 - [Wayland](https://en.wikipedia.org/wiki/Wayland_(protocol))
+
+### What Wayland did to pie menus: Simon Schneegans
+
+[Simon Schneegans](../../../characters/simon-schneegans/README.md) met the problem head on. His
+Gnome-Pie, a pie menu launcher for Linux desktops, depended on X11. In 2017 he wrote that Wayland's
+security decisions made applications like it "basically impossible", and in 2018 he listed six
+things a pie menu needs that Wayland takes away from ordinary programs:
+
+- placing its own window, so a menu can't open at the pointer;
+- grabbing input globally, so you can still Alt-Tab away from an open menu;
+- global key bindings;
+- warping the pointer, needed near the edges of the screen;
+- listing and managing other applications' windows;
+- sending synthetic key events, so a menu can't type a shortcut for you.
+
+His answer then was OpenPie, a design for a pie menu service on Wayland, which he says Don's
+retrospective on pie menus convinced him to start. It is a daemon listening on D-Bus: any program
+calls `ShowMenu` with the menu as JSON and gets back `OnHover`, `OnSelect` and `OnCancel` signals
+with the path of the item, the real-time tracking callbacks Don's article asked for. How menus look
+and behave comes from plugins, so OpenPie is "a platform for investigating novel menu types", and
+items may carry a `direction` and a `width`, the menu's shape stated by the program, as
+@hyperties/pie's shape layer does. A Gnome Shell extension would be its front end. In 2020 came Fly-Pie, which runs inside the
+compositor as a GNOME Shell extension, so it can do what an outside program can't, but only on
+GNOME. Then he went cross-platform, with Kando, built on Electron, for Windows, macOS and Linux.
+It is the same lesson as NeWS: the menu has to live where the window manager lives, or be let in.
+
+- [Gnome-Pie 0.7.1 and Wayland (2017)](https://schneegans.github.io/news/2017/07/09/gnome-pie-071)
+- [OpenPie: the six issues and the D-Bus design (2018)](https://schneegans.github.io/news/2018/05/31/openpie)
+- [Fly-Pie (2020)](https://schneegans.github.io/news/2020/08/13/flypie)
+- [Kando](https://kando.menu/)
 
 ## The browser is the window system now
 
