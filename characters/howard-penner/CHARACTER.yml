@@ -1,0 +1,38 @@
+# Howard Penner: invitation portrayal. NOT Howard Penner.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: howard-penner
+name: "Howard Penner"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🖌️"
+status: living
+real_being: true
+field: "Artist and production imaging specialist (\"pixel and vector wrangling and pin-striping\"), world class in Photoshop and Illustrator: restorations of Stanley Mouse's poster art, the idea for The Sims' plumb bob, ConnectedTV's logo"
+home: characters/howard-penner/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: false
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Don's friend for decades. From Don, and from Howard's own public profile."
+  subject_rights: correction_edit_or_deletion_anytime
+
+bio:
+  summary: "Howard Penner studied art and astronomy at UC Berkeley (1979-1986). He restores artwork in Photoshop and Illustrator, including Stanley Mouse's posters, and has taught Photoshop to Stanley Mouse, to Don and to their friends' kids."
+
+sources:
+  wikipedia: null
+  web:
+    - https://www.linkedin.com/in/howardpenner/
+    - https://www.gofundme.com/f/help-howard-move-to-a-safe-home
+    - https://www.youtube.com/watch?v=gMbsZU83ajc
+
+see_also:
+  - { path: README.md, why: "Who Howard is, the fundraiser, and W.E.T. P.E.T.S." }
+  - { path: wet-pets.md, why: "W.E.T. P.E.T.S. as a cultural phenomenon" }
+  - { path: ../bert-monroy/, why: "Friends for decades" }
+  - { path: ../sean-monroy/, why: "Friends for decades" }

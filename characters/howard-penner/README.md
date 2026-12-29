@@ -5,7 +5,8 @@ worked for [Stanley Mouse](https://en.wikipedia.org/wiki/Stanley_Mouse), the art
 Grateful Dead's posters and album covers, restoring his artwork: cleaning up scans of the old
 halftone-screened posters by hand, dot by dot, in Photoshop and Illustrator. He taught Stanley
 Mouse Photoshop. He taught Don too, and the kids of their friends, to use it well and to love it
-(while properly hating Adobe).
+(while properly hating Adobe). He studied art and astronomy at UC Berkeley, and calls what he does
+now "production imaging: pixel and vector wrangling and pin-striping".
 
 He came up with the idea for The Sims' plumb bob, and designed ConnectedTV's bold logo. He and Don
 have been close friends for decades, along with two more of the best digital artists there are,
@@ -21,6 +22,8 @@ they sang along with every time it aired between Columbo and Hawaii Five-0, rhym
 Scorpion and Dog but Lizards and Chinchillas, and put it on YouTube, where half a million people
 have found it since: <https://www.youtube.com/watch?v=gMbsZU83ajc>. Its story, its covers and what
 everyone made of it: [wet-pets.md](wet-pets.md).
+
+LinkedIn: <https://www.linkedin.com/in/howardpenner/>
 
 ![ConnectedTV's logo, designed by Howard](connectedtv-logo.png)
 
