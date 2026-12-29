@@ -9,5 +9,5 @@ was: [languages/psiber]
 description: "PSIBER, Don Hopkins's PostScript debugger for NeWS: the CyberSpace Deck of March 1990 (litecyber.ps), through the Lite 3 0 package, as the root pie's PSIBER starts it. PostScript typed into the Deck's text runs in the debugged process. On the NeWS workstation, resumed with the Deck swept out across the color screen under OpenWindows 3."
 guide: packages/cabinet/guides/sparc-workbench.md
 tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
-picture: /packs/sparc/snaps/news-workstation/psiber.png?f7d275cb
+picture: /packs/sparc/snaps/news-workstation/psiber.png?baaabfe1
 inherits: [machines/sparcstation]

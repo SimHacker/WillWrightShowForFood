@@ -9,5 +9,5 @@ also: [applications]
 was: [applications/hyperlook]
 description: "HyperLook 1.5 (The Turing Institute, July 1992), Arthur van Hoff's HyperCard for NeWS: stacks of PostScript, at its own window (Tools, Draw, Open, Exit) and its status window. On the NeWS workstation, resumed with HyperLook running under OpenWindows 3 and the Open Window Manager on its color screen."
 tags: { by: [arthur-van-hoff, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/hyperlook.png?496ce68c
+picture: /packs/sparc/snaps/news-workstation/hyperlook.png?9be5b188
 inherits: [machines/sparcstation]
