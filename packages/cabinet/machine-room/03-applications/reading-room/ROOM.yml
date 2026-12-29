@@ -1,0 +1,12 @@
+# The Reading Room: Don's posts as a CraftSpace, a room of the Machine Room's catalog, from web/catalog.yml.
+# The pack is made by DonHopkins projects/patreon: `python3 tools/patreon.py space --site`, then
+# packages/craftspace/scripts/craftspace-packs-upload.sh.
+
+type: room
+id: reading-room
+name: "The Reading Room: the stories behind the Machine Room"
+description: "Every post about the Machine Room and the people behind it, as cards on a plane you pan and zoom: pie menus, NeWS and HyperLook, SimCity and The Sims, the PDP-7 and its 340 display, ITS, Alan Kay's history of Smalltalk and Yoot Saito's interview with him, Stupid Fun Club's robots, and an index of the four hundred people in them. Magnets pull the posts by collection, person, machine, idea or any words you type; a tag in any post opens the room with that tag's magnet in the middle and everything that has it gathered around. Click a card to read the post."
+intro: "Pick Magnets for people, machines or ideas, or type a search magnet; click a card to read it. Every tag in a post leads back here."
+guide: packages/cabinet/guides/craftspace.md
+picture: /pictures/shots/reading-room.png
+tags: { by: [don-hopkins], system: browser, year: 2026, topic: [collections, magnets, hypertext, essays, history, people, pie-menus, memory-palaces] }

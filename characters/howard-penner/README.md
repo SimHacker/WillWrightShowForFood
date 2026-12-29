@@ -1,5 +1,15 @@
 # Howard Penner — art lead
 
+Howard is an artist and Don's friend of decades. He taught Don, and many others, to use Photoshop
+well and to love it (while properly hating Adobe), came up with the idea for The Sims' plumb bob,
+and designed ConnectedTV's bold logo. Twenty years ago he and Don captured the epic late-night
+**W.E.T. P.E.T.S.** commercial, the one they sang along with every time it aired between Columbo
+and Hawaii Five-0, rhyming not just Scorpion and Dog but Lizards and Chinchillas, and put it on
+YouTube, where it still brings people joy.
+
+His friends have set up a fundraiser to help him move to a safe home.
+
+
 **Role:** **Art lead** for Urban Safari / Repo Show — swag, sticker packs, generative repo art, merch, **motion / overlay show graphics** (Pop-Up Video–style annotations on narration), and other visual production as needed.
 
 **Connection:** Tom Lord's friend; Don introduced Tom and Trina to Howard; Don keeps in touch (W.E.T. P.E.T.S. orbit). Trina saw Howard on Tom's birthday (Mar 2025). Prior CA tile work credited in [`../don-hopkins/media/cellular-automata-tiles/`](../don-hopkins/media/cellular-automata-tiles/cellular-automata-tiles.yml).

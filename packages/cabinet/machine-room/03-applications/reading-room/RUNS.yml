@@ -1,0 +1,8 @@
+# The Reading Room: what the Machine Room boots, its own interface. Its facets are the posts'
+# collections and TAXONOMY.yml's facets (DonHopkins projects/patreon).
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/reading-room/
+  facet: collection
+  facets: [collection, people, machines, systems, languages, ideas, works, games, tech, orgs, machine-room, kinds]

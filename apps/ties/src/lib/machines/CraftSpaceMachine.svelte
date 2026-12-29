@@ -14,6 +14,8 @@
 	let { entry } = $props();
 	const pack = /** @type {string | undefined} */ (entry?.runs?.collection);
 	const facet = /** @type {string} */ (entry?.runs?.facet ?? (pack ? '' : 'system'));
+	/** The facets "Magnets for" offers: the entry's own list (runs.facets), else the view's defaults. */
+	const facets = /** @type {string[] | undefined} */ (entry?.runs?.facets);
 
 	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any }>} */
 	const loaded = pack
@@ -37,18 +39,20 @@
 			{things}
 			{initial}
 			{facet}
+			{...facets ? { facets } : {}}
 			id={entry?.id ?? 'machine-room'}
 			height="calc(100vh - 160px)"
 			onopen={open}
 			url
-			thingItemsLabel={pack ? 'Archive' : 'Catalog'}
+			thingItemsLabel={pack ? (facets ? 'More' : 'Archive') : 'Catalog'}
 			thingItems={(t, ctx) =>
 				pack
 					? [
-							t.opens ? { label: 'Read it', about: 'Open the book at the Internet Archive', action: () => open(t) } : undefined,
-							t.facets.creator?.[0] ? { label: 'Same author', about: `A magnet for ${t.facets.creator[0]}`, action: () => ctx.addMagnet(t.facets.creator?.[0] ?? '', 'creator') } : undefined,
-							t.facets.year?.[0] ? { label: `Same year`, about: `A magnet for ${t.facets.year[0]}`, action: () => ctx.addMagnet(t.facets.year?.[0] ?? '', 'year') } : undefined,
-							t.facets.subject?.[0] ? { label: 'Same subject', about: `A magnet for ${t.facets.subject[0]}`, action: () => ctx.addMagnet(t.facets.subject?.[0] ?? '', 'subject') } : undefined
+							t.opens ? { label: 'Read it', about: 'Open it in a new tab', action: () => open(t) } : undefined,
+							...(facets ?? ['creator', 'year', 'subject'])
+								.filter((f) => t.facets[f]?.[0])
+								.slice(0, 6)
+								.map((f) => ({ label: `Same ${f}`, about: `A magnet for ${t.facets[f]?.[0]}`, action: () => ctx.addMagnet(t.facets[f]?.[0] ?? '', f) }))
 						]
 					: [
 							t.opens ? { label: 'Run here', about: 'Open it in this tab, its machine running', action: () => (location.href = /** @type {string} */ (t.opens)) } : undefined,

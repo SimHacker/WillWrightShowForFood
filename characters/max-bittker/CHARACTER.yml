@@ -1,0 +1,41 @@
+# Max Bittker: invitation portrayal. NOT Max Bittker.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: max-bittker
+name: "Max Bittker"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "⏳"
+status: living
+real_being: true
+field: "Made Sandspiel, the falling-sand game where every material is a little cellular automaton rule, written in Rust and WebAssembly; with Lu Wilson, Sandspiel Studio, where the rules are visual blocks anyone can open, change and share; and Orb.farm, an aquarium ecosystem in a jar"
+home: characters/max-bittker/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Public-source portrayal. Don: \"Amazing guy.\" Sandspiel Studio is what Don always wanted for CAM6.js: rules in visual blocks, open to anyone."
+  subject_rights: correction_edit_or_deletion_anytime
+
+invitation:
+  status: draft
+  show_seed: repo-shows/max-bittker/
+
+bio:
+  summary: "Max Bittker makes simulations you can play with in the browser: Sandspiel, Sandspiel Studio (with Lu Wilson) and Orb.farm."
+
+sources:
+  wikipedia: null
+  web:
+    - https://maxbittker.com/
+    - https://sandspiel.club/
+    - https://github.com/MaxBittker/sandspiel
+    - https://orb.farm/
+
+see_also:
+  - { path: ../norman-margolus/, why: "CAM-6 and the cellular automata machines Sandspiel's rules descend from" }
+  - { path: ../../../CAM6/CELLULAR-AUTOMATA.md, why: "Don's history of cellular automata, CelLab to Sandspiel" }
