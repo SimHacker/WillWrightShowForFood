@@ -502,7 +502,7 @@
 			let w = focus.weight(b.thing.id);
 			if (b === drag?.body) w = 1;
 			if (px >= 90) w = Math.max(w, 0.2);
-			const l = labelFor(b.thing.title, w);
+			const l = labelFor(b.thing.label ?? b.thing.title, w);
 			if (l) labeled.push({ b, l, w, px });
 		}
 		labeled.sort((a, b) => a.w - b.w);
