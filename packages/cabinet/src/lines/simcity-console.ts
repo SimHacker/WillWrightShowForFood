@@ -20,7 +20,7 @@ export class SimCityConsoleTty extends Tty {
 				{ text: "sim Year", does: "the year" },
 				{ text: "sim Tile 60 50", does: "the tile at column 60, row 50" },
 				{ text: "melt", does: "the heat automaton: the city melts (oops stops it)" },
-				{ text: "eco", does: "Don's eco automaton: Brian's Brain and anti-life (oops stops it)" },
+				{ text: "eco", does: "Rudy Rucker's eco rule, Brian's Brain with Don's anti-life (oops stops it)" },
 				{ text: "oops", does: "stops the automaton" },
 				{ text: "sim MakeMonster", does: "a monster" },
 				{ text: "info procs UI*", does: "the interface's procedures" },
