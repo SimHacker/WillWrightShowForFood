@@ -45,7 +45,7 @@ Cyberspace needs **narrative forms that give the interactor agency** inside an i
 
 ## See also
 
-- Wikipedia: https://en.wikipedia.org/wiki/Janet_H._Murray
+- Wikipedia: https://en.wikipedia.org/wiki/Janet_Murray
 - New Yorker revisit: https://www.newyorker.com/books/second-read/hamlet-on-the-holodeck-twenty-years-later
 - Montfort framing: [`../../nick-montfort/sources/riddle-machines.md`](../../nick-montfort/sources/riddle-machines.md)
 - MOOLLM character-simulation index (cites Murray): https://github.com/SimHacker/moollm/blob/main/designs/indexes/CHARACTER-SIMULATION-INDEX.md
