@@ -677,6 +677,15 @@
 					<GuideDoc at={entry.guide} />
 				</details>
 			{/if}
+		{:else if entry && !entry.runs}
+			<!-- A room with no machine (Emacs the cat): its picture, large, and its guide. -->
+			{#if entry.picture}<img class="still" src={entry.picture} alt={entry.title} />{/if}
+			{#if entry.guide}
+				<details class="guide" open>
+					<summary>Guide</summary>
+					<GuideDoc at={entry.guide} />
+				</details>
+			{/if}
 		{:else if entry}
 			<p class="wait">No machine runs <code>{String(entry.runs?.machine ?? 'nothing')}</code> yet.</p>
 		{:else if folder}
@@ -1048,6 +1057,12 @@
 	}
 	header {
 		padding: 0.5rem 1rem 0;
+	}
+	.still {
+		display: block;
+		max-width: min(100%, 48rem);
+		height: auto;
+		margin: 0.5rem 0;
 	}
 	.guide {
 		margin-top: 1rem;

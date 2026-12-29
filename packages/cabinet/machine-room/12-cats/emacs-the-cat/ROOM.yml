@@ -1,0 +1,8 @@
+# Emacs, the Maine Coon cat: a room of the Machine Room's catalog, with no machine of its own.
+
+type: room
+id: emacs-the-cat
+name: Emacs, the Maine Coon cat
+short: "Emacs, the cat"
+description: "Emacs, Don Hopkins's Maine Coon cat, named for the editor: the fifth generation of the Emacs Exploratorium, after EMACS 163 on ITS, UniPress Emacs, GNU Emacs 18 and Lucid Emacs. He runs on no machine."
+tags: { by: don-hopkins, topic: [cat, emacs] }

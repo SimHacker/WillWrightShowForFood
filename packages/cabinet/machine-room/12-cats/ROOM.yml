@@ -1,0 +1,8 @@
+# Cats: a hub of the Machine Room's catalog.
+
+# A category across the machines, a saved filter on a tag: every room tagged topic: cat.
+
+type: hub
+name: Cats
+query: { tags: { topic: cat } }
+description: "Cats in the Machine Room, starting with Emacs, Don Hopkins's Maine Coon, the fifth generation of the Emacs Exploratorium."
