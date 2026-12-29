@@ -17,7 +17,7 @@ awareness and money so veterans can get alternative medicine.
 
 ## Clownabis
 
-In 2021 and 2022 Don hired Sean to design a character, Clownabis: a white-faced clown with a big
+In early 2022 Don hired Sean to design a character, Clownabis: a white-faced clown with a big
 round nose, a huge smile, a joint, a cloud of smoke and an afro of buds whose color and style give
 him away even when only the sideburns show. It came out great.
 
