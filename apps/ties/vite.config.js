@@ -12,6 +12,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
  * The SPARCstation's disks, PROMs, NVRAM, snapshots and their pictures at /packs/sparc/ from SPARC_WORK, by
  * the paths they have there (packages/cabinet/SPARCSTATION.md). The live site serves the same
  * paths from the data disk.
+ * CraftSpace's collections at /packs/craftspace/ from CRAFTSPACE_WORK.
  * Shared snapshots at /packs/shared/, by sha1, from SHARED_SNAPS (packages/cabinet/scripts/snapshot-share.mjs).
  * @returns {import('vite').Plugin}
  */
@@ -20,6 +21,8 @@ function itsPacks() {
 		{ at: '/packs/shared/', dir: process.env.SHARED_SNAPS ?? fileURLToPath(new URL('./.shared-snaps', import.meta.url)), names: /^[0-9a-f]{40}\.zip$/ },
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
+		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
+		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|pages)\/[\w.-]+\.(svg|png|jpg|html))$/ },
 		{
 			at: '/packs/sparc/',
 			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),
@@ -37,7 +40,8 @@ function itsPacks() {
 					const size = statSync(file).size;
 					const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
 					res.setHeader('Accept-Ranges', 'bytes');
-					res.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/octet-stream');
+					const types = { png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json', html: 'text/html; charset=utf-8' };
+					res.setHeader('Content-Type', types[/** @type {keyof typeof types} */ (name.split('.').pop())] ?? 'application/octet-stream');
 					if (!m) {
 						res.setHeader('Content-Length', size);
 						return createReadStream(file).pipe(res);

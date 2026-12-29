@@ -5,7 +5,12 @@ well and to love it (while properly hating Adobe), came up with the idea for The
 and designed ConnectedTV's bold logo. Twenty years ago he and Don captured the epic late-night
 **W.E.T. P.E.T.S.** commercial, the one they sang along with every time it aired between Columbo
 and Hawaii Five-0, rhyming not just Scorpion and Dog but Lizards and Chinchillas, and put it on
-YouTube, where it still brings people joy.
+YouTube, where it still brings people joy: <https://www.youtube.com/watch?v=gMbsZU83ajc>. Its story, and
+what half a million people made of it: [wet-pets.md](wet-pets.md).
+
+![ConnectedTV's logo, designed by Howard](connectedtv-logo.png)
+
+![A Sims plumb bob worn on a cap: the plumb bob was Howard's idea](plumb-bob-hat.png)
 
 His friends have set up a fundraiser to help him move to a safe home.
 
