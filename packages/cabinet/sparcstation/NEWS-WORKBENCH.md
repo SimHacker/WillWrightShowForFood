@@ -107,6 +107,7 @@ SunOS calls `sd1`, partition `h` (996 MB), mounted on `/src`:
 | `NeWS/` | Don's NeWS 1.1 tree, including `SUN/src` (the server) and `clientsrc` |
 | `openwin/x11news` | the OpenWindows 2.0 X11/NeWS source tape, 700-2824 |
 | `NeMACS/` | the built UniPress tree that was in `/usr/src/NeMACS` |
+| `openwin-3.1/` | OpenWindows 3.1's source, X11/NeWS 3.1 included, from the Solaris 2.1 source CD ([zenfish/solaris-2.1.src](https://github.com/zenfish/solaris-2.1.src/tree/main/solaris2.1/ow)), on the public disk too; built for Solaris 2, not built here (`build.sh owsrc`) |
 
 SunOS 4.1.4 probes SCSI at boot and has no way to rescan the bus later. A disk attached
 when the emulator starts can be mounted any time after that, with no further reboot.

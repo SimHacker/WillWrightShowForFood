@@ -54,6 +54,9 @@
 #                      kits in /usr/local/lucid, which machine.sh
 #                      'sh /usr/local/lucid/make-lucid.sh' installs, and the rest of the demo
 #                      CD's SunOS part (Energize 2.5, manuals, demos) in /home/lucid
+#   build.sh owsrc     onto the source work image again: OpenWindows 3.1's source, X11/NeWS
+#                      included, from the Solaris 2.1 source CD (github.com/zenfish/solaris-2.1.src),
+#                      in /src/openwin-3.1; not built
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
 #                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
@@ -947,7 +950,23 @@ lucid() {
 	$U check "$SYS"
 }
 
+# OpenWindows 3.1's source (Sun, 1992), X11/NeWS 3.1 included: the xnews server with Josh
+# Siegel's PostScript interpreter (bin/xnews: libnucleus, libNeWS, libcscript, libshapes, the
+# Folio and Type1 font rasterizers, the X11 server), the PostScript it loads (etc/NeWS, TNT in
+# etc/NeWS/tnt), libcps and libwire, XView, OLIT, the DeskSet, the clients, fonts and man pages.
+# It is the Solaris 2.1 source CD's ow/ (github.com/zenfish/solaris-2.1.src, solaris2.1/ow, in
+# $W/dl/ow3-src), built for SunOS 5 (config/OS/SunOSSVR4), so it is not built here: it is on the
+# source disk to read, beside the OpenWindows 3.0 that runs. Also onto a work image: build.sh owsrc.
+owsrc() {
+	local OW=$W/dl/ow3-src/repo/solaris2.1/ow P="--part h"
+	test -f "$OW/config/OWversion"
+	pack "$OW" "$T/owsrc.tar"
+	$U rm "$SRC" /openwin-3.1 $P 2>/dev/null || true
+	install_tar "$SRC" "$T/owsrc.tar" /openwin-3.1 0 10 $P
+	$U check "$SRC"
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid | owsrc) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid|owsrc" >&2; exit 2 ;;
 esac
