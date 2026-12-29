@@ -3,7 +3,7 @@
 // `boot ptr` reads DSKDMP off paper tape, then `its` and Altmode G start the system.
 //
 //   node scripts/ka10-its.mjs [workdir] [--rung simh|halves] [--login NAME] [--history N] [--seconds S]
-//                             [--fuzz DIAL] [--cmd TEXT --wait TEXT]... [--save ZIP [--check TEXT] [--expect TEXT]]
+//                             [--fuzz DIAL] [--type-ms N] [--cmd TEXT --wait TEXT]... [--save ZIP [--check TEXT] [--expect TEXT]]
 //
 // After logging in, each --cmd is typed with a Return and the console is run until it prints
 // the --wait that follows it, so `--cmd :macsym --wait "(C1)" --cmd "diff(x^3,x);" --wait "(C2)"`
@@ -46,6 +46,9 @@ const rung = flag("--rung", "simh");
 const fuzz = flag("--fuzz", "");
 const save = flag("--save", "");
 const paperFrom = flag("--paper-from", "");
+// --type-ms N types a --cmd a key at a time, N simulated milliseconds apart, for a program that
+// echoes as it reads, like TECO, where a long line typed at once overflows ITS's input buffer.
+const typeMs = Number(flag("--type-ms", "0"));
 const unescapeText = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 64));
 // The --check text takes the same \e and ^X as --cmd: ^L is a screen editor's redisplay.
 const checkText = unescapeText(flag("--check", "LOOK"));
@@ -161,7 +164,13 @@ if (ok) {
 			if (!ok) break;
 			if (c.text === paperFrom) paperStart = m.output.length;
 			mark = m.output.length;
-			m.cty.type(`${c.text}\r`);
+			if (typeMs > 0) {
+				for (const ch of `${c.text}\r`) {
+					m.cty.type(ch);
+					const tk = cpu.events.now;
+					while (cpu.events.now < tk + (typeMs / 1000) * ticksPerSecond) cpu.run(1_000);
+				}
+			} else m.cty.type(`${c.text}\r`);
 			if (c.wait) ok = runUntil(c.wait, mark);
 			else {
 				const t3 = cpu.events.now;

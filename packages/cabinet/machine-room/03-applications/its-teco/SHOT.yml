@@ -1,0 +1,3 @@
+# PDP-10 TECO: its shot section. Minsky's machine, a few steps of it.
+
+shot: { from: paper, steps: [{ start: true }, { type: "8<htmbqq=>\e\e\r" }, { wait: "&" }] }

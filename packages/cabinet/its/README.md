@@ -71,6 +71,7 @@ or `--expect`):
 | `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
 | `haunt.zip` | `--cmd :haunt --wait 'played before' --cmd no --wait 'next bus stop.' --paper-from :haunt --check look --expect 'bus stop'` |
 | `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --check ':zork' --expect 'West of House'` |
+| `teco.zip` | `--type-ms 30 --cmd :teco --wait '&'`, then Minsky's program a line at a time (`MINSKY_UTM` in apps/ties/src/lib/its-programs.js), `--paper-from :teco --check 'ht\e\e' --expect yyAyyAyy` |
 
 Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot
 does for `home` programs, so SAVE works from the snapshot. Its snapshot stops at DDT, and its

@@ -1,0 +1,12 @@
+# PDP-10 TECO: a room of the Machine Room's catalog.
+
+type: room
+id: its-teco
+name: PDP-10 TECO
+short: "TECO 1213"
+also: [applications]
+description: "ITS TECO 1213 on a KA10 PDP-10, the editor EMACS was written in, opening with Marvin Minsky's 1981 Universal Turing Machine already typed in: his 7-state, 4-symbol machine compiled by TECO into its own Q-registers, the tape in the buffer and the point as the head. Run it to its halt at 1,870 steps, or load Christopher Cherniak's busy beaver, adder and counter in Minsky's notation. The guide is a short, unkind introduction to TECO."
+picture: /pictures/shots/its-teco.svg?6f6bd48c
+tags: { year: "1981", system: its, by: mit, topic: emacs }
+guide: packages/cabinet/guides/teco.md
+inherits: [machines/pdp-10]

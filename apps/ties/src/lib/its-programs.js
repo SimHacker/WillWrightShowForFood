@@ -56,6 +56,49 @@ const DIRECTIONS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'northeas
 /** MUD's abbreviations, said in full when your voice reads what you typed: from MUD's own `syn` lists (packages/cabinet/scripts/mud-words.mjs). */
 const MUD_SAYS = mudWords.words;
 
+/**
+ * TECO echoes as it reads, and a long line typed at once overflows ITS's input buffer (it rings
+ * the bell and drops keys), so TECO's lines go in a key at a time, 30 simulated ms apart, as
+ * scripts/ka10-its.mjs --type-ms 30 typed them for the snapshot.
+ * @param {string} text @returns {ItsStep[]}
+ */
+const slowly = (text) => [...text].map((keys) => ({ keys, idle: 0.03 }));
+/** How a TECO command reads on a button: Altmode as $, Control-^ as ^^, Control-] as ^]. @param {string} t */
+const tecoLabel = (t) => t.replace(/\x1b/g, '$').replace(/\x1e/g, '^^').replace(/\x1d/g, '^]').replace(/\x07/g, '^G');
+/** @param {string} text a whole TECO command, ending in two Altmodes @param {string} title @returns {ItsLine} */
+const teco = (text, title) => ({ label: tecoLabel(text), title, steps: command(text) });
+/** A command typed slowly, its last Return waiting for TECO's & prompt. @param {string} text @returns {ItsStep[]} */
+const command = (text) => [...slowly(text), { keys: '\r', wait: '&' }];
+
+/**
+ * Marvin Minsky's TECO Universal Turing Machine, as he posted it to ITS in March 1981
+ * (characters/marvin-minsky/sources/teco-utm/), and the same program with other tables: the
+ * first line inserts the dispatcher, the rows are one state each, as read-write-move-next
+ * quadruples, two search loops compile them into TECO conditionals, X copies them into
+ * Q-registers B and 1 to 7, and the last line lays the tape out round the point, which is the head.
+ * @param {string[]} rows @param {string} tape @returns {string[]} the lines, typed with Return between
+ */
+const utm = (rows, tape) => [
+	'hki1Aul qq+\x1e0:iqm\x1b29iiq',
+	...rows,
+	'\x1bj<sR\x1b;-d-2ciql-\x1e\x1bci"ed\x1e\x1bcii\x1bciuq\'\x1b>',
+	'j<sL\x1b;-d-2ciql-\x1e\x1bci"ed\x1e\x1bcii-2c\x1bciuq\'\x1b>jxblx1lx2lx3lx4lx5lx6lx7hk',
+	tape
+];
+/** Minsky's 7-state, 4-symbol universal machine (AI Memo 33) and the tape his mail gives it: 1,870 steps to halt. */
+export const MINSKY_UTM = utm(
+	['y0L1 00L1 11L2 A1L1', 'y0L1 0yR2 1AR2 AyR6', 'yyL3 00L0 1AL3 A1L4', 'yyL4 0yR5 11L7 A1L4', 'yyR5 0yL3 1AR5 A1R5', 'yyR6 0AL3 1AR6 A1R6', 'y0R7 0yR6 11R7 A0R2'],
+	'iyyAyyAyy\x1b32<i0\x1b>ji110101110000010011011\x1b 1uq\x1b\x1b'
+);
+/** Christopher Cherniak's PCOMP machines (BUSY2.TM, ADD.TM, BCOUNT.TM) in Minsky's notation. */
+const PCOMP_UTM = {
+	busy2: utm(['01R2 11L2', '01L1 11L0'], '12<i0\x1b>j12<i0\x1b>1uq\x1b\x1b'),
+	add: utm(['00R1 10R2', '01L0 11R2'], 'i011101110\x1b8<i0\x1b>j4<i0\x1b>1uq\x1b\x1b'),
+	bcount: utm(['00R1 11L2', '01R1 10L2'], 'i1\x1b8<i0\x1b>j16<i0\x1b>1uq\x1b\x1b')
+};
+/** @param {string[]} lines @param {string} label @param {string} title @returns {ItsLine} */
+const tecoLoad = (lines, label, title) => ({ label, title, steps: command(lines.join('\r')) });
+
 /** @param {string} text @param {string} title @returns {ItsLine} */
 const line = (text, title) => ({ label: text, keys: `${text}\r`, title });
 
@@ -197,6 +240,29 @@ export const PROGRAMS = [
 		view: 'display',
 		// TEACH-EMACS writes its copy of the tutorial into the login's directory.
 		home: true
+	},
+	{
+		id: 'teco',
+		title: 'TECO',
+		about: "ITS TECO 1213, the editor EMACS is written in, with Marvin Minsky's 1981 Universal Turing Machine already typed in: his 7-state, 4-symbol machine compiled into Q-registers 1 to 7, the dispatcher in B, and its tape in the buffer, where the point is the head. TECO prompts with &. A command ends with two Altmodes, shown as $$. Run it, step it, count its steps, or load one of Christopher Cherniak's machines instead. Control-G stops a run; Control-Z goes back to DDT.",
+		start: [{ keys: ':teco\r', wait: '&' }, ...command(MINSKY_UTM.join('\r'))],
+		quit: { label: '^Z :kill', title: 'Back to DDT, and kill TECO', steps: [{ keys: '\x1a', wait: ')' }, { keys: ':kill\r', wait: '*' }] },
+		lines: [
+			teco('ht\x1b\x1b', 'Type the whole buffer: the tape'),
+			teco('.=\x1b\x1b', 'Where the point is: the head, between two cells'),
+			teco('htmbqq=\x1b\x1b', 'One step: type the tape, run the dispatcher in Q-register B, type the new state'),
+			teco('<htmbqq=>\x1b\x1b', "Minsky's own loop: step until state 0, which has no macro, stops TECO with an error. That error is the halt"),
+			teco('20<htmbqq=>\x1b\x1b', 'Twenty steps, for BCOUNT, which never halts'),
+			teco('0uc<mb%c\x1b>\x1b\x1b', 'Run to the halt without typing anything, counting the steps in Q-register C'),
+			teco('qc=\x1b\x1b', 'How many steps that took: 1870 for Minsky\'s machine'),
+			teco('ft\x1d1\x1b\x1b', "State 1 as Minsky's search loops compiled it: four TECO conditionals"),
+			teco('2 2=\x1b\x1b', 'Arithmetic: a space is a plus sign'),
+			{ label: '^G', keys: '\x07', title: 'Stop a run' },
+			tecoLoad(MINSKY_UTM, "Minsky's UTM", "Type Minsky's 1981 program in again: his machine and its tape"),
+			tecoLoad(PCOMP_UTM.busy2, 'BUSY2', "Cherniak's 2-state busy beaver: 6 steps, 4 ones"),
+			tecoLoad(PCOMP_UTM.add, 'ADD', "Cherniak's unary adder, 3 + 3: 5 steps"),
+			tecoLoad(PCOMP_UTM.bcount, 'BCOUNT', "Cherniak's binary counter, which counts forever")
+		]
 	},
 	{
 		id: 'zork',
