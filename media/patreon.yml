@@ -1,9 +1,18 @@
 # /packs/media/patreon/ on hyperties.org: what is there, made by packages/cabinet/scripts/media-upload.sh.
 # The files are not in git; this says what each one is. Don't edit: upload again.
 url: https://hyperties.org/packs/media/patreon/
-uploaded: 2026-12-29T16:38:18Z
+uploaded: 2026-12-29T16:41:58Z
 files:
   - { path: "hyperlook-simcity-monster.png", bytes: 57105, sha1: 1a32aceeb68fb7ee3780e5709332bcc4c2862539 }
+  - { path: "miyamoto-controller.png", bytes: 449648, sha1: dfd89df515e30b791458a2701da3271ae68162a7 }
+  - { path: "miyamoto-ds-friends-1.png", bytes: 250362, sha1: 26c7d49fa9f85909cddce64a9cccb78e79660479 }
+  - { path: "miyamoto-ds-friends-2.png", bytes: 254312, sha1: 5f1f7436662f6c9819f2a14dd7e10a478074a777 }
+  - { path: "miyamoto-ds-girl.png", bytes: 308736, sha1: 1d9271f1b1cc93deab82c852b2840034d25b6e8e }
+  - { path: "miyamoto-ds-granddaughter.png", bytes: 319291, sha1: 5f1b2c270eda1d389a0fcb18344ecdb552f19134 }
+  - { path: "miyamoto-ds-grandfather.png", bytes: 289091, sha1: 80abc9f2f4e56974dee583d968f0842211c6112c }
+  - { path: "miyamoto-games-slide.png", bytes: 720974, sha1: 1cf76f98a29e49a0c90c289b797ad0f878c2444f }
+  - { path: "miyamoto-laughing-with-kids.png", bytes: 582680, sha1: de4d0c68a51a543c02f215a8ecb1153bd8df8106 }
+  - { path: "miyamoto-wii-player.png", bytes: 345106, sha1: 4aed1663676ed453bdc0f8b7c6b1894b26f3fe6e }
   - { path: "news-psh-was-here.png", bytes: 33011, sha1: 4bf74b027a420d1448bb567d813b3634fccf45b8 }
   - { path: "samp-compact-radial-layout.png", bytes: 326729, sha1: a5d5c5ee232dc298b55896ea4a5b725d3ec786ee }
   - { path: "simcity-x11-eco.png", bytes: 49916, sha1: 41aa09bd72b89fc0b65f57119120d7b748e99f13 }
