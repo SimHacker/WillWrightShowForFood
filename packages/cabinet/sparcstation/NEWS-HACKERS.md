@@ -5,7 +5,8 @@ the old software again, how, and what is still broken. The machine is an emulate
 in a web page, running SunOS 4.1.4 with all three NeWS servers on its disk, the NeWS
 workstation of [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md). Everything here was found and checked on
 that machine, by scripts that type into it and read its screen and its serial port
-([RECIPES.md](RECIPES.md)).
+([RECIPES.md](RECIPES.md)). What NeWS was, who made it and why it lost, from Don's accounts on
+Hacker News, is [NEWS-HISTORY.md](NEWS-HISTORY.md).
 
 ## The goal
 
