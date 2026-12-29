@@ -4,6 +4,9 @@ T. H. Myer (BBN) and I. E. Sutherland (Harvard; also BBN).
 *Communications of the ACM* **11**(6), June 1968, pp. 410–414.
 CR: 2.44, 6.22, 6.29, 6.35. ARPA Order 627.
 
+PDF, kept here: [1968-06-myer-sutherland-design-of-display-processors.pdf](1968-06-myer-sutherland-design-of-display-processors.pdf)
+(the Stanford CVA course copy; its first page opens with the end of the article before it).
+
 PDF (Stanford CVA course copy — the URL carapace posted):
 http://cva.stanford.edu/classes/cs99s/papers/myer-sutherland-design-of-display-processors.pdf
 
@@ -12,7 +15,7 @@ https://www2.cs.arizona.edu/~cscheid/reading/myer-sutherland-design-of-display-p
 
 ACM DL: https://dl.acm.org/doi/10.1145/363347.363368
 
-Wikipedia: [Wheel of reincarnation (computing)](https://en.wikipedia.org/wiki/Wheel_of_reincarnation_(computing))
+The Jargon File: [wheel of reincarnation](http://www.catb.org/jargon/html/W/wheel-of-reincarnation.html)
 
 This is the paper. Do not dump it here. The OCR that sometimes travels with it
 prepends a *different* CACM article (half-duplex ACK / alternation bits). That
