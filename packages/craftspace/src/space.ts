@@ -247,13 +247,41 @@ export class Space {
 		// A value nearly everything shown has sorts nothing, so it gets no magnet.
 		const shown = this.shown().length;
 		const top = [...counts].filter(([, n]) => n < shown * 0.9 || counts.size === 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
-		// Room for each magnet's cluster: its things at their grown size, packed, around a circle.
-		const grown = this.o.baseSize * (1 + this.o.grow);
-		const r = Math.max(200, grown * Math.sqrt(this.shown().length) * 1.2);
+		const r = this.ringRadius();
 		this.magnets = top.map(([value], i) => {
 			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
 			return new Magnet(`${facet}:${value}`, value, { radius: FAR, strength: 2, scoreMin: 0.8 }, { x: Math.cos(a) * r, y: Math.sin(a) * r }, facet);
 		});
+		return this.magnets;
+	}
+
+	/** The circle magnets go around: room for each one's cluster, its things at their grown size, packed. */
+	ringRadius(): number {
+		const grown = this.o.baseSize * (1 + this.o.grow);
+		return Math.max(200, grown * Math.sqrt(this.shown().length) * 1.2);
+	}
+
+	/**
+	 * Magnets for a list of searches, in order around a big circle, replacing the magnets there
+	 * were. A search is words ("pie menus"), or one value of a facet ("people:alan-kay"), which
+	 * pulls only what has that value. `center` is one more search, in the middle of the circle; a
+	 * single search with no center goes in the middle itself.
+	 */
+	magnetsAround(searches: readonly string[], center?: string): Magnet[] {
+		const list = searches.map((q) => q.trim()).filter(Boolean);
+		const mid = center?.trim() || (list.length === 1 ? list.shift() : undefined);
+		const r = this.ringRadius();
+		const make = (q: string, at: Vec, i: number) => {
+			const fv = /^([a-z][\w-]*):(.+)$/i.exec(q);
+			return fv
+				? new Magnet(`${fv[1]}:${fv[2]}`, fv[2], { radius: FAR, strength: 2, scoreMin: 0.8 }, at, fv[1])
+				: new Magnet(`search:${q}:${i}`, q, { radius: FAR, strength: 2 }, at);
+		};
+		this.magnets = list.map((q, i) => {
+			const a = (i / list.length) * 2 * Math.PI - Math.PI / 2;
+			return make(q, { x: Math.cos(a) * r, y: Math.sin(a) * r }, i);
+		});
+		if (mid) this.magnets.unshift(make(mid, { x: 0, y: 0 }, list.length));
 		return this.magnets;
 	}
 

@@ -4,7 +4,8 @@
 	// entry can name a pack instead (runs.collection, a /packs/craftspace/<id>/ directory with
 	// things.json and arrangement.json, made by packages/craftspace/scripts/spacecraft-export.mjs):
 	// then the space starts from the pack's arrangement. A thing opens in a new tab, so the space
-	// stays as it is.
+	// stays as it is. The page's URL can set the view: ?show=, &magnet=, &center=, &facet=
+	// (craftspace/view-url.js).
 	import { catalogCollection } from '@wwsff/craftspace';
 	import { catalog, CATALOG_BASE } from '$lib/catalog.js';
 	import { guidePage } from '$lib/repo-docs.js';
@@ -39,6 +40,7 @@
 			id={entry?.id ?? 'machine-room'}
 			height="calc(100vh - 160px)"
 			onopen={open}
+			url
 			thingItemsLabel={pack ? 'Archive' : 'Catalog'}
 			thingItems={(t, ctx) =>
 				pack

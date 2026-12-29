@@ -100,6 +100,25 @@ let go, or let go in place and click one.
 - **Search magnet** adds a magnet for any words. It pulls everything whose title,
   description or tags contain them.
 
+## Links to a view
+
+A link can open CraftSpace already sorted. Its address carries the view as search parameters:
+
+- `show=` a tag expression, the same as the Show field: what shows, the rest shrinking to dots.
+- `magnet=` a magnet, once for each: words (`magnet=pie menus`) or one value of a facet
+  (`magnet=topic:education`). They go in order around a big circle, the first at the top. A
+  single magnet goes in the middle.
+- `center=` one more magnet, in the middle of the circle.
+- `facet=` with no magnets: a magnet on each of the facet's commonest values, like
+  **Magnets for**.
+
+For example, `?show=topic:education&center=topic:education&magnet=system:squeakjs&magnet=system:its`
+shows the education programs, gathered in the middle, with SqueakJS and ITS on the circle.
+
+A link's view takes the place of the arrangement your browser kept. **Link** in the bar puts the
+view you have in the address bar and copies it: what shows and its magnets, which go around the
+circle again when the link opens (a magnet near the middle stays in the middle).
+
 ## The world
 
 The buttons act on everything at once:

@@ -37,16 +37,24 @@
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
 	import { linkPie, magnetPie, spacePie, thingPie } from './pies.js';
+	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
 	/** @typedef {import('@wwsff/craftspace').Arrangement} Arrangement */
 
 	/**
+	 * `url`: the page's URL can set the view (view-url.js: ?show=, &magnet=, &center=, &facet=),
+	 * taking the place of the arrangement kept in this browser, and the bar's Link copies the
+	 * view as such a URL.
 	 * `thingItems` gives the collection's own pie items for a thing, put in a slice of their own
 	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
-	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string }}
+	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More' } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false } = $props();
+
+	/** The magnets a URL asked for, around a circle, kept through new views until a facet is picked from the bar. @type {{ magnets: string[], center: string } | null} */
+	let pinned = null;
+	let linkNote = $state('');
 
 	/** Stacks opened to show their places, by thing id. */
 	const opened = new Set();
@@ -214,7 +222,16 @@
 			arr = JSON.parse(localStorage.getItem(KEY) ?? 'null');
 		} catch {}
 		arr ??= initial;
-		if (arr?.version === 1) {
+		const asked = url ? viewFromUrl(location.search) : null;
+		if (asked) {
+			// A link's view: what it shows, its magnets around a circle or a facet's.
+			show = asked.show;
+			if (asked.magnets.length || asked.center) pinned = { magnets: asked.magnets, center: asked.center };
+			else if (asked.facet) chosen = asked.facet;
+			space.setVisible(shownBy);
+			count = space.shown().length;
+			placeMagnets();
+		} else if (arr?.version === 1) {
 			space.restore(arr);
 			readWorld();
 		} else space.magnetsFor(chosen);
@@ -233,11 +250,8 @@
 		space.setVisible(shownBy);
 		count = space.shown().length;
 		// A typed view picks the facet that sorts what it shows best, as a folder does.
-		if (show.trim()) chosen = bestFacet(space.shown().map((b) => b.thing), facets) ?? chosen;
-		space.magnets = [];
-		if (chosen) space.magnetsFor(chosen);
-		// No facet: no magnets, a grid to start from, for people to add magnets to.
-		else space.grid();
+		if (show.trim() && !pinned) chosen = bestFacet(space.shown().map((b) => b.thing), facets) ?? chosen;
+		placeMagnets();
 		// A new view fits the camera to what it shows; F follows your avatar again.
 		if (ease) {
 			follow = false;
@@ -253,6 +267,34 @@
 		shownBy;
 		if (space) applyVisible(true);
 	});
+
+	/** A link's magnets around a circle; else magnets for the chosen facet; else none, and a grid to start from, for people to add magnets to. */
+	function placeMagnets() {
+		space.magnets = [];
+		if (pinned) space.magnetsAround(pinned.magnets, pinned.center);
+		else if (chosen) space.magnetsFor(chosen);
+		else space.grid();
+	}
+
+	/** Copy this view as a link: what shows and the magnets there are now (where they sit is left to the circle). */
+	async function copyLink() {
+		const ms = space.magnets.map(magnetSpec);
+		const mid = space.magnets.find((m) => Math.hypot(m.position.x, m.position.y) < space.ringRadius() / 4);
+		const href = urlForView(location.href, {
+			show,
+			center: mid && space.magnets.length > 1 ? magnetSpec(mid) : '',
+			magnets: mid && space.magnets.length > 1 ? ms.filter((m) => m !== magnetSpec(mid)) : ms,
+			facet: chosen
+		});
+		history.replaceState(history.state, '', href);
+		try {
+			await navigator.clipboard.writeText(href);
+			linkNote = 'link copied';
+		} catch {
+			linkNote = 'link in the address bar';
+		}
+		setTimeout(() => (linkNote = ''), 2500);
+	}
 
 	/** The toggles from the world, after a restore. */
 	function readWorld() {
@@ -811,8 +853,8 @@
 	// The bar.
 
 	function byFacet() {
-		space.magnets = [];
-		if (chosen) space.magnetsFor(chosen);
+		pinned = null;
+		placeMagnets();
 		wake();
 	}
 	function addSearch() {
@@ -908,7 +950,8 @@
 		<button type="button" class:on={crystal} aria-pressed={crystal} title="Diffusion-limited aggregation: things wander and stick to what has stuck, growing crystals from the magnets" onclick={toggleCrystal}>Crystal</button>
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
-		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}</span>
+		{#if url}<button type="button" onclick={copyLink} title="Copy a link that opens this view: what shows, and its magnets around a circle">Link</button>{/if}
+		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}{linkNote ? `, ${linkNote}` : ''}</span>
 		<span class="note keys" title="Click the space first">Right press: pie menus · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>
 	</div>
 	<div class="stage" bind:this={box} style:height>

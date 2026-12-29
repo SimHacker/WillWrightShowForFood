@@ -490,3 +490,32 @@ test("a hop goes to the nearest neighbor in that direction and lands on it", asy
 		assert.equal(me.on, to.thing.id);
 	}
 });
+
+test("magnets around a circle, from a list of searches: one in the middle, the rest in order around it", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 24 }, (_, i) => thing({ id: `r${i}`, title: i % 2 ? "pie menus" : "cellular automata", facets: { people: [i % 3 ? "alan-kay" : "don-hopkins"] } }));
+	const s = new Space(things);
+	const ms = s.magnetsAround(["pie", "cellular", "people:don-hopkins"], "people:alan-kay");
+	assert.equal(ms.length, 4);
+	assert.deepEqual(ms[0]!.position, { x: 0, y: 0 }, "the center is in the middle");
+	assert.equal(ms[0]!.facet, "people");
+	assert.equal(ms[0]!.search, "alan-kay");
+	const r = s.ringRadius();
+	for (const m of ms.slice(1)) assert.ok(Math.abs(Math.hypot(m.position.x, m.position.y) - r) < 1e-6, `${m.search} is on the circle`);
+	assert.ok(ms[1]!.position.y < 0 && Math.abs(ms[1]!.position.x) < 1e-6, "the first goes at the top");
+	assert.equal(ms[1]!.facet, undefined, "words are a search");
+	// What the middle magnet pulls gathers nearer the middle than what a magnet on the circle pulls.
+	const t2 = Array.from({ length: 24 }, (_, i) => thing({ id: `q${i}`, facets: { people: [i % 2 ? "alan-kay" : "don-hopkins"] } }));
+	const s2 = new Space(t2);
+	s2.magnetsAround(["people:don-hopkins"], "people:alan-kay");
+	s2.settle(3000);
+	const mean = (who: string) => {
+		const bs = s2.bodies.filter((b) => b.thing.facets.people![0] === who);
+		return bs.reduce((n, b) => n + Math.hypot(b.x, b.y), 0) / bs.length;
+	};
+	// One search alone goes in the middle.
+	const one = s.magnetsAround(["people:alan-kay"]);
+	assert.equal(one.length, 1);
+	assert.deepEqual(one[0]!.position, { x: 0, y: 0 });
+	assert.ok(mean("alan-kay") < mean("don-hopkins"), "what the middle magnet pulls gathers in the middle");
+});
