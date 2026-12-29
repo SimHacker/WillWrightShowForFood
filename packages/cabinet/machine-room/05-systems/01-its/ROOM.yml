@@ -4,6 +4,6 @@ type: room
 id: its
 name: PDP-10 ITS
 description: "MIT's Incompatible Timesharing System on a KA10 PDP-10, from the PDP-10/its project's packs: logged in, at DDT's star prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS."
-picture: /pictures/shots/its.svg?0fc15ef4
+picture: /pictures/shots/its.svg?4bfa7cd9
 tags: { year: "1967", system: its, by: mit }
 inherits: [machines/pdp-10]
