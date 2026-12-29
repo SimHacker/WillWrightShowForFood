@@ -8,7 +8,8 @@ scripts that fetch, build and upload them are in the repo.
 
 For a map of the whole SPARC and NeWS work, from the emulator to the deploy, start with
 [WORK-CONTEXT.md](WORK-CONTEXT.md). For the history of NeWS itself, the people and the
-ideas, [NEWS-HISTORY.md](NEWS-HISTORY.md).
+ideas, [NEWS-HISTORY.md](NEWS-HISTORY.md); for X11 and window managers, owm among them,
+[X11-AND-WINDOW-MANAGERS.md](X11-AND-WINDOW-MANAGERS.md).
 
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
 controller and the cgthree's color map, and the serial console driven over a socket. SunOS 4.1.3

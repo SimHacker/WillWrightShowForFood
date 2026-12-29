@@ -1,0 +1,152 @@
+# X11 and window managers: the X-Windows Disaster, owm, and putting the frame first
+
+The X Window System is the network window system almost every Unix has run since the late 1980s.
+Don Hopkins has programmed it since X10 in 1986, wrote "The X-Windows Disaster", the X chapter of
+*The UNIX-HATERS Handbook* (1994), and at Sun helped write owm, an X11 window manager in NeWS
+PostScript. On Hacker News he has explained, many times and at length, what is wrong with how X
+manages windows, what NeWS did instead, why Wayland didn't fix it, and what a window manager should
+be. This page gathers those explanations, with links to the originals.
+
+The NeWS side of the story is [NEWS-HISTORY.md](NEWS-HISTORY.md). owm itself runs in the Machine
+Room, framing X windows on the emulated OpenWindows 3 workstation
+([NEWS-HACKERS.md](NEWS-HACKERS.md)).
+
+## The people
+
+- **[David Rosenthal](../../../characters/david-rosenthal/README.md)** wrote the ICCCM, X's
+  conventions for clients and window managers, and was also one of NeWS's architects, with James
+  Gosling. ([Wikipedia](https://en.wikipedia.org/wiki/David_S._H._Rosenthal))
+- **[Jim Gettys](https://en.wikipedia.org/wiki/Jim_Gettys)**, an original X architect, later
+  worked on the One Laptop per Child and its Sugar interface, built on GTK and Cairo.
+- **Niels Mayer** wrote WINTERP, XLisp with Motif, which he called "client-side NeWS without the
+  PostScript imaging model". ([WINTERP](http://nielsmayer.com/winterp/))
+- **[Brad Myers](../../../characters/brad-myers/README.md)**, at Carnegie Mellon, teaches
+  interaction techniques, pie menus among them.
+
+## 1986: theta menus on X10
+
+Don started programming X10 in June 1986. His first X10 program tested pie menus, which he then
+called theta menus. He modified uwm, X10's window manager, to support pie menus defined in your
+`.uwmrc`, and joined it to Mitch Bradley's Forthmacs, so the window manager could be programmed
+interactively in Forth. That window manager ran the 1988 experiment comparing pie and linear menus.
+
+- [Theta menus, the first test](https://donhopkins.com/home/pub/piemenus/theta-menus/)
+- [The pie menu uwm, its Forth and C](https://donhopkins.com/home/archive/piemenu/uwm/)
+- [The X10 pie menu window manager, on video](https://www.youtube.com/watch?v=IJhvB6kwmog)
+- [The 1988 experiment](https://donhopkins.medium.com/an-empirical-comparison-of-pie-vs-linear-menus-466c6fdbba4b)
+
+## The X-Windows Disaster
+
+Don wrote the X chapter of *The UNIX-HATERS Handbook*, published in 1994. He spelled it
+"X-Windows" on purpose, to annoy X fanatics, a habit he took up in June 1988 after reading "Things
+That Happen When You Say 'X Windows'" in *XNextEvent*, the X User's Group newsletter; the
+chapter's last sentence says so. The Medium version fixes typos and adds a flyer handed out at the
+X conference.
+
+Its best-known section is on the ICCCM, "Ice Cubed", which "tries to cover everything the X
+designers forgot and tries to fix everything they got wrong", too late, since window managers and
+toolkits were already written.
+
+- [The X-Windows Disaster, on Medium](https://donhopkins.medium.com/the-x-windows-disaster-128d398ebd47)
+- [The ICCCM section](https://www.donhopkins.com/home/catalog/unix-haters/x-windows/i39l.html)
+- [The Motif section](https://www.donhopkins.com/home/catalog/unix-haters/x-windows/motif.html)
+- [The UNIX-HATERS Handbook](https://en.wikipedia.org/wiki/The_UNIX-HATERS_Handbook)
+
+## The window manager in the wrong place
+
+In X, the window manager is a separate process, talking to the server over an asynchronous
+protocol. That is baked in at a low level, with the ICCCM added as an afterthought, and mouse
+grabs and server grabs as band-aids that cause problems of their own. An outboard window manager
+can't reliably know where the next click or keystroke should go.
+
+NeWS was designed from SunDew on to deliver input events synchronously to all applications. A
+window manager in the server can handle each event at once, give feedback without context
+switches, and support type-ahead and mouse-ahead: when a click changes the focus or raises a
+window, the keystrokes after it go where the user meant. Window systems since then drop or
+misdeliver those events, and train users to click slowly and wait.
+
+- [The tooltip bug fixed after 22 years, and why](https://news.ycombinator.com/item?id=37829387)
+
+## owm: X windows in NeWS frames
+
+When Sun merged X11 and NeWS into one server, X11/NeWS, the X people wanted NeWS windows wrapped
+in X frames by olwm. The NeWS people did the opposite, and wrote owm, an ICCCM window manager in
+object-oriented PostScript, that wrapped X windows in NeWS frames: tabbed windows with jutting
+title tabs, pie menus in round windows, rooms, a scrolling virtual desktop with a map, and several
+displays. Sun never released it. It runs in the Machine Room.
+
+- [owm.ps](https://donhopkins.com/home/archive/NeWS/owm.ps.txt)
+- [Who should manage the windows, X11 or NeWS?](https://donhopkins.com/home/archive/NeWS/uwm.extensions.txt)
+- [NEWS-HACKERS.md, OpenWindows 3 with owm](NEWS-HACKERS.md#the-three-servers)
+
+## Tabs on the side
+
+Don implemented tabbed windows in 1988, for NeWS and for UniPress Emacs, with the tabs on the side
+of the window rather than along the top: text is wider than it is tall, so side tabs read like a
+vertical menu of open windows, many fit on the screen, and each tab pops up a pie menu of window
+commands even when its window is hidden. Browsers rediscovered side tabs decades later.
+
+- [Side tabs](https://news.ycombinator.com/item?id=8042726)
+- [Tree Style Tabs](https://news.ycombinator.com/item?id=18837730)
+
+## The frame should come first
+
+In X, the client comes first, and the window manager slaps a generic frame around it, one client
+per frame, customized only through ICCCM properties. Don's view is that this puts the cart before
+the donkey. Frames should be like HyperCard stacks: built and scripted by the user, holding any
+mix of clients, widgets and scripts, saved and restored and traded. The plan in 1991 was to make
+HyperLook the window manager, so several X clients and NeWS components could share one
+task-oriented window. Sun cancelled NeWS first.
+
+In SimCity for HyperLook, map and editor views could be copied into other stacks while running, and
+a clock pasted into SimCity, its look edited in a PostScript drawing editor.
+
+- [HyperLook and SimCity, in NEWS-HISTORY.md](NEWS-HISTORY.md#hyperlook-and-simcity-on-it)
+
+## Wayland didn't fix it
+
+Wayland bundles the window manager with the compositor, and has no extension language. Being
+better than X isn't enough to displace it, NeWS showed, and Wayland is not much better and worse in
+some ways. It should have been extensible, as NeWS was with PostScript, Emacs with Lisp, Blender
+with Python and browsers with JavaScript.
+
+- [Wayland](https://en.wikipedia.org/wiki/Wayland_(protocol))
+
+## The browser is the window system now
+
+Don's answer to what a modern window system should be: the web browser itself, run on the
+hardware, with JavaScript, WebAssembly, Canvas, WebGL, WebGPU and WebRTC. The roles have flipped:
+a remote app on a web server sends JavaScript to the browser and shaders to the GPU, the
+programmable middleman next to the display that NeWS was. In 2013 he tried it on the Mac, making
+the Slate window manager's hidden WebView a transparent topmost window that drew tabs and pie menus
+over other applications' windows.
+
+- [The Slate experiment](https://github.com/jigish/slate/issues/322)
+
+## What X left that is good
+
+Cairo, which began as Xr, an X rendering extension, and became an independent 2D graphics library
+used by browsers and GTK. Don used it for Micropolis's first tile engine, a C++ module wrapped with
+SWIG so Python GTK applications could pass it a Cairo context to draw cities on directly.
+
+- [Cairo](https://en.wikipedia.org/wiki/Cairo_(graphics))
+- [MicropolisCore](https://github.com/SimHacker/MicropolisCore)
+
+## The originals on Hacker News
+
+| Date | Thread | Comment |
+|---|---|---|
+| 16 July 2014 | Side Tabs | [Tabs on the side, 1988](https://news.ycombinator.com/item?id=8042726) |
+| 25 September 2017 | X and NeWS history | [NeWS 1.1, X11/NeWS and owm](https://news.ycombinator.com/item?id=15327339) |
+| 6 January 2019 | Tree Style Tabs | [Tabbed windows in NeWS](https://news.ycombinator.com/item?id=18837730) |
+| 6 March 2020 | The X-Windows Disaster | [The flyer and XNextEvent](https://news.ycombinator.com/item?id=22501380) |
+| 6 March 2020 | The X-Windows Disaster | [X10, uwm in Forth, owm](https://news.ycombinator.com/item?id=22501696) |
+| 6 March 2020 | The X-Windows Disaster | [Why have a window system at all?](https://news.ycombinator.com/item?id=22506237) |
+| 17 March 2020 | NsCDE | [UIL, WINTERP and Motif](https://news.ycombinator.com/item?id=22610342) |
+| 4 November 2021 | How X Window Managers Work | [The long one: Wayland, HyperLook as window manager, the browser](https://news.ycombinator.com/item?id=29105919) |
+| 10 October 2023 | Firefox tooltip bug fixed after 22 years | [Synchronous input](https://news.ycombinator.com/item?id=37829387) |
+| 28 November 2023 | RHEL 10, Wayland and Xorg | [The frame should come first](https://news.ycombinator.com/item?id=38445174) |
+| 25 June 2025 | Ancient X11 scaling technology | [Cairo, Jim Gettys and Micropolis](https://news.ycombinator.com/item?id=44375165) |
+| 16 March 2026 | Separating the Wayland compositor and window manager | [Everything old is new again](https://news.ycombinator.com/item?id=47397280) |
+
+↑ [NEWS-HISTORY.md](NEWS-HISTORY.md) · [NEWS-HACKERS.md](NEWS-HACKERS.md) · [SPARCSTATION.md](../SPARCSTATION.md)

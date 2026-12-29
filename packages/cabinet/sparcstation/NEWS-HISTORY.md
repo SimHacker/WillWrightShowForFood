@@ -195,4 +195,4 @@ motherboard with Scheme in place of PostScript, built on Xerox PARC's Portable C
 | 9 January 2023 | Alan Kay on web browsers, NeWS and HyperCard | [The SunDew discussion](https://news.ycombinator.com/item?id=34305868) |
 | 20 February 2026 | Breadboard, a modern HyperCard | [HyperLook's removable editor and free runtime](https://news.ycombinator.com/item?id=47091992) |
 
-↑ [SPARCSTATION.md](../SPARCSTATION.md) · [NEWS-HACKERS.md](NEWS-HACKERS.md) · [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md)
+↑ [SPARCSTATION.md](../SPARCSTATION.md) · [X11-AND-WINDOW-MANAGERS.md](X11-AND-WINDOW-MANAGERS.md) · [NEWS-HACKERS.md](NEWS-HACKERS.md) · [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md)
