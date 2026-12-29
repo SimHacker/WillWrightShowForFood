@@ -5,6 +5,10 @@ zoom. Searches act like magnets: each one pulls the things that match it, and th
 thing matches, the bigger it grows. Here the collection is the Machine Room's own catalog, starting with a magnet for each machine, each thing on exactly one:
 every machine, operating system, program and world in it, each with its picture.
 
+On every folder's page the map is the CraftSpace Map, closed until you open it. A link with
+`?map` opens it at once: [hyperties.org/machine/games/?map](https://hyperties.org/machine/games/?map)
+shows the games, [hyperties.org/machine/?map](https://hyperties.org/machine/?map) the whole catalog.
+
 CraftSpace is a fresh start on SpaceCraft, an explorer for the Internet Archive's book
 collections that Don Hopkins built with Ben Cerveny in Unity. The design and the code are in
 [packages/craftspace](../../craftspace/README.md).

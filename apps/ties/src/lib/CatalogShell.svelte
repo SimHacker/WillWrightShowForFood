@@ -64,6 +64,12 @@
 		const query = new URLSearchParams(search);
 		solo = query.has('solo');
 		if (solo) sidebar = false;
+		// `?map`: a link that shows a folder's CraftSpace Map first, open and in view. Without it
+		// the Map starts closed, so a first visit is not a wall of moving things.
+		if (query.has('map')) {
+			mapOpen = true;
+			requestAnimationFrame(() => mapEl?.scrollIntoView({ block: 'start' }));
+		}
 		document.documentElement.classList.remove('solo');
 		const program = home ? query.get('program') : null;
 		const old = program ? entryForProgram(program) : undefined;
@@ -128,6 +134,8 @@
 
 	/** The Map above a folder's page: closed at first, then as the reader leaves it. */
 	let mapOpen = $state(false);
+	/** @type {HTMLDetailsElement | undefined} */
+	let mapEl = $state();
 
 	let view = $state(/** @type {'tree' | 'list' | 'facet'} */ ('tree'));
 	let text = $state('');
@@ -667,7 +675,7 @@
 			<!-- The Map: one space for the whole catalog, every folder a view of it, what is elsewhere
 			     shrunk to dots. Closed at first, so the page reads as it always has; it stays open
 			     from folder to folder once opened, and is built only when open. -->
-			<details class="space" bind:open={mapOpen}>
+			<details class="space" bind:open={mapOpen} bind:this={mapEl}>
 				<summary title="The whole catalog as a space you move around in, arranged by magnets (CraftSpace)">CraftSpace Map</summary>
 				{#if mapOpen}
 				<CraftSpaceView
