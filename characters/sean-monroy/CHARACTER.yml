@@ -1,0 +1,32 @@
+# Sean Monroy: invitation portrayal. NOT Sean Monroy.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: sean-monroy
+name: "Sean Monroy"
+type: person
+layer: invitation
+signifier: "👤"
+status: living
+real_being: true
+field: "Visual artist, world class in Photoshop and Illustrator; Bert Monroy's son, and just as talented"
+home: characters/sean-monroy/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: false
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "From Don, who has known him and his father for decades. No public sources gathered yet: add his own site and work when he shares them."
+  subject_rights: correction_edit_or_deletion_anytime
+
+invitation:
+  status: draft
+
+sources:
+  wikipedia: null
+  web: []
+
+see_also:
+  - { path: ../bert-monroy/, why: "His father" }
+  - { path: ../howard-penner/, why: "Friends for decades" }

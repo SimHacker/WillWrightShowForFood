@@ -1,19 +1,30 @@
-# Howard Penner — art lead
+# Howard Penner
 
-Howard is an artist and Don's friend of decades. He taught Don, and many others, to use Photoshop
-well and to love it (while properly hating Adobe), came up with the idea for The Sims' plumb bob,
-and designed ConnectedTV's bold logo. Twenty years ago he and Don captured the epic late-night
-**W.E.T. P.E.T.S.** commercial, the one they sang along with every time it aired between Columbo
-and Hawaii Five-0, rhyming not just Scorpion and Dog but Lizards and Chinchillas, and put it on
-YouTube, where it still brings people joy: <https://www.youtube.com/watch?v=gMbsZU83ajc>. Its story, and
-what half a million people made of it: [wet-pets.md](wet-pets.md).
+Howard Penner is an artist, and one of the best there is with Photoshop and Illustrator. He's
+worked for [Stanley Mouse](https://en.wikipedia.org/wiki/Stanley_Mouse), the artist behind the
+Grateful Dead's posters and album covers, restoring his artwork: cleaning up scans of the old
+halftone-screened posters by hand, dot by dot, in Photoshop and Illustrator. He taught Stanley
+Mouse Photoshop. He taught Don too, and the kids of their friends, to use it well and to love it
+(while properly hating Adobe).
+
+He came up with the idea for The Sims' plumb bob, and designed ConnectedTV's bold logo. He and Don
+have been close friends for decades, along with two more of the best digital artists there are,
+[Bert Monroy](../bert-monroy/README.md) and his son [Sean Monroy](../sean-monroy/README.md).
+
+> **Howard could use a hand right now.** His friends have set up a fundraiser to help him move to
+> a safe home in the Bay Area, near his work and his friends. If anything here has made you smile,
+> this is a good place to say thanks:
+> **<https://www.gofundme.com/f/help-howard-move-to-a-safe-home>**
+
+Twenty years ago Howard and Don captured the epic late-night **W.E.T. P.E.T.S.** commercial, the one
+they sang along with every time it aired between Columbo and Hawaii Five-0, rhyming not just
+Scorpion and Dog but Lizards and Chinchillas, and put it on YouTube, where half a million people
+have found it since: <https://www.youtube.com/watch?v=gMbsZU83ajc>. Its story, its covers and what
+everyone made of it: [wet-pets.md](wet-pets.md).
 
 ![ConnectedTV's logo, designed by Howard](connectedtv-logo.png)
 
 ![A Sims plumb bob worn on a cap: the plumb bob was Howard's idea](plumb-bob-hat.png)
-
-His friends have set up a fundraiser to help him move to a safe home: <https://www.gofundme.com/f/help-howard-move-to-a-safe-home>
-
 
 **Role:** **Art lead** for Urban Safari / Repo Show — swag, sticker packs, generative repo art, merch, **motion / overlay show graphics** (Pop-Up Video–style annotations on narration), and other visual production as needed.
 

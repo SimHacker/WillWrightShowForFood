@@ -1,0 +1,39 @@
+# Bert Monroy: invitation portrayal. NOT Bert Monroy.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: bert-monroy
+name: "Bert Monroy"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🖌️"
+status: living
+real_being: true
+field: "Digital painter and Photoshop pioneer: hyperrealist cityscapes painted pixel by pixel, co-author of the first book on Photoshop, Photoshop Hall of Fame (2004), host of Pixel Perfect; his hyperrealist work is on display at the Computer History Museum"
+home: characters/bert-monroy/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Public-source portrayal. A close friend of Don's and Howard Penner's for decades; Don: \"He's awesome!\" Father of Sean Monroy."
+  subject_rights: correction_edit_or_deletion_anytime
+
+invitation:
+  status: draft
+  show_seed: repo-shows/bert-monroy/
+
+bio:
+  summary: "Bert Monroy co-wrote the first book on Photoshop, The Official Adobe Photoshop Handbook, with David Biedny, and has taught it ever since: on The Screen Savers, on his own show Pixel Perfect, and in his Pixel Playground series. His paintings are made entirely in the computer, as a traditional painter would make them."
+
+sources:
+  wikipedia: https://en.wikipedia.org/wiki/Bert_Monroy
+  web:
+    - https://www.bertmonroy.com/
+    - https://computerhistory.org/profile/bert-monroy/
+
+see_also:
+  - { path: ../sean-monroy/, why: "His son, just as talented" }
+  - { path: ../howard-penner/, why: "Friends for decades; the three of them are among the best digital artists there are" }
