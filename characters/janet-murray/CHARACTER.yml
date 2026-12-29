@@ -48,7 +48,7 @@ show_suggestions:
 sources:
   web:
     - { title: "Georgia Tech profile", url: "https://lmc.gatech.edu/people/person/janet-murray" }
-    - { title: "Wikipedia", url: "https://en.wikipedia.org/wiki/Janet_H._Murray" }
+    - { title: "Wikipedia", url: "https://en.wikipedia.org/wiki/Janet_Murray" }
     - { title: "New Yorker — Holodeck twenty years later", url: "https://www.newyorker.com/books/second-read/hamlet-on-the-holodeck-twenty-years-later" }
   books:
     - { title: "Hamlet on the Holodeck", year: 1997, publisher: "Free Press", note: "Founding interactive-narrative text" }
