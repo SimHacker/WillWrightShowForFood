@@ -91,9 +91,13 @@
 	const badValues = $derived(launch?.ignored.filter((i) => !i.unknown) ?? []);
 	const entry = $derived(launch?.entry);
 	const folder = $derived(entry ? undefined : catalog.tree(path, { all }));
+	/** What every page's title ends with, and what a link to one says it is from. */
+	const SITE = 'HyperTIES Machine Room';
+	/** What a link to this page shows under its title: the entry's or the folder's description. */
+	const about = $derived(entry?.description ?? folder?.folder?.description ?? '');
 	const values = $derived(entry ? effectiveValues(entry, launch?.values) : {});
 	const machine = $derived(machineFor(/** @type {string | undefined} */ (entry?.runs?.machine)));
-	const title = $derived(entry?.title ?? (folder?.title || 'Machine Room'));
+	const title = $derived(entry?.title ?? (folder?.title || SITE));
 	const how = $derived(startOf(entry));
 
 	/** The machine this page has started; another one needs a fresh page. */
@@ -369,7 +373,13 @@
 </script>
 
 <svelte:head>
-	<title>{path ? `${how ? `${how.glyph} ` : ''}${title} — Machine Room` : title}</title>
+	<title>{path ? `${how ? `${how.glyph} ` : ''}${title} — ${SITE}` : title}</title>
+	<meta property="og:site_name" content={SITE} />
+	<meta property="og:title" content={path ? title : SITE} />
+	{#if about}
+		<meta name="description" content={about} />
+		<meta property="og:description" content={about} />
+	{/if}
 	<!-- Prerendered pages cannot see the query, so ?solo is applied by class until the script runs. -->
 	{@html `<script>if (/[?&]solo(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('solo')</script>`}
 </svelte:head>
@@ -597,7 +607,7 @@
 				{:else if shown && view === 'tree'}
 					<ul class="tree">
 						<li class="root">
-							{@render anchor({ ...shown, title: shown.title || 'Machine Room' })}
+							{@render anchor({ ...shown, title: shown.title || SITE })}
 							<ul>
 								{#each pagesFirst(shown.children) as child (child.path + (child.link ? '@' : ''))}
 									{@render branch(child)}

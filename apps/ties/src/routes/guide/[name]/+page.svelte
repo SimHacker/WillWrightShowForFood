@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.title}: Machine Room</title>
+	<title>{data.title}: HyperTIES Machine Room</title>
 </svelte:head>
 
 <main>
