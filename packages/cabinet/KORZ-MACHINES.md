@@ -447,7 +447,10 @@ made for one program: one that knows the NeWS server's PostScript interpreter, o
 Lisp, one for Self's own compiled code, each with its own optimizations and hooks. Korz's late
 binding is what makes that cheap: a slot that isn't engaged costs nothing, so a program pays only
 for the emulator it is running under. That is the general point: Korz lets the emulator be
-configured to fit, and upcycle, the systems, languages and applications it runs.
+configured to fit, and upcycle, the systems, languages and applications it runs. Korz′
+([KORZ-PRIME.md](KORZ-PRIME.md)) is the same idea one routine at a time: a model adds guarded
+watchers, reads what they measured, writes a V8-friendly JavaScript replacement, checks it in
+lockstep, benchmarks old against new, removes the watchers, and commits the hook if it helps.
 
 ## What we would like your judgment on
 

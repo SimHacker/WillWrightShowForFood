@@ -16,6 +16,24 @@ Don, 1 December 2026:
 
 > which can be checked into source control, reviewed changes.
 
+Don, 29 December 2026: Korz′ lets the model measure and analyze the code it is running by adding
+guarded slots to the sea, then write JavaScript that does that code's work in the shape V8
+optimizes best. The loop, one routine at a time:
+
+1. **Watch.** Add guarded watcher slots where the program spends its time: on a routine's fetch,
+   on the memory it reads and writes. They cost nothing anywhere else.
+2. **Understand.** Disassemble the routine, read what the watchers measured (how often, with what
+   arguments, touching what), and work out what it does.
+3. **Write.** Generate a replacement hook: JavaScript that does the routine's work, guarded on the
+   routine's bytes so a patched routine never takes it.
+4. **Check.** Run the old and the new in lockstep on recorded input until they agree, and benchmark
+   both.
+5. **Keep or drop.** Remove the watchers. If the hook agrees and is faster, commit it as an
+   overlay, reviewed like any other change; if not, throw it away.
+
+Then the next hottest routine. The machine never waits for the model: the model works between
+runs, and what it learns arrives as files.
+
 ## Two systems and a file between them
 
 - **The deterministic system** is the emulator: a machine, a program, a session of inputs
