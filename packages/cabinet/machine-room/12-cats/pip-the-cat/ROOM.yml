@@ -2,7 +2,7 @@
 
 type: room
 id: pip-the-cat
-name: Pip, the cat
+name: Pip, the orange Maine Coon
 short: "Pip"
-description: "Pip, one of Don Hopkins's four cats, with Emacs, Napoleon and Nelson. Photos are coming, and then CatSpace, a CraftSpace of all four."
+description: "Pip, a female orange Maine Coon, the princess of Don Hopkins's four cats, with Emacs, Napoleon and Nelson. Photos are coming, and then CatSpace, a CraftSpace of all four."
 tags: { by: don-hopkins, topic: cat }

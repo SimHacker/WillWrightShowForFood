@@ -2,7 +2,7 @@
 
 type: room
 id: napoleon-the-cat
-name: Napoleon, the cat
+name: Napoleon, the tuxedo Maine Coon
 short: "Napoleon"
-description: "Napoleon, one of Don Hopkins's four cats, with Emacs, Pip and Nelson. Photos are coming, and then CatSpace, a CraftSpace of all four."
+description: "Napoleon, a male tuxedo Maine Coon, one of Don Hopkins's four cats, with Emacs, Pip and Nelson. Photos are coming, and then CatSpace, a CraftSpace of all four."
 tags: { by: don-hopkins, topic: cat }

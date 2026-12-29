@@ -2,7 +2,7 @@
 
 type: room
 id: nelson-the-cat
-name: Nelson, the cat
+name: Nelson, the black chocolate Maine Coon
 short: "Nelson"
-description: "Nelson, one of Don Hopkins's four cats, with Emacs, Pip and Napoleon. Photos are coming, and then CatSpace, a CraftSpace of all four."
+description: "Nelson, a male black chocolate Maine Coon, one of Don Hopkins's four cats, with Emacs, Pip and Napoleon. Photos are coming, and then CatSpace, a CraftSpace of all four."
 tags: { by: don-hopkins, topic: cat }
