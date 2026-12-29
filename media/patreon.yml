@@ -1,0 +1,9 @@
+# /packs/media/patreon/ on hyperties.org: what is there, made by packages/cabinet/scripts/media-upload.sh.
+# The files are not in git; this says what each one is. Don't edit: upload again.
+url: https://hyperties.org/packs/media/patreon/
+uploaded: 2026-12-29T11:38:03Z
+files:
+  - { path: "hyperlook-simcity-monster.png", bytes: 57105, sha1: 1a32aceeb68fb7ee3780e5709332bcc4c2862539 }
+  - { path: "news-psh-was-here.png", bytes: 33011, sha1: 4bf74b027a420d1448bb567d813b3634fccf45b8 }
+  - { path: "simcity-x11-eco.png", bytes: 49916, sha1: 41aa09bd72b89fc0b65f57119120d7b748e99f13 }
+  - { path: "simcity-x11-melt.png", bytes: 71051, sha1: 5416464939e820a309149980fea881077f988789 }
