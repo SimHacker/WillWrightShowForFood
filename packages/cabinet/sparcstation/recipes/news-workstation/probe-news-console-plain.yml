@@ -1,0 +1,25 @@
+recipe: probe-news-console-plain
+about: >
+  The page's NeWS psh executive on any NeWS workstation, tried headless on plain OpenWindows with
+  no HyperLook: Titan connects to the NeWS server's 2000 and sends console.ps, which begins the
+  NeWS package and the debugger and starts an executive; the screen as a canvas, dbgstart, and
+  dbgps listing the server's processes.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+steps:
+  - wait: 2
+  - event: [titan, connect, 2000]
+  - wait: { console: "connected 2000", port: titan, within: 120 }
+  - event: [titan, send, ../../news-workstation/hyperlook-funtime/machine-room/console.ps]
+  - wait: { console: "NeWS psh executive", port: titan, within: 60 }
+  - wait: 3
+  - serial: { text: "3 4 add ==\n", port: titan }
+  - wait: { console: "7", port: titan, within: 60 }
+  - serial: { text: "currentcursorlocation exch == ==\n", port: titan }
+  - wait: 2
+  - serial: { text: "framebuffer ==\n", port: titan }
+  - wait: { console: "ClassFramebuffer", port: titan, within: 60 }
+  - serial: { text: "dbgstart\n", port: titan }
+  - wait: { console: "debugger installed", port: titan, within: 60 }
+  - serial: { text: "dbgps\n", port: titan }
+  - wait: { console: "GlobalEventMgr", port: titan, within: 60 }

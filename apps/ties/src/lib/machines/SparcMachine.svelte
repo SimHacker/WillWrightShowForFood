@@ -67,7 +67,9 @@
 	import NetworkPanel from '../NetworkPanel.svelte';
 	import TextConsole from '../TextConsole.svelte';
 	import { consolePorts } from '../console-ports.js';
-	import { endOf, Monitor, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
+	import { endOf, Monitor, NewsConsoleTty, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
+	// The NeWS psh executive's prelude: the NeWS package, the debugger, HyperLook where it runs, an executive (its header says how).
+	import NEWS_PRELUDE from '../../../../../packages/cabinet/sparcstation/news-workstation/hyperlook-funtime/machine-room/console.ps?raw';
 	import { SimCityCity, SimCityPort } from '@wwsff/simcitynet';
 	import { SelfPort } from '../self-port.js';
 
@@ -633,7 +635,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.beside === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-tape', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', 'sparc-news', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-tape', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
 	 * SimCity for X11's page: its Tcl on the connection it dials to Titan's 7777 (simcitynet.tcl's
@@ -717,6 +719,41 @@
 			}
 		};
 	}
+	/**
+	 * The NeWS psh executive, on a page whose window system is NeWS: Titan connects to the NeWS server's
+	 * 2000 when asked (the worker's dial), and every connection there is a PostScript process of
+	 * its own, as psh's are. console.ps goes first: it begins HyperLook and starts an executive, so
+	 * HyperLook's words work and PostSend reaches HyperLook SimCity's stacks.
+	 */
+	const newsPage = $derived(!guest && [entry.tags?.['window-system'] ?? []].flat().includes('news'));
+	const newsConsole = new NewsConsoleTty(untrack(() => [entry.tags?.game ?? []].flat().includes('simcity')));
+	/** @type {import('@wwsff/simcitynet').Call | null} */
+	let newsCall = $state(null);
+	let newsDialing = $state(false);
+	let newsNote = $state('');
+	function connectNews() {
+		if (newsCall || newsDialing) return;
+		newsDialing = true;
+		newsNote = 'Connecting to the NeWS server…';
+		send({ type: 'dial', port: 2000 });
+	}
+	/** Titan's connection to 2000 has come: the console on it, and the prelude down it. @param {number} id @param {string} remote */
+	function takeNews(id, remote) {
+		const c = callOf(id, remote);
+		newsDialing = false;
+		newsNote = '';
+		newsCall = c;
+		newsConsole.plug(c);
+		c.closed((why) => {
+			newsConsole.plug(null);
+			newsCall = null;
+			newsNote = `The connection closed${why ? `: ${why}` : ''}. Connect again for a new process.`;
+		});
+		c.write(NEWS_PRELUDE.endsWith('\n') ? NEWS_PRELUDE : `${NEWS_PRELUDE}\n`);
+	}
+	function disconnectNews() {
+		newsCall?.close();
+	}
 	const simcity = simcities.tcl('x11');
 	const simConsole = new SimCityConsoleTty();
 	simConsole.plug(simcity.console);
@@ -726,7 +763,7 @@
 	ttyB.plug(portB.line);
 	// The consoles as the link's ports (console-ports.js).
 	$effect(() => {
-		const offs = [consolePorts.add('sparc', 'ttya', ttyA), consolePorts.add('sparc', 'ttyb', ttyB), consolePorts.add('sparc', 'simcity', simConsole)];
+		const offs = [consolePorts.add('sparc', 'ttya', ttyA), consolePorts.add('sparc', 'ttyb', ttyB), consolePorts.add('sparc', 'simcity', simConsole), consolePorts.add('sparc', 'news', newsConsole)];
 		return () => offs.forEach((off) => off());
 	});
 	/** SimCity as a service (@wwsff/simcitynet): the city read and set through its Tcl, for the readout, the guides, and anyone in devtools as `simcity`. */
@@ -779,8 +816,17 @@
 			})
 			.catch(() => {});
 	});
-	/** Runs a guide's ```simcity block: the interface's line, so it never mixes with what is typed on the console. @param {string} lang @param {string} code */
-	const runInGuide = (lang, code) => (lang === 'simcity' ? simcity.eval(code) : Promise.reject(new Error(`Nothing here runs ${lang}.`)));
+	/** Runs a guide's ```simcity block on the interface's line, so it never mixes with what is typed on the console, and a ```news block on the NeWS psh executive. @param {string} lang @param {string} code */
+	const runInGuide = (lang, code) => {
+		if (lang === 'simcity') return simcity.eval(code);
+		// A ```news block is PostScript for the NeWS psh executive, whose answer shows on its console.
+		if (lang === 'news' && newsPage) {
+			if (!newsCall) return Promise.reject(new Error('Connect the NeWS psh executive first (Places, NeWS psh executive).'));
+			newsCall.write(code.endsWith('\n') ? code : `${code}\n`);
+			return Promise.resolve('Sent to the NeWS psh executive.');
+		}
+		return Promise.reject(new Error(`Nothing here runs ${lang}.`));
+	};
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -798,6 +844,7 @@
 		// guide to the Machine Room itself does, so a new visitor's outline is never empty.
 		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!!entry.guide && g.beside === entry.guide) || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
 		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
+		...(newsPage ? [{ id: 'sparc-news', title: 'NeWS psh executive', hint: 'PostScript on the NeWS server, in a process of its own, with the debugger, and HyperLook where it runs', group: 'program' }] : []),
 		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
 		{ id: 'sparc-engelbart', title: 'Engelbart Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'input' },
 		{ id: 'sparc-screen', title: 'The screen', hint: 'The pointer, the keyboard, and the screen filling the window', group: 'screens' },
@@ -1210,6 +1257,12 @@
 			} else if (msg.type === 'ttyb') portB.hear(sevenBits(msg.text));
 			else if (msg.type === 'call') {
 				if (msg.port === 7777) simcities.take(callOf(msg.id, msg.remote));
+				else if (msg.port === 2000 && newsDialing) takeNews(msg.id, msg.remote);
+			} else if (msg.type === 'dialFailed') {
+				if (msg.port === 2000) {
+					newsDialing = false;
+					newsNote = `The NeWS server did not answer: ${msg.why}. It listens once OpenWindows is running.`;
+				}
 			} else if (msg.type === 'rshDone') {
 				shells.get(msg.id)?.(msg);
 				shells.delete(msg.id);
@@ -2510,6 +2563,20 @@
 							</details>
 					</Outline>
 				{/if}
+			{:else if key === 'sparc-news'}
+				{#if newsPage}
+					<Outline id="sparc-news" move={moveNode} detach title="NeWS psh executive" hint="PostScript on the NeWS server's port 2000, through Titan: a process of its own, as psh's, with the NeWS package, the debugger, and HyperLook where it runs" summary={newsCall ? 'connected' : 'not connected'}>
+						<p class="row">
+							{#if newsCall}
+								<button onclick={disconnectNews} title="Close the connection; its process ends">Disconnect</button>
+							{:else}
+								<button onclick={connectNews} disabled={newsDialing} title="Titan connects to the NeWS server's 2000 and starts an executive there, with the NeWS package, the debugger, and HyperLook where it runs">Connect to NeWS</button>
+							{/if}
+						</p>
+						{#if newsNote}<p class="note">{newsNote}</p>{/if}
+						<TextConsole tty={newsConsole} label="NeWS psh executive" voiceKey="news-console" />
+					</Outline>
+				{/if}
 			{:else if key === 'sparc-prefs'}
 				<Outline id="sparc-prefs" icon="🔧" move={moveNode} title="Preferences" hint="The toolbar and the outline, as this browser keeps them" summary="">
 					<p class="row">
@@ -2532,7 +2599,7 @@
 				{@const guide = guides.find((g) => g.id === key)}
 				{#if guide}
 					<Outline id={guide.id} move={moveNode} href={guidePage(guide.at)} title={guide.title} hint={guide.hint} opened={guide.at === entry.guide}>
-						<GuideDoc at={guide.at} run={simcityPage ? runInGuide : undefined} />
+						<GuideDoc at={guide.at} run={simcityPage || newsPage ? runInGuide : undefined} />
 						<!-- A guide's parts for each kind of computer, the person's own open first. -->
 						{#each guide.parts ?? [] as part (part.id)}
 							<Outline id={part.id} move={moveNode} title={part.title} hint={part.hint} opened={part.os === host.os}>

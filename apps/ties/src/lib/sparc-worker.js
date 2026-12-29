@@ -39,7 +39,9 @@
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
 // { type: 'ttya', text } and { type: 'ttyb', text } (bytes for the serial ports' receivers),
 // { type: 'listen', port } (connections to that port of Titan's address, 192.168.60.1, go to the
-// page as calls), { type: 'callWrite', id, text } and { type: 'callClose', id },
+// page as calls), { type: 'dial', port } (Titan connects to that port of the guest, and the
+// connection goes to the page as a call, or dialFailed { port, why }), { type: 'callWrite', id,
+// text } and { type: 'callClose', id },
 // { type: 'quiet', on } (what the guest sends a player who left is acknowledged, not reset),
 // { type: 'rsh', id, command } (run on the guest as root, answered by rshDone { id, status, output }),
 // { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
@@ -1160,6 +1162,14 @@ onmessage = (e) => {
 			rshRun(net.tcp, GUEST_IP.join('.'), String(msg.command)).then(
 				(r) => post({ type: 'rshDone', id: msg.id, status: r.status, output: r.output }),
 				(e) => post({ type: 'rshDone', id: msg.id, status: -1, output: String(e?.message ?? e) })
+			);
+			return;
+		case 'dial':
+			// A connection from Titan to a port on the guest, given to the page as a call: the NeWS
+			// console's 2000. One that fails comes back as a call closed with its reason.
+			net.tcp.connect(GUEST_IP.join('.'), Number(msg.port)).then(
+				(c) => callForPage(c, Number(msg.port)),
+				(e) => post({ type: 'dialFailed', port: Number(msg.port), why: String(e?.message ?? e) })
 			);
 			return;
 		case 'callWrite':

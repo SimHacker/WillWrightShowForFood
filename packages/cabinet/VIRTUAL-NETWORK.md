@@ -169,6 +169,16 @@ What Titan talks to in the guest:
   with its own dictionary stack, as psh's are: Titan's `(Titan here) == 3 4 add == flush` prints
   `(Titan here)` and `7`. Sending `executive` makes the connection a read, evaluate, print loop.
   `(%socketlPORT) (r) file` and `acceptconnection` listen on any other port.
+- **The NeWS psh executive [built].** On every NeWS page, Places has a PostScript console: the
+  worker's `dial` has Titan connect to 2000, the page sends
+  [console.ps](sparcstation/news-workstation/hyperlook-funtime/machine-room/console.ps) (the NeWS
+  package, OpenWindows' debugger from `packages/debug.ps.1.1`, and HyperLook's class with
+  `PostSend` and `say` where HyperLook runs), and an executive reads the rest. A guide's
+  ```` ```news ```` blocks run on it. HyperLook SimCity takes its stacks' messages from it:
+  `[1] /StartScenario /SimCity PostSend`, `NIL /MakeMonster /SimCityEditor PostSend`.
+  [probe-news-console-dev.yml](sparcstation/recipes/news-workstation/probe-news-console-dev.yml)
+  and [probe-news-console-plain.yml](sparcstation/recipes/news-workstation/probe-news-console-plain.yml)
+  check it on HyperLook SimCity and on plain OpenWindows.
 - **HyperLook SimCity [open].** When WASM Micropolis replaces `sim`, the protocol adaptor is the
   client connection. What it sends runs in that connection's process, with its dictionary stack
   and userdict, so an executive in the client's context is the adaptor passing typed PostScript

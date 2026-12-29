@@ -20,6 +20,54 @@ HyperLook was made for a Sun keyboard and a three-button mouse. How to reach its
 Props, Copy and Paste, and its middle button, from [a Mac](sparc-hyperlook/mac.md),
 [Windows](sparc-hyperlook/windows.md) or [Linux](sparc-hyperlook/linux.md).
 
+## Talking to SimCity in PostScript
+
+**NeWS psh executive** in Places opens a PostScript console on the NeWS server: Titan connects to
+its port 2000, and the connection is a process of its own, as a `psh`'s is. Press **Connect to
+NeWS**. The page sends a prelude first
+([console.ps](../sparcstation/news-workstation/hyperlook-funtime/machine-room/console.ps)) that
+begins the NeWS package, the debugger and HyperLook, so HyperLook's own words work at the console,
+and `PostSend` delivers a message to a stack the way its own events arrive. The messages are
+HyperLook SimCity's own, from its stacks' scripts. The blocks below run there; each answer shows on
+the console.
+
+Start a scenario: 1 Dullsville, 2 San Francisco, 3 Hamburg, 4 Bern, 5 Tokyo, 6 Detroit, 7 Boston,
+8 Rio.
+
+```news
+[${scenario=1}] /StartScenario /SimCity PostSend
+```
+
+Say something in the message field above the editor's view:
+
+```news
+(${text=Hello from the NeWS psh executive}) say
+```
+
+Change the speed (0 paused, 1 slow, 2 medium, 3 fast):
+
+```news
+[${speed=0}] /SetSpeed /SimCityEditor PostSend
+```
+
+Pick a tool, as the palette would: 1 bulldozer, 2 road, 3 wire, 4 rail, 5 park, 6 residential, 7
+commercial, 8 industrial, 9 police, 10 fire, 11 stadium, 12 coal power, 13 seaport, 14 airport.
+
+```news
+[${tool=12}] /DoSetWandState /SimCityEditor PostSend
+```
+
+A disaster: `MakeMonster`, `MakeFire`, `MakeFlood`, `MakeAirCrash`, `MakeTornado`,
+`MakeEarthquake` or `MakeMeltdown`.
+
+```news
+NIL /${disaster=MakeMonster} /SimCityEditor PostSend
+```
+
+How the messages were found, and what else they do, is in
+[MACHINE-ROOM.md](../sparcstation/news-workstation/hyperlook-funtime/MACHINE-ROOM.md), "A port
+into SimCity's client".
+
 ## Source
 
 - [SimHacker/micropolis](https://github.com/SimHacker/micropolis): SimCity's simulator, the C code this edition shares with SimCity for X11, released under the GPL as Micropolis. HyperLook's own source and this edition's PostScript interface are not public.

@@ -11,6 +11,7 @@
  *                                  "connected PORT", then what it sends, then "closed PORT"
  *   event: [titan, listen, PORT]   answers PORT at Titan's address: "accepted PORT from ADDRESS";
  *                                  written on when nothing else is
+ *   event: [titan, send, FILE]     writes the host's FILE on the connection written on
  *   event: [titan, use, PORT]      writes on the latest open connection with PORT at either end
  *   event: [titan, close]          closes the one written on
  *   event: [titan, trace, on|off]  each TCP segment in and out, as a line
@@ -123,6 +124,15 @@ export class TitanConsole {
 				const c = [...this.open].reverse().find((o) => o.local.endsWith(end) || o.remote.endsWith(end));
 				if (c) this.conn = c;
 				else this.note(`titan: nothing open on ${args[0]}`);
+				return;
+			}
+			case "send": {
+				const files = this.files;
+				if (!files) return this.note("titan: no files here to send");
+				const bytes = files.read(String(args[0]));
+				let text = "";
+				for (const b of bytes) text += String.fromCharCode(b);
+				this.send(text);
 				return;
 			}
 			case "close":

@@ -1,0 +1,29 @@
+recipe: probe-news-console-dev
+about: >
+  The page's NeWS psh executive console, tried headless: Titan connects to the NeWS server's 2000, begins
+  HyperLook's dictionaries as a psh would (MACHINE-ROOM.md, "A port into SimCity's client"), starts
+  an executive, and messages HyperLook SimCity's stacks from it.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcity-hyperlook.zip }
+steps:
+  - wait: 2
+  - event: [titan, connect, 2000]
+  - wait: { console: "connected 2000", port: titan, within: 120 }
+  - event: [titan, send, ../../news-workstation/hyperlook-funtime/machine-room/console.ps]
+  - wait: { console: "NeWS psh executive", port: titan, within: 60 }
+  - wait: 3
+  - serial: { text: "3 4 add ==\n", port: titan }
+  - wait: { console: "7", port: titan, within: 60 }
+  - serial: { text: "/PostSend where { pop (PostSend yes) } { (PostSend no) } ifelse =\n", port: titan }
+  - wait: { console: "PostSend", port: titan, within: 60 }
+  - serial: { text: "/SimCityEditor FindStack null ne { (editor found) } { (no editor) } ifelse =\n", port: titan }
+  - wait: { console: "editor", port: titan, within: 60 }
+  - serial: { text: "currentcursorlocation exch == ==\n", port: titan }
+  - wait: 2
+  - serial: { text: "[1] /StartScenario /SimCity PostSend\n", port: titan }
+  - wait: 20
+  - serial: { text: "(Hello from the page's NeWS console) say\n", port: titan }
+  - wait: 3
+  - serial: { text: "NIL /MakeMonster /SimCityEditor PostSend\n", port: titan }
+  - wait: 10
+  - shot: monster

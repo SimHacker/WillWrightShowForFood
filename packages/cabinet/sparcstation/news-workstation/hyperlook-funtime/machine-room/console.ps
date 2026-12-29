@@ -1,0 +1,69 @@
+% console.ps: the prelude the Machine Room's "NeWS psh executive" console sends on its
+% connection to the NeWS server (port 2000, through Titan), before it starts an executive there.
+% A connection is a process of its own with only systemdict and userdict, as a psh's is. This
+% begins OpenWindows' NeWS package and its debugger (packages/debug.ps.1.1: dbghelp, dbgps,
+% dbgstart, dbgbreak, dbgstep, dbgwhere), and where HyperLook is running, HyperLook's class, so
+% FindStack, FindObject and Send work at the console and messages reach HyperLook SimCity's
+% stacks (MACHINE-ROOM.md, "A port into SimCity's client"). It says what it began, then starts
+% the executive, which reads the rest of the connection.
+
+/NeWS 3 0 findpackage beginpackage
+(NeWS 3.0 package) 
+% The debugger, if this OpenWindows has it: beginpackage changes the dictionary stack for good,
+% and stopped only catches a failure to find it.
+mark { /debug 1 1 findpackage beginpackage } stopped
+    { cleartomark () } { cleartomark (, debugger \(dbghelp\)) } ifelse
+shareddict /HyperLook known { shareddict /HyperLook get begin (, HyperLook) } { () } ifelse
+
+% PostSend is Funtime's, in funtime/HyperLook/src/HyperLook/class.ps: a message run by the event
+% manager of the target's stack, as its own events run, so it has the toolkit a psh lacks. A
+% HyperLook that was loaded without it gets the same three words here, in this connection's
+% userdict, copied from class.ps with `doc def` as plain `def`.
+shareddict /HyperLook known {
+/PostSend where { pop } {
+    userdict begin
+    % stack|null -- [canvas eventmgr]|null : a showing stack's canvas and its event manager
+    /StackManager {
+        dup null ne { /MyCanvas get } if
+        dup null ne { dup /EventMgr get dup null eq { pop pop null } { 2 array astore } ifelse } if
+    } def
+    % stack -- [canvas eventmgr]|null : its own manager, else a showing stack's of the same
+    % client, else the system stack's
+    /PostManager {
+        dup StackManager dup null ne { exch pop } {
+            pop /ObjectParent get null StackDict {
+                exch pop 1 index null eq {
+                    dup /ObjectParent get 3 index eq { StackManager exch pop } { pop } ifelse
+                } { pop } ifelse
+            } forall
+            exch pop dup null eq { pop /system FindStack StackManager } if
+        } ifelse
+    } def
+    % [args] /Message object|name|array -- : Send, run where the target's events run; at once
+    /PostSend {
+        count 3 ge /stackunderflow assert 2 index type /arraytype eq /typecheck assert 1 index type
+            /nametype eq /typecheck assert
+        dup type /nametype eq { LookupObject } if
+        dup type /arraytype eq { { 3 copy PostSend pop } forall pop pop } {
+            dup IsObject? {
+                dup dup /ObjectType get /Stack ne { /MyStack get } if PostManager
+                dup null eq { pop Send } {
+                    aload pop 5 1 roll 4 1 roll
+                    [ /gsave cvx 6 -1 roll /setcanvas cvx 7 -3 roll /Send shareddict /HyperLook get
+                        /send cvx /grestore cvx ] cvx
+                    /callmanager 3 -1 roll send
+                } ifelse
+            } { Send } ifelse
+        } ifelse
+    } def
+    end
+} ifelse
+
+% (text) say -- : a line in the message field above SimCity's editor view
+/say { [exch] /SetValue /SimCityEditor /MessageField FindObject PostSend } def
+} if
+
+% The banner: what was begun, from the strings left on the stack above.
+(NeWS psh executive: a process of its own on the NeWS server, with ) print
+3 -1 roll print exch print print (.\n) print flush
+executive

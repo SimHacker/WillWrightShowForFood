@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * A guide: a markdown file in the repo, rendered; a link to it while it loads or if it can't.
-	 * With `run`, a fenced block in a language the page runs (```simcity) gets a Run button and
+	 * With `run`, a fenced block in a language the page runs (```simcity, SimCity's Tcl; ```news,
+	 * PostScript for the NeWS psh executive) gets a Run button and
 	 * its answer, and each `${name=default}` in it is a field to change before running: how much
 	 * money, which scenario. Without `run`, those show their defaults. `html` is the guide already
 	 * rendered, for a page that is made ahead of time.
@@ -14,13 +15,13 @@
 	/** Runnable blocks in the rendered guide, made with the DOM since the guide is HTML. @param {HTMLElement} node */
 	function runnable(node) {
 		if (!run) {
-			for (const code of node.querySelectorAll('pre > code.language-simcity')) code.textContent = (code.textContent ?? '').replace(/\$\{\w+=([^}]*)\}/g, '$1');
+			for (const code of node.querySelectorAll('pre > code.language-simcity, pre > code.language-news')) code.textContent = (code.textContent ?? '').replace(/\$\{\w+=([^}]*)\}/g, '$1');
 			return;
 		}
 		const go = run;
 		for (const code of node.querySelectorAll('pre > code[class^="language-"]')) {
 			const lang = code.className.replace(/^language-/, '');
-			if (lang !== 'simcity') continue;
+			if (lang !== 'simcity' && lang !== 'news') continue;
 			const pre = /** @type {HTMLElement} */ (code.parentElement);
 			if (pre.dataset.runnable) continue;
 			pre.dataset.runnable = '1';
