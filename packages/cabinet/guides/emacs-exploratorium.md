@@ -97,3 +97,4 @@ Bill Joy, the author of vi, who had shaved his beard. Steve Jobs saw the same de
 - Lucid's software on the SPARCstation, and its license keys: [lucid/README.md](../sparcstation/news-workstation/lucid/README.md).
 - ITS EMACS on the display console: [PDP10.md](../PDP10.md).
 - HyperTIES, which UniPress Emacs authored: [hyperties-reincarnation.md](../../../characters/don-hopkins/hyperties-reincarnation.md).
+- The Hacker News comments these stories come from: [hn-emacs-harvest.md](../../../characters/don-hopkins/sources/hn-emacs-harvest.md).
