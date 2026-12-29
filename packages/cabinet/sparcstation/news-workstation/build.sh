@@ -950,7 +950,8 @@ lucid() {
 }
 
 # The hidden source disk: the private source disk (Sun's NeWS 1.1 server source, the OpenWindows
-# 2.0 X11/NeWS tape, sunos414-src.hd) with OpenWindows 3.1's source added (Sun, 1992, X11/NeWS
+# 2.0 X11/NeWS tape, sunos414-src.hd) with the Lucid Demo Pack CD whole in /lucid-demo-pack-1994
+# and OpenWindows 3.1's source added (Sun, 1992, X11/NeWS
 # 3.1 included: the xnews server with Josh Siegel's PostScript interpreter, its PostScript in
 # etc/NeWS, libcps and libwire, XView, OLIT, the DeskSet, clients, fonts, man pages; the Solaris
 # 2.1 source CD's ow/, github.com/zenfish/solaris-2.1.src, in $W/dl/ow3-src; built for SunOS 5,
@@ -967,6 +968,13 @@ hidden() {
 	pack "$OW" "$T/owsrc.tar"
 	$U rm "$HID" /openwin-3.1 $P 2>/dev/null || true
 	install_tar "$HID" "$T/owsrc.tar" /openwin-3.1 0 10 $P
+	# The Lucid Demo Pack CD (February 1994, archive.org lucid_demo_pack_cdrom), whole, as it was.
+	mkdir -p "$T/lucidcd-all"
+	bsdtar -xf "$W/dl/lucid/lucid_demo_pack.iso" -C "$T/lucidcd-all"
+	chmod -R u+w,a+rX "$T/lucidcd-all"
+	pack "$T/lucidcd-all" "$T/lucidcd-all.tar"
+	$U rm "$HID" /lucid-demo-pack-1994 $P 2>/dev/null || true
+	install_tar "$HID" "$T/lucidcd-all.tar" /lucid-demo-pack-1994 0 10 $P
 	printf '/hidden ro\n' > "$T/mountpoint"
 	$U rm "$HID" /.mountpoint $P 2>/dev/null || true
 	$U put "$HID" "$T/mountpoint" /.mountpoint --mode 644 $P
