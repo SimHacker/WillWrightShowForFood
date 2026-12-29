@@ -429,6 +429,26 @@ ever had one shape. Our layers collect that profile and specialize code from it.
 feed a Wasm backend, which has fast tiered compilation but little speculation. It is only worth
 doing if profiling shows the CPU loop, not the devices, is the limit.
 
+## When the guest has a JIT too (Don, 29 December 2026) [designed]
+
+A Korz compiler for the SPARC would do badly on Self. Self compiles its own methods into SPARC code
+and keeps writing into the pages that code lives in, and every write invalidates the JavaScript the
+SPARC compiler made from that page: Self's JIT deoptimizes ours. What is left are short compiled
+functions, thrown away before they run often enough for V8 to optimize them, if it does at all.
+The same holds for any guest that writes code it then runs: a Lisp's compiler, a PostScript
+interpreter that builds procedures, a game that patches itself.
+
+The answer is a tier per process, not per machine. The cabinet can already put any emulator under
+the guest, the switch, the resolver or the compiler, and change between them on a snapshot. With
+Korz the choice can follow the guest's own process switches: a slot on SunOS's context switch sees
+which process is about to run and engages the emulator suited to it. The plain switch for Self,
+where compiling is wasted; the compiler for C programs that stay put; and, further on, emulators
+made for one program: one that knows the NeWS server's PostScript interpreter, one for CMU Common
+Lisp, one for Self's own compiled code, each with its own optimizations and hooks. Korz's late
+binding is what makes that cheap: a slot that isn't engaged costs nothing, so a program pays only
+for the emulator it is running under. That is the general point: Korz lets the emulator be
+configured to fit, and upcycle, the systems, languages and applications it runs.
+
 ## What we would like your judgment on
 
 1. **Layers before specificity.** The Korz paper lists dimensions that alter the interpreter's
