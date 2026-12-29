@@ -1,9 +1,9 @@
-# Korz′ (KorzPrime): warm-up runs, profiles, and overlays in git
+# Korz Prime: warm-up runs, profiles, and overlays in git
 
 Design. What exists today: replayable sessions ([`src/session.ts`](src/session.ts)), the four
 dispatch levels with each checked against the one below
 ([KORZ-COMPILER.md](KORZ-COMPILER.md)), block totals in the benchmarks, the KA10's lockstep
-compare ([`src/ka10/lockstep.ts`](src/ka10/lockstep.ts)), and the first design of Korz′ as one
+compare ([`src/ka10/lockstep.ts`](src/ka10/lockstep.ts)), and the first design of Korz Prime as one
 model-written accelerator at a time ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)). The
 profile file, the overlay format, the loader and the generators below are not built.
 
@@ -16,7 +16,7 @@ Don, 1 December 2026:
 
 > which can be checked into source control, reviewed changes.
 
-Don, 29 December 2026: Korz′ lets the model measure and analyze the code it is running by adding
+Don, 29 December 2026: Korz Prime lets the model measure and analyze the code it is running by adding
 guarded slots to the sea, then write JavaScript that does that code's work in the shape V8
 optimizes best. The loop, one routine at a time:
 
@@ -100,7 +100,7 @@ covers, so a patched routine falls through to the normal path. The kinds:
   compile.
 - **Traces**: blocks that follow the branch direction the profile saw, with a guarded exit back
   to the normal path for the other direction.
-- **Accelerators**: Korz′ as first designed, a TypeScript edit of registers and memory that
+- **Accelerators**: Korz Prime as first designed, a TypeScript edit of registers and memory that
   returns the exit PC and the cycles the routine took.
 - **Idle skips**: a loop that only polls a flag jumps to the next due device event, counting the
   same cycles and leaving the same state.
@@ -324,7 +324,7 @@ A program can pass through several in a second: an Applesoft program `CALL`s a m
 routine that enters SWEET16 and comes back. Seen from the 6502 alone, each interpreter is a hot
 loop that never settles into one block, because the work is in the bytecode, not in the 6502
 code. The deterministic design already stacks a second instruction set on the 6502 as a device
-([KORZ-CPU.md](KORZ-CPU.md#stacking-instruction-sets)). What Korz′ adds is finding the boundaries
+([KORZ-CPU.md](KORZ-CPU.md#stacking-instruction-sets)). What Korz Prime adds is finding the boundaries
 and choosing what to do at each level:
 
 - **Recognize the interpreter.** A known one hashes to a known routine: CHRGET at `$B1` for

@@ -499,7 +499,7 @@ emulator memory! [...] expose in the emulator cli in both traditional 'human rea
 json and yaml. find a process, browse its open files and network connections and stdins and
 stdouts, read and inject data on any of them, super duper expect scripts!"
 
-`mx` is one command with subcommands, each a `MachineLink` call. It's how Korz′ acts
+`mx` is one command with subcommands, each a `MachineLink` call. It's how Korz Prime acts
 ([KORZ-PRIME.md](KORZ-PRIME.md#12-the-model-at-the-controls-a-cli-overrides-and-a-skill-proposed)).
 Every listing prints as a person reads it, the way `ps` and `netstat` would. With `--json` or
 `--yaml` it prints the same records as data.

@@ -32,7 +32,7 @@ about:
     Don with Claude working in the same rooms, and Korz was designed in MOOLLM's own repository.
   - >-
     MOOLLM's characters will sit down at these machines, play the Apple ][ games and run MACSYMA.
-    Two designs point that way, neither built yet: Korz′, which asks a model to speed up a
+    Two designs point that way, neither built yet: Korz Prime, which asks a model to speed up a
     machine's hottest code, and Dasher at the teletype, where the running program is the language
     model and a model helps rank what comes next.
   - >-
@@ -50,7 +50,7 @@ sections:
       - { id: moollm, name: MOOLLM, kind: project, url: "https://github.com/SimHacker/moollm", for: "The world the Machine Room was made in and for: a git repository as a world people and language models share, where Korz was designed" }
       - { id: moollm-try, name: Try MOOLLM, kind: document, url: "https://github.com/SimHacker/moollm/blob/main/QUICKSTART.md", for: "Clone it, open it in Cursor or Claude Code, and type LOOK" }
       - { id: moollm-adventure, name: The main MOOLLM world, kind: place, url: "https://github.com/SimHacker/moollm/tree/main/examples/adventure-4", for: "A pub, a street, a maze and 78 characters, to walk through on GitHub" }
-      - { id: korz-prime, name: "Korz′", kind: document, url: "https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-MACHINES.md", for: "The design for a language model as the emulator's second dispatcher, speeding up hot code" }
+      - { id: korz-prime, name: "Korz Prime", kind: document, url: "https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-MACHINES.md", for: "The design for a language model as the emulator's second dispatcher, speeding up hot code" }
       - { id: teletype-dasher, name: Teletype Dasher, kind: document, url: "https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TELETYPE-DASHER.md", for: "The design for Dasher at the teletype: the running program is the language model, steered by its own grammar" }
       - { id: korz-design, name: Korz, kind: document, url: "https://github.com/SimHacker/moollm/tree/main/designs/korz", for: "The design of the machines as described once and run at several rungs" }
       - { id: korzybski, name: Alfred Korzybski, kind: person, url: "https://en.wikipedia.org/wiki/Alfred_Korzybski", for: "The map is not the territory: Korz is named for him" }

@@ -381,11 +381,11 @@ guard value on the PDP-7's sea.
 
 `why` answers for every one of them.
 
-**Korz′, the LLM as a second dispatcher.** The whole pipeline (warm-up runs, a recorded profile,
+**Korz Prime, the LLM as a second dispatcher.** The whole pipeline (warm-up runs, a recorded profile,
 overlays made from it ahead of time and reviewed in git) is [KORZ-PRIME.md](KORZ-PRIME.md); this
 section is its first case, one accelerator at a time. This is the speculative part, designed in
 [moollm/designs/korz](https://github.com/SimHacker/moollm/tree/main/designs/korz). The profiler
-measures the guest. Korz′ asks a model to accelerate one hot subroutine at a time, on a 6502, a
+measures the guest. Korz Prime asks a model to accelerate one hot subroutine at a time, on a 6502, a
 PDP-7, or whichever processor fetched it.
 
 - The proposal is a TypeScript function that edits emulator state. It reads the registers and
@@ -400,10 +400,10 @@ PDP-7, or whichever processor fetched it.
 - If it agrees, it is promoted and the next hottest call can be asked for. On any disagreement,
   it is removed and the interpreter runs that call.
 
-A promoted accelerator is a machine of its own, and Korz′ can measure that machine. The SWEET16
+A promoted accelerator is a machine of its own, and Korz Prime can measure that machine. The SWEET16
 device executes each bytecode as one edit of R0–R15 and memory, in lockstep with the 6502
 interpreter at `$F689`. Its program counter is R15. A hot `BS` target in that bytecode is the
-next call: Korz′ writes one TypeScript edit of those registers and the memory the bytecode
+next call: Korz Prime writes one TypeScript edit of those registers and the memory the bytecode
 touches, guarded by the hash of the bytecode, and lockstep runs it against the device. Agreement
 promotes it. A mismatch interprets that call as bytecode again. The 6502 remains the oracle
 under the device.
@@ -414,7 +414,7 @@ same on a PDP-7 and a 6502: [KORZ-CPU.md](KORZ-CPU.md#stacking-instruction-sets)
 instruction it already pastes. An IOT stays a call.
 
 The compiled basic block is the other accelerator: the compiler derives it, one instruction at a
-time. Korz′ writes the coarser one, a whole call whose meaning the model states. Measurement
+time. Korz Prime writes the coarser one, a whole call whose meaning the model states. Measurement
 decides which calls are worth that. The model is never on the hot path, and lockstep raises
 confidence without proving equivalence, which is why such slots stay labeled and removable.
 
@@ -447,7 +447,7 @@ made for one program: one that knows the NeWS server's PostScript interpreter, o
 Lisp, one for Self's own compiled code, each with its own optimizations and hooks. Korz's late
 binding is what makes that cheap: a slot that isn't engaged costs nothing, so a program pays only
 for the emulator it is running under. That is the general point: Korz lets the emulator be
-configured to fit, and upcycle, the systems, languages and applications it runs. Korz′
+configured to fit, and upcycle, the systems, languages and applications it runs. Korz Prime
 ([KORZ-PRIME.md](KORZ-PRIME.md)) is the same idea one routine at a time: a model adds guarded
 watchers, reads what they measured, writes a V8-friendly JavaScript replacement, checks it in
 lockstep, benchmarks old against new, removes the watchers, and commits the hook if it helps.

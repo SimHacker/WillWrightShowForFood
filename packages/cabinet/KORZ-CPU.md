@@ -80,7 +80,7 @@ A fetch slot with no `emit` ends the block. The block's exit calls it. A fetch s
 as the guard.
 
 The rung under a layer is its oracle. A stacked device is checked against the interpreter of the
-layer it replaced, on the same bytes. Korz′, the proposed LLM dispatcher in
+layer it replaced, on the same bytes. Korz Prime, the proposed LLM dispatcher in
 [KORZ-MACHINES.md](KORZ-MACHINES.md), may write the coarser edit, one change of state for a whole
 call, and it is never on the hot path. The edit is kept only if it passes in lockstep. A layer
 gets an `emit` only when measurement shows it is worth one. A short block that only calls out is left to the rung

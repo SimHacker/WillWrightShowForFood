@@ -610,7 +610,7 @@ In the order they are likely to pay:
    ([Drawing fast](#drawing-fast-which-level-to-emulate)). A larger screen comes after that: the GX+ and TGX+ drove 1600×1280
    from 4 MB, and the drivers read the size from the card's PROM. A larger size needs a new
    FCode PROM, which is Forth.
-4. **Accelerators for hot routines** ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), Korz′):
+4. **Accelerators for hot routines** ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), Korz Prime):
    `bcopy` and `bzero` in the kernel and libc as typed-array copies; the V7 multiply and divide
    routines (`.mul`, `.umul`, `.div`, `.udiv`, `.rem`, `.urem`), which every program calls in
    place of the instructions V8 added; the kernel's window overflow and underflow handlers. Each
@@ -663,7 +663,7 @@ What goes in the table:
   binary that runs on the plain emulator.
 - **Program-specific files.** A program's overrides live in a static file, checked into git
   beside the disk it is for, written by hand or by an LLM from a recorded profile, and checked
-  by replaying in lockstep: the Korz′ overlays of [KORZ-PRIME.md](KORZ-PRIME.md), for the
+  by replaying in lockstep: the Korz Prime overlays of [KORZ-PRIME.md](KORZ-PRIME.md), for the
   SPARC, before there is a JIT. In Korz terms each override is a slot on the fetch dispatcher,
   guarded on its address ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)), and when Korz
   compiles SPARC code these files become its templates.
@@ -887,7 +887,7 @@ cheap for stable text and ruinous for a page that keeps changing. What to try, i
    interpreted.
 
 Which policy a page wants is the kind of question
-[Korz′ can answer while the machine runs](KORZ-PRIME.md#7-faulting-into-the-model-while-a-machine-runs),
+[Korz Prime can answer while the machine runs](KORZ-PRIME.md#7-faulting-into-the-model-while-a-machine-runs),
 from the store log, the Self VM's source and the listing.
 
 ## Drawing fast: which level to emulate
@@ -912,7 +912,7 @@ register traffic on an emulated GX will tell.
 **The window server's drawing routines** are the level that needs no hardware documentation. Run
 `xnews` on a cgthree, the frame buffer with no engine, and every pixel it draws comes from its
 own code: span fills, rectangle fills, blits, glyphs, lines. Each of those routines reads its
-arguments and some memory and writes frame buffer memory, which is the shape of a Korz′
+arguments and some memory and writes frame buffer memory, which is the shape of a Korz Prime
 accelerator ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)):
 
 1. A profile of `xnews` on the cgthree (the execution count per word,
@@ -988,7 +988,7 @@ its variables ([TELETYPE-DASHER.md](TELETYPE-DASHER.md#completion-and-help-basic
   process's memory and shown as trees, the way the RINGS panel shows rings.
 
 The order: the process browser and the NeWS module first, read-only and useful at once; then
-the paint record; then partial evaluation, as overlays through [Korz′](KORZ-PRIME.md)'s checks.
+the paint record; then partial evaluation, as overlays through [Korz Prime](KORZ-PRIME.md)'s checks.
 
 **The goal for every machine.** The same for any CPU, any application and any game: open
 whatever is in its RAM as the things the program thinks it has, and drag them out, onto a floppy

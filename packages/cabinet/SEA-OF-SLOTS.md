@@ -899,7 +899,7 @@ And MOOLLM already dispatches on context. What a character can do depends on who
 and which room they're in, Zork's `WINNER` and `HERE`, with the directory tree standing in for the
 guards.
 
-### The adventure compiler, and Korz′
+### The adventure compiler, and Korz Prime
 
 MOOLLM's
 [adventure compiler](https://github.com/SimHacker/moollm/blob/main/skills/adventure/ADVENTURE-COMPILER.md)
@@ -908,7 +908,7 @@ apply) into deterministic JavaScript and Python. Those are already selectors and
 next version emits Korz slots and runs them on the Korz engine, not a new engine for every game.
 
 Past that is
-[Korz′](https://github.com/SimHacker/moollm/blob/main/designs/korz/korz-prime/README.md), "Korz
+[Korz Prime](https://github.com/SimHacker/moollm/blob/main/designs/korz/korz-prime/README.md), "Korz
 prime": the same slots with two ways to pick one. When the guards can decide, ordinary Korz
 dispatch runs them, compiled and exact. When the player does something no guard covers, a language
 model improvises. As the design doc puts it: "Korz compiles; Zork improvises."
@@ -1101,7 +1101,7 @@ tours all of it, port by port, with the code quoted and projects to try at the e
   with the Zork and cellular automata cases
 - [case-zork.md](https://github.com/SimHacker/moollm/blob/main/designs/korz/case-zork.md): Zorkizing
   Adventure, rebuilding Adventure and Zork as Korz slots
-- [Korz′](https://github.com/SimHacker/moollm/blob/main/designs/korz/korz-prime/README.md): Korz for
+- [Korz Prime](https://github.com/SimHacker/moollm/blob/main/designs/korz/korz-prime/README.md): Korz for
   the age of LLMs, with one semantics and two dispatchers
 - [ADVENTURE-COMPILER.md](https://github.com/SimHacker/moollm/blob/main/skills/adventure/ADVENTURE-COMPILER.md):
   MOOLLM's adventure compiler, from YAML worlds to playable code
