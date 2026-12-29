@@ -106,11 +106,25 @@ The device runs one Forth thread cell per fetch of NEXT. From [FORTH-DEVICE.md](
 
 These are cycles of the emulated machine, not host time.
 
-In host time the device was slower than Mitch's kernel running under the Korz compiler (Don,
-December 2026): the device's work ran beside the compiled blocks instead of inside them, and
-Mitch's tagged threaded code, whose thread cells are PDP-7 instructions, already compiles into
-tight JavaScript with the rest of the PDP-7's code. Inlining the device's slots into compiled
-blocks ([FORTH-DEVICE.md](FORTH-DEVICE.md)) is what would change that.
+Host time is another matter (`node scripts/forth-device-bench.mjs`; Node 20, Apple M4 Max, three million passes, `100 0 DO 30000 BUSY
+LOOP`, best of three after a warm-up, 29 December 2026):
+
+| CPU | device off | one cell a cycle | eight cells a cycle |
+|---|---:|---:|---:|
+| `Pdp7` (switch) | 1,712 ms | | |
+| Korz interpreter | 70,091 ms | 15,508 ms | 10,188 ms |
+| Korz resolver | 4,859 ms | 1,603 ms | 1,098 ms |
+| Korz compiler | **510 ms** | 1,119 ms | 643 ms |
+
+The device cuts the emulated cycles by ten at every level (87.0 M, 9.0 M, 1.1 M) and is a win in
+host time on the interpreter and the resolver, but on the compiler it is slower: its slot has
+`run` and no `emit`, so each fetch of NEXT ends the compiled block and calls a TypeScript loop
+that interprets the cells through `read` and `write`, where the host JIT cannot follow, while
+without it the compiler compiles the word each `xct i 10` names (Mitch's tagged threaded code:
+the thread cells are PDP-7 instructions). The fastest Forth is Mitch's kernel on the compiler,
+3.4 times the switch and about 300 times a real PDP-7 (87 million cycles of 1.75 µs). An `emit`
+for the device's primitives, or the planned thread block ([KORZ-COMPILER.md](KORZ-COMPILER.md#threaded-code-planned)),
+is what would change that.
 
 ## Apple ][
 
