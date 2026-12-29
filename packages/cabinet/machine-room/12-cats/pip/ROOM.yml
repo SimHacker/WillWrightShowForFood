@@ -1,0 +1,8 @@
+# Pip, the cat: a room of the Machine Room's catalog, with no machine of its own.
+
+type: room
+id: pip-the-cat
+name: Pip, the cat
+short: "Pip"
+description: "Pip, one of Don Hopkins's four cats, with Emacs, Napoleon and Nelson. Photos are coming, and then CatSpace, a CraftSpace of all four."
+tags: { by: don-hopkins, topic: cat }

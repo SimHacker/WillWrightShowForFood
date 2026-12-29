@@ -55,14 +55,18 @@ function build() {
 
 export const catalog = build();
 
+/** A room for one of the cats (tagged topic: cat), which runs on no machine. @param {import('@wwsff/catalog').Entry | undefined} entry */
+const isCat = (entry) => [entry?.tags?.topic ?? []].flat().includes('cat');
+
 /**
  * How a runnable entry starts, shown before its title wherever it is listed (CARTRIDGES.md):
- * resumed from a snapshot, or booted from power on. A container has none.
+ * resumed from a snapshot, or booted from power on. A cat, which runs on nothing, gets a cat. A
+ * container has none.
  * @param {import('@wwsff/catalog').Entry | undefined} entry
  * @returns {{ glyph: string, says: string } | null}
  */
 export function startOf(entry) {
-	if (!entry?.runs) return null;
+	if (!entry?.runs) return isCat(entry) ? { glyph: '🐈', says: 'a cat' } : null;
 	return entry.runs.snapshot ? { glyph: '📸', says: 'resumes a snapshot' } : { glyph: '🥾', says: 'boots from power on' };
 }
 

@@ -5,4 +5,4 @@
 type: hub
 name: Cats
 query: { tags: { topic: cat } }
-description: "Cats in the Machine Room, starting with Emacs, Don Hopkins's Maine Coon, the fifth generation of the Emacs Exploratorium."
+description: "Cats in the Machine Room: Don Hopkins's four, Emacs the Maine Coon, the fifth generation of the Emacs Exploratorium, and Pip, Napoleon and Nelson. Photos are coming, and then CatSpace, one CraftSpace of all four, where each cat's room shows only that cat."

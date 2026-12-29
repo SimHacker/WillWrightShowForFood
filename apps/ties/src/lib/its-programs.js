@@ -643,6 +643,19 @@ const SOURCES = {
 for (const p of PROGRAMS) if (SOURCES[p.id]) p.see = [...(p.see ?? []), ...SOURCES[p.id]];
 
 /** @param {string} id */
+/**
+ * What a program's start types, as it reads: the steps' keys run together (TECO's go in a key a
+ * step), a line per Return, Altmode as $ and other control characters as ^X.
+ * @param {ItsStep[]} steps
+ */
+const startLabel = (steps) =>
+	steps
+		.map((s) => s.keys ?? '')
+		.join('')
+		.replace(/\r+$/, '')
+		.split('\r')
+		.map((l) => l.replace(/\x1b/g, '$').replace(/[\x00-\x1f]/g, (c) => `^${String.fromCharCode(c.charCodeAt(0) + 64)}`))
+		.join('\n');
 export const programFor = (id) => PROGRAMS.find((p) => p.id === id);
 
 /**
@@ -650,4 +663,4 @@ export const programFor = (id) => PROGRAMS.find((p) => p.id === id);
  * @param {ItsProgram} p @returns {ItsLine | undefined}
  */
 export const runLine = (p) =>
-	p.start.length ? { label: p.start.flatMap((s) => (s.keys ? [s.keys.replace(/\r$/, '')] : [])).join('\n'), title: `Start ${p.title}`, steps: p.start } : undefined;
+	p.start.length ? { label: startLabel(p.start), title: `Start ${p.title}`, steps: p.start } : undefined;
