@@ -30,6 +30,7 @@
 	import Outline from './Outline.svelte';
 	import EngelbartPanel from './EngelbartPanel.svelte';
 	import PagePrefs from './PagePrefs.svelte';
+	import { keepsForReset } from './page-reset.svelte.js';
 	import AboutPanel from './AboutPanel.svelte';
 	import PieGuide from './PieGuide.svelte';
 	import GameAbout from './GameAbout.svelte';
@@ -147,6 +148,8 @@
 
 	/** What this page keeps in this browser; the dance's on/off (dance-on) is every machine's, and stays. */
 	const PREF_KEYS = [/^shelf:apple/, /^toolbar-apple$/, /^apple-/, /^outline:apple-/, /^korz-browser-/, /^dance-diesel$/, /^screen-angel/, /^easter-eggs$/];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your saved music seeds', forget: () => apple.forgetHard() }));
 
 	const notRunning = 'not running yet';
 	const cpuSummary = $derived(running && s ? `PC $${hex(s.pc, 4)} · ${apple.mhz.toFixed(2)} MHz · ${engine}` : notRunning);

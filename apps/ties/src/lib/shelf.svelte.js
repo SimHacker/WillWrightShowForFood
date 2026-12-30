@@ -47,6 +47,11 @@ export class Shelf {
 	/** Required places put away this visit, not kept. @type {Record<string, boolean>} */
 	#awayNow = $state({});
 
+	/** Where this browser keeps the person's choices, such as shelf:pdp7. */
+	get key() {
+		return this.#key;
+	}
+
 	/** @param {string} key where this browser keeps the person's choices */
 	constructor(key) {
 		this.#key = key;

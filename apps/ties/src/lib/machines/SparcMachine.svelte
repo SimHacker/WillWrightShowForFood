@@ -41,6 +41,8 @@
 	import { strikes } from '@wwsff/cabinet/engelbart';
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import PagePrefs from '../PagePrefs.svelte';
+	import { keepsForReset } from '../page-reset.svelte.js';
+	import { overlayName } from '../sparc-overlay.js';
 	import PieGuide from '../PieGuide.svelte';
 	import RateSlider from '../RateSlider.svelte';
 	import SparcMap from '../SparcMap.svelte';
@@ -868,6 +870,34 @@
 		shelf.plan = inputStack.options.places?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (inputStack.options.places.params) : {};
 	});
 	const PREF_KEYS = [/^input-devices$/, /^shelf:sparc:/, /^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
+	/**
+	 * For a reset: stop the machine and drop what it wrote to this page's disks in this browser
+	 * (sparc-worker.js keeps each disk's writes in the origin's private files, one per disk image,
+	 * named by overlayName). Other SPARCstation pages' disks are left alone.
+	 */
+	async function forgetDisks() {
+		worker?.terminate();
+		worker = null;
+		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
+		const paths = [files.disk, files.src, ...slotDisks().map((d) => d.path)].filter(Boolean);
+		const heads = paths.map((p) => overlayName(`/packs/sparc/${p}`, '').replace(/__boot$/, ''));
+		const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('cabinet-sparc-disks', { create: true });
+		/** @type {string[]} */
+		const names = [];
+		for await (const name of /** @type {any} */ (dir).keys()) if (heads.some((h) => name.startsWith(`${h}_`))) names.push(name);
+		for (const name of names)
+			// The stopped worker's open files close soon after; until then they can't be removed.
+			for (let tries = 0; tries < 20; tries++) {
+				try {
+					await dir.removeEntry(name);
+					break;
+				} catch {
+					await new Promise((r) => setTimeout(r, 100));
+				}
+			}
+	}
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS, forget: forgetDisks }));
 	const bar = toolbar('sparc');
 	pageArrangement('sparc', bar, shelf, outline);
 

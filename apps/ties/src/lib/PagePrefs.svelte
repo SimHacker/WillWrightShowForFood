@@ -12,6 +12,7 @@
 	 * @type {{ bar: import('./toolbar.svelte.js').Toolbar, keys: RegExp[], kept?: string, pies?: string }}
 	 */
 	import PiePrefs from './PiePrefs.svelte';
+	import { forgetPhrase, keptPhrase, pageKeeps, resetPage } from './page-reset.svelte.js';
 
 	let { bar, keys, kept = '', pies } = $props();
 
@@ -31,16 +32,9 @@
 	}
 
 	function resetAll() {
-		const found = stored();
-		if (!confirm(`Forget all ${found.length} settings this page keeps in this browser, and reload it as it first came?${kept ? ` ${kept} stay.` : ''}`)) return;
-		for (const k of found) {
-			try {
-				globalThis.localStorage?.removeItem(k);
-			} catch {
-				/* Storage forbidden: nothing to forget. */
-			}
-		}
-		location.reload();
+		const keeps = pageKeeps.now ?? { keys, kept };
+		if (!confirm(`Forget ${forgetPhrase(keeps, keeps.keys)}, and reload this page as it first came?${keptPhrase(keeps)}`)) return;
+		resetPage(keeps);
 	}
 </script>
 
@@ -53,6 +47,7 @@
 		>
 	</div>
 	<p class="note">{said || `This page keeps ${stored().length} settings in this browser.${kept ? ` A reset keeps ${kept}.` : ''}`}</p>
+	<p class="note">The base pie (right-click the page's background, or 🥧) has <b>Reset this machine</b> on its first ring, asked yes or no.</p>
 	<p class="note">To see the whole site as a new visitor does, add <code>?reset</code> to any address here. It forgets every setting at once, without asking, and Sketchpad's drawings and saved music seeds too. A private window does it without forgetting anything.</p>
 </div>
 

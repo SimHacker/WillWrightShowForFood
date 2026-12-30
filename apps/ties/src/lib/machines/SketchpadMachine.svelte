@@ -10,6 +10,7 @@
 	import Outline from '$lib/Outline.svelte';
 	import { OutlineOrder } from '$lib/outline-order.svelte.js';
 	import PagePrefs from '$lib/PagePrefs.svelte';
+	import { keepsForReset } from '$lib/page-reset.svelte.js';
 	import PieGuide from '$lib/PieGuide.svelte';
 	import PlacesPie from '$lib/PlacesPie.svelte';
 	import ShelfNote from '$lib/ShelfNote.svelte';
@@ -306,6 +307,8 @@
 	const fit = $derived(port.sheet ? `width: ${port.sheet.w}px; height: ${port.sheet.h}px; transform: scale(${Math.min(room.w / port.sheet.w, room.h / port.sheet.h)})` : '');
 	/** What this page keeps in this browser. */
 	const PREF_KEYS = [/^shelf:sketchpad$/, /^toolbar-sketchpad$/, /^sketchpad-/, /^outline:sketchpad-/];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your drawings, if you exported them' }));
 
 	/** @param {string} key */
 	const pick = (key) => (picked = picked === key ? '' : key);

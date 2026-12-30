@@ -94,6 +94,7 @@
 	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
 	import VoiceTone from '@hyperties/ui/VoiceTone.svelte';
 	import { currentVoice } from '@hyperties/ui/voice.svelte.js';
+	import { keepsForReset, shelfKeys } from './page-reset.svelte.js';
 
 	// `onprogram`, when given, owns the program menu: a pick is passed to it (the catalog page
 	// navigates to that program's entry), and the applet switches when `spec.program` changes.
@@ -117,6 +118,9 @@
 	const placesShelf = new Shelf('shelf:pdp7');
 	if (!untrack(() => embedded)) setContext('shelf', placesShelf);
 	$effect(() => () => placesShelf.dispose());
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js): the page's own
+	// settings, the cabinet's (its views, panels, the teletype's voice) and the games' scores.
+	$effect(() => (embedded ? undefined : keepsForReset({ keys: [/^cabinet-/, /^dance-pdp7$/, ...shelfKeys('shelf:pdp7')], kept: 'saved music seeds' })));
 	const pdp7Plan = stackFor('pdp7-workstation', undefined, [], []).options.places;
 	const order = $derived(outline.order);
 	const moveNode = outline.move;

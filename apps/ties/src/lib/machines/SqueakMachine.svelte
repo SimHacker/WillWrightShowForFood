@@ -16,6 +16,7 @@
 	import Outline from '$lib/Outline.svelte';
 	import { OutlineOrder } from '$lib/outline-order.svelte.js';
 	import PagePrefs from '$lib/PagePrefs.svelte';
+	import { keepsForReset } from '$lib/page-reset.svelte.js';
 	import PieGuide from '$lib/PieGuide.svelte';
 	import PlacesPie from '$lib/PlacesPie.svelte';
 	import ShelfNote from '$lib/ShelfNote.svelte';
@@ -280,6 +281,8 @@
 	const NODES = { [`${id}-library`]: libraryNode, [`${id}-internals`]: internalsNode, [`${id}-guide`]: guideNode, [`${id}-snaps`]: snapsNode, [`${id}-files`]: filesNode, [`${id}-vanessa`]: vanessaNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your snapshots' }));
 	const GUIDE = 'packages/cabinet/guides/squeak.md';
 </script>
 

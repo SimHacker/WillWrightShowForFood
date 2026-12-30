@@ -29,6 +29,7 @@
 	import Outline from '../Outline.svelte';
 	import EngelbartPanel from '../EngelbartPanel.svelte';
 	import PagePrefs from '../PagePrefs.svelte';
+	import { keepsForReset } from '../page-reset.svelte.js';
 	import PieGuide from '../PieGuide.svelte';
 	import Pinnable from '../Pinnable.svelte';
 	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
@@ -333,6 +334,8 @@
 	const moveNode = outline.move;
 
 	const PREF_KEYS = [/^shelf:pdp10/, /^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^zork-map$/, /^easter-eggs$/];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS }));
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */

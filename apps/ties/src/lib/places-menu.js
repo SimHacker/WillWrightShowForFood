@@ -7,6 +7,7 @@ import { fromList, pie, withMore } from '@hyperties/pie';
 import { goTo, inside } from './places.svelte.js';
 import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
 import { placeName, placeShortName } from './place-names.js';
+import { forgetPhrase, keptPhrase, pageKeeps, resetPage, shelfKeys } from './page-reset.svelte.js';
 
 /** @typedef {import('@hyperties/pie').Item} Item */
 /** @typedef {import('@hyperties/pie').Pie} Pie */
@@ -42,6 +43,7 @@ function shelfItem(shelf, p) {
 /** The base menu: what matters first, then the groups, each a submenu (a group of one place is that place). @param {Shelf | undefined} shelf @returns {Pie} */
 export function placesMenu(shelf) {
 	if (!shelf) return menuFor(null, 'Places');
+	const resetItem = resetMachineItem(shelf);
 	const { direct, groups } = shelf.menu();
 	const whole = [
 		{ label: 'Show all', about: 'Show every part of this page below the screen', action: { shelf: 'all' } },
@@ -74,7 +76,28 @@ export function placesMenu(shelf) {
 		}),
 		...(hasPage ? [] : whole)
 	];
+	// Always on the first ring: in front of "More" when the ring is full.
+	items.splice(items.length < 8 ? items.length : 6, 0, resetItem);
 	return make(withMore(items, 8, 'More', (rest) => make(rest, 'More')), 'Go to');
+}
+
+/**
+ * Reset this machine, asked yes or no as Factory settings is: No north, where a flick lands
+ * first, Yes south. @param {Shelf} shelf @returns {Item}
+ */
+function resetMachineItem(shelf) {
+	const keeps = pageKeeps.now;
+	const what = forgetPhrase(keeps, keeps?.keys ?? shelfKeys(shelf.key));
+	return {
+		label: 'Reset this\nmachine',
+		about: `Start this machine over as a new visitor sees it: forget ${what}, and reload (asks yes or no).${keptPhrase(keeps)}`,
+		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Reset this machine?' }, [
+			{ label: 'No', about: 'Keep everything as it is', action: { pref: 'none' } },
+			undefined,
+			{ label: 'Yes, reset it', about: `Forget ${what}, and reload this machine as it first came.${keptPhrase(keeps)}`, action: { pref: 'reset-page' } },
+			undefined
+		])
+	};
 }
 
 /** Every setting forgotten, on every page: the page reloads with ?reset, which app.html handles before anything reads them. */
@@ -94,6 +117,7 @@ export function choosePlace(shelf, item) {
 	if (act.pref === 'pie-lock') return setPieLock(!piePrefs.lock), true;
 	if (act.pref === 'none') return true;
 	if (act.pref === 'factory') return factoryReset(), true;
+	if (act.pref === 'reset-page') return void resetPage(pageKeeps.now, shelf ? shelfKeys(shelf.key) : []), true;
 	if (act.shelf === 'all') return shelf?.bringAll(), true;
 	if (act.shelf === 'reset') return shelf?.reset(), true;
 	if (!act.goto) return false;
