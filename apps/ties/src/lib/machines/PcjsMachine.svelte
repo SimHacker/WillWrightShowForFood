@@ -145,7 +145,7 @@
 	<Outline id="{id}-input" move={outline.move} title="The mouse" hint="How the browser's pointer reaches the PC">
 		<label class="check"><input type="checkbox" checked={lock} onchange={(e) => setLock(e.currentTarget.checked)} /> Lock the pointer when the screen is clicked</label>
 		<p class="note">
-			The PC has a Microsoft serial mouse on COM1, as PCjs emulates it, with Microsoft's MOUSE.COM 2.50 driver. A serial mouse only says how far it moved, so the PC keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes straight to it, as a real mouse's did; press Escape to get the pointer back. Unlocked, the PC follows the pointer's motion over the screen but can drift from it. Changing this boots the disk again.
+			The PC has a Microsoft serial mouse on COM1, as PCjs emulates it, with Microsoft's MOUSE.COM 6.24 driver (1988). A serial mouse only says how far it moved, so the PC keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes straight to it, as a real mouse's did; press Escape to get the pointer back. Unlocked, the PC follows the pointer's motion over the screen but can drift from it. Changing this boots the disk again.
 		</p>
 	</Outline>
 {/snippet}
@@ -169,7 +169,7 @@
 			HyperTIES is the hypertext system of Ben Shneiderman's Human-Computer Interaction Lab at the University of Maryland, begun in 1983, whose highlighted links you select in the text itself. Cognetics Corporation, founded by Charles Kreitzberg, sold it for the IBM PC. This disk is Cognetics' sneak preview of HyperTIES 3.0 (1990), from the HyperTIES corpus Ben Shneiderman supplied; its files are unchanged.
 		</p>
 		<p class="note">
-			The disk also holds IBM PC DOS 3.30 (1987) and Microsoft's serial mouse driver, MOUSE.COM 2.50 (1984), from PCjs's library.
+			The disk also holds IBM PC DOS 3.30 (1987) and Microsoft's mouse driver, MOUSE.COM 6.24 (1988), from PCjs's library.
 		</p>
 		<p class="note">
 			<a href="https://github.com/SimHacker/Hyperties">The HyperTIES corpus</a> ·

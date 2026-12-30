@@ -3,8 +3,8 @@
 # from the HyperTIES corpus, with Jeff Parsons's PCjs tools: pc.js builds a bootable PC DOS 3.30
 # hard disk from a folder, the way PCjs builds its own (https://www.pcjs.org/tools/pc/).
 #
-# Each disk holds IBM PC DOS 3.30's system files (pc.js puts them in), Microsoft's serial mouse
-# driver MOUSE.COM 2.50 (1984, from PCjs's diskette library), an AUTOEXEC.BAT that starts the
+# Each disk holds IBM PC DOS 3.30's system files (pc.js puts them in), Microsoft's mouse driver
+# MOUSE.COM 6.24 (1988, from PCjs's diskette library), an AUTOEXEC.BAT that starts the
 # program, and the program's own files, unchanged, from github.com/SimHacker/Hyperties.
 #
 # Out: $PC_WORK/disks/ID.json (PCjs v2 disk images), sent by pc-packs-upload.sh.
@@ -19,8 +19,8 @@ mkdir -p "$W/disks"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# Microsoft Mouse 2.50's serial driver, from the PCjs diskette server.
-curl -sf -o "$TMP/msmouse.json" https://diskettes.pcjs.org/pcx86/dev/mouse/microsoft/2.50/MSMOUSE-250-SERIAL.json
+# Microsoft Mouse 6.24's driver (1988), which finds a serial mouse on COM1, from the PCjs diskette server.
+curl -sf -o "$TMP/msmouse.json" https://diskettes.pcjs.org/pcx86/dev/mouse/microsoft/6.xx/MSMOUSE-624-SETUP.json
 (cd "$TMP" && node "$PCJS/tools/diskimage/diskimage.js" --disk=msmouse.json --extract=MOUSE.COM --dest=mouse >/dev/null)
 
 # disk ID, corpus folder, the directory it goes in on C:, the command that starts it, and any

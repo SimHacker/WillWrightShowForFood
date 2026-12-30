@@ -32,6 +32,6 @@ The disks are built from folders with PCjs's own tools, `tools/pc/pc.js` and
 ## The software on the disks
 
 - IBM PC DOS 3.30 (1987), the system files `pc.js` puts on a disk it builds.
-- Microsoft Mouse 2.50's serial driver, MOUSE.COM (1984), from PCjs's diskette library.
+- Microsoft Mouse 6.24's driver, MOUSE.COM (1988), from PCjs's diskette library.
 - HyperTIES, from the University of Maryland's Human-Computer Interaction Lab and Cognetics
   Corporation, from https://github.com/SimHacker/Hyperties.

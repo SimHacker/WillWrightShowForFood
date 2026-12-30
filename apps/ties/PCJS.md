@@ -19,7 +19,7 @@ next, the three ways of reaching the PC with the browser's pointer.
 
 - **IBM**: the PC AT BIOS (1985) and the VGA BIOS (1986), as PCjs keeps them, and PC DOS 3.30
   (1987).
-- **Microsoft**: the serial mouse driver MOUSE.COM 2.50 (1984), from PCjs's diskette library.
+- **Microsoft**: the mouse driver MOUSE.COM 6.24 (1988), from PCjs's diskette library. The 1988 HyperTIES browser finds the mouse through it; Mouse 2.50's and 5.00's drivers did not find PCjs's serial mouse.
 - **HyperTIES**: Ben Shneiderman's Human-Computer Interaction Lab at the University of Maryland,
   from 1983, and Cognetics Corporation, founded by Charles Kreitzberg, which sold it. The corpus
   is the one Ben Shneiderman supplied.
@@ -48,7 +48,9 @@ The same credits are in `static/pcjs/README.md`, in the page's "Jeff Parsons and
 
 - **The 3.0 sneak preview** (1990), the first disk: the keyboard only, arrows and Enter.
 - **The 1988 browsers** (the ACM disk, the AIDS disk): a touchscreen, a mouse or the keyboard.
-  They ask "Touch the screen", "Click mouse button" or "Press any key".
+  They ask "Touch the screen", "Click mouse button" or "Press any key". On *Hypertext on
+  Hypertext*, with MOUSE.COM 6.24, it asks for the mouse: dragging moves the selector box, and a
+  click follows the selected link.
 - **The 1990–91 museum and HP guide browsers**: a right mouse button binding, and the MicroTouch
   touchscreen driver.
 
@@ -71,7 +73,7 @@ The screen angel writes the pointer's position and buttons straight into the PC'
 PC's cursor sits under the browser's pointer with no lock and no drift. It is an example of what
 a screen angel can do with direct access to an emulator's memory.
 
-- **First, as a proof:** find where MOUSE.COM 2.50 keeps x, y and the buttons. The `INT 33h`
+- **First, as a proof:** find where MOUSE.COM 6.24 keeps x, y and the buttons. The `INT 33h`
   vector at `0000:00CC` gives its segment; function 3, which returns them, gives the offsets. The
   angel writes them each frame.
 - **Then, our own driver:** a small `INT 33h` driver of our own, in 8086 assembly, that reads x, y

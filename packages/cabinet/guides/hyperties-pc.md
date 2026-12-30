@@ -27,7 +27,9 @@ about 4,000. The two counts come from different times and haven't been reconcile
 
 Click the screen first, so the keys go to the PC. Then:
 
-- **Any key** at the title screen starts it; **?** shows its instructions.
+- **A click** at the title screen starts it; **?** shows its instructions.
+- **The mouse** moves the selector box from link to link, and a click follows the one it is on.
+  With the pointer locked (the Mouse panel), the PC's cursor moves as a real mouse moved it.
 - **The arrow keys** move from one highlighted link to the next.
 - **Enter** follows the highlighted link.
 - The tabs along the top are the **Table of Contents**, the **Index** of all the articles,
