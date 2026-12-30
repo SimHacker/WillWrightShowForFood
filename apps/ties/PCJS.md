@@ -100,6 +100,46 @@ was the most accurate. This mode lets people feel why, with a mouse.
   - Nail polish, and plain nails.
 - **Later:** a fingernail designer, for patterns and colors of one's own.
 
+## A library of PC software on one big disk
+
+There is too much PC software for a disk per program. The plan, as on the SPARCstation: one big
+disk with many programs installed, each in its own folder, read from the server only as the PC
+touches it. Its writes are kept in this browser, beside the image, which never changes.
+
+Two ways to get there:
+
+- **A CD-ROM, with no change to PCjs.** PCjs already reads CD-ROM images on demand, by byte range
+  (`DiskMenu.readImage` and `WebLib.getRange` in PCx86). The library goes on a big ISO as drive D:.
+  C: stays a small hard disk with DOS, the CD-ROM driver and MSCDEX, and each program's writes. A
+  program that writes into its own folder has that folder copied to C: first.
+- **A big hard disk, read on demand.** PCjs v2 loads a whole hard disk into memory as JSON. Reading
+  a raw image by range needs a small block device under PCjs's disk component, with the writes in
+  an overlay. It is written as the Korz PC's disk, since that needs one too. It would be offered to
+  Jeff Parsons as a pull request: PCjs is very active (a hundred commits in November and December
+  2026), he answers pull requests within days, and he uses Claude himself.
+
+## Sub-cartridges, one for each program
+
+Each program on the library disk is a small file of its own:
+
+- the folder it runs from and the command that starts it;
+- a saved machine state, taken once the program is up, so it starts in a second (PCjs saves and
+  restores a running machine's whole state);
+- its own overlay of writes, so a saved game or document comes back;
+- its screen angel.
+
+## Screen angels, after TRIGGERS
+
+Richard Potter's TRIGGERS, made in the same lab in the early 1990s, automated programs on the
+Macintosh by reading the pixels on the screen to decide when to act. It is in Allen Cypher's book on
+programming by demonstration, *Watch What I Do* (1993). Screen angels bring the idea back for every
+machine here, as the Apple ][ angel does for Little Computer People. On the PC, each program's
+angel can have:
+
+- triggers that recognize what is on the screen, from the pixels or the text in video memory;
+- pie menus for what can be done there, which press the program's own keys;
+- an input driver suited to it: the mind-meld mouse, the touchscreen hand, or keys alone.
+
 ## Keyboard clicks
 
 Optional, off by default: the sound of IBM's buckling-spring keyboards, the Model F that came with
