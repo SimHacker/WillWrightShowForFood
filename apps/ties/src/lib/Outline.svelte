@@ -3,7 +3,7 @@
 	import { pagePart } from './page-state.svelte.js';
 	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
 	import { openNodeWindow } from './node-window.js';
-	import { pageWindows } from './page-windows.svelte.js';
+	import { pageWindows, inFrame } from './page-windows.svelte.js';
 	import { reveal } from './outline-reveal.svelte.js';
 	import { register } from './places.svelte.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
@@ -82,16 +82,17 @@
 	let height = $state(/** @type {number | null} */ (typeof kept?.height === 'number' ? kept.height : null));
 	/** The content is in its own tab, or was when the page last went (a tab opens only on a click). */
 	let outside = $state(untrack(() => detach) && kept?.outside === true);
-	/** Whether the content can come out into a window on the page, and whether it is out. */
-	const frameable = $derived(!href && !ondismiss && (frame ?? parent === null));
-	let framed = $state(kept?.framed === true);
+	/** Whether the content can come out into a window on the page, and whether it is out. A page
+	 * shown in a window's frame pulls nothing out: the page at the top keeps the windows. */
+	const frameable = $derived(!inFrame && !href && !ondismiss && (frame ?? parent === null));
+	let framed = $state(!inFrame && kept?.framed === true);
 	const winId = `outline:${untrack(() => id)}`;
 	/** @type {import('./node-window.js').NodeWindow | null} */
 	let away = $state(null);
 
 	function save() {
 		try {
-			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height, outside, framed }));
+			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height, outside, framed: inFrame ? kept?.framed === true : framed }));
 		} catch {
 			/* Storage full or forbidden: the outline forgets. */
 		}

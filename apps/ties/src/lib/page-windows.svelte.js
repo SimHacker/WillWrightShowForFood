@@ -13,6 +13,11 @@
 // Where each window is and how big, overlapping or full, is kept per id in this browser, and is
 // a piece of the page (page-state.svelte.js): recorded, played back and shared with the rest.
 // The links open on the page are kept too, so a reload brings them back.
+//
+// A page shown inside a window's frame is itself a hyperties page, with this same store. It
+// keeps no windows of its own: it neither reopens the kept links nor saves any, and a window it
+// opens opens on the page at the top, beside the one it is in. Otherwise every frame would reopen
+// the kept links, itself among them, a window in a window in a window.
 import { untrack } from 'svelte';
 import { pagePart } from './page-state.svelte.js';
 
@@ -26,6 +31,24 @@ import { pagePart } from './page-state.svelte.js';
 /**
  * @typedef {{ id: string, title: string, url?: string, slot?: boolean, mode: WindowMode, rect: Rect, z: number, origin?: Origin, el?: HTMLElement | null, onclose?: () => void }} PageWindow
  */
+
+/** Whether this page is inside a frame, such as a window's: then the page at the top keeps the windows. */
+export const inFrame = (() => {
+	try {
+		return typeof window !== 'undefined' && window.self !== window.top;
+	} catch {
+		return true;
+	}
+})();
+
+/** The window store of the page at the top, when it is a hyperties page this page can reach. @returns {PageWindows | null} */
+function topStore() {
+	try {
+		return /** @type {any} */ (window.top)?.__pageWindows ?? null;
+	} catch {
+		return null;
+	}
+}
 
 const KEY = (/** @type {string} */ id) => `page-window:${id}`;
 const LINKS = 'page-windows:links';
@@ -140,6 +163,7 @@ class PageWindows {
 	}
 
 	#saveLinks() {
+		if (inFrame) return;
 		untrack(() =>
 			keep(
 				LINKS,
@@ -150,6 +174,7 @@ class PageWindows {
 
 	/** The links that were open on the page when it went, opened again. */
 	restoreLinks() {
+		if (inFrame) return;
 		for (const l of load(LINKS) ?? []) if (l?.id && l?.url && !this.get(l.id)) this.open({ id: l.id, title: l.title ?? l.url, url: l.url });
 	}
 
@@ -172,9 +197,11 @@ class PageWindows {
 }
 
 export const pageWindows = new PageWindows();
+if (typeof window !== 'undefined' && !inFrame) /** @type {any} */ (window).__pageWindows = pageWindows;
 
 /** For the host: the windows as a piece of the page, from an $effect. */
 export function pageWindowsPart() {
+	if (inFrame) return;
 	return pagePart(
 		'windows',
 		() => pageWindows.snapshot(),
@@ -187,5 +214,11 @@ export function pageWindowsPart() {
  * @param {string} url @param {string} title @param {WindowMode} [mode]
  */
 export function openLinkWindow(url, title, mode = 'overlap') {
+	if (inFrame) {
+		const top = topStore();
+		if (top) return top.open({ id: `link:${new URL(url, location.href).href}`, title, url: new URL(url, location.href).href, mode });
+		window.open(url, '_blank', 'noopener');
+		return undefined;
+	}
 	return pageWindows.open({ id: `link:${url}`, title, url, mode });
 }
