@@ -130,8 +130,15 @@ back with it, and so does everyone else's starting point, untouched.
   loaded, and `Disk.save()` returns only those: the disk's path, checksum and geometry, then each
   changed sector's place and its changed words. `Disk.restore()` plays them back over a freshly
   loaded disk. PCjs's saved machine state includes them.
-- **A snapshot is small.** The machine's state (its memory, its registers, its devices) and the
-  disk's changes, not the disk. A program run for an hour writes a few sectors.
+- **Two kinds of snapshot.**
+  - **Bootable:** the disk's changes only, no machine state. Loading one boots a fresh PC on the
+    changed disk. It is the cheapest there is, a few sectors, and it outlives new versions of PCjs,
+    since there is no machine state to go stale. Your saved game or document is on the disk; you
+    start the program again to get to it.
+  - **Running:** the disk's changes and the machine's state (its memory, registers and devices),
+    to come back exactly where you were, mid-game. Bigger, and tied to the PCjs version that made it.
+- **A snapshot is small** either way: the disk's changes, never the disk. A program run for an
+  hour writes a few sectors.
 - **Kept in this browser,** under the disk's name and checksum, and saved as a file you can keep,
   share and load again, like the Machine Room's other snapshots. A snapshot made on one disk
   won't load over another: the checksum says which it was made on.
