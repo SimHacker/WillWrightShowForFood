@@ -9,4 +9,4 @@ description: "Every post about the Machine Room and the people behind it, as car
 intro: "Pick Magnets for people, machines or ideas, or type a search magnet; click a card to read it. Every tag in a post leads back here."
 guide: packages/cabinet/guides/craftspace.md
 picture: /pictures/shots/reading-room.png
-tags: { by: [don-hopkins], system: browser, year: 2026, topic: [collections, magnets, hypertext, essays, history, people, pie-menus, memory-palaces] }
+tags: { by: [don-hopkins], system: browser, year: 2026, topic: [craftspace, collections, magnets, hypertext, essays, history, people, pie-menus, memory-palaces] }

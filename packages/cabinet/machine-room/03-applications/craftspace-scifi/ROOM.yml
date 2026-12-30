@@ -7,4 +7,4 @@ description: "The 154 science fiction books, magazines and comics that SpaceCraf
 intro: "Drag a pink magnet and its books follow it; click a cover to open the book at archive.org."
 guide: packages/cabinet/guides/craftspace.md
 picture: /pictures/shots/craftspace-scifi.png
-tags: { by: [don-hopkins, ben-cerveny], system: browser, year: 2026, topic: [collections, magnets, physics, books, internet-archive, science-fiction] }
+tags: { by: [don-hopkins, ben-cerveny], system: browser, year: 2026, topic: [craftspace, collections, magnets, physics, books, internet-archive, science-fiction] }
