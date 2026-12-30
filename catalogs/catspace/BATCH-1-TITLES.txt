@@ -1,0 +1,253 @@
+# Don's titles for the first batch of cat photos, in the order the photos were sent (from Signal,
+# 240 photos, 250 titles: matched to the photos by order, then checked by looking at each).
+# Notes in parentheses are Don's: (dup?) means drop it if it repeats an earlier photo.
+  1  Pip playing GTA
+  2  Happy pip curled up
+  3  Pip sitting on a chair and Emacs sitting on the window sill
+  4  Pip and Emacs as kittens on the window sill
+  5  Pip at attention on the desk
+  6  Emacs on the window sill poking his head out between curtains
+  7  Emacs resting on a carton and Nelson smiling in the foreground
+  8  Emacs and Nelson both looking at something
+  9  Emacs relaxing with his chin on the couch
+ 10  Emacs and Nelson on the window sill
+ 11  Emacs and Nelson on the window sill, Nelson looking up
+ 12  Pip and Emacs behind trash cans 
+ 13  Pip behind a shrub 
+ 14  Emacs and Pip by the trash bins
+ 15  Nelson licking up treats from the tub
+ 16  Nelson gobbling treats and Emacs looking on jelously
+ 17  Nelson gobbling treats and Emacs checking out what's going on
+ 18  Nelson and Emacs hanging out together on the floor
+ 19  Nelson and Emacs hanging out together on the floor, Nelson standing
+ 20  Nelson with his head in the treat tub
+ 21  Emacs caught licking himself on the window sill
+ 22  Emacs after taking a bite of Pip's fur
+ 23  Emacs sploots on the floor behind Nelson's tail
+ 24  Nelson being glamorous
+ 25  Emacs splooting from above
+ 26  Pip blerping in a basket
+ 27  Napoleon behind Pip in the garden
+ 28  Napoleon hiding behind Pip in the garden
+ 29  Pip asleep on Juho's hand
+ 30  Wet Pip after Doo Doo Accident
+ 31  Pip on Bricks in the garden
+ 32  Kitten Nelson and Laser Eyed Napoleon
+ 33  Kitten Napoleon
+ 34  Nelson with Ribbons
+ 35  Annoyed Nelson with Ribbons
+ 36  Emacs and Pip curled and sleeping on the bed spread
+ 37  Emacs and Pip interlocked and sleeping on the bed spread
+ 38  Emacs and Pip sleeping normally on the bed spread
+ 39  More Emacs and Pip sleeping on the bed spread
+ 40  Napoleon licking Pip's head in the basket, he's so fond of her
+ 41  Pip roaring in the sink
+ 42  Pip contemplating in the sink
+ 43  Pip roaring on the dining room table
+ 44  Pip dry in the tub
+ 45  Pip hiding in the houseplant jungle
+ 46  Pip in a sun beam and Emacs on the floor 
+ 47  Pip in the sun in her bed
+ 48  Pip scaling synthesizers
+ 49  Pip in the sun 
+ 50  Pip in the garden
+ 51  Pip roaring on a synthesizer
+ 52  Pip resting on a synthesizer
+ 53  Pip blerping in the sink
+ 54  Pip socializing with virtual Stray cats
+ 55  Emacs roaring on the synthesizer keyboard
+ 56  Emacs roaring from under the synthesizer
+ 57  Emacs sleeping belly up on the couch
+ 58  Emacs on the garden chair blerping
+ 59  Emacs lounges in front of the Stone Zen Garden Gorilla
+ 60  Nelson and Emacs stretched out on the window sill jungle 
+ 61  Emacs climbing onto the shed roof
+ 62  Emacs scowling on the shed roof
+ 63  Emacs looking down off the shed roof
+ 64  Pip lounging on the bean bag chair
+ 65  Nelson lounging on his back on the couch
+ 66  Nelson lounging on the couch and backpack
+ 67  Upside down Pip under the couch
+ 68  Emacs gesturing fuck you and the horse you rode in on, I'll do what I want to! 
+ 69  Emacs and Pip stretched out on the couch as kittens
+ 70  Joyful Pip
+ 71  Annoyed Dressed Up Pip with Mouse on Head
+ 72  Pip's King's Day costume
+ 73  Ridiculous Pip
+ 74  Compact PIp
+ 75  Kitten Emacs and Pip eating with Adult Emacs and Nelson
+ 76  Magnificant Napoleon Tuxedo Modeling
+ 77  Pip relaxing on her back on the couch
+ 78  Napoleon and Emacs in boxes
+ 79  Nelson in a box
+ 80  Emacs behind a planter on the patio
+ 81  Nelson's chocolaty coat
+ 82  Emacs and Nelson chilling in the sun
+ 83  Emacs on his back with his chin up
+ 84  Emacs and the Lion
+ 85  Emacs Relaxing
+ 86  Emacs in the sun with nelson behind (is this a dup then leave it out)
+ 87  Nelson in the sun
+ 88  Emacs close up
+ 89  Emacs stretch 
+ 90  Lots of bubbles and Pip's outa here through the fence
+ 91  Pip fluffing to bubbles
+ 92  Emacs on his back
+ 93  Emacs and the lion relaxing together
+ 94  Emacs's tummy in the sun
+ 95  Emacs's tail 
+ 96  Nelson treat feast
+ 97  Emacs on the raised pad
+ 98  Emacs rests his head
+ 99  Napoleon and Nelson share a box in layers
+100  Napoleon watches Star Trek
+101  Pip in the Garden
+102  Pip Garden
+103  More Pip Garden
+104  Emacs and Nelson hang out
+105  Pip roars and Emacs behind her on the staircase
+106  Pip on the roof with the sky behind her
+107  Pip cheek
+108  Pip loving the outdoors
+109  Nelson with the Stone Zen Garden Gorilla in the sun
+110  Nelson and Gorilla
+111  Gorilla
+112  Closer Gorilla
+113  Pip gazing out the bathroom window
+114  Seth's painting of Pip
+115  Seth's painting of Napoleon
+116  Napoleon chills with the Gorilla
+117  Gorilla in the Garden
+118  Gorilla with Shrubs
+119  Emacs on the pad
+120  Napoleon on the couch and Emacs joining him
+121  Silly Napoleon
+122  Emacs and Pip kittens in a basket
+123  Napoleon being silly and Emacs Kitten at the door
+124  Kitten Pip above Napoleon under the garden chair
+125  Kitten Emacs at the edge of the jungle
+126  Kitten Pip and Emacs on the window sill (if dup then drop)
+127  Kitten Emacs's disproportionally long tail
+128  Nelson and Emacs each in their own baskets
+129  Yin Yang Emacs and Pip
+130  Napoleon and Emacs and Pillow Cat on the couch
+131  Emacs hides in the window sill jungle
+132  Pip Emacs and Nelson on the couch
+133  Napoleon on pillow with Emacs
+134  Emacs is a beast of burden 
+135  Napoleon and Emacs handing out on the couch
+136  Napoleon escaped but Emacs in a spiral
+137  Napoleon and Emacs
+138  Emacs popping out of tunnel like morea eel (sp?) 
+139  Emacs eel
+140  Napoleon and Emacs on couch
+141  Napoleon and Emacs on couch again
+142  Emacs balances on sculpture
+143  Emacs drop
+144  Napoleon faces off with Gorilla
+145  Napoleon and Nelson meet the Gorilla
+146  Emacs and Napoleon on couch
+147  Napoleon on the shed roof
+148  Annoyed but dapper Napoleon on hat
+149  Napoleon from below (dup?)
+150  Nelson and Napoleon in cat tower
+151  Nelson being good and Pip being transgressive
+152  Nelson and Emacs and Pip sharing treats
+153  Exrtemely relaxed Pip
+154  Napoleon and Pip
+155  Emacs and Pip
+156  Pip catching bubbles
+157  Kitten Pip and Emacs being adorable
+158  Dapper Pip with Hat
+159  Pip rescues Emacs from tube
+160  Pip Emacs and Nelson on couch
+161  Napoleon Pip Emacs and Nelson at meal time
+162  Nelson observes Pip and Emacs
+163  Nelson photobombs pip kitten basket photo
+164  Always adorable pip
+165  Pip cuddles Emacs 
+166  Kitten Emacs and Pip
+167  Pip and Nelson
+168  Upside Down Pip
+169  Pip and Emacs kittens cuddle
+170  Pip and Emacs kittens flop
+171  More Pip and Emacs kitten cuddling
+172  Pip and Emacs check out new cat house
+173  Kitten Pip with toys
+174  Kitten Emacs pounces
+175  Kitten pip and emacs in cat house
+176  kitten pip and emacs resting in house
+177  Napoleon laser beam eyes
+178  Napoleon chills on house
+179  Nelson and Napoleon hanging out
+180  Napoleon and Nelson Batman impression
+181  Napoleon roars about catnip
+182  Napoleon peeks out of house
+183  Napoleon kisses emacs
+184  All four cats lined up
+185  Emacs and Napoleon
+186  Nelson and Napoleon
+187  Napoleon and Squid
+188  Napoleon and Pip in Jungle
+189  Emacs and Nelson invade and Napoleon stands back
+190  Nelson not giving a shit
+191  Nelson eating treats out of Emacs's fur
+192  Napoleon roars from box
+193  Napoleon and Nelson play on cat tree
+194  Napoleon chilling on cat tree
+195  Napoleon contemplates gorilla
+196  Emacs peeks through fence door
+197  Emacs hiding behind junk
+198  Emacs and Napoleon hiding behind junk
+199  Napoleon hiding in junk between sheds in the rain
+200  Nelson and Emacs on window sill jungle
+201  Emacs sleeps with Nelson
+202  Emacs and Nelson sleeping
+203  Nelson snuggles in Mom's knit blanket
+204  Pip faces off with Gorilla
+205  Nelson in box
+206  Emacs and Napoleon and Lion in boxes
+207  Nelson and Emacs
+208  Napoleon gets pats
+209  Nelson and Napoleon kissing
+210  Grand Napoleon with toys on window sill
+211  Emacs and Pip
+212  Napoleon napping in basket
+213  Fluffy Emacs on Pad
+214  Pip with synthesizers
+215  Napoleon and Emacs
+216  Napoleon and Gorilla
+217  Nelson chocolate fur close up screen background
+218  Napoleon in garden
+219  Napoleon sniffs in garden
+220  Napoleon's face in garden
+221  Napoleon on garden chair
+222  Napoleon nose
+223  More Napoleon Nose
+224  Napoleon pumps up the volume
+225  Napoleon and Nelson kiss on tree
+226  Napoleon on cat tree
+227  Napoleon and Gorilla look at Pip
+228  Nelson steals pizza
+229  Nelson Napoleon and Emacs look out window
+230  Napoleon and Nelson in garden
+231  Napoleon assumes the spanking position on chair in garden
+232  Napoleon looking at the garden
+233  Pip yawn
+234  Emacs by door
+235  Emacs and gorilla (dup?)
+236  Nelson and Napoleon at opposite ends of couch
+237  Pip and keyboard
+238  Napoleon and Pip eating treats and licking chops
+239  Emacs has string!
+240  Napoleon droops over edge to say hi to Pip
+241  Pip has string
+242  Emacs Napoleon and Pip on sunny day in garden
+243  Napoleon Emacs and Pip play in garden
+244  Grand Napoleon (dup?)
+245  Napoleon licks paw
+246  Nelson and Napoleon
+247  Nelson and Napoleon yawns (dup?)
+248  Napoleon licks some white fur
+249  Napoleon composed
+250  Napolean roraring from behind couch
