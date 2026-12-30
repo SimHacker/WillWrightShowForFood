@@ -5,4 +5,4 @@ id: vitamoo
 name: VitaMoo, The Sims' characters dancing
 description: "The Sims' characters, skeletons and animations, played by VitaMoo in the browser: crowds of up to a thousand dancers in formations whose parameters bounce by themselves as Dave Tristram's Electropaint sliders did, sequences of dances, trails, scramble suits, pie menus on everything, and performances recorded and played back. It is micropolisweb.com/vitamoo/'s own code, mounted in this page, with its snapshots on this page's shelf; its Screens node puts the stage full screen on another display, in step with this one."
 picture: /pictures/shots/vitamoo.jpg
-tags: { by: [don-hopkins, will-wright, dave-tristram], system: browser, year: 2026 }
+tags: { by: [don-hopkins, will-wright, dave-tristram], system: browser, year: 2026, topic: [web-app, character-animation, the-sims, 3d] }

@@ -1,0 +1,11 @@
+# CraftSpaces: a hub of the Machine Room's catalog, every room tagged topic: craftspace.
+
+# CraftSpace is one of the Machine Room's native web apps, like Micropolis, VitaMoo and Sketchpad:
+# a collection laid out as a space you move through, where searches are magnets. The catalog
+# itself is one, so the Machine Room shows its own contents with its own tool.
+
+type: hub
+name: CraftSpaces
+query: { tags: { topic: craftspace } }
+guide: packages/cabinet/guides/craftspace.md
+description: "CraftSpaces: collections laid out as spaces you pan, zoom and push things around in, where every search is a magnet that pulls what it matches. CraftSpace is a web app of its own, like Micropolis, VitaMoo and Sketchpad, and the Machine Room uses it on itself: the catalog of every machine and program here, the Reading Room of every post about them, and the science fiction shelf from SpaceCraft, the Internet Archive explorer Don Hopkins built with Ben Cerveny."

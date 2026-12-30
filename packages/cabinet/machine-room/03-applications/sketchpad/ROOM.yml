@@ -5,5 +5,5 @@ id: sketchpad
 name: Sketchpad, by Alex Warth after Ivan Sutherland
 description: "Ivan Sutherland's drawing program of 1963, rebuilt by Alex Warth at Ink & Switch. Draw, say what must be true of the drawing, and it solves for it. Beside it are its own data structures, live, and Alex's videos explaining how it works."
 picture: /pictures/shots/sketchpad.png
-tags: { by: [alex-warth, ivan-sutherland], system: browser, year: 2023, topic: [constraints, drawing, live-programming] }
+tags: { by: [alex-warth, ivan-sutherland], system: browser, year: 2023, topic: [web-app, constraints, drawing, live-programming] }
 was: [sketchpad]

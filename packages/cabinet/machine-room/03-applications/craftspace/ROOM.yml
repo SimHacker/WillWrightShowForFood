@@ -7,4 +7,4 @@ description: "The Machine Room's catalog as pictures on a plane you pan and zoom
 intro: "Drag the background to pan, wheel or pinch to zoom; pick Magnets for a facet, or type a search magnet; click a picture to open it."
 guide: packages/cabinet/guides/craftspace.md
 picture: /pictures/shots/craftspace.png
-tags: { by: [don-hopkins, ben-cerveny], system: browser, year: 2026, topic: [craftspace, collections, magnets, physics, pie-menus, memory-palaces] }
+tags: { by: [don-hopkins, ben-cerveny], system: browser, year: 2026, topic: [craftspace, web-app, catalog, collections, magnets, physics, pie-menus, memory-palaces] }
