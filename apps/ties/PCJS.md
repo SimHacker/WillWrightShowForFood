@@ -120,6 +120,27 @@ Two ways to get there:
   Jeff Parsons as a pull request: PCjs is very active (a hundred commits in November and December
   2026), he answers pull requests within days, and he uses Claude himself.
 
+## Saving your changes: the disk's writes in the snapshot
+
+The disk images never change. What a program writes goes to an overlay, copy on write, and a
+snapshot carries the overlay with the machine, so a document you wrote or a game you saved comes
+back with it, and so does everyone else's starting point, untouched.
+
+- **PCjs already keeps the writes.** Each sector remembers the part of it written since the disk
+  loaded, and `Disk.save()` returns only those: the disk's path, checksum and geometry, then each
+  changed sector's place and its changed words. `Disk.restore()` plays them back over a freshly
+  loaded disk. PCjs's saved machine state includes them.
+- **A snapshot is small.** The machine's state (its memory, its registers, its devices) and the
+  disk's changes, not the disk. A program run for an hour writes a few sectors.
+- **Kept in this browser,** under the disk's name and checksum, and saved as a file you can keep,
+  share and load again, like the Machine Room's other snapshots. A snapshot made on one disk
+  won't load over another: the checksum says which it was made on.
+- **With the big library disk,** read on demand, the overlay holds whole sectors, in the browser's
+  storage: a read checks the overlay first, then the server. Each sub-cartridge's own writes stay
+  with it, so two programs on the same disk don't see each other's saved games unless you want
+  them to.
+- **Start over** forgets the overlay and goes back to the disk as it came.
+
 ## Sub-cartridges, one for each program
 
 Each program on the library disk is a small file of its own:
@@ -127,7 +148,7 @@ Each program on the library disk is a small file of its own:
 - the folder it runs from and the command that starts it;
 - a saved machine state, taken once the program is up, so it starts in a second (PCjs saves and
   restores a running machine's whole state);
-- its own overlay of writes, so a saved game or document comes back;
+- its own overlay of writes, so a saved game or document comes back ("Saving your changes", above);
 - its screen angel.
 
 ## Screen angels, after TRIGGERS
