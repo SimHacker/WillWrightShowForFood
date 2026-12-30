@@ -131,6 +131,20 @@
 		wake();
 	}
 
+	// A magnet link in a thing's page, open in a window on this page (media-pack.mjs pages): the
+	// page posts { craftspace: 'magnet', search, thing } and the magnet goes in beside that thing.
+	$effect(() => {
+		/** @param {MessageEvent} e */
+		const heard = (e) => {
+			if (e.origin !== location.origin || e.data?.craftspace !== 'magnet' || typeof e.data.search !== 'string') return;
+			const b = space.bodies.find((x) => x.thing.id === e.data.thing);
+			const at = b ? { x: b.x + b.size * 2, y: b.y } : toWorld(W / 2, H / 2);
+			addMagnet(e.data.search, at);
+		};
+		window.addEventListener('message', heard);
+		return () => window.removeEventListener('message', heard);
+	});
+
 	/** A right press: the pie for what is under it, from any distance. @param {PointerEvent} e */
 	function openPie(e) {
 		const p = local(e);

@@ -22,6 +22,11 @@
 // side). FULL_DIR, if given, holds the same files large: each goes to full/ in the pack, and the
 // thing opens it, so a click shows the picture full size in a window on the page.
 //
+// With FULL_DIR, each thing also gets a page, pages/<id>.html, which is what a click opens: its
+// title, large, the picture fitted to the width, its caption, and its facets and keywords as
+// magnet links. In a window on the space's page a magnet link puts that magnet in beside the
+// thing; on its own it opens the space (the YAML's `room`) with that magnet in the middle.
+//
 // --check reads the YAML and the files and says what is missing, writing nothing.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -76,7 +81,7 @@ for (const item of spec.items ?? []) {
 		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
 		text: [item.caption, item.story, [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
 		...(item.year || item.date ? { date: String(item.date ?? item.year) } : {}),
-		...(item.opens ? { opens: item.opens } : fullDir && name ? { opens: `/packs/craftspace/${id}/full/${name}` } : {}),
+		...(item.opens ? { opens: item.opens } : fullDir && name ? { opens: `/packs/craftspace/${id}/pages/${item.id}.html` } : {}),
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
 		// /embed/ form, or a video file's URL).
 		...(item.video ? { video: item.video } : {}),
@@ -87,9 +92,62 @@ for (const item of spec.items ?? []) {
 		if (fullDir && existsSync(join(fullDir, item.file))) {
 			mkdirSync(join(out, "full"), { recursive: true });
 			copyFileSync(join(fullDir, item.file), join(out, "full", name));
+			mkdirSync(join(out, "pages"), { recursive: true });
+			writeFileSync(join(out, "pages", `${item.id}.html`), page(item, facets, name));
 		}
 	}
 }
+/** Text made safe for HTML. @param {unknown} t */
+function esc(t) {
+	return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/**
+ * A thing's page: title, picture, caption, and its facets and keywords as magnet links.
+ * @param {any} item @param {Record<string, string[]>} facets @param {string} name
+ */
+function page(item, facets, name) {
+	const room = spec.room ?? "/machine/";
+	const words = { cat: "Cats", kind: "Kind", activity: "Doing", place: "Where", mood: "Mood", tags: "Tags" };
+	const link = (search, text) =>
+		`<a class="magnet" href="${esc(room)}?center=${encodeURIComponent(search)}" data-search="${esc(search)}" title="A magnet for ${esc(text)}">${esc(text)}</a>`;
+	const rows = Object.entries(facets)
+		.filter(([, vs]) => vs.length)
+		.map(([f, vs]) => `<div><b>${esc(words[f] ?? f)}</b> ${vs.map((v) => link(`${f}:${v}`, v)).join(" ")}</div>`);
+	if (item.keywords?.length) rows.push(`<div><b>Keywords</b> ${item.keywords.map((k) => link(k, k)).join(" ")}</div>`);
+	return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(item.title)}</title>
+<style>
+body { margin: 0; padding: 14px 18px 24px; background: #111318; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.7em; line-height: 1.2; margin: 0 0 12px; }
+img { display: block; width: 100%; height: auto; border-radius: 4px; }
+p { margin: 14px 0; max-width: 60em; }
+.facets div { margin: 4px 0; }
+.facets b { color: #9fe8a0; font-weight: 600; margin-right: 6px; }
+a.magnet { display: inline-block; margin: 2px 3px; padding: 1px 9px; border: 1.5px solid #ff4fd8; border-radius: 999px; color: #ffb3ee; text-decoration: none; font-size: 0.9em; }
+a.magnet:hover { background: #ff4fd8; color: #111; }
+.full { color: #9ab; font-size: 0.85em; }
+</style></head><body>
+<h1>${esc(item.title)}</h1>
+<a href="../full/${esc(name)}" target="_blank" rel="noopener" title="The picture full size"><img src="../full/${esc(name)}" alt="${esc(item.title)}"></a>
+<p>${esc(item.caption)}</p>
+<div class="facets">${rows.join("\n")}</div>
+<p class="full"><a class="full" href="../full/${esc(name)}" target="_blank" rel="noopener">Full size</a></p>
+<script>
+// In a window on the space's page, a magnet link puts the magnet in the space beside this thing.
+const framed = window.parent !== window;
+for (const a of document.querySelectorAll("a.magnet"))
+	a.addEventListener("click", (e) => {
+		if (!framed) return;
+		e.preventDefault();
+		window.parent.postMessage({ craftspace: "magnet", search: a.dataset.search, thing: ${JSON.stringify(item.id)} }, location.origin);
+	});
+</script>
+</body></html>
+`;
+}
+
 for (const m of missing) console.error(`missing: ${m}`);
 if (check) {
 	console.log(`${things.length} items, ${missing.length} problems`);

@@ -491,10 +491,39 @@ export class Space {
 		return inflating ? Math.max(fastest, this.o.restSpeed * 2) : fastest;
 	}
 
+	/** A body's open card, the box below its picture, or null when its card is shut. */
+	#card(b: Body): { cx: number; cy: number; hw: number; hh: number } | null {
+		if (b.extraH < 1) return null;
+		return { cx: b.x, cy: b.y + b.size / 2 + b.extraH / 2, hw: b.size / 2, hh: b.extraH / 2 };
+	}
+
+	/**
+	 * How far a point is from a box, and the box's nearest point to it. A point inside the box is
+	 * `inside`, `d` its distance to the nearest side and (nx, ny) the way out through that side.
+	 */
+	#reach(A: { cx: number; cy: number; hw: number; hh: number }, x: number, y: number) {
+		const dx = x - A.cx;
+		const dy = y - A.cy;
+		const px = A.cx + Math.max(-A.hw, Math.min(A.hw, dx));
+		const py = A.cy + Math.max(-A.hh, Math.min(A.hh, dy));
+		if (Math.abs(dx) < A.hw && Math.abs(dy) < A.hh) {
+			const ex = A.hw - Math.abs(dx);
+			const ey = A.hh - Math.abs(dy);
+			// Out the side the point is nearest: the box moves the other way from the point.
+			return ex < ey ? { inside: true, d: ex, px, py, nx: dx > 0 ? -1 : 1, ny: 0 } : { inside: true, d: ey, px, py, nx: 0, ny: dy > 0 ? -1 : 1 };
+		}
+		return { inside: false, d: Math.hypot(x - px, y - py), px, py, nx: 0, ny: 0 };
+	}
+
 	/** Whether `b` put at (x, y) would overlap no other thing shown and no magnet. */
 	#clear(b: Body, x: number, y: number): boolean {
 		const mr = this.o.baseSize * this.o.magnetBody;
-		for (const m of this.magnets) if (m.params.enabled && Math.hypot(x - m.position.x, y - m.position.y) < mr + b.size / 2) return false;
+		const card = this.#card({ ...b, x, y });
+		for (const m of this.magnets) {
+			if (!m.params.enabled) continue;
+			if (Math.hypot(x - m.position.x, y - m.position.y) < mr + b.size / 2) return false;
+			if (card && this.#reach(card, m.position.x, m.position.y).d < mr) return false;
+		}
 		const A = this.box({ ...b, x, y });
 		for (const o of this.bodies) {
 			if (o === b || o.hidden) continue;
@@ -523,15 +552,31 @@ export class Space {
 				if (b.hidden || b.pinned || b.stuck) continue;
 				for (const m of this.magnets) {
 					if (!m.params.enabled) continue;
+					// The magnet's solid circle against the picture, as a circle the way it always was.
 					const dx = b.x - m.position.x;
 					const dy = b.y - m.position.y;
 					const d = Math.hypot(dx, dy);
 					const min = mr + b.size / 2 + this.o.gap;
-					if (d >= min) continue;
-					// Exactly on the center, it leaves along a direction its id fixes, the same everywhere.
-					const a = d > 0.001 ? Math.atan2(dy, dx) : (b.thing.id.length * 2.399) % (2 * Math.PI);
-					b.x = m.position.x + Math.cos(a) * min;
-					b.y = m.position.y + Math.sin(a) * min;
+					if (d < min) {
+						// Exactly on the center, it leaves along a direction its id fixes, the same everywhere.
+						const ang = d > 0.001 ? Math.atan2(dy, dx) : (b.thing.id.length * 2.399) % (2 * Math.PI);
+						b.x = m.position.x + Math.cos(ang) * min;
+						b.y = m.position.y + Math.sin(ang) * min;
+					} else {
+						// And against its open card, the box below the picture, so a magnet never sits on a description.
+						const card = this.#card(b);
+						if (!card) continue;
+						const r = this.#reach(card, m.position.x, m.position.y);
+						const cmin = mr + this.o.gap;
+						if (r.d >= cmin) continue;
+						if (r.inside) {
+							b.x += r.nx * (r.d + cmin);
+							b.y += r.ny * (r.d + cmin);
+						} else {
+							b.x += ((r.px - m.position.x) / (r.d || 1)) * (cmin - r.d);
+							b.y += ((r.py - m.position.y) / (r.d || 1)) * (cmin - r.d);
+						}
+					}
 					touching[this.bodies.indexOf(b)] = 1;
 					out = true;
 				}

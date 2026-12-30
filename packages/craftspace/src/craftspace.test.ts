@@ -382,6 +382,23 @@ test("magnets are solid: things gather around them, none sits on one", async () 
 	}
 });
 
+test("magnets are solid against open cards too: none sits on a thing's description", async () => {
+	const { Space } = await import("./space.js");
+	const things = Array.from({ length: 12 }, (_, i) => thing({ id: `o${i}`, facets: { machine: [i % 2 ? "a" : "b"] } }));
+	const s = new Space(things);
+	s.magnetsFor("machine");
+	for (const b of s.bodies) b.openH = 120;
+	for (let i = 0; i < 3000; i++) s.step();
+	const mr = s.o.baseSize * s.o.magnetBody;
+	for (const b of s.bodies)
+		for (const m of s.magnets) {
+			// The nearest point of the card, the box below the picture, to the magnet's center.
+			const px = Math.max(b.x - b.size / 2, Math.min(b.x + b.size / 2, m.position.x));
+			const py = Math.max(b.y + b.size / 2, Math.min(b.y + b.size / 2 + b.extraH, m.position.y));
+			assert.ok(Math.hypot(px - m.position.x, py - m.position.y) >= mr - 0.5, `magnet ${m.search} sits on ${b.thing.id}'s card`);
+		}
+});
+
 test("a card inflates its thing's shape smoothly, pushing the one below away, and deflates again", async () => {
 	const { Space } = await import("./space.js");
 	const s = new Space([thing({ id: "top" }), thing({ id: "below" })]);
