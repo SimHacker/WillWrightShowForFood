@@ -13,7 +13,7 @@ that connect them. (Don calls it the Emacsploratorium when nobody is listening.)
   (1991), built from source on the SPARCstation.
 - [Lucid Emacs 19.9](https://hyperties.org/machine/systems/news-workstation/lemacs/) (1994), the
   Emacs Lucid made for Energize, from Lucid's demo CD, which became XEmacs.
-- [Emacs, the Maine Coon cat](https://hyperties.org/machine/cats/emacs-the-cat/), named for the
+- [Emacs, the tabby Maine Coon](https://hyperties.org/machine/cats/emacs-the-cat/), named for the
   editor: the fifth generation.
 
 ## Gosling's Emacs, and its redisplay

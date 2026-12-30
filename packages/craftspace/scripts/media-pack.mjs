@@ -32,7 +32,7 @@ const args = process.argv.slice(2);
 const flag = args.find((a) => a.startsWith("--"));
 const [yml, mediaDir, fullDir] = args.filter((a) => !a.startsWith("--"));
 if (!yml || !mediaDir) {
-	console.error("usage: node media-pack.mjs COLLECTION.yml MEDIA_DIR [--check]");
+	console.error("usage: node media-pack.mjs COLLECTION.yml MEDIA_DIR [FULL_DIR] [--check]");
 	process.exit(2);
 }
 const check = flag === "--check";

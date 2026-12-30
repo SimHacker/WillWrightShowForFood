@@ -18,12 +18,23 @@
 	/** The facets "Magnets for" offers: the entry's own list (runs.facets), else the view's defaults. */
 	const facets = /** @type {string[] | undefined} */ (entry?.runs?.facets);
 
-	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any }>} */
+	/** A pack's things, its arrangement if it has one, and its thumbnail atlas if it has one
+	 * (packages/craftspace/scripts/atlas.mjs), its sheets' urls made whole. */
+	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any }>} */
 	const loaded = pack
-		? Promise.all([fetch(`${pack}things.json`).then((r) => r.json()), fetch(`${pack}arrangement.json`).then((r) => (r.ok ? r.json() : null))]).then(([c, a]) => ({ things: c.things, initial: a }))
+		? Promise.all([
+				fetch(`${pack}things.json`).then((r) => r.json()),
+				fetch(`${pack}arrangement.json`).then((r) => (r.ok ? r.json() : null)),
+				fetch(`${pack}atlas.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+			]).then(([c, a, t]) => ({
+				things: c.things,
+				initial: a,
+				atlas: t && { ...t, sheets: t.sheets.map((/** @type {string[]} */ l) => l.map((u) => pack + u)) }
+			}))
 		: Promise.resolve({
 				things: catalogCollection(catalog, { base: CATALOG_BASE, guideUrl: guidePage }).things.filter((t) => t.id !== entry?.id),
-				initial: null
+				initial: null,
+				atlas: null
 			});
 
 	/** A thing opens in a new tab. @param {import('@wwsff/craftspace').Thing} t */
@@ -35,10 +46,11 @@
 <div class="craftspace-machine">
 	{#await loaded}
 		<p class="hint">Loading the collection…</p>
-	{:then { things, initial }}
+	{:then { things, initial, atlas }}
 		<CraftSpaceView
 			{things}
 			{initial}
+			{atlas}
 			{facet}
 			{...facets ? { facets } : {}}
 			id={entry?.id ?? 'machine-room'}

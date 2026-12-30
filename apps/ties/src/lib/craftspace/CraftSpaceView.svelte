@@ -31,7 +31,7 @@
 	//
 	// Far away a thing is a square of its picture's average color; nearer, its picture; near
 	// enough, its title too.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { bestFacet, Focus, getPath, labelFor, Presences, setPath, Space, WORLD_SHEET } from '@wwsff/craftspace';
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
@@ -50,7 +50,7 @@
 	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
 	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false } = $props();
 
 	/** The magnets a URL asked for, around a circle, kept through new views until a facet is picked from the bar. @type {{ magnets: string[], center: string } | null} */
 	let pinned = null;
@@ -203,6 +203,50 @@
 		};
 		img.src = url;
 		return entry;
+	}
+
+	// The pack's thumbnail atlas (packages/craftspace/scripts/atlas.mjs), if it has one: every
+	// picture on a few sheets at 32, 64, 128 and 256 pixels. Level 0, all of them on one sheet,
+	// loads first; a sheet of a finer level loads when something on it is on screen and drawn big
+	// enough to want it; past the largest level the thing's own picture loads.
+	/** @type {{ cells: number[], sheets: string[][], at: Record<string, number[][]> } | null} */
+	const atl = untrack(() => atlas);
+	if (atl) picture(atl.sheets[0][0]);
+	/** Each thing's average color, from level 0, for the pictures drawn too small to show. @type {Map<string, string>} */
+	const colors = new Map();
+	function atlasColors() {
+		const p = atl && pictures.get(atl.sheets[0][0]);
+		if (!p?.ok || colors.size) return;
+		try {
+			const c = document.createElement('canvas');
+			c.width = p.img.naturalWidth;
+			c.height = p.img.naturalHeight;
+			const g = /** @type {CanvasRenderingContext2D} */ (c.getContext('2d'));
+			g.drawImage(p.img, 0, 0);
+			const d = g.getImageData(0, 0, c.width, c.height).data;
+			for (const [id, at] of Object.entries(atl.at)) {
+				const [, x, y, w, h] = at[0];
+				const i = ((y + (h >> 1)) * c.width + x + (w >> 1)) * 4;
+				colors.set(id, `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`);
+			}
+		} catch {}
+	}
+	/**
+	 * Where to draw a thing from in the atlas: the smallest level as sharp as the screen wants, or
+	 * failing that the finest one loaded below it. Asks for the wanted sheet when the thing is on screen.
+	 * @param {string} id @param {number} want pixels on the screen @param {boolean} seen
+	 */
+	function fromAtlas(id, want, seen) {
+		const at = atl?.at[id];
+		if (!atl || !at) return null;
+		let level = atl.cells.findIndex((c) => c >= want);
+		if (level < 0) level = atl.cells.length - 1;
+		if (seen) picture(atl.sheets[level][at[level][0]]);
+		for (let l = level; l >= 0; l--) {
+			const p = pictures.get(atl.sheets[l][at[l][0]]);
+			if (p?.ok) return { img: p.img, r: at[l] };
+		}
+		return null;
 	}
 
 	function save() {
@@ -420,16 +464,24 @@
 			}
 			g.setLineDash([]);
 		}
+		atlasColors();
 		for (const b of space.bodies) {
 			const s = b.size;
 			const px = s * cam.scale;
 			const x = b.x - s / 2;
 			const y = b.y - s / 2;
 			const url = b.thing.pictures[0]?.url;
-			const p = url ? picture(url) : null;
+			const want = px * dpr;
+			const inAtlas = !!atl?.at[b.thing.id];
+			const sx = (b.x - cam.x) * cam.scale + W / 2;
+			const sy = (b.y - cam.y) * cam.scale + H / 2;
+			const seen = sx > -px && sx < W + px && sy > -px && sy < H + px;
+			// The thing's own picture: always without an atlas; with one, only drawn bigger than its largest level.
+			const p = url && (!inAtlas || (seen && want > atl.cells[atl.cells.length - 1])) ? picture(url) : null;
+			const a = inAtlas && !b.hidden && !p?.ok ? fromAtlas(b.thing.id, want, seen) : null;
 			if (b.hidden) {
 				g.globalAlpha = 0.35;
-				g.fillStyle = p?.color ?? '#556';
+				g.fillStyle = p?.color ?? colors.get(b.thing.id) ?? '#556';
 				g.fillRect(x, y, s, s);
 				g.globalAlpha = 1;
 				continue;
@@ -443,8 +495,12 @@
 					g.fillRect(x + k * off, y - k * off, s, s);
 				}
 			}
-			if (px < 6 || !p?.ok) {
-				g.fillStyle = p?.color ?? '#556';
+			if (a && px >= 2) {
+				const [, ax, ay, aw, ah] = a.r;
+				const k = Math.min(s / aw, s / ah);
+				g.drawImage(a.img, ax, ay, aw, ah, b.x - (aw * k) / 2, b.y - (ah * k) / 2, aw * k, ah * k);
+			} else if (px < 6 || !p?.ok) {
+				g.fillStyle = p?.color ?? colors.get(b.thing.id) ?? '#556';
 				g.fillRect(x, y, s, s);
 			} else {
 				const iw = p.img.naturalWidth || 1;

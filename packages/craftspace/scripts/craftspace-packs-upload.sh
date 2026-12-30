@@ -2,7 +2,8 @@
 # Put the CraftSpace packs (scripts/spacecraft-export.mjs) on the VM's data disk, where every
 # hyperties release links to them: the page loads each collection from /packs/craftspace/ID/.
 # The whole directory goes over as one tar file (a collection is many small covers), is unpacked
-# beside the old copy, and only then put in its place.
+# beside the old copy, and only then put in its place. Each pack's thumbnail atlas (atlas.mjs) is
+# made again first, so it always matches the pack's pictures.
 #
 #   bash packages/craftspace/scripts/craftspace-packs-upload.sh
 set -euo pipefail
@@ -16,6 +17,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 # shellcheck source=../../../scripts/gcloud-account.sh
 source "$HERE/../../../scripts/gcloud-account.sh"
+for p in "$W"/*/; do if [ -f "$p/things.json" ]; then node "$HERE/atlas.mjs" "${p%/}" | tail -1; fi; done
 tar -C "$W" -czf "$TMP/craftspace-packs.tgz" .
 echo "$(du -h "$TMP/craftspace-packs.tgz" | cut -f1) to send"
 gcloud compute scp "$TMP/craftspace-packs.tgz" "$INSTANCE:/tmp/craftspace-packs.tgz" --zone="$ZONE" --project="$PROJECT"

@@ -1,8 +1,8 @@
-# Emacs, the Maine Coon cat: a room of the Machine Room's catalog, with no machine of its own.
+# Emacs, the tabby Maine Coon: a room of the Machine Room's catalog, with no machine of its own.
 
 type: room
 id: emacs-the-cat
-name: Emacs, the Maine Coon cat
+name: Emacs, the tabby Maine Coon
 short: "Emacs, the cat"
 description: "Emacs, a male Maine Coon in handsome silver tabby stripes, Pip's brother, one of Don Hopkins's four cats: a lovable rascal with his own busy agenda, who wears a GPS collar to roam the neighborhood with Pip. Named for the editor, he is the fifth generation of the Emacs Exploratorium, after EMACS 163 on ITS, UniPress Emacs, GNU Emacs 18 and Lucid Emacs. He runs on no machine; his pictures are in CatSpace, with the other three."
 picture: /packs/craftspace/catspace/media/emacs-on-the-stairs.jpg
