@@ -37,6 +37,13 @@
 	 */
 	const DISKS = [
 		{
+			id: 'hypertext-on-hypertext',
+			title: 'Hypertext on Hypertext',
+			year: 1988,
+			about: "ACM's hypertext edition of the July 1988 Communications of the ACM hypertext issue: its articles as 307 linked HyperTIES articles, with Cognetics' 1988 browser. Arrows choose a link, Enter follows it.",
+			by: 'ACM Press, with the University of Maryland HCIL and Cognetics Corporation'
+		},
+		{
 			id: 'hyperties-3-0-tour',
 			title: 'HyperTIES 3.0: Adventures in Hypermedia',
 			year: 1990,
@@ -83,11 +90,12 @@
 	const shelf = new Shelf(`shelf:${id}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-disks`, `${id}-input`, `${id}-jeff`, `${id}-hyperties`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-disks`, `${id}-guide`, `${id}-input`, `${id}-jeff`, `${id}-hyperties`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-disks`, name: 'Disks', title: 'Disks this PC boots', hint: 'Every hard disk here, one click each, in this page', group: 'program', essential: true },
+			{ id: `${id}-guide`, name: 'HyperTIES Guide', shortName: 'Guide', title: 'Guide: HyperTIES on the IBM PC', hint: 'How to read it, and the story of the blue link', group: 'program' },
 			{ id: `${id}-input`, name: 'Mouse', title: 'The mouse', hint: "How the browser's pointer reaches the PC", group: 'machine' },
 			{ id: `${id}-jeff`, name: 'Jeff Parsons and PCjs', title: 'Jeff Parsons and PCjs', hint: 'Who made the emulator this PC runs on', group: 'program' },
 			{ id: `${id}-hyperties`, name: 'HyperTIES', title: 'HyperTIES on the IBM PC', hint: 'What the disk holds and who made it', group: 'program' },
@@ -103,11 +111,12 @@
 		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { [`${id}-disks`]: disksNode, [`${id}-input`]: inputNode, [`${id}-jeff`]: jeffNode, [`${id}-hyperties`]: hypertiesNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	const NODES = { [`${id}-disks`]: disksNode, [`${id}-guide`]: guideNode, [`${id}-input`]: inputNode, [`${id}-jeff`]: jeffNode, [`${id}-hyperties`]: hypertiesNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS }));
+	const GUIDE = 'packages/cabinet/guides/hyperties-pc.md';
 </script>
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
@@ -125,6 +134,11 @@
 			{/each}
 		</ul>
 		<p class="note">Each boots IBM PC DOS 3.30 from its own hard disk, built from the program's files as they were found. Click the screen first, and the keys go to the PC.</p>
+	</Outline>
+{/snippet}
+{#snippet guideNode()}
+	<Outline id="{id}-guide" name="HyperTIES Guide" opened move={outline.move} href={guidePage(GUIDE)} title="Guide: HyperTIES on the IBM PC" hint="How to read it, and the story of the blue link">
+		<GuideDoc at={GUIDE} />
 	</Outline>
 {/snippet}
 {#snippet inputNode()}

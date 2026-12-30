@@ -1,0 +1,11 @@
+# Hypertext on Hypertext on the IBM PC: a room of the Machine Room's catalog.
+
+type: room
+id: ibm-pc-hypertext-on-hypertext
+name: "IBM PC Hypertext on Hypertext (ACM, 1988)"
+short: "Hypertext on Hypertext (1988)"
+also: [applications]
+description: "ACM's 1988 hypertext edition of the July 1988 Communications of the ACM hypertext issue, in HyperTIES on an IBM PC AT, in PCjs: the issue's articles as linked HyperTIES articles, links highlighted in the text itself."
+picture: /pictures/ibm-pc-hypertext-on-hypertext.jpg
+guide: packages/cabinet/guides/hyperties-pc.md
+tags: { by: [ben-shneiderman, jeff-parsons], machine: ibm-pc, system: pc-dos, year: 1988, topic: [hypertext, hyperties, cacm] }

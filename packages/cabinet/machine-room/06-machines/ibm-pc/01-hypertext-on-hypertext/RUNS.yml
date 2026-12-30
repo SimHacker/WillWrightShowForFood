@@ -1,0 +1,3 @@
+# Hypertext on Hypertext on the IBM PC: what the Machine Room boots.
+
+runs: { machine: pcjs, disk: hypertext-on-hypertext }

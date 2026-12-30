@@ -23,9 +23,11 @@ trap 'rm -rf "$TMP"' EXIT
 curl -sf -o "$TMP/msmouse.json" https://diskettes.pcjs.org/pcx86/dev/mouse/microsoft/2.50/MSMOUSE-250-SERIAL.json
 (cd "$TMP" && node "$PCJS/tools/diskimage/diskimage.js" --disk=msmouse.json --extract=MOUSE.COM --dest=mouse >/dev/null)
 
-# disk ID, corpus folder, the directory it goes in on C:, the command that starts it
+# disk ID, corpus folder, the directory it goes in on C:, the command that starts it, and any
+# more files from the corpus to put beside it (a browser from another disk of the same year)
 build() {
 	local id="$1" from="$2" dir="$3" run="$4"
+	shift 4
 	# pc.js takes its folder from its own disks directory.
 	local stage="$PCJS/tools/pc/disks/mr-$id"
 	rm -rf "$stage" && mkdir -p "$stage/$dir"
@@ -34,6 +36,9 @@ build() {
 		name="$(basename "$f")"
 		case "$name" in README.md | INDEX.md | GLANCE.yml) continue ;; esac
 		cp "$f" "$stage/$dir/$(echo "$name" | tr '[:lower:]' '[:upper:]')"
+	done
+	for extra in "$@"; do
+		cp "$HYPERTIES/corpus/$extra" "$stage/$dir/$(basename "$extra" | tr '[:lower:]' '[:upper:]')"
 	done
 	cp "$TMP/mouse/MOUSE.COM" "$stage/MOUSE.COM"
 	printf 'ECHO OFF\r\nMOUSE\r\nCD \\%s\r\n%s\r\nCD \\\r\n' "$dir" "$run" >"$stage/AUTOEXEC.BAT"
@@ -44,3 +49,7 @@ build() {
 }
 
 build hyperties-3-0-tour hyperties-demos/ht30tour HT30TOUR BROWSER
+# ACM's Hypertext on Hypertext (1988): the HyperTIES/PC edition of the July 1988 CACM hypertext
+# issue. Its folder holds the database but not the browser it ran with, so the browser is
+# Cognetics' 1988 BROWSER.EXE from the ACM literature disk of the same year.
+build hypertext-on-hypertext "books-and-literature/CACM-Hypertext Conference issue July 1988" CACM "BROWSER /DM" books-and-literature/ACM/BROWSER.EXE
