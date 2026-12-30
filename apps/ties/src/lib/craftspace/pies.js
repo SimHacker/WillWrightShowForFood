@@ -10,7 +10,7 @@
  * an agent); this module is one way in.
  */
 import { openLinkWindow } from '../page-windows.svelte.js';
-import { pie, withMore } from '@hyperties/pie';
+import { fromList, pie, withMore } from '@hyperties/pie';
 import { facetCounts, MAGNET_DEFAULTS } from '@wwsff/craftspace';
 
 /** Facets not worth a magnet. */
@@ -402,4 +402,34 @@ export function spacePie(c) {
 		{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
 		{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() }
 	]);
+}
+
+/** Where each compass way goes in an eight-slice pie: north at the top, clockwise. */
+const COMPASS_SLOT = /** @type {Record<string, number>} */ ({ north: 0, n: 0, northeast: 1, ne: 1, east: 2, e: 2, southeast: 3, se: 3, south: 4, s: 4, southwest: 5, sw: 5, west: 6, w: 6, northwest: 7, nw: 7 });
+
+/**
+ * A room's pie on a map (MAPS.md): each exit in its own direction, north at the top, and the ways
+ * that are not compass points (up, down, in, out) in the slots left over, with the room's own pie
+ * and "Where you are" after them. Choosing an exit sends your avatar along it; the game is not
+ * moved. More than eight in all go behind More.
+ * @param {{ name: string, exits: { way: string, to: string, name: string, kind?: string }[], go: (to: string) => void, thing: any, home?: (() => void) | null, here?: boolean }} c
+ */
+export function roomPie(c) {
+	/** @type {any[]} */
+	const slots = Array(8).fill(undefined);
+	/** @type {any[]} */
+	const rest = [];
+	for (const e of c.exits) {
+		const item = { label: `${e.way}\n${e.name}`, about: `Go ${e.way} to ${e.name}${e.kind ? `, ${e.kind}` : ''}`, action: () => c.go(e.to) };
+		const k = COMPASS_SLOT[e.way.toLowerCase()];
+		if (k !== undefined && !slots[k]) slots[k] = item;
+		else rest.push(item);
+	}
+	rest.push({ label: 'This room', about: `${c.name}: its own pie`, submenu: c.thing });
+	if (c.home && !c.here) rest.push({ label: 'Where you are', about: 'Back to the room the game says you are in', action: c.home });
+	const free = slots.flatMap((s, i) => (s ? [] : [i]));
+	const fits = rest.length <= free.length ? rest : rest.slice(0, free.length - 1);
+	fits.forEach((it, j) => (slots[free[j]] = it));
+	if (fits.length < rest.length) slots[free[free.length - 1]] = { label: 'More', about: 'The other ways', submenu: fromList(rest.slice(fits.length), { label: 'More', labels: { radius: 70 } }) };
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 76, fit: true }, label: c.name }, slots);
 }

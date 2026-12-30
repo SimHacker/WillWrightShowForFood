@@ -11,12 +11,20 @@
 	import HeightBar from './HeightBar.svelte';
 	import { pdp10 } from './pdp10.svelte.js';
 	import { FLAGS, NOTES, PASSAGES, REGIONS, ROOMS, THINGS, ZorkMapState, wayWord } from './zork-map.svelte.js';
+	import CraftSpaceView from './craftspace/CraftSpaceView.svelte';
+	import { zorkSpace } from './zork-space.js';
 
 	/** @type {{ move?: (id: string, to: string | number) => void }} */
 	let { move } = $props();
 
 	const map = new ZorkMapState();
 	let everything = $state(false);
+	/** Drawn as a CraftSpace (packages/craftspace/MAPS.md) instead: rooms you pan, zoom and fly between. Kept in this browser. */
+	const AS_SPACE = 'zork-map-space';
+	let asSpace = $state(globalThis.localStorage?.getItem(AS_SPACE) === 'on');
+	$effect(() => globalThis.localStorage?.setItem(AS_SPACE, asSpace ? 'on' : 'off'));
+	/** The rooms as a space, made once, where Zork Map has them. */
+	const space = zorkSpace(map);
 	let arranging = $state(false);
 	/** The room the details are about; null for the one you are in. @type {string | null} */
 	let picked = $state(null);
@@ -240,6 +248,7 @@
 			<button type="button" onclick={lookAtAll}>Whole map</button>
 			<label title="Every room, thing and passage, and who is where. It gives the game away"><input type="checkbox" bind:checked={everything} /> Show everything</label>
 			<label title="Drag a room to a better place. Kept in this browser"><input type="checkbox" bind:checked={arranging} /> Move rooms</label>
+			<label title="The rooms as a CraftSpace: pan and zoom, a room's pie gives its exits by direction, and your avatar flies ahead of the game while the gold one stays where you are in it"><input type="checkbox" bind:checked={asSpace} /> As a space</label>
 			{#if map.count}
 				<button type="button" onclick={copyMoves} title="The places of the rooms you moved, as YAML for map.yml">Copy the moves</button>
 				<button type="button" onclick={() => map.reset()}>Put them back</button>
@@ -249,7 +258,20 @@
 		{#if !shown.length}
 			<p class="note">{pdp10.running ? 'The map starts when Zork is at its prompt.' : 'The KA10 is not running.'}</p>
 		{/if}
-		<div class="frame" hidden={!shown.length} bind:this={frame} style:height={height ? `${height}px` : null} bind:clientWidth={null, (w) => w && (size.w = w)} bind:clientHeight={null, (h) => h && (size.h = h)}>
+		{#if asSpace && shown.length}
+			<CraftSpaceView
+				id="zork-map"
+				things={space.things}
+				initial={space.initial}
+				facet=""
+				facets={['region', 'bits']}
+				height="520px"
+				visible={everything ? null : (t) => been.has(t.id)}
+				onopen={(t) => (picked = t.id)}
+				map={{ compass: true, here, hereName: 'you, in Zork', follow: true }}
+			/>
+		{/if}
+		<div class="frame" hidden={!shown.length || asSpace} bind:this={frame} style:height={height ? `${height}px` : null} bind:clientWidth={null, (w) => w && (size.w = w)} bind:clientHeight={null, (h) => h && (size.h = h)}>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 			<svg
 				bind:this={svg}

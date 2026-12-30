@@ -36,7 +36,7 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { linkPie, magnetPie, spacePie, thingPie } from './pies.js';
+	import { linkPie, magnetPie, roomPie, spacePie, thingPie } from './pies.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -48,9 +48,9 @@
 	 * view as such a URL.
 	 * `thingItems` gives the collection's own pie items for a thing, put in a slice of their own
 	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
-	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean, favorites?: import('./pies.js').Favorite[] }}
+	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean, favorites?: import('./pies.js').Favorite[], map?: MapOptions | null }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false, favorites = [] } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false, favorites = [], map = null } = $props();
 
 	/** The magnets a URL asked for, around a circle, kept through new views until a facet is picked from the bar. @type {{ magnets: string[], center: string } | null} */
 	let pinned = null;
@@ -98,6 +98,51 @@
 	let me;
 	/** The camera follows your avatar once you move it, until you pan the view yourself; F follows again. */
 	let follow = $state(false);
+	/**
+	 * A map (packages/craftspace/MAPS.md): things are rooms, their exits links between them.
+	 * `exits` lists a room's (by default its links with rel "exit": url the room, title the way);
+	 * `here` is where the game says you are, marked by an avatar of its own (`hereName`, gold);
+	 * `compass` gives a room's exits as its pie, each in its direction; with `follow` your avatar
+	 * goes with the game's while they stand on the same room.
+	 * @typedef {{ exits?: (t: Thing) => { way: string, to: string, kind?: string }[], here?: string | null, hereName?: string, compass?: boolean, follow?: boolean }} MapOptions
+	 */
+	/** The game's avatar, on a map. @type {any} */
+	let game = null;
+	/** @param {Thing} t */
+	const exitsOf = (t) => (map?.exits ? map.exits(t) : (t.links ?? []).filter((l) => l.rel === 'exit').map((l) => ({ way: l.title ?? '', to: l.url, kind: /** @type {any} */ (l).kind })));
+	const bodyOf = (/** @type {string} */ tid) => space?.bodies.find((b) => b.thing.id === tid) ?? null;
+	/** On a map, send your avatar to a room and follow it there. @param {string} tid */
+	function goTo(tid) {
+		const b = bodyOf(tid);
+		if (!b || !presences || !me) return;
+		presences.hopTo(me, b);
+		follow = true;
+		wake();
+	}
+	/** Back to where the game says you are. */
+	function home() {
+		if (game?.on) goTo(game.on);
+	}
+	/** The game's avatar on a map: made with the space, and moved when the game moves. */
+	function placeGame() {
+		if (!map || !presences) return;
+		game = presences.get('game') ?? presences.add({ id: 'game', name: map.hereName ?? 'you, in the game', color: '#ffd84a' });
+		if (map.here && bodyOf(map.here)) {
+			presences.land(game, map.here);
+			presences.land(me, map.here);
+		}
+	}
+	$effect(() => {
+		const h = map?.here;
+		if (!h) return;
+		untrack(() => {
+			if (!space || !presences || !game || game.on === h || !bodyOf(h)) return;
+			const along = map?.follow !== false && me?.on === game.on;
+			presences.land(game, h);
+			if (along) goTo(h);
+			wake();
+		});
+	});
 	/** Puck or turtle, for the arrow keys. */
 	let steering = $state(/** @type {'puck' | 'turtle'} */ ('puck'));
 	/** The keys held down, and when Space went down, for a jump's power. */
@@ -155,7 +200,16 @@
 		const made = magnet
 			? magnetPie({ space, magnet, wake })
 			: body
-				? thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
+				? map?.compass
+					? roomPie({
+							name: body.thing.title,
+							exits: exitsOf(body.thing).map((x) => ({ ...x, name: bodyOf(x.to)?.thing.title ?? x.to })),
+							go: goTo,
+							home: game ? home : null,
+							here: game?.on === body.thing.id,
+							thing: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
+						})
+					: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
@@ -276,6 +330,7 @@
 			cam = k.cam;
 			presences = k.presences;
 			me = presences.get('you') ?? presences.add({ id: 'you', name: 'you', color: '#7fffd4' });
+			game = presences.get('game') ?? null;
 			count = things.length;
 			readWorld();
 			applyVisible(true);
@@ -307,6 +362,7 @@
 		me = presences.add({ id: 'you', name: 'you', color: '#7fffd4' });
 		const first = space.shown()[0];
 		if (first) presences.land(me, first.thing.id);
+		placeGame();
 		kept.set(id, { space, cam, facet: chosen, presences });
 		fit();
 		wake();
@@ -341,7 +397,8 @@
 		space.magnets = [];
 		if (pinned) space.magnetsAround(pinned.magnets, pinned.center);
 		else if (chosen) space.magnetsFor(chosen);
-		else space.grid();
+		// A map keeps its rooms where they are; magnets are added by hand.
+		else if (!map) space.grid();
 	}
 
 	/** Copy this view as a link: what shows and the magnets there are now (where they sit is left to the circle). */
@@ -460,6 +517,25 @@
 			g.strokeStyle = m.params.enabled ? '#ff4fd8' : '#666';
 			g.lineWidth = 4 / cam.scale;
 			g.stroke();
+		}
+		// A map's exits, under the rooms: plain, dashed through a door, dotted where a flag decides.
+		if (map) {
+			const at = new Map(space.bodies.map((b) => [b.thing.id, b]));
+			g.lineWidth = 2 / cam.scale;
+			for (const b of space.bodies) {
+				if (b.hidden) continue;
+				for (const e of exitsOf(b.thing)) {
+					const o = at.get(e.to);
+					if (!o || o.hidden || o === b) continue;
+					g.strokeStyle = 'rgba(160,180,210,0.55)';
+					g.setLineDash(e.kind === 'door' ? [8 / cam.scale, 5 / cam.scale] : e.kind === 'flag' ? [2 / cam.scale, 4 / cam.scale] : []);
+					g.beginPath();
+					g.moveTo(b.x, b.y);
+					g.lineTo(o.x, o.y);
+					g.stroke();
+				}
+			}
+			g.setLineDash([]);
 		}
 		// What draws each thing in focus, or with its places open: a line to every magnet pulling it.
 		for (const b of space.bodies) {
@@ -1092,6 +1168,7 @@
 		<button type="button" class:on={fizz} aria-pressed={fizz} title="A random jiggle on everything" onclick={toggleFizz}>Fizz</button>
 		<button type="button" class:on={crystal} aria-pressed={crystal} title="Diffusion-limited aggregation: things wander and stick to what has stuck, growing crystals from the magnets" onclick={toggleCrystal}>Crystal</button>
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
+		{#if map?.here}<button type="button" title="Back to the room the game says you are in" onclick={home}>Where you are</button>{/if}
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
 		{#if url}<button type="button" onclick={copyLink} title="Copy a link that opens this view: what shows, and its magnets around a circle">Link</button>{/if}
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}{linkNote ? `, ${linkNote}` : ''}</span>
