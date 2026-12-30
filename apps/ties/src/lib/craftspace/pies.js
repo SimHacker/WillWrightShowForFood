@@ -128,7 +128,7 @@ export function linkPie(c) {
  * @param {any} t @param {(url: string) => void} go
  */
 export function placesPie(t, go) {
-	const places = t.links.filter((/** @type {any} */ l) => l.rel === 'in');
+	const places = (t.links ?? []).filter((/** @type {any} */ l) => l.rel === 'in');
 	return pie({ count: Math.max(4, places.length), center: { radius: 14 }, labels: { radius: 70 }, label: `${t.label ?? t.title}: its places` }, places.map((/** @type {any} */ pl) => ({ label: (pl.title ?? pl.url).split(': ').pop(), about: pl.title, action: () => go(pl.url) })));
 }
 
@@ -165,8 +165,8 @@ export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
 	const t = b.thing;
 	// Its guides: its own first, then those it shares; each a link pie.
-	const guides = t.links.filter((/** @type {any} */ l) => l.rel === 'guide' || l.rel === 'guide-shared');
-	const places = t.links.filter((l) => l.rel === 'in');
+	const guides = (t.links ?? []).filter((/** @type {any} */ l) => l.rel === 'guide' || l.rel === 'guide-shared');
+	const places = (t.links ?? []).filter((l) => l.rel === 'in');
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 70 }, label: t.label ?? t.title }, [
 		landHere(presences, me, b, wake, 'Your avatar hops over and lands on it'),
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },

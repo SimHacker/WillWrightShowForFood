@@ -22,7 +22,7 @@ function itsPacks() {
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
-		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|pages)\/[\w.-]+\.(svg|png|jpg|html))$/ },
+		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|full|pages)\/[\w.-]+\.(svg|png|jpe?g|html))$/ },
 		{
 			at: '/packs/sparc/',
 			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),

@@ -4,5 +4,6 @@ type: room
 id: nelson-the-cat
 name: Nelson, the chocolate Maine Coon
 short: "Nelson"
-description: "Nelson, a male Maine Coon whose black fur is really rich chocolate, lighter in the sun: Napoleon's brother, one of Don Hopkins's four cats. A chill, extremely affectionate dude, found belly to the ceiling with his paws akimbo, welcoming a tummy rub for hours on end. A home boy, he goes out front but stays near. Photos are coming, and then CatSpace, a CraftSpace of all four."
+description: "Nelson, a male Maine Coon whose black fur is really rich chocolate, lighter in the sun: Napoleon's brother, one of Don Hopkins's four cats. A chill, extremely affectionate dude, found belly to the ceiling with his paws akimbo, welcoming a tummy rub for hours on end. A home boy, he goes out front but stays near. Every picture of Nelson is in CatSpace, with the other three."
+picture: /packs/craftspace/catspace/media/nelson-belly-up-roar-blue-mat.jpg
 tags: { by: don-hopkins, topic: cat }

@@ -1,0 +1,8 @@
+# CatSpace: the CraftSpace page with the catspace pack. Its magnets start by cat; Magnets for
+# offers the other facets of CATSPACE.yml.
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/catspace/
+  facet: cat
+  facets: [cat, activity, place, mood, tags, kind]

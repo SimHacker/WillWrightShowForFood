@@ -1,0 +1,12 @@
+# CatSpace: Don's four cats as a CraftSpace, a room of the Machine Room's catalog. The pictures and
+# what each one says are in catalogs/catspace/CATSPACE.yml; the pack is made by
+# packages/craftspace/scripts/media-pack.mjs and put on the server by craftspace-packs-upload.sh.
+
+type: room
+id: catspace
+name: "CatSpace: Emacs, Pip, Napoleon and Nelson"
+description: "Six hundred photos and memes of Don Hopkins's four Maine Coons, laid out on a plane you pan and zoom: Emacs and his sister Pip, Napoleon and his brother Nelson, from kittens on. Window sills that are thrones, the back yard jungle that is their paradise, cat trees, boxes and baskets, the garden gorilla, treats, sploots, bleps and roars, and how much they love and put up with each other. Magnets pull the pictures by cat, by what they're doing, where, how they feel, or any word you type. Click a picture to see it full size."
+intro: "Pick Magnets for a cat, a place or a mood, or type a search magnet (blep, sploot, treats, kissing); click a picture to see it full size."
+guide: packages/cabinet/guides/craftspace.md
+picture: /packs/craftspace/catspace/media/kittens-pip-sleeps-emacs-bleps.jpg
+tags: { by: [don-hopkins], system: browser, year: 2026, topic: [cat, craftspace, web-app, photos, maine-coon, collections, magnets] }

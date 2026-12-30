@@ -5,4 +5,4 @@
 type: hub
 name: Cats
 query: { tags: { topic: cat } }
-description: "Cats in the Machine Room: Don Hopkins's four Maine Coons. Emacs, a silver tabby, named for the editor and the fifth generation of the Emacs Exploratorium; Pip, an orange princess; Napoleon, a tuxedo; and Nelson, black chocolate. Photos are coming, and then CatSpace, one CraftSpace of all four, where each cat's room shows only that cat."
+description: "Cats in the Machine Room: Don Hopkins's four Maine Coons. Emacs, a silver tabby named for the editor, the fifth generation of the Emacs Exploratorium, and his sister Pip, an orange cream princess; Napoleon, a tuxedo, and his brother Nelson, rich chocolate. CatSpace holds six hundred pictures of them, a CraftSpace you can pull apart with magnets by cat, place, mood or any word."

@@ -1,0 +1,240 @@
+# Twenty pictures described by hand, from across the first batch: the pattern for the rest. Same
+# fields as CATSPACE.yml items; words from KEYWORDS.yml. Titles name the cats in reading order and
+# say what they're up to; captions say what's really there first, then what they seem to be
+# thinking. No dates, no sizes, nothing about who is here now.
+
+- id: white-cat-salad-glare
+  file: 2025-03-05T10-12-09.007_00_image.jpg
+  title: "A white cat glares over a salad, unconvinced"
+  kind: meme
+  activity: [staring, sitting]
+  place: [couch, blanket]
+  mood: [grumpy, fierce]
+  tags: [other-cat, meme]
+  keywords: [salad, lettuce, tomatoes, vegetables, glare, white-cat]
+  caption: "Not one of ours: a pure white cat on a gray blanket, sitting before a bowl of lettuce and cherry tomatoes with a look of the deepest disappointment. Whoever served this will be hearing about it."
+
+- id: nelson-napoleon-finger-treats
+  file: 2025-03-13T01-04-13.381_00_IMG_6279.jpg
+  title: "Nelson looks away politely while Napoleon licks treats off a finger"
+  cat: [Nelson, Napoleon]
+  kind: photo
+  activity: [eating, treats, licking, sitting]
+  place: [couch]
+  mood: [curious, affectionate]
+  tags: [adult, brothers, together, person]
+  keywords: [lickable-treat, finger, hand, house-plants]
+  caption: "The brothers on the gray couch under the window plants. Nelson, rich chocolate in the daylight, turns his head as if to give his brother some privacy, while Napoleon, white bib gleaming, laps the creamy treat straight off a fingertip, pink tongue out and eyes half shut in bliss."
+
+- id: pip-belly-up-window-sill
+  file: 2025-04-19T18-15-50.181_00_image.jpg
+  title: "Pip, belly up and paws akimbo, owning the sunny window sill"
+  cat: Pip
+  kind: photo
+  activity: [belly-up, lounging, sunbathing, stretching]
+  place: [window-sill]
+  mood: [relaxed, serene]
+  tags: [adult, sunbeam]
+  keywords: [tummy, upside-down, cat-screen]
+  caption: "Pip stretched full length on the window sill in the sun, upside down, one front paw flung out against the frame and her orange cream tummy fluff to the sky, peering back at us from under her own chin. The sill is her throne, and she has decided to rule it lying down."
+
+- id: nelson-napoleon-cat-tower
+  file: 2025-07-11T23-04-08.078_00_IMG_5604.JPG.jpg
+  title: "Nelson crowns the cat tower while Napoleon peers out of the floor below"
+  cat: [Nelson, Napoleon]
+  kind: photo
+  activity: [lounging, peeking, staring]
+  place: [cat-tree, cat-house]
+  mood: [regal, alert]
+  tags: [adult, brothers, together]
+  keywords: [krabpaal, tower, two-floors, green-eyes]
+  caption: "Two brothers, two floors. Nelson sprawls across the plush top bed of the krabpaal, paws hanging over the rim, while Napoleon tucks himself into the den underneath and gazes up with the same green eyes. A building with excellent tenants and no vacancies."
+
+- id: napoleon-belly-up-doormat
+  file: 2025-09-21T20-56-32.726_00_image-2025-09-21-205632.jpg
+  title: "Napoleon upside down on the doormat, white tummy to the ceiling"
+  cat: Napoleon
+  kind: photo
+  activity: [belly-up, lounging, stretching]
+  place: [floor]
+  mood: [relaxed, silly]
+  tags: [adult]
+  keywords: [tummy, upside-down, doormat, tuxedo]
+  caption: "Napoleon flat on his back on the mat by the door, paws folded in every direction and his snowy tummy on full display, head upside down and one eye on us. It looks like an invitation. It is a trap: come near and he'll roll over and lead you, with great dignity, to his food dish."
+
+- id: garden-gorilla-from-behind
+  file: 2025-10-11T16-49-10.280_00_image-2025-10-11-164909.jpg
+  title: "The garden gorilla stands guard under a blue sky"
+  kind: photo
+  activity: [guarding]
+  place: [back-yard, garden]
+  mood: [regal]
+  tags: [garden-gorilla]
+  keywords: [statue, sculpture, blue-sky, gorilla]
+  caption: "The stone zen garden gorilla from behind, knuckles planted, his yellow and black coat carved in long strokes, standing watch over the back yard against a clear blue sky. The cats' paradise needs a guardian, and this one never blinks."
+
+- id: pip-house-plant-jungle
+  file: 2025-11-22T13-43-35.033_00_image-2025-11-22-134334.jpg
+  title: "Pip holds court in the window sill jungle"
+  cat: Pip
+  kind: photo
+  activity: [sitting, staring]
+  place: [window-sill, house-plants, jungle]
+  mood: [regal, serene]
+  tags: [adult, gps-collar]
+  keywords: [shamrock, palm, leaves, princess]
+  caption: "Pip framed by palm fronds and purple shamrock leaves on the window sill, the garden green through the glass behind her, her GPS collar tag resting on her cream ruff. She looks straight at us with the calm of a princess receiving visitors in her own jungle."
+
+- id: emacs-on-the-stairs
+  file: 2025-12-13T15-35-37.970_00_IMG_7248.jpg
+  title: "Emacs waits on the staircase, white socks together"
+  cat: Emacs
+  kind: photo
+  activity: [sitting, watching]
+  place: [stairs]
+  mood: [alert, curious]
+  tags: [adult]
+  keywords: [white-socks, white-bib, staircase, tabby-stripes]
+  caption: "Emacs sitting neatly on a step halfway up the stairs, silver tabby stripes, white bib and white socks lined up just so, watching us with green eyes. He's being very good. He is about to be very busy."
+
+- id: comic-noble-eunuch-cat
+  file: 2026-01-19T18-07-24.168_00_image-2026-01-19-180723.jpg
+  title: "Comic: a black cat insists on sleeping upon her nobbly knees"
+  kind: meme
+  activity: [lounging, sleeping]
+  place: [bed]
+  mood: [smug]
+  tags: [other-cat, meme, comic]
+  keywords: [comic-strip, black-cat, knees, lap, medieval]
+  caption: "A two-panel comic in courtly speech: a black cat complains that his lady's knees are far too nobbly, she tells him nobody is making him sleep on her legs, and he answers, 'Nay, I must.' Every cat who has ever chosen a lap knows exactly how he feels."
+
+- id: emacs-paws-up-bricks
+  file: 2026-03-06T17-23-13.138_00_image-2026-03-06-172312.jpg
+  title: "Emacs on his back on the bricks, paws up for the string"
+  cat: Emacs
+  kind: photo
+  activity: [playing, belly-up, hunting]
+  place: [patio, bricks, back-yard]
+  mood: [playful]
+  tags: [adult, string]
+  keywords: [herringbone, paws-up, tail, toy]
+  caption: "Emacs flopped on his side across the herringbone bricks of the patio, both front paws thrown straight up after a dangling string, his great plume of a tail swept out behind. Hunting, as practiced lying down."
+
+- id: napoleon-basket-blue-night
+  file: 2026-03-15T22-03-11.262_00_image-2026-03-15-220310.jpg
+  title: "Napoleon curled in his felt basket in the blue night light"
+  cat: Napoleon
+  kind: photo
+  activity: [napping, sleeping]
+  place: [basket]
+  mood: [sleepy, serene]
+  tags: [adult, night]
+  keywords: [felt-basket, blue-light, rope-handle]
+  caption: "Napoleon tucked into a round felt basket with a rope handle, only one ear and a curve of white fur showing above the rim, the whole corner bathed in deep blue light. In this light his chocolate coat goes black as night, and he's gone with it, off to sleep."
+
+- id: napoleon-roars-from-box
+  file: 2026-03-26T03-33-18.356_00_0C495E15-417A-46FC-852B-7039DED9DD80_1_105_c.jpg
+  title: "Napoleon roars from his cardboard box"
+  cat: Napoleon
+  kind: photo
+  activity: [roaring, yawning]
+  place: [box]
+  mood: [fierce, dramatic]
+  tags: [adult, close-up]
+  keywords: [cardboard, fangs, whiskers, tongue]
+  caption: "Napoleon deep inside a cardboard box, mouth thrown wide open in a full roar, fangs and pink tongue out, whiskers flared, white bib bright against the shadows. A Klaus Nomi aria from the box seats. Maybe it's a yawn. He would like you to believe it's a roar."
+
+- id: kittens-pip-sleeps-emacs-bleps
+  file: 2026-03-26T03-59-48.665_00_FF243807-E17D-4C9E-A556-15C8E4388CF0_1_105_c.jpg
+  title: "Kitten Pip sound asleep while kitten Emacs bleps behind her"
+  cat: [Pip, Emacs]
+  kind: photo
+  activity: [sleeping, blep, lounging]
+  place: [couch]
+  mood: [sleepy, silly]
+  tags: [kitten, siblings, together]
+  keywords: [blerp, tongue, pink-toes, cushions]
+  caption: "The siblings as kittens on the couch: Pip in front, stretched out on her side and fast asleep with her pink toes curled, and little Emacs behind her, propped up on the cushions with the tip of his tongue poking out in a perfect blep. One sister dreaming, one brother thinking very hard about nothing at all."
+
+- id: napoleon-grooms-emacs-lounges
+  file: 2026-03-26T04-34-36.460_00_524889A6-9EA9-4A62-A670-94D5307975B5_1_105_c.jpg
+  title: "Napoleon tends his tuxedo while Emacs lounges at the end of the couch"
+  cat: [Napoleon, Emacs]
+  kind: photo
+  activity: [grooming, licking, lounging, hanging-out]
+  place: [couch]
+  mood: [serene, relaxed]
+  tags: [adult, together]
+  keywords: [paw, tail, cushions, tuxedo]
+  caption: "Napoleon in the middle of the couch, head bowed over his own chest, keeping that white perfectly white, his long chocolate tail flowing over the blanket. Emacs lies at the far end against the cushions, keeping him company and keeping an eye on him. Two friends sharing a couch and an afternoon."
+
+- id: emacs-on-the-bin-out-front
+  file: 2026-04-04T20-01-58.235_00_IMG_9492.jpg
+  title: "Emacs surveys the street from the top of the trash bin"
+  cat: Emacs
+  kind: photo
+  activity: [lounging, watching, roaming]
+  place: [trash-bins, front-yard, street]
+  mood: [serene, alert]
+  tags: [adult]
+  keywords: [bicycle, hedge, bin-lid, view-through-window]
+  caption: "Seen through the front window past a knitted something on the sill: Emacs loafing on the lid of a gray trash bin out front, hedges and bicycles all around, keeping watch over the street. The rascal's lookout post on his rounds of the neighborhood."
+
+- id: comic-rhubarb-millionaire-cat
+  file: 2026-05-05T11-04-48.534_00_None.jpeg
+  title: "Comic: Rhubarb, the millionaire cat, out with the boys"
+  kind: meme
+  activity: [playing, roaming]
+  place: [street]
+  mood: [playful, joyful]
+  tags: [other-cat, meme, comic]
+  keywords: [vintage-comic, rhubarb, millionaire, alley-cats]
+  caption: "A vintage comic panel of three alley cats bounding along together, orange, white and gray: 'Little did they realize that Rhubarb was a millionaire cat. To them, he was one of the boys, out for some fun.' Rhubarb was the cat who inherited a baseball team in H. Allen Smith's novel."
+
+- id: pip-kings-day-mouse-hat
+  file: 2026-06-22T05-26-52.738_00_None.jpeg
+  title: "Pip in her King's Day orange, wearing a mouse on her head and a look"
+  cat: Pip
+  kind: photo
+  activity: [posing, sitting]
+  place: [couch]
+  mood: [annoyed, regal]
+  tags: [adult, costume, mouse-toy, kings-day, close-up]
+  keywords: [orange-shirt, koningsdag, dressed-up, mouse]
+  caption: "Pip in a bright orange shirt for King's Day, a gray toy mouse with a pink ear perched on her head like a crown, eyes narrowed to slits. She is the princess and she will wear the mouse. She will not pretend to enjoy it."
+
+- id: emacs-roars-on-the-synthesizer
+  file: 2026-08-30T18-14-20.027_00_None.jpeg
+  title: "Emacs sprawls across the synthesizer keys and sings along"
+  cat: Emacs
+  kind: photo
+  activity: [roaring, lounging]
+  place: [synthesizer]
+  mood: [dramatic, joyful]
+  tags: [adult]
+  keywords: [keyboard, keys, knobs, music, synth]
+  caption: "Emacs lying full length across the lower keyboard of a two-manual synthesizer, front paw resting on the keys, head thrown back in a wide-mouthed roar, the knobs and switches of the upper panel behind him. Every note he lies on is part of the composition."
+
+- id: pip-on-bricks-between-trees
+  file: 2026-09-22T19-40-43.509_00_None.jpeg
+  title: "Pip poses on the brick pile between two trees in the garden"
+  cat: Pip
+  kind: photo
+  activity: [sitting, posing, exploring]
+  place: [garden, back-yard, bricks]
+  mood: [regal, alert]
+  tags: [adult]
+  keywords: [tree-trunks, fence, shrubs, princess]
+  caption: "Pip sitting tall on a tumble of old bricks between two tree trunks in the back yard, shrubs at her feet and the bamboo fence behind, her cream ruff fluffed and her eyes on the camera. A princess in her paradise, posing for her portrait."
+
+- id: pip-emacs-by-the-bins
+  file: 2026-10-29T00-59-23.273_00_IMG_1394.jpg
+  title: "Pip peeks round Emacs among the bikes, bins and palm fronds"
+  cat: [Pip, Emacs]
+  kind: photo
+  activity: [peeking, exploring, hiding]
+  place: [trash-bins, patio]
+  mood: [curious, mischievous]
+  tags: [adult, siblings, together]
+  keywords: [bicycle, palm, flower-pot, hydrangeas]
+  caption: "Between the bicycles and the gray bins, under a fan palm, Emacs stands with his back to us and his sister Pip's cream face peeks out around him. The siblings at the start of an expedition, conferring on the route."

@@ -16,7 +16,11 @@
 // The pack goes to $CRAFTSPACE_WORK (~/GroundUp/git/craftspace-packs), out of git; upload it with
 // scripts/craftspace-packs-upload.sh.
 //
-//   node packages/craftspace/scripts/media-pack.mjs COLLECTION.yml MEDIA_DIR [--check]
+//   node packages/craftspace/scripts/media-pack.mjs COLLECTION.yml MEDIA_DIR [FULL_DIR] [--check]
+//
+// MEDIA_DIR holds the pictures the space draws, small (CatSpace's are 480 pixels on the long
+// side). FULL_DIR, if given, holds the same files large: each goes to full/ in the pack, and the
+// thing opens it, so a click shows the picture full size in a window on the page.
 //
 // --check reads the YAML and the files and says what is missing, writing nothing.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -24,7 +28,9 @@ import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { parse } from "yaml";
 
-const [yml, mediaDir, flag] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const flag = args.find((a) => a.startsWith("--"));
+const [yml, mediaDir, fullDir] = args.filter((a) => !a.startsWith("--"));
 if (!yml || !mediaDir) {
 	console.error("usage: node media-pack.mjs COLLECTION.yml MEDIA_DIR [--check]");
 	process.exit(2);
@@ -38,7 +44,13 @@ const facetNames = Object.keys(spec.facets ?? {});
 const missing = [];
 const things = [];
 const seen = new Set();
+// An item with dup_of is a near repeat of another picture: described, kept in the YAML, left out.
+let repeats = 0;
 for (const item of spec.items ?? []) {
+	if (item.dup_of) {
+		repeats++;
+		continue;
+	}
 	if (!item.id || seen.has(item.id)) throw new Error(`${yml}: every item needs its own id (${item.id ?? "?"})`);
 	seen.add(item.id);
 	const src = item.file ? join(mediaDir, item.file) : null;
@@ -59,11 +71,12 @@ for (const item of spec.items ?? []) {
 		...(item.label ? { label: item.label } : {}),
 		pictures: name ? [{ url: `/packs/craftspace/${id}/media/${name}`, role: item.kind === "video" ? "still" : "picture" }] : [],
 		facets,
+		links: [],
 		// What a search magnet reads: the caption and story, then the item's keywords and its facet
 		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
 		text: [item.caption, item.story, [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
 		...(item.year || item.date ? { date: String(item.date ?? item.year) } : {}),
-		...(item.opens ? { opens: item.opens } : {}),
+		...(item.opens ? { opens: item.opens } : fullDir && name ? { opens: `/packs/craftspace/${id}/full/${name}` } : {}),
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
 		// /embed/ form, or a video file's URL).
 		...(item.video ? { video: item.video } : {}),
@@ -71,6 +84,10 @@ for (const item of spec.items ?? []) {
 	if (!check && src && existsSync(src)) {
 		mkdirSync(join(out, "media"), { recursive: true });
 		copyFileSync(src, join(out, "media", name));
+		if (fullDir && existsSync(join(fullDir, item.file))) {
+			mkdirSync(join(out, "full"), { recursive: true });
+			copyFileSync(join(fullDir, item.file), join(out, "full", name));
+		}
 	}
 }
 for (const m of missing) console.error(`missing: ${m}`);
@@ -80,4 +97,4 @@ if (check) {
 }
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "things.json"), JSON.stringify({ id, title: spec.title, things }, null, 1));
-console.log(`${out}: ${things.length} things, ${things.filter((t) => t.pictures.length).length} with pictures (${basename(yml)})`);
+console.log(`${out}: ${things.length} things, ${things.filter((t) => t.pictures.length).length} with pictures, ${repeats} repeats left out (${basename(yml)})`);

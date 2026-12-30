@@ -61,7 +61,7 @@
 	/** Where the guides' links were drawn, in screen pixels, for clicking; a click gives the link pie. @type {{ kind: 'chip', x: number, y: number, w: number, h: number, id: string, url?: string, title?: string, open?: boolean }[]} */
 	let hits = [];
 	/** @param {import('@wwsff/craftspace').Thing} t */
-	const placesOf = (t) => t.links.filter((l) => l.rel === 'in');
+	const placesOf = (t) => (t.links ?? []).filter((l) => l.rel === 'in');
 
 	const KEY = `craftspace:${id}`;
 	/** @type {HTMLCanvasElement} */

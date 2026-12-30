@@ -4,5 +4,6 @@ type: room
 id: pip-the-cat
 name: Pip, the orange cream Maine Coon
 short: "Pip"
-description: "Pip, a female Maine Coon whose fur is a sweet orange cream popsicle: the adorable princess of Don Hopkins's four cats, and Emacs's sister. She still acts a lot like a kitten, busy with her own agenda, and wears a GPS collar to roam the neighborhood over the fences with Emacs. Photos are coming, and then CatSpace, a CraftSpace of all four."
+description: "Pip, a female Maine Coon whose fur is a sweet orange cream popsicle: the adorable princess of Don Hopkins's four cats, and Emacs's sister. She still acts a lot like a kitten, busy with her own agenda, and wears a GPS collar to roam the neighborhood over the fences with Emacs. Every picture of Pip is in CatSpace, with the other three."
+picture: /packs/craftspace/catspace/media/pip-house-plant-jungle.jpg
 tags: { by: don-hopkins, topic: cat }

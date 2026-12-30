@@ -1,0 +1,39 @@
+# CatSpace's standard words: the one word for each thing, used the same way on every item, so a
+# magnet for it pulls every picture it belongs to. Titles and captions vary their words for
+# people to read; these don't vary. Use these before inventing one; a new word goes here first.
+#
+# Where a word goes on an item:
+#   cat       the four, by name, in the order they appear (left to right, top to bottom, front
+#             to back); none for a picture of no cat of ours
+#   kind      photo, meme (a comic, a drawing, a picture of someone else's cats), video later
+#   activity  what they're doing          place  where          mood  how they seem
+#   tags      who and what else is in it, and what kind of picture
+#   keywords  any of the words below the facets don't already say, plus the picture's own
+#             rarer nouns (the pizza, the salad, the Moog), lower case, dashes for spaces
+
+activity: [sleeping, napping, lounging, sitting, standing, belly-up, sploot, stretching, yawning,
+  roaring, blep, grooming, licking, kissing, cuddling, sharing, hanging-out, playing, pouncing,
+  hunting, chasing, climbing, hiding, peeking, staring, watching, sniffing, eating, treats,
+  sunbathing, posing, roaming, exploring, guarding]
+# roar: a wide-open mouth, a yawn or a meow, Don calls it roaring. blep: the tip of the tongue
+# left out (Don writes "blerp"; that word goes in keywords as a synonym). mlem: a quick lick
+# caught mid-lick. sploot: lying flat on the belly, hind legs stretched straight out behind.
+
+place: [window-sill, couch, bed, basket, box, cat-tree, cat-house, floor, desk, table, chair,
+  bean-bag, pillow, blanket, stairs, sink, bathtub, kitchen, synthesizer, house-plants, garden,
+  back-yard, jungle, patio, bricks, garden-chair, shed-roof, roof, fence, trash-bins, front-yard,
+  neighbor-yard, street, rug, shelf]
+# cat-tree: the tall scratching post with platforms (krabpaal); cat-house: the little house or
+# tower to sleep in. jungle: the thick planting of the back yard, or the house plants massed on
+# the window sill (then window-sill and jungle both).
+
+mood: [regal, serene, sleepy, relaxed, curious, playful, mischievous, affectionate, smug, grumpy,
+  annoyed, startled, dramatic, silly, joyful, fierce, alert, jealous]
+
+tags: [kitten, adult, siblings, brothers, together, all-four, garden-gorilla, lion, squid,
+  pillow-cat, other-cat, person, juho, seth, mom, painting, costume, hat, ribbons, kings-day,
+  toy, mouse-toy, string, bubbles, catnip, gps-collar, sunbeam, rain, night, close-up, meme,
+  comic, screen, gta-6, wanted, funny, horse, otter]
+# siblings: Emacs and Pip together; brothers: Napoleon and Nelson together; together: any two or
+# more of the four; all-four: all of them. garden-gorilla: the stone zen garden gorilla statue in
+# the back yard (no name yet). lion, squid, pillow-cat: the toys and the cat-shaped pillow.
