@@ -9,6 +9,7 @@
  * Every action is also a command any other controller could send (the keyboard, a phone, Snap!,
  * an agent); this module is one way in.
  */
+import { openLinkWindow } from '../page-windows.svelte.js';
 import { pie, withMore } from '@hyperties/pie';
 import { facetCounts, MAGNET_DEFAULTS } from '@wwsff/craftspace';
 
@@ -76,17 +77,49 @@ function openWindow(url) {
 }
 
 /**
- * The link pie: what a click on a thing gives, so a click never opens anything by itself. Open
- * it here, in a new tab or a new window, or just land on it; north is the most direct.
+ * Land here: the avatar hops onto the thing. Disabled while it is already standing on it, and
+ * then it says so (Item.whyDisabled), read each time the pie is drawn.
+ * @param {any} presences @param {any} me @param {any} b @param {() => void} wake @param {string} about
+ */
+function landHere(presences, me, b, wake, about) {
+	return {
+		label: 'Land here',
+		about,
+		whyDisabled: 'You are already here',
+		get disabled() {
+			return me?.on === b.thing.id;
+		},
+		action: () => (presences.hopTo(me, b), wake())
+	};
+}
+
+/**
+ * The link pie: what a click on a thing gives, so a click never opens anything by itself. North
+ * opens it in a window over the space (page-windows.svelte.js), overlapping, so the space stays
+ * where it was; east the same window full frame, filling the page; its tab switches between
+ * them. South lands on it without opening anything. West pulls out to the browser's own places:
+ * another tab, another window, or this tab in place of the space.
  * @param {{ url?: string, title?: string, body?: any, presences: any, me: any, onplace?: ((url: string) => void) | null, wake: () => void }} c
  */
 export function linkPie(c) {
 	const url = c.url;
-	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: c.title ?? url ?? '' }, [
-		url ? { label: 'Open here', about: 'Open it in this tab', action: () => (location.href = url) } : undefined,
-		url ? { label: 'New tab', about: 'Open it in a new tab', action: () => window.open(url, '_blank', 'noopener') } : undefined,
-		c.body ? { label: 'Land here', about: 'Your avatar hops over and lands on it; nothing opens', action: () => (c.presences.hopTo(c.me, c.body), c.wake()) } : undefined,
-		url ? { label: 'New window', about: 'Open it in a window of its own', action: () => openWindow(url) } : undefined
+	const title = c.title ?? url ?? '';
+	return pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: title }, [
+		url ? { label: 'In a window', about: 'Open it in a window over the space: move it by its tab, size it by its corner', action: () => openLinkWindow(url, title, 'overlap') } : undefined,
+		url ? { label: 'Full frame', about: 'Open it in a window filling the page; its tab makes it overlapping again', action: () => openLinkWindow(url, title, 'full') } : undefined,
+		c.body ? landHere(c.presences, c.me, c.body, c.wake, 'Your avatar hops over and lands on it; nothing opens') : undefined,
+		url
+			? {
+					label: 'Elsewhere',
+					about: 'Another tab, another window, or this tab',
+					submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: `${title}: elsewhere` }, [
+						{ label: 'Other tab', about: 'Open it in a new browser tab', action: () => window.open(url, '_blank', 'noopener') },
+						{ label: 'This tab', about: 'Open it here, in place of the space', action: () => (location.href = url) },
+						undefined,
+						{ label: 'Other window', about: 'Open it in a browser window of its own', action: () => openWindow(url) }
+					])
+				}
+			: undefined
 	]);
 }
 
@@ -135,7 +168,7 @@ export function thingPie(c) {
 	const guides = t.links.filter((/** @type {any} */ l) => l.rel === 'guide' || l.rel === 'guide-shared');
 	const places = t.links.filter((l) => l.rel === 'in');
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 70 }, label: t.label ?? t.title }, [
-		{ label: 'Land here', about: 'Your avatar hops over and lands on it', action: () => (presences.hopTo(me, b), wake()) },
+		landHere(presences, me, b, wake, 'Your avatar hops over and lands on it'),
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: `Size · ${b.pinned ? 'pinned' : 'pin'}`, about: 'Make it bigger or smaller (pull out for more), its own size again, or pin it where it is', submenu: sizePie(b, wake) },
 		places.length > 1 ? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) } : undefined,

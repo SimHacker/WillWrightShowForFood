@@ -140,6 +140,33 @@ right end (the speed readout) sits under the screen's corner.
 - Its height is a grip under it, kept per kind (`web-panel-height-<kind>`): videos as big as
   fits under 70% of the window, pages and files shorter, so the machine stays in sight.
 
+## Windows on the page (`page-windows.svelte.js`, `PageWindows.svelte`)
+
+Besides a browser tab of its own, a node can come out into a window on the page itself, over
+everything else, in the manner of gwern.net's popups (Don, 30 December 2026). Every such window
+is a frame with a tab at its top left: the title, then its buttons. It is either overlapping, a
+normal window moved by its tab and sized by its corner, or full frame, the zoomed window filling
+the page; ⤢ and ❐ on the tab, or a double click on it, switch between the two.
+
+- **What goes in one.** A link, in an iframe: a CraftSpace card's click pie opens a post or a
+  room In a window (north) or Full frame (east), so the space stays where it was, and its
+  Elsewhere slice (west) pulls out to Other tab, Other window and This tab. A Reading Room page
+  in a window sends tag links to the room itself and the rest of the web to a tab of its own.
+  Or a node pulled out of an outline: its own live elements move into the window and back, so a
+  machine's panel keeps running.
+- **Pulling a node out.** The ❐ on its row, the row pie's Window (Overlapping or Full frame), or
+  the grip or the ❐ dragged off the outline, which puts the window where it is let go. Top nodes
+  can by default; a node inside another only when it says `frame`, until a deep node's place can
+  always be found again.
+- **Where it came from.** The row stays in the outline, saying "In a window on this page", with
+  Show it, Full frame and Bring it back here. The window's tab has ⌖, to scroll to the row and
+  light it, and ↩, to put the content back under it; its ✕ puts it back too. Escape closes the
+  window in front.
+- **Kept and shared.** Each window's place, size and mode are kept per id in this browser, the
+  links open on the page come back after a reload, and a node that was out goes out again. The
+  windows are one piece of the page (`pagePart('windows')`), so recordings, shared pages and ECG
+  blends hold them like everything else.
+
 ## Stable under the pointer
 
 Nothing moves out from under the person's pointer. Two rules, no exceptions:

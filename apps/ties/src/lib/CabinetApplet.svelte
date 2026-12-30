@@ -3719,8 +3719,8 @@
 						{ label: cpu.halted ? 'Halted' : paused ? 'Paused' : 'Running', readout: true, about: `${box?.cycles ?? 0} cycles since it was booted` }
 					]
 				: [{ label: status || 'Starting', readout: true }]),
-			{ label: paused ? 'Run' : 'Pause', about: paused ? 'Let it run' : 'Stop it where it is', run: () => (paused = !paused), disabled: !live },
-			{ label: 'Step', about: 'One instruction, then stop', run: onStep, disabled: !live },
+			{ label: paused ? 'Run' : 'Pause', about: paused ? 'Let it run' : 'Stop it where it is', run: () => (paused = !paused), disabled: !live, whyDisabled: `The machine isn't running yet (${status || 'starting'}): wait for it to start` },
+			{ label: 'Step', about: 'One instruction, then stop', run: onStep, disabled: !live, whyDisabled: `The machine isn't running yet (${status || 'starting'}): wait for it to start` },
 			{ label: 'Reboot', about: 'Load the program again and start it', run: () => onReset() }
 		];
 	}
@@ -3738,10 +3738,10 @@
 	function playMenu() {
 		const live = status === 'live';
 		return [
-			{ label: demoHeld ? 'Play on' : demoOn ? 'Pause' : 'Demo', about: demoHeld ? 'Go on from where you took over' : demoOn ? 'Pause the demo here' : 'Reboot and play the demo', run: () => onDemo(false), disabled: !live || (!demoOn && !canDemo) },
-			{ label: recording ? 'Stop recording' : 'Record', about: recording ? 'Stop recording what you do' : 'Reboot and record what you do', run: () => (recording ? stopRecording() : onRecord()), disabled: !live },
-			{ label: 'Replay', about: 'Replay the recording from a fresh boot', run: () => onDemo(true), disabled: !live || recording || demoOn || !session },
-			{ label: 'Download', about: 'Download the recording as JSON', run: onDownloadSession, disabled: !session || recording }
+			{ label: demoHeld ? 'Play on' : demoOn ? 'Pause' : 'Demo', about: demoHeld ? 'Go on from where you took over' : demoOn ? 'Pause the demo here' : 'Reboot and play the demo', run: () => onDemo(false), disabled: !live || (!demoOn && !canDemo), whyDisabled: !live ? `The machine isn't running yet (${status || 'starting'})` : 'This program has no demo recorded' },
+			{ label: recording ? 'Stop recording' : 'Record', about: recording ? 'Stop recording what you do' : 'Reboot and record what you do', run: () => (recording ? stopRecording() : onRecord()), disabled: !live, whyDisabled: `The machine isn't running yet (${status || 'starting'})` },
+			{ label: 'Replay', about: 'Replay the recording from a fresh boot', run: () => onDemo(true), disabled: !live || recording || demoOn || !session, whyDisabled: !live ? `The machine isn't running yet (${status || 'starting'})` : recording ? 'Still recording: stop recording first' : demoOn ? 'The demo is playing: pause it first' : 'Nothing is recorded yet: Record first' },
+			{ label: 'Download', about: 'Download the recording as JSON', run: onDownloadSession, disabled: !session || recording, whyDisabled: recording ? 'Still recording: stop recording first' : 'Nothing is recorded yet: Record first' }
 		];
 	}
 

@@ -3,6 +3,7 @@
 	import { pagePart } from './page-state.svelte.js';
 	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
 	import { openNodeWindow } from './node-window.js';
+	import { pageWindows } from './page-windows.svelte.js';
 	import { reveal } from './outline-reveal.svelte.js';
 	import { register } from './places.svelte.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
@@ -24,6 +25,12 @@
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
 	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own"). `href` is for
 	 * content with a page of its own, a guide: the ⧉ is then a plain link to it, in a new tab.
+	 * `frame` lets the content come out into a window on the page itself (page-windows.svelte.js),
+	 * overlapping or full frame: the ❐ on the row, the row pie's Window, or the grip or the ❐
+	 * dragged off the outline, which puts the window where it is let go. The content's own
+	 * elements move, still live, and the row stays, saying where they went; the window's tab
+	 * shows the row again (⌖) and puts them back (↩). Top nodes can by default; a node inside
+	 * another only when it says `frame`, until there is a way to find a deep one's place again.
 	 *
 	 * Everything the row's buttons and keys do is also on the row's pie, its view menu (WEBTOP.md,
 	 * "The row's pie"), as PSIBER's frames had: opened by pressing the row's handle, the `icon` at
@@ -35,7 +42,7 @@
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
 	/**
-	 * @typedef {{ label: string, about?: string, run?: () => void, disabled?: boolean, readout?: boolean, wrap?: boolean, items?: FrameItem[], ordered?: boolean }} FrameItem
+	 * @typedef {{ label: string, about?: string, run?: () => void, disabled?: boolean, whyDisabled?: string | (() => string), readout?: boolean, wrap?: boolean, items?: FrameItem[], ordered?: boolean }} FrameItem
 	 * What the content publishes on its frame's view menu: a command (`run`), a readout of its
 	 * state (`readout`, not a choice), or a submenu (`items`), to peek deeper. The pie is a way to
 	 * look at a panel without opening it, as well as to work it. `ordered`: the submenu's items
@@ -44,8 +51,8 @@
 	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
 	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, name?: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
-	let { icon = '🥧', menu, id, title: heading, name, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, href = '', ondismiss, children } = $props();
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, name?: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, frame?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
+	let { icon = '🥧', menu, id, title: heading, name, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, frame, href = '', ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
@@ -75,12 +82,16 @@
 	let height = $state(/** @type {number | null} */ (typeof kept?.height === 'number' ? kept.height : null));
 	/** The content is in its own tab, or was when the page last went (a tab opens only on a click). */
 	let outside = $state(untrack(() => detach) && kept?.outside === true);
+	/** Whether the content can come out into a window on the page, and whether it is out. */
+	const frameable = $derived(!href && !ondismiss && (frame ?? parent === null));
+	let framed = $state(kept?.framed === true);
+	const winId = `outline:${untrack(() => id)}`;
 	/** @type {import('./node-window.js').NodeWindow | null} */
 	let away = $state(null);
 
 	function save() {
 		try {
-			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height, outside }));
+			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height, outside, framed }));
 		} catch {
 			/* Storage full or forbidden: the outline forgets. */
 		}
@@ -126,6 +137,7 @@
 					label: f.label,
 					about: f.about,
 					disabled: f.disabled,
+					whyDisabled: f.whyDisabled,
 					readout: f.readout,
 					wrap: f.wrap,
 					action: f.run ? { frame: path } : undefined,
@@ -149,7 +161,20 @@
 					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
 					{ label: 'Go to', about: 'Any other part of this page', submenu: placesMenu(shelf) },
 					ondismiss ? { label: 'Remove', about: `Take ${title} away`, action: 'dismiss' } : canPutAway ? { label: 'Hide', about: `Hide ${title}; the 🥧 menu brings it back`, action: 'away' } : undefined,
-					undefined
+					frameable
+						? framed
+							? { label: 'Back here', about: `${title} out of its window, back under its row`, action: 'frame-back' }
+							: {
+									label: 'Window',
+									about: `${title} in a window on this page, live, its row staying here`,
+									submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 64 }, label: `${title}: a window` }, [
+										{ label: 'Overlapping', about: 'A window you move by its tab and size by its corner', action: 'frame' },
+										{ label: 'Full frame', about: 'Filling the page; its tab switches it back', action: 'frame-full' },
+										undefined,
+										undefined
+									])
+								}
+						: undefined
 				]);
 	}
 
@@ -166,6 +191,9 @@
 		else if (a === 'down') move?.(id, 1);
 		else if (a === 'pin') pin?.bar.toggle(pin.id);
 		else if (a === 'tab') popOut();
+		else if (a === 'frame') frameOut();
+		else if (a === 'frame-full') frameOut(undefined, 'full');
+		else if (a === 'frame-back') frameBack();
 		else if (a === 'away') shelf?.putAway(id);
 		else if (a === 'dismiss') ondismiss?.();
 	}
@@ -231,6 +259,66 @@
 		save();
 	}
 
+	/** The row, for the window's ⌖: scrolled into the middle and lit for a moment. */
+	let row = $state(/** @type {HTMLElement | null} */ (null));
+	let lit = $state(false);
+	function showRow() {
+		row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+		lit = true;
+		setTimeout(() => (lit = false), 1400);
+	}
+
+	/** Out into a window on the page, or to its window if it is out. @param {{ x: number, y: number }} [at] @param {'overlap' | 'full'} [mode] */
+	function frameOut(at, mode) {
+		if (outside) bringBack();
+		framed = true;
+		save();
+		pageWindows.open({
+			id: winId,
+			title,
+			slot: true,
+			mode,
+			at,
+			origin: { label: `the outline row ${title}`, show: showRow, back: frameBack },
+			onclose: () => {
+				framed = false;
+				save();
+			}
+		});
+	}
+
+	/** Back under its row, from its window on the page. */
+	function frameBack() {
+		framed = false;
+		save();
+		pageWindows.close(winId);
+	}
+
+	// Out when the page last went: out again, now the outline is here.
+	$effect(() => {
+		if (untrack(() => framed && frameable) && !pageWindows.get(winId)) untrack(() => frameOut());
+	});
+
+	/** Where the content sits when it is under its row: just after this mark. */
+	let homeMark = $state(/** @type {HTMLElement | null} */ (null));
+	// The content's own elements, moved into the window's frame while it is out, and back.
+	$effect(() => {
+		const el = body;
+		if (!el) return;
+		const slot = framed ? pageWindows.slotOf(winId) : null;
+		if (slot) {
+			if (el.parentNode !== slot) slot.appendChild(el);
+		} else if (homeMark && el.previousSibling !== homeMark) homeMark.after(el);
+	});
+
+	/** A drag of the grip or the ❐ let go off the outline: the window, where it was let go. @param {DragEvent} e @param {{ x: number, y: number }} from */
+	function droppedOff(e, from) {
+		if (!frameable || e.dataTransfer?.dropEffect !== 'none') return;
+		if (Math.hypot(e.clientX - from.x, e.clientY - from.y) < 60 || (e.clientX === 0 && e.clientY === 0)) return;
+		frameOut({ x: e.clientX, y: e.clientY });
+	}
+	let dragFrom = { x: 0, y: 0 };
+
 	/** Back into the outline, from its window or from having been in one. */
 	function bringBack() {
 		outside = false;
@@ -255,7 +343,7 @@
 	let body = $state(null);
 </script>
 
-<section class="node" aria-label={title} data-home={pin?.id} data-outline={id}>
+<section class={['node', { lit }]} aria-label={title} data-home={pin?.id} data-outline={id} bind:this={row}>
 	<!-- The whole row opens and closes the node for a pointer, a target as wide as the page; the
 	     keyboard has the twisty button, so the row itself needs no key handler. -->
 	<div
@@ -291,9 +379,11 @@
 				aria-hidden="true"
 				title="Drag onto another row to move {title} there; or Alt+Up and Alt+Down on its title"
 				ondragstart={(e) => {
+					dragFrom = { x: e.clientX, y: e.clientY };
 					e.dataTransfer?.setData(DRAG, id);
 					if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
-				}}>⠿</span
+				}}
+				ondragend={(e) => droppedOff(e, dragFrom)}>⠿</span
 			>
 		{/if}
 		<button
@@ -349,6 +439,24 @@
 					onclick={popOut}>⧉</button
 				>
 			{/if}
+			{#if frameable}
+				<button
+					type="button"
+					class={['pin', 'frame', { framed }]}
+					draggable="true"
+					aria-label={framed ? `${title} is in a window on this page: put it back` : `${title} in a window on this page`}
+					title={framed
+						? `${title} is in a window on this page. Click to put it back here`
+						: `${title} in a window on this page, live, its row staying here. Drag it off the outline to put the window there; the window's tab makes it full frame, shows this row and puts it back`}
+					ondragstart={(e) => {
+						dragFrom = { x: e.clientX, y: e.clientY };
+						e.dataTransfer?.setData('text/plain', title);
+						if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+					}}
+					ondragend={(e) => droppedOff(e, dragFrom)}
+					onclick={() => (framed ? frameBack() : frameOut())}>❐</button
+				>
+			{/if}
 			{#if ondismiss}
 				<button type="button" class="pin dismiss" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
 			{:else if canPutAway}
@@ -365,11 +473,20 @@
 			{/if}
 			<button type="button" onclick={bringBack}>Bring it back here</button>
 		</p>
-	{:else if open}
-		<div class="body" class:sized={resize && height !== null} bind:this={body} style:height={resize && height !== null ? `${height}px` : null}>
+	{:else if open || framed}
+		{#if framed}
+			<p class="away">
+				In a window on this page.
+				<button type="button" onclick={() => frameOut()}>Show it</button>
+				<button type="button" onclick={() => pageWindows.setMode(winId, 'full')}>Full frame</button>
+				<button type="button" onclick={frameBack}>Bring it back here</button>
+			</p>
+		{/if}
+		<span class="home-mark" hidden bind:this={homeMark}></span>
+		<div class={['body', { framed }]} class:sized={!framed && resize && height !== null} bind:this={body} style:height={!framed && resize && height !== null ? `${height}px` : null}>
 			{@render children()}
 		</div>
-		{#if resize}
+		{#if resize && !framed}
 			<div class="bar"><HeightBar {title} of={() => body} bind:height onset={save} /></div>
 		{/if}
 	{/if}
@@ -386,6 +503,18 @@
 {/snippet}
 
 <style>
+	.node.lit > .head {
+		outline: 2px solid var(--flash, #00f0d8);
+		outline-offset: 2px;
+		transition: outline-color 0.3s;
+	}
+	.body.framed {
+		padding: 6px 8px;
+	}
+	.frame.framed {
+		opacity: 1;
+		color: var(--flash, #00f0d8);
+	}
 	.away {
 		margin: 0.2rem 0 0.4rem 0.9rem;
 		opacity: 0.85;

@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { bootUser } from '$lib/prefs.svelte.js';
+	import PageWindows from '$lib/PageWindows.svelte';
 
 	let { children } = $props();
 
@@ -22,6 +23,7 @@
 <div class="shell">
 	{@render children()}
 </div>
+<PageWindows />
 
 <style>
 	:global(:root) {

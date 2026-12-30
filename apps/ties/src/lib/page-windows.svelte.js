@@ -1,0 +1,191 @@
+// Windows on the page itself, over everything else, in the manner of gwern.net's popups: each a
+// frame with a tab at its top left that shows its title and its buttons. A window is
+// overlapping, a normal window you move by its tab and size by its corner, or full frame, the
+// zoomed window, filling the page; its tab's ⤢ switches between them.
+//
+// Two kinds of content. A link (`url`) opens in a frame of its own, an iframe, the way a
+// CraftSpace card opens a post or a room without leaving the space. A part of the page (`slot`)
+// is a node pulled out of an outline (Outline.svelte, `frame`): the node's live content moves
+// into the window, the same elements, still running, and its row stays in the outline, saying
+// where the content went. The window remembers where it came from (`origin`): its tab can show
+// the row it left, and put the content back there.
+//
+// Where each window is and how big, overlapping or full, is kept per id in this browser, and is
+// a piece of the page (page-state.svelte.js): recorded, played back and shared with the rest.
+// The links open on the page are kept too, so a reload brings them back.
+import { untrack } from 'svelte';
+import { pagePart } from './page-state.svelte.js';
+
+/** @typedef {'overlap' | 'full'} WindowMode */
+/** @typedef {{ x: number, y: number, w: number, h: number }} Rect */
+/**
+ * @typedef {{ label: string, show?: () => void, back?: () => void }} Origin
+ * Where a window's content came from: its outline row, by its title; `show` scrolls the row into
+ * view and lights it, `back` puts the content back under it.
+ */
+/**
+ * @typedef {{ id: string, title: string, url?: string, slot?: boolean, mode: WindowMode, rect: Rect, z: number, origin?: Origin, el?: HTMLElement | null, onclose?: () => void }} PageWindow
+ */
+
+const KEY = (/** @type {string} */ id) => `page-window:${id}`;
+const LINKS = 'page-windows:links';
+
+function load(/** @type {string} */ key) {
+	try {
+		return JSON.parse(globalThis.localStorage?.getItem(key) ?? 'null');
+	} catch {
+		return null;
+	}
+}
+function keep(/** @type {string} */ key, /** @type {unknown} */ value) {
+	try {
+		if (value === null) globalThis.localStorage?.removeItem(key);
+		else globalThis.localStorage?.setItem(key, JSON.stringify(value));
+	} catch {
+		/* Storage full or forbidden: the window forgets. */
+	}
+}
+
+/** A first place for a new window: a little down and right of the last, in the page's middle. @param {number} n */
+function firstRect(n) {
+	const W = globalThis.innerWidth ?? 1200;
+	const H = globalThis.innerHeight ?? 800;
+	const w = Math.min(900, Math.round(W * 0.6));
+	const h = Math.min(700, Math.round(H * 0.7));
+	const step = (n % 6) * 28;
+	return { x: Math.max(8, Math.round((W - w) / 2) + step - 70), y: Math.max(8, Math.round((H - h) / 3) + step), w, h };
+}
+
+/** Keep a window's tab on the screen, so it can always be grabbed again. @param {Rect} r */
+function onScreen(r) {
+	const W = globalThis.innerWidth ?? 1200;
+	const H = globalThis.innerHeight ?? 800;
+	const w = Math.max(240, Math.min(r.w, W));
+	const h = Math.max(140, Math.min(r.h, H));
+	return { x: Math.min(Math.max(r.x, 80 - w), W - 80), y: Math.min(Math.max(r.y, 0), H - 40), w, h };
+}
+
+class PageWindows {
+	/** @type {PageWindow[]} */
+	list = $state([]);
+	#top = 1;
+
+	/** @param {string} id */
+	get(id) {
+		return this.list.find((w) => w.id === id);
+	}
+
+	/**
+	 * Open a window, or bring it to the front if it is open.
+	 * @param {{ id: string, title: string, url?: string, slot?: boolean, mode?: WindowMode, at?: { x: number, y: number }, origin?: Origin, onclose?: () => void }} o
+	 */
+	open(o) {
+		const there = this.get(o.id);
+		if (there) {
+			if (o.mode) there.mode = o.mode;
+			this.raise(o.id);
+			return there;
+		}
+		const kept = load(KEY(o.id));
+		let rect = kept?.rect ? onScreen(kept.rect) : firstRect(this.list.length);
+		if (o.at && !kept?.rect) rect = onScreen({ ...rect, x: o.at.x - 40, y: o.at.y - 14 });
+		/** @type {PageWindow} */
+		const w = { id: o.id, title: o.title, url: o.url, slot: o.slot, mode: o.mode ?? kept?.mode ?? 'overlap', rect, z: ++this.#top, origin: o.origin, el: null, onclose: o.onclose };
+		this.list.push(w);
+		this.#save(w);
+		this.#saveLinks();
+		return this.get(o.id);
+	}
+
+	/** Close a window: a link's frame goes; a part of the page goes back where it came from. @param {string} id */
+	close(id) {
+		const w = this.get(id);
+		if (!w) return;
+		this.list = this.list.filter((x) => x.id !== id);
+		this.#saveLinks();
+		w.onclose?.();
+	}
+
+	/** @param {string} id */
+	raise(id) {
+		const w = this.get(id);
+		if (w && w.z !== this.#top) w.z = ++this.#top;
+	}
+
+	/** @param {string} id @param {WindowMode} [mode] the other one if not named */
+	setMode(id, mode) {
+		const w = this.get(id);
+		if (!w) return;
+		w.mode = mode ?? (w.mode === 'full' ? 'overlap' : 'full');
+		this.raise(id);
+		this.#save(w);
+	}
+
+	/** @param {string} id @param {Rect} rect */
+	place(id, rect) {
+		const w = this.get(id);
+		if (!w) return;
+		w.rect = onScreen(rect);
+		this.#save(w);
+	}
+
+	/** Where a pulled-out part's content goes: the window's frame, once the host has drawn it. @param {string} id */
+	slotOf(id) {
+		return this.get(id)?.el ?? null;
+	}
+
+	/** @param {PageWindow} w */
+	#save(w) {
+		untrack(() => keep(KEY(w.id), { mode: w.mode, rect: w.rect }));
+	}
+
+	#saveLinks() {
+		untrack(() =>
+			keep(
+				LINKS,
+				this.list.filter((w) => w.url).map((w) => ({ id: w.id, title: w.title, url: w.url }))
+			)
+		);
+	}
+
+	/** The links that were open on the page when it went, opened again. */
+	restoreLinks() {
+		for (const l of load(LINKS) ?? []) if (l?.id && l?.url && !this.get(l.id)) this.open({ id: l.id, title: l.title ?? l.url, url: l.url });
+	}
+
+	/** What a recording or a shared page holds of the windows: which links are open, and where every window is. */
+	snapshot() {
+		return this.list.map((w) => ({ id: w.id, title: w.title, url: w.url, mode: w.mode, rect: w.rect }));
+	}
+
+	/** @param {any[]} v */
+	restore(v) {
+		if (!Array.isArray(v)) return;
+		for (const s of v) {
+			const w = this.get(s.id) ?? (s.url ? this.open({ id: s.id, title: s.title ?? s.url, url: s.url }) : undefined);
+			if (!w) continue;
+			if (s.mode === 'overlap' || s.mode === 'full') w.mode = s.mode;
+			if (s.rect) w.rect = onScreen(s.rect);
+		}
+		for (const w of [...this.list]) if (w.url && !v.some((s) => s.id === w.id)) this.close(w.id);
+	}
+}
+
+export const pageWindows = new PageWindows();
+
+/** For the host: the windows as a piece of the page, from an $effect. */
+export function pageWindowsPart() {
+	return pagePart(
+		'windows',
+		() => pageWindows.snapshot(),
+		(v) => pageWindows.restore(v)
+	);
+}
+
+/**
+ * Open a link in a window on the page: overlapping, or full frame.
+ * @param {string} url @param {string} title @param {WindowMode} [mode]
+ */
+export function openLinkWindow(url, title, mode = 'overlap') {
+	return pageWindows.open({ id: `link:${url}`, title, url, mode });
+}

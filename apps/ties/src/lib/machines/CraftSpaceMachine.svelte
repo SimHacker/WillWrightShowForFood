@@ -10,6 +10,7 @@
 	import { catalog, CATALOG_BASE } from '$lib/catalog.js';
 	import { guidePage } from '$lib/repo-docs.js';
 	import CraftSpaceView from '$lib/craftspace/CraftSpaceView.svelte';
+	import { openLinkWindow } from '$lib/page-windows.svelte.js';
 
 	let { entry } = $props();
 	const pack = /** @type {string | undefined} */ (entry?.runs?.collection);
@@ -48,7 +49,7 @@
 			thingItems={(t, ctx) =>
 				pack
 					? [
-							t.opens ? { label: 'Read it', about: 'Open it in a new tab', action: () => open(t) } : undefined,
+							t.opens ? { label: 'Read it', about: 'Open it in a window over the space', action: () => openLinkWindow(/** @type {string} */ (t.opens), t.label ?? t.title, 'overlap') } : undefined,
 							...(facets ?? ['creator', 'year', 'subject'])
 								.filter((f) => t.facets[f]?.[0])
 								.slice(0, 6)

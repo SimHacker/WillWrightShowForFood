@@ -1959,7 +1959,7 @@
 							label: 'Screens',
 							about: LAYOUTS[layout],
 							items: [
-								...arrange.map((slot) => ({ label: `${slot + 1} ${cards[slot]}${one && slot === shownSlot ? ' ✓' : ''}`, about: screenTitle(slot), disabled: layout === 'beside', run: () => showScreen(slot) })),
+								...arrange.map((slot) => ({ label: `${slot + 1} ${cards[slot]}${one && slot === shownSlot ? ' ✓' : ''}`, about: screenTitle(slot), disabled: layout === 'beside', whyDisabled: 'Every screen is shown, side by side: choose a layout that shows one at a time', run: () => showScreen(slot) })),
 								...layouts.map((l) => ({ label: `${LAYOUTS[l]}${l === layout ? ' ✓' : ''}`, about: LAYOUT_SAYS, run: () => setLayout(l) }))
 							]
 						}

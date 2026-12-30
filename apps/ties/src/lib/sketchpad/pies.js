@@ -26,13 +26,13 @@ const item = (label, about, run, more = {}) => ({ label, about, action: run, ...
  * Which drawing: the eight others in order, clockwise from the top, a dot on those with something
  * in them. @param {string} label @param {string} about @param {Context} c @param {(d: { id: string, count: number }) => string} says @param {(id: string) => void} run @param {(d: { id: string, count: number }) => boolean} [can] @returns {Item}
  */
-const which = (label, about, c, says, run, can = () => true) => ({
+const which = (label, about, c, says, run, can = () => true, why = () => '') => ({
 	label,
 	about,
-	submenu: eight(label, c.now.drawings.filter((d) => d.id !== c.now.drawing).map((d) => item(`${d.id}${d.count ? ' •' : ''}`, says(d), () => run(d.id), { disabled: !can(d) })))
+	submenu: eight(label, c.now.drawings.filter((d) => d.id !== c.now.drawing).map((d) => item(`${d.id}${d.count ? ' •' : ''}`, says(d), () => run(d.id), { disabled: !can(d), whyDisabled: why(d) })))
 });
 /** @param {Context} c */
-const copyFromPie = (c) => which('Copy From', 'Everything in another drawing, as plain lines and points here', c, (d) => (d.count ? `Copy its ${d.count} things here` : 'Empty'), (id) => c.trouble(c.act('copyFrom', id, c.at)), (d) => d.count > 0);
+const copyFromPie = (c) => which('Copy From', 'Everything in another drawing, as plain lines and points here', c, (d) => (d.count ? `Copy its ${d.count} things here` : 'Empty'), (id) => c.trouble(c.act('copyFrom', id, c.at)), (d) => d.count > 0, (d) => `Drawing ${d.id} is empty: there is nothing in it to copy`);
 
 /** An item whose thing shows what choosing it would do, while it is pointed at. @param {string} label @param {string} about @param {string[]} keys @param {Context} c @param {(n: number) => [degrees: number, by: number]} to @param {Partial<Item>} [more] @returns {Item} */
 const posed = (label, about, keys, c, to, more = {}) =>
@@ -93,7 +93,7 @@ export function thingPie(key, c) {
 		label: 'Members',
 		about: 'Put things together, or take one apart',
 		submenu: eight('Members', [
-			which('Remember', `Make ${all} one thing: the master in an empty drawing, and an instance of it here`, c, (d) => (d.count ? 'Has something in it already' : `Drawing ${d.id} becomes the master`), (id) => c.trouble(c.act('remember', members, id)), (d) => !d.count),
+			which('Remember', `Make ${all} one thing: the master in an empty drawing, and an instance of it here`, c, (d) => (d.count ? 'Has something in it already' : `Drawing ${d.id} becomes the master`), (id) => c.trouble(c.act('remember', members, id)), (d) => !d.count, (d) => `Drawing ${d.id} has something in it already: the master needs an empty drawing`),
 			item('Recollect', 'Solve, until everything is where its constraints say', () => (c.now.nodes.some((m) => m.kind === 'constraint') ? c.act('solve') : c.trouble('There are no constraints to recollect it by.'))),
 			which('Copy To', `Put a copy of ${all} in another drawing`, c, (d) => (d.count ? `Add it beside the ${d.count} things there` : 'Empty'), (id) => c.trouble(c.act('copyTo', members, id))),
 			n.master ? item('Open Master', `Open drawing ${n.master}, which it is an instance of`, () => c.act('openDrawing', String(n.master))) : null,
@@ -113,7 +113,7 @@ export function thingPie(key, c) {
 		return eight(n.name, [
 			select,
 			item('Level', `Make ${them} level or upright, whichever is nearer`, run('level')),
-			item('Equal', others.length ? `Make it as long as the ${others.length} selected` : 'Select another line first, then choose this', () => c.trouble(c.act('equal', [key, ...others])), { disabled: !others.length }),
+			item('Equal', others.length ? `Make it as long as the ${others.length} selected` : 'Select another line first, then choose this', () => c.trouble(c.act('equal', [key, ...others])), { disabled: !others.length, whyDisabled: 'No other line is selected: select another line first' }),
 			item('Fix Length', `Keep ${them} this long`, run('length')),
 			remove,
 			memory,
@@ -145,11 +145,11 @@ function viewPie(c) {
 		return item(label, `${about}. Key: ${s.keys}`, () => c.act('tap', s.key, s.code, null), s.is ? { checked: !!c.settings[s.is] } : {});
 	};
 	return eight('View', [
-		item('Center Here', 'Bring this place to the middle', () => c.act('general', 'reCenter', c.at), { disabled: !c.at }),
+		item('Center Here', 'Bring this place to the middle', () => c.act('general', 'reCenter', c.at), { disabled: !c.at, whyDisabled: 'There is no place under the pointer to center on' }),
 		show('Tension Labels', 'A number on each fixed length: how far off it is'),
 		show('Attacher Lines', 'Lines from an instance to where it is joined'),
 		show('Flicker', 'Flicker, as the TX-2 did'),
-		item('Select None', 'Forget what is selected', c.clear, { disabled: !c.chosen.size }),
+		item('Select None', 'Forget what is selected', c.clear, { disabled: !c.chosen.size, whyDisabled: 'Nothing is selected' }),
 		show('Debug', 'His debugging display'),
 		show('Solver Picture', 'His picture of the solver at work'),
 		show('Constraint List', 'The constraints, listed over the drawing')
@@ -167,7 +167,7 @@ export function rootPie(c) {
 		{ label: 'Drawings', about: 'Go to another drawing', submenu: round('Drawings', c.now.drawings.map((d) => item(`${d.id}${d.count ? ' •' : ''}`, d.count ? `${d.count} things` : 'Empty', () => c.act('openDrawing', d.id)))) },
 		full.length
 			? { label: 'Insert', about: 'Put another drawing in this one', submenu: round('Insert', full.map((d) => item(`Drawing ${d.id}`, `An instance of it, ${d.count} things`, () => c.act('insert', d.id, c.at)))) }
-			: item('Insert', 'Draw something in another drawing first, then put it in this one', () => {}, { disabled: true }),
+			: item('Insert', 'Draw something in another drawing first, then put it in this one', () => {}, { disabled: true, whyDisabled: 'No other drawing has anything in it yet: draw something in another drawing first' }),
 		{ label: 'View', about: 'The middle, the selection, and what to show', submenu: viewPie(c) },
 		item('Paste', 'The drawing last copied', run('paste')),
 		item('Copy', 'Copy this whole drawing', run('copy')),

@@ -47,9 +47,9 @@
 	const buttonPie = (down) =>
 		pie({ count: 4, center: { radius: 14, target: true }, labels: { radius: 46 }, label: down ? 'Held down' : undefined }, [
 			{ label: 'Double', action: 'double' },
-			{ label: 'Release', action: 'release', disabled: !down },
+			{ label: 'Release', action: 'release', disabled: !down, whyDisabled: 'The button is not held down' },
 			{ label: 'Click', action: 'click' },
-			{ label: 'Hold', action: 'hold', disabled: down }
+			{ label: 'Hold', action: 'hold', disabled: down, whyDisabled: 'The button is already held down' }
 		]);
 	/** The open button's pie, made once for as long as it is open and the button's state the same. */
 	const openPie = $derived(open ? buttonPie(held.includes(open.n)) : null);
