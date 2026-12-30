@@ -41,6 +41,9 @@
 	const GUIDE = 'screen-angel-guide';
 	/** The game's guide, last in the angel: open unless closed last time. */
 	let guideOpen = $state(globalThis.localStorage?.getItem(GUIDE) !== 'closed');
+	/** The voice's picker and sliders: closed unless the person opened them. */
+	const VOICE = 'screen-angel-voice';
+	let voiceOpen = $state(globalThis.localStorage?.getItem(VOICE) === 'open');
 	const LOCKED = 'Keys go to the field below the screen. Turn the screen angel off to type here.';
 
 	let on = $state(true);
@@ -366,13 +369,6 @@
 
 {#if !away}
 	<section class="angel" aria-label="Screen angel">
-		<div class="bar">
-			<Pinnable {bar} id="angel-on" />
-			{@render speakToggle(false)}
-			<Pinnable {bar} id="angel-hush" />
-			{#if on && speaking}<VoicePicker /><VoiceTone />{/if}
-			{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}
-		</div>
 		{#if on}
 			<p class="say" aria-live="polite">{state?.say ?? 'Watching the screen.'}</p>
 			{@render controls?.()}
@@ -423,6 +419,26 @@
 			{#if game}<AdventurePad {game} {place} />{/if}
 		{/if}
 		{#if failed}<p class="say failed">{failed}</p>{/if}
+		<!-- The game's line and the answer come first; the angel's own buttons and voice after them. -->
+		<div class="bar">
+			<Pinnable {bar} id="angel-on" />
+			{@render speakToggle(false)}
+			<Pinnable {bar} id="angel-hush" />
+			{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}
+		</div>
+		{#if on && speaking}
+			<details
+				class="voice"
+				open={voiceOpen}
+				ontoggle={(e) => {
+					voiceOpen = e.currentTarget.open;
+					globalThis.localStorage?.setItem(VOICE, voiceOpen ? 'open' : 'closed');
+				}}
+			>
+				<summary>Voice</summary>
+				<div class="bar"><VoicePicker /><VoiceTone /></div>
+			</details>
+		{/if}
 		{#if guide}
 			<details
 				class="guide"
@@ -442,6 +458,14 @@
 <style>
 	.guide {
 		margin-top: 0.4rem;
+	}
+	.bar {
+		margin-top: 0.5rem;
+	}
+	.voice > summary {
+		cursor: pointer;
+		font-size: 0.8rem;
+		opacity: 0.75;
 	}
 	.guide > summary {
 		cursor: pointer;
@@ -477,6 +501,9 @@
 		margin-left: auto;
 		font-variant-numeric: tabular-nums;
 		opacity: 0.7;
+	}
+	.say:first-child {
+		margin-top: 0;
 	}
 	.say {
 		margin: 0.4rem 0 0;
