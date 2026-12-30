@@ -40,6 +40,7 @@ to 25). Where a design already has a home it is linked, not repeated:
 | 27 | neoPSIBER: the outliner grows into PSIBER's successor, with window modes (outline, tiled, overlapping, tabbed, zooming, pie menus) and views that persist, can be shared, and interpolate; Noticias as a NeWS CPU beside the Micropolis one | the outline and the pinned toolbar are the start of it already; every CPU's state is nodes | [§18](#18-neopsiber-the-outline-grows-into-psiber) |
 | 28 | Korz Prime: warm-up runs from recorded, scripted or generated input; a profile from them; overlays of Korz slots made from it ahead of time, checked into git, reviewed, and replayed in lockstep in CI | the emulator stays deterministic and the inference runs afterwards, offline; files in git join them. The debug dump is built and is the profile's format | [KORZ-PRIME.md, order of work](KORZ-PRIME.md#order-of-work); [KORZ-DUMP.md](KORZ-DUMP.md) |
 | 29 | SimCityNet on the floor: SimCity for X11's Tcl modernized, the virtual network, shards on the server, the splash and the floor, then lockstep Micropolis and Soul City's characters | the walk-up demo of InterCHI '93, as a link anyone can click | [SIMCITYNET.md](SIMCITYNET.md#the-order-of-work) |
+| 30 | Every SimCity, on the machine it shipped for: DOS on the IBM PC first, then the original Macintosh on a 68000 emulator, then the Amiga and the Atari ST | the definitive collection: each version as it played, beside Micropolis, SimCity HyperLook and SimCityNet | [§19](#19-every-simcity-on-the-machine-it-shipped-for) |
 
 Odds and ends are in [§14](#14-small-items).
 
@@ -1091,5 +1092,26 @@ the outline or a pie offers every editor that claims the thing.
 **Everything the 340 does, with PostScript.** Pointing at any part of the screen to see the code
 that drew it, the light pen in instruction edit mode, the shadow pass, tags, pies, captures and
 flat display lists all carry over to Noticias's paints: [POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md).
+
+## 19. Every SimCity, on the machine it shipped for
+
+The Machine Room has SimCity as Don shipped it on HyperLook for NeWS (1992), as SimCityNet for X11
+(1993), and as Micropolis, its open source descendant, native to the browser. The definitive
+collection adds the versions Maxis shipped, each on the machine it was made for, as it played.
+
+- **The IBM PC, DOS (1989).** The PC runs it now: PCjs's IBM PC AT, with its EGA or CGA modes and
+  the mouse. Next is the disk, built from the program's files like the HyperTIES disks
+  ([apps/ties/PCJS.md](../../apps/ties/PCJS.md)); Where its files come from is Don's to say.
+  The Terrain Editor and the Graphics Sets (Ancient Cities, Future Cities with its Moon Colony)
+  go with it.
+- **The Macintosh (1989).** SimCity was first released on the Mac, in black and white. It needs a
+  68000 Macintosh emulator, on the list for the Machine Room in its own right: Mini vMac and the
+  browser builds of Mac emulators show it can be done.
+- **The Amiga and the Atari ST.** Both had SimCity, and both have custom chips for graphics and
+  sound that make them harder to emulate well than the PC. They come after the Mac.
+
+Each version gets the Machine Room's own treatment: its manual and box beside it, a screen angel
+that knows its screens, pie menus for its tools, snapshots of famous cities, and credit to Will
+Wright, Jeff Braun and the Maxis team who made it and to the people who ported it.
 
 ↑ [README](README.md) · [DESIGN](DESIGN.md) · [TAGS-AND-PIES](TAGS-AND-PIES.md)
