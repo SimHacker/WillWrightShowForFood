@@ -53,6 +53,23 @@ the pages of HyperTIES followed in the IBM PC.
   are and moves when you move in the game. "Where you are" in the bar, or in any room's pie, sends
   your avatar and the camera back to it. While your avatar stands with it, it follows it.
 
+## Help in the rooms
+
+A room can carry help for what happens there, and a room's pie can offer it: a hint, the move
+itself as a button ("Kill the troll with the sword", which types it), or the walkthrough's next
+step. Help comes in kinds, each switched on or off by the player, so it can be taken a little at a
+time:
+
+- **Hints:** a nudge, in words that don't give the answer away.
+- **Answers:** what to do, said plainly.
+- **Moves:** buttons that do it, typed into the game.
+- **The map ahead:** the fog lifted, a room or a region at a time.
+- **Where things are:** treasures, the thief, the light.
+
+A level sets them all at once, from none to everything, and each kind has its own switch beside
+it. A room's help can also ask first: "Do you want a hint?" Help for Zork is kept with the map,
+keyed by the game's room and thing IDs (zork/map.yml), so it never repeats what the source knows.
+
 ## Fog
 
 What shows can follow what has been seen: rooms you have been in, and exits you have not tried as
@@ -98,4 +115,5 @@ A grown map is kept like an arrangement, and can be saved, shared and merged.
    from the rooms seen; Zork Map offers it beside the drawing.
 3. Kissing rooms, for the simple graph: join and part by touching.
 4. Exits with sides: drawn by side, and kept opposite as rooms are moved.
-5. Maps made as you go, for one game first (Adventure), then HyperTIES on the PC.
+5. Help in the rooms, by kind and by level, starting with Zork.
+6. Maps made as you go, for one game first (Adventure), then HyperTIES on the PC.
