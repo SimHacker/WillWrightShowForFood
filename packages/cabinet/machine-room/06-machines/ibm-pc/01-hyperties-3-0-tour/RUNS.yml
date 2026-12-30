@@ -1,0 +1,3 @@
+# HyperTIES 3.0 on the IBM PC: what the Machine Room boots.
+
+runs: { machine: pcjs, disk: hyperties-3-0-tour }

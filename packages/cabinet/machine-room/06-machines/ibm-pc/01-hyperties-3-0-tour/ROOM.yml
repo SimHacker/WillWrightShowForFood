@@ -1,0 +1,9 @@
+# HyperTIES 3.0 on the IBM PC: a room of the Machine Room's catalog.
+
+type: room
+id: ibm-pc-hyperties-3-0-tour
+name: "IBM PC HyperTIES 3.0: Adventures in Hypermedia"
+short: "HyperTIES 3.0 (1990)"
+also: [applications]
+description: "Cognetics' 1990 sneak preview of HyperTIES 3.0 on an IBM PC AT with VGA, in PCjs: styled pages, pictures and hypertext links you select in the text, with the arrow keys and Enter. HyperTIES began in Ben Shneiderman's lab at the University of Maryland in 1983."
+tags: { by: [ben-shneiderman, jeff-parsons], machine: ibm-pc, system: pc-dos, year: 1990, topic: [hypertext, hyperties, multimedia] }

@@ -1,0 +1,258 @@
+<script>
+	// The IBM PC AT in the Machine Room (apps/ties/PCJS.md): PCjs, Jeff Parsons's IBM PC emulator in
+	// JavaScript (https://www.pcjs.org/, MIT license), as he released it (static/pcjs/), booting a
+	// hard disk built from a folder with his own tools (packages/cabinet/scripts/pc-disks.sh).
+	//
+	// It runs in a frame of this page's own (srcdoc), so PCjs's globals, its key handlers and its
+	// sizing stay in the frame. The frame's document is the machine's HTML written directly
+	// (pcjs-machine.js), the way PCjs's XSLT would have written it, so no XML or XSLT is used.
+	import { setContext, untrack } from 'svelte';
+	import AboutPanel from '$lib/AboutPanel.svelte';
+	import GuideDoc from '$lib/GuideDoc.svelte';
+	import { guidePage } from '$lib/repo-docs.js';
+	import MachineToolbar from '$lib/MachineToolbar.svelte';
+	import Outline from '$lib/Outline.svelte';
+	import { OutlineOrder } from '$lib/outline-order.svelte.js';
+	import PagePrefs from '$lib/PagePrefs.svelte';
+	import { keepsForReset } from '$lib/page-reset.svelte.js';
+	import PieGuide from '$lib/PieGuide.svelte';
+	import PlacesPie from '$lib/PlacesPie.svelte';
+	import ShelfNote from '$lib/ShelfNote.svelte';
+	import WebPanel from '$lib/WebPanel.svelte';
+	import { stackFor } from '$lib/input-stack.js';
+	import { pageArrangement } from '$lib/page-state.svelte.js';
+	import { Shelf } from '$lib/shelf.svelte.js';
+	import { toolbar } from '$lib/toolbar.svelte.js';
+	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { machineDocument } from '$lib/pcjs-machine.js';
+
+	/** @type {{ entry?: { id?: string, runs?: { machine?: string, disk?: string } } }} */
+	let { entry } = $props();
+
+	/**
+	 * The hard disks this machine boots, each built by pc-disks.sh from a folder of the HyperTIES
+	 * corpus (github.com/SimHacker/Hyperties) and served from /packs/pc/disks/ID.json.
+	 * @typedef {{ id: string, title: string, year: number, about: string, by: string }} Disk
+	 * @type {Disk[]}
+	 */
+	const DISKS = [
+		{
+			id: 'hyperties-3-0-tour',
+			title: 'HyperTIES 3.0: Adventures in Hypermedia',
+			year: 1990,
+			about: "Cognetics' sneak preview of HyperTIES 3.0, on VGA: pictures, styled pages and hypertext, with the keyboard's arrows and Enter.",
+			by: 'Cognetics Corporation, from the University of Maryland HCIL'
+		}
+	];
+
+	let current = $state(untrack(() => entry?.runs?.disk ?? DISKS[0].id));
+	const disk = $derived(DISKS.find((d) => d.id === current) ?? DISKS[0]);
+
+	/** The mouse: PCjs's serial mouse, moved by the browser's own motion while the pointer is locked. */
+	const LOCK = 'pcjs-pointer-lock';
+	let lock = $state(globalThis.localStorage?.getItem(LOCK) !== 'off');
+
+	/** @type {HTMLIFrameElement | null} */
+	let frame = $state(null);
+	/** A new document each time a disk boots, so each boots a fresh machine. */
+	let program = $state('');
+	let generation = 0;
+	function boot() {
+		program = machineDocument({ disk: `/packs/pc/disks/${disk.id}.json`, name: disk.title, lock }) + `<!-- ${++generation} -->`;
+	}
+	$effect(() => {
+		void current;
+		untrack(boot);
+	});
+
+	/** @param {string} id */
+	function open(id) {
+		current = id;
+	}
+	/** @param {boolean} on */
+	function setLock(on) {
+		lock = on;
+		globalThis.localStorage?.setItem(LOCK, on ? 'on' : 'off');
+		boot();
+	}
+	/** Keys typed after a click on the screen go to the PC. */
+	const focusScreen = () => frame?.contentWindow?.document.querySelector('textarea')?.focus();
+
+	const id = 'pcjs';
+	const bar = toolbar(id);
+	const shelf = new Shelf(`shelf:${id}`);
+	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-disks`, `${id}-input`, `${id}-jeff`, `${id}-hyperties`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
+	$effect(() => {
+		shelf.places = [
+			{ id: `${id}-disks`, name: 'Disks', title: 'Disks this PC boots', hint: 'Every hard disk here, one click each, in this page', group: 'program', essential: true },
+			{ id: `${id}-input`, name: 'Mouse', title: 'The mouse', hint: "How the browser's pointer reaches the PC", group: 'machine' },
+			{ id: `${id}-jeff`, name: 'Jeff Parsons and PCjs', title: 'Jeff Parsons and PCjs', hint: 'Who made the emulator this PC runs on', group: 'program' },
+			{ id: `${id}-hyperties`, name: 'HyperTIES', title: 'HyperTIES on the IBM PC', hint: 'What the disk holds and who made it', group: 'program' },
+			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+			{ id: `${id}-pies`, title: 'Pie menus', hint: 'How pie menus work, menus to try', group: 'guides' },
+			{ id: `${id}-viewer`, title: 'The viewer', hint: 'Pages opened from links, beside the work', group: 'page', held: !!webPanel.view },
+			{ id: `${id}-prefs`, title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
+			{ id: `${id}-about`, title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+		];
+		shelf.plan = plan?.on ? /** @type {import('$lib/shelf.svelte.js').ShelfPlan} */ (plan.params) : {};
+	});
+	$effect(() => {
+		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`])];
+		return () => off.forEach((f) => f());
+	});
+	const NODES = { [`${id}-disks`]: disksNode, [`${id}-input`]: inputNode, [`${id}-jeff`]: jeffNode, [`${id}-hyperties`]: hypertiesNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	pageArrangement(id, bar, shelf, outline);
+	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
+	$effect(() => keepsForReset({ keys: PREF_KEYS }));
+</script>
+
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} {shelf} />
+{/snippet}
+{#snippet disksNode()}
+	<Outline id="{id}-disks" opened move={outline.move} title="Disks this PC boots" hint="Every hard disk here, one click each, in this page">
+		<ul class="disks">
+			{#each DISKS as d (d.id)}
+				<li class:on={d.id === current}>
+					<button type="button" onclick={() => (d.id === current ? boot() : open(d.id))}>{d.title}</button>
+					<span class="year">{d.year}</span>
+					<span class="about">{d.about}</span>
+				</li>
+			{/each}
+		</ul>
+		<p class="note">Each boots IBM PC DOS 3.30 from its own hard disk, built from the program's files as they were found. Click the screen first, and the keys go to the PC.</p>
+	</Outline>
+{/snippet}
+{#snippet inputNode()}
+	<Outline id="{id}-input" move={outline.move} title="The mouse" hint="How the browser's pointer reaches the PC">
+		<label class="check"><input type="checkbox" checked={lock} onchange={(e) => setLock(e.currentTarget.checked)} /> Lock the pointer when the screen is clicked</label>
+		<p class="note">
+			The PC has a Microsoft serial mouse on COM1, as PCjs emulates it, with Microsoft's MOUSE.COM 2.50 driver. A serial mouse only says how far it moved, so the PC keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes straight to it, as a real mouse's did; press Escape to get the pointer back. Unlocked, the PC follows the pointer's motion over the screen but can drift from it. Changing this boots the disk again.
+		</p>
+	</Outline>
+{/snippet}
+{#snippet jeffNode()}
+	<Outline id="{id}-jeff" move={outline.move} title="Jeff Parsons and PCjs" hint="Who made the emulator this PC runs on">
+		<p class="note">
+			PCjs is Jeff Parsons's emulator of the IBM PC, XT and AT and their compatibles, written in JavaScript since 2012: the 8088 through the 80386, the IBM displays from MDA to VGA, the floppy and hard disk controllers, the serial ports and the Microsoft mouse, with a debugger and a library of thousands of period disks. This page runs his PCx86 v2.32 as released, under the MIT license, and builds its disks with his own tools, pc.js and DiskImage.
+		</p>
+		<p class="note">
+			<a href="https://www.pcjs.org/">pcjs.org</a> ·
+			<a href="https://github.com/jeffpar/pcjs">PCjs on GitHub</a> ·
+			<a href="https://www.pcjs.org/tools/pc/">pc.js</a> ·
+			<a href="https://www.pcjs.org/tools/diskimage/">DiskImage</a> ·
+			<a href="https://github.com/jeffpar/pcjs/blob/master/LICENSE.txt">MIT license</a>
+		</p>
+	</Outline>
+{/snippet}
+{#snippet hypertiesNode()}
+	<Outline id="{id}-hyperties" move={outline.move} title="HyperTIES on the IBM PC" hint="What the disk holds and who made it">
+		<p class="note">
+			HyperTIES is the hypertext system of Ben Shneiderman's Human-Computer Interaction Lab at the University of Maryland, begun in 1983, whose highlighted links you select in the text itself. Cognetics Corporation, founded by Charles Kreitzberg, sold it for the IBM PC. This disk is Cognetics' sneak preview of HyperTIES 3.0 (1990), from the HyperTIES corpus Ben Shneiderman supplied; its files are unchanged.
+		</p>
+		<p class="note">
+			The disk also holds IBM PC DOS 3.30 (1987) and Microsoft's serial mouse driver, MOUSE.COM 2.50 (1984), from PCjs's library.
+		</p>
+		<p class="note">
+			<a href="https://github.com/SimHacker/Hyperties">The HyperTIES corpus</a> ·
+			<a href="https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/ben-shneiderman">Ben Shneiderman</a> ·
+			<a href="https://en.wikipedia.org/wiki/The_Interactive_Encyclopedia_System">HyperTIES on Wikipedia</a> ·
+			<a href="https://en.wikipedia.org/wiki/Cognetics_Corporation">Cognetics Corporation</a>
+		</p>
+	</Outline>
+{/snippet}
+{#snippet roomGuideNode()}
+	<Outline id="{id}-guide-room" move={outline.move} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work">
+		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+	</Outline>
+{/snippet}
+{#snippet viewerNode()}
+	<WebPanel id="{id}-viewer" move={outline.move} />
+{/snippet}
+{#snippet piesNode()}
+	<PieGuide machine={id} move={outline.move} />
+{/snippet}
+{#snippet prefsNode()}
+	<Outline id="{id}-prefs" move={outline.move} title="Machine Room Preferences" hint="Back to how this page first came">
+		<PagePrefs {bar} keys={PREF_KEYS} pies="{id}-pies" />
+	</Outline>
+{/snippet}
+{#snippet aboutNode(away = false)}
+	<AboutPanel {away} {bar} machine={id} move={outline.move} />
+{/snippet}
+
+<p class="by">
+	<a href="https://www.pcjs.org/">PCjs</a> by Jeff Parsons · IBM PC AT, VGA · {disk.title} ({disk.year})
+</p>
+<div class="screen">
+	{#key program}
+		{#if program}<iframe bind:this={frame} srcdoc={program} title="PCjs: IBM PC AT" allow="autoplay; fullscreen" onload={focusScreen}></iframe>{/if}
+	{/key}
+</div>
+<MachineToolbar {bar} label="The IBM PC's toolbar">
+	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
+</MachineToolbar>
+<PlacesPie button={false} side={true} {shelf} />
+<section class="panels" aria-label="The IBM PC's outline">
+	{#if shelf.has(`${id}-about`) && !shelf.out(`${id}-about`)}{@render aboutNode(true)}{/if}
+	{#each outline.order.filter((k) => shelf.out(k)) as key (key)}
+		{@render NODES[key]?.()}
+	{/each}
+	<ShelfNote {shelf} />
+</section>
+
+<style>
+	.by {
+		margin: 0.2rem 0 0.4rem;
+		font-size: 0.85rem;
+	}
+	.screen {
+		aspect-ratio: 4 / 3;
+		max-height: 85dvh;
+		max-width: 100%;
+		margin: 0 auto;
+		background: #000;
+	}
+	iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+	.panels {
+		display: flex;
+		flex-direction: column;
+		margin-top: 0.6rem;
+	}
+	.disks {
+		margin: 0;
+		padding-left: 0;
+		list-style: none;
+	}
+	.disks li {
+		margin: 0.15rem 0;
+	}
+	.disks li.on button {
+		font-weight: bold;
+	}
+	.year {
+		opacity: 0.7;
+		margin-left: 0.3rem;
+	}
+	.about {
+		margin-left: 0.4rem;
+		opacity: 0.85;
+	}
+	.check {
+		display: block;
+		margin: 0.2rem 0;
+	}
+	.note {
+		margin: 0.4rem 0 0;
+		font-size: 0.85rem;
+	}
+</style>

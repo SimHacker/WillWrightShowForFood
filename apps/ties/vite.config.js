@@ -21,6 +21,8 @@ function itsPacks() {
 		{ at: '/packs/shared/', dir: process.env.SHARED_SNAPS ?? fileURLToPath(new URL('./.shared-snaps', import.meta.url)), names: /^[0-9a-f]{40}\.zip$/ },
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
+		// The IBM PC's disks for PCjs (packages/cabinet/scripts/pc-disks.sh builds them; pc-packs-upload.sh sends them).
+		{ at: '/packs/pc/', dir: process.env.PC_WORK ?? join(homedir(), 'GroundUp/git/pc-packs'), names: /^disks\/[a-z0-9-]+\.json$/ },
 		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
 		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|full|pages|atlas)\/[\w.-]+\.(svg|png|jpe?g|webp|html))$/ },
 		{

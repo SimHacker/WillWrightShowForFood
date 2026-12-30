@@ -1,0 +1,10 @@
+# IBM PC: a hub of the Machine Room's catalog.
+
+type: hub
+name: IBM PC
+query: { tags: { machine: ibm-pc } }
+description: "An IBM PC AT with VGA, on PCjs, Jeff Parsons's IBM PC emulator in JavaScript, booting PC DOS 3.30 from hard disks built from the programs' own files. First on it: HyperTIES, the University of Maryland's hypertext system, as Cognetics sold it for the PC."
+# PCjs (https://www.pcjs.org/, MIT license), run by apps/ties/src/lib/machines/PcjsMachine.svelte
+# (apps/ties/PCJS.md); its disks are built by packages/cabinet/scripts/pc-disks.sh.
+defaults:
+  picture: /pictures/ibm-pc-hyperties-3-0.jpg # HyperTIES 3.0's cover, until an entry has a picture of its own

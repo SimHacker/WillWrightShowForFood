@@ -1,0 +1,118 @@
+# The IBM PC in the Machine Room
+
+The Machine Room's IBM PC is an IBM PC AT with VGA, running on PCjs, Jeff Parsons's emulator of
+the IBM PC family in JavaScript. It boots PC DOS 3.30 from hard disks built from the programs'
+own files. The first program on it is HyperTIES, the hypertext system of Ben Shneiderman's lab at
+the University of Maryland, as Cognetics Corporation sold it for the PC.
+
+This document is for whoever works on the machine: what runs now, how it is built, and what comes
+next, the three ways of reaching the PC with the browser's pointer.
+
+## Credits
+
+- **PCjs**, by Jeff Parsons, 2012–2026, MIT license. The emulator, PCx86 v2.32, unchanged, and
+  the tools that build the disks, `pc.js` and DiskImage.
+
+  https://www.pcjs.org/
+
+  https://github.com/jeffpar/pcjs
+
+- **IBM**: the PC AT BIOS (1985) and the VGA BIOS (1986), as PCjs keeps them, and PC DOS 3.30
+  (1987).
+- **Microsoft**: the serial mouse driver MOUSE.COM 2.50 (1984), from PCjs's diskette library.
+- **HyperTIES**: Ben Shneiderman's Human-Computer Interaction Lab at the University of Maryland,
+  from 1983, and Cognetics Corporation, founded by Charles Kreitzberg, which sold it. The corpus
+  is the one Ben Shneiderman supplied.
+
+  https://github.com/SimHacker/Hyperties
+
+The same credits are in `static/pcjs/README.md`, in the page's "Jeff Parsons and PCjs" and
+"HyperTIES on the IBM PC" panels, and in the line under the screen.
+
+## How it runs
+
+- **No XML or XSLT.** PCjs's own pages describe a machine in XML and turn it into the page's HTML
+  with XSLT, which browsers are dropping. The HTML is one element per component with its settings
+  in a `data-value` attribute, and PCx86 starts the components from those elements when the page
+  loads. `src/lib/pcjs-machine.js` writes that HTML from a plain description instead.
+- **A frame of its own.** `src/lib/machines/PcjsMachine.svelte` puts that document in a
+  `srcdoc` frame, as the SqueakJS page does, so PCjs's globals and key handlers stay in it.
+- **Disks from folders.** `packages/cabinet/scripts/pc-disks.sh` builds each hard disk with
+  `pc.js`: PC DOS 3.30's system files, MOUSE.COM, an AUTOEXEC.BAT that starts the program, and
+  the program's files, unchanged. `pc-packs-upload.sh` sends them to `/packs/pc/disks/` on the
+  server. In dev, Vite serves them from `~/GroundUp/git/pc-packs`.
+- **The keyboard.** PCjs reads keys from a clear textarea laid over the screen; a click on the
+  screen gives it the keys.
+
+## Which HyperTIES browsers use what
+
+- **The 3.0 sneak preview** (1990), the first disk: the keyboard only, arrows and Enter.
+- **The 1988 browsers** (the ACM disk, the AIDS disk): a touchscreen, a mouse or the keyboard.
+  They ask "Touch the screen", "Click mouse button" or "Press any key".
+- **The 1990–91 museum and HP guide browsers**: a right mouse button binding, and the MicroTouch
+  touchscreen driver.
+
+The mouse modes below are tested on the 1988 and 1990–91 disks.
+
+## Three ways to reach the PC
+
+The page offers all three, so people can try each and feel the difference.
+
+### 1. The serial mouse, as it was
+
+PCjs's Microsoft serial mouse on COM1. A serial mouse only reports how far it moved, so the PC
+keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes
+straight to it, as a real mouse's did. This is what runs now, with "Lock the pointer when the
+screen is clicked" in the Mouse panel.
+
+### 2. Mind meld: the cursor where the pointer is
+
+The screen angel writes the pointer's position and buttons straight into the PC's memory, so the
+PC's cursor sits under the browser's pointer with no lock and no drift. It is an example of what
+a screen angel can do with direct access to an emulator's memory.
+
+- **First, as a proof:** find where MOUSE.COM 2.50 keeps x, y and the buttons. The `INT 33h`
+  vector at `0000:00CC` gives its segment; function 3, which returns them, gives the offsets. The
+  angel writes them each frame.
+- **Then, our own driver:** a small `INT 33h` driver of our own, in 8086 assembly, that reads x, y
+  and the buttons from a fixed mailbox the page writes. It works for every program that uses the
+  standard mouse calls, whatever driver it was written for. It is documented, and the Korz PC will
+  use it too.
+- Programs that read the serial port directly still need mode 1.
+
+### 3. The touchscreen, with a hand on the glass
+
+HyperTIES ran in museum kiosks on touchscreens. In 1988 Richard Potter, Linda Weldon and Ben
+Shneiderman compared three ways a touchscreen can decide what was chosen: land-on (where the
+finger first lands), first-contact (the first target the finger reaches), and take-off (where the
+finger lifts, with a cursor drawn above the fingertip so the finger does not hide it). Take-off
+was the most accurate. This mode lets people feel why, with a mouse.
+
+- **The hand.** An opaque hand and wrist, drawn in SVG, reaching up from the bottom edge of the
+  screen. Its fingertip follows the pointer, and it hides what a real finger would.
+- **The strategies.** Land-on, first-contact and take-off, chosen in a pie menu. Take-off draws
+  the offset selection cursor above the fingertip, and the choice happens on release.
+- **The PC's side.** The touch reaches the PC as the program expects: the MicroTouch driver's
+  input for the 1990–91 browsers, the mouse calls for the others.
+- **Pie menus for the hand:**
+  - Left hand or right hand.
+  - Skin tones, a range of them.
+  - Nail polish, and plain nails.
+- **Later:** a fingernail designer, for patterns and colors of one's own.
+
+## Keyboard clicks
+
+Optional, off by default: the sound of IBM's buckling-spring keyboards, the Model F that came with
+the PC AT and the Model M that followed it, played as keys go down and come up. The sound is a
+recording, of a real keyboard, that we make or that has a free license, credited with the rest.
+
+## Next
+
+1. Disks for the 1988 browsers (the ACM disk first) and the 1990–91 museum disk, with the mouse
+   tested on each.
+2. Mode 2, mind meld: the proof with MOUSE.COM, then our own driver.
+3. Mode 3, the touchscreen hand, with its pie menus.
+4. The screen angel for HyperTIES: what each screen is, the links on it, a pie menu to follow
+   them.
+5. Keyboard clicks.
+6. The Korz PC, our own emulator, tested against PCjs on the same disks.

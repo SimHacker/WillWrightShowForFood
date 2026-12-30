@@ -26,7 +26,9 @@ export const MACHINES = {
 	// SqueakJS, Vanessa Freudenberg's Squeak VM: each entry a world of its own (packages/cabinet/squeak/WORLDS.yml).
 	// CraftSpace (packages/craftspace): the catalog itself as a space of pictures, arranged by magnets.
 	craftspace: { name: 'craftspace', title: 'CraftSpace', fresh: false, adapter: () => import('./machines/CraftSpaceMachine.svelte') },
-	squeak: { name: 'squeak', title: 'SqueakJS', fresh: true, reboot: true, adapter: () => import('./machines/SqueakMachine.svelte') }
+	squeak: { name: 'squeak', title: 'SqueakJS', fresh: true, reboot: true, adapter: () => import('./machines/SqueakMachine.svelte') },
+	// PCjs, Jeff Parsons's IBM PC emulator: an IBM PC AT booting a hard disk built from a folder (apps/ties/PCJS.md).
+	pcjs: { name: 'pcjs', title: 'IBM PC', fresh: true, reboot: true, adapter: () => import('./machines/PcjsMachine.svelte') }
 };
 
 /** @param {string | undefined} name */
