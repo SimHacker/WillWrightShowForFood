@@ -44,10 +44,50 @@ id: catspace
 title: "CatSpace: Emacs, Pip, Napoleon and Nelson, four Maine Coons"
 
 cats:
-  - { id: emacs, name: Emacs, sex: male, coat: silver tabby, about: "A male silver tabby Maine Coon, named for the editor: the fifth generation of the Emacs Exploratorium." }
-  - { id: pip, name: Pip, sex: female, coat: orange, about: "A female orange Maine Coon, the princess." }
-  - { id: napoleon, name: Napoleon, sex: male, coat: tuxedo, about: "A male tuxedo Maine Coon." }
-  - { id: nelson, name: Nelson, sex: male, coat: black chocolate, about: "A male black chocolate Maine Coon." }
+  # Two pairs: Emacs and Pip are siblings, Napoleon and Nelson are brothers.
+  - id: emacs
+    name: Emacs
+    sex: male
+    coat: silver tabby
+    family: Pip's brother
+    about: >-
+      A male Maine Coon in handsome silver tabby stripes, named for the editor: the fifth generation
+      of the Emacs Exploratorium. A lovable rascal who still acts a lot like a kitten: little
+      patience, very busy with his own agenda. Wears a GPS collar, climbs the fences and roams the
+      neighborhood with Pip.
+  - id: pip
+    name: Pip
+    sex: female
+    coat: orange cream
+    family: Emacs's sister
+    about: >-
+      A female Maine Coon whose fur is a sweet orange cream popsicle; an adorable princess. Like
+      her brother she still acts a lot like a kitten, with little patience and her own busy agenda.
+      Wears a GPS collar, climbs the fences and roams the neighborhood with Emacs.
+  - id: napoleon
+    name: Napoleon
+    sex: male
+    coat: tuxedo
+    family: Nelson's brother
+    about: >-
+      A male tuxedo Maine Coon. His black is rich chocolate, with lighter highlights in the sun,
+      though it looks black in a box or a cave or poor light; his white is pure, perfect white, kept
+      spotless and high contrast. With his performance-art expressions he looks like Klaus Nomi.
+      A home boy who loves his back yard. He lies on his back but flips over when you come near,
+      and hates being picked up, so he evades you, the evasion cleverly calculated to lead you to
+      the food dish. He likes to be in the same room as you, at a safe distance, and sometimes
+      comes over for the scratches, rubs and pats he adores.
+  - id: nelson
+    name: Nelson
+    sex: male
+    coat: chocolate
+    family: Napoleon's brother
+    about: >-
+      A male Maine Coon whose black fur is really rich chocolate, with lighter highlights in the sun,
+      though it can look black in a box or a cave or poor light. A chill cool dude, extremely
+      affectionate: loves to cuddle and will snuggle and have his tummy rubbed for hours on end,
+      often found belly to the ceiling, paws spread akimbo, not caring in the least and welcoming a
+      friendly rub. A home boy: he goes out front but stays nearby.
 
 # Facets are what the magnets pull by: one magnet per value. cat and kind are checked against
 # their values; the others are free, with suggested values below so the clusters mean something.
