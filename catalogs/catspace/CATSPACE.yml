@@ -12,6 +12,22 @@
 # or date, caption, and for a video opens (its YouTube page) and video (its embed URL, which plays
 # in the space when you zoom in; file is then its still).
 
+# How to write an item (Don, 2026-12-30; BATCH-1-TITLES.txt is the voice to match):
+# - Title: name the cats in it, left to right, top to bottom, or front to back, then say what
+#   they're doing, warmly and with humor: "Nelson gobbling treats and Emacs looking on jealously".
+# - Say how much they adore and put up with each other: kissing, cuddling, licking, sharing,
+#   sleeping together, hanging out.
+# - Vary the titles and descriptions on purpose ("exquisite variation"), above all across runs
+#   of near-identical photos, so every title is unique and the magnets get uncommon words too.
+#   Don't scatter synonyms, though: a few words repeat a lot, so they cluster round a magnet.
+# - Keywords are the standard words, the same every time (blep, sploot, treats, roar, kitten,
+#   cuddling, kissing, grooming, sleeping, garden, window-sill, couch, synthesizer, box, basket,
+#   cat-tree, shed-roof, sunbeam). The colorful words go in the title and description for people.
+#   Blep is a tongue tip left out (Don writes "blerp"; keep it as a synonym).
+# - Tags: each cat by its id; garden-gorilla (the stone zen garden gorilla, no name yet); other
+#   creatures and people by their own tags (lion, squid, pillow-cat, juho, seth, mom).
+# - Photos only for now; videos later.
+
 id: catspace
 title: "CatSpace: Emacs, Pip, Napoleon and Nelson, four Maine Coons"
 
