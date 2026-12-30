@@ -173,6 +173,36 @@ angel can have:
 - pie menus for what can be done there, which press the program's own keys;
 - an input driver suited to it: the mind-meld mouse, the touchscreen hand, or keys alone.
 
+## A CAM-6 board in the PC
+
+Tommaso Toffoli and Norman Margolus's CAM-6, from MIT, was a cellular automata machine on a card
+for the IBM PC, driven from Forth and documented in their book *Cellular Automata Machines* (MIT
+Press, 1987). Don's CAM6.js is a simulator of it, compatible with its rules. The PC can make it the
+real thing: the board emulated on the PC's I/O ports, programmed by the original software.
+
+- **The original software survives.** Don saved Toffoli and Margolus's Forth screens,
+  "CAM 5.1 IBM-PC FORTH SOFTWARE 07/07/84", with the users' screens beside them:
+
+  https://donhopkins.com/home/code/tomt-cam-forth-scr.txt
+
+  https://donhopkins.com/home/code/tomt-users-forth-scr.txt
+
+- **It runs on PC/FORTH 2.0,** Laboratory Microsystems' Forth, by Ray Duncan, which it extends. A
+  copy of LMI's PC/FORTH+ 2.0 (March 1984) has been offered on WinWorld's forum; whether the CAM
+  screens need PC/FORTH or PC/FORTH+ is to be checked.
+
+  https://forum.winworldpc.com/discussion/11778/offer-lmi-pc-forth-2-0
+
+- **The board's interface is in the screens.** An Intel 8255 at I/O ports 380h to 383h: PORTA (380h)
+  carries the data, PORTB (381h) selects a region of the board (the bit planes at 10h plus the
+  plane, the rule tables at 18h plus the table), PORTC (382h) has the board's ready bit (bit 7),
+  and 383h is the 8255's control port, with a request, release and strobe handshake.
+- **The emulated board** is a PCjs device on those four ports that speaks that handshake and keeps
+  the planes and tables in CAM6.js, which runs the rules. The CAM-6 drove a monitor of its own, so
+  its picture is drawn beside the PC's screen, as it was on a desk.
+- **The book's rules,** typed into the original Forth as the book gives them, are the test: each
+  should run as CAM6.js runs it now.
+
 ## Keyboard clicks
 
 Optional, off by default: the sound of IBM's buckling-spring keyboards, the Model F that came with
@@ -188,4 +218,5 @@ recording, of a real keyboard, that we make or that has a free license, credited
 4. The screen angel for HyperTIES: what each screen is, the links on it, a pie menu to follow
    them.
 5. Keyboard clicks.
-6. The Korz PC, our own emulator, tested against PCjs on the same disks.
+6. The CAM-6 board, with the original CAM Forth on LMI's PC/FORTH.
+7. The Korz PC, our own emulator, tested against PCjs on the same disks.
