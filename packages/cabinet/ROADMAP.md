@@ -1101,11 +1101,11 @@ collection adds the versions Maxis shipped, each on the machine it was made for,
 
 - **The IBM PC, DOS (1989).** The PC runs it now: PCjs's IBM PC AT, with its EGA or CGA modes and
   the mouse. Next is the disk, built from the program's files like the HyperTIES disks
-  ([apps/ties/PCJS.md](../../apps/ties/PCJS.md)); Where its files come from is Don's to say.
+  ([apps/ties/PCJS.md](../../apps/ties/PCJS.md)); where its files come from is Don's to say.
   The Terrain Editor and the Graphics Sets (Ancient Cities, Future Cities with its Moon Colony)
   go with it.
-- **The Macintosh (1989).** SimCity was first released on the Mac, in black and white. It needs a
-  68000 Macintosh emulator, on the list for the Machine Room in its own right: Mini vMac and the
+- **The Macintosh (1989).** SimCity first came out for the Macintosh, in black and white, and the
+  Amiga, in 1989. The Mac version needs a 68000 Macintosh emulator, on the list for the Machine Room in its own right: Mini vMac and the
   browser builds of Mac emulators show it can be done.
 - **The Amiga and the Atari ST.** Both had SimCity, and both have custom chips for graphics and
   sound that make them harder to emulate well than the PC. They come after the Mac.
