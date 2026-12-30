@@ -19,12 +19,11 @@ topic: |
 
 beats:
   - "Garnet live — draw a constraint, watch the solver propagate"
-  - "Pick Click Flick × Game UI Database — the Two Catalogs crosswalk (pair w/ Edd Coates optional)"
+  - "Pick Click Flick — walk the taxonomy; the pie menus chapter on air"
   - "PBD in the LLM era — what Watch What I Do predicted; what LLMs actually automate"
   - "Teaching UI history by testimony — 05-640 guest lectures → Pick Click Flick chapters"
 
 see_also:
   - ../../characters/brad-myers/invitation.md
-  - ../brad-and-edd-interaction-catalogs/brad-and-edd-interaction-catalogs.yml
   - ../brad-and-roy-two-classrooms/brad-and-roy-two-classrooms.yml
   - ../openlaszlo/SHOW.yml

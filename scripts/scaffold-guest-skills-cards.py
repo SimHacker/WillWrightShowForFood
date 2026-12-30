@@ -414,7 +414,7 @@ _living_guest(
     [
         A("NEWS-BOOK", "The NeWS Book", "newsBook", "newsBook(chapter) → postscript UI clarity", "Teach NeWS as readable history, not lost arcana.", "The NeWS Book co-author", mana="{U}"),
         A("ICCCM", "ICCCM", "icccm", "icccm(client, wm) → inter-client civility", "Explain why window manager protocols matter.", "X11 ICCCM authorship", mana="{U}"),
-        A("LOCKSS", "LOCKSS", "lockss", "lockss(copies) → stuff survives institutions", "Preserve digital journals by many copies, many places.", "LOCKSS at Stanford Libraries", mana="{G}{G}", combos=["LARS-PRESERVE-CPU", "EDD-ARCHIVE-UI"]),
+        A("LOCKSS", "LOCKSS", "lockss", "lockss(copies) → stuff survives institutions", "Preserve digital journals by many copies, many places.", "LOCKSS at Stanford Libraries", mana="{G}{G}", combos=["LARS-PRESERVE-CPU"]),
         A("NVIDIA-EARLY", "Nvidia Early Days", "nvidiaEarly", "nvidiaEarly(chip) → graphics scale story", "Connect GPU history to preservation ethics.", "Nvidia employee #4 (public bio)", mana="{1}"),
         A("PAUL-EVAN-PETERS", "Paul Evan Peters Award", "paulEvanPeters", "paulEvanPeters(work) → recognition for preservation", "Celebrate librarians who treat bits seriously.", "2025 award (CHARACTER bio)", type="static"),
     ],
@@ -537,21 +537,6 @@ _living_guest(
         A("GREAT-BUDDY", "Great Buddy", "greatBuddy", "greatBuddy(collaborator) → long-term craft respect", "Model healthy credit between engineer and animator.", "Don README — still great buddies", mana="{1}"),
         A("YOUTUBE-PENDING", "YouTube Channel", "youtubeDemo", "youtubeDemo(url) → process visible", "Share animation craft on video when ready.", "YouTube channel pending (CHARACTER.yml)", mana="{G}"),
         A("IDLE-POETRY", "Idle Poetry", "idlePoetry", "idlePoetry(idle) → character breathes", "Defend idle animations as character writing.", "Animation craft", mana="{U}"),
-    ],
-)
-
-_living_guest(
-    "edd-coates",
-    "Edd Coates",
-    "Game UI Database",
-    "🎮",
-    "Every interface screen deserves a museum label.",
-    [
-        A("UI-DATABASE", "UI Database", "uiDatabase", "uiDatabase(screenshot) → searchable pattern", "Browse game UI history like birdwatching.", "Game UI Database; Guinness record (CHARACTER bio)", mana="{U}{U}"),
-        A("UI-BIBLE", "UI Bible", "uiBible", "uiBible(chapter) → teach layout literacy", "Train designers to read interfaces critically.", "The Game UI Bible book", mana="{G}"),
-        A("ETHICAL-LICENSING", "Ethical Licensing", "ethicalLicensing", "ethicalLicensing(dataset) → fair use path", "Discuss AI training data with UI archivists' ethics.", "Don collaboration note on licensing", mana="{U}"),
-        A("PRESERVE-SCREENSHOT", "Preserve Screenshot", "preserveScreenshot", "preserveScreenshot(ui) → provenance kept", "Treat pixels as cultural artifacts.", "Archivist mission", mana="{G}"),
-        A("KIND-COLLABORATOR", "Kind Collaborator", "kindCollaborator", "kindCollaborator(don) → cross-discipline jam", "Pair game UI history with pie menu archaeology.", "Friend of Don Hopkins", mana="{1}"),
     ],
 )
 

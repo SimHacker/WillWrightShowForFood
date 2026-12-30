@@ -85,7 +85,7 @@ empirical HCI tradition **without inventing quotes**. Async clips OK.
 ### 8. Human-centered AI today
 
 Ben's recent HCIL themes — oversight affordances, human control. Repo Show as **executable archive**
-vs screenshot scraping — pairs naturally with GUIDB anti-slop ethos ([**Edd Coates**](../edd-coates/)).
+vs screenshot scraping.
 
 ### 9. NeWS reunion crossover
 

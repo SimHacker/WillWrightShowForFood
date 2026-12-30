@@ -11,7 +11,7 @@ meta:
   email_protocol: invitation-email.yml   # BLUF top, absolute URLs, README deep dive
   polish_pass_2026_07_10: |
     Per invitation-email protocol: david-levitt refactored (gatling-gun -> README deep dive;
-    lean BLUF invitation for re-send); ted-selker + edd-coates + david-ungar + bret-victor
+    lean BLUF invitation for re-send); ted-selker + david-ungar + bret-victor
     BLUF-ed with absolute link blocks; ben-shneiderman + jim-crutchfield duplicate
     standards-line fixed. clint-basinger, marc-canter, ted-nelson already compliant.
   will_line_pass_2026_07_10: |
@@ -29,7 +29,6 @@ right_away:
   send_now:
     - { id: ted-selker, show: repo-shows/ted-selker/, invite: send_now }
     - { id: david-ungar, show: repo-shows/david-ungar/, invite: send_now }
-    - { id: edd-coates, show: repo-shows/edd-coates/, invite: send_now }
     - { id: dan-ancona, show: repo-shows/dan-ancona-long-now/dan-ancona-long-now.yml, invite: send_now, next: "★ Long Now 2006 SimCity asker — identified Jul 2026; invitation ready; ask Mark Live mystery" }
     - { id: ben-shneiderman, show: repo-shows/ben-shneiderman/, invite: send_ready, send_batch: hci-pie-hyperties-2026, next: "send — HyperTIES emulator + CHI'88; optional Heinz group" }
     - { id: clint-basinger, show: repo-shows/clint-basinger/, invite: send_ready, next: "audience bridge — Maxis/Sims fandom" }

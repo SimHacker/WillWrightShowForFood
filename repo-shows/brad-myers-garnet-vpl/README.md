@@ -10,7 +10,7 @@
 ## Beats
 
 1. Garnet live — draw a constraint, watch the solver propagate
-2. Pick Click Flick × Game UI Database — the Two Catalogs crosswalk (pair w/ Edd Coates optional)
+2. Pick Click Flick — walk the taxonomy; the pie menus chapter on air
 3. PBD in the LLM era — what Watch What I Do predicted; what LLMs actually automate
 4. Teaching UI history by testimony — 05-640 guest lectures → Pick Click Flick chapters
 

@@ -120,8 +120,7 @@ thing in the spotlight. The Sims menu got the split right by theatrical instinct
 
 ## Ties
 
-- **PieCraft's teaching goal is Fitts' law** — good layout as survival skill
-  ([Edd Coates show notes](../../repo-shows/edd-coates/pie-menus-discussion-notes.md)).
+- **PieCraft's teaching goal is Fitts' law** — good layout as survival skill.
   This is the companion lesson: Fitts governs where the *hand* can cheaply go,
   foveation governs where the *eye* will involuntarily go. A UI literacy game should
   teach both — and could score layouts on misdirected motion the way it scores them

@@ -70,7 +70,6 @@ wave_1_send_now:
   - { id: sarah-allen, why: "Email drafted (attachments/sarah-allen/2026-07-31) — Kaleida opener + 2006 receipts; OL reunion", channel: "sarah@ultrasaurus.com" }
   - { id: mike-gallaher, why: "Pie menu co-discoverer; memory-jogging invite drafted; Don sends personally" }
   - { id: jared-tarbell, why: "Warm since 2005; invite ready; Laurie + Will included" }
-  - { id: edd-coates, why: "★ Friend; audience README ready; email" }
   - { id: dan-ancona, why: "★ Long Now 2006 asker; invitation ready; email" }
   - { id: ted-selker, why: "Send now — formal invitation.md + npuc-reunion show; private email asks Nelson relay + schedule", link: "characters/ted-selker/invitation.md" }
   - { id: henry-lieberman, why: "NPUC 1993 opening speaker — Tinker / smart interfaces; send w/ npuc-reunion batch", show: "repo-shows/npuc-reunion/", link: "characters/henry-lieberman/invitation.md" }

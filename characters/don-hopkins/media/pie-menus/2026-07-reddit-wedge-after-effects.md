@@ -56,9 +56,9 @@ Contrast [`../sources/2008-2023-pixie-buxton-patent-thread.md`](../../sources/20
 
 ## Repo Show hooks
 
-- **Don segment:** react to Wedge beta — context-scoped verbs = Sims/Micropolis pie layer + Edd Coates PieCraft
+- **Don segment:** react to Wedge beta — context-scoped verbs = Sims/Micropolis pie layer + PieCraft
 - **Optional guest:** Charchit Goyal — builder interview (AE integration lessons)
 - **Ben + Heinz show:** PIXIE → Maya/Blender → AE — forty years later
 - **Live demo:** MicropolisCore holodeck pies beside Wedge screen capture
 
-→ [`../../charchit-goyal/`](../../../charchit-goyal/) · [`../../pie-menus-chi-88-and-beyond.md`](../../pie-menus-chi-88-and-beyond.md) · [`../../../repo-shows/edd-coates/pie-menus-piecraft.yml`](../../../../repo-shows/edd-coates/pie-menus-piecraft.yml)
+→ [`../../charchit-goyal/`](../../../charchit-goyal/) · [`../../pie-menus-chi-88-and-beyond.md`](../../pie-menus-chi-88-and-beyond.md)

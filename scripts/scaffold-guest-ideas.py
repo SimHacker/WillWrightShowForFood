@@ -37,7 +37,6 @@ CORR_MAP = {
     "brian-harvey": "brian-harvey-jens-moenig.yml",
     "jens-monig": "brian-harvey-jens-moenig.yml",
     "golan-levin": "golan-levin.yml",
-    "edd-coates": "edd-coates.yml",
     "gary-drescher": "gary-drescher.yml",
     "matthew-sibigtroth": "matthew-sibigtroth.yml",
     "thomas-cherryhomes": "thomas-cherryhomes.yml",

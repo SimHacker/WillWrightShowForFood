@@ -39,8 +39,6 @@ examples:
     note: "Lars need not build AM radio sim — discuss throttle + GNU Radio tradeoffs; others implement"
   - path: ../repo-shows/tom-and-golan-ecg-mouther/
     note: "Tom + Golan brainstorm ECG/Mouther reverse-engineer + SVG/Canvas/WebGPU reimplementation paths"
-  - path: ../characters/edd-coates/
-    note: "GUIDB briefs and Gonzo reinterpret — design talk; skins may ship later"
 
 invitation_boilerplate: |
   **The ask is conversation, not code.** Brainstorm designs, tradeoffs, elegant

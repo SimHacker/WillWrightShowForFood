@@ -83,7 +83,7 @@ SPARCstation, sharing one core in the browser and on Node.
 ### Pie menus (1988)
 
 - [`pie-menus-chi-88-and-beyond.md`](pie-menus-chi-88-and-beyond.md): from PIXIE in 1969 to the CHI '88 study, then SimCity, The Sims and MOOLLM.
-- [`queer-oui-for-the-straight-gui.md`](queer-oui-for-the-straight-gui.md): rescuing a design by keeping its look and replacing how it is handled; with [Edd Coates](../edd-coates/).
+- [`queer-oui-for-the-straight-gui.md`](queer-oui-for-the-straight-gui.md): rescuing a design by keeping its look and replacing how it is handled.
 - [`jojo-on-ui.md`](jojo-on-ui.md): Joseph Francis's user-interface satire.
 - [`portrayal/presentations.yml`](portrayal/presentations.yml): papers and talks, with links.
 

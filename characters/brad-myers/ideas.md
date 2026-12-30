@@ -35,19 +35,13 @@ Solo Garnet / PBD / catalogs — walk the repo on air.
 CHI '90 widget history video; Don's pie menu clips. **Central beat:** if Brad shot *All the Widgets*
 today (2026), what would the catalog include — touch, gestures, game UI, AI copilots, radial menus,
 marking menus, voice? What recording method (screen capture, runnable repo demos, MOOLLM skills as
-exhibit entries)? Compare to [Edd Coates](../edd-coates/) GUIDB 2.0 video arc (73k shipped screens).
-Pair seed: [The Two Catalogs](../../repo-shows/brad-and-edd-interaction-catalogs/README.md).
+exhibit entries)?
 
 ### 3b. Pick, Click, Flick! — the book (recent edition)
 Walk the **published book** on air — not just the pie-menu section: taxonomy design, what made the
 cut, what the second edition needs. [ixtbook.com](https://www.ixtbook.com/) · 2023 email thread on
 pie vs marking menu accuracy. Open the book to **p. ~171 territory** (pie menus) and let Brad
 annotate live: what the community still gets wrong.
-
-### 3c. Brad × Edd — literature catalog meets Game UI Database
-Brad catalogs from papers outward; Edd from **73,000+ shipped game screens** inward ([Game UI
-Database](https://www.gameuidatabase.com/), Guinness record; ***The Game UI Bible*** forthcoming).
-Crosswalk radial menus through both. Real-time or **time-shifted notes in the repo** = the episode.
 
 ### 4. CMU 05-640 Interaction Techniques — the course and its hall of fame
 What Brad teaches and how the course has evolved over the years; the guest-lecture roster
@@ -108,16 +102,6 @@ paper ([`sentient-wait-cursor-proposal.md`](sentient-wait-cursor-proposal.md)) a
 an interaction technique, and a YC application ([`yc-application-wait-cursors-as-a-service.md`](yc-application-wait-cursors-as-a-service.md))
 for WAITLIST™, streaming entertainment to elevators, hold music, and loading screens — the attention economy's
 last unsold inventory. Show beat: hand the referee the paper his own paper made inevitable.
-
-### 13. The Two Catalogs — Brad × Edd Coates (Game UI Database)
-Brad catalogs interaction techniques from the literature outward (*Pick, Click, Flick!*, *All the
-Widgets*); [Edd Coates](../edd-coates/) catalogs them from 73,000+ shipped game screens inward
-([Game UI Database](https://www.gameuidatabase.com/), Guinness World Record). Same territory,
-opposite methods — and games ship techniques years before papers describe them. They probably
-already know each other; the show makes the crosswalk explicit: trace radial menus through both
-catalogs, find what each is missing that the other has. Works **real-time or time-shifted** —
-annotated notes exchanged through the repo can BE the episode.
-→ Pair seed: [The Two Catalogs](../../repo-shows/brad-and-edd-interaction-catalogs/brad-and-edd-interaction-catalogs.md) ([yml](../../repo-shows/brad-and-edd-interaction-catalogs/README.md))
 
 ## Sources (public)
 

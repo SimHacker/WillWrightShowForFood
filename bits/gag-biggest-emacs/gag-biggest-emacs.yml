@@ -74,17 +74,7 @@ guinness_research:   # VERIFIED July 2026, from GWR's own pages
     read the ACTUAL quote aloud on air, that's the certificate-voice segment.
   fundraising_plan:
     floor: "$1,000 — priority new-title application, the 'personal achievement' long shot"
-    ask_edd: "Real number arrives only via a consultancy brief; budget the tip-jar goal AFTER the quote, so the goal thermometer IS the invoice."
-  edd_coates_angle: |
-    Edd Coates (repo-shows/edd-coates/) built the Game UI Database — an enormous,
-    PECULIARLY SPECIFIC collection of game screen snapshots. Peculiarly specific is
-    exactly what bespoke Guinness categories are made of ('largest database of game
-    user-interface screenshots' is a category no one else on Earth could contest).
-    Talk to him about: whether he's explored a GWR category for the collection, what
-    the consultancy process looked like if so, what it would cost, what the evidence
-    rules are — and whether he wants to co-present the Biggest Emacs category
-    application segment as the man who knows what a definitive collection is.
-
+    real_number: "Real number arrives only via a consultancy brief; budget the tip-jar goal AFTER the quote, so the goal thermometer IS the invoice."
 panel: # the Emacs lineage, most of whom are already in this repo
   - { who: richard-stallman, why: "GNU Emacs; the AI Lab editor culture; will have OPINIONS about what counts as 'one Emacs'" }
   - { who: brian-fox, why: "Maintained GNU Emacs; FSF employee #1; wrote readline — the small mirror of the big editor" }

@@ -19,7 +19,7 @@ not a YouTube nostalgia clip.
 | **Big iron emulator** ([SIMH](https://github.com/open-simh/simh) / [Lars’s forks](pdp7-development.md)) | PDP-7 + Type 340 (+ light pen path); **throttle** so cycle time ≈ historic wall clock |
 | **AM radio simulator** | Turn display-controller / bus activity into AM-band audio — beeps, boops, munching tunes |
 | **[GNU Radio](https://www.gnuradio.org/)** path | Software-defined AM TX/RX in the box — [AM transmitter & receiver tutorial](https://wiki.gnuradio.org/index.php/Simulation_example:_AM_transmitter_and_receiver) · [AM Demod](https://wiki.gnuradio.org/index.php/AM_Demod) — no stolen spectrum; speaker is the “radio” |
-| **Front panel / PadCrafter** | Sense switches that *change the tune* — pair with [Edd Coates / PadCrafter blinkenlights](../edd-coates/ideas.md#pixie-pdp-7-light-pens-engelbart-emulators-padcrafter-blinkenlights) |
+| **Front panel** | Sense switches that *change the tune* |
 
 **Why throttle matters:** modern hosts are too fast; RFI “music” only makes sense when the
 compute rate lands in the audio / AM-interference band the way the original iron did. Slow
@@ -74,7 +74,7 @@ The cabinet's own design, now that it runs PDP-7 code in the browser, is
 3. **AM radio sim** —
    - **v0:** map activity → audio oscillator / noise bed (local speakers = the radio).
    - **v1:** [GNU Radio](https://wiki.gnuradio.org/index.php/Simulation_example:_AM_transmitter_and_receiver) flowgraph — AM modulate a carrier, demodulate to Audio Sink; knob for “tuning” and antenna position metaphors.
-4. **Switches change the song** — front-panel / PadCrafter layouts ([Edd proposal](../edd-coates/ideas.md#pixie-pdp-7-light-pens-engelbart-emulators-padcrafter-blinkenlights)) drive the same sense switches the SDF demos read.
+4. **Switches change the song** — front-panel layouts drive the same sense switches the SDF demos read.
 5. **A/B on stream** — play Wayback munching tunes, then live throttled emulator + radio sim; audience votes with their ears.
 
 Optional stretch: RTL-SDR / real AM radio next to a PiDP or museum visit — but the **default** path is all software so every Repo Show viewer can reproduce from [`SETUP.md`](../../rigs/_TEMPLATE.SETUP.md).

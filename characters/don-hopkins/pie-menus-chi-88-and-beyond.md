@@ -53,7 +53,6 @@ Teaches Fitts/Steering through play (Monster Hunter: World radial guide as shipp
 
 | Show seed | Link |
 |-----------|------|
-| Edd Coates — pie menus in games | [`../../repo-shows/edd-coates/pie-menus-piecraft.yml`](../../repo-shows/edd-coates/pie-menus-piecraft.yml) |
 | Gesture + discoverability | [`gesture-space.md`](gesture-space.md) |
 
 MicropolisCore design: [PieCraft](https://github.com/SimHacker/MicropolisCore/tree/main/documentation/designs/piecraft)

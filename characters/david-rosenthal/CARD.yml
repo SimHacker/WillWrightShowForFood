@@ -65,7 +65,6 @@ abilities:
   verifiable: LOCKSS at Stanford Libraries
   combos_with:
   - LARS-PRESERVE-CPU
-  - EDD-ARCHIVE-UI
 - id: NVIDIA-EARLY
   name: Nvidia Early Days
   type: activated
