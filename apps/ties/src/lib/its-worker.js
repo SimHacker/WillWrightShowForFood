@@ -15,12 +15,14 @@
 // its last character: printing takes the same simulated time either way, so the mobiles get no
 // more moves for it, but a reply comes at the page's baud rate instead of MDL's pace at 1x.
 //
-// Waiting: once ITS is up, when the job on the console (TTY 0) is blocked, no keys are waiting
-// and the disk is still, the program you're talking to is waiting for you or for its clock. Then
-// the machine runs at the rate set but never faster than a KA10's own pace, MAX and Zoom too, so
-// what a program times by the clock (ANIMAL's reminder after 11 seconds with no period, GUNNER's
-// idle logout) takes that long on this page's clock too; the daemons (COMSAT, the dragon) go on at
-// their own pace meanwhile. A key, the job running again, or the disk moving ends it.
+// Waiting: once ITS is up, when the job on the console (TTY 0) is hung waiting for a typed
+// character (its flush instruction is the TTY code's SKIPG TICC(I), or SKIPG TACC(I) for a line)
+// and no keys are
+// waiting, the program you're talking to is waiting for you. Then the machine runs at the rate set
+// but never faster than a KA10's own pace, MAX and Zoom too, so what a program times by the clock
+// while you think (ANIMAL's reminder after 11 seconds with no period) takes that long on this
+// page's clock too; the daemons (COMSAT, the dragon) go on at their own pace meanwhile. A key, or
+// the job hanging on anything else (the disk, its output), ends it.
 //
 // The bus dance (bus-dance.svelte.js), while the page has it on: where the PC is after each run,
 // ITS's or a program's; the cylinders the packs are read and written at; and, from the KA10's
@@ -58,7 +60,7 @@
 // snapshot directory (ka10/snapshot.ts) with PAGE_FILE beside it; load ({ n, files }) puts one
 // back into the machine running, which must be the same system on the same packs, and answers
 // loaded ({ n }). Either answers snapError ({ n, message }) instead.
-import { ItsMachine, MemoryStore, Tops10Machine, MacLisp, Mdl, browseObjects, itsAcTable, itsJobAcs, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
+import { ItsMachine, MemoryStore, Tops10Machine, MacLisp, Mdl, browseObjects, itsAcTable, itsAddress, itsJobAcs, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
 import { Tape, sumOf } from '@wwsff/cabinet/stream';
 
 const BLOCK = 1024;
@@ -358,18 +360,23 @@ let fastNow = true;
 let waiting = false;
 /** The console's job by number, looked up each slice; null when there is none. @type {number | null} */
 let consoleJob = null;
-/** The disk's reads and writes when last looked at: any change is the disk moving. */
-let diskSeen = 0;
+/** Where ITS keeps each terminal's counts of characters typed (TICC) and of activation characters (TACC), once it is up. @type {number | null} */
+let ticc = null;
+/** @type {number | null} */
+let tacc = null;
 
-/** Whether the console's job is blocked, with no keys waiting and the disk still (see Waiting). @param {any} cpu */
+/** Whether the console's job is hung waiting for a typed character, with no keys waiting (see Waiting). @param {any} cpu */
 function waitingNow(cpu) {
 	if (!up || !jobTable || consoleJob === null || !(m instanceof ItsMachine) || typing()) return false;
+	ticc ??= itsAddress(cpu, 'TICC');
+	tacc ??= itsAddress(cpu, 'TACC');
+	if (ticc === null || tacc === null) return false;
 	const L = jobTable.LUBLK;
-	if (cpu.examine(jobTable.FLSINS + consoleJob * L) === 0n || cpu.examine(jobTable.USTP + consoleJob * L) !== 0n) return false;
-	const io = m.dp.reads + m.dp.writes;
-	const moving = io !== diskSeen || m.dp.units.some((/** @type {any} */ u) => cpu.events.isActive(u));
-	diskSeen = io;
-	return !moving;
+	if (cpu.examine(jobTable.USTP + consoleJob * L) !== 0n) return false;
+	// SKIPG TICC(I) or SKIPG TACC(I), the console being TTY 0: opcode 337, the address resolved.
+	const fl = cpu.examine(jobTable.FLSINS + consoleJob * L);
+	const y = Number(fl & 0o777777n);
+	return fl >> 27n === 0o337n && (y === ticc || y === tacc);
 }
 /** Where the system job types its log: 0 the console, -1 nowhere. Set once ITS is up, and again on change. */
 let sysLog = -1;
@@ -680,6 +687,7 @@ async function begin(start) {
 		if (Array.isArray(page.packs) && page.packs.join() !== packNames.join()) throw new Error(`This snapshot was taken on other packs: ${page.packs.join(', ')}.`);
 		m.loadSnapshot(store);
 		up = !!page.up;
+		ticc = tacc = null;
 		if (store.has(CONSOLE_FILE)) post({ type: 'console', shown: JSON.parse(store.text(CONSOLE_FILE)) });
 		operator.steps = start.steps;
 		if (!start.steps.length) post({ type: 'phase', text: '' });
@@ -732,6 +740,7 @@ function loadSnapshot(n, files, recording) {
 	}
 	out = tail = '';
 	up = !!page.up;
+	ticc = tacc = null;
 	symbolsSent = false;
 	sysLogSet = null;
 	jobTable = jobTable10 = null;
