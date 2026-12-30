@@ -48,6 +48,7 @@
 		<p class="hint">Loading the collection…</p>
 	{:then { things, initial, atlas }}
 		<CraftSpaceView
+			favorites={entry?.runs?.favorites ?? []}
 			{things}
 			{initial}
 			{atlas}

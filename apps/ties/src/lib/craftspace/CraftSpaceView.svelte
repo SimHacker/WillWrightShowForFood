@@ -48,9 +48,9 @@
 	 * view as such a URL.
 	 * `thingItems` gives the collection's own pie items for a thing, put in a slice of their own
 	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
-	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean }}
+	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean, favorites?: import('./pies.js').Favorite[] }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false, favorites = [] } = $props();
 
 	/** The magnets a URL asked for, around a circle, kept through new views until a facet is picked from the bar. @type {{ magnets: string[], center: string } | null} */
 	let pinned = null;
@@ -156,7 +156,7 @@
 			? magnetPie({ space, magnet, wake })
 			: body
 				? thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, suggest: search, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 

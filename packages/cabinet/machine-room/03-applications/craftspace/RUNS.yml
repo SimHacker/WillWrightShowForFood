@@ -1,3 +1,16 @@
 # CraftSpace, the catalog as a space: what the Machine Room boots, its own interface.
+#
+# favorites: the Favorites slice of the new-magnet pie (right-click the space, Magnet here):
+# good magnets to start with. `facet` pulls one value of a tag; without it, `search` is words.
 
-runs: { machine: craftspace }
+runs:
+  machine: craftspace
+  favorites:
+    - { label: IBM PC, search: ibm-pc, facet: machine }
+    - { label: HyperTIES, search: hyperties, facet: topic }
+    - { label: Hypertext, search: hypertext, facet: topic }
+    - { label: PC DOS, search: pc-dos, facet: system }
+    - { label: Pie menus, search: pie-menus, facet: topic }
+    - { label: Ben Shneiderman, search: ben-shneiderman, facet: by }
+    - { label: SimCity, search: SimCity }
+    - { label: NeWS, search: NeWS }

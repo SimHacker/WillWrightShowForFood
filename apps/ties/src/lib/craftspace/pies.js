@@ -35,17 +35,20 @@ function wordsPie(make, suggest = '') {
 }
 
 /**
- * The pie for making a magnet: Words north, then a slice for each facet the things shown have
- * (system, topic, year, who made it...), most common first, each a pie of its values, most
- * common first, the rest behind More.
- * @param {any[]} things @param {(q: string, facet?: string, field?: 'title' | 'text' | 'all') => void} make @param {string} [suggest]
+ * The pie for making a magnet: Words north, then Favorites if the space has any (a few good
+ * magnets to start with, chosen for this collection), then a slice for each facet the things
+ * shown have (system, topic, year, who made it...), most common first, each a pie of its values,
+ * most common first, the rest behind More.
+ * A favorite is `{ label, search, facet? }`: one value of a facet, or words when `facet` is left out.
+ * @typedef {{ label: string, search: string, facet?: string, about?: string }} Favorite
+ * @param {any[]} things @param {(q: string, facet?: string, field?: 'title' | 'text' | 'all') => void} make @param {string} [suggest] @param {Favorite[]} [favorites]
  */
-export function newMagnetPie(things, make, suggest = '') {
+export function newMagnetPie(things, make, suggest = '', favorites = []) {
 	const counts = facetCounts(things);
 	const facets = Object.entries(counts)
 		.filter(([f, vs]) => !NOT_MAGNETS.has(f) && Object.keys(vs).length >= 1)
 		.sort((a, b) => Object.values(b[1]).reduce((x, y) => x + y, 0) - Object.values(a[1]).reduce((x, y) => x + y, 0))
-		.slice(0, 7);
+		.slice(0, favorites.length ? 6 : 7);
 	const facetItem = ([f, vs]) => {
 		const values = Object.entries(vs).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 		const items = values.map(([v, n]) => ({ label: v, about: `A magnet for ${f}:${v} (${n})`, action: () => make(v, f) }));
@@ -53,6 +56,21 @@ export function newMagnetPie(things, make, suggest = '') {
 	};
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 80 }, label: 'New magnet' }, [
 		{ label: 'Words', about: 'A magnet for words you type, in the title, the description or both', submenu: wordsPie((q, field) => make(q, undefined, field), suggest) },
+		...(favorites.length
+			? [
+					{
+						label: 'Favorites',
+						about: `Good magnets to start with: ${favorites.map((f) => f.label).join(', ')}`,
+						submenu: pie(
+							{ count: 8, center: { radius: 14 }, labels: { radius: 80, fit: true }, label: 'Favorites' },
+							withMore(
+								favorites.map((f) => ({ label: f.label, about: f.about ?? (f.facet ? `A magnet for ${f.facet}:${f.search}` : `A magnet for the words "${f.search}"`), action: () => make(f.search, f.facet, f.facet ? undefined : 'all') })),
+								8
+							)
+						)
+					}
+				]
+			: []),
 		...facets.map(facetItem)
 	]);
 }
@@ -355,7 +373,7 @@ function explode(c) {
 
 /**
  * The pie on the space itself, where it was pressed.
- * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string }} c
+ * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[] }} c
  */
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
@@ -380,7 +398,7 @@ export function spacePie(c) {
 			},
 			action: () => wake()
 		},
-		{ label: 'Magnet here', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(s.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet(q, at, facet, field), c.suggest ?? '') },
+		{ label: 'Magnet here', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(s.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet(q, at, facet, field), c.suggest ?? '', c.favorites ?? []) },
 		{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
 		{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() }
 	]);
