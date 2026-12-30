@@ -27,12 +27,13 @@ export class OutlineOrder {
 	}
 
 	/**
-	 * Move node `id` before node `to`, or past the next node up (-1) or down (1) that is on the
-	 * page: a node with nothing to show now (the viewer with nothing open, a program's own panel
-	 * when it has none) keeps its place but is stepped over.
-	 * @param {string} id @param {string | number} to
+	 * Move node `id` before node `to` (after it, with `after`: how a drop on the lower half of the
+	 * last row reaches the end), or past the next node up (-1) or down (1) that is on the page: a
+	 * node with nothing to show now (the viewer with nothing open, a program's own panel when it
+	 * has none) keeps its place but is stepped over.
+	 * @param {string} id @param {string | number} to @param {boolean} [after]
 	 */
-	move = (id, to) => {
+	move = (id, to, after = false) => {
 		const from = this.order.indexOf(id);
 		if (from < 0) return;
 		let at;
@@ -44,8 +45,11 @@ export class OutlineOrder {
 			at = i;
 		}
 		const rest = this.order.filter((k) => k !== id);
-		if (at === undefined) at = rest.indexOf(/** @type {string} */ (to));
-		if (at < 0) return;
+		if (at === undefined) {
+			at = rest.indexOf(/** @type {string} */ (to));
+			if (at < 0) return;
+			if (after) at += 1;
+		}
 		rest.splice(at, 0, id);
 		this.order = rest;
 		try {

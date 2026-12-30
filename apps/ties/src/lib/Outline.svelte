@@ -51,7 +51,7 @@
 	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
 	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, name?: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, frame?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, name?: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number, after?: boolean) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, frame?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
 	let { icon = '🥧', menu, id, title: heading, name, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, frame, href = '', ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
@@ -329,7 +329,13 @@
 	}
 
 	const DRAG = 'text/x-outline-node';
+	/** A drag over this row: 'before' on its upper half, 'after' on its lower half, so a node can go last. @type {false | 'before' | 'after'} */
 	let over = $state(false);
+	/** Which half of the row the pointer is over. @param {DragEvent} e @returns {'before' | 'after'} */
+	const half = (e) => {
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		return e.clientY > r.top + r.height / 2 ? 'after' : 'before';
+	};
 
 	/** @param {KeyboardEvent} e */
 	function moveKey(e) {
@@ -348,7 +354,7 @@
 	<!-- The whole row opens and closes the node for a pointer, a target as wide as the page; the
 	     keyboard has the twisty button, so the row itself needs no key handler. -->
 	<div
-		class={['head', { over }]}
+		class={['head', { over: over === 'before', 'over-after': over === 'after' }]}
 		role="presentation"
 		onclick={(e) => {
 			// Not instanceof Element: in a window of its own, the elements are that window's.
@@ -361,15 +367,16 @@
 		ondragover={(e) => {
 			if (!move || !e.dataTransfer?.types.includes(DRAG)) return;
 			e.preventDefault();
-			over = true;
+			over = half(e);
 		}}
 		ondragleave={() => (over = false)}
 		ondrop={(e) => {
+			const where = half(e);
 			over = false;
 			const from = e.dataTransfer?.getData(DRAG);
 			if (move && from && from !== id) {
 				e.preventDefault();
-				move(from, id);
+				move(from, id, where === 'after');
 			}
 		}}
 	>
@@ -545,6 +552,9 @@
 	}
 	.head.over {
 		box-shadow: inset 0 2px 0 currentColor;
+	}
+	.head.over-after {
+		box-shadow: inset 0 -2px 0 currentColor;
 	}
 	.handle {
 		flex: none;
