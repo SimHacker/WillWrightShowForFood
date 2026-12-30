@@ -137,6 +137,9 @@ back with it, and so does everyone else's starting point, untouched.
     start the program again to get to it.
   - **Running:** the disk's changes and the machine's state (its memory, registers and devices),
     to come back exactly where you were, mid-game. Bigger, and tied to the PCjs version that made it.
+  - **Either one boots.** A running snapshot can also be booted: its machine state is set aside and
+    the PC starts fresh on its disk's changes, as from a bootable one. So a running snapshot made
+    by an older PCjs, whose state no longer loads, still gives back everything it saved to disk.
 - **A snapshot is small** either way: the disk's changes, never the disk. A program run for an
   hour writes a few sectors.
 - **Kept in this browser,** under the disk's name and checksum, and saved as a file you can keep,
