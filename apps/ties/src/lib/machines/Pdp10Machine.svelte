@@ -981,7 +981,8 @@
 		<p class="note">
 			The cabinet's KA10 runs many times faster than a real one, and ITS spends most of a boot waiting out its own timeouts, so Zoom runs flat out while the
 			console is busy and at the speed set once it has been quiet, so an idle ITS doesn't keep a core busy. In MUD, whose monsters move on the machine's
-			clock, Zoom hurries only your typing.
+			clock, Zoom hurries only your typing. Whatever the speed, while the program you're typing to waits for you, the machine's clock keeps to
+			yours, so anything it times (ANIMAL reminds you to end with a period after eleven seconds) takes as long as it says.
 		</p>
 
 	</Outline>

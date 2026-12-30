@@ -15,6 +15,13 @@
 // its last character: printing takes the same simulated time either way, so the mobiles get no
 // more moves for it, but a reply comes at the page's baud rate instead of MDL's pace at 1x.
 //
+// Waiting: once ITS is up, when the job on the console (TTY 0) is blocked, no keys are waiting
+// and the disk is still, the program you're talking to is waiting for you or for its clock. Then
+// the machine runs at the rate set but never faster than a KA10's own pace, MAX and Zoom too, so
+// what a program times by the clock (ANIMAL's reminder after 11 seconds with no period, GUNNER's
+// idle logout) takes that long on this page's clock too; the daemons (COMSAT, the dragon) go on at
+// their own pace meanwhile. A key, the job running again, or the disk moving ends it.
+//
 // The bus dance (bus-dance.svelte.js), while the page has it on: where the PC is after each run,
 // ITS's or a program's; the cylinders the packs are read and written at; and, from the KA10's
 // own counters, the interrupts by level, the system calls by opcode and the share of the
@@ -347,6 +354,23 @@ let tps = 1_000_000;
 /** The console's 36 data switches, which a program reads with .RDSW (.OPER 20). */
 let switches = 0;
 let fastNow = true;
+/** ITS is waiting for you or its clock (see Waiting, above). */
+let waiting = false;
+/** The console's job by number, looked up each slice; null when there is none. @type {number | null} */
+let consoleJob = null;
+/** The disk's reads and writes when last looked at: any change is the disk moving. */
+let diskSeen = 0;
+
+/** Whether the console's job is blocked, with no keys waiting and the disk still (see Waiting). @param {any} cpu */
+function waitingNow(cpu) {
+	if (!up || !jobTable || consoleJob === null || !(m instanceof ItsMachine) || typing()) return false;
+	const L = jobTable.LUBLK;
+	if (cpu.examine(jobTable.FLSINS + consoleJob * L) === 0n || cpu.examine(jobTable.USTP + consoleJob * L) !== 0n) return false;
+	const io = m.dp.reads + m.dp.writes;
+	const moving = io !== diskSeen || m.dp.units.some((/** @type {any} */ u) => cpu.events.isActive(u));
+	diskSeen = io;
+	return !moving;
+}
 /** Where the system job types its log: 0 the console, -1 nowhere. Set once ITS is up, and again on change. */
 let sysLog = -1;
 /** @type {number | null} */
@@ -488,21 +512,39 @@ function slice() {
 	const cpu = m.cpu;
 	const t0 = performance.now();
 	try {
-		fastNow = rate === Infinity || (zoom && (typing() || t0 - lastActive < (clocked ? SENDING_MS : QUIET_MS)));
+		if (up && jobTable) consoleJob = itsJobOnTty(itsJobs(cpu, jobTable), 0)?.job?.number ?? null;
+		if (waiting && !waitingNow(cpu)) {
+			waiting = false;
+			anchor = null;
+		}
+		fastNow = !waiting && (rate === Infinity || (zoom && (typing() || t0 - lastActive < (clocked ? SENDING_MS : QUIET_MS))));
 		if (fastNow) {
 			anchor = null;
 			while (performance.now() - t0 < SLICE_MS) {
 				if (halted(run(cpu, dancing ? 2_000 : 10_000))) break;
 				if (dancing) samplePc();
 				script();
+				if (waitingNow(cpu)) {
+					waiting = true;
+					break;
+				}
 			}
 		} else {
+			// Waiting goes at a KA10's own pace at most; otherwise the rate set.
+			const pace = waiting ? Math.min(rate, 1) : rate;
 			anchor ??= { wall: t0, sim: cpu.events.now };
-			const target = anchor.sim + ((t0 - anchor.wall) / 1000) * tps * rate;
+			const target = anchor.sim + ((t0 - anchor.wall) / 1000) * tps * pace;
 			while (cpu.events.now < target && performance.now() - t0 < SLICE_MS) {
 				if (halted(run(cpu, 1_000))) break;
 				if (dancing) samplePc();
 				script();
+				const now = waitingNow(cpu);
+				if (now !== waiting && (waiting || rate > 1)) {
+					// Waiting starts or ends: the pace changes, from here.
+					waiting = now;
+					anchor = null;
+					break;
+				}
 			}
 		}
 	} catch (e) {
