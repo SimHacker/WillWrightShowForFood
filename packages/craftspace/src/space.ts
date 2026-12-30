@@ -157,6 +157,24 @@ export class Space {
 	// Actions on everything at once.
 
 	/** Push everything within `radius` of a point away from it, hardest at the center. */
+	/**
+	 * How much more widely what shows is spread than a usual space (about 2,500 across), and 1 at
+	 * least: the buttons' kicks are tuned for a catalog, so a big map, like Zork's, is kicked by
+	 * this many times as much to look the same.
+	 */
+	spread(): number {
+		const shown = this.shown();
+		if (shown.length < 2) return 1;
+		let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+		for (const b of shown) {
+			x0 = Math.min(x0, b.x);
+			y0 = Math.min(y0, b.y);
+			x1 = Math.max(x1, b.x);
+			y1 = Math.max(y1, b.y);
+		}
+		return Math.max(1, Math.hypot(x1 - x0, y1 - y0) / 2500);
+	}
+
 	explode(at: Vec, strength = 40, radius = 800): void {
 		for (const b of this.bodies) {
 			if (b.pinned) continue;

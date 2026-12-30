@@ -260,7 +260,7 @@
 		{/if}
 		{#if asSpace && shown.length}
 			<CraftSpaceView
-				id="zork-map"
+				id="zork-rooms"
 				things={space.things}
 				initial={space.initial}
 				facet=""

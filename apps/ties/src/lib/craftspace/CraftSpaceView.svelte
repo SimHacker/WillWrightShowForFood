@@ -1159,8 +1159,8 @@
 		<form onsubmit={(e) => (e.preventDefault(), addSearch())}>
 			<input bind:value={search} placeholder="Search magnet" aria-label="Add a magnet for a search" />
 		</form>
-		<button type="button" title="Kick every thing in a random direction" onclick={() => (space.shake(25), wake())}>Shake</button>
-		<button type="button" title="Blow everything away from the middle of the view" onclick={() => (space.explode({ x: cam.x, y: cam.y }, 60, 3000), wake())}>Explode</button>
+		<button type="button" title="Kick every thing in a random direction" onclick={() => (space.shake(25 * space.spread()), wake())}>Shake</button>
+		<button type="button" title="Blow everything away from the middle of the view" onclick={() => { const k = space.spread(); space.explode({ x: cam.x, y: cam.y }, 60 * k, 3000 * k); wake(); }}>Explode</button>
 		<button type="button" title="Throw everything to random places" onclick={() => (space.scatter(), wake())}>Scatter</button>
 		<button type="button" title="Line everything up in a grid" onclick={() => (space.grid(), wake())}>Grid</button>
 		<button type="button" class:on={gravity} aria-pressed={gravity} title="Gravity down, walls around, big things heavier" onclick={toggleGravity}>Gravity</button>

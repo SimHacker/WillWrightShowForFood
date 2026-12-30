@@ -16,8 +16,10 @@ the pages of HyperTIES followed in the IBM PC.
   as facets, and its picture if it has one.
 - **Exits are links.** A thing's links with `rel: "exit"` go to other things in the same space:
   `url` is the room's id, `title` the way (north, up, in). A door or a flag is a facet of the link.
-- **Fixed places.** A map's things start where its layout puts them, pinned, with no magnets, so the
-  map reads like a map. Magnets can still be added, to pull out every room with a lamp in it.
+- **Places to come home to.** A map's things start where its layout puts them, with no magnets,
+  and the world's spring home pulls each back to its place, so the map reads like a map and the
+  physics still plays: Shake, Explode and Fizz throw the rooms about, and they come back. Pin a
+  room to hold it still. Magnets can still be added, to pull out every room with a lamp in it.
 - **Exits drawn.** Lines from room to room, under the rooms: plain, dashed through a door, dotted
   where a flag decides; an arrow on a way that does not come back.
 
@@ -90,7 +92,8 @@ map: {
 }
 ```
 
-A collection that is a map sets its things' positions in its arrangement, pinned.
+A collection that is a map sets its things' positions in its arrangement, and the spring home in
+its world.
 
 ## Maps made as you go
 

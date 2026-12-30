@@ -367,7 +367,7 @@ function explode(c) {
 		preview: (n) => {
 			if (n !== null) last = n;
 		},
-		action: () => (c.space.explode(c.at, Math.max(10, last * 40), 2500), c.wake())
+		action: () => { const k = c.space.spread(); c.space.explode(c.at, Math.max(10, last * 40) * k, 2500 * k); c.wake(); }
 	};
 }
 

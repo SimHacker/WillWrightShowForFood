@@ -1,8 +1,9 @@
 /**
  * Zork's map as a CraftSpace (packages/craftspace/MAPS.md): every room a thing, at its place on
  * Zork Map (zork-map.svelte.js: the worked-out layout, the places people agreed on, and your own
- * moves), pinned, with its exits as links. The room's picture is a tile in its region's color
- * with its name, so the map reads at any zoom.
+ * moves), with its exits as links. The rooms aren't pinned: the world's spring home pulls each
+ * back to its place, so Shake, Explode, Fizz and the rest throw the map about and it comes back.
+ * The room's picture is a tile in its region's color with its name, so the map reads at any zoom.
  */
 import { centre, CELL } from '@wwsff/cabinet/zork';
 import { REGIONS, ROOMS, wayWord } from './zork-map.svelte.js';
@@ -53,7 +54,7 @@ export function zorkSpace(map) {
 		});
 		const c = centre(map.at(r.id));
 		// Zork Map's cells are wider than tall; the space's things are square, so the rows spread out to match.
-		bodies[r.id] = { x: c.x, y: (c.y * CELL.w) / CELL.h, pinned: true };
+		bodies[r.id] = { x: c.x, y: (c.y * CELL.w) / CELL.h };
 	}
-	return { things, initial: /** @type {import('@wwsff/craftspace').Arrangement} */ ({ version: 1, bodies, magnets: [] }) };
+	return { things, initial: /** @type {import('@wwsff/craftspace').Arrangement} */ ({ version: 1, bodies, magnets: [], world: { home: 0.0008 } }) };
 }
