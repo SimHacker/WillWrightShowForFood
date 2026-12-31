@@ -119,6 +119,14 @@ preview grades the edit on each, from ++++ to ----: will this reduce pollution, 
 to traffic. Both branches start with the same state, random seed included, so what differs
 between them is the edit, and the simulation's own sensitivity to it.
 
+**The tax rate, previewed.** A slider beside the screen, and for each rate a tangent run with
+`_city._tax_rate` set to it, months, years and decades ahead. The graph window, drawn from the
+game's own graphs in RAM, plots the past up to now and from now a fan of predicted futures, every
+measure at once: population, the residential, commercial and industrial levels, crime, pollution,
+traffic, funds. With the game paused, the player moves the slider and sees the short- and long-term
+effects before choosing; the same works for the budget's funding levels, or a zone about to be laid
+out.
+
 A game year is a few thousand frames. At the Korz NES's 16 times real speed in Node, a pair of
 branches a year ahead takes seconds, in a Web Worker beside the page so the game being played
 does not slow; a faster 6502 makes the look further ahead. While the player is idle, the same
