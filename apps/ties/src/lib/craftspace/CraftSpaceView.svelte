@@ -390,7 +390,8 @@
 	});
 	$effect(() => {
 		shownBy;
-		if (space) applyVisible(true);
+		// A map grows as you go: a room coming into view leaves the camera to follow you.
+		if (space) applyVisible(!map);
 	});
 
 	/** A link's magnets around a circle; else magnets for the chosen facet; else none, and a grid to start from, for people to add magnets to. */

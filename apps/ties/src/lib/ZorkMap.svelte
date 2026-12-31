@@ -36,6 +36,14 @@
 	const shown = $derived([...ROOMS.values()].filter((r) => everything || been.has(r.id)));
 	const summary = $derived(here ? `${ROOMS.get(here)?.name || here} · been in ${been.size} of ${ROOMS.size} rooms` : '');
 	const isShown = (/** @type {string} */ id) => everything || been.has(id);
+	/**
+	 * What the space shows: a new test each time you enter a room, so the space sees the change.
+	 * A test that only reads `been` inside itself would be the same function forever.
+	 */
+	const spaceVisible = $derived.by(() => {
+		const rooms = been;
+		return everything ? null : (/** @type {{ id: string }} */ t) => rooms.has(t.id);
+	});
 	const about = $derived(ROOMS.get((picked && isShown(picked) ? picked : here) ?? '') ?? null);
 
 	/** Open, shut, or not known: a flag read from the game, or as it starts. A routine decides FROBOZZ's. @param {import('@wwsff/cabinet/zork').DungeonExit} e */
@@ -266,7 +274,7 @@
 				facet=""
 				facets={['region', 'bits']}
 				height="520px"
-				visible={everything ? null : (t) => been.has(t.id)}
+				visible={spaceVisible}
 				onopen={(t) => (picked = t.id)}
 				map={{ compass: true, here, hereName: 'you, in Zork', follow: true }}
 			/>
