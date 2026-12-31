@@ -56,6 +56,103 @@ Keep the folder in git. Every change it makes is then a diff you can read, with 
 them can be undone. That is what makes it safe to let it work on the only copy of your life's work:
 it isn't the only copy.
 
+## Skills
+
+A skill is a folder of small text files the assistant reads and follows, the way an interpreter
+runs a program: a few lines saying what it's for (`GLANCE.yml`), what it offers (`CARD.yml`), the
+whole procedure (`SKILL.md`), and a README for people. The assistant reads the smallest file that
+answers its question and opens the bigger ones only when it needs them, so a hundred skills cost
+almost nothing until one is used.
+
+You can write your own for your own purposes: how you file a column, how you check a quotation,
+how you want summaries written, how a speech becomes an article. And you can use other people's.
+Skills compose: one names the skills it builds on, a room names the skills that apply in it, and
+the assistant brings in the small files of each as it goes.
+
+[MOOLLM](https://github.com/SimHacker/moollm) has about 160, each named for what it does
+([the list](https://github.com/SimHacker/moollm/blob/main/skills/INDEX.md)). For writers:
+
+- [no-ai-slop](https://github.com/SimHacker/moollm/tree/main/skills/no-ai-slop), with
+  no-ai-hedging and no-ai-sycophancy: no padding, no "Great question!", no qualifiers stacked on
+  qualifiers, no agreeing to please.
+- [summarize](https://github.com/SimHacker/moollm/tree/main/skills/summarize): a short sidecar for
+  each file, read before the file itself; the semantic pyramid's bottom layer.
+- [content-rescue](https://github.com/SimHacker/moollm/tree/main/skills/content-rescue): your own
+  writing pulled back out of Medium and other platforms into Markdown and pictures you control.
+- [mail-digest](https://github.com/SimHacker/moollm/tree/main/skills/mail-digest): an exported
+  correspondence with the quoting stripped out and each message kept once, so it can be read once.
+- [research-notebook](https://github.com/SimHacker/moollm/tree/main/skills/research-notebook):
+  questions, sources, findings and decisions, written down as you go.
+- [adversarial-committee](https://github.com/SimHacker/moollm/tree/main/skills/adversarial-committee):
+  several personas with opposing views argue over a draft, to find what you missed.
+- [representation-ethics](https://github.com/SimHacker/moollm/tree/main/skills/representation-ethics):
+  dignity, consent and context when you write about, or simulate, real people.
+
+Under all of them are the skills that make a repository a world, after LambdaMOO and the text
+adventures: [room](https://github.com/SimHacker/moollm/tree/main/skills/room) (a directory is a
+room, with contents and exits), [character](https://github.com/SimHacker/moollm/tree/main/skills/character)
+(anyone who acts, a person or a model, is a character file with a location and an inventory), and
+[adventure](https://github.com/SimHacker/moollm/tree/main/skills/adventure) (LOOK, GO, EXAMINE: you
+walk your archive like a dungeon, and the model is the dungeon master).
+
+And from The Sims, [advertisement](https://github.com/SimHacker/moollm/tree/main/skills/advertisement)
+and [needs](https://github.com/SimHacker/moollm/tree/main/skills/needs). In The Sims a refrigerator
+advertises "eat" to a hungry Sim, and the Sim picks the best offer for what it needs. In MOOLLM
+every object, room, character and skill advertises the actions it offers, each with a score and
+the conditions it applies under, and whoever acts, you or the model, picks from what's on offer
+there. That is how the assistant decides what to do next without a script telling it: the things
+in the room tell it what they're for.
+
+## How it fits together
+
+Think of the file system as a tree of Self objects.
+
+- **A directory is an object.** Its files are its slots, its `ROOM.yml` says what it is, and an
+  `inherits:` list names other directories it inherits from, as objects do in David Ungar and
+  Randall Smith's Self: what a directory doesn't say, it gets from its parents. Copy a directory
+  and you have a new instance that only stores what's different
+  ([Self and MOOLLM](https://github.com/SimHacker/moollm/blob/main/designs/object-system/SELF-AND-MOOLLM.md)).
+- **A file is a thing in a room.** A YAML file for an object says what it is and what it
+  advertises; the room lists its objects.
+- **A room names its skills.** `skills: [summarize, no-ai-slop]` in an archive's `ROOM.yml` tells
+  the assistant how to work there; a folder that inherits from it gets them too, and adds its own.
+- **An advertisement is a skill's action, offered by a thing.** A folder of speeches can advertise
+  "summarize this speech" and "make it an article"; the assistant sees the offers where it is.
+
+- **Multiple inheritance, in order.** A directory can have several parents; what it doesn't say
+  is looked up in each in turn, the first that has it wins, as in Self, CLOS mixins and NeWS's
+  `/Parents`. A speech archive can inherit from your writing conventions and from a publishing
+  template at once.
+- **Latent-space inheritance.** A parent can be a name instead of a file: "a 1990s newspaper
+  column", "The Sims' Bella Goth". The model fills in what it associates with the name. A file is
+  explicit, versioned and checkable; a name is fuzzy and can be wrong, so use files for what has
+  to be right and names for the rest
+  ([latent-space inheritance](https://github.com/SimHacker/moollm/blob/main/designs/object-system/LATENT-SPACE-INHERITANCE.md)).
+- **Names are K-lines.** Marvin Minsky's K-lines are memories you wake by name: say the name and
+  the whole constellation around it comes back. Skill and file names work that way for the model:
+  "no-ai-slop" brings its rules with it, so a well-chosen name does work
+  ([k-lines](https://github.com/SimHacker/moollm/tree/main/skills/k-lines)).
+- **Big-endian names.** The most general part first, then more specific: `speech-1996-keynote`,
+  `story-tour-amsterdam`. Related files sort next to each other in any listing, a prefix finds the
+  whole family with grep, and the name says what the thing is without a lookup.
+
+These conventions are meant to work together. Names are K-lines, big-endian names group in
+listings, a listing of a room is an advertisement of what's in it, and inheritance means each
+folder only has to say what's different. So your archive itself tells the assistant how to work on
+it, and anyone who copies a folder gets its skills with it.
+
+## Scripts you can run yourself
+
+What the assistant does by hand, again and again, becomes a script: try it by hand, notice what
+works, then lift the repeated steps into code
+([play-learn-lift](https://github.com/SimHacker/moollm/tree/main/skills/play-learn-lift)). Each
+script is its own documentation
+([sister-script](https://github.com/SimHacker/moollm/tree/main/skills/sister-script)): the top of
+the file says what it does and its command line, so `script --help` tells you, and the first lines
+tell the assistant. You and the assistant run the same scripts from the same command line, so
+anything it does for you, you can do yourself, and see how. The model does the judging, and the
+scripts do the repeating.
+
 ## Tools you can use
 
 All of these are open source, in this repository and its neighbors, and you're welcome to them.
