@@ -158,7 +158,7 @@ function page(item, facets, name) {
 <style>
 body { margin: 0; padding: 14px 18px 24px; background: #111318; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
 h1 { font-size: 1.7em; line-height: 1.2; margin: 0 0 12px; }
-img { display: block; width: 100%; height: auto; border-radius: 4px; }
+img { display: block; width: auto; max-width: 100%; max-height: 70vh; height: auto; border-radius: 4px; }
 p { margin: 14px 0; max-width: 60em; }
 .facets div { margin: 4px 0; }
 .facets b { color: #9fe8a0; font-weight: 600; margin-right: 6px; }
