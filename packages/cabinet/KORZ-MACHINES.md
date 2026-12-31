@@ -467,6 +467,10 @@ The questions are whatever a person or a screen angel wants to know before actin
 - **What comes next?** Run a few seconds ahead: where a menu leads, whether a disaster is coming.
 - **Is a translation right?** Check translated game logic against the game's own answer, case by
   case, as many cases as there is time for.
+- **How would it turn out?** Speculative simulation: two tangents run years ahead from the same
+  moment, one with an edit and one without, and the program's own measures are compared, so a
+  SimCity edit is graded before it is made: less pollution, more traffic. Here the emulator's
+  speed is the feature: the faster the machine, the further ahead it sees.
 
 The cost is a copy of the state, about 70K for the NES and 64K for the Apple, and the tangent
 machine's compiled code stays warm between questions. Nothing about it is specific to one machine.

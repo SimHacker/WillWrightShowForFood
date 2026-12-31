@@ -109,6 +109,22 @@ That is Morgan Dixon and James Fogarty's Prefab
 pixel-based reverse engineering of an interface to change it from outside, with the advantage that
 the screen angel can read the program's memory as well as its pixels.
 
+### Speculative simulation: grading an edit before it is made
+
+The preview of an edit can go further than its cost. Two tangent machines run on from the same
+moment, one with the edit made and one without, for months or years of game time, and the
+city's own averages, which are in RAM (`_city._traf_lvl_avr`, `_poll_lvl_avr`,
+`_crime_lvl_avr`, `_land_val_avr`, the score, the population, the funds), are compared. The
+preview grades the edit on each, from ++++ to ----: will this reduce pollution, what will it do
+to traffic. Both branches start with the same state, random seed included, so what differs
+between them is the edit, and the simulation's own sensitivity to it.
+
+A game year is a few thousand frames. At the Korz NES's 16 times real speed in Node, a pair of
+branches a year ahead takes seconds, in a Web Worker beside the page so the game being played
+does not slow; a faster 6502 makes the look further ahead. While the player is idle, the same
+machinery cycles gently through all of the game's views, the overview maps, the graphs and the
+evaluation, and keeps them current beside the screen.
+
 ## Not yet
 
 - **Sound.** The APU's two pulse channels, triangle, noise and DMC, and the MMC5's own channels.
