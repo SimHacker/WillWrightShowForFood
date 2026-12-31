@@ -55,6 +55,21 @@ addresses from the cartridge's disassembly, checked on the running prototype:
   kinds of favorite words, on the name screens. A name or word chosen is typed and entered. The
   pies can say what is chosen.
 
+### The tile cursor, next
+
+A cursor of the angel's own over the city: drawn at the page's full resolution, translucent and
+shadowed so it reads as an overlay and not the NES's pixels, the size of the building the tool
+makes, following the mouse tile by tile, green where it can build and red where it can't. A click
+puts the hand there and presses A.
+
+Its test is the game's own, translated
+([apps/ties/src/lib/nes-simcity-build.js](../../apps/ties/src/lib/nes-simcity-build.js)):
+`_is_build_available_here` and `_test_build_available_tile`, branch for branch, with the tile
+classes and the buildings' sizes from the source. Checked on the prototype so far: the map is the
+76 × 76 bytes at $6000 in the cartridge's RAM bank 4, and the tool chosen is at $00B7, 1 for roads
+and 7 for industrial, as the panel orders them. Still to read: where the hand is on the map, the
+map's scroll, which corner of a building the hand marks, and the game flags (auto-bulldoze, debug).
+
 ## Not yet
 
 - **Sound.** The APU's two pulse channels, triangle, noise and DMC, and the MMC5's own channels.
