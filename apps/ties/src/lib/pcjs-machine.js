@@ -85,8 +85,16 @@ export function machineHTML({ disk, name, driveType = 1, lock = true, floppy, di
 }
 
 /**
+ * Before PCjs loads: every AudioContext it makes is kept in window.__pcAudio, and starts suspended
+ * while window.__pcMuted is set, so the page can mute and unmute the PC speaker at any time.
+ */
+const AUDIO_WATCH = `(()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;window.__pcAudio=[];const W=function(...a){const c=new A(...a);window.__pcAudio.push(c);if(window.__pcMuted)c.suspend();return c;};W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W;})();`;
+
+/**
  * The frame's whole document: the machine, PCx86, and a style that fits the screen to the frame.
- * @param {{ disk: string, name: string, driveType?: number, lock?: boolean, floppy?: string, disk2?: string, driveType2?: number }} o
+ * `muted` starts the PC speaker silent: the frame's audio contexts are kept in `__pcAudio`, so the page
+ * can suspend and resume them (`__pcMuted`) without PCjs knowing.
+ * @param {{ disk: string, name: string, driveType?: number, lock?: boolean, floppy?: string, disk2?: string, driveType2?: number, muted?: boolean }} o
  */
 export function machineDocument(o) {
 	return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>PCjs: ${attr(o.name)}</title>
@@ -97,5 +105,5 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 .pcjs-canvas{display:block;max-width:100%;max-height:100vh;width:auto !important;height:auto !important;aspect-ratio:4/3;image-rendering:pixelated}
 /* PCjs's keyboard reads this textarea; it lies over the screen, clear, so a click on the screen gives it the keys. */
 .pcjs-overlay{position:absolute;inset:0;width:100% !important;height:100% !important;opacity:0 !important;border:0;padding:0;margin:0;resize:none;cursor:default}
-</style></head><body>${machineHTML(o)}<script src="/pcjs/pcx86.js"><\/script></body></html>`;
+</style><script>${AUDIO_WATCH}window.__pcMuted=${o.muted ? 'true' : 'false'};<\/script></head><body>${machineHTML(o)}<script src="/pcjs/pcx86.js"><\/script></body></html>`;
 }

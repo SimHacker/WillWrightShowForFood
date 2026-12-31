@@ -34,7 +34,8 @@
 	 * corpus (github.com/SimHacker/Hyperties) and served from /packs/pc/disks/ID.json.
 	 * `driveType` is the disk's geometry in the AT's drive table (1 unless it says).
 	 * `floppy` names a diskette in /packs/pc/floppies/ for drive B:.
-	 * @typedef {{ id: string, title: string, year: number, about: string, by: string, driveType?: number, floppy?: string }} Disk
+	 * `speaker: false` starts it with the PC speaker off, for a program PCjs's speaker plays badly.
+	 * @typedef {{ id: string, title: string, year: number, about: string, by: string, driveType?: number, floppy?: string, speaker?: boolean }} Disk
 	 * @type {Disk[]}
 	 */
 	const DISKS = [
@@ -43,7 +44,9 @@
 			title: 'SimCity for DOS 1.07',
 			year: 1990,
 			about: "Maxis's SimCity for the IBM PC, Tandy and compatibles, version 1.07, in EGA color, with the mouse: Will Wright's city simulator as PC owners first played it. From the Internet Archive's copy of the original disk.",
-			by: 'Will Wright and Maxis'
+			by: 'Will Wright and Maxis',
+			// Its IBM sound flips the speaker bit at audio rates, which PCjs plays as a screech (PCJS.md).
+			speaker: false
 		},
 		{
 			id: 'dev-kit',
@@ -71,6 +74,26 @@
 
 	let current = $state(untrack(() => entry?.runs?.disk ?? DISKS[0].id));
 	const disk = $derived(DISKS.find((d) => d.id === current) ?? DISKS[0]);
+
+	/** SimCity's Red Sheet, for its copy protection question: loaded when its disk is the one running. */
+	/** @type {{ page: number, row: number, col: number, city: string, population: number }[] | null} */
+	let redSheet = $state(null);
+	let redFind = $state('');
+	$effect(() => {
+		if (current !== 'simcity-dos' || redSheet) return;
+		fetch('/pcjs/simcity-red-sheet.json')
+			.then((r) => r.json())
+			.then((d) => (redSheet = d.cities))
+			.catch(() => {});
+	});
+	const redShown = $derived.by(() => {
+		const all = redSheet ?? [];
+		const q = redFind.trim().toLowerCase();
+		if (!q) return all;
+		const nums = q.split(/[\s,.]+/).map(Number);
+		if (nums.length === 3 && nums.every((n) => Number.isInteger(n) && n > 0)) return all.filter((c) => c.page === nums[0] && c.row === nums[1] && c.col === nums[2]);
+		return all.filter((c) => c.city.toLowerCase().includes(q) || String(c.population).includes(q.replace(/,/g, '')));
+	});
 
 	/** The mouse: PCjs's serial mouse, moved by the browser's own motion while the pointer is locked. */
 	const LOCK = 'pcjs-pointer-lock';
@@ -108,11 +131,32 @@
 		boot();
 	}
 
+	/**
+	 * The PC speaker: on or off for each disk, kept in this browser; a disk's own default otherwise.
+	 * Switching it suspends or resumes the frame's audio, with no reboot.
+	 */
+	const SPEAKER = (/** @type {string} */ d) => `pcjs-speaker-${d}`;
+	const speakerFor = (/** @type {Disk} */ d) => {
+		const kept = globalThis.localStorage?.getItem(SPEAKER(d.id));
+		return kept ? kept === 'on' : d.speaker !== false;
+	};
+	let speaker = $state(true);
+	/** @param {boolean} on */
+	function setSpeaker(on) {
+		speaker = on;
+		globalThis.localStorage?.setItem(SPEAKER(disk.id), on ? 'on' : 'off');
+		const w = /** @type {any} */ (frame?.contentWindow);
+		if (!w) return;
+		w.__pcMuted = !on;
+		for (const c of w.__pcAudio ?? []) on ? c.resume() : c.suspend();
+	}
+
 	/** A new document each time a disk boots, so each boots a fresh machine. */
 	let program = $state('');
 	let generation = 0;
 	function boot() {
-		program = machineDocument({ disk: `/packs/pc/disks/${disk.id}.json`, name: disk.title, driveType: disk.driveType, floppy: disk.floppy && `/packs/pc/floppies/${disk.floppy}.json`, disk2: privateCode() && `/packs/pc/private/${privateCode()}/disk.json`, lock }) + `<!-- ${++generation} -->`;
+		speaker = speakerFor(disk);
+		program = machineDocument({ disk: `/packs/pc/disks/${disk.id}.json`, name: disk.title, driveType: disk.driveType, floppy: disk.floppy && `/packs/pc/floppies/${disk.floppy}.json`, disk2: privateCode() && `/packs/pc/private/${privateCode()}/disk.json`, muted: !speaker, lock }) + `<!-- ${++generation} -->`;
 	}
 	$effect(() => {
 		void current;
@@ -137,13 +181,14 @@
 	const shelf = new Shelf(`shelf:${id}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-disks`, `${id}-guide`, `${id}-input`, `${id}-jeff`, `${id}-hyperties`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-disks`, `${id}-redsheet`, `${id}-guide`, `${id}-input`, `${id}-jeff`, `${id}-hyperties`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-disks`, name: 'Disks', title: 'Disks this PC boots', hint: 'Every hard disk here, one click each, in this page', group: 'program', essential: true },
+			...(current === 'simcity-dos' ? [{ id: `${id}-redsheet`, name: 'Red Sheet', title: "SimCity's Red Sheet", hint: 'The answers to its copy protection question: every city, by page, row and column', group: 'program', essential: true }] : []),
 			{ id: `${id}-guide`, name: 'HyperTIES Guide', shortName: 'Guide', title: 'Guide: HyperTIES on the IBM PC', hint: 'How to read it, and the story of the blue link', group: 'program' },
-			{ id: `${id}-input`, name: 'Mouse', title: 'The mouse', hint: "How the browser's pointer reaches the PC", group: 'machine' },
+			{ id: `${id}-input`, name: 'Mouse and speaker', title: 'The mouse and the speaker', hint: "How the browser's pointer reaches the PC, and the PC speaker", group: 'machine' },
 			{ id: `${id}-jeff`, name: 'Jeff Parsons and PCjs', title: 'Jeff Parsons and PCjs', hint: 'Who made the emulator this PC runs on', group: 'program' },
 			{ id: `${id}-hyperties`, name: 'HyperTIES', title: 'HyperTIES on the IBM PC', hint: 'What the disk holds and who made it', group: 'program' },
 			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
@@ -155,10 +200,10 @@
 		shelf.plan = plan?.on ? /** @type {import('$lib/shelf.svelte.js').ShelfPlan} */ (plan.params) : {};
 	});
 	$effect(() => {
-		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`])];
+		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`]), bar.offer('speaker', 'The PC speaker', speakerButton, 'control', [`${id}-input`])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { [`${id}-disks`]: disksNode, [`${id}-guide`]: guideNode, [`${id}-input`]: inputNode, [`${id}-jeff`]: jeffNode, [`${id}-hyperties`]: hypertiesNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	const NODES = { [`${id}-disks`]: disksNode, [`${id}-redsheet`]: redSheetNode, [`${id}-guide`]: guideNode, [`${id}-input`]: inputNode, [`${id}-jeff`]: jeffNode, [`${id}-hyperties`]: hypertiesNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
@@ -166,6 +211,9 @@
 	const GUIDE = 'packages/cabinet/guides/hyperties-pc.md';
 </script>
 
+{#snippet speakerButton(/** @type {boolean} */ compact)}
+	<button type="button" aria-pressed={speaker} title={speaker ? 'The PC speaker is on. Click to silence it' : 'The PC speaker is off. Click to hear it (some programs, SimCity among them, screech in PCjs)'} onclick={() => setSpeaker(!speaker)}>{speaker ? '🔊' : '🔇'}{compact ? '' : ' Speaker'}</button>
+{/snippet}
 {#snippet placesButton(/** @type {boolean} */ compact)}
 	<PlacesPie {compact} {shelf} />
 {/snippet}
@@ -187,16 +235,35 @@
 		</p>
 	</Outline>
 {/snippet}
+{#snippet redSheetNode()}
+	<Outline id="{id}-redsheet" opened move={outline.move} title="SimCity's Red Sheet" hint="The answers to its copy protection question: every city, by page, row and column">
+		<p class="note">
+			Now and then SimCity asks for the NAME or the population of the city at a page, row and column of its Red Sheet, the dark red card in the box, printed so it couldn't be photocopied. A wrong answer brings disasters, earthquakes first. Find the city here, and type its name (its first four letters will do) or its population.
+		</p>
+		<input type="search" placeholder="Find a city, or page row column (2 5 11)" bind:value={redFind} aria-label="Find a city on the Red Sheet" />
+		{#if redSheet}
+			<table class="redsheet">
+				<thead><tr><th>Page</th><th>Row</th><th>Column</th><th>City</th><th>Population</th></tr></thead>
+				<tbody>
+					{#each redShown as c (`${c.page}.${c.row}.${c.col}`)}
+						<tr><td>{c.page}</td><td>{c.row}</td><td>{c.col}</td><td>{c.city}</td><td class="n">{c.population.toLocaleString()}</td></tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
+	</Outline>
+{/snippet}
 {#snippet guideNode()}
 	<Outline id="{id}-guide" name="HyperTIES Guide" opened move={outline.move} href={guidePage(GUIDE)} title="Guide: HyperTIES on the IBM PC" hint="How to read it, and the story of the blue link">
 		<GuideDoc at={GUIDE} />
 	</Outline>
 {/snippet}
 {#snippet inputNode()}
-	<Outline id="{id}-input" move={outline.move} title="The mouse" hint="How the browser's pointer reaches the PC">
+	<Outline id="{id}-input" move={outline.move} title="The mouse and the speaker" hint="How the browser's pointer reaches the PC, and the PC speaker">
 		<label class="check"><input type="checkbox" checked={lock} onchange={(e) => setLock(e.currentTarget.checked)} /> Lock the pointer when the screen is clicked</label>
+		<label class="check"><input type="checkbox" checked={speaker} onchange={(e) => setSpeaker(e.currentTarget.checked)} /> The PC speaker, for {disk.title}</label>
 		<p class="note">
-			The PC has a Microsoft serial mouse on COM1, as PCjs emulates it, with Microsoft's MOUSE.COM 6.24 driver (1988). A serial mouse only says how far it moved, so the PC keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes straight to it, as a real mouse's did; press Escape to get the pointer back. Unlocked, the PC follows the pointer's motion over the screen but can drift from it. Changing this boots the disk again.
+			Some programs play sound by flipping the speaker on and off thousands of times a second; PCjs plays that as a high screech, not the sound a real speaker made, so SimCity starts with the speaker off. The PC has a Microsoft serial mouse on COM1, as PCjs emulates it, with Microsoft's MOUSE.COM 6.24 driver (1988). A serial mouse only says how far it moved, so the PC keeps its own idea of where the cursor is. With the pointer locked, the browser's motion goes straight to it, as a real mouse's did; press Escape to get the pointer back. Unlocked, the PC follows the pointer's motion over the screen but can drift from it. Changing this boots the disk again.
 		</p>
 	</Outline>
 {/snippet}
@@ -311,6 +378,20 @@
 	.about {
 		margin-left: 0.4rem;
 		opacity: 0.85;
+	}
+	.redsheet {
+		border-collapse: collapse;
+		margin-top: 0.4rem;
+		font-size: 0.85rem;
+	}
+	.redsheet th,
+	.redsheet td {
+		padding: 0.05rem 0.6rem 0.05rem 0;
+		text-align: left;
+	}
+	.redsheet td.n {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
 	}
 	.check {
 		display: block;

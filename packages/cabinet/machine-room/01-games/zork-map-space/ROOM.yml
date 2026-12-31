@@ -1,0 +1,11 @@
+# Zork's map as a CraftSpace: a room of the Machine Room's catalog.
+
+type: room
+id: zork-map-space
+name: "PDP-10 Zork's Map as a CraftSpace"
+short: "Zork's map, as a space"
+also: [craftspaces]
+description: "Zork on ITS, with its map drawn as a CraftSpace: all 196 rooms in their regions' colors where Zork Map puts them, joined by their exits (dashed through doors, dotted where a flag decides). A room's pie gives its exits in their directions; your avatar flies ahead of the game while a gold one stays where you are in it, and Where you are brings you back. Shake it, and it settles back, like SimCity's earthquake."
+picture: /pictures/shots/zork.svg?1f245085
+tags: { year: "1977", system: its, by: [mit, don-hopkins], topic: [craftspace, maps, zork] }
+inherits: [machines/pdp-10]

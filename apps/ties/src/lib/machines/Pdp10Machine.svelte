@@ -71,6 +71,9 @@
 
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
+	// An entry with runs.mapSpace (Zork's Map as a CraftSpace) opens Zork Map drawn as a space
+	// (ZorkMap.svelte reads this as it starts).
+	if (untrack(() => entry.runs?.mapSpace)) globalThis.localStorage?.setItem('zork-map-space', 'on');
 	const program = $derived(PROGRAMS.find((p) => p.id === mine));
 	/** The prompt the program waits at, while it is the last thing printed (its-programs.js `asks`). */
 	const ask = $derived.by(() => {
@@ -305,7 +308,7 @@
 	const shelfPlaces = $derived([
 		{ id: 'pdp10-programs', title: system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type', hint: 'Programs to run, and what to type to them', group: 'program' },
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
-		...(mine === 'zork' ? [{ id: 'pdp10-zork-map', title: "Zork's map", hint: "The dungeon, drawn as you find it, from the game's source and its memory", group: 'program' }] : []),
+		...(mine === 'zork' ? [{ id: 'pdp10-zork-map', title: "Zork's map", hint: "The dungeon, drawn as you find it, from the game's source and its memory", group: 'program', essential: !!entry.runs?.mapSpace }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork', title: 'Zork Dashboard', hint: "Where everyone is and what they carry, read out of Zork's memory. It gives the game away", group: 'program' }] : []),
 		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-duel', title: 'Lisp Duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: mine === 'lisp' ? 'program' : 'inside' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },

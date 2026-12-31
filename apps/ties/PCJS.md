@@ -78,6 +78,15 @@ changed:
 - **SimCity's INSTALL only installs from A: or B:** and writes a 5-byte SIMCITY.CFG; without it
   SimCity says "SimCity must be installed".
 - **Microsoft's mouse drivers of 1984 and 1985 don't find PCjs's serial mouse;** MOUSE.COM 6.24 does.
+- **PCjs's speaker is a tone generator,** a square wave at the timer's frequency, switched on and off.
+  A program that makes sound by flipping the speaker bit thousands of times a second, as SimCity's
+  IBM sound does even while nothing happens, comes out as a high screech. The page has a speaker
+  switch (off for SimCity) that suspends the frame's audio; the real fix is emulating the speaker
+  as a waveform of its bit's flips, which would suit PCjs as a pull request.
+- **SimCity asks a copy protection question** from its Red Sheet: the NAME or population of the city
+  at a page, row and column, drawn as pictures. A wrong answer brings disasters. SimCity's page has
+  the Red Sheet's 352 cities and populations, searchable by name or by page, row and column; next,
+  a screen angel that reads the question and offers the answer.
 - **DOS text needs CR and LF;** a file written with LF alone staircases down the screen.
 - **PCjs's compiled build renames its fields,** so reading its disk from the page means finding the
   sectors by their shape: an array of cylinders of heads of `{ c, h, s, l, d }`.

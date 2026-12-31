@@ -1,0 +1,2469 @@
+{
+"about": "SimCity for DOS's Red Sheet: the cities and populations its copy protection asks for, by page, row and column (each counted from 1).",
+"cities": [
+{
+"page": 1,
+"row": 1,
+"col": 1,
+"city": "Mexico City",
+"population": 12917298
+},
+{
+"page": 1,
+"row": 1,
+"col": 2,
+"city": "Sao Paulo",
+"population": 12623955
+},
+{
+"page": 1,
+"row": 1,
+"col": 3,
+"city": "Cairo",
+"population": 12562936
+},
+{
+"page": 1,
+"row": 1,
+"col": 4,
+"city": "Shanghi",
+"population": 11947322
+},
+{
+"page": 1,
+"row": 1,
+"col": 5,
+"city": "Seoul",
+"population": 9623976
+},
+{
+"page": 1,
+"row": 1,
+"col": 6,
+"city": "Beijing",
+"population": 9331229
+},
+{
+"page": 1,
+"row": 1,
+"col": 7,
+"city": "Calcutta",
+"population": 9194018
+},
+{
+"page": 1,
+"row": 1,
+"col": 8,
+"city": "Moscow",
+"population": 8642729
+},
+{
+"page": 1,
+"row": 1,
+"col": 9,
+"city": "Tokyo",
+"population": 8386119
+},
+{
+"page": 1,
+"row": 1,
+"col": 10,
+"city": "Bombay",
+"population": 8248405
+},
+{
+"page": 1,
+"row": 1,
+"col": 11,
+"city": "Tianjin",
+"population": 7850967
+},
+{
+"page": 1,
+"row": 1,
+"col": 12,
+"city": "Jakarta",
+"population": 7636271
+},
+{
+"page": 1,
+"row": 2,
+"col": 1,
+"city": "New York",
+"population": 7164742
+},
+{
+"page": 1,
+"row": 2,
+"col": 2,
+"city": "Canton",
+"population": 6843890
+},
+{
+"page": 1,
+"row": 2,
+"col": 3,
+"city": "London",
+"population": 6765557
+},
+{
+"page": 1,
+"row": 2,
+"col": 4,
+"city": "Teheran",
+"population": 6037656
+},
+{
+"page": 1,
+"row": 2,
+"col": 5,
+"city": "Wuhan",
+"population": 5941312
+},
+{
+"page": 1,
+"row": 2,
+"col": 6,
+"city": "Delhi",
+"population": 5729283
+},
+{
+"page": 1,
+"row": 2,
+"col": 7,
+"city": "Rio de Janeiro",
+"population": 5615149
+},
+{
+"page": 1,
+"row": 2,
+"col": 8,
+"city": "Istanbul",
+"population": 5494916
+},
+{
+"page": 1,
+"row": 2,
+"col": 9,
+"city": "Shenyang",
+"population": 5211899
+},
+{
+"page": 1,
+"row": 2,
+"col": 10,
+"city": "Karachi",
+"population": 5180562
+},
+{
+"page": 1,
+"row": 2,
+"col": 11,
+"city": "Bangkok",
+"population": 5174682
+},
+{
+"page": 1,
+"row": 2,
+"col": 12,
+"city": "Lima",
+"population": 5008423
+},
+{
+"page": 1,
+"row": 3,
+"col": 1,
+"city": "Leningrad",
+"population": 4867652
+},
+{
+"page": 1,
+"row": 3,
+"col": 2,
+"city": "Nanjing",
+"population": 4562377
+},
+{
+"page": 1,
+"row": 3,
+"col": 3,
+"city": "Madras",
+"population": 4289347
+},
+{
+"page": 1,
+"row": 3,
+"col": 4,
+"city": "Santiago",
+"population": 4231523
+},
+{
+"page": 1,
+"row": 3,
+"col": 5,
+"city": "Bogota",
+"population": 3982941
+},
+{
+"page": 1,
+"row": 3,
+"col": 6,
+"city": "Dhaka",
+"population": 3954753
+},
+{
+"page": 1,
+"row": 3,
+"col": 7,
+"city": "Chongquig",
+"population": 3895871
+},
+{
+"page": 1,
+"row": 3,
+"col": 8,
+"city": "Harbin",
+"population": 3730926
+},
+{
+"page": 1,
+"row": 3,
+"col": 9,
+"city": "Baghdad",
+"population": 3512281
+},
+{
+"page": 1,
+"row": 3,
+"col": 10,
+"city": "Pusan",
+"population": 3500185
+},
+{
+"page": 1,
+"row": 3,
+"col": 11,
+"city": "Ankara",
+"population": 3462765
+},
+{
+"page": 1,
+"row": 3,
+"col": 12,
+"city": "Saigon",
+"population": 3450197
+},
+{
+"page": 1,
+"row": 4,
+"col": 1,
+"city": "Sydney",
+"population": 3391416
+},
+{
+"page": 1,
+"row": 4,
+"col": 2,
+"city": "Madrid",
+"population": 3217461
+},
+{
+"page": 1,
+"row": 4,
+"col": 3,
+"city": "Buenos Aires",
+"population": 3142276
+},
+{
+"page": 1,
+"row": 4,
+"col": 4,
+"city": "Los Angeles",
+"population": 3096721
+},
+{
+"page": 1,
+"row": 4,
+"col": 5,
+"city": "Yokohama",
+"population": 3037188
+},
+{
+"page": 1,
+"row": 4,
+"col": 6,
+"city": "Berlin",
+"population": 3033722
+},
+{
+"page": 1,
+"row": 4,
+"col": 7,
+"city": "Athens",
+"population": 3027321
+},
+{
+"page": 1,
+"row": 4,
+"col": 8,
+"city": "Caracas",
+"population": 3012489
+},
+{
+"page": 1,
+"row": 4,
+"col": 9,
+"city": "Kinshasa",
+"population": 3007232
+},
+{
+"page": 1,
+"row": 4,
+"col": 10,
+"city": "Guadalajara",
+"population": 3003143
+},
+{
+"page": 1,
+"row": 4,
+"col": 11,
+"city": "Toronto",
+"population": 2998947
+},
+{
+"page": 1,
+"row": 4,
+"col": 12,
+"city": "Chicago",
+"population": 2992472
+},
+{
+"page": 1,
+"row": 5,
+"col": 1,
+"city": "Lahore",
+"population": 2952862
+},
+{
+"page": 1,
+"row": 5,
+"col": 2,
+"city": "Bangalore",
+"population": 2921751
+},
+{
+"page": 1,
+"row": 5,
+"col": 3,
+"city": "Melbourne",
+"population": 2916287
+},
+{
+"page": 1,
+"row": 5,
+"col": 4,
+"city": "Montreal",
+"population": 2878198
+},
+{
+"page": 1,
+"row": 5,
+"col": 5,
+"city": "Rome",
+"population": 2826733
+},
+{
+"page": 1,
+"row": 5,
+"col": 6,
+"city": "Alexandria",
+"population": 2705114
+},
+{
+"page": 1,
+"row": 5,
+"col": 7,
+"city": "Monterrey",
+"population": 2700382
+},
+{
+"page": 1,
+"row": 5,
+"col": 8,
+"city": "Hanoi",
+"population": 2674234
+},
+{
+"page": 1,
+"row": 5,
+"col": 9,
+"city": "Osaka",
+"population": 2642138
+},
+{
+"page": 1,
+"row": 5,
+"col": 10,
+"city": "Singapore",
+"population": 2558996
+},
+{
+"page": 1,
+"row": 5,
+"col": 11,
+"city": "Ahmedabad",
+"population": 2548057
+},
+{
+"page": 1,
+"row": 5,
+"col": 12,
+"city": "Hyderabad",
+"population": 2545836
+},
+{
+"page": 1,
+"row": 6,
+"col": 1,
+"city": "Belo Horizonte",
+"population": 2513400
+},
+{
+"page": 1,
+"row": 6,
+"col": 2,
+"city": "Algiers",
+"population": 2502397
+},
+{
+"page": 1,
+"row": 6,
+"col": 3,
+"city": "Taipei",
+"population": 2449702
+},
+{
+"page": 1,
+"row": 6,
+"col": 4,
+"city": "Kiev",
+"population": 2448243
+},
+{
+"page": 1,
+"row": 6,
+"col": 5,
+"city": "Ismir",
+"population": 2316843
+},
+{
+"page": 1,
+"row": 6,
+"col": 6,
+"city": "Recife",
+"population": 2312542
+},
+{
+"page": 1,
+"row": 6,
+"col": 7,
+"city": "Surabaja",
+"population": 2289411
+},
+{
+"page": 1,
+"row": 6,
+"col": 8,
+"city": "Ankara",
+"population": 2251533
+},
+{
+"page": 1,
+"row": 6,
+"col": 9,
+"city": "Rangoon",
+"population": 2250578
+},
+{
+"page": 1,
+"row": 6,
+"col": 10,
+"city": "Porto Alegre",
+"population": 2211432
+},
+{
+"page": 1,
+"row": 6,
+"col": 11,
+"city": "Casablanca",
+"population": 2158369
+},
+{
+"page": 1,
+"row": 6,
+"col": 12,
+"city": "Paris",
+"population": 2151853
+},
+{
+"page": 1,
+"row": 7,
+"col": 1,
+"city": "Nagoya",
+"population": 2128696
+},
+{
+"page": 1,
+"row": 7,
+"col": 2,
+"city": "Budapest",
+"population": 2108277
+},
+{
+"page": 1,
+"row": 7,
+"col": 3,
+"city": "Taegu",
+"population": 2078235
+},
+{
+"page": 1,
+"row": 7,
+"col": 4,
+"city": "Mashed",
+"population": 2038328
+},
+{
+"page": 1,
+"row": 7,
+"col": 5,
+"city": "Tashkent",
+"population": 2030323
+},
+{
+"page": 1,
+"row": 7,
+"col": 6,
+"city": "Havana",
+"population": 1992879
+},
+{
+"page": 1,
+"row": 7,
+"col": 7,
+"city": "Medan",
+"population": 1966325
+},
+{
+"page": 1,
+"row": 7,
+"col": 8,
+"city": "Bucharest",
+"population": 1961189
+},
+{
+"page": 1,
+"row": 7,
+"col": 9,
+"city": "Salvador",
+"population": 1811367
+},
+{
+"page": 1,
+"row": 7,
+"col": 10,
+"city": "Barcelona",
+"population": 1765905
+},
+{
+"page": 1,
+"row": 7,
+"col": 11,
+"city": "Adana",
+"population": 1757733
+},
+{
+"page": 1,
+"row": 7,
+"col": 12,
+"city": "Manila",
+"population": 1728441
+},
+{
+"page": 1,
+"row": 8,
+"col": 1,
+"city": "Johannesburg",
+"population": 1711895
+},
+{
+"page": 1,
+"row": 8,
+"col": 2,
+"city": "Baku",
+"population": 1693284
+},
+{
+"page": 1,
+"row": 8,
+"col": 3,
+"city": "Philadelphia",
+"population": 1688210
+},
+{
+"page": 1,
+"row": 8,
+"col": 4,
+"city": "Warsaw",
+"population": 1659421
+},
+{
+"page": 2,
+"row": 1,
+"col": 1,
+"city": "Kanpur",
+"population": 1639064
+},
+{
+"page": 2,
+"row": 1,
+"col": 2,
+"city": "Bandung",
+"population": 1602947
+},
+{
+"page": 2,
+"row": 1,
+"col": 3,
+"city": "Houston",
+"population": 1595138
+},
+{
+"page": 2,
+"row": 1,
+"col": 4,
+"city": "Hamburg",
+"population": 1585923
+},
+{
+"page": 2,
+"row": 1,
+"col": 5,
+"city": "Tabriz",
+"population": 1566932
+},
+{
+"page": 2,
+"row": 1,
+"col": 6,
+"city": "Sapporo",
+"population": 1562199
+},
+{
+"page": 2,
+"row": 1,
+"col": 7,
+"city": "Kharkov",
+"population": 1554890
+},
+{
+"page": 2,
+"row": 1,
+"col": 8,
+"city": "Vienna",
+"population": 1550773
+},
+{
+"page": 2,
+"row": 1,
+"col": 9,
+"city": "Milan",
+"population": 1535722
+},
+{
+"page": 2,
+"row": 1,
+"col": 10,
+"city": "Guayaquil",
+"population": 1509139
+},
+{
+"page": 2,
+"row": 1,
+"col": 11,
+"city": "Pyongyang",
+"population": 1502917
+},
+{
+"page": 2,
+"row": 1,
+"col": 12,
+"city": "Kobe",
+"population": 1481338
+},
+{
+"page": 2,
+"row": 2,
+"col": 1,
+"city": "Kyoto",
+"population": 1480654
+},
+{
+"page": 2,
+"row": 2,
+"col": 2,
+"city": "Minsk",
+"population": 1472923
+},
+{
+"page": 2,
+"row": 2,
+"col": 3,
+"city": "Addis Ababa",
+"population": 1423111
+},
+{
+"page": 2,
+"row": 2,
+"col": 4,
+"city": "Isfahan",
+"population": 1422308
+},
+{
+"page": 2,
+"row": 2,
+"col": 5,
+"city": "Medellin",
+"population": 1418554
+},
+{
+"page": 2,
+"row": 2,
+"col": 6,
+"city": "Santo Domingo",
+"population": 1410231
+},
+{
+"page": 2,
+"row": 2,
+"col": 7,
+"city": "Stockholm",
+"population": 1409855
+},
+{
+"page": 2,
+"row": 2,
+"col": 8,
+"city": "Gorky",
+"population": 1399186
+},
+{
+"page": 2,
+"row": 2,
+"col": 9,
+"city": "Novosibirsk",
+"population": 1393834
+},
+{
+"page": 2,
+"row": 2,
+"col": 10,
+"city": "Chittagong",
+"population": 1388476
+},
+{
+"page": 2,
+"row": 2,
+"col": 11,
+"city": "Copenhagen",
+"population": 1358540
+},
+{
+"page": 2,
+"row": 2,
+"col": 12,
+"city": "Vancouver",
+"population": 1348924
+},
+{
+"page": 2,
+"row": 3,
+"col": 1,
+"city": "Bursa",
+"population": 1327762
+},
+{
+"page": 2,
+"row": 3,
+"col": 2,
+"city": "Quezon City",
+"population": 1326035
+},
+{
+"page": 2,
+"row": 3,
+"col": 3,
+"city": "Montevideo",
+"population": 1325084
+},
+{
+"page": 2,
+"row": 3,
+"col": 4,
+"city": "Cali",
+"population": 1323944
+},
+{
+"page": 2,
+"row": 3,
+"col": 5,
+"city": "Odessa",
+"population": 1307740
+},
+{
+"page": 2,
+"row": 3,
+"col": 6,
+"city": "Inchon",
+"population": 1304237
+},
+{
+"page": 2,
+"row": 3,
+"col": 7,
+"city": "Sverdlovsk",
+"population": 1303829
+},
+{
+"page": 2,
+"row": 3,
+"col": 8,
+"city": "Kaohsiung",
+"population": 1299082
+},
+{
+"page": 2,
+"row": 3,
+"col": 9,
+"city": "Recife",
+"population": 1289627
+},
+{
+"page": 2,
+"row": 3,
+"col": 10,
+"city": "Haiphong",
+"population": 1285763
+},
+{
+"page": 2,
+"row": 3,
+"col": 11,
+"city": "Porto Alegre",
+"population": 1275483
+},
+{
+"page": 2,
+"row": 3,
+"col": 12,
+"city": "Semarang",
+"population": 1269198
+},
+{
+"page": 2,
+"row": 4,
+"col": 1,
+"city": "Vancouver",
+"population": 1268613
+},
+{
+"page": 2,
+"row": 4,
+"col": 2,
+"city": "Munich",
+"population": 1266129
+},
+{
+"page": 2,
+"row": 4,
+"col": 3,
+"city": "Kuilbyshev",
+"population": 1257871
+},
+{
+"page": 2,
+"row": 4,
+"col": 4,
+"city": "Belgrade",
+"population": 1252434
+},
+{
+"page": 2,
+"row": 4,
+"col": 5,
+"city": "Guatemala City",
+"population": 1251740
+},
+{
+"page": 2,
+"row": 4,
+"col": 6,
+"city": "Riyadh",
+"population": 1250034
+},
+{
+"page": 2,
+"row": 4,
+"col": 7,
+"city": "Khartoum",
+"population": 1499213
+},
+{
+"page": 2,
+"row": 4,
+"col": 8,
+"city": "Giza",
+"population": 1246713
+},
+{
+"page": 2,
+"row": 4,
+"col": 9,
+"city": "Naples",
+"population": 1206955
+},
+{
+"page": 2,
+"row": 4,
+"col": 10,
+"city": "Detriot",
+"population": 1203339
+},
+{
+"page": 2,
+"row": 4,
+"col": 11,
+"city": "Damascus",
+"population": 1202223
+},
+{
+"page": 2,
+"row": 4,
+"col": 12,
+"city": "Prague",
+"population": 1193543
+},
+{
+"page": 2,
+"row": 5,
+"col": 1,
+"city": "Fukuoka",
+"population": 1172399
+},
+{
+"page": 2,
+"row": 5,
+"col": 2,
+"city": "Tbilisi",
+"population": 1158762
+},
+{
+"page": 2,
+"row": 5,
+"col": 3,
+"city": "Brisbane",
+"population": 1157212
+},
+{
+"page": 2,
+"row": 5,
+"col": 4,
+"city": "Dnepropetrovsk",
+"population": 1153237
+},
+{
+"page": 2,
+"row": 5,
+"col": 5,
+"city": "Tbilisi",
+"population": 1140857
+},
+{
+"page": 2,
+"row": 5,
+"col": 6,
+"city": "Ciudad Juarez",
+"population": 1120124
+},
+{
+"page": 2,
+"row": 5,
+"col": 7,
+"city": "Kawasaki",
+"population": 1104392
+},
+{
+"page": 2,
+"row": 5,
+"col": 8,
+"city": "Pueblo Zaragoza",
+"population": 1102243
+},
+{
+"page": 2,
+"row": 5,
+"col": 9,
+"city": "Aleppo",
+"population": 1101121
+},
+{
+"page": 2,
+"row": 5,
+"col": 10,
+"city": "Lagos",
+"population": 1097864
+},
+{
+"page": 2,
+"row": 5,
+"col": 11,
+"city": "Odessa",
+"population": 1097234
+},
+{
+"page": 2,
+"row": 5,
+"col": 12,
+"city": "Erevan",
+"population": 1095854
+},
+{
+"page": 2,
+"row": 6,
+"col": 1,
+"city": "Sofia",
+"population": 1094745
+},
+{
+"page": 2,
+"row": 6,
+"col": 2,
+"city": "Quito",
+"population": 1093318
+},
+{
+"page": 2,
+"row": 6,
+"col": 3,
+"city": "Omsk",
+"population": 1080326
+},
+{
+"page": 2,
+"row": 6,
+"col": 4,
+"city": "Chelyabinsk",
+"population": 1077432
+},
+{
+"page": 2,
+"row": 6,
+"col": 5,
+"city": "Donetsk",
+"population": 1073265
+},
+{
+"page": 2,
+"row": 6,
+"col": 6,
+"city": "Ibadan",
+"population": 1061397
+},
+{
+"page": 2,
+"row": 6,
+"col": 7,
+"city": "Donetsk",
+"population": 1055232
+},
+{
+"page": 2,
+"row": 6,
+"col": 8,
+"city": "Kitakyusho",
+"population": 1053214
+},
+{
+"page": 2,
+"row": 6,
+"col": 9,
+"city": "Turin",
+"population": 1049997
+},
+{
+"page": 2,
+"row": 6,
+"col": 10,
+"city": "Birmingham",
+"population": 1017134
+},
+{
+"page": 2,
+"row": 6,
+"col": 11,
+"city": "Cape Town",
+"population": 1007313
+},
+{
+"page": 2,
+"row": 6,
+"col": 12,
+"city": "Cordoba",
+"population": 1002954
+},
+{
+"page": 2,
+"row": 7,
+"col": 1,
+"city": "Perth",
+"population": 1002459
+},
+{
+"page": 2,
+"row": 7,
+"col": 2,
+"city": "Kuala Lumpur",
+"population": 1001297
+},
+{
+"page": 2,
+"row": 7,
+"col": 3,
+"city": "Leon",
+"population": 1000230
+},
+{
+"page": 2,
+"row": 7,
+"col": 4,
+"city": "Brussels",
+"population": 982434
+},
+{
+"page": 2,
+"row": 7,
+"col": 5,
+"city": "Volgograd",
+"population": 974127
+},
+{
+"page": 2,
+"row": 7,
+"col": 6,
+"city": "La Paz",
+"population": 954852
+},
+{
+"page": 2,
+"row": 7,
+"col": 7,
+"city": "Gaziantep",
+"population": 953854
+},
+{
+"page": 2,
+"row": 7,
+"col": 8,
+"city": "Rosario",
+"population": 951908
+},
+{
+"page": 2,
+"row": 7,
+"col": 9,
+"city": "Adelaide",
+"population": 937129
+},
+{
+"page": 2,
+"row": 7,
+"col": 10,
+"city": "Cologne",
+"population": 919303
+},
+{
+"page": 2,
+"row": 7,
+"col": 11,
+"city": "Lisbon",
+"population": 907013
+},
+{
+"page": 2,
+"row": 7,
+"col": 12,
+"city": "Dar es Salaam",
+"population": 902133
+},
+{
+"page": 2,
+"row": 8,
+"col": 1,
+"city": "Barranquilla",
+"population": 896649
+},
+{
+"page": 2,
+"row": 8,
+"col": 2,
+"city": "Auckland",
+"population": 894824
+},
+{
+"page": 2,
+"row": 8,
+"col": 3,
+"city": "Maracaibo",
+"population": 891213
+},
+{
+"page": 2,
+"row": 8,
+"col": 4,
+"city": "Maputo",
+"population": 882201
+},
+{
+"page": 3,
+"row": 1,
+"col": 1,
+"city": "Marseilles",
+"population": 868435
+},
+{
+"page": 3,
+"row": 1,
+"col": 2,
+"city": "Accra",
+"population": 859603
+},
+{
+"page": 3,
+"row": 1,
+"col": 3,
+"city": "Douala",
+"population": 852977
+},
+{
+"page": 3,
+"row": 1,
+"col": 4,
+"city": "Lodz",
+"population": 849427
+},
+{
+"page": 3,
+"row": 1,
+"col": 5,
+"city": "Amman",
+"population": 812246
+},
+{
+"page": 3,
+"row": 1,
+"col": 6,
+"city": "Kananga",
+"population": 803132
+},
+{
+"page": 3,
+"row": 1,
+"col": 7,
+"city": "Ottawa",
+"population": 769923
+},
+{
+"page": 3,
+"row": 1,
+"col": 8,
+"city": "Zagreb",
+"population": 765476
+},
+{
+"page": 3,
+"row": 1,
+"col": 9,
+"city": "Seville",
+"population": 765293
+},
+{
+"page": 3,
+"row": 1,
+"col": 10,
+"city": "Valencia",
+"population": 763949
+},
+{
+"page": 3,
+"row": 1,
+"col": 11,
+"city": "Glasgow",
+"population": 761613
+},
+{
+"page": 3,
+"row": 1,
+"col": 12,
+"city": "Beirut",
+"population": 752493
+},
+{
+"page": 3,
+"row": 2,
+"col": 1,
+"city": "Mecca",
+"population": 751229
+},
+{
+"page": 3,
+"row": 2,
+"col": 2,
+"city": "Kabul",
+"population": 750143
+},
+{
+"page": 3,
+"row": 2,
+"col": 3,
+"city": "Bamako",
+"population": 749232
+},
+{
+"page": 3,
+"row": 2,
+"col": 4,
+"city": "Port au Prince",
+"population": 738342
+},
+{
+"page": 3,
+"row": 2,
+"col": 5,
+"city": "Genoa",
+"population": 738099
+},
+{
+"page": 3,
+"row": 2,
+"col": 6,
+"city": "Palermo",
+"population": 716149
+},
+{
+"page": 3,
+"row": 2,
+"col": 7,
+"city": "Leeds",
+"population": 716108
+},
+{
+"page": 3,
+"row": 2,
+"col": 8,
+"city": "Salonika",
+"population": 706330
+},
+{
+"page": 3,
+"row": 2,
+"col": 9,
+"city": "Mombasa",
+"population": 703124
+},
+{
+"page": 3,
+"row": 2,
+"col": 10,
+"city": "Antananarivo",
+"population": 701246
+},
+{
+"page": 3,
+"row": 2,
+"col": 11,
+"city": "Goteborg",
+"population": 696323
+},
+{
+"page": 3,
+"row": 2,
+"col": 12,
+"city": "Managua",
+"population": 682111
+},
+{
+"page": 3,
+"row": 3,
+"col": 1,
+"city": "Harare",
+"population": 680123
+},
+{
+"page": 3,
+"row": 3,
+"col": 2,
+"city": "Amsterdam",
+"population": 679139
+},
+{
+"page": 3,
+"row": 3,
+"col": 3,
+"city": "San Francisco",
+"population": 678974
+},
+{
+"page": 3,
+"row": 3,
+"col": 4,
+"city": "Edmonton",
+"population": 657057
+},
+{
+"page": 3,
+"row": 3,
+"col": 5,
+"city": "Conakry",
+"population": 656192
+},
+{
+"page": 3,
+"row": 3,
+"col": 6,
+"city": "Lusaka",
+"population": 652344
+},
+{
+"page": 3,
+"row": 3,
+"col": 7,
+"city": "Essen",
+"population": 625705
+},
+{
+"page": 3,
+"row": 3,
+"col": 8,
+"city": "Washington",
+"population": 622823
+},
+{
+"page": 3,
+"row": 3,
+"col": 9,
+"city": "Basra",
+"population": 616670
+},
+{
+"page": 3,
+"row": 3,
+"col": 10,
+"city": "Valencia",
+"population": 615656
+},
+{
+"page": 3,
+"row": 3,
+"col": 11,
+"city": "Tunis",
+"population": 602190
+},
+{
+"page": 3,
+"row": 3,
+"col": 12,
+"city": "Oran",
+"population": 601955
+},
+{
+"page": 3,
+"row": 4,
+"col": 1,
+"city": "Frankfurt",
+"population": 598371
+},
+{
+"page": 3,
+"row": 4,
+"col": 2,
+"city": "Brazzaville",
+"population": 596538
+},
+{
+"page": 3,
+"row": 4,
+"col": 3,
+"city": "Taichung",
+"population": 595339
+},
+{
+"page": 3,
+"row": 4,
+"col": 4,
+"city": "Calgary",
+"population": 592743
+},
+{
+"page": 3,
+"row": 4,
+"col": 5,
+"city": "Tripoli",
+"population": 587835
+},
+{
+"page": 3,
+"row": 4,
+"col": 6,
+"city": "Wellington",
+"population": 587283
+},
+{
+"page": 3,
+"row": 4,
+"col": 7,
+"city": "Tainan",
+"population": 585990
+},
+{
+"page": 3,
+"row": 4,
+"col": 8,
+"city": "Winnipeg",
+"population": 584842
+},
+{
+"page": 3,
+"row": 4,
+"col": 9,
+"city": "Yaounde",
+"population": 583541
+},
+{
+"page": 3,
+"row": 4,
+"col": 10,
+"city": "Quebec",
+"population": 576075
+},
+{
+"page": 3,
+"row": 4,
+"col": 11,
+"city": "Dortmund",
+"population": 575398
+},
+{
+"page": 3,
+"row": 4,
+"col": 12,
+"city": "Rotterdam",
+"population": 571427
+},
+{
+"page": 3,
+"row": 5,
+"col": 1,
+"city": "Mosul",
+"population": 570926
+},
+{
+"page": 3,
+"row": 5,
+"col": 2,
+"city": "Dusseldorf",
+"population": 563386
+},
+{
+"page": 3,
+"row": 5,
+"col": 3,
+"city": "Boston",
+"population": 562994
+},
+{
+"page": 3,
+"row": 5,
+"col": 4,
+"city": "Stuttgart",
+"population": 561292
+},
+{
+"page": 3,
+"row": 5,
+"col": 5,
+"city": "Rabat",
+"population": 556322
+},
+{
+"page": 3,
+"row": 5,
+"col": 6,
+"city": "Leipzig",
+"population": 554595
+},
+{
+"page": 3,
+"row": 5,
+"col": 7,
+"city": "Dublin",
+"population": 551845
+},
+{
+"page": 3,
+"row": 5,
+"col": 8,
+"city": "Fez",
+"population": 548233
+},
+{
+"page": 3,
+"row": 5,
+"col": 9,
+"city": "Sheffield",
+"population": 545826
+},
+{
+"page": 3,
+"row": 5,
+"col": 10,
+"city": "Hamilton",
+"population": 542980
+},
+{
+"page": 3,
+"row": 5,
+"col": 11,
+"city": "Tegucigalpa",
+"population": 539601
+},
+{
+"page": 3,
+"row": 5,
+"col": 12,
+"city": "Mandalay",
+"population": 533432
+},
+{
+"page": 3,
+"row": 6,
+"col": 1,
+"city": "Arequipa",
+"population": 531807
+},
+{
+"page": 3,
+"row": 6,
+"col": 2,
+"city": "Asuncion",
+"population": 530121
+},
+{
+"page": 3,
+"row": 6,
+"col": 3,
+"city": "Bremen",
+"population": 528911
+},
+{
+"page": 3,
+"row": 6,
+"col": 4,
+"city": "Obomosho",
+"population": 527658
+},
+{
+"page": 3,
+"row": 6,
+"col": 5,
+"city": "Luanda",
+"population": 525445
+},
+{
+"page": 3,
+"row": 6,
+"col": 6,
+"city": "Lubumbashi",
+"population": 524324
+},
+{
+"page": 3,
+"row": 6,
+"col": 7,
+"city": "Dresden",
+"population": 519860
+},
+{
+"page": 3,
+"row": 6,
+"col": 8,
+"city": "Callao",
+"population": 515923
+},
+{
+"page": 3,
+"row": 6,
+"col": 9,
+"city": "Ndjamena",
+"population": 511730
+},
+{
+"page": 3,
+"row": 6,
+"col": 10,
+"city": "Hannover",
+"population": 510977
+},
+{
+"page": 3,
+"row": 6,
+"col": 11,
+"city": "Liverpool",
+"population": 510721
+},
+{
+"page": 3,
+"row": 6,
+"col": 12,
+"city": "Skopje",
+"population": 505354
+},
+{
+"page": 3,
+"row": 7,
+"col": 1,
+"city": "Constantine",
+"population": 504921
+},
+{
+"page": 3,
+"row": 7,
+"col": 2,
+"city": "Victoria",
+"population": 501455
+},
+{
+"page": 3,
+"row": 7,
+"col": 3,
+"city": "Phnom Penh",
+"population": 501209
+},
+{
+"page": 3,
+"row": 7,
+"col": 4,
+"city": "Da Nang",
+"population": 492121
+},
+{
+"page": 3,
+"row": 7,
+"col": 5,
+"city": "Cartagena",
+"population": 491657
+},
+{
+"page": 3,
+"row": 7,
+"col": 6,
+"city": "Cotonou",
+"population": 490645
+},
+{
+"page": 3,
+"row": 7,
+"col": 7,
+"city": "Ulan Bator",
+"population": 488544
+},
+{
+"page": 3,
+"row": 7,
+"col": 8,
+"city": "Antwerp",
+"population": 488425
+},
+{
+"page": 3,
+"row": 7,
+"col": 9,
+"city": "Kano",
+"population": 487123
+},
+{
+"page": 3,
+"row": 7,
+"col": 10,
+"city": "Helsinki",
+"population": 484471
+},
+{
+"page": 3,
+"row": 7,
+"col": 11,
+"city": "Marrakech",
+"population": 482603
+},
+{
+"page": 3,
+"row": 7,
+"col": 12,
+"city": "Bangui",
+"population": 473393
+},
+{
+"page": 3,
+"row": 8,
+"col": 1,
+"city": "Bradford",
+"population": 464436
+},
+{
+"page": 3,
+"row": 8,
+"col": 2,
+"city": "Manchester",
+"population": 458684
+},
+{
+"page": 3,
+"row": 8,
+"col": 3,
+"city": "Kampala",
+"population": 458234
+},
+{
+"page": 3,
+"row": 8,
+"col": 4,
+"city": "Malmo",
+"population": 454547
+},
+{
+"page": 4,
+"row": 1,
+"col": 1,
+"city": "Sarajevo",
+"population": 452234
+},
+{
+"page": 4,
+"row": 1,
+"col": 2,
+"city": "La Plafa",
+"population": 450320
+},
+{
+"page": 4,
+"row": 1,
+"col": 3,
+"city": "Oslo",
+"population": 449317
+},
+{
+"page": 4,
+"row": 1,
+"col": 4,
+"city": "Edinburgh",
+"population": 444727
+},
+{
+"page": 4,
+"row": 1,
+"col": 5,
+"city": "Gravenhage",
+"population": 443121
+},
+{
+"page": 4,
+"row": 1,
+"col": 6,
+"city": "Bologna",
+"population": 442192
+},
+{
+"page": 4,
+"row": 1,
+"col": 7,
+"city": "Santa Cruz",
+"population": 441772
+},
+{
+"page": 4,
+"row": 1,
+"col": 8,
+"city": "Trujillo",
+"population": 438213
+},
+{
+"page": 4,
+"row": 1,
+"col": 9,
+"city": "Florence",
+"population": 435698
+},
+{
+"page": 4,
+"row": 1,
+"col": 10,
+"city": "Jerusalem",
+"population": 431802
+},
+{
+"page": 4,
+"row": 1,
+"col": 11,
+"city": "Bulawayo",
+"population": 429214
+},
+{
+"page": 4,
+"row": 1,
+"col": 12,
+"city": "Monrovia",
+"population": 428323
+},
+{
+"page": 4,
+"row": 2,
+"col": 1,
+"city": "Sana",
+"population": 427243
+},
+{
+"page": 4,
+"row": 2,
+"col": 2,
+"city": "Panama City",
+"population": 424204
+},
+{
+"page": 4,
+"row": 2,
+"col": 3,
+"city": "Bratislava",
+"population": 417398
+},
+{
+"page": 4,
+"row": 2,
+"col": 4,
+"city": "Lyons",
+"population": 410455
+},
+{
+"page": 4,
+"row": 2,
+"col": 5,
+"city": "San Miguel",
+"population": 403121
+},
+{
+"page": 4,
+"row": 2,
+"col": 6,
+"city": "Katmandu",
+"population": 401223
+},
+{
+"page": 4,
+"row": 2,
+"col": 7,
+"city": "Homs",
+"population": 400665
+},
+{
+"page": 4,
+"row": 2,
+"col": 8,
+"city": "Bristol",
+"population": 399325
+},
+{
+"page": 4,
+"row": 2,
+"col": 9,
+"city": "Niamey",
+"population": 399193
+},
+{
+"page": 4,
+"row": 2,
+"col": 10,
+"city": "Shubra Khema",
+"population": 393711
+},
+{
+"page": 4,
+"row": 2,
+"col": 11,
+"city": "Brno",
+"population": 385908
+},
+{
+"page": 4,
+"row": 2,
+"col": 12,
+"city": "Catania",
+"population": 377707
+},
+{
+"page": 4,
+"row": 3,
+"col": 1,
+"city": "Bari",
+"population": 368291
+},
+{
+"page": 4,
+"row": 3,
+"col": 2,
+"city": "Plovdiv",
+"population": 367194
+},
+{
+"page": 4,
+"row": 3,
+"col": 3,
+"city": "Ouagadougou",
+"population": 360290
+},
+{
+"page": 4,
+"row": 3,
+"col": 4,
+"city": "Santiago Cuba",
+"population": 356330
+},
+{
+"page": 4,
+"row": 3,
+"col": 5,
+"city": "Omdurman",
+"population": 352231
+},
+{
+"page": 4,
+"row": 3,
+"col": 6,
+"city": "Zurich",
+"population": 351565
+},
+{
+"page": 4,
+"row": 3,
+"col": 7,
+"city": "Chilung",
+"population": 350554
+},
+{
+"page": 4,
+"row": 3,
+"col": 8,
+"city": "Kumasi",
+"population": 348996
+},
+{
+"page": 4,
+"row": 3,
+"col": 9,
+"city": "Chiclayo",
+"population": 347733
+},
+{
+"page": 4,
+"row": 3,
+"col": 10,
+"city": "Kitwe",
+"population": 345757
+},
+{
+"page": 4,
+"row": 3,
+"col": 11,
+"city": "Toulouse",
+"population": 344917
+},
+{
+"page": 4,
+"row": 3,
+"col": 12,
+"city": "Venice",
+"population": 340873
+},
+{
+"page": 4,
+"row": 4,
+"col": 1,
+"city": "Blantyre",
+"population": 333863
+},
+{
+"page": 4,
+"row": 4,
+"col": 2,
+"city": "Nice",
+"population": 331165
+},
+{
+"page": 4,
+"row": 4,
+"col": 3,
+"city": "Tel Aviv",
+"population": 330433
+},
+{
+"page": 4,
+"row": 4,
+"col": 4,
+"city": "Ostrova",
+"population": 327812
+},
+{
+"page": 4,
+"row": 4,
+"col": 5,
+"city": "Ndola",
+"population": 325451
+},
+{
+"page": 4,
+"row": 4,
+"col": 6,
+"city": "Belfast",
+"population": 324985
+},
+{
+"page": 4,
+"row": 4,
+"col": 7,
+"city": "Cochabamba",
+"population": 317251
+},
+{
+"page": 4,
+"row": 4,
+"col": 8,
+"city": "Karl Marx",
+"population": 316361
+},
+{
+"page": 4,
+"row": 4,
+"col": 9,
+"city": "Niagara",
+"population": 304671
+},
+{
+"page": 4,
+"row": 4,
+"col": 10,
+"city": "Annaba",
+"population": 302449
+},
+{
+"page": 4,
+"row": 4,
+"col": 11,
+"city": "Varna",
+"population": 295882
+},
+{
+"page": 4,
+"row": 4,
+"col": 12,
+"city": "El Mahalla",
+"population": 292853
+},
+{
+"page": 4,
+"row": 5,
+"col": 1,
+"city": "Christchurch",
+"population": 289324
+},
+{
+"page": 4,
+"row": 5,
+"col": 2,
+"city": "Magdeburg",
+"population": 288914
+},
+{
+"page": 4,
+"row": 5,
+"col": 3,
+"city": "Kitchener",
+"population": 287801
+},
+{
+"page": 4,
+"row": 5,
+"col": 4,
+"city": "Camaguey",
+"population": 287349
+},
+{
+"page": 4,
+"row": 5,
+"col": 5,
+"city": "Tome",
+"population": 285755
+},
+{
+"page": 4,
+"row": 5,
+"col": 6,
+"city": "Caballeros",
+"population": 285190
+},
+{
+"page": 4,
+"row": 5,
+"col": 7,
+"city": "Tanta",
+"population": 284636
+},
+{
+"page": 4,
+"row": 5,
+"col": 8,
+"city": "London",
+"population": 283980
+},
+{
+"page": 4,
+"row": 5,
+"col": 9,
+"city": "San Jose",
+"population": 278503
+},
+{
+"page": 4,
+"row": 5,
+"col": 10,
+"city": "Halifax",
+"population": 277220
+},
+{
+"page": 4,
+"row": 5,
+"col": 11,
+"city": "Ipoh",
+"population": 276329
+},
+{
+"page": 4,
+"row": 5,
+"col": 12,
+"city": "Asmara",
+"population": 275388
+},
+{
+"page": 4,
+"row": 6,
+"col": 1,
+"city": "Zarka",
+"population": 274301
+},
+{
+"page": 4,
+"row": 6,
+"col": 2,
+"city": "Bujumbura",
+"population": 272679
+},
+{
+"page": 4,
+"row": 6,
+"col": 3,
+"city": "Benghazi",
+"population": 267542
+},
+{
+"page": 4,
+"row": 6,
+"col": 4,
+"city": "Valparaiso",
+"population": 266902
+},
+{
+"page": 4,
+"row": 6,
+"col": 5,
+"city": "Port Said",
+"population": 262620
+},
+{
+"page": 4,
+"row": 6,
+"col": 6,
+"city": "Mansura",
+"population": 257866
+},
+{
+"page": 4,
+"row": 6,
+"col": 7,
+"city": "Libreville",
+"population": 257231
+},
+{
+"page": 4,
+"row": 6,
+"col": 8,
+"city": "Port Sudan",
+"population": 253239
+},
+{
+"page": 4,
+"row": 6,
+"col": 9,
+"city": "Aarhus",
+"population": 252071
+},
+{
+"page": 4,
+"row": 6,
+"col": 10,
+"city": "Vientiane",
+"population": 251383
+},
+{
+"page": 4,
+"row": 6,
+"col": 11,
+"city": "Guatemala",
+"population": 250213
+},
+{
+"page": 4,
+"row": 6,
+"col": 12,
+"city": "Strasbuorg",
+"population": 247068
+},
+{
+"page": 4,
+"row": 7,
+"col": 1,
+"city": "Rostock",
+"population": 242729
+},
+{
+"page": 4,
+"row": 7,
+"col": 2,
+"city": "Graz",
+"population": 240398
+},
+{
+"page": 4,
+"row": 7,
+"col": 3,
+"city": "Nantes",
+"population": 237789
+},
+{
+"page": 4,
+"row": 7,
+"col": 4,
+"city": "Ghent",
+"population": 235833
+},
+{
+"page": 4,
+"row": 7,
+"col": 5,
+"city": "Halle",
+"population": 235858
+},
+{
+"page": 4,
+"row": 7,
+"col": 6,
+"city": "Utrecht",
+"population": 229203
+},
+{
+"page": 4,
+"row": 7,
+"col": 7,
+"city": "Haifa",
+"population": 227934
+},
+{
+"page": 4,
+"row": 7,
+"col": 8,
+"city": "Abu Dhabi",
+"population": 226344
+},
+{
+"page": 4,
+"row": 7,
+"col": 9,
+"city": "Kandahar",
+"population": 225432
+},
+{
+"page": 4,
+"row": 7,
+"col": 10,
+"city": "Miskok",
+"population": 225324
+},
+{
+"page": 4,
+"row": 7,
+"col": 11,
+"city": "Latakia",
+"population": 222545
+},
+{
+"page": 4,
+"row": 7,
+"col": 12,
+"city": "Kosice",
+"population": 222239
+},
+{
+"page": 4,
+"row": 8,
+"col": 1,
+"city": "Moulmein",
+"population": 220938
+},
+{
+"page": 4,
+"row": 8,
+"col": 2,
+"city": "Nha Trang",
+"population": 216143
+},
+{
+"page": 4,
+"row": 8,
+"col": 3,
+"city": "Concepcion",
+"population": 215890
+},
+{
+"page": 4,
+"row": 8,
+"col": 4,
+"city": "Erfurt",
+"population": 215432
+}
+]
+}
