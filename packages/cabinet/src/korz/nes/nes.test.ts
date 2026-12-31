@@ -6,7 +6,8 @@ import test from "node:test";
 import { assemble65, image65 } from "../../asm/ca65.js";
 import { Korz6502 } from "../m6502.js";
 import { Nes } from "./board.js";
-import { Player, Recorder, demoFromJson, demoToJson } from "./demo.js";
+import { NesMachine, Player, Recorder, demoFromJson, demoToJson } from "./demo.js";
+import { Tangent } from "../tangent.js";
 
 /** A small NROM cartridge, assembled here: one solid tile on a black screen, and a frame count in its NMI. */
 function testCart(): Uint8Array {
@@ -124,4 +125,37 @@ test("NES SimCity: a demo recorded from a snapshot replays to the same picture a
 	while (player.frame(two.nes)) two.frames(1);
 	assert.deepEqual(two.nes.ram, ram);
 	assert.deepEqual(two.nes.ppu.pixels, picture);
+});
+
+test("a tangent run captures SimCity's Graphs window without touching the live game", { skip: !existsSync(SIMCITY) && "no simcity-nes.nes (nes-carts.sh)" }, () => {
+	const file = new Uint8Array(readFileSync(SIMCITY));
+	const live = boot(file);
+	live.frames(300);
+	// Start, Start for Practice, A through its messages: the city.
+	for (const [bits, n] of [[8, 6], [0, 60], [8, 6], [0, 120], ...Array.from({ length: 8 }, () => [[1, 6], [0, 30]]).flat(), [0, 200]] as [number, number][]) {
+		live.nes.pads[0] = bits;
+		live.frames(n);
+	}
+	const liveMachine = new NesMachine(live.nes, live.cpu, "simcity-nes");
+	const before = { ram: live.nes.ram.slice(), pixels: live.nes.ppu.pixels.slice() };
+	const side = boot(file);
+	const tangent = new Tangent(new NesMachine(side.nes, side.cpu, "simcity-nes"));
+	// In the tangent: the hand to the Windows tab, A, then the window's cursor to Graphs, A.
+	const graphs = tangent.ask(liveMachine, (m) => {
+		const r = m.nes.ram;
+		r[0x4f] = r[0xba] = 66; r[0x50] = 44; r[0xbb] = 45;
+		m.frames(3);
+		m.frames(4, () => 1); m.frames(30);
+		r[0xa1] = 154; r[0xa2] = 97;
+		m.frames(2);
+		m.frames(4, () => 1); m.frames(60);
+		return m.nes.ppu.pixels.slice();
+	});
+	// The live game is as it was, and the tangent's picture is not the city's.
+	assert.deepEqual(live.nes.ram, before.ram);
+	assert.deepEqual(live.nes.ppu.pixels, before.pixels);
+	let differ = 0;
+	for (let i = 0; i < graphs.length; i += 4) if (graphs[i] !== before.pixels[i]) differ++;
+	assert.ok(differ > 10000, `the Graphs window is in the tangent's picture (${differ} pixels differ)`);
+	assert.equal(tangent.asked, 1);
 });

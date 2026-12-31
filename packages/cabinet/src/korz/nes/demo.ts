@@ -100,3 +100,27 @@ function fromB64(s: string): Uint8Array {
 	for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
 	return out;
 }
+
+/** An NES and its CPU as one restorable machine, for tangent runs (../tangent.ts). */
+export class NesMachine {
+	constructor(
+		readonly nes: Nes,
+		readonly cpu: M6502,
+		readonly cart = "",
+	) {}
+	save(): NesSnapshot {
+		return this.nes.snapshot(this.cpu, this.cart);
+	}
+	load(s: NesSnapshot): void {
+		this.nes.restore(this.cpu, s);
+	}
+	/** Run whole frames, with the controller as `pads` says for each (by default, nothing held). */
+	frames(n: number, pads: (frame: number) => number = () => 0): void {
+		for (let i = 0; i < n; i++) {
+			this.nes.pads[0] = pads(i);
+			const f = this.nes.ppu.frame;
+			while (this.nes.ppu.frame === f) this.cpu.step();
+		}
+		this.nes.pads[0] = 0;
+	}
+}

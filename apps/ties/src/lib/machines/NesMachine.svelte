@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { CONTROLS, GAME_STATE, IN_CITY, NAMES, WINDOW_HAND_X, WINDOW_HAND_Y, WINDOW_OPEN, WORDS, MAP_TOP, NameAngel, Steer, TOOLS, cityHandShown, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
+	import { CONTROLS, GAME_STATE, IN_CITY, NAMES, POWER_TYPE, WINDOW_HAND_X, WINDOW_HAND_Y, WINDOW_OPEN, WORDS, MAP_TOP, NameAngel, Steer, TOOLS, cityHandShown, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
@@ -337,7 +337,7 @@
 	/** SimCity's screen angel: a text field for the game's letter grid (nes-simcity-angel.js). */
 	const angel = new NameAngel();
 	const steer = new Steer();
-	/** Clicks waiting their turn, for a macro of several (a strip icon, then its menu's item), and the frames to wait between. @type {[number, number][]} */
+	/** Clicks waiting their turn, for a macro of several (a strip icon, then its menu's item), or a step that reads the game and acts, and the frames to wait between. @type {([number, number] | ((board: Nes) => void))[]} */
 	let clicks = [];
 	let clickWait = 0;
 	/** Click a place, as a person would: the hand jumps there in the city, steers elsewhere, then A. @param {number} x @param {number} y */
@@ -361,11 +361,13 @@
 	}
 	/** Where the pie was opened, in the NES's pixels: the hand goes back there once a pie's choice is done. @type {[number, number] | null} */
 	let returnTo = null;
-	/** @param {[number, number][]} list */
+	/** @param {([number, number] | ((board: Nes) => void))[]} list */
 	function clickAll(list) {
 		clicks = list.slice(1);
 		clickWait = 0;
-		if (list[0]) clickAt(...list[0]);
+		const first = list[0];
+		if (typeof first === 'function') nes && first(nes);
+		else if (first) clickAt(...first);
 	}
 	let asking = $state(false);
 	let askingWhich = $state(0);
@@ -431,11 +433,40 @@
 			? { label: c.label, about: `The ${c.label.toLowerCase()} menu`, submenu: pie({ count: c.items.length > 4 ? 6 : 4, center: { radius: 14 }, labels: { radius: 70 }, label: c.label }, c.items.map((it) => controlItem(c, /** @type {[string, number, number]} */ (it)))) }
 			: { label: c.label, about: 'His advice for the city now', action: () => clickAll([[c.x, c.y]]) };
 	const disasters = /** @type {(typeof CONTROLS)[number]} */ (CONTROLS.find((c) => c.label === 'Disasters'));
+	/**
+	 * A power plant of one kind: the chooser opened, a direction tapped if it shows the other kind
+	 * (a direction toggles it, and sets the building's size with it), and A to take it.
+	 * @param {string} label @param {number} want @param {string} about
+	 */
+	const powerItem = (label, want, about) => ({
+		label,
+		about,
+		action: () =>
+			clickAll([
+				[TOOLS.plant.x, TOOLS.plant.y],
+				(board) => {
+					if (board.ram[POWER_TYPE] !== want) steer.press(0x80);
+				},
+				(board) => {
+					void board;
+					steer.press(0x01);
+				}
+			])
+	});
 	const toolsPie = pie({ count: 10, center: { radius: 14 }, labels: { radius: 80 }, label: 'SimCity' }, [
 		toolItem('roads'),
 		toolItem('power'),
 		{ label: 'Zones', about: 'Residential, commercial, industrial, and parks', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Zones' }, [toolItem('residential'), toolItem('commercial'), toolItem('park'), toolItem('industrial')]) },
-		toolItem('plant'),
+		{
+			label: 'Power plant',
+			about: 'Coal or nuclear, chosen for you, or the chooser to pick yourself',
+			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Power plant' }, [
+				powerItem('Coal', 0, 'Build Power Plant, coal, $3000'),
+				powerItem('Nuclear', 1, 'Build Power Plant, nuclear, $5000'),
+				{ label: 'Pick', about: 'The power plant chooser, to choose yourself', action: () => toolItem('plant').action() },
+				undefined
+			])
+		},
 		{ label: 'Disasters', about: 'Fire, flood, air crash, tornado, earthquake, the monster', submenu: pie({ count: 6, center: { radius: 14 }, labels: { radius: 70 }, label: 'Disasters' }, disasters.items.map((it) => controlItem(disasters, /** @type {[string, number, number]} */ (it)))) },
 		toolItem('bulldoze'),
 		toolItem('seaport'),
@@ -549,8 +580,9 @@
 		// The next click of a macro, once the last one is done and its window has had time to open.
 		if (held < 0 && !steer.busy && clicks.length && ++clickWait > 20) {
 			clickWait = 0;
-			const next = /** @type {[number, number]} */ (clicks.shift());
-			clickAt(...next);
+			const next = clicks.shift();
+			if (typeof next === 'function') next(board);
+			else if (next) clickAt(...next);
 		}
 		// The pie's choice done, and no window left open: the hand back where the pie was opened.
 		if (held < 0 && !steer.busy && !clicks.length && returnTo && ++clickWait > 12) {

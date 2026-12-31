@@ -44,6 +44,8 @@ export function cityHandShown(ram, oam) {
 export const MAP_LEFT = 56;
 /** A window open over the city (the strip's menus, the budget, a message): its hand moves with the pad only. */
 export const WINDOW_OPEN = 0x102;
+/** The power plant chooser's choice: 0 coal, 1 nuclear. Any direction toggles it; A takes it. */
+export const POWER_TYPE = 0xc8;
 /** That window's own cursor, which its hand (sprite 4) is drawn from, a pixel lower. */
 export const WINDOW_HAND_X = 0xa1;
 export const WINDOW_HAND_Y = 0xa2;
