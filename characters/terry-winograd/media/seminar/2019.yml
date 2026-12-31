@@ -1,0 +1,739 @@
+# The Stanford HCI seminar (CS547), 2019: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2019
+talks:
+- speaker: Azza Abouzied
+  affiliation: NYU Abu Dhabi
+  title: x by example
+  abstract: In this talk, I examine how example-driven interfaces (EDIs) can support a variety of data tasks. EDIs
+    are a class of mixed-initiative user interfaces that enable users to specify tasks such as data extraction,
+    cleaning, transformation, querying or analysis, in the casual and familiar language of examples. Through tools
+    that we have built and evaluated for data extraction (SEER and Texture), querying (DataPlay and Qetch), generation
+    (Synner) and debugging data pipelines (WhyFlow), I demonstrate that designing such systems brings together new
+    methods from a variety of research fields and opens up exciting research opportunities not only in HCI but also
+    in how we design data management systems.
+  bio: Azza Abouzied is an Assistant Professor of Computer Science at New York University, Abu Dhabi. Azza’s research
+    work focuses on designing novel and intuitive data analytics tools and on supporting complex analytics natively
+    within databases, such as specifying and solving objective optimization problems. Her work combines techniques
+    from various fields such as UI-design, active learning and databases. She received her doctoral degree from
+    Yale in 2013 and BSc (CS) from Dalhousie. She spent a year as a visiting scholar at UC Berkeley. She is the
+    recipient of an NSERC Canada Graduate Scholarships-Doctoral Fellowship, and multiple research paper awards including
+    a SIGMOD Research Highlight Award, a best of VLDB citation and a best CHI paper award. She is also one of the
+    co-founders of Hadapt – a Big Data analytics platform.
+  date: '2019-01-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-01-11
+  photo: true
+- speaker: Min Kyung Lee
+  affiliation: Carnegie Mellon University
+  title: 'WeBuildAI: Participatory framework for algorithmic governance'
+  abstract: Algorithms increasingly govern societal functions, impacting multiple stakeholders and social groups.
+    How can we design these algorithms to balance varying interests and promote social welfare? As one response
+    to this question, I present WeBuildAI, a social choice–based framework that enables people to collectively build
+    algorithmic policy for their communities. In this talk, I will present a year-long codevelopment process in
+    which we applied the framework. We designed a matching algorithm that operated 412 Food Rescue, an on-demand
+    donation transportation service, by working with their service stakeholders, including donors, volunteers, recipients,
+    and nonprofit employees. I will discuss this work’s implications to algorithmic fairness, accountability, and
+    sensemaking and the potential of participatory mechanisms for algorithmic systems.
+  bio: Min Kyung Lee is a research scientist in Human-Computer Interaction in the Machine Learning Department and
+    the Center for Machine Learning and Health at Carnegie Mellon University. Dr. Lee has conducted some of the
+    first studies that empirically examine the social implications of algorithms’ emerging roles in management and
+    governance in society, looking at how people perceive algorithms and how we can design fairer and more trustworthy
+    algorithmic services that work in the real world. Her current research is inspired by and complements her previous
+    work on social robots for long-term interaction, seamless human-robot handovers, and telepresence robots. Dr.
+    Lee is a Siebel Scholar and has received several best paper and honorable mention awards in venues such as CHI,
+    CSCW, DIS and HRI, as well as an Allen Newell Award for Research Excellence. She is an associate editor of the
+    ACM Transactions on Human-Robot Interaction. Her work has been featured in media outlets such as the New York
+    Times, New Scientist, and CBS. She received a PhD in Human-Computer Interaction and an MDes in Interaction Design
+    from Carnegie Mellon.
+  date: '2019-01-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-01-18
+  photo: true
+- speaker: Jodi Forlizzi
+  affiliation: Carnegie Mellon University
+  title: What comes after design thinking?
+  abstract: Our world is changing. In the past decade, many dire societal problems have arisen including the global
+    aging of our population and global warming — problems Simon called ‘wicked problems’ and Ackoff described as
+    ‘messes.’ The American economy continues to grow, but who creates wealth and how it is created is changing.
+    Finally, technological advances have led to stores of data about human behavior and product use. Design has
+    continued to respond to these advances. Design thinking is a problem-solving method that has been successful
+    in innovating new solutions to these problems. In this talk, I suggest that we need something more. I propose
+    a three-part framework for design as leadership to foster more systemic, holistic, and ethical design approaches
+    that might better the challenges and expectations of today.
+  bio: 'Jodi Forlizzi is the Geschke Director and a Professor of Human-Computer Interaction in the School of Computer
+    Science at Carnegie Mellon University. She is responsible for establishing design research as a legitimate form
+    of research in HCI that is different from, but equally as important as, scientific and human science research.
+    For the past 20 years, Jodi has advocated for design research in all forms, mentoring peers, colleagues, and
+    students in its structure and execution, and today it is an important part of the CHI community.
+
+
+    Jodi’s current research interests include designing educational games that are engaging and effective, designing
+    robots, AVs, and other technology services that adapt to people’s needs, and designing for healthcare. Jodi
+    is a member of the ACM CHI Academy and has been honored by the Walter Reed Army Medical Center for excellence
+    in HRI design research. Jodi has consulted with Disney and General Motors to create innovative product-service
+    systems.'
+  date: '2019-01-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-01-25
+  photo: true
+- speaker: Niloufar Salehi
+  affiliation: UC Berkeley
+  title: Design for Collective Action
+  abstract: 'From Twitter hashtags such as #metoo to protests by Mechanical Turk workers in the public sphere, collectives
+    come together online to make progress on shared issues. My research introduces social computing systems that
+    directly center trust and familiarity to more effectively support collective action. I will demonstrate this
+    concept through two projects. The first, Hive, explores how social systems can help build strong networks by
+    organizing a collective into small teams, then intermixing viewpoints by gradually rotating team membership.
+    I deployed this project with Mozilla to reimagine accessible web browsing with disability advocates online.
+    My second project, Dynamo, shows how structured human labor can help move efforts forward when they stall. I
+    undertook this project in collaboration with worker rights advocates on Amazon Mechanical Turk. Through this
+    work I envision alternate roles for social computing ecosystems in society that directly support efforts for
+    social change.'
+  bio: Niloufar Salehi is an Assistant Professor at the School of Information at UC, Berkeley Her research interests
+    are in social computing, technologically mediated collective action, digital labor, and computer supported cooperative
+    work. Her work has been published and received awards in premier venues in human-computer interaction including
+    ACM CHI and CSCW. Through building computational social systems in collaboration with existing communities,
+    controlled experiments, and ethnographic fieldwork, her research contributes the design of alternative social
+    configurations online. She received her Ph.D. in Computer Science from Stanford University where she was a member
+    of the human-computer interaction group and her B.Sc. in Computer Engineering from Sharif University.
+  date: '2019-02-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-02-01
+  photo: true
+- speaker: Lining Yao
+  affiliation: Carnegie Mellon University
+  title: Morphing Matter, a Materialized Interface
+  abstract: 'Morphing matter has unique behavior: it is fluidic and morphing, and it travels across the boundary
+    of the physical and the digital. For people often designing with physical medium, morphing matter adds a flavor
+    of programmability and responsiveness; for those designing with its digital medium, it adds tangibility and
+    sensational experiences.
+
+
+    Morphing matter is transforming and mutating. It is an evoking design material as it adds spatial and temporal
+    dimensionality. It reacts, adapts, and evolves; soon it will also grow, replicate, and age.
+
+
+    Morphing Matter is ecological. It recapitulates natural organisms, sourcing and reacting to environmental energy
+    stimuli. It demonstrates the reciprocal relationship between the engineered and the grown.
+
+
+    In this talk, Lining presents recent work conducted by [Morphing Matter Lab](http://morphingmatter.cs.cmu.edu/)
+    from the Human-Computer Interaction Institute at Carnegie Mellon University, weaved through with threads about
+    the behaviors and techniques of morphing matter.'
+  bio: Lining Yao is an Assistant Professor at the Human-Computer Interaction Institute (HCII) of Carnegie Mellon
+    University, and an adjunct professor of Mechanical Engineering and Material Sciences and Engineering. She directs
+    the [Morphing Matter Lab](http://morphingmatter.cs.cmu.edu/),  developing materials, tools, and applications
+    of adaptive, dynamic and intelligent morphing matter from nano to macro scales. Research often combines material
+    science, computational fabrication and creative design practices. Lining and her lab work anti-disciplinarily,
+    publishing and exhibiting across science, engineering, design and art. In 2017, Lining gained her PhD at MIT
+    Media Lab, where she combined biological and engineering approaches to develop physical materials with dynamic
+    and tunable properties including shape, color, stiffness, texture and density.
+  date: '2019-02-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-02-08
+  photo: true
+- speaker: Jacob O. Wobbrock
+  affiliation: University of Washington
+  title: Addressing Situationally-Induced Impairments and Disabilities in Mobile HCI
+  abstract: The computer user of today operates in situations very unlike those of the computer user from the 1980s,
+    when PCs sat atop desks in staid office environments that provided ample lighting, comfortable seating, controlled
+    temperatures, and minimal noise or distraction. Computer users of today, by contrast, are likely to be using
+    a touch screen device, perhaps while on-the-go, perhaps outside, perhaps surrounded by attention-grabbers like
+    people, traffic lights, curbs, and signs. Users might be trying to interact while carrying luggage, wearing
+    gloves, squinting in bright sunlight, or wiping rainwater from their screens. Unfortunately, however, today's
+    mobile devices know little about these challenging situations, and offer even less to users by way of help or
+    support for interaction. A useful perspective is to view these challenges through the lens of ability, disability,
+    and accessibility, given that these notions involve the interplay of personal, environmental, contextual, and
+    social factors. In this view, people can be "situationally impaired," as their abilities and resources for action
+    are diminished by context. In this talk, I present the conceptual and historical foundations for situationally-induced
+    impairments and disabilities, including the rightly controversial aspects of this notion. I distinguish situation,
+    context, and environment, and define a space of impairments that broadens accessibility to include everyone,
+    not just people with disabilities. Having established the foundations for this work, I then tour a handful of
+    my projects in which mobile devices are given enhanced situation- and user-awareness (without adding custom
+    sensors), resulting in new capabilities and improved interactions. By the end, I hope to have convincingly motivated
+    the need for our mobile devices to become much more situationally-aware, better supporting users as a result.
+  bio: Jacob O. Wobbrock is a Professor of human-computer interaction (HCI) in the University of Washington's Information
+    School. He is also an Adjunct Professor in the Paul G. Allen School of Computer Science & Engineering. His work
+    seeks to scientifically understand people's interactions with computers and information, and to improve those
+    interactions through design and engineering, especially for people with disabilities. His specific research
+    topics include input & interaction techniques, human performance measurement & modeling, HCI research & design
+    methods, mobile computing, and accessible computing. Prof. Wobbrock has co-authored over 140 peer-reviewed publications
+    and received 23 paper awards, including 7 best papers and 8 honorable mentions from ACM CHI, the flagship conference
+    in HCI. For his development of Ability-Based Design, he received the 2017 SIGCHI Social Impact Award. His work
+    has been covered in The New York Times, The Seattle Times, The Pittsburgh Post-Gazette, The Huffington Post,
+    M.I.T. Technology Review, and other outlets. He is the recipient of an NSF CAREER award and 7 other National
+    Science Foundation grants. He serves on the editorial board of ACM Transactions on Computer-Human Interaction.
+    His doctoral advisees have been hired at Harvard, Cornell, Colorado, Washington, Brown, Simon Fraser, and elsewhere.
+    Prof. Wobbrock is also an entrepreneur --- he was the founding CEO of AnswerDash for nearly three years, during
+    which time he raised over $2.5M from Seattle VCs. Prof. Wobbrock received his B.S. with Honors in Symbolic Systems
+    and his M.S. in Computer Science from Stanford University in 1998 and 2000, respectively. He received his Ph.D.
+    in Human-Computer Interaction from Carnegie Mellon University in 2006. Upon graduation, he was honored with
+    CMU's School of Computer Science Distinguished Dissertation Award.
+  date: '2019-02-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-02-15
+  photo: true
+- speaker: Mary Gray
+  affiliation: Microsoft Research
+  title: When Social Media Companies, Research Ethics, and Human Rights Collide
+  abstract: As social media and other tech companies face serious ethical criticism - about privacy, algorithmic
+    bias, emotional manipulation, and other concerns - this talk offers a new "human data research" paradigm for
+    technology's next wave of social worlds.  Most of these "ethical dilemmas" arise not because bad-intentioned
+    actors, but because methods of investigation and innovation are pushed to capacity and failing us.  For instance,
+    traditional principles of human subject research aren't suited for online environments today, which are at once
+    familiar software (like a spreadsheet), but also controlled settings (like a lab) and deeply social and dynamic
+    (like a backyard BBQ).  The path forward isn't in listing an abstract set of principles but hammering out a
+    new, shared course of action that seeks to respect the rights/freedoms of individuals and society in these new
+    online environments. Researchers and industry need to earn the public's trust in order to protect their own
+    future as investigators of the human experience.
+  bio: 'Mary Gray is a Fellow at Harvard University''s Berkman Klein Center for Internet and Society and a Senior
+    Researcher at Microsoft Research. She maintains a faculty position in the School of Informatics, Computing,
+    and Engineering with affiliations in Anthropology, Gender Studies and the Media School, at Indiana University.
+    She trained in anthropology before earning her PhD in Communication from the University of California at San
+    Diego in 2004, under the direction of sociologist Susan Leigh Star.
+
+
+    Mary''s research looks at how technology access, material conditions, and everyday uses of technologies transform
+    people''s lives. Her other books include In Your Face:Stories from the Lives of Queer Youth, Queering the Countryside:
+    New Directions in Rural Queer Studies, a Choice Academic Title for 2016, and Out in the Country: Youth, Media,
+    and Queer Visibility in Rural America, which explored how young people in the rural United States use the Internet
+    to craft their identities, local belonging, and connections to broader queer communities.
+
+
+    Mary is a leading expert in the emerging field of AI and ethics, particularly research methods at the intersections
+    of computer and social sciences. She sits on the editorial boards of Cultural Anthropology, Television and New
+    Media, the International Journal of Communication, and Social Media + Society. Mary also writes for and has
+    been covered by popular press venues, including the Harvard Business Review, The Chronicle of Higher Education,
+    The New York Times, Los Angeles Times,the Guardian, Nature, The Economist, and Forbes Magazine. She served on
+    the Executive Board of the American Anthropological Association and was the Program Chair for the Association''s
+    113th Annual Meeting. Mary currently sits on the Executive Board of Public Responsibility in Medicine and Research
+    (PRIM&R) and Stanford University''s "One-Hundred-Year Study on Artificial Intelligence" (AI100) Standing Committee,
+    commissioned to reflect on the future of AI and recommend directions for its policy implications.'
+  date: '2019-02-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-02-22
+  photo: true
+- speaker: Michel Beaudouin-Lafon
+  affiliation: Université Paris-Sud
+  title: Towards Unified Principles of Interaction
+  abstract: Even though today's computers are used for many different types of tasks, they still rely on user interfaces
+    designed for office workers in the 1980s. HCI researchers have produced a slew of innovative interaction styles,
+    from gestural interaction to mixed reality and tangible interfaces, but they have not replaced traditional GUIs.
+    I argue that we must devise fundamental principles of interaction that unify, rather than separate, these interaction
+    styles in order to support the diversity of uses and users. I describe ongoing work on my ERC advanced grant,
+    ONE, which explores how the concepts of information substrates and interaction instruments can help us create
+    digital environments that users can appropriate and (re)combine at will.
+  bio: Michel Beaudouin-Lafon is Professor of Computer Science, Classe Exceptionnelle, at Université Paris-Sud and
+    a senior fellow of Institut Universitaire de France. He has worked in human-computer interaction for over 30
+    years and is a member of the ACM SIGCHI Academy. His research interests include fundamental aspects of interaction,
+    novel interaction techniques, computer-supported cooperative work and engineering of interactive systems. He
+    has published over 180 papers and is an ACM Distinguished Speaker. He heads the 22M€ Digiscope project and is
+    the laureate of an ERC Advanced Grant. Michel was director of LRI, the laboratory for computer science joint
+    between Université Paris-Sud and CNRS and now heads the Human-Centered Computing lab at LRI. He is also chair
+    of the department of Computer Science at Université Paris-Saclay (2400 faculty, staff and Ph.D. students). He
+    founded AFIHM, the Francophone association for human-computer interaction and has been active in ACM and SIGCHI
+    for over 20 years, including the editorial boards of ACM Books and ACM TOCHI, the ACM Council, ACM Publications
+    Board and EUACM. He served as Technical Program Co-chair for CHI 2013 in Paris (3500 participants) and received
+    the ACM SIGCHI Lifetime Service Award in 2015.
+  date: '2019-03-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-03-01
+  photo: true
+- speaker: Gregory Abowd
+  affiliation: Georgia Tech
+  title: 'The Material of the 21st Century: Moving beyond Moore and Weiser'
+  abstract: 30 years after Weiser's inspirational words on ubiquitous computing, I revisit one of the premises of
+    that work. I propose a new era of self-sustainable computing through the development of computational materials
+    that can be truly woven into the fabric of everyday life and create decades of inspiration for new researchers
+    across a variety of disciplines. I will define and demonstrate some initial examples of computational materials
+    and explain why self-sustainable computing provides a compelling vision for computing in a post-Moore's Law
+    world.
+  bio: Gregory D. Abowd is a Regents' Professor and J.Z. Liang Chair in the School of Interactive Computing at Georgia
+    Tech, where he has been on the faculty since 1994. An applied computer scientist, Dr. Abowd's research interests
+    concern how the advanced information technologies of mobile, wearable and ubiquitous computing impact our everyday
+    lives when they are seamlessly integrated into our living spaces. Dr. Abowd's work has involved applications
+    as diverse as education (Classroom 2000), home life (The Aware Home) and health (technology and autism, CampusLife).
+    He and his current and former students are active inventors of new sensing and interaction technologies. He
+    has recently helped to co-create an interdisciplinary research effort, COSMOS, which investigates the collaboration
+    of materials, manufacturing, electronics, computing and design to explore an alternative future computing industry.
+    Dr. Abowd is an ACM Fellow and a member of the ACM SIGCHI Academy.
+  date: '2019-03-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-03-08
+  photo: true
+- speaker: Morehshin Allahyari
+  title: 'A Position Outside - digital colonialism, monstrosity and fabulation
+
+
+    Artist''s talk by Iranian media artist, activist, educator, and curator Morehshin Allahyari'
+  bio: 'Morehshin Allahyari (b. 1985 in Tehran, Iran) is a media artist, activist, educator, and curator who uses
+    computer modeling, 3D scanning and digital fabrication techniques to explore the intersection of art and activism.
+    Inspired by concepts of collective archiving, memory, and cultural contradiction, Allahyari''s 3D printed sculptures
+    and videos challenge social and gender norms. "I want my work to respond to, resist and criticize the current
+    political and cultural situation that we experience on a daily basis," she explains.
+
+
+    She is developing a new body of work on digital colonialism and ''re-figuring'' as a feminist and decolonialist
+    practice, titled She Who Sees the Unknown. Researching female monsters, jinn and dark goddesses of Middle-Eastern
+    origin, Allahyari devises narratives through practices of magic and poetic-speculative storytelling, re-appropriation
+    of traditional mythologies, collaging, meshing, scanning, and archiving. Continued development of the project
+    is supported by a joint commission from The Whitney Museum of Art, Liverpool Biennale, and FACT, as well as
+    a 2018 Rhizome Commission.
+
+
+    Recent accolades include a residency at Pioneer Works in Brooklyn (2018), a research residency at Eyebeam Art
+    + Technology Center (2016-17), a sculpture award from the Institute of Digital Art (2016), and Foreign Policy
+    Magazine named her a Leading Global Thinker of 2016. Other outlets featuring her work include Huffington Post,
+    Wired, NPR, National Geographic, Rhizome, Hyperallergic and Dazed Digital. Her work has been part of numerous
+    exhibitions, festivals, and workshops at venues throughout the world, including the Whitney Museum of American
+    Art, New York; Centre Pompidou in Paris, France; Venice Biennale di Archittectura; Pori Museum, Finland and
+    Museum für Angewandte Kunst, Germany. Allahyari received her MFA at the University of North Texas, MA at University
+    of Denver and her BA at the University of Tehran, Iran. She is co-creator of the 3D Additivist Manifesto and
+    subsequent 3D Additivist Cookbook.'
+  date: '2019-03-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-03-15
+  photo: true
+- speaker: Amy Ogan
+  affiliation: Carnegie Mellon University
+  title: Designing Culturally-relevant Educational Technology at a Global Scale
+  abstract: "A recent survey by Brookings shows that over 60 million children of primary school age in Africa alone\
+    \ will reach adolescence unable to read, write or perform basic numeracy tasks. Over half of these children\
+    \ will have spent at least four years in the education system. \n\nTechnological determinism solutions, such\
+    \ as simply providing one-to-one computing devices, have not successfully addressed this learning crisis despite\
+    \ a decade of trying and a billion dollars spent. But should we give up on technology to help a generation of\
+    \ young learners in emerging economies gain literacy? While adaptive systems have shown great success in increasing\
+    \ learning gains, most design and evaluation of such systems has been limited to WEIRD (Western, Educated, Industrialised,\
+    \ Rich, Democratic) places. These technologies have the potential for enormous impact if they can serve the\
+    \ next billion learners in the Global South.\n\nHowever, barriers remain to harnessing the power of advanced\
+    \ educational technology for all learners. More than finding the right technology platforms - how can we can\
+    \ address the implicit values and practices embedded in these systems that differ across contexts? My talk describes\
+    \ several projects that have helped to re-imagine how these technologies can respond to diversity in cultural\
+    \ and socioeconomic contexts through leveraging three key factors: context-sensitive design, physical infrastructure,\
+    \ and human infrastructure."
+  bio: Dr. Ogan is the Thomas and Lydia Moran Assistant Professor of Learning Science in the Human-Computer Interaction
+    Institute at Carnegie Mellon University. She is an educational technologist focusing on ways to make learning
+    experiences more engaging, effective, and enjoyable. Her training spans many disciplines, with undergraduate
+    degrees in Computer Science and Spanish, and a Ph.D. in Human-Computer Interaction supported by a fellowship
+    from the Institute of Education Sciences (IES). She has since been named a New Champions Young Scientist by
+    the World Economic Forum, a Rising Star in EECS by MIT, received the McCandless Early Career Chair, and been
+    awarded the Jacobs Early Career Fellowship to study the use of educational technologies in emerging economies.
+    Amy has been a visiting researcher at USC’s Institute for Creative Technologies and the Pontificia Universidad
+    Católica de Chile, and has conducted field research on the deployment of educational technology across many
+    international sites. Her research has been supported by the National Science Foundation, Google, the J.S. McDonnell
+    Foundation, the X-PRIZE Foundation, and the Jacobs Foundation.
+  date: '2019-04-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-04-05
+  photo: true
+- speaker: Sasha Costanza-Chock
+  affiliation: MIT
+  title: Design Justice and the distribution of affordances and disaffordances under the matrix of domination
+  abstract: Design justice refers to a concern with how the design of sociotechnical systems influences the distribution
+    of affordances, disaffordances, risks, harms, and benefits among various groups of people. In particular, design
+    justice focuses on the ways that design reproduces, is reproduced by, and/or challenges what Black feminist
+    scholar Patricia Hill Collins terms the matrix of domination (white supremacy, heteropatriarchy, capitalism,
+    and settler colonialism). In this talk, I'll discuss these concepts and describe the emerging community of practice
+    that aims to ensure a more equitable distribution of design's benefits and burdens; fair and meaningful participation
+    in design decisions; and recognition of community based design traditions, knowledge, and practices.
+  bio: 'Sasha Costanza-Chock (pronouns: they/them or she/her) is a scholar, activist, and media-maker, and currently
+    Associate Professor of Civic Media at MIT. They are a Faculty Associate at the Berkman-Klein Center for Internet
+    & Society at Harvard University, Faculty Affiliate with the MIT Open Documentary Lab and the MIT Center for
+    Civic Media, and creator of the MIT Codesign Studio ([codesign.mit.edu](https://codesign.mit.edu)). Their work
+    focuses on social movements, transformative media organizing, and design justice. Sasha''s first book, Out of
+    the Shadows, Into the Streets: Transmedia Organizing and the Immigrant Rights Movement was published by the
+    MIT Press in 2014. They are a board member of Allied Media Projects (AMP); AMP convenes the annual Allied Media
+    Conference and cultivates media strategies for a more just, creative and collaborative world ([alliedmedia.org](https://alliedmedia.org)).'
+  date: '2019-04-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-04-12
+  photo: false
+- speaker: Amanda Lazar
+  affiliation: University of Maryland
+  title: The Role of Technology in Understanding Perspectives on Aging and Health
+  abstract: As the population ages, research has increasingly focused on conditions associated with growing older,
+    such as cognitive and physical impairment. Technology is often designed as an intervention to manage or treat
+    these changes. This framing can position health conditions as problems to address through design and can neglect
+    the complexity and positive aspects of older adulthood. In this talk, I draw on critical perspectives from Human-Computer
+    Interaction and Gerontology. I describe three ways in which technology design can help us understand and challenge
+    stereotypes around aging as well as cognitive impairment. I will argue for a view that accounts for the ways
+    that technologies position us as we age and, in turn, the way that this view can inform the design of new technologies
+    to enrich the experience of growing older.
+  bio: Amanda Lazar is an Assistant Professor in the College of Information studies at the University of Maryland,
+    College Park with an affiliate appointment in the Department of Computer Science. Her research in the areas
+    of Human-Computer Interaction and Health Informatics has received Best Paper and Honorable Mention Awards at
+    CHI, CSCW, DIS, and UbiComp. She studies how technologies designed for health and well-being position and support
+    marginalized populations. She received her PhD from the University of Washington in the Biomedical and Health
+    Informatics program and her BS in Electrical Engineering at the University of California, San Diego. Her work
+    is supported by the National Science Foundation and the National Institute on Disability, Independent Living,
+    and Rehabilitation Research (NIDILRR).
+  date: '2019-04-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-04-19
+  photo: true
+- speaker: Sara Wachter-Boettcher
+  title: Inclusive Design, Ethical Tech, and All of Us
+  abstract: "We all want design to be a force for good—we want to make things welcoming, seamless, and maybe even\
+    \ fun to use. But without a process for ensuring our design decisions are also inclusive, equitable, and fair,\
+    \ our products can end up with all sorts of biases embedded in them. At best, these biases leave people out\
+    \ or let them down, like a \"smart scale\" that assumes everyone wants to lose weight, or a celebratory notification\
+    \ sent out to a grieving user. At worst, they can cause lasting harm: résumé-review algorithms trained to weed\
+    \ out women candidates, facial-recognition services that fail for people of color, \"recommended content\" features\
+    \ that put increasingly disturbing and violent content in front of kids. \n\nIn this talk, we'll look at the\
+    \ ways tech and design have gone wrong—and then talk about what needs to happen to prevent these problems in\
+    \ our own work, and to push tech companies to adopt a more ethical and inclusive way forward."
+  bio: 'Sara Wachter-Boettcher is the principal of [Rare Union](http://www.rareunion.com/), a digital product and
+    content strategy consultancy based in Philadelphia, and the co-host of Strong Feelings, a podcast about living
+    your best feminist life at work. Her most recent book, *Technically Wrong: Sexist Apps, Biased Algorithms, and
+    Other Threats of Toxic Tech* (W.W. Norton, 2017), was named one of the best tech books of the year by *Wired*,
+    and one of the top business books of the year by *Fast Company*.
+
+
+    Sara is also the co-author, with Eric Meyer, of *Design for Real Life* (A Book Apart, 2016), a book about creating
+    products and interfaces that are more inclusive and compassionate, and the author of *Content Everywhere* (Rosenfeld
+    Media, 2012), a book about creating flexible, mobile-ready content.
+
+
+    Sara speaks about design, tech, and digital publishing at conferences around the world, and consults with startups,
+    Fortune 100 companies, and academic institutions. Her work has been featured in*The Washington Post*, *Slate*,
+    *The Guardian*, *Salon*, *McSweeney''s*, and more. Find her on Twitter [@sara_ann_marie](https://twitter.com/sara_ann_marie)
+    or at [sarawb.com](http://sarawb.com/).'
+  date: '2019-04-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-04-26
+  photo: true
+- speaker: Bob Baxley
+  affiliation: Baxley Design
+  title: A Universal Model for Deconstructing the User Interface
+  abstract: Modern software stands beside cinema as one of the most complex, multi-sensory forms of human communication
+    ever created. Unlike film however, neither consumers, critics, nor creators have a standard vocabulary for deconstructing
+    the user interface into its constituent components. As a result, we struggle to accurately articulate what specific
+    aspects of any given UI is particularly innovative, profoundly flawed, or perfectly implemented. In this talk,
+    I'll propose a universal framework that identifies each of individual aspects of a user interface, drawing on
+    numerous real-world examples to illustrate what various products get right and what other products get wrong.
+  bio: 'Bob Baxley is a designer, advisor, mentor, and advocate that has built, managed, and led teams at some of
+    Silicon Valley''s most notable companies. With a career spanning three decades, Bob''s work at Apple, Pinterest,
+    Yahoo!, and elsewhere has touched hundreds of millions users around the world through search, social media,
+    e-commerce, fintech, and productivity apps. Currently, Bob advocates for programs and organizations that are
+    helping to recruit and inspire the next generation of designers.
+
+
+    The author of "Making the Web Work" Bob is a sought after public speaker sharing his experiences and observations
+    about design, technology, innovation, and the culture of Silicon Valley. Bob holds a B.A. in History and a B.S
+    in Radio/Television/Film from the University of Texas at Austin as well as a Master of Liberal Arts from Stanford
+    University.'
+  date: '2019-05-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-05-03
+  photo: true
+- speaker: Marynel Vazquez
+  affiliation: Yale University
+  title: Spatial Reasoning for Human-Robot Interaction
+  abstract: "Humans have an outstanding ability to reason about space and the spatial behavior of other people.\
+    \ This ability facilitates both implicit and explicit interactions, e.g., navigation nearby other people as\
+    \ well as social conversations. As mobile robots become more capable in many domains, like health and entertainment,\
+    \ this kind of spatial reasoning becomes essential for them to integrate with and operate among people.\n\n\
+    In this talk, I will present recent efforts to advance computational spatial reasoning in order to enable more\
+    \ effective social robot navigation and human-robot interactions in unstructured environments. Some of these\
+    \ efforts are focused on fundamental perception abilities for mobile robot operation, like traversability estimation\
+    \ and conversational group detection. Others focus on joint perception and action for robot navigation. Overall,\
+    \ these efforts demonstrate the potential of machine learning to help advance social robotics, and emphasize\
+    \ the importance of studying group human-robot interactions. \n\nSeveral of the projects that will be presented\
+    \ in the talk are in collaboration with the JackRabbot group within the Stanford Vision & Learning Lab."
+  bio: Marynel Vázquez is an Assistant Professor in Yale's Computer Science Department, where she leads the Interactive
+    Machines Group. Her current research focuses on advancing multi-party human-robot interaction, both by studying
+    social group phenomena and developing perception and decision making algorithms that enable autonomous robot
+    behavior. Marynel received her bachelor's degree in Computer Engineering from Universidad Simón Bolívar in 2008,
+    and obtained her M.S. and Ph.D. in Robotics from Carnegie Mellon University in 2013 and 2017, respectively.
+    Before joining Yale, she was a collaborator of Disney Research and a Post-Doctoral Scholar at the Stanford A.I.
+    Lab. Marynel has been recognized for her scholarly achievements with scholarships from Apple and Google.
+  date: '2019-05-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-05-17
+  photo: true
+- speaker: Juergen Steimle
+  affiliation: Saarland University
+  title: 'Interactive Materials: Creating Interfaces with Rich Physical Properties Through Digital Fabrication'
+  abstract: "Real-world materials present rich properties that are still largely unsupported by computer interfaces.\
+    \ How can we realize interfaces that blend in with their physical or bodily environment? How can we integrate\
+    \ interfaces with the many materials available, with varied geometries, and make them compatible with mechanical\
+    \ properties, such as softness and stretchability? \n \n\nThis talk presents our research on Interactive Materials:\
+    \ materials that capture user input and provide in-situ output by means of seamlessly embedded sensors, displays\
+    \ and actuators. They enable user interfaces with fundamentally new physical properties in terms of form factor,\
+    \ elasticity, and location of use.\n \n\nI will present methods to realize various types of Interactive Materials\
+    \ through digital fabrication. I will further present Interactive Materials for use on the body that turn human\
+    \ skin into an interactive I/O surface for mobile and eyes-free interaction. Lastly, the talk will discuss recent\
+    \ results and future directions for computational design tools that offer support for designing Interactive\
+    \ Materials with desired properties at a high level of abstraction."
+  bio: Juergen Steimle is a Professor of Computer Science at Saarland University, where he directs the HCI Lab.
+    Previously he held appointments as Senior Researcher at the Max Planck Institute for Informatics and as Visiting
+    Assistant Professor at Massachusetts Institute of Technology. He received his PhD from Darmstadt University
+    of Technology. His research investigates user interfaces that offer rich material properties, to enable more
+    effective, expressive, and engaging interactions with computers. His current focus areas include on-body interaction,
+    embedded user interfaces, and computational fabrication. He is recipient of an ERC Starting Grant. His research
+    was recognized with best paper awards at CHI and UIST and with the Best Computer Science Dissertation Award
+    2009 by the German, Austrian and Swiss Computer Societies. His work has been supported by the European Research
+    Council, the German Research Foundation, MIT, Bosch Research and Google.
+  date: '2019-05-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-05-24
+  photo: true
+- speaker: Geza Kovacs
+  affiliation: Stanford University
+  title: 'HabitLab: In-the-wild Behavior Change Experiments at Scale'
+  abstract: 'Behavior change systems help people manage their time online. However, existing productivity systems
+    have tended to assume a one-size-fits all solution, whereas there are many factors - novelty effects, attrition,
+    influences from other apps and devices, and differences in individual motivation - that we must take into account.
+    In this thesis we present HabitLab, an in-the-wild experimentation platform we developed for conducting behavior
+    change experiments, as well as a set of studies we run on the platform. HabitLab is a browser extension and
+    android app with over 12,000 daily active, voluntary users, that users install to help them reduce time online
+    and on their phones. It works by displaying one of 20+ interventions whenever they open an app or site they
+    wish to spend less time on.
+
+
+    We use HabitLab as a large-scale experiment platform to understand behavior change. In our first set of studies,
+    we investigate novelty effects of interventions, finding that compared to always showing the same intervention,
+    a strategy of rotating between different interventions improves intervention effectiveness, but at the cost
+    of increased attrition. This attrition is partly due to users being unfamiliar with rotating interventions,
+    and improving users’ mental models with a notice shown whenever a new intervention is shown is able to reduce
+    this attrition. In our second set of studies, we investigate whether reducing time on one site or app by intensifying
+    interventions influences time on other sites, apps, and devices. We find that on the browser, reducing time
+    on one site reduces time spent elsewhere, but we do not observe the effect on mobile devices, and do not observe
+    cross-device effects. In our third set of studies, we investigate users’ motivation levels over time as indicated
+    by the difficulty of interventions they select. We find that users initially overestimate how difficult of interventions
+    they want, and their choices of difficulty progressively decline over time.
+
+
+    Details at https://habitlab.stanford.edu/'
+  bio: Geza Kovacs is a PhD student at the Stanford HCI Group.
+  speaker_url: https://www.gkovacs.com/
+  date: '2019-05-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-05-31
+  photo: true
+- speaker: Andres Monroy-Hernandez
+  affiliation: Snap Research
+  title: Designing and deploying social computing systems inside and outside the lab
+  abstract: 'Social computing has permeated most aspects of our lives, from work to play. In recent years, however,
+    social platforms have faced challenges ranging from labor issues with crowd work to misinformation on social
+    media. These and other challenges, along with the emergence of new technical platforms, create opportunities
+    to reimagine the future of the field.
+
+
+    In this talk, I will discuss my research designing and deploying social computing systems across three distinct
+    environments: creative collaboration, urban information, and workplace automation. First, I describe an online
+    community I created to connect millions of young creators to learn computational thinking skills as they create,
+    share, and remix games and animations on the web. Then I shift to how this work inspired my next set of systems
+    to connect urban residents as they share information about their local communities. Finally, I will discuss
+    a novel workplace productivity tool we designed to enable information workers to delegate tasks to hybrid intelligence
+    systems powered by humans and AI.
+
+
+    I close by articulating the challenges and opportunities ahead for the field, and the ways my team is beginning
+    to explore new systems that support more authentic and intimate connections, building on new technologies including
+    wearables and AR.'
+  bio: Andrés Monroy-Hernández is a lead research scientist at Snap Inc, where he manages the human-computing interaction
+    research team. He is also an affiliate professor at the University of Washington. His work focuses on the design
+    and study of social computing technologies that help people connect and collaborate. Previously, he was at Microsoft
+    Research, where he led the research and development of Calendar.help, Microsoft's virtual scheduling assistant
+    product. His research has received best paper awards at CHI, CSCW, HCOMP, and ICWSM, and has been featured in
+    The New York Times, CNN, Wired, BBC, and The Economist. Andrés was named one of the 35 Innovators under 35 by
+    the MIT Technology Review magazine in Latin America, and one the most influential Latinos in Tech by CNET. Andrés
+    holds master's and Ph.D. from MIT, where he led the creation of the Scratch online community. He has a BS from
+    Tec de Monterrey in México. More info at http://andresmh.com
+  date: '2019-09-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-09-27
+  photo: true
+- speaker: Motahhare Eslami
+  affiliation: Carnegie Mellon University
+  title: Participating and Designing around Algorithmic Sociotechnical Systems
+  abstract: Algorithms play a vital role in curating online information in socio-technical systems, however, they
+    are usually housed in black-boxes that limit users' understanding of how an algorithmic decision is made. While
+    this opacity partly stems from protecting intellectual property and preventing malicious users from gaming the
+    system, it is also designed to provide users with seamless, effortless system interactions. However, this opacity
+    can result in misinformed behavior among users, particularly when there is no clear feedback mechanism for users
+    to understand the effects of their own actions on an algorithmic system. The increasing prevalence and power
+    of these opaque algorithms coupled with their sometimes biased and discriminatory decisions raise questions
+    about how knowledgeable users are and should be about the existence, operation and possible impacts of these
+    algorithms. In this talk, I will address these questions by exploring ways to investigate users' behavior around
+    opaque algorithmic systems. I will then present new design techniques that communicate opaque algorithmic processes
+    to users and provide them with a more informed, satisfying, and engaging interaction. In doing so, I will add
+    new angles to the old idea of understanding the interaction between users and automation by designing around
+    algorithm sensemaking and transparency.
+  bio: Motahhare Eslami is a Ph.D. Candidate in Computer Science at the University of Illinois at Urbana-Champaign,
+    where she is advised by Karrie Karahalios. She is going to join the Computer Science department of CMU in Fall
+    2020 as an assistant professor. Motahhare's research develops new communication techniques between users and
+    opaque algorithmic socio-technical systems to provide users a more informed, satisfying, and engaging interaction.
+    Her work has been recognized with a Google PhD Fellowship, Best Paper Award at ACM CHI, and has been covered
+    in mainstream media such as Time, The Washington Post, Huffington Post, the BBC, Fortune, and Quartz. Motahhare
+    is also a Facebook and Adobe PhD fellowship finalist, and a recipient of ICWSM Best Reviewer Award, C.W. Gear
+    Outstanding Graduate Student Award, Saburo Muroga Endowed Fellowship, Feng Chen Memorial Award, Young Researcher
+    in Heidelberg Laureate Forum and Rising Stars in EECS.
+  date: '2019-10-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-10-04
+  photo: false
+- speaker: Kate Starbird
+  affiliation: University of Washington
+  title: Beyond "Bots and Trolls" - Understanding Disinformation as Collaborative Work
+  abstract: Strategic information operations (e.g. disinformation, political propaganda, and other forms of online
+    manipulation) are a critical concern for democratic societies-as they destabilize the "common ground" that we
+    need to stand upon to govern ourselves. In this talk, I argue that defending against strategic information operations
+    will require a more nuanced understanding of the problem. In particular, we will need to move beyond focusing
+    on "bots" and "trolls" to looking at the collaborative nature of disinformation campaigns that target, infiltrate,
+    shape, and leverage online communities. Drawing from three distinct case studies, I describe how orchestrated
+    campaigns can become deeply entangled within "organic" online crowds and I highlight a persistent challenge
+    for researchers, platform designers, and policy makers-distinguishing between orchestrated, explicitly-coordinated
+    information operations and the emergent, organic behaviors of an online crowd.
+  bio: Kate Starbird is an Associate Professor at the Department of Human Centered Design & Engineering (HCDE) at
+    the University of Washington (UW). Starbird's research is situated within human-computer interaction (HCI) and
+    the emerging field of crisis informatics-the study of the how information-communication technologies (ICTs)
+    are used during crisis events. One aspect of her research focuses on how online rumors spread during natural
+    disasters and man-made crisis events. More recently, she has begun to focus on disinformation and other forms
+    of strategic information operations online. Starbird earned her PhD from the University of Colorado at Boulder
+    in Technology, Media and Society and holds a BS in Computer Science from Stanford University.
+  date: '2019-10-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-10-11
+  photo: true
+- speaker: Casey Fiesler
+  affiliation: University of Colorado
+  title: 'Three Lessons Towards Ethical Tech: Research Ethics, Ethics Education, and Broadening Participation in
+    Computing'
+  abstract: 'Hardly a week passes without a new technology ethics scandal-from privacy violations on social media
+    platforms to biased algorithms to controversial data collection for training facial recognition systems. This
+    talk describes three research projects from my lab that are working towards informing ethical practices in studying,
+    designing, and building technology: (1) empirical work towards best practices for research ethics in data science,
+    including guidelines for collecting public data; (2) a philosophy towards ethics education in computer science,
+    including efforts towards integrating ethics into technical classes; and (3) research on computational projects
+    in online fandom communities as an example of underrepresented groups building their own technologies. Taken
+    together, these projects suggest several principles of everyday ethics in computing research and design.'
+  bio: Casey Fiesler is an assistant professor in Information Science (and Computer Science, by courtesy) at CU
+    Boulder, with additional affiliations with the Silicon Flatirons Center for Law, Technology, and Entrepreneurship
+    and the ATLAS Institute. She directs the Internet Rules Lab (IRL), where she and her students study social computing,
+    ethics, and governance, funded in part by the National Science Foundation and the Mozilla Responsible Computer
+    Science Challenge. She is a member of the SIGCHI Research Ethics Committee and the legal committee for the Organization
+    for Transformative Works. She holds a PhD in Human-Centered Computing from Georgia Tech and a JD from Vanderbilt
+    Law School.
+  date: '2019-10-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-10-18
+  photo: true
+- speaker: Otmar Hilliges
+  affiliation: ETH Zürich
+  title: Quo Vadis Augmented Reality?
+  abstract: Virtual and Mixed Reality (XR) holds the promise to significantly change the ways we interact with digital
+    information. Despite much progress from both research and industry there are still many challenges to be mastered
+    before XR can become a mainstream interaction paradigm. In this talk I will review where we are as a field,
+    outline some of the challenges ahead and talk about some of the recent research from our lab in this space.
+    In particular, I will discuss new ways to capture rich user input, including full-body pose and detailed hand
+    pose configurations without the need for environment mounted cameras or other tracking systems, enabling rich
+    sensing of human activities in on-the-go scenarios. In the second half of the talk I will discuss novel light-weight
+    approaches to haptic feedback for XR and adaptive UIs that control what information to display where, depending
+    on the user's internal state.
+  bio: Otmar Hilliges is currently an Associate Professor of computer science at ETH Zurich, where he leads the
+    AIT lab. His research is at the intersection of machine learning, computer vision and human computer interaction
+    (HCI). The main mission is to develop new ways for humans to interact with complex interactive systems (computers,
+    wearables, robots), powered by advanced algorithms and technologies in machine perception, planning and data
+    driven user modelling. Prior to joining ETH he was a Researcher at Microsoft Research Cambridge (2010-2013).
+    His Diplom (equiv. MSc) in Computer Science is from Technische Universität München, Germany (2004) and his PhD
+    in Computer Science from LMU München, Germany (2009). He spent two years as a postdoc at Microsoft Research
+    Cambridge (2010-2012). He has published more than 70 peer-reviewed papers in the major venues on computer vision,
+    HCI and computer graphics and received an ERC starting grant in 2017 for computational approaches to sensing
+    based human-computer interfaces. Finally, 20+ patents have been filed in his name on a variety of subjects from
+    surface reconstruction to AR/VR.
+  date: '2019-10-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-10-25
+  photo: false
+- speaker: Mor Naaman
+  affiliation: Cornell Tech
+  title: The Stark Future of Trust Online
+  abstract: "Trust is what enables our society to function, from supporting interpersonal transactions to providing\
+    \ the very foundation of our democracy. How trust is established online is therefore a key question for HCI\
+    \ to understand and address, especially as the landscape is rapidly changing with AI and algorithms increasingly\
+    \ mediating our online experiences. This talk will cover two different and critical aspects of online trust.\r\
+    \n\r\nIn the first part of the talk, I will present work on trust in the news media. Most people consume online\
+    \ news on platforms where algorithms present content from a mixed set of sources, for example news aggregators\
+    \ and news feeds. It is important, then, to evaluate the factors that contribute to how people evaluate the\
+    \ veracity of content in these environments. In this work, we follow on a body of research showing higher reported\
+    \ trust in politically aligned news sources. We investigate the determinants of the increased trust to distinguish\
+    \ between source evaluation and confirmation bias effects.\r\n\r\nIt is more than recommendations algorithms\
+    \ that mediate our online experiences. In the second part of the talk, I will outline a near-future where our\
+    \ personal communications are mediated by AI agents, or as we termed it: AI Mediated Communication (AI-MC).\
+    \ I will lay out the various ways in which AI-MC might impact our interpersonal communications, and describe\
+    \ a study where we examined the potential impact of AI-generated profile text on the perceived trustworthiness\
+    \ of Airbnb hosts.\r\n\r\nTaken together, the findings point to a bleak future of trust in our society, and\
+    \ offer a set of significant challenges for the future of HCI.\r\n\r\nThe studies I will present were led by\
+    \ PhD student Maurice Jakesch at Cornell, and are joint work with Jeff Hancock, Xiao Ma, and Karen Levy among\
+    \ others."
+  bio: Mor Naaman is an associate professor of Information Science at the Jacobs Institute at Cornell Tech. Mor
+    leads a research group focused on topics related to the intersection of technology, media and democracy. The
+    group applies multidisciplinary techniques - from machine learning to qualitative social science - to study
+    our information ecosystem and its challenges. Previously, Mor was on the faculty at the Rutgers School of Communication
+    and Information, led a research team at Yahoo! Research Berkeley, received a Ph.D. in Computer Science from
+    the Stanford University InfoLab, and played professional basketball for Hapoel Tel Aviv. He is also a former
+    startup co-founder, and advises startup companies in social computing and related areas. His research is widely
+    recognized, including with an NSF Early Faculty CAREER Award, research awards and grants from numerous corporations,
+    and multiple best paper awards.
+  date: '2019-11-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-11-01
+  photo: true
+- speaker: August de los Reyes
+  affiliation: Varo
+  title: 'Designing a New American Dream: Thoughts on Inclusion, Durability, and Play'
+  abstract: Inclusive Design is becoming commonplace in 21st century design product design approaches. This talk
+    illustrates how one design experienced a life-changing accident, and how this event brought inclusive design
+    into the design agenda of one on the world's technology companies-and how a personal career journey has evolved
+    Inclusive Design beyond the realm of accessibility. Drawing from elements of game design-no, not gamification-this
+    talk delves into how the core elements of play, combined with inclusive design, can be harnessed for more productive
+    and satisfying everyday experiences.
+  bio: August de los Reyes is a designer dedicated to harnessing technology for human well-being. He is the Chief
+    Design Officer for Varo, a company on track to become the first all-mobile national bank in US history. Prior
+    to Varo, August was most recently Director of User Experience at Google leading the Ecosystem Design team within
+    the Search and Google Assistant organization, a portfolio which included initiatives as broad-ranging as Food
+    Ordering, Multi-modal Frameworks, and Ambient Computing. August has also led teams at Pinterest and Microsoft,
+    where he spent over a decade helping pioneer multi-touch interfaces, new ways of measuring emotion, and, most
+    recently, helping to break ground for Inclusive Design in the digital arena. August holds an MDesS with distinction
+    from Harvard and is a Fellow of the Royal Society of Arts.
+  date: '2019-11-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-11-08
+  photo: false
+- speaker: Scott Klemmer
+  affiliation: UC San Diego
+  title: Question Makers
+  abstract: 'When I was a kid, and I came across something unknown, I would ask my parents what it was. Often, one
+    of them would respond, "it''s a question maker." It''s cheeky: a playful wink with a dose of magic realism.
+    Looking back, I also find it pretty profound. I''ve researched and taught design—at UCSD, Stanford, Berkeley,
+    and online—for nearly two decades. The key practice I hope to impart is prototyping. From the outside, a prototype
+    looks like an artifact: a student, professional, or hobbyist makes a ''thing'' (a first pass at a teacup, smartphone
+    app, etc.). I''ll suggest that, more importantly, a prototype is a ''question maker'': a means of acquiring
+    knowledge in artifact form. In this talk, I''ll show examples—both from my research group and more broadly--of
+    how that conceptual shift can have huge impacts on what we design and how. For me, this is our field''s defining
+    trait: designers are question makers. Questions can be lofty or pedantic, wise or naïve, well-posed or rambling.
+    Using artifacts to ask is a skill we all can learn. And sometimes, one important way to deploy that is to question
+    makers.'
+  bio: "Scott is a Professor of Cognitive Science and Computer Science & Engineering at UC San Diego, where he co-founded\
+    \ the Design Lab. He previously served as Associate Professor of Computer Science at Stanford, where he co-directed\
+    \ the HCI Group, held the Bredt Faculty Scholar chair, and was a founding participant in the d.school. He has\
+    \ a PhD in CS from Berkeley and a dual BA in Art-Semiotics and Computer Science from Brown (with Graphic Design\
+    \ work at RISD).\r\n\r\nHis former graduate students are leading professors (at Berkeley, CMU, UCSD, & UIUC),\
+    \ researchers (Google & Adobe), founders (including Instagram & Pulse), social entrepreneurs, and engineers.\r\
+    \n\r\nScott launched the first MOOC to feature open-ended creative work in spring 2012. The peer-review approaches\
+    \ he helped develop are used by major MOOC platforms, touching thousands of learners every day. His group publishes\
+    \ on these topics, disseminating their advances through widely-used open-source software. His course grew into\
+    \ the Interaction Design specialization, designated as one of the ‘most coveted’ Coursera certificates. All\
+    \ together, around 300,000 learners have signed up for his courses.\r\n\r\nHe has been awarded the Katayanagi\
+    \ Emerging Leadership Prize, Sloan Fellowship, NSF CAREER award, and Microsoft Research New Faculty Fellowship.\
+    \ Eleven of his papers were awarded best paper or honorable mention at top HCI venues. He is program co-chair\
+    \ of Learning@Scale '18, and was program co-chair for UIST, the CHI systems area, and HCIC. He advises university\
+    \ design programs globally."
+  date: '2019-11-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-11-15
+  photo: true
+- speaker: Angele Christin
+  affiliation: Stanford University
+  title: Algorithms in Practice
+  abstract: 'Big Data evangelists often argue that algorithms make decision-making more informed and objective-a
+    promise hotly contested by critics of these technologies. Yet, to date, most of the debate has focused on the
+    instruments themselves, rather than on how they are used. This article addresses this lack by examining the
+    actual practices surrounding algorithmic technologies. Specifically, drawing on multi-sited ethnographic fieldwork,
+    I compare how algorithms are used and interpreted in two institutional contexts with markedly different characteristics:
+    web journalism and criminal justice. I find that there are surprising similarities in how web journalists and
+    legal professionals use algorithms in their work. In both cases, I document a gap between the intended and actual
+    effects of algorithms. Second, I identify a gamut of buffering strategies used by both web journalists and legal
+    professionals to minimize the impact of algorithms in their daily work. Those include foot-dragging, gaming,
+    and open critique. Of course, these similarities do not exhaust the differences between the two cases, which
+    are explored in the discussion section. I conclude with a call for further ethnographic work on algorithms in
+    practice as an important empirical check against the dominant rhetoric of algorithmic power.'
+  bio: Angèle Christin is an assistant professor in the Department of Communication and affiliated faculty in the
+    Sociology Department and Program in Science, Technology, and Society at Stanford University. She studies how
+    algorithms and analytics transform professional values, expertise, and work practices.
+  date: '2019-11-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-11-22
+  photo: false
+- speaker: Cancelled
+  title: Cancelled
+  abstract: Cancelled
+  bio: Cancelled
+  date: '2019-12-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2019-12-06
+  photo: true

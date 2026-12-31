@@ -1,0 +1,401 @@
+# The Stanford HCI seminar (CS547), 2020: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2020
+talks:
+- speaker: Barbara Tversky
+  affiliation: Columbia University
+  title: 'Mind in Motion: How Action Shapes Thought'
+  abstract: All creatures must move and act in space to survive. Spatial thinking is the foundation of thought,
+    not the entire edifice, but the foundation. The same brain structures that represent places and spatial relations
+    also represent people, events, and ideas in social, temporal, and conceptual relations. Talk about thought uses
+    the same language as talk about acting in the world. We put space in the mind and we put the mind in space.
+  bio: 'Barbara Tversky was trained in cognitive psych at the University of Michigan. From there, she moved to the
+    Hebrew University in Jerusalem and then to Stanford for most of her career. She now teaches at Columbia Teachers
+    College and is emerita at Stanford enjoying frequent visits. Her work includes spatial thinking and language,
+    categorization, memory, event cognition, story-telling, diagrammatic reasoning, gesture, design, art, and creativity.
+    She has enjoyed collaborations with linguists, computer scientists, philosophers, neuroscientists, domain scientists,
+    artists, and designers. She has served on many editorial boards, executive committees, and conference committees
+    and is past-president of the Association for Psychological Science. She is fellow of APS, Cognitive Science,
+    SEP, and the Academy of Arts and Sciences. She is the author of Mind in Motion: How Action Shapes Thought, Basic
+    Books, 2019.'
+  date: '2020-01-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-01-10
+  photo: true
+- speaker: David Kirsh
+  affiliation: UC San Diego
+  title: What can HCI learn from Architecture about interaction?
+  abstract: "Architects design structures for people to dwell in, to inhabit. They support social as well as physical\
+    \ interaction. HCI, so far, has concentrated on designing interfaces primarily for people to monitor and control\
+    \ systems. The two fields – HCI and Architecture - operate with different notions of what an interface is and\
+    \ what interaction means.\r\n\r\nI begin with a quick look at the properties of interfaces and the concept of\
+    \ interaction those\r\nproperties support. This shows that there are fundamental differences in the nature of\
+    \ interfaces and interaction found in three types of human-system engagement:\r\n\r\n1. Direct manipulation,\r\
+    \n2. Network, and\r\n3. Architectural or ecological.\r\n\r\nMy main point is that we need to adopt a niche notion\
+    \ of interaction where we are part of an ecology, not on the other side of an `interface' through which we interact.\
+    \ Ecological interaction is more complex, multi-relational and interesting. And niches cannot be defined independently\
+    \ of the agent or agents who inhabit the niche.\r\n\r\nFor HCI and AI to reach its potential, it must be tune\
+    \ in to the social cognition of humans. It must be able to negotiate, share in situation awareness, participate\
+    \ in joint activity, feel or understand emotions, and understand enough about human experience to support positive\
+    \ experience. This is a different sort of interaction than HCI or AI historically has focused on."
+  bio: "David Kirsh is Professor and past chair of the Dept. of Cognitive Science at UCSD. He received a D. Phil.\
+    \ (Oxford), did post-doctoral work at MIT (AI Lab), and held research and Visiting Professor positions at MIT\
+    \ and Stanford Univ. He has written on situated and embodied cognition, how environments can be shaped to simplify/extend\
+    \ cognition, and how space, external representations, our bodies and even manipulable objects become interactive\
+    \ tools for thought. He is currently part time Visiting Professor at the Bartlett School of Architecture UCL,\
+    \ he is Adjunct Prof at Trinity Laban Conservatoire of Music and Dance, London, and President Elect of the Academy\
+    \ of Neuroscience for Architecture. He is currently working on a new\r\ntheory of interaction and visual reasoning."
+  date: '2020-01-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-01-17
+  photo: true
+- speaker: Leila Zia
+  affiliation: Wikimedia Foundation
+  title: Research at the Service of Free Knowledge
+  abstract: 'With roughly 20 billion monthly pageviews, 10 million monthly edits, and almost 50 million articles
+    across 300+ languages, Wikipedia has become a canonical part of the Free Knowledge ecosystem: enabling people
+    to have access to knowledge and empowering them to participate in the discourse of gathering and sharing the
+    sum of all human knowledge. In this presentation, I define Wikipedia''s space in the free knowledge ecosystem
+    and lay out some of the important questions the project faces as it approaches its third decade. I talk about
+    a branch of research to understand and address Wikipedia''s knowledge gaps as well as improving and defending
+    the integrity of knowledge on Wikipedia. I close by sharing some of the open research questions and directions.'
+  bio: "Leila Zia is a Principal Research Scientist and the Head of the Research team at the Wikimedia Foundation,\
+    \ the foundation that operates Wikipedia and its sister projects. Her research interests include quantifying\
+    \ and addressing the gaps of knowledge in Wikipedia and Wikidata, understanding Wikipedia's readers, and studying\
+    \ the contributor diversity on Wikimedia projects. She received her PhD from Stanford University in Management\
+    \ Science and Engineering.\r\n\r\nPhoto attribution: Myleen Hollero [CC BY-SA 3.0].\r\nSource: https://commons.wikimedia.org/wiki/File:Zia,_Leila_Feb_2014.jpg"
+  date: '2020-01-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-01-24
+  photo: true
+- speaker: Lawrence Kim
+  affiliation: Stanford University
+  title: 'Thesis Defense: Designing In-situ Interaction with Ubiquitous Robots'
+  abstract: As robots begin to operate in our personal space and collaborate with us, it is important to investigate
+    how to implement seamless integration of robots to assist humans in every aspect of life. Swarms of cm-scale
+    non-anthropomorphic robots are particularly interesting as their appearance and size enable seamless transition
+    between blending into the environment, becoming "invisible" to users, and performing everyday tasks such as
+    object manipulation through collective means. My research aims toward building and designing human-centered
+    multi-robot platforms that prioritize in-situ interaction with users over task-oriented objectives such as completion
+    time. Specifically, I investigated how to layer expressiveness and intent on top of existing swarm robot motion
+    and sought to understand how humans naturally communicate with and through many robots.
+  bio: Lawrence Kim is a PhD candidate in Mechanical Engineering at Stanford University where he is advised by Sean
+    Follmer. His research lies at the intersection of human-computer interaction, robotics, and haptics with a focus
+    on studying the interaction with multi-robot systems. He has received best paper and best paper honorable mention
+    awards at CHI and UIST, and a Fast Company's honorable mention award in Innovation by Design.  He is also a
+    recipient of a Samsung Scholarship.
+  date: '2020-01-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-01-31
+  photo: true
+- speaker: No talk this week
+  affiliation: No talk this week
+  title: No talk this week
+  abstract: No talk this week
+  bio: No talk this week
+  date: '2020-02-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-02-07
+  photo: true
+- speaker: Gaby Harari
+  affiliation: Stanford University
+  title: Sensing the Behavioral Manifestation of Personality in Daily Life
+  abstract: People around the world own digital media devices (e.g., smartphones, wearables, smart home appliances)
+    that mediate and are in close proximity to their everyday behavior and contexts. These devices contain mobile
+    sensors and metadata logs that can be collected to obtain fine-grained records of personality-relevant information.
+    In this talk, I will present findings from our smartphone sensing studies that show how smartphones can be harnessed
+    to understand and assess individual differences in everyday behavioral tendencies (e.g., talking in person,
+    calling, texting). I will conclude with a discussion of some of the core opportunities and considerations for
+    sensing research, pointing to how sensing will transform our understanding of the behavioral manifestation of
+    personality in the context of people's natural lives.
+  bio: Dr. Gabriella Harari is an Assistant Professor in the Department of Communication at Stanford University,
+    where she leads the Media and Personality Lab. Her research examines how personality is expressed in physical
+    and digital contexts in everyday life. In particular, she studies what digital technologies (e.g., smartphones,
+    social media) reveal about personality, and how digital technologies are changing personality. Dr. Harari completed
+    a Postdoctoral Fellowship and earned her PhD at the Department of Psychology at The University of Texas at Austin.
+    She completed her BA in Psychology & Humanities from Florida International University, where she was also a
+    Ronald E. McNair Scholar. Her work has been published in academic outlets such as Perspectives in Psychological
+    Science, Journal of Personality and Social Psychology, Social Psychological and Personality Science, and the
+    Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT).
+  date: '2020-02-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-02-14
+  photo: false
+- speaker: Susan Fussell
+  affiliation: Cornell University
+  title: Understanding and Supporting Communication Across Language Boundaries
+  abstract: "Computer-mediated communication (CMC) tools and social media potentially allow people to interact fluidly\
+    \ across national, cultural and linguistic boundaries in ways that would have been difficult if not impossible\
+    \ in the past. To date, however, however, much of this potential fails to\r\nbe realized. A single individual\
+    \ is unlikely to be fluent in a wide array of languages. The use of a lingua franca such as English permits\
+    \ a degree of interaction with speakers of other native languages, but it can have negative effects on non-native\
+    \ speakers. Advances in machine translation (MT) and other technologies could allow people to communicate with\
+    \ one another in\r\ntheir native language, but translation errors can create sizeable misunderstandings when\
+    \ MT is used in conversational settings.\r\n\r\nIn a series of studies, my students and I have been exploring\
+    \ the problem space of inter-lingual communication, with the goals of better understanding the challenges of\
+    \ interaction across language boundaries and of informing the design of new tools to support this interaction.\
+    \ I will first describe two interview studies exploring how the need to use a non-native language affects\r\n\
+    communication and coordination in both formal and informal settings. I will then describe several tools we have\
+    \ developed to make MT more usable in everyday conversation and present the results of lab studies evaluating\
+    \ these tools. Taken together, these studies help advance the area of multilingual computer-mediated communication."
+  bio: "Susan R. Fussell is a Professor in the Department of Information Science and Department of Communication\
+    \ at Cornell University. She received her BS degree in psychology and sociology from Tufts University, and her\
+    \ Ph.D. in social and cognitive psychology from Columbia University. Dr. Fussell's primary interests lie in\
+    \ the areas of computer-supported cooperative\r\nwork and computer-mediated communication. Her current projects\
+    \ focus on intercultural and multilingual communication, telepresence robotics, online communication, and tools\
+    \ to promote wellbeing. More information can be found on her website http://sfussell.hci.cornell.edu."
+  date: '2020-02-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-02-21
+  photo: true
+- speaker: Susan Dumais
+  affiliation: Microsoft Research
+  title: Beyond Web Search
+  abstract: Although Web search has transformed how we access many kinds of information, information seeking and
+    search are much broader than this. We all know this, of course, but it's surprising how intuitions/experiences
+    in Web search shape our thinking more generally. I will talk about recent work in email search where just about
+    everything is different than the (personal vs. public info; types of tasks; previous size of collection; level
+    of knowledge and history of interaction; etc.). I will also broaden to newer information seeking with voice,
+    dialog and proactive scenarios.
+  bio: "I am a technical fellow and managing deputy director of MSR AI. My research is at the intersection of information\
+    \ retrieval and human-computer interaction. I am interested in algorithms and interfaces for improved information\
+    \ retrieval, as well as general issues in human-computer interaction.\r\n\r\nI have been at Microsoft Research\
+    \ since July 1997. My current research focuses on gaze-enhanced interaction, the temporal dynamics of information\
+    \ systems, user modeling and personalization, novel interfaces for interactive retrieval, and search evaluation.\
+    \ Previous research studied a variety of information access and management challenges, including personal information\
+    \ management, desktop search, question answering, text categorization, collaborative filtering, interfaces for\
+    \ improving search and navigation, and user/task modeling. I have worked closely with several Microsoft groups\
+    \ (Bing, Windows Desktop Search, SharePoint Portal Server and Office Online Help) on search-related innovations.\r\
+    \n\r\nPrior to coming to Microsoft, I co-developed a statistical method for concept-based retrieval known as\
+    \ Latent Semantic Indexing."
+  date: '2020-02-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-02-28
+  photo: true
+- speaker: Jeff Bigham
+  affiliation: Carnegie Mellon University
+  title: Accessibility and the AI Autumn
+  abstract: AI hype is deflating; what will remain is a rich harvest of human-centered technical work applying machine
+    learning to important problems. This talk introduces current and past work in human-computer interaction and
+    artificial intelligence to make the case that HCI will drive impact in intelligent systems over the near and
+    medium term. In particular, we'll consider applications of AI in access technology, a domain that combines different
+    utility curves for users, resulting early adoption, and yet presents use cases that have to work.
+  bio: Dr. Bigham is excited about the potential for machine learning, driven by deep human-centered work, to adapt
+    systems to the abilities people have and expand the modalities by which we can use our computing systems. He
+    is an Associate Professor and PhD Director in the Human-Computer Interaction and Language Technologies Institutes
+    in the School of Computer Science at Carnegie Mellon University. Like so many these days, he is currently on
+    leave in industry. He leads a research group at Apple in Pittsburgh focused on opportunities for applying AI
+    to hard problems in Accessibility and Sensing.
+  date: '2020-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-03-06
+  photo: true
+- speaker: No talk this week
+  affiliation: No talk this week
+  title: No talk this week
+  date: '2020-03-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-03-13
+  photo: true
+- speaker: Cancelled
+  title: The Spring 2020 HCI Seminar is cancelled
+  date: '2020-03-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-03-23
+  photo: true
+- speaker: Amy Orben
+  affiliation: University of Oxford
+  title: The Sisyphean Cycle of Technology Panics
+  abstract: Widespread concerns about new technologies—whether they be novels, radios, or smartphones—repeatedly
+    reincarnate throughout history. While we laugh about past parents' worries about radio addiction, current concerns
+    about new technologies (e.g., smartphone addiction) routinely engender intense debate and large research investments.
+    Why do we repeatedly become concerned about new technologies? And why should be care? In this talk Dr Amy Orben
+    will introduce her four-step 'Sisyphean Cycle of Technology Panics'  to answer such questions. Her analysis
+    of historical and current examples of technological concerns, will highlight the political, population, and
+    academic factors that interact to cause a repetitive cycle of technology panics to emerge. She will further
+    explain how this cycle renders many research investments and technology policy ineffective and inefficient,
+    to ultimately call for a change in how we approach technology research and policy.
+  bio: Dr Amy Orben is a College Research Fellow at Emmanuel College and the MRC CBU, University of Cambridge, investigating
+    social media use, well-being and mental health in adolescence. Through the analysis of diverse large-scale datasets,
+    her work aims to take a unique longitudinal and developmental perspective on this topic of great scientific,
+    public and policy interest. Alongside her research, Dr Orben campaigns for the adoption of more transparent
+    and open scientific practices having co-founded the global ReproducibiliTea initiative. Before being appointed
+    to College Research Fellow, Dr Orben completed a MA in Natural Sciences at the University of Cambridge and a
+    DPhil in Experimental Psychology at the University of Oxford, for which she was awarded the BPS Award for Outstanding
+    Doctoral Research 2019 and the Understanding Society Young Researcher Prize 2019.
+  date: '2020-09-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-09-18
+  photo: false
+- speaker: Cory Doctorow
+  title: We used to have cake, now all that's left is icing
+  abstract: "When free software licensing was born, software copyrights were essentially nonexistent, software patents\
+    \ didn't exist at all, terms of service weren't enforceable and there was no anti-circumvention law. In other\
+    \ words, you were legally permitted to clone or interoperate with any digital product. Today, we think of free\
+    \ software as a way for a company to say, \"We probably won't sue you if you write code that can interoperate\
+    \ with ours\" - but when free software started, it was more like, \"I know I've got the absolute legal right\
+    \ to reverse engineer all your code and make a competing product, but that's such tedious work. Please, make\
+    \ it easy for me by giving me your source code.\" Back then, free software was icing on the cake. Then they\
+    \ stole the cake and left us hoping for a little icing every now and then.\r\n\r\nThis makes a huge difference\
+    \ because software has eaten the world and shit out a dystopia: a place where Abbot Labs uses copyright claims\
+    \ to stop people with diabetes from taking control over their insulin dispensing and where BMW is providing\
+    \ seat-heaters as an-over-the-air upgrade that you have to pay for by the month. Companies have tried this bullshit\
+    \ since the year dot, but Thomas Edison couldn't send a patent enforcer to your house to make sure you honored\
+    \ the license agreement on your cylinder by only playing it on an Edison phonograph. Today, digital systems\
+    \ offer perfect enforcement for the pettiest, most bullshitty, greediest grifts imaginable."
+  bio: Cory Doctorow (craphound.com) is a science fiction author, activist, and journalist. He is the author of
+    RADICALIZED and WALKAWAY, science fiction for adults, a YA graphic novel called IN REAL LIFE, the nonfiction
+    business book INFORMATION DOESN’T WANT TO BE FREE, and young adult novels like HOMELAND, PIRATE CINEMA and LITTLE
+    BROTHER. His latest book is POESY THE MONSTER SLAYER, a picture book for young readers. His next book is ATTACK
+    SURFACE, an adult sequel to LITTLE BROTHER. He maintains a daily blog at Pluralistic.net. He works for the Electronic
+    Frontier Foundation, is a MIT Media Lab Research Affiliate, is a Visiting Professor of Computer Science at Open
+    University, a Visiting Professor of Practice at the University of North Carolina’s School of Library and Information
+    Science and co-founded the UK Open Rights Group. Born in Toronto, Canada, he now lives in Los Angeles.
+  date: '2020-09-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-09-25
+  photo: false
+- speaker: Nitasha Tiku
+  affiliation: Washington Post
+  title: The Dawn of Tech Worker Disillusionment
+  abstract: "Disillusionment is a powerful motivator and it has been a driving force behind white collar tech workers\
+    \ protesting their employers’ business decisions over the past five years. But what enchanted them in the first\
+    \ place? Why can’t management win them back? And when did Silicon Valley's code of silence start to erode? \r\
+    \n\r\nBased on more than a decade of reporting on the tech industry, Nitasha Tiku will start by mapping the\
+    \ build-up of the employee backlash inside Google. From there, the talk will explore common themes across protests\
+    \ and pushback at different tech companies, including identifying company blind spots and explaining worker\
+    \ strategies, such as using their employers’ PR tactics against them."
+  bio: Nitasha Tiku is The Washington Post's tech culture reporter based in San Francisco. Before joining The Post
+    in 2019, Tiku had a decade of experience helping readers understand how Silicon Valley thinks and operates.
+    Most recently, she was a senior writer for WIRED, where she wrote a magazine cover story about turmoil inside
+    Google during the Trump administration based on interviews with dozens of current and former employees. Tiku
+    has also worked as a staff writer at BuzzFeed News, the Verge, Valleywag, NYmag.com and other places.
+  date: '2020-10-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-10-02
+  photo: false
+- speaker: Jen Mankoff
+  affiliation: University of Washington
+  title: Moving from hobby to application
+  abstract: This talk will explore requirements for the uptake of fabrication in accessibility and medical settings.
+    Our lab has conducted case studies with clinicians, individuals with disabilities, and community organizations
+    in the context of both accessible technology provision and COVID technology provision in the U.S. and abroad.
+    Based on lessons learned in these settings, we discuss requirements for materials, methods, and design tools
+    and some of the technical innovations we have developed to address these needs.
+  bio: Jennifer Mankoff is the Richard E. Ladner Professor in the Paul G. Allen School of Computer Science & Engineering
+    at the University of Washington. Her research is focused on giving people the voice, tools and agency to advocate
+    for themselves.  She strives to bring both structural and personal perspectives to her work. For example, her
+    work in fabrication of accessible technologies considers not only innovative tools that can enable individual
+    makers but also the larger clinical and sociological challenges to disseminating and sharing designs. Jennifer
+    received her PhD at Georgia Tech, advised by Gregory Abowd and Scott Hudson, and her B.A. from Oberlin College.
+    She is a member of the CHI Academy, a Sloan Fellow, and an IBM Faculty Fellow. She previously held faculty positions
+    in UC Berkeley’s EECS department and Carnegie Mellon’s HCI Institute.
+  date: '2020-10-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-10-09
+  photo: false
+- speaker: Hrvoje Benko
+  affiliation: Facebook Reality Labs
+  title: The Future of Mixed Reality Interactions
+  abstract: The vision of always-on Mixed Reality interfaces that can be used in a continuous fashion for an entire
+    day, depends on solving many difficult problems including display technology, comfort, computing power, batteries,
+    localization, tracking, and spatial understanding. However, solving all those will not bring us to a truly useful
+    experience unless we also solve the fundamental problem of how to effectively interact in Mixed Reality. I believe
+    that the solution to the MR interaction problem requires that we combine the approaches from interaction design,
+    perceptual science, and machine learning, to yield truly novel and effective MR input and interactions. Such
+    interfaces will need to be adaptive to the user context, believable, and computational in nature. We are at
+    the exciting point in the technology development curve where there are still few universally accepted standards
+    for MR input, which leaves a ton of opportunities for both researchers and practitioners.
+  bio: 'Hrvoje Benko is a Director of Research Science at Facebook Reality Labs Research, working on novel interactions,
+    devices and interfaces for Augmented and Virtual Reality. He leads a multi-disciplinary organization that includes
+    scientists and engineers with expertise in HCI, computer vision, machine learning, AI, neuroscience, robotics
+    and cognitive psychology. His interests span AR/VR, haptics, new input form factors and devices, as well as
+    touch and freehand gestural input. He coauthored more than 60 scientific papers and journal articles and has
+    served as General Chair (2014) and Program Chair (2012) of the ACM User Interface Systems and Technology conference.
+    He also served as the Information Director and the Associate Editor for the TOCHI Journal, the premiere journal
+    in the HCI field. Prior to his current role, he was a principal researcher at Microsoft Research and has contributed
+    to products including Microsoft Touch Mouse, Surface, and Hololens. More detail can be found on his website:
+    http://www.hrvojebenko.com/.'
+  date: '2020-10-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-10-16
+  photo: false
+- speaker: Lisa Welchman
+  affiliation: Digital Governance
+  title: Building Safe Digital Products
+  abstract: "In its zest for innovation, the digital maker community, like new technology communities of the past,\
+    \ often does not consider its products and services' full impact. Makers have adopted agile methodologies that\
+    \ measure product readiness by a narrow set of criteria. And global markets reward digital-first businesses\
+    \ the attract a large customer base in a short time. In this culture and environment, sometimes products and\
+    \ services are launched without considering how they will be governed and whether they are safe for widespread\
+    \ use by consumers or society. \r\n\r\nIn this talk, Lisa Welchman defines and discusses the role of digital\
+    \ safety. She references and draws comparisons to historical consumer safety practices-- those that have been\
+    \ self-imposed by makers and those imposed by governments and society.  She will talk about the structure and\
+    \ nature of development teams and how to ensure that founders and executives play their part in ensuring the\
+    \ products they develop and promote are fit for use and safe. She will conclude by examining the impact and\
+    \ efficacy of applying safety checks during each digital product development process phase."
+  bio: "Lisa helps organizations create intentional and safe online experiences by helping them mature how they\
+    \ govern the products and services they build. Lisa has been working with the Web since 1995. In her early years\
+    \ in Silicon Valley, she coded pages for Netscape and worked at Cisco Systems, where she contributed to the\
+    \ design of some of the first web content management systems. In 1999, Lisa started a management consultancy\
+    \ that focused on large scale web management and digital governance and has weathered two acquisition cycles.\
+    \ \r\n\r\nLisa is a pioneer in the field of digital governance. As a management consultant, her clients have\
+    \ included national governments, NGOs, and some of the world's largest for-profit businesses in the world. She\
+    \ speaks internationally on topics related to digital governance and the role of the information work in a global\
+    \ society. Lisa is the author of Managing Chaos: Digital Governance by Design, and is the co-author of Designing\
+    \ For Safety, which will be released in 2021."
+  date: '2020-10-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-10-23
+  photo: false
+- speaker: Alexandra To
+  affiliation: Northeastern University
+  title: Designing to Empower Marginalized Communities through Social Technology
+  abstract: Technology frequently marginalizes people from underrepresented and vulnerable groups; more and more,
+    we’re learning how social media platforms, AI systems, machine learning algorithms, video games, etc., can enact,
+    amplify, or perpetuate discrimination based on dimensions of identity such as race, gender, and sexuality. In
+    this talk, I will share several studies within a project that exemplify the methods I use for gathering personal
+    narratives of marginalization and for developing and evaluating empowering games and social technologies. The
+    CARE (coping after racist experiences) project uses interactive narratives to study how people experience, cope
+    with, and seek support for interpersonal racism such as racist microaggressions. I will share qualitative interviews,
+    user testing, and participatory design work that brings people from marginalized backgrounds to the table in
+    designing for a more empowered future. I will end by proposing several promising avenues for future work that
+    extends my work adapting critical race theory to HCI and games research.
+  bio: "Alexandra To is an Assistant Professor at Northeastern University jointly appointed in the Art + Design\
+    \ (Games) department in the College of Art, Media, and Design and the Khoury College of Computer Science. Her\
+    \ core research interests are in studying and designing social technologies to empower people in marginalized\
+    \ contexts. She uses qualitative methods to gather counterstories and participatory methods to design for the\
+    \ future. Her most recent research focuses on examining the barriers and challenges of seeking social support\
+    \ following racist experiences. She additionally has extensive experience leading teams of educational game\
+    \ designers and has designed award-winning games. She has received multiple ACM Best Paper awards and published\
+    \ at CHI, UIST, CSCW, CHI Play, ToDiGRA, and DIS.\r\n\r\nAlexandra is a racial justice activist, a critical\
+    \ race scholar, game designer, and an organizer of the Pittsburgh Racial Justice Summit. She received her PhD\
+    \ in Human-Computer Interaction from Carnegie Mellon University. She previously received a B.S. and M.S. in\
+    \ Symbolic Systems from Stanford University with a focus on Human-Computer Interaction and a minor in Asian\
+    \ American Studies. In her free time she both DM's (dungeon-masters) and plays in several D&D campaigns."
+  date: '2020-10-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-10-30
+  photo: false
+- speaker: Jane E
+  affiliation: Stanford University
+  title: 'Artistic Vision: Providing Contextual Guidance for Capture-Time Decisions'
+  abstract: With the increased popularity of cameras, more and more people are interested in learning photography.
+    However, few have access to in-person classes to help improve upon their artistic skills. Inspired by critique
+    sessions common in these art practice classes, my research proposes new camera interfaces that provide contextual
+    feedback to aid users in learning elements of photography. We provide this feedback as additional information
+    for the user at capture-time through interactively visualizing results of image processing algorithms. In designing
+    these interfaces, we aim to provide feedback that allows users to maintain creative freedom while producing
+    photos that they believe are higher quality.
+  bio: Jane E is a PhD candidate in Computer Science at Stanford University, where she is co-advised by James Landay
+    and Pat Hanrahan. Her research lies at the intersection of human-computer interaction and computer graphics
+    with a focus on designing tools to support creativity, especially for non-expert creators. She is grateful to
+    have been supported by grants from the Brown Institute for Media Innovation, Hasso Plattner Institute, and Microsoft
+    Research. Jane received her BSE from Princeton University in 2012.
+  date: '2020-11-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-11-06
+  photo: false
+- speaker: CANCELED
+  title: CANCELED
+  abstract: CANCELED
+  bio: CANCELED
+  date: '2020-11-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-11-13
+  photo: true
+- speaker: Mira Dontcheva
+  affiliation: Adobe Research
+  title: Video is the Core Communication Tool of the Future
+  abstract: Capturing and sharing video is now easier than ever. Yet consuming and creating with video remains hard.
+    Our video interfaces today are still rooted in a timeline and force users to deal with individual frames despite
+    advances in video understanding that now show who is in a video, what they are saying, and how they feel. In
+    this talk Mira will present a framework for understanding common video tasks followed by research projects that
+    point to possibilities for future video interaction.
+  bio: Mira is principal scientist and research manager at Adobe leading research in Human Computer Interaction
+    (HCI). Her mission is to democratize creativity building new tools that make creative tasks easier, more fun,
+    and more accessible to a wider audience. She is passionate about social creativity, multimodal interaction,
+    and experiences at the intersection of the physical and digital world. Mira completed her PhD and MS in Computer
+    Science at the University of Washington and her BSE in Computer Engineering at the University of Michigan.
+  date: '2020-11-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2020-11-20
+  photo: false

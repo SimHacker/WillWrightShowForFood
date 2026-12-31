@@ -1,0 +1,861 @@
+# The Stanford HCI seminar (CS547), 1995: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 1995
+talks:
+- speaker: Yoav Shoham
+  affiliation: Stanford Computer Science and Interval Research
+  title: Software Agents in Academia and Industry
+  abstract: "<P> </P>\r\n  <P>In 1989 I coined the term Agent Oriented Programming to denote\r\n  a novel approach\
+    \ to the design of distributed software. In the\r\n  period since then, terms such as 'software agents,' 'softbots,'\r\
+    \n  and 'knowledge robots' (or 'knobots'), sometimes coupled with\r\n  the adjective 'intelligent,' have gained\
+    \ much currency. In addition\r\n  to continuing my own research, in the past two years I have spent\r\n  some\
+    \ time understanding the various agent-related activities\r\n  in academia and industry. In the seminar I plan\
+    \ to share my current\r\n  understanding and conclusions.</P>"
+  bio: "<P>Yoav Shoham received his PhD in Computer Science from Yale\r\n  University in 1987, and is now an Associate\
+    \ Professor in the\r\n  Computer Science Department of Stanford University. His past\r\n  work was devoted largely\
+    \ to formalizing commonsense notions such\r\n  as time, action, causation, and mental attitudes such as knowledge\r\
+    \n  and belief. His interests today lie in ascribing mental qualities\r\n  to machines, and in applying the\
+    \ notions of social laws and conventions\r\n  in computational settings. In particular, in 1989 Shoham coined\r\
+    \n  the term Agent Oriented Programming, and has been trying to understand\r\n  it ever since.</P>"
+  date: '1995-01-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-01-13
+  photo: true
+- speaker: Marti Hearst
+  affiliation: Xerox PARC
+  title: Context and structure in full-text information access
+  abstract: "<P> </P>\r\n  <P>Until recently there has been little research on information\r\n  access from full-length\
+    \ texts (as opposed to titles, abstracts\r\n  and newswire articles). I suggest that full-text documents be\r\
+    \n  characterized according to the structure of their content, that\r\n  is, as a set of main topics that occur\
+    \ throughout the length\r\n  of the text, and a sequence of local subtopical discussions.\r\n  I have developed\
+    \ an algorithm, called TextTiling, that uses lexical\r\n  frequency information to partition expository texts\
+    \ according\r\n  to subtopic structure, and whose results correspond well to human\r\n  judgments.</P>\r\n \
+    \ <P>An important aspect of information access is the display of\r\n  retrieval results. Most systems use inter-document\
+    \ similarity\r\n  as a criterion for display, via clustering or some version of\r\n  the vector space similarity\
+    \ measure. However, inter-document\r\n  similarity measures that work well for short texts and abstracts\r\n\
+    \  are often inappropriate for long texts. As an alternative, I\r\n  present a new graphical search tool, called\
+    \ TileBars, which uses\r\n  term distribution information to show the relationship between\r\n  the subtopic\
+    \ structure of the retrieved texts and the terms of\r\n  the query. TileBars use TextTiles to simultaneously\
+    \ and compactly\r\n  display query term frequency, query term distribution and relative\r\n  document length,\
+    \ providing an informative alternative to ranking\r\n  long texts according to their overall similarity to a\
+    \ query.</P>\r\n  <P>I have recently completed a set of experiments on a large\r\n  full-text collection that\
+    \ show that term distribution and overlap\r\n  constraints, such as those used in the TileBar search interface,\r\
+    \n  can significantly improve retrieval results using standard measurement\r\n  criteria.</P>"
+  bio: "<P>Marti Hearst completed her PhD in Computer Science at UC Berkeley\r\n  in April 1994 and is now a member\
+    \ of the research staff at Xerox\r\n  PARC. Her research interests include intelligent information\r\n  access,\
+    \ corpus-based computational linguistics, user interfaces,\r\n  and psycholinguistics.</P>"
+  date: '1995-01-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-01-20
+  photo: true
+- speaker: Eviatar Shafrir
+  affiliation: Hewlett-Packard
+  title: 'Information Playgrounds: Local Metaphors for Interactive Information A Visual Design Perspective'
+  abstract: "<P> </P>\r\n  <P>In August 1994, for the Stanford Research Workshop on the\r\n  World Wide Web, I wrote:</P>\r\
+    \n  <DL>\r\n    <DD>The World Wide Web has opened the door to InfoTravel. With\r\n    our favorite 'Mosaic'\
+    \ or 'Cello' brand InfoCars we take off and\r\n    explore InfoSpace. Whatever metaphor we use to describe our\
+    \ online\r\n    adventures, we are forced to experience them through the windshield\r\n    of this, that, or\
+    \ yet another aging Desktop. Furthermore, the\r\n    information exhibits behave as static Documents in Application\r\
+    \n    windows. <BR>\r\n<BR>\r\n    <DD>While each Desktop is populated with overlapping Windows,\r\n    displaying\
+    \ dynamic contents and of elastic size, our InfoCars\r\n    windshields expose us only to Documents where the\
+    \ contents are\r\n    tiled, scrolled, and static. In addition, we are not really travelling\r\n    since there\
+    \ is no continuous motion in HyperSpace. We can only\r\n    jump from one InfoStop to the next and most times\
+    \ without ample\r\n    guidance or expectation of what's ahead. <BR>\r\n<BR>\r\n    <DD>At each InfoStop the\
+    \ information itself is now active, hot,\r\n    and live. This creates an Interaction Dissonance between Desktop\r\
+    \n    behaviors (inside the InfoCar's Dashboard and around its windshield)\r\n    and local navigation and interaction\
+    \ metaphors unique to each\r\n    InfoStop (visible through the windshield). Since there is no\r\n    InfoGovernment\
+    \ to standardize highway signage, the Information\r\n    Designer must now perform road construction as well\
+    \ as emergency\r\n    road service duties for bewildered travelers.\r\n  </DL>\r\n  <P>More than a year has\
+    \ elapsed since the World Wide Web made\r\n  national press. We have become experienced InfoTravelers and\r\n\
+    \  have accrued enough frequent Web Surfing Miles allowing us to\r\n  recognize by audio-print alone the presidential\
+    \ cat from the\r\n  alley variety.</P>\r\n  <P>The government-owned car industry (NCSA) with its standard-issue\r\
+    \n  car (Mosaic) has been privatized resulting in widely divergent\r\n  cruising experiences. Since last summer\
+    \ Netscape has introduced\r\n  limited 2-D layout, faster access, and low-and-behold: blinking!\r\n  However\
+    \ the onus of creating meaningful experiences with information\r\n  found on the World Wide Web still rests\
+    \ with its creators and\r\n  designers.</P>\r\n  <P>As an interaction designer working with professionals creating\r\
+    \n  information and having to answer to consumers seeking to use\r\n  and understand that information I seek\
+    \ to address the following\r\n  questions:</P>\r\n  <UL>\r\n    <LI>What is the difference between information\
+    \ found online and\r\n    the same information available in other familiar forms?\r\n    <LI>How are we interacting\
+    \ with information at each InfoStop\r\n    once we get there?\r\n  </UL>\r\n  <P>Today, I would like to introduce\
+    \ to you the concept of Information\r\n  Playgrounds. I coined this term to describe custom information\r\n\
+    \  experiences constructed for interactive online media such as\r\n  the World Wide Web.</P>\r\n  <DL>\r\n \
+    \   <P>Information Playgrounds are:\r\n    <DD>1. information stops containing one or more live documents,\r\
+    \n    <DD>2. sharing a single coherent metaphor of use,\r\n    <DD>3. ideally containing encapsulated interactions,\r\
+    \n    <DD>4. presenting a well-defined scope of activity,\r\n    <DD>5. and producing tangible results.\r\n\
+    \  </DL>\r\n  <P>While the search goes on for an all-encompassing Unified Interaction\r\n  Metaphor Theory,\
+    \ distributed information webs demonstrate the\r\n  need and appropriateness for multiple local access metaphors.\r\
+    \n  Interactions are manifestations of how we perceive information.\r\n  An ideal playground will make a single\
+    \ trip across the Web, from\r\n  server to browser, complete with all its interactivity. Not a\r\n  spreadsheet\
+    \ - but how about a calculator? Not a chess game -\r\n  but how about Solitaire? Once inside a playground, users\
+    \ assume\r\n  a single interaction metaphor. Operating accordingly, they expect\r\n  a concise set of 'things\
+    \ to do': here I can search and retrieve\r\n  abstracts; this is a music library; and this is a candy shop,\r\
+    \n  now I can order some brownies.</P>\r\n  <P>It is the experience of 'playing' with live information over\r\
+    \n  time, tweeking it, poking it here, test-casing it there, that\r\n  users take with them from an Information\
+    \ Playground. Users seek\r\n  validation by extracting information they already know. They\r\n  are then willing\
+    \ to TRUST results to questions whose answers\r\n  they didn't know. Combining live information with time spent\r\
+    \n  by users interacting with it produces information experiences,\r\n  which are the tangible results of Information\
+    \ Playgrounds.</P>\r\n  <P>Since each Information Playgrounds has its own rules, look,\r\n  feel, and clientele,\
+    \ the independent, colorful, multi-facet spirit\r\n  of the World Wide Web is preserved. At the same time it\
+    \ is possible\r\n  to package widely varying Information Playgrounds and 'bind'\r\n  them, if you will, into\
+    \ published volumes of interactive information\r\n  representing large organizations communicating with diverse\
+    \ visitor\r\n  bases.</P>\r\n  <P>Using overhead and online examples my talk:</P>\r\n  <UL>\r\n    <LI>will\
+    \ point the dissonance in metaphors found between InfoSpace\r\n    and Desktops mentioned in the abstract from\
+    \ last summer,\r\n    <LI>highlight some differences between information found online\r\n    and that found\
+    \ in other mediums,\r\n    <LI>describe navigation metaphors used to 'bind' diverse information\r\n    sources\
+    \ and 'publish' them on the World Wide Web,\r\n    <LI>and focus on the design challenges and potential of Information\r\
+    \n    Playgrounds.\r\n  </UL>"
+  bio: "<P>Eviatar (Ev) Shafrir, M.Sc. (Scorpio, born 1958) is a visual\r\n  interaction designer with the User\
+    \ Interaction Design group at\r\n  Hewlett-Packard in Sunnyvale, California. He holds a B.Sc. degree\r\n  in\
+    \ Mathermatics and Computer Science from the Hebrew University\r\n  of Jerusalem and a M.Sc. degree in Engineering\
+    \ Management from\r\n  Stanford University. He is the senior designer reponsible for\r\n  the visual appearance\
+    \ and behavior of <A HREF=\"http://www.hp.com/\">Access\r\n  HP.</A></P>\r\n  <P>His design interests include\
+    \ non-latin screen-font creation,\r\n  custom software components, and off-the-wall visual metaphors\r\n  for\
+    \ hard-to-swallow software interfaces. Ev is a member of SIGCHI\r\n  and of the Association for Software Design.\
+    \ His latest co-authored\r\n  article regarding online information design titled \"Blazing\r\n  the Trail\"\
+    \ appears in the January 1995 issue (volume\r\n  27 number 1) of the SIGCHI Bulletin.</P>"
+  date: '1995-01-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-01-27
+  photo: true
+- speaker: Barbara Hayes Roth
+  affiliation: Stanford Knowledge Systems Laboratory
+  title: Directed Improvisation by Computer Characters
+  abstract: "<P> </P>\r\n  <P>\"Directed improvisation\" is a paradigm for human-computer\r\n  interaction. Directors\
+    \ (who may be human users or other computer\r\n  programs) guide the behavior of computer characters with abstract\r\
+    \n  instructions that establish skeletal narrative structures and\r\n  weak constraints on the desired behaviors.\
+    \ The characters work\r\n  together to improvise a course of behavior that conforms to the\r\n  structure, meets\
+    \ the constraints, and achieves other performance\r\n  objectives. Thus, characters follow directions, but may\
+    \ also\r\n  enhance performance, while surprising and engaging users with\r\n  their improvisations along the\
+    \ way.</P>\r\n  <P>Directed improvisation is similar in spirit to previous work\r\n  on instructable agents,\
+    \ multi-agent systems, advanced programming\r\n  languages, and object-oriented simulation. Following this earlier\r\
+    \n  work, directed improvisation aims to employ more abstract directions\r\n  to guide more discretionary behavior\
+    \ by more complete computer\r\n  characters.</P>\r\n  <P>We believe that computer characters capable of performing\r\
+    \n  directed improvisation will be useful elements of diverse applications,\r\n  especially applications in\
+    \ education, the arts, and entertainment.\r\n  We are developing a technology that combines a supporting agent\r\
+    \n  architecture with configurable components to facilitate efficient\r\n  and economical development of a variety\
+    \ of specific characters\r\n  for different applications. Our approach incoporates media-independent\r\n  interfaces,\
+    \ so that a given character's \"mind\" can\r\n  be embodied in animation, virutal reality, text, or other media.</P>\r\
+    \n  <P>Our current testbed application is a \"virtual theater,\"\r\n  in which animated characters take direction\
+    \ to improvise episodes\r\n  of physical and verbal behaviors. To be effective, the characters\r\n  also must\
+    \ exhibit simple intelligence, life-like qualities, and\r\n  improvisational expertise. Within the virtual theater,\
+    \ we conceive\r\n  several specific modes of interaction: animated puppets, animated\r\n  actors, collaborative\
+    \ playcrafting, improv troupe, improv direction,\r\n  and interactive story. In all of these modes, directed\
+    \ improvisation\r\n  offers users (in our case, children) the combined pleasures of\r\n  directing the creation,\
+    \ re-telling, or re-experiencing of a story,\r\n  while being delighted by the characters' unpredictable improvisations\r\
+    \n  within the story structure. In addition to its use as an experimental\r\n  testbed, the virtual theater\
+    \ is a promising paradigm for several\r\n  kinds of commercial applications: experience-based learning environments,\r\
+    \n  new kinds of computer games, a new medium for artistic self-expression,\r\n  or a new form for interactive\
+    \ story experience.</P>"
+  bio: "<P>Barbara Hayes-Roth has been Senior Research Scientist in Computer\r\n  Science at Stanford since 1982.\
+    \ Previously, she was Senior Computer\r\n  Scientist at the Rand Corporation and Member of Technical Staff\r\
+    \n  at Bell Laboratories. She holds BA (1971, Boston University),\r\n  MS (1973, University of Michigan), and\
+    \ PhD (1974, University\r\n  of Michigan) degrees in Cognitive Psycholgy. Dr. Hayes-Roth developed\r\n  the\
+    \ \"dynamic control architecture\" (embodied in the\r\n  BB1 software), which supports the development of computer\
+    \ agents\r\n  that explicitly reason about, plan, and control their own behavior\r\n  in response to run-time\
+    \ conditions. Dr. Hayes-Roth has collaborated\r\n  with domain experts to develop experimental agents for: modeling\r\
+    \n  protein structures, designing construction site layouts, monitoring\r\n  medical patients, monitoring plant\
+    \ control and manufacturing\r\n  equipment, controlling autonomous robots, and more recently,\r\n  controlling\
+    \ improvisational computer characters. She has published\r\n  over 100 scientific articles and is a former Councillor,\
+    \ current\r\n  Conference Chair, and a Fellow of the AAAI.</P>"
+  date: '1995-02-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-02-03
+  photo: true
+- speaker: Nancy Frishberg
+  affiliation: Apple Computer
+  title: Sign Language Interfaces
+  abstract: "<P>with a guest appearance by RALPH, shown by David L. Jaffe,\r\n  Palo Alto VA Hospital (<A HREF=\"\
+    mailto:jaffe@roses.stanford.edu\">jaffe@roses.stanford.edu</A>)</P>\r\n  <P> </P>\r\n  <P>Surveying current\
+    \ work in computer-based methods for teaching,\r\n  learning, storing, retrieving and manipulating sign language\r\
+    \n  forms offers a new window on questions of human-computer interaction,\r\n  natural language processing and\
+    \ gesture generation and recognition.\r\n  The sign languages referred to are fully formed natural languages\r\
+    \n  linked to cultural values and social behaviors in deaf communities.</P>\r\n  <P>Collaborations between technology\
+    \ specialists and sign language\r\n  specialists could result in truly useful and usable applications.\r\n \
+    \ Understanding the expected audiences and settings of use as well\r\n  as choices in technology are crucial\
+    \ to interface design. Are\r\n  we designing for hearing literate adults learning a second language\r\n  at\
+    \ home or deaf children with limited experience in any language\r\n  using equipment at school? Do we need random\
+    \ access to lots of\r\n  full screen video or will a smaller video display mixed with\r\n  live camera work\
+    \ better? How does the content developer's interface\r\n  differ from the ultimate user's interface? One positive\
+    \ development\r\n  is number of sign language interface projects which include deaf\r\n  people as part of the\
+    \ design and implementation teams. Equally\r\n  exciting is the fact that projects are no longer only experimental,\r\
+    \n  but are reaching maturity and coming into the marketplace.</P>\r\n  <P>Projects in notation and transcription\
+    \ systems, first and\r\n  second language acquisition, dictionary making, non-text representations\r\n  and\
+    \ displays from the U.S. and nearly a dozen other countries\r\n  will be described, demonstrated or sampled\
+    \ on videotape. In addition,\r\n  we will consider some experiments in automatic recognition of\r\n  sign languages\
+    \ and electronic transmission of signing. And, we'll\r\n  enjoy a live demo of RALPH, a computer-controlled\
+    \ electromechanical\r\n  hand that produces fingerspelling for people who are deaf-blind.</P>"
+  bio: "<P>NANCY FRISHBERG has written and spoken extensively on sign\r\n  language, interpreting, language teaching\
+    \ and evaluation for\r\n  the past twenty-five years. Frishberg holds a Ph.D. in linguistics\r\n  from UCSD,\
+    \ is a certified sign language interpreter and instructor.\r\n  Her book, \"Interpreting: An Introduction\"\
+    , is the primary\r\n  text for sign language interpreter instruction in the U.S.</P>\r\n  <P>A former academic,\
+    \ she has been involved in technology work\r\n  for the past decade. Her work on multimedia interfaces and usability\r\
+    \n  from IBM's Watson Research Center has been presented at CHI and\r\n  won an IICS award. She is currently\
+    \ with Apple's Newton Licensing\r\n  Programs. She also serves on the board of the Association for\r\n  Software\
+    \ Design.</P>\r\n  <P>RALPH will be shown by DAVID L. JAFFE of the VA Medical Center,\r\n  Palo Alto.</P>"
+  date: '1995-02-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-02-10
+  photo: true
+- speaker: Pavel Curtis
+  affiliation: Xerox PARC
+  title: The Internet at the Turn of the Millenium
+  abstract: "<P> </P>\r\n  <P>We keep hearing about the net and the millions of new people\r\n  using it every day,\
+    \ so why don't I ever run into any of them\r\n  there? Current visions of the \"National Information Infrastructure\"\
+    \r\n  make it sound like a big, vacant reference library. Instead,\r\n  it should be more like a town, with\
+    \ many people interacting with\r\n  each other as they go about their activities.</P>\r\n  <P>I'll talk about\
+    \ our research into the design and construction\r\n  of 'network places', including a discussion of Jupiter,\
+    \ our current\r\n  system based around multimedia extensions to a MUD, and the Fabric,\r\n  our vision for the\
+    \ next system, intended to scale to the size\r\n  of the full Internet.</P>"
+  bio: "<P>Dr. Pavel Curtis has been a member of the research community\r\n  at the Xerox Palo Alto Research Center\
+    \ since 1983, during which\r\n  time he has worked on aspects of the Smalltalk-80, Interlisp-D/Xerox\r\n  Lisp,\
+    \ and Cedar programming environments and on other projects\r\n  mostly related to the design and implementation\
+    \ of programming\r\n  languages, including leadership of the SchemeXerox project exploring\r\n  large-scale\
+    \ software development in the Scheme programming language.\r\n  He is the founder and chief administrator of\
+    \ LambdaMOO, one of\r\n  the most popular recreational social virtual realities on the\r\n  Internet. His current\
+    \ work centers on the Social Virtual Reality\r\n  project, investigating the implementation, applications, and\r\
+    \n  implications of systems that allow multiple simultaneous users\r\n  to communicate and interact in pseudo-physical\
+    \ surroundings.</P>"
+  date: '1995-02-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-02-17
+  photo: true
+- speaker: Jock D. Mackinlay
+  affiliation: User Interface Research Group, Xerox Palo Alto Research Center
+  title: 'Butterfly: An Organic User Interface For Searching Citation Links'
+  abstract: "<P> </P>\r\n  <P>Butterfly is an Information Visualizer application for accessing\r\n  DIALOG's Science\
+    \ Citation databases across the Internet. Network\r\n  information often involves slow access that conflicts\
+    \ with the\r\n  use of highly-interactive information visualization. Butterfly\r\n  addresses this problem,\
+    \ integrating search, browsing, and access\r\n  management via four techniques:</P>\r\n  <OL>\r\n    <LI>visualization\
+    \ supports the assimilation of retrieved information\r\n    and integrates search and browsing activity,\r\n\
+    \    <LI>automatically-created ``link-generating'' queries assemble\r\n    bibliographic records that contain\
+    \ reference information into\r\n    citation graphs,\r\n    <LI>asynchronous query processes explore the resulting\
+    \ graphs\r\n    for the user, and\r\n    <LI>process controllers allow the user to manage these processes.\r\
+    \n  </OL>\r\n  <P>Our positive experience with the Butterfly implementation\r\n  suggests a general approach\
+    \ for information access, called \"Organic\r\n  User Interfaces for Information Access\", in which a virtual\r\
+    \n  landscape grows under user control as information is accessed\r\n  automatically.</P>"
+  bio: "<P>Jock D. Mackinlay joined Xerox PARC after receiving a Ph.D.\r\n  in 1986 from Stanford University on\
+    \ the automatic design of graphical\r\n  presentations of relational information. For the last five years,\r\
+    \n  he has been collaborating with Stuart Card and George Robertson\r\n  on the Information Visualizer (IV),\
+    \ an information visualization\r\n  application based on 3D graphics and interactive animation.</P>"
+  date: '1995-02-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-02-24
+  photo: true
+- speaker: Jonathan Steuer
+  affiliation: Cyborganic Media
+  title: 'Combining Content and Community: The Potential and Pitfalls of WWW Publishing'
+  abstract: "<P> </P>\r\n  <P>In August, 1993, the newly-launched Wired magazine\r\n  decided to pursue Internet-based\
+    \ publishing. On October 27, 1994,\r\n  Wired begat <A HREF=\"http://www.hotwired.com/\">HotWired</A>,\r\n \
+    \ one of the first commercially-supported content-oriented sites\r\n  on the World Wide Web. The goal was to\
+    \ create a new kind of online\r\n  space, one that both permitted traditional magazine-like distribution\r\n\
+    \  of content, and one that served as a discussion space in which\r\n  readers could interact with each other,\
+    \ and with the architects\r\n  of their online environment, in novel and meaningful ways. In\r\n  other words,\
+    \ the goal was to combine content and community via\r\n  the Web.</P>\r\n  <P>These goals were achieved with\
+    \ varying degrees of success.\r\n  This presentation will address the difficulties of Web publishing\r\n  in\
+    \ relation to these goals, highlighting in particular the following:</P>\r\n  <UL>\r\n    <LI>The difficulty\
+    \ of integrating top-down and bottom-up content\r\n    structures\r\n    <LI>Interface and information design\
+    \ problems\r\n    <LI>Lessons learned about integrating content and community\r\n    <LI>How these lessons can\
+    \ be applied to new kinds of online spaces\r\n  </UL>"
+  bio: "<P><A HREF=\"http://www.cyborganic.com/People/jonathan/\">Jonathan\r\n  Steuer</A> led the construction\
+    \ and development of HotWired,\r\n  Wired Magazine's successful new World Wide Web-based publication.\r\n  Jonathan\
+    \ led online activities for Wired from September, 1993\r\n  through December, 1994, and has been involved in\
+    \ getting Wired\r\n  wired since the magazine's launch in January, 1993.</P>\r\n  <P>He has been on the Net\
+    \ and attending PCD seminars since 1989,\r\n  and is very interested in the social implications of networked\r\
+    \n  interactive media. His company, Cyborganic Media, hopes to launch\r\n  the Cyborganic Clubhouse, and integrated\
+    \ real / virtual community\r\n  space, some time in 1995.</P>\r\n  <P>Jonathan received his BA from Harvard\
+    \ University in June,\r\n  1988, and his Ph. D. in Communication Theory and Research from\r\n  Stanford University\
+    \ in January, 1995. As a graduate student,\r\n  he helped found the Social Responses to Communication Technologies\r\
+    \n  research group with Professors Clifford Nass and Byron Reeves.\r\n  Some of this work has become the cornerstone\
+    \ for Microsoft's\r\n  new \"social interface\" operating system, \"Bob.\"</P>"
+  speaker_url: http://www.cyborganic.com/People/jonathan/
+  date: '1995-03-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-03-03
+  photo: true
+- speaker: John Lamping||Ramana Rao
+  affiliation: Xerox Parc||Xerox Parc
+  title: Visualizing Large Information Structures using Focus+Context Techniques
+  abstract: "<P> </P>\r\n  <P>In the last few years, Information Visualization research\r\n  at PARC and elsewhere\
+    \ has explored the application of interactive\r\n  graphics and animation technology to visualizing and making\
+    \ sense\r\n  of larger information sets than would otherwise be practical.\r\n  A common strategy of this research\
+    \ has been the use of Focus+Context\r\n  (or Fisheye) techniques, in which detailed views of particular\r\n\
+    \  parts of an information set are blended in some way with a view\r\n  of the overall structure of the set\
+    \ and operations for dynamic\r\n  manipulation are provided. In this talk, we will present an account\r\n  of\
+    \ focus+context techniques and then spend more time on two particular\r\n  visualizations for dealing with large\
+    \ tables and hierarchies\r\n  respectively: the Table Lens and the Hyperbolic Tree Browser.</P>"
+  bio: "<P>Ramana Rao has worked at the Xerox Palo Alto Research Center\r\n  (PARC) since 1986. His research has\
+    \ focused primarily on user\r\n  interfaces for information access and visualization, paper user\r\n  interfaces\
+    \ and document imaging, object-oriented programming\r\n  and window systems. He is one of the principle designers\
+    \ of the\r\n  Common Lisp Interface Manager, a user interface programming interface\r\n  standard for Common\
+    \ Lisp. Prior to joining PARC, Ramana worked\r\n  at a startup company that developed presentation graphics\
+    \ applications\r\n  for the IBM PC and a consulting company that designed and built\r\n  a fault-tolerant file\
+    \ server for a major minicomputer company.\r\n  Ramana received his BS and MS degrees in computer science and\r\
+    \n  engineering from MIT.</P>\r\n  <P>John Lamping has been working at PARC since he received his\r\n  PhD from\
+    \ Stanford in 1987 (supervised by Terry Winograd). He\r\n  works on separating out various issues that are typically\
+    \ entangled\r\n  in computer science. His dissertation was about allowing first\r\n  class objects to retain\
+    \ some free parameters without operations\r\n  on the objects having to be aware of that fact. He's worked on\r\
+    \n  substitution without copying, closures without a commitment to\r\n  implementation, methods without a commitment\
+    \ to classes, natural\r\n  language semantics without a commitment to syntax, and graphics\r\n  without a commitment\
+    \ to Euclidean space.</P>"
+  date: '1995-03-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-03-10
+  photo: true
+- speaker: Tom Moran
+  affiliation: Xerox Parc
+  title: Implicit Structures for Pen-Based Systems Within a Freeform Interaction Paradigm
+  abstract: "<P> </P>\r\n  <P>Computer systems impose formal sets of concepts on their users.\r\n  In many situations,\
+    \ such as intellectual and collaborative work,\r\n  systems are almost always too formal and thus inhibit the\
+    \ very\r\n  processes they are designed to support. An important fundamental\r\n  problem for human-computer\
+    \ interaction design is how to \"deformalize\"\r\n  systems. Pen-based drawing systems are one emerging class\
+    \ of\r\n  \"freeform\" systems attempting to do this. But these\r\n  systems, having traded power for freedom,\
+    \ give little support\r\n  to even the most minimal structure in the material created with\r\n  them.</P>\r\n\
+    \  <P>This talk describes a scheme for extending an informal, pen-based\r\n  whiteboard system (Tivoli on the\
+    \ Xerox LiveBoard) to provide\r\n  a structured editing capability without violating its free expression\r\n\
+    \  and ease of use. The scheme supports list, text, table, and outline\r\n  structures over handwritten scribbles\
+    \ and typed text. The scheme\r\n  is based on the system temporarily perceiving the \"implicit\r\n  structure\"\
+    \ that humans see in the material, which is called\r\n  a WYPIWYG (What You Perceive Is What You Get) capability.\
+    \ The\r\n  design techniques, principles, trade-offs, and limitations of\r\n  the scheme will be discussed.</P>"
+  bio: "<P>Tom Moran is a Principal Scientist and Manager of the Collaborative\r\n  Systems Area at the Xerox PARC.\
+    \ He is also the Editor (and founder)\r\n  of the journal Human-Computer Interaction. History: B.Architecture,\r\
+    \n  University of Detroit; Ph.D., Computer Science, Carnegie-Mellon\r\n  University; joined PARC in 1974; first\
+    \ Director, Rank Xerox EuroPARC,\r\n  Cambridge, England (1986-90). Work: early work on the theoretical\r\n\
+    \  foundations of HCI with Stu Card and Allen Newell, resulting\r\n  in the book \"The Psychology of Human-Computer\
+    \ Interaction\"\r\n  (1983); developed several HCI analysis tools, including the Command\r\n  Language Grammar,\
+    \ the external-internal task mapping, analysis\r\n  of mental models, the QOC design rationale representation;\
+    \ designed\r\n  and developed (with many others) several novel interactive systems,\r\n  including the NoteCards\
+    \ idea-processing hypertext system, the\r\n  Instructional Design Environment, the user-tailorable Buttons\r\
+    \n  system, the RAVE media space environment, and the Tivoli electronic\r\n  whiteboard system.</P>"
+  date: '1995-03-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-03-17
+  photo: true
+- speaker: Barry Arons
+  affiliation: MIT Media Lab
+  title: Interactively Skimming Recorded Speech
+  abstract: "<P> </P>\r\n  <P>Listening to a speech recording is much more difficult than\r\n  visually scanning\
+    \ a document because of the transient and temporal\r\n  nature of audio. Audio recordings capture the richness\
+    \ of speech,\r\n  yet it is difficult to directly browse the stored information.\r\n  This work investigates\
+    \ techniques for structuring, filtering,\r\n  and presenting recorded speech, allowing a user to navigate and\r\
+    \n  interactively find information in the audio domain. This research\r\n  makes it easier and more efficient\
+    \ to listen to recorded speech\r\n  by using the SpeechSkimmer system.</P>\r\n  <P>This talk will briefly review\
+    \ Hyperspeech, a speech-only hypermedia\r\n  system that explores issues of speech user interfaces, browsing,\r\
+    \n  and the use of speech as data in an environment without a visual\r\n  display. The system uses speech recognition\
+    \ input and synthetic\r\n  speech feedback to aid in navigating through a database of digitally\r\n  recorded\
+    \ speech. This system illustrates that managing and moving\r\n  in time are crucial in speech interfaces. Hyperspeech\
+    \ uses manually\r\n  segmented and structured speech recordings-a technique that is\r\n  practical only in limited\
+    \ domains.</P>\r\n  <P>This talk will focus on SpeechSkimmer, a user interface for\r\n  interactively skimming\
+    \ speech recordings. SpeechSkimmer uses\r\n  simple speech processing techniques to overcome the limitations\r\
+    \n  of Hyperspeech while allowing a user to hear recorded sounds\r\n  quickly, and at several levels of detail.\
+    \ This work exploits\r\n  properties of spontaneous speech to automatically select and\r\n  present salient\
+    \ audio segments in a time-efficient manner. User\r\n  interaction, through a manual input device, provides\
+    \ continuous\r\n  real-time control of the speed and detail level of the audio\r\n  presentation. SpeechSkimmer\
+    \ incorporates time-compressed speech,\r\n  pause removal, automatic emphasis detection, and non-speech audio\r\
+    \n  feedback to reduce the time needed to listen. This research presents\r\n  a multi-level structural approach\
+    \ to auditory skimming, and user\r\n  interface techniques for interacting with recorded speech.</P>"
+  bio: "<P>Barry Arons developed \"Phone Slave\" and the \"Conversational\r\n  Desktop\", explorations of highly\
+    \ interactive conversational\r\n  answering machines and office environments, at the MIT Architecture\r\n  Machine\
+    \ Group and Media Laboratory. He integrated speech and\r\n  natural language processing technologies while a\
+    \ member of the\r\n  technical staff at Hewlett Packard Laboratories, and developed\r\n  a workstation-based\
+    \ audio server and applications while a research\r\n  scientist and project leader at Olivetti Research California.</P>"
+  date: '1995-04-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-04-07
+  photo: true
+- speaker: Clifford Nass||Byron Reeves
+  affiliation: Stanford Communication Dept.||Stanford Communication Dept.
+  title: 'A Social Science Theory is a Practical Thing: Social Responses to Communication Technology and Microsoft''s
+    Bob'
+  abstract: "<P> </P>\r\n  <P>For the past five years, we have been collaborating on a new\r\n  paradigm in human-computer\
+    \ interaction called \"Social Responses\r\n  to Communication Technology\" or \"SRCT.\" Essentially,\r\n  SRCT\
+    \ is a theory and methods that argues that human's interactions\r\n  with computers and other technologies is\
+    \ fundamentally social\r\n  and natural. Via a series of experiments, we have demonstrated\r\n  that one can\
+    \ directly apply theories and methods taken from the\r\n  social sciences to inform how people will respond\
+    \ to computers.\r\n  The theory, results, and methods of this research program were\r\n  used in the development\
+    \ of Microsoft's Bob. In the first part\r\n  of our talk, we will discuss SRCT. In the second part of our\r\n\
+    \  talk, we will demonstrate how SRCT was used to inform the design\r\n  of Bob.</P>"
+  bio: "<P>Professor Clifford Nass is an associate professor of Communication\r\n  at Stanford University, with\
+    \ appointments in Science, Technology,\r\n  and Society, Sociology, and Symbolic Systems. He received his\r\n\
+    \  B.A. cum laude In Mathematics and his Ph.D. in Sociology, both\r\n  from Princeton University. He has worked\
+    \ as a computer scientist\r\n  for the IBM Research Center in Yorktown Heights and Intel Corp.\r\n  He has been\
+    \ a principal investigator on grants sponsored by US\r\n  West Advanced Technologies, National Science Foundation,\
+    \ the\r\n  Center for Integrated Facilities Engineering, the Center for\r\n  the Study of Language and Information,\
+    \ and Stanford University.\r\n  He has consulted for such organizations as American Electronics\r\n  Association,\
+    \ Amoco, Apple, Hewlett-Packard, IBM, Microsoft, Northern\r\n  Telecomm, and the Smithsonian Institute. He has\
+    \ published over\r\n  twenty journal articles and book chapters concerning technology\r\n  and statistical methodology.</P>\r\
+    \n  <P>Professor Byron Reeves is the Paul C. Edwards Professor of\r\n  Communication, and Director of the Institute\
+    \ for Communication\r\n  Research at Stanford University. He is a nationally recognized\r\n  expert on the psychological\
+    \ processing of media in the areas\r\n  of attention, emotions, learning, and physiological responses.\r\n \
+    \ He has been a consultant to Capital Cities-ABC, The Disney Channel,\r\n  The Advanced Television Test Center,\
+    \ The Federal Communication\r\n  Commission, Apple, Hewlett-Packard, Microsoft, IBM, US West,\r\n  Northern\
+    \ Telecomm, and Congress. He has published extensively\r\n  in communication, psychology, and neuroscience.\
+    \ His academic\r\n  background is in graphic design and music (B.F.A., Southern Methodist\r\n  University) and\
+    \ communication (Ph.D., Michigan State University).</P>"
+  date: '1995-04-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-04-14
+  photo: true
+- speaker: Shannon Halgren||Tony Fernandes||Deanna Thomas
+  affiliation: Claris||Claris||Claris
+  title: Amazing Animation
+  abstract: "<P> </P>\r\n  <P>Last year Claris Corporation produced their first software\r\n  product for children.\
+    \ Amazing Animation allows children to create\r\n  movies, video games and interactive school projects using\
+    \ pre-drawn\r\n  stamps and backgrounds as well as sounds. The development of\r\n  the interface for Amazing\
+    \ Animation was a challenging, unique,\r\n  and a rewarding experience for the Interface Design Group at\r\n\
+    \  Claris. Given the constraints of a very tight timeframe and working\r\n  with a user population we were unfamiliar\
+    \ with, our group was\r\n  able to make numerous improvements which had a tremendous impact\r\n  on the product's\
+    \ usability. This having been our first time designing\r\n  for and testing children, we learned volumes about\
+    \ this unique\r\n  user population. Design assumptions and testing methodologies\r\n  used in adult products\
+    \ must all be reworked for kids. Our talk\r\n  will describe the progression of Amazing Animation's interface\r\
+    \n  and will point out the lessons learned about testing and designing\r\n  for kids along the way.</P>"
+  bio: "<P>Shannon L. Halgren<BR>\r\n  Shannon is a Usability Engineer in the Interface Design Group\r\n  at Claris\
+    \ Corporation. Her job is to manage usability testing\r\n  at Claris. She earned her Masters and Ph.D. degrees\
+    \ in Human-Computer\r\n  Interaction Psychology at Rice University in Houston, TX. Shannon\r\n  designed and\
+    \ helped conduct the usability tests associated with\r\n  this project and participated in many of the interface\
+    \ design\r\n  decisions.</P>\r\n  <P>Tony Fernandes<BR>\r\n  Tony is manager of the Interface Design Group at\
+    \ Claris. The\r\n  group is responsible for the UI design of Claris' Windows and\r\n  Mac products. He participated\
+    \ in the field testing of this product\r\n  as well as in the development of design solutions to the problems\r\
+    \n  encountered.</P>\r\n  <P>Deanna Thomas<BR>\r\n  Deanna is a Visual Designer in the Interface Design group\
+    \ at\r\n  Claris Corporation. Her job is to create visual information be\r\n  way of icons, navigation in dialogs\
+    \ and product identities for\r\n  Claris. She received her Bachelor of Fine Arts in Studio at the\r\n  San Francisco\
+    \ Art Institute and her Master of Fine Arts at University\r\n  of North Texas. A six year veteran of the Apple\
+    \ community, her\r\n  involvements with visual interface also include (of late) PowerTalk\r\n  & AppleSearch.\
+    \ Deanna provided the visual interpretation of our\r\n  design brainstorming sessions and gave Amazing Animation\
+    \ much\r\n  of its look and feel.</P>"
+  date: '1995-04-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-04-21
+  photo: true
+- speaker: Hector Moll-Carrillo||Matthew Marsh
+  affiliation: IDEO||IDEO
+  title: Articulating a Metaphor through User-Centered Design
+  abstract: "<P> </P>\r\n  <P>TabWorks book metaphor enhances the standard Windows user\r\n  interface, providing\
+    \ an alternative way to organize applications\r\n  and documents in a familiar, easy to use environment. The\
+    \ TabWorks\r\n  interface was designed collaboratively by IDEO and XSoft and\r\n  was based on a concept developed\
+    \ at Xerox PARC. This briefing\r\n  describes how a user-centered approach affected the design of\r\n  the TabWorks\
+    \ user interface: how the metaphor's visualization\r\n  evolved and how interaction mechanisms were selected\
+    \ and designed.</P>"
+  bio: "<P>Hector J. Moll-Carrillo has been designing user interfaces\r\n  for the past seven years including interactive\
+    \ training applications,\r\n  information kiosks and games, electronic documentation and testing\r\n  applications,\
+    \ and interactive corporate/educational presentations.\r\n  He has worked on interaction design for Macintosh\
+    \ and Windows\r\n  environments, for products like Xerox TabWorks, as well as custom\r\n  user interfaces for\
+    \ medical products, visual languages for future\r\n  operating systems and consumer products like the Smith\
+    \ Corona\r\n  LS40/42 Personal Labeler.</P>\r\n  <P>Before joining IDEO, Hector designed information visuals\
+    \ as\r\n  Senior Artist for Computer Imaging and Graphics, in Research\r\n  Triangle Park, North Carolina, and\
+    \ later as a Multimedia Designer\r\n  and Producer for Image Associates, in Raleigh, North Carolina.\r\n  He\
+    \ has also been a freelance computer graphics consultant and\r\n  an art teacher for children from kindergarten\
+    \ through the ninth\r\n  grade.</P>\r\n  <P>Matthew Marsh has worked as a human factors consultant for\r\n \
+    \ the last seven years, providing ergonomics expertise to multi-disciplinary\r\n  teams. Recently he has contributed\
+    \ towards development of medical,\r\n  computer and telecommunications products. He is presently working\r\n\
+    \  on an interactive leisure device, an insulin delivery device\r\n  and a text telephone for the hearing impaired.</P>\r\
+    \n  <P>Before joining IDEO, Matt was a senior designer at Davis Associates,\r\n  an ergonomics design company\
+    \ in England. While there, he had\r\n  responsibility for business development and was their principle\r\n \
+    \ consultant dealing with new legislation on working with Visual\r\n  Display Units. In He has also worked extensively\
+    \ in transportation;\r\n  trains, light rail systems and cars. Other work included systems\r\n  design and analysis,\
+    \ control room design, computer interface\r\n  design and product design.</P>"
+  date: '1995-04-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-04-28
+  photo: true
+- speaker: Mark Andreessen
+  affiliation: Netscape Inc.
+  title: The Future of the Internet
+  abstract: "<P> </P>\r\n  <P>This talk looks at the original concepts behind graphical\r\n  browsers for the Internet,\
+    \ which the speaker developed as a student\r\n  at University of Illinois. It proceeds with a desciption of\
+    \ what\r\n  Netscape is addressing in its current products in order to make\r\n  the Internet a medium for secure\
+    \ information exchange and commerce.</P>"
+  bio: "<P>Marc Andreessen, 23, is Vice President of Technology and co-founder\r\n  of Netscape Communications Corporation\
+    \ in Mountain View, California.\r\n  Marc founded the company in April 1994 with Dr. James Clark,\r\n  founder\
+    \ of Silicon Graphics, Inc., As an undergraduate at the\r\n  University of Illinois, Marc created the NCSA Mosaic'\
+    \ research\r\n  prototype for the Internet with a team of students and staff\r\n  at the university's National\
+    \ Center for Supercomputing Applications\r\n  (NCSA). NCSA Mosaic in just over one year gained an estimated\r\
+    \n  two million users worldwide.</P>\r\n  <P>In his role at Netscape Communications, Marc sets and oversees\r\
+    \n  the technical direction of the company. In December 1994, Netscape\r\n  Communications released its first\
+    \ open software products, Netsite\r\n  server software -- including the Netsite Commerce Server, the\r\n  first\
+    \ secure server for the Web -- and Netscape Navigator client\r\n  software. Today, Netscape Navigator accounts\
+    \ for more than 65\r\n  percent of browser usage on the Web, according to statistics\r\n  from popular World\
+    \ Wide Web sites.</P>\r\n  <P>Marc was named in 1994 as one of the top 50 people under the\r\n  age of 40 by\
+    \ Time Magazine, and was named \"Man of the Year\"\r\n  by MicroTimes Magazine. Netscape Communications was\
+    \ selected\r\n  as one of the \"Hot Companies in 1995\" by Information\r\n  Week Magazine.</P>"
+  date: '1995-05-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-05-05
+  photo: true
+- speaker: Allan Heydon
+  affiliation: DEC Research Center
+  title: The Juno-2 Constraint-Based Drawing Editor
+  abstract: "<P>(Joint work with Greg Nelson)</P>\r\n  <P> </P>\r\n  <P>Constraints are an important enabling technology\
+    \ for interactive\r\n  graphics applications. However, today's constraint-based systems\r\n  are plagued by\
+    \ several limitations, and constraints have yet\r\n  to live up to their potential.</P>\r\n  <P>Juno-2 is a\
+    \ constraint-based double-view drawing editor that\r\n  addresses some of these limitations. Constraints allow\
+    \ you to\r\n  specify locations in your drawing declaratively. The constraints\r\n  are maintained whenever\
+    \ part of the picture is changed, so constraints\r\n  make it easier to maintain a picture in the face of modifications.\r\
+    \n  Some constraints are pre-defined by the Juno-2 application, but\r\n  the program also includes a powerful\
+    \ extension language that\r\n  allows users to define new constraints. The system demonstrates\r\n  that fast\
+    \ constraint solving is possible with a highly extensible,\r\n  fully declarative constraint language.</P>\r\
+    \n  <P>The talk will include a videotape demonstration of Juno-2,\r\n  including some of our recent experiments\
+    \ using it to model constrained\r\n  three- dimensional shapes, and to produce animations.</P>"
+  bio: "<P>Allan Heydon works at Digital Equipment Corporation's Systems\r\n  Research Center in Palo Alto, CA.\
+    \ He is a co-developer of Juno-2,\r\n  a constraint-based drawing editor. More recently, he has been\r\n  working\
+    \ on the Vesta software configuration management system.\r\n  His general research interests include formal\
+    \ methods, visual\r\n  specification languages, programming development environments,\r\n  and user interfaces.\
+    \ He received his PhD in computer science\r\n  from Carnegie Mellon University in 1991, where he designed and\r\
+    \n  implemented a system for processing visual specifications of\r\n  file system security.</P>"
+  date: '1995-05-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-05-12
+  photo: true
+- speaker: Allen Cypher||David C. Smith
+  affiliation: Apple||Apple
+  title: 'KidSim: End User Programming of Simulations'
+  abstract: "<P> </P>\r\n  <P>KidSim is an environment that allows children to create their\r\n  own simulations\
+    \ and video games. They create their own characters,\r\n  and they create rules that specify how the characters\
+    \ are to\r\n  behave and interact. KidSim is programmed by demonstration, so\r\n  that users do not need to\
+    \ learn a conventional programming language\r\n  or scripting language. Informal user studies have shown that\r\
+    \n  children are able to create simulations in KidSim with a minimum\r\n  of instruction, and that KidSim stimulates\
+    \ their imagination.</P>\r\n  <P>We will demonstrate the system, discuss its design, and show\r\n  some worlds\
+    \ that children have built.</P>"
+  bio: "<P>Allen Cypher is a Research Scientist at Apple Computer, Inc.\r\n  His main interest is in end-user programming\
+    \ -- giving all computer\r\n  users capabilities that have traditionally belonged to programmers.\r\n  Allen\
+    \ is a co-inventor of KidSim. He also created the Eager system,\r\n  which observes a users' actions and creates\
+    \ programs to automate\r\n  repetitive activities. He edited the book \"Watch What I\r\n  Do: Programming by\
+    \ Demonstration\", published in 1993 by\r\n  MIT Press.</P>\r\n  <P>While on the Xerox \"Star\" project, David\
+    \ Canfield\r\n  Smith invented icons and the desktop metaphor for computer interfaces,\r\n  today used by 100\
+    \ million people. For the past several years\r\n  at Apple, Dave has worked on educational software, particularly\r\
+    \n  on finding a way for children to program computers. KidSim(tm)\r\n  is the culmination of that work. Dave's\
+    \ research interests include\r\n  human-computer interaction, educational software, programming\r\n  language\
+    \ design, programming environments, end-user programming,\r\n  and getting rid of the \"priests\" of computing.\
+    \ The\r\n  unifying theme behind his work for the past twenty years has\r\n  been the attempt to make computers\
+    \ more accessible to ordinary\r\n  people.</P>"
+  date: '1995-05-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-05-19
+  photo: true
+- speaker: Beth Mynatt
+  affiliation: Georgia Tech
+  title: Transforming Graphical User Interfaces into Auditory User Interfaces
+  abstract: "<P> </P>\r\n  <P>Computers in non-desktop environments have become ubiquitous\r\n  over the past five\
+    \ years. But now we are faced with the chore\r\n  of learning three applications just to read electronic mail\
+    \ at\r\n  our desk, on the phone, and with a pager. One vision for the\r\n  future is that a set of applications\
+    \ would follow the user from\r\n  the desk, to the car, to the warehouse, and to the board room.\r\n  The application\
+    \ interfaces would be transformed to suit each\r\n  new environment while remaining familiar to the user. One\
+    \ piece\r\n  of this vision is transforming graphical interfaces into auditory\r\n  interfaces.</P>\r\n  <P>In\
+    \ this talk, I will describe a methodology for automatically\r\n  transforming graphical interfaces into auditory\
+    \ interfaces. This\r\n  methodology addresses analyzing and modeling the existing graphical\r\n  interface,\
+    \ as well as designing auditory interfaces to represent\r\n  the interface model. In this transformation, the\
+    \ salient characteristics\r\n  of the graphical interface are conveyed using combinations of\r\n  speech and\
+    \ nonspeech auditory output. The underlying model of\r\n  the graphical interface, an annotated tree structure,\
+    \ forms the\r\n  basis for navigating the auditory interface. I have investigated\r\n  these ideas by designing\
+    \ an interface for blind users accessing\r\n  graphical applications. With my system, Mercator, blind users\r\
+    \n  can work with auditory versions of the graphical applications\r\n  used by their sighted colleagues.</P>"
+  bio: "<P>Elizabeth Mynatt is a Research Scientist in the Graphics,\r\n  Visualization and Usability Center at\
+    \ Georgia Tech. She directs\r\n  the Multimedia Computing Group which focuses on research in auditory\r\n  and\
+    \ collaborative interfaces. Elizabeth is the designer of the\r\n  Mercator interface which transforms graphical\
+    \ interfaces into\r\n  auditory interfaces that are accessible for blind computer users.\r\n  Her main interest\
+    \ is in integrating computers into the physical\r\n  environment. To that end, she will be continuing to investigate\r\
+    \n  transforming user interfaces to meet user and environmental constraints,\r\n  as well as designing peripheral\
+    \ interfaces for collaborative\r\n  systems.</P>"
+  date: '1995-05-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-05-26
+  photo: true
+- speaker: Martin Röscheisen||Christian Mogensen||Terry Winograd
+  affiliation: Stanford Computer Science||Stanford Computer Science||Stanford Computer Science
+  title: 'Interfaces to the Digital Library: An Experiment'
+  abstract: "<P> </P>\r\n  <P>There is a widespread and accelerating move towards increasing\r\n  use of on-line\
+    \ access, both for traditional library materials\r\n  and existing on-line materials, as well as newly emerging\
+    \ information\r\n  genres. One of the key problems is providing interfaces that\r\n  make it possible (and even\
+    \ convenient) for people to navigate\r\n  this rather chaotic mass of information, both as consumers and\r\n\
+    \  as providers.</P>\r\n  <P>In the Digital Libraries project at Stanford, we are developing\r\n  an underlying\
+    \ structure for interoperation of heterogeneous sources,\r\n  services, and interfaces to the wealth of materials\
+    \ that will\r\n  form the digital library. In one experiment, which will be described\r\n  in this talk , we\
+    \ have implemented an experimental system that\r\n  enables people to share structured in-place annotations\
+    \ attached\r\n  to material in arbitrary documents on the WWW.</P>\r\n  <P>We will lay out the basic conceptual\
+    \ issues, show some prototypical\r\n  examples of usage, and discuss other experimental usages of our\r\n  prototype\
+    \ implementation, such as collaborative filtering, seals\r\n  of approval, and value-added trails. We show how\
+    \ this is a specific\r\n  instantiation of a more general \"virtual document\"\r\n  architecture in which, with\
+    \ the help of light-weight distributed\r\n  meta information, viewed documents can incorporate material that\r\
+    \n  is dynamically integrated from multiple distributed sources.\r\n  More information on this project is available\
+    \ on <A HREF=\"http://www-diglib.stanford.edu/COMMENTOR/\">http://www-diglib.stanford.edu/COMMENTOR</A>.</P>"
+  bio: "<P>Martin Röscheisen is a PhD student in the department\r\n  of Computer Science at Stanford, working as\
+    \ part of the Project\r\n  on People, Computers, and Design and the Digital Library research\r\n  project. He\
+    \ is currently developing mechanisms for high-level\r\n  authorization enabling content customization and privacy.\
+    \ Christian\r\n  Mogensen is a Masters student in the department of Computer Science\r\n  at Stanford, working\
+    \ as part of the PCD project and the Digital\r\n  Libraries research project. He also serves as the Webmaster\
+    \ for\r\n  PCD and the Digital Libraries project, as well as being a world-class\r\n  web-surfer. Terry Winograd\
+    \ is Professor of Computer Science at\r\n  Stanford, directing the PCD project and the teaching program\r\n\
+    \  in Human-Computer Interaction, and serving as one of the co-principal\r\n  investigators of the Digital Libraries\
+    \ project.</P>"
+  date: '1995-06-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-06-02
+  photo: true
+- speaker: Jack Hong||George Toye||Larry J. Leifer
+  affiliation: Stanford Center for Design Research||Stanford Center for Design Research||Stanford Center for Design
+    Research
+  title: Applications of WWW in the Education of Engineering Design Teams
+  abstract: "<P> </P>\r\n  <P>ME210: Mechatronic Systems Design, is a graduate-level engineering\r\n  design class\
+    \ offered by Stanford's Department of Mechanical Engineering.\r\n  Every year, ME210 provides an environment\
+    \ for 14+ three-person\r\n  teams to tackle a wide range of industry sponsored projects,\r\n  each working with\
+    \ a $10,000 budget to deliver functional hardware\r\n  at year's end.</P>\r\n  <P>In Autumn 1994, ME210 took\
+    \ on the additional challenge of\r\n  being offered concurrently to both traditional on-campus students\r\n\
+    \  and off-campus Honors Co-op students through Stanford's Instructional\r\n  Television Network(SITN, now known\
+    \ as the Stanford Center for\r\n  Professional Development, SCPD). In this distributed environment,\r\n  paper-based\
+    \ communications no longer reached the whole class\r\n  in a timely fashion, and team members no longer had\
+    \ the benefit\r\n  of working with partners side-by-side. To compensate, a suite\r\n  of Web-centered services\
+    \ were deployed, and ME210 was moved to\r\n  a completely Web-mediated classroom infrastructure.</P>\r\n  <P>We\
+    \ will discuss our experiences in the first year of web-mediated\r\n  distance learning and teamwork, and demonstrate\
+    \ key technologies\r\n  that have been enhanced for the class of 95-96.</P>"
+  bio: "<P>Jack Hong is a Ph.D. candidate in the Design Division of Mechanical\r\n  Engineering at Stanford University.\
+    \ He holds an M.S.in Product\r\n  Design Engineering from Stanford, a B.S. in Mechanical Engineering\r\n  (Honors)\
+    \ and a B.S. in Electrical Engineering from the University\r\n  of Houston at University Park. His current research\
+    \ interests\r\n  are in collaborative design tools, interdisciplinary design team\r\n  dynamics and human-computer\
+    \ interaction.</P>\r\n  <P>George Toye, Ph.D. has a background in mechatronics and redundant\r\n  control systems\
+    \ for complex computer-based systems. He is currently\r\n  the associate director of the Stanford Center for\
+    \ Design Research,\r\n  and is centrally involved in the center's study of engineering\r\n  design activities,\
+    \ processes, and interactive learning. His current\r\n  research activities include the ARPA funded project\
+    \ (\"SHARE\")\r\n  to develop computer network based technology in support of collaborative\r\n  design and\
+    \ manufacturing activities via the Internet, and the\r\n  NSF's National Engineering Education Delivery System\
+    \ (\"NEEDS\")\r\n  project, in which courseware modules can be found and distributed\r\n  via the Internet.</P>\r\
+    \n  <P>Larry Leifer, Ph.D. is Professor of Mechanical Engineering\r\n  at Stanford, Director of the Stanford\
+    \ Center for Design Research,\r\n  and instructor of ME210. He holds a Bachelor of Science degree\r\n  in Mechanical\
+    \ Engineering (1962), a Master of Science degree\r\n  in Product Design (1963) and a Ph.D. in Biomedical Engineering\r\
+    \n  (1969), all from Stanford University. He has published in the\r\n  areas of diagnostic electrophysiology,\
+    \ functional assessment\r\n  of voluntary movement, human operator information processing,\r\n  rehabilitation\
+    \ robotics, design team protocol analysis, design\r\n  knowledge capture and concurrent engineering.</P>\r\n\
+    \  <P> </P>\r\n  <ADDRESS>FOR MORE INFORMATION<BR>\r\n  Contact Jack Hong (hong@cdr.stanford.edu) or read more\
+    \ about\r\n  ME210 at <A HREF=\"http://me210.stanford.edu/intro.html\"><http://me210.stanford.edu/intro.html></A></ADDRESS>"
+  date: '1995-09-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-09-29
+  photo: true
+- speaker: Jonathan Grudin
+  affiliation: Information and Computer Science Department, University of California, Irvine
+  title: Enabling and Constraining Effects of New Technologies
+  abstract: "<P> </P>\r\n  <P>Computers have not yet receded ubiquitously into our environment.\r\n  We still confront\
+    \ them, but our perception of what they are is\r\n  shifting. Container and computer metaphors or conceptual\
+    \ models\r\n  are giving way to those based on windows and visibility. What\r\n  we see through these windows\
+    \ is of course filtered, but the conceptual\r\n  model of transparency is being adopted and the metaphor has\
+    \ uses\r\n  that are explored in this talk.</P>\r\n  <P>In thinking about technologies such as the WWW, we usually\r\
+    \n  stress the wealth of opportunities that access and visibility\r\n  bring. What is enabled is not always\
+    \ positive (e.g. monitoring\r\n  is seen in different lights), but on the whole we see technologies\r\n  such\
+    \ as WWW, like earlier cases such as print, as unleashing\r\n  creative and expansive capabilities. Which they\
+    \ certainly do.\r\n  At the same time, again like print, these new technologies also\r\n  introduce powerful\
+    \ constraining, conservative influences, many\r\n  of which are consequences of increased visibility. Although\
+    \ I\r\n  am very positive toward these new technologies, I think that\r\n  we can only hope to anticipate the\
+    \ nature of their use by considering\r\n  the interaction of these liberating and their constraining forces.</P>\r\
+    \n  <P>I'll illustrate these points with examples from print and\r\n  other earlier technologies, before speculating\
+    \ as to effects\r\n  of new technologies. One element in this is how we, as designers\r\n  and users, will reconcile\
+    \ the increased visibility of work and\r\n  other activities with what we have learned from ethnographers\r\n\
+    \  and others about the mismatch between the reality and our conceptions\r\n  of activity.</P>"
+  bio: "<P>Jonathan Grudin joined UCI in 1991 following two years at\r\n  Aarhus University (Denmark). Previously\
+    \ he worked three years\r\n  at MCC in Austin, Texas, studying software development practice\r\n  in large organizations,\
+    \ with emphasis on computer-supported cooperative\r\n  work. He also worked five years at Wang Laboratories\
+    \ as a developer.\r\n  He received a Ph.D. in cognitive pyschology in 1981 from UC San\r\n  Diego working with\
+    \ Donald Norman.</P>"
+  date: '1995-10-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-10-06
+  photo: true
+- speaker: Takeshi Sunaga
+  affiliation: Tama Art University, Tokyo
+  title: Sketching Information
+  abstract: "<P> </P>\r\n  <P>I am studying ways of giving form to artifacts, i.e. man made\r\n  objects, especially\
+    \ immaterial objects which dynamically and\r\n  interactively perform with people and their task environment.\r\
+    \n  A few examples are software, communication, information, and\r\n  interaction.</P>\r\n  <P>Several works\
+    \ will be shown as representative of our exploration\r\n  done in Media & Interface Design program at Tama Art\
+    \ University,\r\n  Tokyo, Japan. Those explorative projects are named \"Designing\r\n  Events\", \"Visualizing\
+    \ Experience\" and \"Composing\r\n  Information (sound, motion, location and knowledge)\"</P>\r\n  <P>In summary,\
+    \ a few concepts, \"Media\", \"Ecological\r\n  View\" and \"Semi-Living Things,\" underlying our\r\n  program\
+    \ will be introduced. These three concepts attempt to make\r\n  one aware of the form of material and immaterial\
+    \ artifacts.</P>"
+  bio: "<P>Takeshi Sunaga is Associate Professor of Design Department\r\n  at Tama Art University, Tokyo, Japan.\
+    \ He has done extensive research\r\n  and practice on Industrial Design for hardware products and Interaction\r\
+    \n  Design for information systems.</P>\r\n  <P>He has been directing the Media & Interface Program at Tama\r\
+    \n  for six years. The project exhibit their results in Tokyo every\r\n  year, once in Berlin, Germany. His\
+    \ early research on Industrial\r\n  Design was cited on user conceptual models of products with a\r\n  statistical\
+    \ approach. Then, cognitive aspects of interaction\r\n  between user and product were discussed as design issues\
+    \ in his\r\n  doctoral dissertation based on studies of design and cognitive\r\n  science at the University\
+    \ of Tsukuba.</P>\r\n  <P>He directed a number of research and development projects;\r\n  Reflective models\
+    \ of drawing-thinking as creative process on\r\n  designing, Temporal structure of screen view on animation\
+    \ film,\r\n  Dynamic information design for high speed train cockpit, and\r\n  Graphical user interface design\
+    \ for network operation system.\r\n  Sunaga is on the board of the Japanese Society of Science of\r\n  Design.</P>"
+  date: '1995-10-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-10-13
+  photo: true
+- speaker: Kristen Nygaard||Joergen Lindskov Knudsen||Elmer Sandvad||Kaj Gronbak
+  affiliation: University of Oslo||University of Aarhus||University of Aarhus||University of Aarhus
+  title: Hypermedia applications in BETA
+  abstract: "<P> </P>\r\n  <P>The World Wide Web is often considered the leading edge in\r\n  hypermedia. But the\
+    \ WWW concept with embedded jump addresses\r\n  comes short in several areas: it requires special data formats;\r\
+    \n  it is not well-suited for dynamic linking while you're reading;\r\n  it does not support collaboration well\
+    \ since linking requires\r\n  write access to pages. In contrast a so-called anchor-based approach\r\n  in line\
+    \ with the popular Dexter Hypertext Reference Model. is\r\n  better suited to handle such issues by keeping\
+    \ links separate\r\n  from the document contents.</P>\r\n  <P>The DEVISE group at University of Aarhus has developed\
+    \ an\r\n  anchor-based hypermedia service, called DEVISE Hypermedia (DHM),\r\n  which supports: 1) dynamic linking\
+    \ in text graphics, sound, pictures,\r\n  video, etc.; 2) open link service for the users' favorite applications;\r\
+    \n  3) cooperation on shared information.</P>\r\n  <P>The service is implemented by means of an open object-oriented\r\
+    \n  application framework with generic classes for links and other\r\n  standard components in hypermedia. The\
+    \ framework implements and\r\n  augments the concepts of the Dexter Hypertext Reference Model.\r\n  It applies\
+    \ an object-oriented database (OODB) to store the hypermedia\r\n  objects separate from the contents of the\
+    \ base documents being\r\n  interlinked.</P>\r\n  <P>DHM has been developed in a participatory design process\
+    \ and\r\n  it is currently in pilot use in a large engineering company supervising\r\n  bridge construction.\
+    \ The company has evaluated the system over\r\n  a 3 month period and it is now being used by the Quality Manager\r\
+    \n  to investigate efficient ways to organize the maintenance documentation\r\n  for the bridge.</P>\r\n  <P>The\
+    \ talk will introduce the notion of anchor-based hypermedia\r\n  and discuss its advantages/disadvantages compared\
+    \ to the WWW.\r\n  Then the DEVISE Hypermedia framework is introduced with focus\r\n  on providing open linking\
+    \ services to users' favorite applications.\r\n  A demo of the use of DHM to make a hypermedia enhancement of\r\
+    \n  applications like Microsoft Word, Microsoft Excel and Bentley's\r\n  Microstation CAD system is given.</P>\r\
+    \n  <P>For more information on BETA, see <A HREF=\"http://www.daimi.aau.dk/~beta/\"><http://www.daimi.aau.dk/~beta/></A></P>"
+  bio: "<P>Kristen Nygaard is Professor of Informatics at the University\r\n  of Oslo. Together with Ole Johan Dahl,\
+    \ he developed SIMULA, the\r\n  first object-oriented language. Nygaard was instrumental in creating\r\n  the\
+    \ Scandinavian research and applications community in participatory\r\n  design in the late sixties, and has\
+    \ continued work on object-oriented\r\n  analysis, design and programming, including participation in\r\n  the\
+    \ design of the languages Delta and Beta.</P>\r\n  <P>Kaj Gronbak is an Associate Professor at the Computer\
+    \ Science\r\n  Department, Aarhus University, Denmark. His research interests\r\n  include: Development and\
+    \ use of hypermedia and object-oriented\r\n  database technology; tools and techniques for cooperative (participatory)\r\
+    \n  design; system development with object oriented tools and techniques;\r\n  user interface design and prototyping;\
+    \ Computer Supported Cooperative\r\n  Work (CSCW);</P>\r\n  <P>[Biographies for other speakers not currently\
+    \ available]</P>"
+  speaker_url: http://www.ifi.uio.no/Ifi/Pres/index.html||http://www.daimi.aau.dk/index.html
+  date: '1995-10-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-10-20
+  photo: true
+- speaker: Larry Friedlander
+  affiliation: Stanford English Dept
+  title: The Wheel of Life, a transformational theater piece
+  abstract: "<P> </P>\r\n  <P>In the Fall of 1993 Larry Friedlander, along with Professor\r\n  Glorianna Davenport\
+    \ and students at the MIT Media Lab, created\r\n  an experimental installation in the Villers theater at MIT\
+    \ called\r\n  Wheel of Life: An Interactive Transforamtional Environment. This\r\n  installation explored what\
+    \ happens when interactive technology\r\n  expands beyond the computer box and moves into our daily environments.\r\
+    \n  Wheel of Life drew its techniques from the worlds of theater,\r\n  architectural design, cinema, and interactive\
+    \ computing to to\r\n  create a new kind of space, one that was magically responsive\r\n  to the visitors' presence\
+    \ and actions. As visitors moved through\r\n  the various environments, they worked with partners who were\r\
+    \n  seated outside of the installation at computer workstations to\r\n  transform the spaces physically and\
+    \ to create stories and changing\r\n  multimedia events. Using technology to create complex narrative\r\n  spaces\
+    \ raises fascinating issues in the psychology of collaborative\r\n  invention and in the design of spaces shared\
+    \ by people and machines.\r\n  Friedlander will discuss the implication of this move 'out of\r\n  the box' for\
+    \ the future of interface design and of interactive\r\n  applications. <BR>\r\n  Click here for a longer description\
+    \ of the <A HREF=\"http://www-pcd.stanford.edu/hci/courses/cs547-abstracts/friedlander.html\">Wheel\r\n  of\
+    \ Life</A></P>"
+  bio: "<P>Larry Friedlander, a professor of English Literature and Theater\r\n  at Stanford University, began working\
+    \ in multimedia design and\r\n  applications in 1983 with the Shakespeare Project. In 1990 Friedlander\r\n \
+    \ formed the Interactive Shakespeare Group with Professors Donaldson\r\n  and Murray from MIT to further explore\
+    \ this area. He has developed\r\n  many applications in theater and education, and has worked in\r\n  major\
+    \ research laboratories: At the Apple Multimedia Lab, the\r\n  MIT Media Lab, and the Mitsubishi Electronic\
+    \ Research Laboratory\r\n  among others. He is also heavily involved in museum design and\r\n  planning, and\
+    \ is now advising the Museum of Scotland, a new national\r\n  museum due to open in Edinburgh in 1999. He has\
+    \ done work with\r\n  numerous other institutions such as the Musee d'Orsay in Paris,\r\n  and is currently\
+    \ Osher Fellow at the San Francisco Exploratorium.</P>"
+  date: '1995-10-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-10-27
+  photo: true
+- speaker: Terry Winograd
+  affiliation: Stanford Computer Science
+  title: Interacting with the Digital Library
+  abstract: "<P> </P>\r\n  <P>As information of widely diverse types and origins becomes\r\n  a part of the world's\
+    \ digital library, a key problem is the integration\r\n  of heterogeneous materials into a common platform.\
+    \ This includes\r\n  work on widely-applicable formats, protocols, and representations,\r\n  which can support\
+    \ services for access, search, information transformation,\r\n  display, archiving, and the like. It also requires\
+    \ new tools\r\n  for the user, which can bring a uniform conceptual model to the\r\n  full range of information\
+    \ tasks, for providing, organizing, manipulating\r\n  and viewing information.</P>\r\n  <P>This talk describes\
+    \ work in progress in the <A HREF=\"http://www-diglib.stanford.edu/diglib/\">digital\r\n  libraries project\
+    \ at Stanford</A>, in the area of interface and\r\n  interaction. I will describe the general context of the\
+    \ research\r\n  and present some examples of specific projects and the issues\r\n  that they are addressing.</P>"
+  bio: "<P>Terry Winograd is Professor of Computer Science at Stanford.\r\n  He began his career in computing in\
+    \ the field of Artificial Intelligence,\r\n  specializing in natural language understanding. After rethinking\r\
+    \n  the problems and potentials of computational intelligence (see\r\n  Winograd and Flores, Understanding Computers\
+    \ and Cognition,\r\n  Addison-Wesley, 1987), he left AI research and for the last decade\r\n  has worked in\
+    \ the area of human-computer interaction. He initiated\r\n  the <A HREF=\"http://www-pcd.stanford.edu/\">Project\
+    \ on People,\r\n  Computers and Design </A>and the program in <A HREF=\"http://www-pcd.stanford.edu/hci.html\"\
+    >Human-Computer\r\n  Interaction at Stanford</A>. His previous books include Usability:\r\n  Turning Technologies\
+    \ Into Tools (edited with Paul Adler,\r\n  Oxford, 1992) and he is the editor of a forthcoming book, Bringing\r\
+    \n  Design to Software, Addison-Wesley, 1996.</P>\r\n  <P>Winograd was a founder and past-president of <A HREF=\"\
+    http://www.cpsr.org/dox/home.html\">Computer\r\n  Professionals for Social Responsibility </A>and is on the\
+    \ USACM\r\n  public policy committee, and the advisory Board of the <A HREF=\"http://www-pcd.stanford.edu/asd/\"\
+    >Association\r\n  for Software Design</A> , the Universal Access Project of the\r\n  World Institute on Disability.\
+    \ He was a founder of Action Technologies,\r\n  and consults at Interval Research, which is one of the sponsors\r\
+    \n  of the work being presented in this talk.</P>"
+  date: '1995-11-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-11-03
+  photo: true
+- speaker: Judith Donath
+  affiliation: MIT Media Lab
+  title: The establishment of identity in virtual communities
+  abstract: "<P> </P>\r\n  <P>When you first meet someone, a multitude of details - many\r\n  gleaned subconsciously\
+    \ - go into creating your impression of\r\n  the new acquaintance. The same is true when you meet someone\r\n\
+    \  online, except that there are far fewer details to observe and\r\n  the resulting impression is quite sketchy.\
+    \ With more and more\r\n  of our social interactions occuring online, the question of how\r\n  to make this\
+    \ virtual impression more vibrant and meaningful becomes\r\n  increasingly important.</P>\r\n  <P>I will begin\
+    \ this talk by examining how identity is established\r\n  online today in Usenet news and Web home pages. In\
+    \ these technologically\r\n  constrained environments, some very interesting ways of establishing\r\n  (or hiding)\
+    \ one's personal identity have evolved. And, for the\r\n  designer, it is the constraints which are most interesting\
+    \ -\r\n  which ones have had the most impact on the resulting culture?\r\n  And which are the most important\
+    \ to remove? I will then discuss\r\n  designs for more sociable interfaces, focussing on the design\r\n  and\
+    \ implementation of the recent <A HREF=\"http://www.media.mit.edu/\">Media\r\n  Lab</A>/ <A HREF=\"http://www.redstar.com/\"\
+    >Art Technology Group</A>\r\n  project: <A HREF=\"http://www.1010.org/\">A Day in the Life of\r\n  Cyberspace</A>.</P>"
+  bio: "<P><A HREF=\"http://judith.www.media.mit.edu/\">Judith Donath</A>\r\n  is a doctoral student at the MIT\
+    \ Media Lab. Her research focusses\r\n  on the social side of computing - on the online communities and\r\n\
+    \  virtual identities and computer-mediated collaborations that\r\n  have emerged with the convergence of computing\
+    \ and communication.\r\n  Prior to entering the doctoral program she taught interface design,\r\n  produced\
+    \ multimedia applications and designed educational software.</P>"
+  date: '1995-11-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-11-10
+  photo: true
+- speaker: Sally Rosenthal
+  affiliation: Interval Research
+  title: New Voices, New Visions
+  abstract: "<P> </P>\r\n  <P>We will discuss the vision of and include work from New Voices,\r\n  New Visions,\
+    \ an annual international artistic competition in\r\n  digital media, sponored by Interval Research Corporation\
+    \ and\r\n  The Voyager Company. Entries can be any subject, on any computer\r\n  platform, entered in any computer-readable\
+    \ format. Three $5,000\r\n  awards of merit are given each year. The competition is intended\r\n  to inspire\
+    \ fresh and experimental works that express the potential\r\n  of the computer medium. <BR>\r\n<BR>\r\n  </P>\r\
+    \n  <ADDRESS>Web: <A HREF=\"http://www.nvnv.org/\"><http://www.nvnv.org></A>\r\n<BR>\r\n  Automated information:\
+    \ info@nvnv.org<BR>\r\n  Questions: staff@nvnv.org<BR>\r\n  FAX: 415-855-0788<BR>\r\n  TEL: 415-855-0780<BR>\r\
+    \n  </ADDRESS>"
+  bio: "<P>Sally Rosenthal is a producer of events which involve art\r\n  and technology, and a catalyst in related\
+    \ areas of group interaction,\r\n  stereoscopy, computers, video, and telecommunications.</P>\r\n  <P>Since\
+    \ 1981, she has been a major force in annual SIGGRAPH\r\n  conferences, consulted with leaders in computer graphics,\
+    \ produced\r\n  events, exhibited artwork, and lectured throughout Europe, Japan,\r\n  and the United States.\
+    \ From 1989 to 1992, she was Director of\r\n  Digital Equipment Corporation's Special Projects in Advanced\r\
+    \n  Technology Development, and from 1992 to 1994, Director of Interactive\r\n  Technology at Beverly Hills-based\
+    \ Magic Box Productions, Inc.\r\n  She is co-founder of big Research, a consultancy devoted to creating\r\n\
+    \  compelling, technically innovative environments and experiences.</P>\r\n  <P>Rosenthal is credited with many\
+    \ firsts in edge technology\r\n  events, including co-management of SIGGRAPH's first Interactive\r\n  Computer\
+    \ Art Show (Atlanta, 1988), Chair of the first Computer\r\n  Graphics Theater to include stereoscopic 3D film\
+    \ (Boston, 1989),\r\n  and Chair of the first Electronic Theatre to feature an audience-participatory\r\n  event,\
+    \ in which 5,000 audience members were interactively polled\r\n  in real time and played computer games together.</P>\r\
+    \n  <P>Current projects include large audience-participatory events,\r\n  online communities, multimedia contests\
+    \ and exhibitions, and\r\n  research leading toward future technologies.</P>\r\n  <P>She is an appointed member\
+    \ of the Geneva-based World Arts\r\n  Council, is NASA's virtual reality pin-up, and is an avid collector\r\n\
+    \  of pop-up and moveable books.</P>"
+  date: '1995-11-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-11-17
+  photo: true
+- speaker: James Gosling
+  affiliation: SUN Microsystems
+  title: Bringing behavior to the Internet
+  abstract: "<P> </P>\r\n  <P>HotJava is yet another web browser. A traditional web browser\r\n  understands many\
+    \ protocols and data formats. The code to support\r\n  these is tied together in one big lump. In contrast,\
+    \ HotJava\r\n  understands no protocols or data formats. What it does understand\r\n  is how to dynamically\
+    \ link code from elsewhere on the net into\r\n  its address space in a manner that is safe from viruses, has\r\
+    \n  good performance, and is architecture-neutral. WebRunner uses\r\n  the names of things, like protocols,\
+    \ to derive names for classes\r\n  that it links in dynamically. One extension to web browsing that\r\n  we've\
+    \ added is the ability to attach code fragments to web pages,\r\n  enabling interactive content. Pages can contain\
+    \ games, simulations,\r\n  live data, and complex forms. This talk will talk about HotJava\r\n  and the underlying\
+    \ Java language.</P>"
+  bio: "<P>James Gosling received a BSc in Computer Science from the\r\n  University of Calgary, Canada in 1977.\
+    \ He received a PhD in Computer\r\n  Science from Carnegie-Mellon University in 1983. The title of\r\n  his\
+    \ thesis was \"The Manipulation of Algebraic Constraints\".\r\n  He is currently a Distinguished Engineer at\
+    \ Sun Microsystems.\r\n  He has built satellite data acquisition systems, a multiprocessor\r\n  version of Unix,\
+    \ several compilers, mail systems and window managers.\r\n  He has also built a WYSIWYG text editor, a constraint\
+    \ based drawing\r\n  editor and a text editor called `Emacs' for Unix systems. At\r\n  Sun his early activity\
+    \ was been as lead engineer of the NeWS\r\n  window system. More recently he has been the lead engineer for\r\
+    \n  the OAK/Java/HotJava system.</P>\r\n  <P>More information on Java is available from <A HREF=\"http://java.sun.com/\"\
+    >java.sun.com</A>,\r\n  including <A HREF=\"http://java.sun.com/doc/overviews.html\">overviews</A>\r\n  and\
+    \ <A HREF=\"http://java.sun.com/presentations.html\">presentations</A>.</P>"
+  speaker_url: http://java.sun.com/people/jag/
+  date: '1995-12-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-12-01
+  photo: true
+- speaker: Betsy Bayha
+  affiliation: World Institute on Disability
+  title: Universal Design
+  abstract: "<P> </P>\r\n  <P>Universal design of information systems and telecommunications\r\n  means developing\
+    \ systems flexible enough to accommodate the broadest\r\n  possible range of users regardless of age or disability.\
+    \ The\r\n  time has come to think creatively, to move beyond the outmoded,\r\n  clumsy and costly approach of\
+    \ retrofitting systems with adaptive\r\n  equipment to create access for many end users. Universal design\r\n\
+    \  calls for flexible interfaces to be built into the product at\r\n  the blueprint stage, producing systems\
+    \ more easily used by everyone.\r\n  Implemented in its best sense, universal design can result in\r\n  an expanded\
+    \ market and a mutually beneficial situation for both\r\n  industry and consumers.</P>\r\n  <P>The presentation\
+    \ will feature Electronic Curbcuts. a video\r\n  on universal design and computer interfaces, which was produced\r\
+    \n  by the Universal Access Project.</P>"
+  bio: "<P>Betsy Bayha directs the Universal Access Project, an endeavor\r\n  of the World Institute on Disability,\
+    \ The Trace Research & Development\r\n  Center, and the CPB/WGBH National Center on Accessible Media.\r\n  The\
+    \ Universal Access Project, funded largely by a planning grant\r\n  from the U.S. Dept. of Commerce's National\
+    \ Telecommunications\r\n  and Information Administration, focuses on building accessibility\r\n  for disabled\
+    \ persons into the information superhighway at the\r\n  design level. Through ongoing dialogue with industry,\
+    \ consumer\r\n  groups, agencies and related projects, consensus-based guidelines\r\n  will be developed.</P>\r\
+    \n  <P>More information on design for universal access is available\r\n  through <A HREF=\"http://www.trace.wisc.edu/\"\
+    >the Trace Center</A>\r\n  at Madison.</P>"
+  date: '1995-12-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1995-12-08
+  photo: true

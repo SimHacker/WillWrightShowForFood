@@ -1,0 +1,656 @@
+# The Stanford HCI seminar (CS547), 1991: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 1991
+talks:
+- speaker: Dr. Steve Ellis
+  affiliation: NASA
+  title: 'Pictorial Communication: In Virtual and Real Environment'
+  abstract: "<P> </P>\r\n  <P>Pictorial Communication: in virtual and real environments\r\n  analyzes com- munication\
+    \ which develops between human users and\r\n  machines in envi- ronments provided by general and special purpose\r\
+    \n  computers.</P>\r\n  <P>The analysis is based on a metaphor illustrated by the unusual\r\n  environment described\
+    \ by Astronaut Joseph Allen during capture\r\n  of the Palapa and Wes- tar satellites. While controlling his\r\
+    \n  Manned Maneuvering Unit, a manually driven spacecraft without\r\n  extensive automatic control, he interacted\
+    \ with unusual objects,\r\n  was freed from the ordinary kinematic constraints experi- enced\r\n  on earth,\
+    \ and directly experienced the counter-intuitive dynamical\r\n  properties of orbital mechanics.</P>\r\n  <P>These\
+    \ three facets of his experience illustrate three principle\r\n  aspects of an environment: its content, the\
+    \ objects and actors\r\n  it contains; its geometry, the allowable changes in the absence\r\n  of exchange of\
+    \ energy or information; and its dynamics, the changes\r\n  in objects due to the exchange of energy and in-\
+    \ formation. These\r\n  three dimensions of an environment's definition offer al- ternative\r\n  ways to enhance\
+    \ communication among the actors and objects in\r\n  it.</P>\r\n  <P>The 39 chapters of the book address the\
+    \ scientific and engineering\r\n  issues that arise when pictorial communication must be designed\r\n  for the\
+    \ synthetic environments. Specific environmental examples\r\n  are provided by virtual- image-head-mounted computer\
+    \ displays,\r\n  panel-mounted pictorial displays or by real but unusual environments\r\n  such as outer space.</P>"
+  bio: "<P>Stephen R. Ellis, educated initially in Behavioral Science\r\n  at U.C. Berkeley, received his Ph.D.\
+    \ is Psychology from McGill\r\n  in 1974. After postdoctoral positions at Brown University and\r\n  U.C. Berkeley\
+    \ and a brief period of teaching at California State\r\n  University at Stanislaus, he was appointed in 1978\
+    \ a National\r\n  Research Council fellow and later hired as a research scientist\r\n  at the NASA Ames Research\
+    \ Laboratory. In 1989 he was appointed\r\n  Head of the Advanced Displays and Spatial Perception Laboratory\r\
+    \n  at Ames. He is also currently on the research staff of the U.C.\r\n  Berkeley School of Optometry. He has\
+    \ conducted seminal research\r\n  concerning the design of computer-based, interactive pictorial\r\n  displays\
+    \ for real, imagined, familiar or unusual environments\r\n  in aircraft and spacecraft.</P>\r\n  <P><FONT SIZE=\"\
+    -1\">"
+  date: '1991-01-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-01-09
+  photo: true
+- speaker: Larry Leifer
+  affiliation: Ph.D., Mechanical Engineering, Design Division, Stanford Director, Center for Design Research, Stanford
+    University
+  title: EDN (Electronic Design Notebook)
+  abstract: "<P> </P>\r\n  <P>No abstract was submitted but, based on conversations I've\r\n  had with Dr. Leifer,\
+    \ I believe he will discuss a software development\r\n  project (that began at Stanford and is now being made\
+    \ into a\r\n  product) called EDN (Electronic Design Notebook). You may have\r\n  also heard it referred to\
+    \ as VMACS. EDN is a computer-based tool\r\n  for keeping a design notebook. There has been considerable thought\r\
+    \n  and effort put into its design and implementation and Dr. Leifer's\r\n  talk should be quite interesting.</P>"
+  bio: "<P>Professor Leifer's formal academic training was obtained at\r\n  Stanford University. He holds a Bachelor\
+    \ of Science degree in\r\n  Mechanical Engineering (1962) and a Master of Science degree\r\n  in Product Design\
+    \ (1963). His Biomedical Engineering doctoral\r\n  thesis (1969) dealt with the electrophysiology and control\
+    \ of\r\n  voluntary human movement. From 1969 to 1972 he worked on human\r\n  information processing at the\
+    \ NASA Ames Research Center. This\r\n  work continued through 1973 as a NASA research exchange fellow\r\n  to\
+    \ the MIT Man-Vehicle Laboratory. From 1973 to 1976 Dr. Leifer\r\n  was an Assistant Professor of Biomedical\
+    \ Systems Analysis at\r\n  the Swiss Federal Institute of Technology in Zurich. His work\r\n  dealt with the\
+    \ neuromuscular control of posture, funtional electrical\r\n  stimulation of hearing, and measurement of motor\
+    \ axon conduction\r\n  velocity distributions. A member of the Stanford faculty since\r\n  1976, he now teaches\
+    \ the industrial project based Graduate Automation\r\n  and Machine Design course series, directs the Industrial\
+    \ Design\r\n  Affiliates Program and manages the Joint Design Research Seminar.\r\n  He developed, and taught\
+    \ for ten years, the laboratory and curriculum\r\n  for programmable electromechanical systems design (Smart\
+    \ Product\r\n  Design) as an extension of the Design Division's Product Design\r\n  Program. His research is\
+    \ based in the Center for Design Research\r\n  (CDR). As CDR's founding Director (1984) he endeavors to develop\r\
+    \n  basic design theory and methodology through the application of\r\n  knowledge based engineering technology\
+    \ to a wide reange of industrial\r\n  machine design problems. Special interest projects include: a),\r\n  development\
+    \ of an electronic design notebook for \"design\r\n  knowledge capture\"; b), development of telerobotic assistants\r\
+    \n  for medical, rehabilitation, industrial and space applications;\r\n  c), development of concurrent product\
+    \ and process design software\r\n  for machine and injection mold design; and d), development of\r\n  conceptual\
+    \ design analysis tools. In an effort to disseminate\r\n  his earlier work in rehabilitation technology, he\
+    \ is co-founder\r\n  (1989) of Tolfa Internation Corporation. Tolfa seeks to promote\r\n  personal independence\
+    \ for disabled persons through assistive\r\n  technology that supports communication, mobility and manipulation.</P>\r\
+    \n  <P><FONT SIZE=\"-1\">"
+  date: '1991-01-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-01-15
+  photo: true
+- speaker: Bernie DeKoven
+  title: A Brief Description of the Group Interface Session with Bernie DeKoven
+  abstract: "<P> </P>\r\n  <P>Participants will examine a particular system for creating\r\n  a successful interface\
+    \ between computer/communication technologies\r\n  and the working group. The presenter, Bernard DeKoven, will\
+    \ be\r\n  using a group computing interface system of his own design to\r\n  illustrate and facilitate the session.\
+    \ Participants will, via\r\n  his technography approach, experience using the computer, as\r\n  a group, to\
+    \ develop, organize and produce a collaboratively authored\r\n  report on issues and resources related to group\
+    \ interface. Topics\r\n  considered will include the social, cultural and organizational\r\n  definitions of\
+    \ \"collaboration,\" an exploration of the\r\n  functions of feedack and control in the collaborative setting,\r\
+    \n  and a survey of group interface technologies. The session will\r\n  conclude with a questions period followed\
+    \ by the collection and\r\n  production of group notes (\"conoting\").</P>"
+  bio: "<P>Bernard DeKoven is currently at work developing what he calls\r\n  his \"kindergarten to boardroom curriculum\
+    \ in democratic\r\n  communication.\" He is the author of \"Connected Executives:\r\n  A Strategic Communications\
+    \ Plan,\" and, through his Institute\r\n  for Better Meetings in Palo Alto, is the developer and distributor\r\
+    \n  of the \"Technographers' Handbook\", and Meeting Meter\r\n  software packages, and a variety of educational\
+    \ programs and\r\n  services for enhancing group productivity. Mr. DeKoven is also\r\n  a founder and proponent\
+    \ of the New Games recreational movement,\r\n  and author of The Well-Played Game.</P>\r\n  <P><FONT SIZE=\"\
+    -1\">"
+  date: '1991-01-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-01-30
+  photo: true
+- speaker: Daniel V. Oppenheim
+  affiliation: Center for Computer Research in Music and Acoustics (CCRMA), Stanford University
+  title: 'DMIX: An Environment for Music Composition'
+  abstract: "<P> </P>\r\n  <P>Dmix is an object-oriented environment for composing and performing\r\n  music that\
+    \ is implemented in Smalltalk-80 (ParcPlace) on a Mac\r\n  II. It attempts to provide the means to easily express\
+    \ musical\r\n  ideas, to experiment with them, and to organize them into a musical\r\n  composition. A major\
+    \ goal in its design was to enable composers\r\n  to work with minimum interruption of the creative process---once\r\
+    \n  a musical idea has formed it should be easy to find a way to\r\n  implement it; during implementation the\
+    \ composer should not have\r\n  to spend time writing code or consulting operating manuals. Dmix\r\n  offers\
+    \ a rich variety of tools for creating, editing and modifying\r\n  music objects. At any point the composer\
+    \ may choose to work via\r\n  real-time editors, highly interactive graphic editors, hierarchy\r\n  editors,\
+    \ text editors, applicative (functional) programming,\r\n  or conventional alphanumeric programming in Smalltalk.\
+    \ All tools\r\n  are equally available to the user at all times and may be used\r\n  in any sequence and in\
+    \ conjunction with each other. Tools are\r\n  easily extendable and can quickly be tailored to comply with\r\
+    \n  specific needs. A unique feature in Dmix is the ability to create\r\n  tools directly from music objects\
+    \ and vice versa. This enables\r\n  composers to think of tools in more familiar musical terms that\r\n  may\
+    \ help correlate between a desired musical effect and the means\r\n  to produce it. This also offers alternative\
+    \ ways to deal with\r\n  important musical concepts such as motivic treatment and development.</P>"
+  bio: "<P>Daniel V. Oppenheim was born in Jerusalem, Israel. He graduated\r\n  with degrees in music theory and\
+    \ composition from the Rubin Academies\r\n  in Jerusalem and Tel-Aviv. He has taught electroacoustic music\r\
+    \n  at the Tel-Aviv university. Presently he is working towards a\r\n  doctorate of music at Stanford University,\
+    \ pursuing studies in\r\n  composition and research in computer music at the Center for\r\n  Computer Research\
+    \ in Music and Acoustics (CCRMA).</P>\r\n  <P><FONT SIZE=\"-1\">"
+  date: '1991-02-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-02-06
+  photo: true
+- speaker: Tony Hoeber
+  affiliation: GO Corporation
+  title: Designing a Pen-Based User Interface
+  abstract: "<P> </P>\r\n  <P>This is a demonstration of PenPoint, the pen-based operating\r\n  system announced\
+    \ by GO Corp. this week, focusing on issues of\r\n  user interface design. The user interface of PenPoint is\
+    \ built\r\n  around the metaphor of a notebook, and combines the kinds of\r\n  visual controls familiar from\
+    \ graphical user interfaces with\r\n  the use of gestures to issue commands with the pen. Just as the\r\n  graphical\
+    \ display and the mouse opened up a rich design space\r\n  when they were pioneered at Xerox PARC in the 70's,\
+    \ the hand-held\r\n  tablet and pen promise to open up a new design space today.</P>"
+  bio: "<P>Tony Hoeber is the User Interface Coordinator at GO Corp.\r\n  He's responsible for the design of PenPoint's\
+    \ user interface.\r\n  Tony previously worked at Sun Microsystems, where he led the\r\n  team that designed\
+    \ the OPEN LOOK user interface for UNIX.</P>"
+  date: '1991-02-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-02-20
+  photo: true
+- speaker: Gerhard Fischer
+  affiliation: Department of Computer Science and Institute of Cognitive Science, University of Colorado, Boulder
+  title: Reducing the Power of High-Tech Scribes
+  abstract: "<P> </P>\r\n  <P>Domain workers should gain considerably more independence\r\n  from computer specialists.\
+    \ Just as the pen was taken out of the\r\n  hands of the scribes in the middle ages, the power of the high-tech\r\
+    \n  scribes should be reduced and given to the users of computer\r\n  systems. We have developed conceptual\
+    \ frameworks, innovative\r\n  prototypes and an architecture for integrated, domain-oriented,\r\n  knowledge-based\
+    \ design environ- ments to reduce the power of\r\n  high-tech scribes.</P>"
+  bio: "<P>Gerhard Fischer is Professor in the Computer Science Department\r\n  and a Member of the Institute of\
+    \ Cognitive Science at the University\r\n  of Colorado, Boulder. His research interest include artificial\r\n\
+    \  intelligence, human-computer communica- tion, cognitive science\r\n  and software design. His research has\
+    \ led to the development\r\n  of new conceptual frameworks and to the design and implementation\r\n  of a number\
+    \ of innovative systems in the areas of cooperative\r\n  problem solving, integrated domain-oriented design\
+    \ environments,\r\n  intelligent support systems and end-user modifiabilibility (including\r\n  reuse and redesign).</P>"
+  date: '1991-03-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-03-01
+  photo: true
+- speaker: Ted Nelson
+  affiliation: Autodesk Inc.
+  title: The Six Nelson Paradigms for Interactive Software or Pac-Man, the Prototype For Office Systems
+  abstract: "<P> </P>\r\n  <P>THE SCHOOLS OF THOUGHT: AI/Media Lab, PARC, Nelson (mostly\r\n  unheard). HOW WRONG\
+    \ IT'S GONE! Fascist PC versus MacBotch; the\r\n  crime of Wizzywig, the folly of \"metaphors,\" the delusion\r\
+    \n  of \"functionality,\" the evil of \"files,\"\r\n  the horror of \"applications\" (fanning out fractally).\r\
+    \n  MY SIX ORTHOGONAL PARADIGMS, variously intercombining: CINEMA:\r\n  Interactive software is a movie and\
+    \ more: screen presentation\r\n  to mind and heart of viewe, plus interaction. Global optimization,\r\n  a definition\
+    \ of Art: all parts unite and co-impact, the task\r\n  cannot be decomposed into delegable parts, must be centralized\r\
+    \n  in the mind and heart of the Director. A wide variety of effects\r\n  are on the palette, with various costs\
+    \ as production values (or,\r\n  in software, performance values). VIRTUALITY, the seeming of\r\n  something:\
+    \ its conceptual structure and feel. VIRTUALITY VS.\r\n  METAPHOR: unified, designed generality versus complexity\
+    \ built\r\n  up from scraps. GOOD SOFTWARE DESIGN IS DESIGN OF ABSTRACT CONCEPTUAL\r\n  SPACES, which must be\
+    \ designed as wholes under a unifying artistic\r\n  commander, as in film. Unified conceptual structure is vital;\r\
+    \n  thus the structangular design of abstract virtuality is the fundamental\r\n  process of software design.\
+    \ The feel (in film, atmosphere and\r\n  mise-en-scene) must be designed and perfected by the Director's\r\n\
+    \  many different adjustments throughout. THEMATICS, a new threaded\r\n  metalogic of structure, definition\
+    \ and inner meaning, defined\r\n  in terms of principles, instances and ramifications. (Part of\r\n  Nelson's\
+    \ General Schematics.) Unity and organization may be defined\r\n  as thematic metapredicates. Thematic evolution\
+    \ of Pac-Man; how\r\n  its brilliant achievements foreshadow true office software. The\r\n  search for cross-cutting\
+    \ organizational threads Clever collapsing\r\n  of function and controls (as in JOT(tm) text editor and PAC-MAN)\r\
+    \n  versus disastrous collapsing (Mac garbage can). FANTICS, the\r\n  art and science of presentation (subsuming\
+    \ cinema, writing, diagrammatics\r\n  and much more). VISUALIZATION or mentalization: anything can\r\n  be visualized,\
+    \ using enough tricks. Many views and flipping them\r\n  fast. Multidimensionality; paradoxical and punned spaces.\
+    \ The\r\n  Word-Picture continuum, the Word-Picture-Interaction Continuum.\r\n  Mapping of Contents/Subject\
+    \ Field to Presentational Space to\r\n  Controls. SEEING CONNECTIONS (Our windowing conventions, such\r\n  as\
+    \ Xwindows, are screwed up, since they do not allow lines to\r\n  be drawn from contents of one window into\
+    \ the contents of another.\r\n  These conventions will have to be replaced.) CONVENTIONS IN ALL\r\n  MEDIA:\
+    \ physical, visual, acoustic units, overlays, contexts,\r\n  markers, transitions, groupings, identifiers, paragraphs,\
+    \ layouts,\r\n  montages, jingles. SOCIAL CONTEXT OF USAGE, eg classroom, TV\r\n  viewing, radio at work. ORGANIZATIONAL\
+    \ CONTEXTS, esp. time-slot\r\n  and season schedule. LITERATURE: the Final Conglomeration. The\r\n  document\
+    \ and \"literature\" defined and generalized into\r\n  the screen and repository future. TOWARD A UNIFIED LANDSCAPE\r\
+    \n  OF DATA. The Xanadu(tm) model of true representation, interconnection,\r\n  versioning, repository publishing,\
+    \ and copyright simplification.\r\n  ACCESS STRUCTURE MAPPING, discrete and weighted. Maps of what\r\n  you\
+    \ can get to from where are crucial to all designs (including\r\n  architecture, clothing, office systems and\
+    \ interactive software).\r\n  Till now we have not explicitly designed such structures, resulting\r\n  in such\
+    \ interconnective horrors as Lotus menus and the New York\r\n  subway system.</P>"
+  bio: "<P>Generalist, futurist, visionary, designer, showman, computer\r\n  folk hero, rogue intellectual, magician\
+    \ of the mind and living\r\n  legend Ted Nelson is best known for his book _Computer_Lib_ and\r\n  for coining\
+    \ the words \"hypertext\" and \"hypermedia\"\r\n  in the early sixties. He is the founding designer of the Xanadu\r\
+    \n  project, soon to result in a product from Autodesk, and intended\r\n  to become the world publishing repository\
+    \ of the future. He presently\r\n  holds the titles of Distinguished Fellow at Autodesk, Inc., and\r\n  Visiting\
+    \ Professor at the University of Strathclyde, Glasgow,\r\n  Scotland. He has degrees in philosophy and sociology\
+    \ from Swarthmore\r\n  and Harvard. His next books will be entitled _Biostrategy_and_Polymind:_A_New_Theory_\r\
+    \n  of_Human_Life_ and _The_Human_Sexual_System_. He has been a film-maker,\r\n  dolphin researcher and folk\
+    \ singer. He is active in the program\r\n  of the Human Awareness Institute, a California love cult.</P>"
+  date: '1991-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-03-06
+  photo: true
+- speaker: Raymonde Guindon
+  affiliation: Hewlett-Packard, Design Vision
+  title: 'The opportunistic dynamics of the design process: some implications for HCI'
+  abstract: "<P> </P>\r\n  <P>Raymonde will summarize a research project she did while at\r\n  the Human-Computer\
+    \ Interface and Software Technology programs\r\n  at MCC. The results of this project just appeared in IJMMS\
+    \ and\r\n  Human-Computer Interaction journals.</P>"
+  bio: "<P>Raymonde Guindon has a Ph.D. in cognitive psychology from\r\n  the University of Colorado at Boulder.\
+    \ She then worked at MCC\r\n  for 5 years in the Human-Computer Interface and Software Technology\r\n  programs.\
+    \ She is now completing a Master degree in computer science\r\n  at Stanford and working with Penny Nii on a\
+    \ user interface and\r\n  visualization tools for a knowledge-based system to support the\r\n  early stages\
+    \ of software design. Abstract: Contrary to some popular\r\n  prescriptive model of sofware design, such as\
+    \ the top-down or\r\n  waterfall model, the early stages of software design have been\r\n  observed to be opportunistic.\
+    \ I will show that the opportunistic\r\n  design behaviors are not noise or resulting from bad design practices\r\
+    \n  or performance breakdowns. Rather they are an intrinsic consequence\r\n  of the ill-structuredness of early\
+    \ design problems and they are\r\n  beneficial to the design process. Implications for HCI will be\r\n  noted.\
+    \ References: Guindon, R. (1990). Designing the design process:\r\n  Exploiting opportunistic throughts. Human-Computer\
+    \ Interaction,\r\n  5, 305-344. Guindon, R. (1990). Knowledge exploited by experts\r\n  during software system\
+    \ design. International Journal of Man-Machine\r\n  Studies, 33, 279-304.</P>"
+  date: '1991-04-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-04-03
+  photo: true
+- speaker: Ted Selker
+  affiliation: IBM, Thomas J. Watson Research Center, Yorktown Heights, NY
+  title: Graphics as Visual Language
+  abstract: "<P> </P>\r\n  <P>Graphics as Visual Language Visual language is the systematic\r\n  use of visual presentation\
+    \ (graphic) techniques to convey meaning.\r\n  Current computer user interfaces make extensive use of graphic\r\
+    \n  techniques in many areas. This talk defines structural elements\r\n  of visual language as a framework for\
+    \ describing computer graphics,\r\n  and describes a program called VIsual Elements Workspace (VIEW);\r\n  A\
+    \ Hypertext and Construction Tool for Learning about Visual Language.\r\n  Graphics presentations can be described\
+    \ as having the fol- lowing\r\n  visual elements: graphical alphabet the set of visual primitives\r\n  used\
+    \ in a visual language graphical syntax the composition of\r\n  primitives which form visual statements interaction\
+    \ language\r\n  the set of user to system primitives structure rules that combine\r\n  sub-languages to form\
+    \ a language The classification of the visual\r\n  elements can be viewed as a linguistic description of visual\r\
+    \n  language. VIEW uses a formally defined Elements of visual language\r\n  to help a user build a working visual\
+    \ language interface. A user\r\n  drives through VIEW using a mouse and keyboard defining a visual\r\n  language.\
+    \ The system started as and includes hypertext for describing\r\n  the elements of visual language as a visual\
+    \ linguistics. The\r\n  user scenario for defining a language starts by defining the\r\n  set of visual primitives\
+    \ or visual alphabet by selecting or creating\r\n  images, icons or symbols or gestures which will be later\
+    \ put\r\n  together into visual utterances. For alpha- betic items which\r\n  will be placed or moved in a visual\
+    \ lan- guage an input syntax\r\n  is selected and attached which uses pointing gesture or keyboard\r\n  actions.\
+    \ To define what an ut- terance in the language would\r\n  be the user associates a pars- ing syntax; using\
+    \ position size\r\n  time or other spatial temporal parsing definition associated\r\n  with the language. Finally,\
+    \ semantics should be associated with\r\n  the language to make it do something. The definition of semantics\r\
+    \n  is beyond the scope of the visual language definition, We allow\r\n  a user to associate one of our predefined\
+    \ semantics with the\r\n  lan- guage or write a script of their own.</P>"
+  bio: "<P>Ted Selker is currently a Research Scientist at the IBM T.J.\r\n  Watson Research Center. His work focuses\
+    \ on developing new paradigms\r\n  for using computers: The COACH research system demonstrates the\r\n  use\
+    \ of adaptive user models in help/tutoring environments. The\r\n  VREP project is developing a \"linguistics\"\
+    \ for the\r\n  use of graphic techniques in computer interfaces. The J-key project\r\n  has developed an analog\
+    \ input device with many advantages over\r\n  a mouse. Previously, Mr. Selker has conducted research at Xerox\r\
+    \n  PARC, Atari, and the Robotics Laboratory at Stanford University.</P>"
+  date: '1991-04-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-04-24
+  photo: true
+- speaker: Vladimir I. Pokhilko
+  affiliation: Phychology Department at Moscow State University
+  title: Implementing Personality Theory to Human-Computer Interaction
+  abstract: "<P> </P>\r\n  <P>The role of psychological knowledge in computer science will\r\n  increase in nearest\
+    \ future. The time has come to start thinking\r\n  about implementing personality theory to organize human-computer\r\
+    \n  interaction. But there are hundreds personality theories. Before\r\n  all we have to build computerized\
+    \ basis that will allow us to\r\n  integrate different peronality theories and use them in designing\r\n  computer\
+    \ system. It is very difficult to design computerized\r\n  description of human personality for multiple application.\
+    \ There\r\n  are two different parts of such computerized personality model\r\n  that we have to describe: content\
+    \ of the personality and formal\r\n  structure of cognitive processes (cognitive style). The description\r\n\
+    \  of personality contents can be done using computerized personality\r\n  traits thesaurus. This thesaurus\
+    \ was developed not on the basis\r\n  of dictionary definitions but using psychological expertise.\r\n  The\
+    \ thesaurus does not reflect the literary standard of the language\r\n  but real semantic structures existing\
+    \ in the mind of native speakers.\r\n  Now we have such program in Russian (\"TEZAL\" program)\r\n  and we are\
+    \ looking for possibility to develop English version.\r\n  The formal structure of cognitive style can be modeled\
+    \ using\r\n  the repertory grid technique (developed by G. Kelly, the author\r\n  of personal construct theory).\
+    \ We have develped a computerized\r\n  version of repertory grid technique which is available both in\r\n  English\
+    \ and Russian (\"KELLY\" program). Using this two\r\n  computerized method we can: 1. Analyze personality traits\
+    \ of\r\n  users in the process of man-computer interaction. 2. Adapt program\r\n  to the users personality.\
+    \ 3. Train users. 4. Improve users' cognitive\r\n  structure.</P>"
+  bio: "<P>Vladimir Pokhilko was born in Moscow and received degrees\r\n  from radio technological college and from\
+    \ the Phychology Department\r\n  at Moscow State University. He continued to earn his PhD. in\r\n  Psychology\
+    \ in 1985 from the Institute of Psychology of Soviet\r\n  Academy of Science where his research focused on the\
+    \ role of\r\n  an individual system of meaning in human personality. Dr. Pokhilko\r\n  co-founded the Moscow\
+    \ Association of Experts in Computerized\r\n  Psychological Methods in 1986 and most recently has worked in\r\
+    \n  the Department of Psychology and Knowledge Engineering at Moscow\r\n  State University. He has more than\
+    \ 30 publications in semantic\r\n  memory, personality theory and computerized psycho-diagnostic\r\n  and personality\
+    \ measurement. Dr. Pokhilko and his colleagues\r\n  designed and developed the psychological systems KELLY (a\
+    \ knowledge\r\n  acquisition tool based on the \"repertory grid technique\"\r\n  - developed by American psychologist\
+    \ George Kelly) and TEZAL\r\n  (a computerized thesaurus of personality traits). He also developed\r\n  the\
+    \ computer games MATRIS, FACES, and SEMANTIC MAZE. Dr. Pokhilko\r\n  will be conducting his research in the\
+    \ United States for the\r\n  next three years.</P>"
+  date: '1991-05-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-05-01
+  photo: true
+- speaker: Frans Heeman||Pietje van der Velden||Steven Pemberton
+  affiliation: Software Engineering Research Centre (SERC), Utrecht, the Netherlands||SERC||SERC
+  title: Direct Interactive Generation of Interactive Systems
+  abstract: "<P> </P>\r\n  <P>The project DIGIS: Digis is to be a user interface management\r\n  system that aims\
+    \ at Direct Interactive Generation of Interactive\r\n  Systems. The user of Digis is to be a user interface\
+    \ designer,\r\n  i.e., someone possessing knowledge in area's like ergonomics,\r\n  cognitive psychology, and\
+    \ graphic design, but without (extensive)\r\n  knowledge on programming. Consequently, the concepts offered\r\
+    \n  in the user interface (UI) of Digis should be closely related\r\n  to the concepts that interface designers\
+    \ use in their work. We\r\n  strive as much as possible to provide direct manipulation techniques\r\n  for the\
+    \ design of UIs. Digis will also give support on ergonomic\r\n  aspects, by providing ergonomic guidelines in\
+    \ its design environment.\r\n  *** The project VIEWS: Designing a System for Human Use: The\r\n  Views System\
+    \ Steven Pemberton, CWI, Amsterdam Views is an open-architecture\r\n  computing environment designed to make\
+    \ new applications easy\r\n  to add, and all applications easy to use. It is a framework for\r\n  applications\
+    \ such that the system can be put to productive use\r\n  by end users without much training in using computers,\
+    \ for varying\r\n  tasks that are relatively complicated and not necessarily well\r\n  structured. This is achieved\
+    \ through the consistent uniformity\r\n  and extreme conceptual simplicity of the interface and the high\r\n\
+    \  level of integration between functions of the environment. The\r\n  user interface is part of the kernel\
+    \ of the system so that all\r\n  applications automatically have the same user interface, and\r\n  objects from\
+    \ other applications may be exchanged between applications\r\n  without any loss of structure, allowing the\
+    \ objects to be accessed\r\n  by the user in the same way regardless of which application has\r\n  imported\
+    \ them. The user's conceptual model of the system is that\r\n  all objects in the system are editable, and that\
+    \ all actions\r\n  are achieved by editing objects: if an object is changed -- by\r\n  the user, or from some\
+    \ other source -- the world is changed to\r\n  match (in the same way that you use a thermostat). The institute\r\
+    \n  SERC: The Software Engineering Research Centre (SERC) is located\r\n  in the city of Utrecht, the Netherlands.\
+    \ It was founded in 1987\r\n  on governmental funding. Participants are companies, that pay\r\n  a yearly contribution,\
+    \ and universities. By 1993, SERC should\r\n  be able to exist on these contributions only. Activities include\r\
+    \n  knowledge transfer between universities and industry, and research.\r\n  All research is related to a central\
+    \ framework, called SEED (Software\r\n  Engineering for Event-Driven environments). Currently, four major\r\n\
+    \  research area's are addressed: System Composition \\& Reuse,\r\n  Cooperative Computing, Methods \\& Tools,\
+    \ and Human-Computer\r\n  Interaction.</P>"
+  bio: "<P>Frans Heeman obtained his MSc degree in Computer Science at\r\n  the Vrije Universiteit Amsterdam (VU),\
+    \ The Netherlands, in 1986.\r\n  Then he worked for four years as a programmer on a project on\r\n  interactive\
+    \ document processing systems, first at the Centre\r\n  of Mathematics and Computer Science (CWI) in Amsterdam,\
+    \ later\r\n  at the VU. Since March 1, 1990, he is employed as a researcher\r\n  at SERC, and DIGIS is the subject\
+    \ of his Ph.D. dissertation.\r\n  Pietje van der Velden is currently a researcher at SERC. Her\r\n  work focusses\
+    \ on researching how ergonomic principles can be\r\n  incorporated in the DIGIS environment. She studied Social\
+    \ Science\r\n  Informatics at the University of Amsterdam, including artificial\r\n  intelligence and human-computer\
+    \ communication. Steven Pemberton\r\n  is project leader of the Computer Systems and Ergonomics group\r\n  at\
+    \ the CWI, the Dutch national institute for research in mathematics\r\n  and computer science in Amsterdam.\
+    \ His research interests revolve\r\n  around user interfaces in a broad sense, including programming\r\n  language\
+    \ design and usage. Before the CWI, he worked on research\r\n  projects at Brighton Polytechnic, Manchester\
+    \ University, and\r\n  Sussex University, all in England. His published papers include\r\n  ones on grammars,\
+    \ programming language implementation, programming\r\n  language design, and user interfaces. He is co-author\
+    \ of books\r\n  on Pascal Implementation, and on a programming language he co-designed,\r\n  ABC.</P>"
+  date: '1991-05-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-05-08
+  photo: true
+- speaker: David M Levy
+  affiliation: Xerox PARC
+  title: Copying, Identity, and WYSIWYG
+  abstract: "<P> </P>\r\n  <P>The question of identity -- what makes something itself and\r\n  not anything else\
+    \ -- is an age-old issue that continually presents\r\n  itself in new forms. The Greek philosphers wondered\
+    \ which would\r\n  be the original, which the copy, if a ship's parts were replaced\r\n  plank by plank and\
+    \ the original planks used to construct an identical\r\n  ship. Modern science fiction writers deal with this\
+    \ same issue\r\n  when they wonder what relation an exact clone of me would bear\r\n  to *me*. Closer to home,\
+    \ these issues arise when we photocopy\r\n  a paper. What relation does the \"copy\" bear to the\r\n  \"original\"\
+    ? In this talk, I will describe recent work\r\n  done with Ken Olson on the question of copying and identity.\r\
+    \n  This work is helping us to understand, among other things, the\r\n  nature of WYSIWYG (What You See Is What\
+    \ You Get), including its\r\n  limitations. These ideas will be illustrated with examples drawn\r\n  from the\
+    \ commercial editor, SuperPaint.</P>"
+  bio: "<P>Dr. Levy received his Ph.D. in Computer Science from Stanford,\r\n  1979 and Diploma in Calligraphy and\
+    \ Bookbinding from Digby Stuart\r\n  College (London), 1982. He has been at Xerox PARC since 1984\r\n  where\
+    \ his main research topic has been documents and document\r\n  editors.</P>"
+  date: '1991-05-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-05-15
+  photo: true
+- speaker: Robin Jeffries||Jim Miller
+  affiliation: Human Computer Interaction Department HP Laboratories||Human Computer Interaction Department HP Laboratories
+  title: 'User Interface Evaluation in the Real World: A Comparison of Four Techniques'
+  abstract: "<P> </P>\r\n  <P>A good user interface is the optimal combination of a few\r\n  good ideas, a thousand\
+    \ tradeoffs, and a million details. How\r\n  do we find out which parts we didn't get quite right in the first\r\
+    \n  few design iterations? Usability testing is the time-honored\r\n  technique for discovering the places where\
+    \ the application doesn't\r\n  fit the users. However, everyone complains that usability testing\r\n  is too\
+    \ expensive, can't be done until it's too late to make changes,\r\n  and requires people with expertise that\
+    \ is not readily available.\r\n  Several other evaluation techniques have been proposed to overcome\r\n  some\
+    \ or all of these limitations, but the relative utilities\r\n  of these techniques are largely unknown. Our\
+    \ study applied four\r\n  evaluation techniques -- usability testing, heuristic evaluation,\r\n  guidelines,\
+    \ and cognitive walkthroughs -- to the same user interface,\r\n  under as realistic conditions as we could manage.\
+    \ We will report\r\n  on how the various techniques uncovered different kinds of problems\r\n  with this interface,\
+    \ and will discuss the relative advantages\r\n  of the four techniques. If time permits, we will discuss the\r\
+    \n  differences in the ways evaluators and developers think about\r\n  usability problems, and ways to improve\
+    \ communication between\r\n  them.</P>"
+  bio: "<P>Robin Jeffries is currently a project manager in the Human-Computer\r\n  Interaction Department at HP\
+    \ Labs. She has a Ph.D. in Cognitive\r\n  Psychology from the University of Colorado and was at Carnegie-Mellon\r\
+    \n  University before coming to HP. Her research has been on various\r\n  aspects of human problem solving and\
+    \ complex cognitive skill\r\n  acquisition, ranging from software design to information access.\r\n  Jim Miller\
+    \ is also a project manager in the Human-Computer Interaction\r\n  Department at HP Labs. He has a Ph.D. in\
+    \ Cognitive Psychology\r\n  from UCLA, and came to HP Labs from the MCC Human Interface Laboratory.\r\n  His\
+    \ current research is focused on user interface design tools,\r\n  especially those that enable non-programmers\
+    \ to develop task-specific\r\n  interfaces and applications.</P>"
+  date: '1991-05-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-05-22
+  photo: true
+- speaker: Scott Kim
+  affiliation: Stanford University
+  title: Toward a Visual Computer for Visual Thinkers
+  abstract: "<P> </P>\r\n  <P>Computers today, such as the Apple Macintosh, are adopting\r\n  a style of user interface\
+    \ called \"direct manipulation\",\r\n  in which the user operates on objects by directly manipulating\r\n  pictures\
+    \ on the screen. Despite improvements in the quality of\r\n  user interfaces, however, computers continue to\
+    \ be designed by\r\n  programmers unfamiliar with the principles of visual communitcation.\r\n  As a result,\
+    \ artists and other visual thinkers find computers\r\n  unnecessarily difficult to use. My research explores\
+    \ a radical\r\n  alternatiave to current direct manipulation interfaces. In conventional\r\n  systems, the screen\
+    \ is a secondary representation of primary\r\n  data structures stored in the computer's memory. The user cannot\r\
+    \n  deduce system state from the screen alone. My system, Viewpoint,\r\n  adopts the screen itself in the form\
+    \ of the frame buffer as the\r\n  primary representation of system state. Both user and computer\r\n  can deduce\
+    \ system state from the screen alone. This approach\r\n  aligns with the fundamental premise of visual thinking:\
+    \ Pictures\r\n  as the primary representation of ideas. To give Viewpoint a theoretical\r\n  foundation, I contructed\
+    \ a formal model of interactive computational\r\n  systems, defined a new user interface design principle called\r\
+    \n  \"visibility\", and proposed a procedure for verifying\r\n  visibility. To demonstrate the consequence of\
+    \ visibility, I built\r\n  a pixel-based text, graphics, and font editor and tested it on\r\n  users. Viewpoint\
+    \ demonstrates by example that a totally visible\r\n  text, graphics, and font editor is possible. The implementation\r\
+    \n  demonstrates particular techniques for implementing pixel-based\r\n  visible systems. The project as a whole\
+    \ illustrates a new approach\r\n  to user interface design research: Investigating principles by\r\n  building\
+    \ minimal systems.</P>"
+  date: '1991-05-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-05-29
+  photo: true
+- speaker: Richard Steele
+  affiliation: Tolfa Corporation Lingraphica
+  title: Communication Using Iconic Graphics
+  abstract: "<P> </P>\r\n  <P>There is much to learn about normal communication by investigating\r\n  how it changes\
+    \ and degrades under conditions of stress, and how\r\n  people and aids compensate. Persons with disabilities\
+    \ (motoric,\r\n  cognitive, perceptual, other) can provide us with invaluable\r\n  data: they are often highly\
+    \ motivated to communicate, despite\r\n  frequent disruptions and failures. Text-oriented, computer-based\r\n\
+    \  communication aids may significantly help persons whose deficits\r\n  are essentially motoric (e.g., persons\
+    \ with ALS, CP MS, etc.),\r\n  but persons with aphasia -- central language processing deficits\r\n  due to\
+    \ brain damage -- require conceptually new approaches, based\r\n  on graphic rather than textual composition.\
+    \ Lingraphica represents\r\n  an attempt to address the communicative needs of persons with\r\n  aphasia: it\
+    \ is a graphically oriented, iconic computer-based\r\n  communication assistive device which has been designed\
+    \ for use\r\n  with aphasic individuals. In this presentation, the speaker will\r\n  provide background on the\
+    \ development of Lingraphica, describe\r\n  novel features which distinguish the system, survey clinical\r\n\
+    \  studies on the utility of these innovations, interactively demonstrate\r\n  the system while describing its\
+    \ operation, and suggest implications\r\n  of the work for understanding (and improving) communication with\r\
+    \n  other populations.</P>"
+  bio: "<P>Richard D. Steele, Ph.D., is senior scientist in communication\r\n  at the Tolfa Corporation, a Palo\
+    \ Alto based start-up company\r\n  working to bring technology- based devices to market to assist\r\n  persons\
+    \ with disabilities. He graduated with distinction in Physics\r\n  from Stanford University in 1964, and received\
+    \ graduate degrees\r\n  from Harvard University in Slavic languages and linguistics (M.A.\r\n  1966, Ph.D. 1973).\
+    \ After teaching for 12 years at academic institutions,\r\n  including Cornell University and Grinnell College,\
+    \ he worked\r\n  for 8 years as a Research Health Scientist at the VA-Stanford\r\n  Rehabilitation Research\
+    \ and Development Center in Palo Alto.\r\n  During this time, he was principal investigator on a project\r\n\
+    \  aimed at developing a computer-based, graphically oriented alternative\r\n  communication system for persons\
+    \ with severe aphasia. His presentation\r\n  draws on over six years of research, development, and clinical\r\
+    \n  evaluation by a multidisciplinary team of linguists, neurologists,\r\n  speech pathologists, interface specialists,\
+    \ programmers, and\r\n  others.</P>"
+  date: '1991-06-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-06-05
+  photo: true
+- speaker: Brewster Kahle
+  affiliation: Project Leader, Wide Area Information Servers, Thinking Machines Corporation
+  title: User Interfaces for Wide Area Information Servers
+  abstract: "<P> </P>\r\n  <P>Far from the electronic book that you can cuddle up with in\r\n  bed, the current\
+    \ interfaces for electronic publishing are none-the-less\r\n  exploiting current hardware and interface techniques\
+    \ to support\r\n  browsing, selection, and retrieving of remote information easier\r\n  for non-technical users.\
+    \ Since the Wide Area Information System\r\n  is built on a standard protocol, user interfaces designers are\r\
+    \n  free to create interfaces to a variety of information sources\r\n  independently of those that wish to make\
+    \ the information available.\r\n  The new issues facing the designer are browsing, budgetting money,\r\n  privacy,\
+    \ dynamically changing information, and passive alerting.\r\n  By presenting different designs for interfaces\
+    \ to WAIS in this\r\n  talk, we hope to draw out the difference in designs and help\r\n  future designers to\
+    \ see the problems that still need work. This\r\n  talk will describe 5 interfaces that have been designed and\
+    \ implemented\r\n  so far: WAIStation for the Macintosh, Rosebud for the Macintosh,\r\n  Xwais for Xwindows,\
+    \ Gwais for gnu-emacs, and Swais for dumb terminals.\r\n  Through this description, we hope to expose some of\
+    \ the issues\r\n  that should be considered when designing such interfaces.</P>"
+  bio: "<P>With Thinking Machines since the company was founded in 1983,\r\n  Brewster Kahle architected the CPU\
+    \ of the Connection Machine\r\n  Model 2 and lead the design of all of the custom chips. For the\r\n  last 2\
+    \ years he has been working on making the supercomputers\r\n  a smart information server in a joint project\
+    \ with Apple, Dow\r\n  Jones and Peat Marwick.</P>"
+  date: '1991-10-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-10-02
+  photo: true
+- speaker: Jock D. Mackinlay||George G. Robertson||Stuart K. Card
+  affiliation: User Interface Research Group, Xerox PARC||User Interface Research Group, Xerox PARC||User Interface
+    Research Group, Xerox PARC
+  title: 'The Information Visualizer: A 3D User Interface for Information Retrieval'
+  abstract: "<P> </P>\r\n  <P>The information explosion requires advances in information\r\n  retrieval that go\
+    \ beyond traditional library science and database\r\n  approaches. One possibility is to use emerging technologies\
+    \ such\r\n  as low cost memory, processors, and graphics chips to develop\r\n  a user interface paradigm for\
+    \ information retrieval based on\r\n  3D visualization and interactive animation. Our approach is to\r\n  go\
+    \ beyond the usual notion of an information retrieval system\r\n  to develop an \"Information Workspace\" that\
+    \ encompasses\r\n  the cost structure of information from secondary storage to immediate\r\n  use. As an implementation\
+    \ of the concept, we describe an experimental\r\n  system, called the Information Visualizer, and its rationale.\r\
+    \n  The system is based on (1) the use of 3D/Rooms for increasing\r\n  the capacity of immediate storage available\
+    \ to the user, (2)\r\n  the Cognitive Co-processor scheduler-based user interface interaction\r\n  architecture\
+    \ for coupling the user to information agents, and\r\n  (3) the use of information visualization for interacting\
+    \ with\r\n  information structure.</P>"
+  bio: "<P>JOCK MACKINLAY has been at Xerox PARC since 1986 when he finished\r\n  his PhD at Stanford University\
+    \ on the automatic design of 2D\r\n  graphical presentations of relational information. While at PARC,\r\n \
+    \ he has extended the methodology developed in his dissertation,\r\n  morphological design, to the analysis\
+    \ of the design space of\r\n  input devices. He is currently working on extending morphological\r\n  design\
+    \ to development of 3D User Interfaces.</P>"
+  date: '1991-10-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-10-09
+  photo: true
+- speaker: Craig Zarmer||Jeff Johnson
+  affiliation: Human-Computer Interaction Department, HP Labs||man-Computer Interaction Department, HP Labs
+  title: 'ACE: Building Software Applications out of High-level, Semantic-based Components'
+  abstract: "<P> </P>\r\n  <P>We are developing an Application Construction Environment\r\n  (ACE) that allows programmers,\
+    \ local developers, and end-users\r\n  to create applications much more easily than is possible with\r\n  current\
+    \ application development tools, including UI Toolkits\r\n  and user interface management systems. ACE applications\
+    \ are constructed\r\n  from high-level building blocks called Visual Formalisms and\r\n  Selectors. Visual Formalisms\
+    \ are familiar information-display\r\n  and information-management devices that help users organize,\r\n  manipulate,\
+    \ and evaluate information, and that (not surprisingly)\r\n  are found in most software applications. Examples\
+    \ of VFs are\r\n  tables, graphs, panels, and plots. ACE VFs can be specialized\r\n  for the needs of particular\
+    \ applications. VF-based applications\r\n  blur the distinction between *building* and *using* an application,\r\
+    \n  just as spreadsheets do. Selectors are encapsulations of the\r\n  semantics of the choices and controls\
+    \ that applications offer\r\n  users. Examples of choice-types are: Data-value-choice vs. Command-choice;\r\n\
+    \  1-from-N vs. M-from-N. Each choice-type can be presented in a\r\n  variety of ways, depending upon the needs\
+    \ of the application.\r\n  Selectors, unlike user-interface widgets, allow designers to\r\n  focus upon application\
+    \ and interface semantics, rather than appearance.\r\n  ACE is built in C++ on top of InterViews and ACEKit,\
+    \ a layer\r\n  that adds runtime information on objects and provides useful\r\n  abstractions of the relationships\
+    \ between application interface\r\n  and semantic components. To help us with the implementation of\r\n  ACE,\
+    \ we are seeking contract programmers with experience in C++\r\n  and InterViews.</P>"
+  date: '1991-10-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-10-16
+  photo: true
+- speaker: Rolfe Faste
+  affiliation: Stanford Design Division
+  title: 'Cultural Preferences and Brain Modality: Implications for the Design of Silicon-based Tools'
+  abstract: "<P> </P>\r\n  <P>The human brain is composed of two halves which function in\r\n  complimentary modes.\
+    \ The left Mode appears to favor logical,\r\n  verbal, abstract manupulation of information while the Right\r\
+    \n  favors intuitive, kinesthetic, and sensual processes. While all\r\n  humans have access to both capabilities,\
+    \ cultures impose different\r\n  preferences on how these capabilities are utilized. The West\r\n  has traditionally\
+    \ favored the Left Mode, and the Orient the Right.\r\n  While all institutions reflect these preferences, they\
+    \ are literally\r\n  made visible by the various art forms of each culture. An examination\r\n  of these art\
+    \ forms will reveal, for example, that Europeans and\r\n  Americans value content over form, while the reverse\
+    \ is true\r\n  in Japan. In this seminar I will sketch out some of these rarely\r\n  considered meta-issues\
+    \ and how they pertain to man's interaction\r\n  with tools and to computers in particular.</P>"
+  bio: "<P>Rolf Faste is an Associate Professor of Mechanical Engineering\r\n  and Director of the Product Design\
+    \ Program. In addition to courses\r\n  in Product Design, he teaches Ambidextrous Thinking to Engineering\r\n\
+    \  Graduate Students and is responsible for the undergraduate ME\r\n  courses in Visual Thinking. Prior to coming\
+    \ to Stanford in 1984,\r\n  he was Professor in the School of Art at Syracuse University.\r\n  His scholarly\
+    \ interests revolve around issues pertaining to creativity,\r\n  in particular the role of perception as influenced\
+    \ by technology\r\n  and culture. This past winter and spring was spent researching\r\n  these issues while\
+    \ he was assigned to Stanford's new Center for\r\n  Technology and Innovation in Kyoto, Japan.</P>"
+  date: '1991-10-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-10-23
+  photo: true
+- speaker: Allen Cypher
+  affiliation: Apple
+  title: 'Eager: Programming Repetitive Tasks by Example'
+  abstract: "<P> </P>\r\n  <P>Eager is a programming-by-example system that automates repetitive\r\n  tasks on the\
+    \ computer. It constantly monitors the user's activities,\r\n  and when it detects an iterative pattern, it\
+    \ writes a program\r\n  to complete the iteration. Eager utilizes a new interface technique,\r\n  called \"\
+    anticipation\", to show the user how it has\r\n  generalized. There will be videos demonstrating the system,\
+    \ and\r\n  showing user reactions during a user study.</P>"
+  bio: "<P>Allen Cypher is a research scientist at Apple Computer. He\r\n  is interested in human-computer interaction\
+    \ and articificial\r\n  intelligence. He was a post-doctoral student with Don Norman\r\n  at UCSD, and he worked\
+    \ for several years at IntelliCorp, building\r\n  expert systems.</P>"
+  date: '1991-10-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-10-30
+  photo: true
+- speaker: Brenda Laurel
+  affiliation: Telepresence Research Inc.
+  title: 'Be There Here: Telepresence and Virtual Reality'
+  abstract: "<P> </P>\r\n  <P>Telepresence is a term used to describe an emerging medium\r\n  that enables a person\
+    \ to feel as if he or she is physically present\r\n  in a different place or time. 'Virtual reality' and 'artificial\r\
+    \n  reality' are popular names for this field. Today, telepresence\r\n  technology typically involves head-coupled\
+    \ stereoscopic displays,\r\n  three-dimensional audio environments, and body- or hand-coupled\r\n  input devices.\
+    \ Telepresence technology can provide the experience\r\n  of being in two different kinds of spaces: computer-generated\r\
+    \n  environments, and actual environments that are distant in space\r\n  and/or time. The telepresence medium\
+    \ has inherited the rather\r\n  contradictory traits of an obsession with photorealism from computer\r\n  graphics\
+    \ and a penchant for metaphor from the realm of human-computer\r\n  interface design. Its unique characteristics\
+    \ have also made telepresence\r\n  and \"virtual reality\" the target of both fanciful and\r\n  profound commentary\
+    \ from philosophers, feminists, ethnographers,\r\n  and artists. Telepresence is thus an excellent context for\
+    \ discussing\r\n  the evolving relationship between people and computer technology.\r\n  This talk will begin\
+    \ with a definition of the idea of presence,\r\n  a primer on enabling technologies and applications, and then\r\
+    \n  will focus on critical research and design issues in telepresence.</P>"
+  bio: "<P>Brenda Laurel has worked in the personal computer industry\r\n  since 1976 as a programmer, software\
+    \ designer, marketeer, producer,\r\n  and researcher. Her academic background is in theatre, and she\r\n  holds\
+    \ an M.F.A. and a Ph.D. in theatre from Ohio State University.\r\n  Her work on computer-based interactive fantasy\
+    \ architectures\r\n  was begun at the Atari Research Lab in 1982 and was published\r\n  in her doctoral disseration\
+    \ in 1986. From 1987 to 1990 she worked\r\n  as a consultant in interactive entertainment and human-computer\r\
+    \n  interface design for such clients as Apple Computer, LucasArts\r\n  Entertainment, and the School of Computer\
+    \ Science at Carnegie\r\n  Mellon University. In 1990, she joined Scott Fisher in founding\r\n  Telepresence\
+    \ Research, a company to conduct research and development\r\n  in virtual environments and remote presence technology\
+    \ and applications.\r\n  Brenda has published extensively on such subjects as \"virtual\r\n  reality\" design,\
+    \ computer-based agents, and interactive\r\n  fiction. She is editor of the book, THE ART OF HUMAN-COMPUTER\r\
+    \n  INTERFACE DESIGN [Addison-Wesley, 1990] and author of COMPUTERS\r\n  AS THEATRE [Addison-Wesley, 1991].</P>"
+  date: '1991-11-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-11-06
+  photo: true
+- speaker: Kathleen Carter
+  affiliation: Xerox EuroPARC
+  title: Tools for intuitive skill - Supporting skills of the hand and eye
+  abstract: "<P> </P>\r\n  <P>A graphic designer is working at the drawing board. She rearranges\r\n  her papers\
+    \ on the board to take another look at her previous\r\n  drawings, reaches for that special soft pencil in the\
+    \ jar with\r\n  her other pens and pencils and then swiftly sketches a new idea.\r\n  She stands back to view\
+    \ her work. Compared with this, computer\r\n  workstations provide a physically impoverished environment. There\r\
+    \n  is usually only a single screen for viewing and a mouse as the\r\n  one tool. The range of physical movements\
+    \ and manipulations available\r\n  is much more constrained than at a drawing board. But does this\r\n  matter?\
+    \ My claim is that physically embodied skills underlie\r\n  the intuitive ways of working that are so important\
+    \ to many designers.\r\n  If we design computer systems to support designers which do not\r\n  take this into\
+    \ account then we are more likely to disrupt rather\r\n  than enhance the design process. In this talk I will\
+    \ explore\r\n  some of the various ways in which the relationship between human\r\n  and machine have been characterised\
+    \ in computer system design\r\n  and show where the important unanswered questions lie. These\r\n  questions\
+    \ have implications for both the way we approach system\r\n  design and the kinds of technology we develop.\
+    \ At EuroPARC we\r\n  have explored these issues in projects that have made use of\r\n  participative design\
+    \ techniques and in the development of technologies\r\n  that bridge the gap between the physical and computational\
+    \ in\r\n  new ways. We are now hoping to bring these strands together in\r\n  a new project to design tools\
+    \ to support sketching in a variety\r\n  of design settings.</P>"
+  bio: "<P>Kathleen Carter is a computer scientist with a particular\r\n  interest in building interactive systems\
+    \ to support graphical\r\n  skills. This interest has taken her through explorations of tailorable\r\n  systems,\
+    \ participative design techniques and observational work\r\n  in various design practices.</P>"
+  date: '1991-11-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-11-13
+  photo: true
+- speaker: Bill Verplank
+  affiliation: IDEO
+  title: 'Sketching Metaphors: Graphic Invention And User Interface Design'
+  abstract: "<P> </P>\r\n  <P>I will demonstrate the importance of connecting ideas and\r\n  images in quick sketches.\
+    \ The domain of interest is the invention\r\n  of graphical user interfaces in particular, the uses of metaphor.\r\
+    \n  We can understand user's pre-conceptions by examining the language\r\n  and imagery they use, invent new\
+    \ interfaces by playing out throw\r\n  away metaphors, organize an interface with a generative metaphor\r\n\
+    \  like the desktop or spread sheet, and finally represent the details\r\n  of functionality with a mix of metaphors\
+    \ like windows, scrolls,\r\n  and elevators. Five metaphors, in particular, have helped me\r\n  sort out competing\
+    \ paradigms in user-interface design. CLOTHES\r\n  (fashion, human needs), VEHICLE (infrastructure, navigation),\r\
+    \n  PERSON (intelligence, dialog), TOOL (control, direct manipulation),\r\n  and MEDIA (bandwidth, experience).\
+    \ I will show how we used these\r\n  five metaphors in the early stages of designing Momento's \"Pen-Top\"\r\
+    \n  computer.</P>"
+  bio: "<P>Bill Verplank is an interaction design consultant with IDEO\r\n  Product Development. He has studied\
+    \ and taught product design\r\n  at Stanford, man-machine systems at MIT and user-interface design\r\n  at Xerox.</P>"
+  date: '1991-11-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-11-20
+  photo: true
+- speaker: Fred Lakin
+  affiliation: Performing Graphics Co.
+  title: 'The Electronic Design Notebook: Performing Medium and Processing Medium'
+  abstract: "<P> </P>\r\n  <P>The traditional Engineer's Notebook is a volume of bound paper\r\n  pages. This system\
+    \ is still the medium of choice for a mechanical\r\n  engineer during the conceptual phase of design. In making\
+    \ this\r\n  choice, the designer is taking a *performer's view*, choosing\r\n  freedom and agility in the initial\
+    \ making of drawings over processing\r\n  power later on. During conceptualization the designer is functioning\r\
+    \n  in part as a image performer, and her instrument must be agile\r\n  or the performance will be cramped and\
+    \ ideas lost. Computer Aided\r\n  Design systems, on the other hand, offer *processing power* ---\r\n  the ability\
+    \ to do something with the drawings in addition to\r\n  just making them. Unfortunately CAD systems have often\
+    \ neglected\r\n  agility in order to achieve processing power. Described in this\r\n  talk is vmacs, a prototype\
+    \ *Electronic Design Notebook* which\r\n  combines the capabilities of performing medium and processing\r\n\
+    \  medium.</P>"
+  bio: "<P>Fred Lakin works with the Performing Graphics Company in Palo\r\n  Alto. At the Center for Design Research\
+    \ at Stanford, he extended\r\n  the vmacs Electronic Design Notebook system to better generate\r\n  and conserve\
+    \ particular kinds of design knowledge. Lakin also\r\n  built a visual cognitive prosthesis at the Palo Alto\
+    \ VA Hospital,\r\n  and did an implementation of the VennLISP visual programming\r\n  language at the Stanford\
+    \ AI lab. Lakin received his MFA in Design\r\n  from Stanford.</P>"
+  date: '1991-12-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-12-04
+  photo: true
+- speaker: Larry Leifer
+  affiliation: Professor, Director, Stanford Center for Design Research, Department of Mechanical Engineering
+  title: 'Instrumenting the Product AND the Design Process: 3 examples'
+  abstract: "<P> </P>\r\n  <P>In the pursuit of better computer based products, no single\r\n  investment can be\
+    \ more relevant than direct observation of user-product\r\n  interaction. One of the best available sites for\
+    \ instrumentation\r\n  is at the product interface itself. It will be argued that every\r\n  embedded computer\
+    \ product should be designed to record the history\r\n  of its own action. Three case examples will be reviewed:\
+    \ (1)\r\n  Devar, a personal assistant robot that has been the subject of\r\n  a field study for over two years;\
+    \ (2) Lingraphica, a personal\r\n  communication prosthesis for people with severe language impairment;\r\n\
+    \  and (3) the Engineering Design Notebook (EDN), a visual language\r\n  environment for capturing engineering\
+    \ design knowledge.</P>"
+  bio: "<P>A member of the Stanford faculty since 1976, Larry Leifer\r\n  teaches the industry project based Graduate\
+    \ Automation and Machine\r\n  Design course series, directs the Design Division's Industrial\r\n  Affiliates\
+    \ Program and the Joint Design Research Seminar. He\r\n  developed, and taught for ten years, the laboratory\
+    \ and curriculum\r\n  for programmable electromechanical systems design (Smart Product\r\n  Design) as part\
+    \ of the Design Division's Product Design Program.\r\n  His research interests are focused in the Center for\
+    \ Design Research\r\n  (CDR) where he endeavors to develop basic design theory and methodology\r\n  through\
+    \ the application of knowledge engineering technology to\r\n  a wide range of automation & machine design problems.\
+    \ Special\r\n  interest projects include: a) development of an engineering design\r\n  notebook for \"design\
+    \ knowledge capture\"; b) development\r\n  of telerobotic assistants for medical, rehabilitation, industrial,\r\
+    \n  and space applications; and c) development of concurrent product\r\n  and process design software for machine\
+    \ design and simulation.\r\n  He co-founded the Tolfa Corporation to promote personal independence\r\n  for\
+    \ disabled persons through assistive technology.</P>"
+  date: '1991-12-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1991-12-11
+  photo: true

@@ -1,0 +1,1032 @@
+# The Stanford HCI seminar (CS547), 2014: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2014
+talks:
+- speaker: Kate Finn and Jeff Johnson
+  affiliation: Wiser Usability
+  title: 'Designing for Older Adults:  Usability Considerations for Real Users'
+  abstract: Web and mobile devices are increasingly the primary means of accessing information, transacting business,
+    and communicating. This is true for people of all abilities and all ages. But sensory, cognitive, and behavioral
+    profiles of people aged 50+ can make user interfaces particularly challenging. Although they represent a significant
+    percentage of users, design often fail to take their needs into account.  We present research, good/bad examples
+    of design, and design resources.  User-centered and inclusive design techniques are spotlighted.
+  bio: 'Kate Finn has worked on user interfaces and usability since 1983. After obtaining her Ph.D. in Computational
+    Linguistics from Georgetown University, she conducted research on natural language understanding systems and
+    automated speech recognition. She was at SRI International for 6 years, where she created prototypes of graphical
+    user interfaces for sophisticated intelligence systems. Later, while working in multimedia and collaborative
+    workstations, she co-edited the book, Video-Mediated Communication (1997). Since then, Kate has worked as an
+    independent usability consultant, primarily on websites. She obtained a Certificate in Gerontology to better
+    understand the unique capabilities and needs of older users. Currently Kate is co-founder and CEO of Wiser Usability,
+    and blogs at kate-finn.com.
+
+    <br/>
+
+    <br/>
+
+    Jeff Johnson has worked in the field of Human-Computer Interaction since 1978.  After earning B.A. and Ph.D.
+    degrees from Yale and Stanford Universities, he worked as a UI designer and implementer, engineer manager, usability
+    tester, and researcher at Cromemco, Xerox, US West, Hewlett-Packard Labs, and Sun Microsystems. He has taught
+    at Stanford, Mills College, and the University of Canterbury in Christchurch New Zealand. He has authored many
+    articles and book chapters on a variety of topics in Human-Computer Interaction and the impact of technology
+    on society. He is the author of GUI Bloopers: Don''ts and Dos for Software Developers and Web Designers (2000);
+    Web Bloopers: 60 Common Design Mistakes and How to Avoid Them (2003); GUI Bloopers 2.0: Common User Interface
+    Design Don''ts and Dos(2007); Designing with the Mind in Mind (2010), and Conceptual Models (2011). He is a
+    cofounder and Vice President of Wiser Usability, Inc. and President of UI Wizards, Inc.'
+  video_id: ptvRF8JjnuY
+  date: '2014-01-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-01-10
+  photo: false
+- speaker: Karl Willis
+  affiliation: Autodesk Research
+  title: '3D Printed Optics: Visible and Beyond'
+  abstract: '3D Printing is exploding into the mainstream. I am deeply interested in how we can 3D print more complex,
+    functional, active, interactive, and dynamic objects in the future. I will present my recent work/research exploring
+    3D printed optical elements and hidden volumetric tags using see-through imaging.
+
+    <br/>
+
+    <br/>
+
+    http://www.disneyresearch.com/project/printed-optics/<br/>
+
+    http://www.karlddwillis.com/projects/infrastructs/'
+  bio: 'I am a Principal Research Engineer at the Autodesk Consumer Group in San Francisco. I hold a Ph.D. in Computational
+    Design from Carnegie Mellon University and most recently worked in the Interaction Group at Disney Research.
+
+    http://www.karlddwillis.com/'
+  video_id: em_Qk-YtXqo
+  date: '2014-01-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-01-17
+  photo: false
+- speaker: Scott Klemmer
+  affiliation: UCSD
+  title: Design at Large
+  abstract: 'This is the most exciting time of my career so far. The technologies that our research community has
+    worked on for several decades -- mobile, pervasive, social, gestural -- have leapt off the pages of academic
+    journals and into the daily lives of billions. What used to be our imagination is now our reality. Design is
+    on the front page of the news and the topic of Hollywood films. Enrollments in our classes have skyrocketed,
+    both in person and online. For me, the most powerful dynamic of the current moment is the large number of people
+    who are excited about making stuff.
+
+    <br/>
+
+    <br/>
+
+    This current wave of enthusiasm offers a tremendous opportunity for durable impact, but also a challenge. I''ve
+    spent a lot of time with design teachers over the past two decades. While the design fields have had enormous
+    impact, I think nearly everyone who has taught design has wished for more and better theory (vocabulary, principles,
+    predictive power) to help coach students towards expertise. Why the gap? First, many see design as a mystical
+    endeavor because creative work is clearly complex and multifarious. Consequently, many people give up on creating
+    theory -- or seeking to apply/adapt existing theory -- without trying on the belief that it''s prima facie impossible.
+    Second, much of the theory I''m talking about here is really social science. At many universities, the social
+    sciences are across campus from the arts and engineering programs that house design, and even further away intellectually.
+
+    <br/>
+
+    <br/>
+
+    Creative professionals make many decisions about how to allocate time, money, attention, personnel, and other
+    resources. Teaching design is equally thorny. Practical theory can help design professionals and teachers predict
+    outcomes, choose more wisely, and be more creative. While we have a long way to go, there''s also a lot we can
+    draw on. In this talk, I''ll share some examples of work that''s inspired my group, and some systems we''ve
+    built and empirical work we''ve done to help people design with more creativity, wisdom, and insight.'
+  bio: 'Scott is an Associate Professor of Cognitive Science and Computer
+
+    Science & Engineering at UC San Diego, and a Visiting Associate
+
+    Professor of Computer Science at Stanford University. Before joining
+
+    UCSD, he was an Associate Professor of Computer Science at Stanford
+
+    University, where he co-directed the Human-Computer Interaction Group
+
+    and held the Bredt Faculty Scholar development chair. Organizations
+
+    around the world use his lab''s open-source design tools and curricula;
+
+    several books and popular press articles have covered his research and
+
+    teaching. He helped introduce peer assessment to open online
+
+    education, and taught the first peer-assessed online course. He has
+
+    been awarded the Katayanagi Emerging Leadership Prize, Sloan
+
+    Fellowship, NSF CAREER award, and Microsoft Research New Faculty
+
+    Fellowship. He has authored and co-authored more than 40 peer-reviewed
+
+    articles; eight were awarded best paper or honorable mention at the
+
+    premier HCI conferences (CHI/UIST/CSCW). His former graduate students
+
+    are leading professors, researchers, founders, social entrepreneurs,
+
+    and engineers. He has a dual BA in Art-Semiotics and Computer Science
+
+    from Brown University, and an MS and PhD in Computer Science from UC
+
+    Berkeley. A Senior Member of the ACM, he serves on the editorial board
+
+    of TOCHI and HCI, co-chaired the UIST 2011 program, co-chaired the CHI
+
+    2010 systems area, and has served on advisory boards for academic
+
+    programs, research labs, and startups passionate about interaction
+
+    design.'
+  video_id: sZhqWKjbRCE
+  date: '2014-01-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-01-24
+  photo: true
+- speaker: Camille Utterback
+  affiliation: Stanford University
+  title: From Falling Text to Custom Glass - Adventures in Interactive Art
+  abstract: 'Artist Camille Utterback''s interactive installations combine innovative technology, elegant design,
+    and surprising situations to reconnect us to our physicality, and to the world around us.
+
+    <br/>
+
+    <br/>
+
+    For many years, Utterback has created work using live camera data and software code, exploring the intersection
+    of physical gestures and computational systems. In Text Rain (1999), her landmark video tracking work, participants
+    use their bodies to catch and play with projected lines of a poem. More recently, Utterback has integrated her
+    work into architectural infrastructures -- activating sites such as hand railings and elevator call buttons
+    to shift people''s temporal experience of a shared physical site. Her newest work explores the potential for
+    display surfaces that address the subtleties of our depth perception and shift as we move in physical relation
+    to them.
+
+    <br/>
+
+    <br/>
+
+    In this talk, Utterback will show documentation of her interactive installations and discuss both her artistic
+    and technical processes. She will muse on the continuing interplay between time and materiality in her work,
+    and discuss the role of contemporary art practice in our shared future.'
+  bio: 'Camille Utterback is an internationally acclaimed artist whose extensive exhibit history includes more than
+    fifty shows on four continents.
+
+    <br/>
+
+    <br/>
+
+    Awards include a MacArthur Foundation Fellowship (2009), a Transmediale International Media Art Festival Award
+    (2005), a Rockefeller Foundation New Media Fellowship (2002), a Whitney Museum commission for their ArtPort
+    website (2002), and a US Patent (2001). Her work is in the collections of The Orange County Museum of Art, The
+    La Caixa Foundation (Spain), Itau Cultural (Brazil), 21C Museum (Louisvillle, KY), Hewlett Packard, The Pittsburgh
+    Children''s Museum, and other private collectors.
+
+    <br/>
+
+    <br/>
+
+    Recently completed commissions include works for the City of St. Louis Park, Minnesota (2009), the City of San
+    Jose, California (2010), the Sacramento Airport, California (2011), Mercedes House, New York, NY (2012), and
+    Liberty Mutual Group, Boston, MA (2013).
+
+    <br/>
+
+    <br/>
+
+    Utterback holds a BA in Art from Williams College, and a Masters degree from The Interactive Telecommunications
+    Program at New York University''s Tisch School of the Arts. She is an Assistant Professor in the Art & Art History
+    Department at Stanford University, and lives in San Francisco.'
+  video_id: I6fnJf2cLAs
+  date: '2014-01-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-01-31
+  photo: true
+- speaker: Helena Roeber
+  title: User-Centered Design Innovation
+  abstract: "How do you create products that people express affection for as if they were loved family members?\
+    \ How do you know a product will solve people's real world problems? How do you create products that revolutionize\
+    \ how we interact with the world around us? \n\nHelena Roeber will talk about industry-tested strategies for\
+    \ creating emotionally satisfying, useful and innovative products by way of a user-centered design process.\
+    \ She will describe challenges to innovative human-centered product design and introduce strategies for overcoming\
+    \ those obstacles."
+  bio: Helena Roeber has extensive industry experience in the areas of innovation, mobile user experience, and applied
+    agile UX processes. As the head of Android's UX research team from 2007 through 2012, she established a user-centered
+    research program and built a world class team for the immensely successful mobile operating system. Previously,
+    she started Google's first international UX research program, bringing user insights from diverse technology
+    users across the globe. Helena has practiced UX research for over 12 years, creating world wide user experiences
+    for mobile devices, maps, search, commerce, social communication, entertainment, and data analytics. She holds
+    a degree in Computer Science from Stanford University.
+  date: '2014-02-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-02-07
+  photo: false
+- speaker: Hadley Wickham
+  affiliation: Rice University
+  title: Expressing yourself in R
+  abstract: 'There are three main time sinks in any data science task:
+
+    <br/>
+
+    <br/>
+
+    1. Figuring out what you want to do.<br/>
+
+    2. Turning a vague goal into a precise set of tasks (i.e. programming).<br/>
+
+    3. Actually crunching the numbers.<br/>
+
+    <br/>
+
+    <br/>
+
+    A well-designed domain specific language (or DSL) tightly coupled to
+
+    the problem domain can make all three pieces faster. In this talk,
+
+    I''ll discuss two DSLs built in R: ggvis for visualisation and dplyr
+
+    for data manipulation. These build on my previous packages ggplot2 and
+
+    plyr, improving both expressivity and speed.
+
+    <br/>
+
+    <br/>
+
+    It might seem a bit strange to talk about a programming language in an
+
+    HCI department, but I''m absolutely convinced that programming is the
+
+    right way to express data analysis questions: while (sometimes) easier
+
+    to use, a GUI is just too constraining. I''ll attempt to convince you
+
+    the same, and raise some of the questions that I have about the
+
+    usability of programming languages.'
+  bio: 'Hadley Wickham is Chief Scientist at RStudio and Adjunct Professor of
+
+    Statistics at Rice University. He''s interested in building tools
+
+    (computational and cognitive) that make data preparation,
+
+    manipulation, visualization and analysis easier. He''s developed over
+
+    30 R packages, for data analysis (ggplot2, plyr, reshape), making
+
+    frustrating parts of R easier to use (lubridate for dates, stringr for
+
+    strings, httr for accessing web APIs), and for streamlining the R
+
+    package development process (roxygen2, testthat, devtools, lineprof,
+
+    staticdocs)'
+  video_id: wki0BqlztCo
+  date: '2014-02-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-02-14
+  photo: true
+- speaker: Paul Dourish
+  affiliation: UCI
+  title: 'Reconfiguring sociomateriality: an ethnographic investigation of robotic deep space science'
+  abstract: 'Recent years have seen increasing attention to questions of materiality in the development and use
+    of digital technologies, and attempts to recover a sense of the material foundations for the rhetorically ineffable
+    stuff of the digital world. However, empirical accounts of the way that sociomaterial entanglements arise in
+    and shape social practice remain relatively scarce.
+
+
+    I''ll draw on materials from a multi-year ethnographic investigation of robotic deep space exploration. We have
+    been working with an international team of scientists and engineers who have devoted decades to planning, developing,
+    and flying a robotic spacecraft currently exploring the outer solar system. In particular, I''ll use these to
+    argue for a reconsideration of the topics of sociomateriality, shifting from a conventional focus on locating
+    agency to an alternative account that starts from an account of figuration, configuration, and reconfiguration.'',NULL,NULL,'''',NULL,''W-1Tk8OeoYY'
+  video_id: W-1Tk8OeoYY
+  date: '2014-02-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-02-21
+  photo: true
+- speaker: Mira Dontcheva
+  affiliation: Adobe Research
+  title: Lowering the Barriers to Learning Complex Visual Design Tools
+  abstract: 'In the past learning how to use complex visual design software,
+
+    such as Adobe Photoshop, involved taking classes and reading books. In
+
+    contrast, today''s photographers and visual designers are more likely
+
+    to learn how to use software opportunistically, as they need to adjust a
+
+    photo, create a family album, or design a website. Together with my
+
+    collaborators I have been developing and studying a variety of
+
+    techniques for making it easier to learn new visual design and computational
+
+    photography skills. In this talk I will describe our research on
+
+    instructional design, video tutorials, and games and discuss the challenges and
+
+    opportunities for learning in the context of visual design tools.'
+  bio: 'Mira Dontcheva is a Senior Research Scientist at Adobe Systems. Mira''s
+
+    research focuses on instructional design, creativity support tools, and information
+
+    visualization. Since joining Adobe, Mira has been learning about designers and
+
+    developers and building new tools to support their information needs. In 2010
+
+    Mira published her first edited book - No Code Required: Giving Users Tools to
+
+    Transform the Web. Mira completed her PhD at the University of Washington in 2008.
+
+    She was an undergraduate at the University of Michigan and completed her BSE in
+
+    computer engineering in 2000.'
+  video_id: vIHkGQxuBtc
+  date: '2014-02-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-02-28
+  photo: false
+- speaker: Ken Koedinger
+  affiliation: CMU
+  title: Using big data to discover tacit knowledge and improve learning
+  abstract: Despite our strong sense of conscious awareness of what we know and learn, most of what we know and
+    learn is outside our conscious awareness. One estimate is that the knowledge we are aware of represents only
+    about 30% of what we know. As a consequence, the typical approach of designing educational materials and technologies
+    based on intuition and introspection is limited, even error-prone. Instead, educational design is better based
+    on accurate cognitive models of student knowledge and learning. And accurate cognitive models are best built
+    by combining constraints from computational modeling and from statistical models of student performance data.
+    Online educational technology use is a great source of such data. I will illustrate these points with projects
+    that employ 1) educational data mining and computational modeling to discover better cognitive models and 2)
+    "close the loop" experiments to demonstrate that redesigning personalized online instruction based on these
+    models improves student learning.
+  bio: Dr. Kenneth Koedinger is Professor of Human-Computer Interaction and Psychology at Carnegie Mellon. His research
+    has contributed new principles and techniques for the design of educational software and has produced basic
+    cognitive science research results on the nature of student thinking and learning. Dr. Koedinger is a co-founder
+    of Carnegie Learning (carnegielearning.com <http://carnegielearning.com>) and the CMU Director of LearnLab (learnlab.org
+    <http://learnlab.org>). LearnLab is supporting Big Data investigations in education and, more generally, leverages
+    cognitive and computational approaches to support researchers in investigating the instructional conditions
+    that cause robust student learning. See pact.cs.cmu.edu/koedinger.html <http://pact.cs.cmu.edu/koedinger.html>
+    for more information.
+  video_id: dNCqJP0URE8
+  date: '2014-03-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-03-07
+  photo: true
+- speaker: Lilly Irani
+  affiliation: UCSD
+  title: Centering the Humans in Human Computation
+  abstract: As HCI researchers explore the possibilities of human computation, their focus has been on the humans
+    enabled by HComp rather than the human workers who power it. Based on five years of design and ethnographic
+    engagement, this talk analyzes the labor inequalities designed into Amazon Mechanical Turk, one popular human
+    computation system. With Six Silberman (UC Irvine) and thousands of Turk workers, I have designed and maintained
+    a system called Turkopticon that both addresses and draws attention to those inequalities. Turkopticon is an
+    activist system that allows workers to publicize and evaluate their relationships with employers. As a common
+    infrastructure, Turkopticon also enables workers to engage in mutual aid. I'll discuss lessons learned from
+    designing and running the system, offer implications for how activists approach design interventions, and conclude
+    with other projects that attempt to center humans in human computation.
+  bio: Lilly Irani is an Assistant Professor of Communication & Science Studies at University of California, San
+    Diego. Her work examines and intervenes in high-technology work practices in situ to understand their relationships
+    with broader cultural, political, and social processes. Her work has appeared at CSCW, CHI, New Media & Society,
+    Science, Technology & Human Values and other venues. Her work has also been covered in The Nation, The Huffington
+    Post, and NPR. Previously, she spent four years as a User Experience Designer at Google. She earned her PhD
+    in Information and Computer Science from UC Irvine. She also has a B.S. and M.S. in Computer Science, both from
+    Stanford University, and many fond memories of the CS198 community and the Gates Building.
+  video_id: jAhG-CdstP4
+  date: '2014-03-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-03-14
+  photo: true
+- speaker: Steve Whittaker
+  affiliation: UCSC
+  title: 'Technology and Memory: from Lifelogging to Strategic Reminiscence'
+  abstract: We now have available huge amounts of data about our personal pasts in the form of photos, social media
+    posts, communications, GPS locations, sensor data and so on. But what can we do with all this data? Is it useful
+    to us or is it a problem? The Lifelogging vision argues that such data promotes 'total recall' addressing problems
+    with everyday forgetting. I first show that Lifelogging doesn't live up to these claims, both overgenerating
+    data and failing to focus on what is important. I then challenge a fundamental assumption of Lifelogging by
+    examining problematic memory situations where people actively want to forget aspects of their past in the context
+    of a relationship breakup. Drawing on literature from psychological and social theories of memory, I describe
+    how rich personal digital data about a breakup can prevent moving on, and present new designs that help people
+    better deal with data relating to their breakup. Finally I explore new designs for technology mediated reflection;
+    these designs promote demonstrable improvements in psychological well-being by helping us to actively process
+    our pasts to understand our emotional patterns and habits.
+  bio: Steve Whittaker is Professor of Human Computer Interaction at University of California at Santa Cruz. He
+    is a member of the CHI Academy, and Editor of the journal Human Computer Interaction. Probably best known for
+    his work on email overload, he combines empirical analyses that are informed by the social sciences, with novel
+    interactive system design to address important human problems. His work has been influential in the areas of
+    Computer Mediation Communication (CMC), Personal Information Management (PIM) and Memory Technologies. He has
+    worked both in industry and academia, at HPLabs, IBM, AT&T Bell Labs, and University of Sheffield. His H index
+    is 55, and he has over 30 US and worldwide patents. In 2014, he received a Lifetime Research Achievement Award
+    from SIGCHI (Special interest group on Computer Human Interaction).
+  video_id: h611LaAschk
+  date: '2014-04-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-04-04
+  photo: true
+- speaker: Sep Kamvar
+  affiliation: MIT Media Lab
+  title: Designing and enabling large-scale social processes with software
+  abstract: 'In the past several years, we have seen a tremendous growth in public human communication and self-expression,
+    through blogs, microblogs, and social networks.  In addition, we are beginning to see the emergence of a social
+    technology stack on the web, where profile and relationship information gathered by some applications can be
+    used by other applications.  This technology shift, and the cultural shift that has accompanied it, offers a
+    great opportunity for computer scientists, artists, and sociologists to study and organize people at scale.
+
+
+    In this talk I will discuss some recent projects that show how the changing web suggests new paradigms for social
+    organization.  I will describe the underlying principles behind these projects and suggest how they might inform
+    future work in search, data mining, and social computing.'
+  bio: 'Sep Kamvar is the LG Associate Professor of Media Arts and Sciences at MIT, and the Director of the Social
+    Computing Group at the MIT Media Lab. His research focuses on social computing and information management.
+
+    <br/>
+
+    <br/>
+
+    Prior to MIT, Sep was the head of personalization at Google and a consulting professor of Computational and
+    Mathematical Engineering at Stanford University. Prior to that, he was founder and CEO of Kaltix, a personalized
+    search company that was acquired by Google in 2003.
+
+    <br/>
+
+    <br/>
+
+    Sep is the author of two books and over 40 technical publications and patents in the fields of search and social
+    computing. He is on the technical advisory boards of several companies, including Clever Sense and Etsy. His
+    artwork has been exhibited at the Museum of Modern Art in New York, the Victoria and Albert Musem in London,
+    and the National Museum of Contemporary Art in Athens.
+
+    <br/>
+
+    <br/>
+
+    Sep received his Ph.D. in Scientific Computing and Computational Mathematics from Stanford University and his
+    A.B. in Chemistry from Princeton University.'
+  date: '2014-04-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-04-11
+  photo: true
+- speaker: Karen Wilkinson and Mike Petrich
+  affiliation: Exploratorium
+  title: 'The Art of Tinkering: Loose Parts, Danger and Self-Directed Learning'
+  abstract: 'At the Exploratorium we see tinkering as a serious endeavor; at its most basic -- a process that marries
+    play and inquiry.  When you''re tinkering, you''re trying something that you don''t quite know how to do --
+    guided by whim, imagination and curiosity.  You''re not following step-by-step directions and the outcome isn''t
+    predetermined.  You''re attempting to figure out how things work and often reworking them.
+
+    <br/>
+
+    <br/>
+
+    We see tinkering as a practice that evolves over time, resulting in a disposition that allows you to fully engage
+    with the world around you -- an ability that we think will be essential for the next generation.
+
+    In the Tinkering Studio we attempt to design specifically for tinkerability, offering visitors to the museum
+    an opportunity to author their own ideas as they engage with art, science and technology.  We''ll share some
+    of the insights we''ve had working this way in the physical world that we think might relate to the digital
+    one as well.  We''ll also highlight some of our design principles and discuss dimensions of learning we see
+    in an environment like this.'
+  bio: 'Mike Petrich:  As Director of the Making Collaborative at the Exploratorium, Mike is curious about how people
+    develop personal and unique understandings of the world for themselves. With a background in fine arts, filmmaking,
+    and photography, he applies the act of careful observation to much of his work as an educator and facilitator.  Mike
+    has been working at this for 20 years, with audiences as diverse as museum visitors, primary school students,
+    Tibetan monks, prison inmates, and graduate school researchers.
+
+    <br/>
+
+    <br/>
+
+    Karen Wilkinson:  As Director of the Tinkering Studio, Karen sees her role at the Exploratorium as an advocate
+    for making as a way of knowing.  She believes deeply in studio pedagogy, and the ability we all have to think
+    with our hands.  As an undergrad working in environmental design, she came to see museums as places that recognize
+    this approach.  Karen started her museum career as a volunteer at the Science Museum of Minnesota, soon met
+    people from the Exploratorium and other institutions, and quickly realized how deeply a museum philosophy resonated
+    with her own.  Now, years later, after pursuing graduate studies in education and technology, she is even more
+    committed to the idea that constructionism is an incredibly powerful way of learning, and that aesthetics matter
+    a great deal.  These two ideas are often overlooked in more formal education settings, outside of kindergarten
+    or graduate school.  Informal learning spaces for making and tinkering offer people a chance to connect to their
+    own learning in a deeply personal way, which is why she is thrilled to be able to work with such a delightfully
+    quirky group of people at the Exploratorium.'
+  video_id: A734ATf_NdI
+  date: '2014-04-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-04-18
+  photo: true
+- speaker: Kristen Berman
+  affiliation: Irrational Labs
+  title: Designing Experiments for Behavior Change
+  abstract: "We now have an overflow of user data and web analytics to understand what is going on in our products,\
+    \ the drag and drop testing tools available to do tests and the agile project structure to support some uncertainty...\
+    \ there is only one thing left. What do we actually want to test?\n <br/>\n<br/>\nKristen will describe principles\
+    \ of product design that stem from human decision biases and propose a discovery and design process that, from\
+    \ her experience, can be used to come up with less expensive and more successful experiments.   She'll go over\
+    \ specific examples from her work with companies that show why (and how!) we  should bring in behavioral economics\
+    \ to the world of product development.\n <br/>\n<br/>\nKristen, previous product manager and now behavioral\
+    \ researcher with Dan Ariely, has based her career on figuring out how to change the environment to influence\
+    \ our decisions."
+  bio: 'Kristen founded Irrational Labs with Dan Ariely, leading professor/author and thinker, in 2013 to help companies
+    understand and leverage behavioral economics -- how and why people make the decisions they do. She leads the
+    irrationality in the Bay Area. Kristen works with companies to design, test and scale products that use behavioral
+    economics. She helps further the mission of Irrational Labs to spread the behavioral economics seed among startups
+    and companies that are doing good for the world.
+
+
+    Previously, Kristen personally experienced the need for behavior sciences in product management and marketing
+    while designing household-name products at Intuit and Lytro and had huge success applying academic insights
+    on human behavior to her own work. Her background in product management and marketing gave her experience building
+    successful products for small businesses and end consumers and now allows her to bridge the gap between academia
+    and product.
+
+
+    Kristen built product management and marketing systems for small businesses and consumers, for domestic and
+    international markets, for mobile and web, working on front and back end systems. The core thread throughout
+    this all is a deep passion for understanding why people behave the way they do and then building solutions that
+    make their lives better.'
+  video_id: IaQAaDXBejg
+  date: '2014-04-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-04-25
+  photo: false
+- speaker: Jeff Wieland and Ramya Sethuraman
+  affiliation: Facebook Accessibility
+  title: Building an accessible web
+  abstract: 'The web enables us to perform critical functions every day: get medical test results, communicate with
+    friends and family, purchase goods. As services and products continue to move to the web, it becomes increasingly
+    critical that we ensure these experiences work for the blind and disabled. This talk will demonstrate how blind
+    people interact with the web and provide a few examples of the tools and techniques for ensuring that your web
+    experience will be usable for everyone. We also touch upon how the increase in user generated content adds another
+    level of complexity to making web sites accessible and how Facebook has attempted to solve some of these problems.
+    We will also discuss how accessibility relates to the HCI field and why making accessibility mainstream remains
+    a challenge.'
+  bio: "Since 2012, Victor Tsaran had lead the Accessibility Team at PayPal. The team is responsible for ensuring\
+    \ that users with disabilities can effectively utilize PayPal's products and services, both on mobile and desktop\
+    \ devices. Prior to PayPal, Victor worked at Yahoo! as a Senior Inclusive Design Program Manager. One of the\
+    \ highlights of Victor's work at Yahoo! was the creation of the Accessibility Lab which was profiled by various\
+    \ international media outlets, such as Associated Press, AFP and others. In 1996 Victor co-established one of\
+    \ the first computer centers for the visually impaired in Ukraine. In addition to his job responsibilities,\
+    \ Victor has a passion for jazz guitar and participates in various open source projects, the most known of which\
+    \ is JSonar, www.jsonar.org, the software which enables visually impaired musicians around the world to use\
+    \ Cakewalk Sonar, the world's leading music recording application for Windows.\n<br/>\n<br/>\nRamya Sethuraman\
+    \ is the engineering lead on accessibility at Facebook. She has been evangelizing and contributing to web accessibility\
+    \ for the past decade. Her responsibilities at Facebook include making sure the core components developed by\
+    \ Facebook are accessible to people with disabilities as well as helping scale accessibility initiatives across\
+    \ engineering. Previously, she worked on web accessibility at Stanford University and IBM to help train teams\
+    \ and develop accessible software. She cares about creating accessible cultures within companies and contributing\
+    \ to grass roots efforts to make accessibility mainstream to engineering. She blogs at ramyasethu.tumblr.com\
+    \ and can be found on Twitter @ramyasethu. \n<br/>\n<br/>\nJeffrey Wieland founded the accessibility team at\
+    \ Facebook and has spent the past two years building structure and process that enables accessibility to scale\
+    \ across Facebook's large engineering organization. Before that Jeffrey helped start Facebook's Design Research\
+    \ group and worked as a user experience researcher to help product teams better understand user behaviors and\
+    \ motivations. Jeffrey is passionate about reshaping the way that engineering and design thinks about accessibility.\
+    \ Jeffrey regularly speaks about Facebook's scalable approach to web accessibility, most recently at the American\
+    \ Foundation for the Blind's Leadership Conference and the CSUN Technology and Disabilities Conference."
+  video_id: 1T30sjYdPPE
+  date: '2014-05-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-05-02
+  photo: true
+- speaker: Serge Egelman
+  affiliation: Berkeley
+  title: Empowering Users to Make Privacy and Security Decisions on Mobile Devices
+  abstract: Mobile platforms employ permission-granting mechanisms so that users can exert control over how third-party
+    applications access their personal data.  Some platforms take a paternalistic approach by relying on a review
+    process before an application can be approved for public consumption.  At the opposite end of the spectrum,
+    other platforms aim for transparency by presenting users with a list of requested permissions every time an
+    application is installed.  The former approach is opaque and does not allow users to understand how their data
+    will be used, whereas the latter approach results in habituation when users are bombarded with requests they
+    either do not understand or do not find concerning.  In this talk, I discuss how balancing transparency with
+    concerns over habituation empowers users to make better decisions about their privacy and security. Specifically,
+    I describe previous and ongoing human subjects research to replace unnecessary permission requests with audit
+    mechanisms, how to improve necessary permission requests, as well as how to tell the difference.
+  bio: Serge Egelman is a research scientist at the University of California, Berkeley, holding joint appointments
+    with the International Computer Science Institute (ICSI) and the Department of Electrical Engineering and Computer
+    Sciences (EECS).  His research focuses on usable privacy and security, with the specific aim of better understanding
+    how people make decisions surrounding their privacy and security, and then creating improved interfaces that
+    better align stated preferences with outcomes.  This has included human subjects research on social networking
+    privacy, access controls, authentication mechanisms, web browser security warnings, and privacy-enhancing technologies.  He
+    received his PhD from Carnegie Mellon University and prior to that was an undergraduate at the University of
+    Virginia.  He has also performed research at NIST, Brown University, Microsoft Research, and Xerox PARC.
+  video_id: YntJoM9epzk
+  date: '2014-05-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-05-09
+  photo: false
+- speaker: Kevin Crowston
+  affiliation: Syracuse University
+  title: Work as coordination and coordination as work
+  abstract: 'Coordination in work teams has been a topic of perennial interest in organizational studies. The starting
+    point of much of the literature is a conceptual separation between the work itself, on the one hand, and activities
+    undertaken to coordinate the work, on the other, labelled articulation work or coordination mechanisms. We suggest
+    that the analytic duality between work and coordination arises in part from an information processing perspective
+    on work that assumes an input, process and outcome model. In this perspective, it is natural to consider the
+    process and coordination of the process as separate activities. However, in contrast, one can envision work
+    processes as clustering around the outcome of the work. Each process contributes to the evolving work at hand
+    but at the same time takes its clues for what to do next (i.e., input) from the evolving work product. In this
+    case, the separation of discrete coordination and work events dissolves in a process perspective, for which
+    analyzing interactions rather than self-standing actions is preferred. Out of this conundrum arises the question:
+    how can we understand coordination as an inseparable part of work and the outcome of work itself?'
+  bio: 'Kevin Crowston is a Distinguished Professor of Information Science at the Syracuse University School of
+    Information Studies (aka the iSchool). He received his A.B. (1984) in Applied Mathematics (Computer Science)
+    from Harvard University and a Ph.D. (1991) in Information Technologies from the Sloan School of Management,
+    Massachusetts Institute of Technology.
+
+
+    Crowston is currently on a temporary rotation as a Program Director at the US National Science Foundation for
+    the Cyber-Human Systems Program in the Information and Intelligent Systems Division of the Computer and Information
+    Science and Engineering Directorate.
+
+
+    His research examines new ways of organizing made possible by the use of information technology. He approaches
+    this issue in several ways: empirical studies of coordination-intensive processes in human organizations (especially
+    virtual organization); theoretical characterizations of coordination problems and alternative methods for managing
+    them; and design and empirical evaluation of systems to support people working together. For more information,
+    please consult his vitae and now quite out-of-date Fall 2005 research statement (both in PDF). Specific domains
+    of interest include free/libre open source software development projects, citizen science projects and research
+    data management.
+
+
+    He was until recently a PI on 3 NSF sponsored projects: NSF SOCS Grant 09-68470 for "SOCS: Socially intelligent
+    computing to support citizen science" (see here for details); NSF SOCS Grant 11-11107 for "SOCS: Socially intelligent
+    computing for coding of qualitative data" (see here for details); and NSF SOCS Grant 12-11071 for "Collaborative
+    Research: Focusing Attention to Improve the Performance of Citizen Science Systems: Beautiful Images and Perceptive
+    Observers" (see here for details). He and Jian Qin recently were awarded a research challenge grant from ICPSR
+    for the development and dissemination of a capability maturity model for research data management (see here
+    for details).'
+  video_id: fNmY4Xv-HHw
+  date: '2014-05-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-05-16
+  photo: false
+- speaker: Andres Monroy Hernandez
+  affiliation: Microsoft Research
+  title: 'Collaborative News: From "Narcotweets" to Journalism-as-a-Service'
+  abstract: 'How do people living in the midst of war use social media, and what can we learn from them to design
+    the next generation of news technologies?  In this presentation, I start by narrating how residents of cities
+    afflicted by the Mexican Drug War use social media to circumvent censorship imposed by powerful drug cartels.
+    I show how these people have created effective alert networks to generate real-time reports of violent events,
+    and how some individuals have emerged as a new type of "war correspondent." Then I present two systems we have
+    developed inspired by these findings: NewsPad, a collaborative text editor for community-sourced stories, and
+    Eventful, a system that explores the concept of journalism as a service using locative crowdsourcing. I will
+    present a mix of data analysis results, interviews, and demos.'
+  bio: Andres Monroy-Hernandez is a researcher in FUSE Labs at Microsoft Research, and an affiliate faculty in the
+    Department of Communication at the University of Washington. His work focuses on the design and study of social
+    computing systems for collaborative creativity and collective action. He was named one of the TR35 Innovators
+    by the MIT Technology Review in Spanish, one of CNET's influential Latinos in Tech, and one of Boston's Emerging
+    Leaders by the Boston Business Journal. His research has received best paper awards at CHI, CSCW, ICWSM, recognized
+    at Ars Electronica, and featured in The New York Times, The Guardian, NPR, and Wired. Andres holds a Ph.D. from
+    the MIT Media Lab, and a B.S. from Tec de Monterrey.
+  video_id: IZHySVamTPk
+  date: '2014-05-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-05-23
+  photo: true
+- speaker: John Tang
+  affiliation: Microsoft Research
+  title: 'Two Faces of Video: Enterprise and Consumer Contexts for Video Calling'
+  abstract: Over the past several years, our group has been studying ways of using video to connect people for both
+    work and personal contacts. We have been struck by how the same underlying video technology has had dramatically
+    different usages in consumer contexts compared to work. In this talk, I will discuss our recent projects that
+    have focused on personal and social uses of video. Video Threads is a video messaging system that was met with
+    mild interest at work but enthusiastic usage among kids. TV2Gether explored remotely watching video programs
+    together with a video connection to share reactions. Experiences2Go enabled remote people to participate in
+    experiences wherever they occurred out in the wild. Reflecting on these projects leads to some interesting contrasts
+    between using video in work and personal contexts.
+  bio: John C. Tang works in the neXus group at Microsoft Research where he designs and studies new tools to support
+    distributed collaboration. He is also a customer of his own research, using those tools to connect with his
+    research team up in Redmond, WA from Silicon Valley, CA. John's approach to designing begins with understanding
+    users' needs through a mix of qualitative (interviews, surveys, video-based observation) and quantitative (usage
+    logs) methods. In 2014, John was elected into the CHI Academy of the ACM (SIGCHI). John is an alumni of Stanford
+    University, and is co-teaching CS247 this quarter.
+  video_id: klulT3xZZzk
+  date: '2014-05-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-05-30
+  photo: false
+- speaker: Noah Goodman
+  affiliation: Stanford University
+  title: 'Stories from CoCoLab: Probabilistic programs, cognitive modeling, and smart web pages'
+  abstract: Probabilistic programming languages (PPLs) enable formal, high-level specification of probabilistic
+    models and exploration of universal inference strategies. This talk will describe probabilistic programming
+    languages, via a new Javascript-based language call WebPPL. Additionally, a few applications to modeling human
+    language understanding, and to constructing smart web pages.
+  bio: Noah D. Goodman is Assistant Professor of Psychology, Linguistics (by courtesy), and Computer Science (by
+    courtesy) at Stanford University. He studies the computational basis of human thought, merging behavioral experiments
+    with formal methods from statistics and programming languages. He received his Ph.D. in mathematics from the
+    University of Texas at Austin in 2003. In 2005 he entered cognitive science, working as Postdoc and Research
+    Scientist at MIT. In 2010 he moved to Stanford where he runs the Computation and Cognition Lab. CoCoLab studies
+    higher-level human cognition including language understanding, social reasoning, and concept learning; the lab
+    also works on applications of these ideas and enabling technologies such as probabilistic programming languages.
+  video_id: rGz0nagM-TA
+  date: '2014-09-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-09-26
+  photo: true
+- speaker: David Glowacki
+  affiliation: University of Bristol||Stanford
+  title: A GPU-Accelerated Software Framework for using 3D Depth Sensor Data to Drive Interactive Physics Simulations
+  abstract: 'Advances in computational power have led to a considerable expansion in the role of computational/simulation
+    methodologies in the physical sciences. The parallel development of new human-computer interaction technologies
+    heralds an exciting new horizon for simulation: namely, is it possible to exploit new optical sensing technologies
+    to imagine novel types of augmented-reality interactions with physics-based simulations?
+
+    <br><br>
+
+    In this talk, I will describe a recently developed interactive system that utilises commodity 3d depth sensors
+    in order to interpret the human form as an energy perturbation, which is subsequently embedded in a real-time
+    molecular dynamics simulation. The net result is an augmented-reality system where humans can use their ''fields''
+    to chaperone the motion of atoms in a rigorous molecular simulation. Efficient 3d image manipulation and physics
+    calculations rely heavily on GPU software acceleration with the OpenCL parallel programming language. This has
+    allowed us to achieve our target of 60 frames per second (FPS), giving an extremely fluid interactive experience.
+    GPU acceleration has also allowed us to scale the system up for use in immersive 360 spaces with an array of
+    up to ten depth sensors, allowing several users to simultaneously interact with a molecular physics simulation.
+
+    <br><br>
+
+    Initial tests run with this system indicate that users have been able to accelerate simple molecular rare event
+    dynamics by 3-4 orders of magnitude compared to standard ''brute force'' simulation methodologies, raising the
+    prospect for further development into a platform for citizen-science type applications and next-generation immersive
+    digital education.'
+  bio: David Glowacki is a dual US/UK citizen and Royal Society Research fellow with broad interests across theoretical
+    chemistry and computer science. Originally from Milwaukee, he holds joint appointments across both chemistry
+    and computer science at the University of Bristol (UK), and is presently in residence at Stanford University
+    as a visiting professor. One of his main research emphases is focused on the use of high-performance computing
+    to tackle molecular physics problems related to energy and the environment. He obtained his undergraduate degree
+    at the University of Pennsylvania in 2003, his M.A at Manchester University in 2004, and his Ph.D. at the University
+    of Leeds in 2008. He has a growing reputation spanning computational chemistry and interactive digital art,
+    with a number of high-profile publications in both areas. His interdisciplinary work has been recognised by
+    several awards - most recently the Royal Society of Chemistry's 2014 Harrison-Meldola Memorial Prize. David
+    is also the creator of danceroom Spectroscopy (dS), an interactive digital physics simulation framework that
+    fuses his multi-disciplinary interests, which has been displayed at leading European institutions, including
+    Germany's ZKM, London's Barbican, the Salzburg festival, and the London 2012 Olympics. For more information,
+    see www.glow-wacky.com
+  video_id: lvuH9gromTA
+  date: '2014-10-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-10-03
+  photo: true
+- speaker: Vijay Ramesh, Kristiane Skolmen and Melanie Warrick
+  affiliation: Change.org
+  title: Real world application of Machine Learning for Social Change
+  abstract: As the world's leading petition platform, Change.org empowers millions of users worldwide to take a
+    stand and demand real change on the issues that matter to them.  At the heart of our platform, a world-class
+    email program drives users to our site through targeted recommendations.  Building out this program has been
+    an ongoing and iterative journey, balancing the needs of campaigns staff, the limitations (and strengths) of
+    machine learning and data science, and the technical challenges that come with building large distributed systems
+    at scale.  Telling the story of this journey brings to the fore the interactions between the systems engineers
+    and data scientists building our platform and the campaigners and users being empowered by it, and in doing
+    so, a successful model for iterative, feedback-driven software development begins to emerge.',NULL,'https://d22r54gnmuhwmk.cloudfront.net/rendr-fe/img/favicons/favicon-114x114.png
+  video_id: WK9ld7mQE00
+  date: '2014-10-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-10-10
+  photo: true
+- speaker: Charlotte Lee
+  affiliation: University of Washington
+  title: 'Introducing a Model of Coordinated Action (MoCA): Redefining the Field of Computer Supported Cooperative
+    Work'
+  abstract: As computerized technologies and the practices they support continue to grow in diversity, ubiquity,
+    complexity, and scale, the number and type of research topics related to the study of collaborative systems
+    have simultaneously continued to proliferate. It has become increasingly urgent to find ways to describe the
+    problem space of practitioners and researchers in the Human Computer Interaction field of Computer Supported
+    Cooperative Work (CSCW). If we are designing to support coordinated action we should know more about what coordinated
+    action is, and furthermore, we should have better ways to talk about the variations among them. In this way
+    we might get closer to understanding what it means to design for sociotechnical systems that can be simultaneously
+    socially and technically complex and that are subject to frequent changes from both within and without. A conceptual
+    grounding—e.g. theoretical framework—is needed to help us define and describe what it is that the field of CSCW
+    actually studies. In order to further discussions in our field, this talk reviews current models of CSCW and
+    then introduces a new conceptual model, the Model of Coordinated Action (MoCA). The practical implications of
+    MoCA are that it may provide a shared way to find and talk about what we study in CSCW despite its electrifying
+    and daunting diversity.
+  bio: Dr. Charlotte P. Lee is an Associate Professor in the Department of Human Centered Design & Engineering at
+    the University of Washington and Director of the Computer Supported Collaboration Laboratory. She has a B.A.
+    in Sociology from the University of California, Berkeley, an M.A.in Sociology from San Jose State University,
+    and a Ph.D in Information Studies from the University of California, Los Angeles. Her postdoctoral work was
+    at the Donald Bren School of Information and Computer Sciences at UC Irvine. Dr. Lee's research is in the field
+    of Computer Supported Cooperative Work (CSCW) with a focus on investigating the development of scientific cyberinfrastructures
+    in order to understand and support highly dynamic, emergent collaborations.  Dr. Lee has been awarded a Google
+    Research Award for her work on online calendar sharing in intimate relationships and has also been awarded an
+    NIH grant, and five National Science Foundation grants that study scientific collaboration and the development
+    of cyberinfrastructures, including a National Science Foundation CAREER Award for "junior faculty who exemplify
+    the role of outstanding teacher-scholars" awarded in 2010. She is also an Associate Editor of the Journal of
+    Computer Supported Cooperative Work (JCSCW).
+  video_id: bQLvPhnEvyY
+  date: '2014-10-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-10-17
+  photo: false
+- speaker: Diana Maclean
+  affiliation: Stanford University
+  title: 'Insights from Patient Authored Text : From Close Reading to Automated Extraction'
+  abstract: 'Millions of people collaborate online with others who share their health concerns. In the process,
+    these users perform complex health-related tasks, such as differential diagnosis and treatment comparison. The
+    result is a massive, growing and readily accessible corpus of Patient Authored Text (PAT) that documents patients''
+    behavior outside of the clinical environment. As a result, PAT can provide insights into otherwise obscure topics,
+    such as why patients follow only certain parts of a treatment protocol, or how people self-treat stigmatized
+    conditions such as prescription drug addiction.
+
+    <br><br>
+
+    Despite the potential value of PAT, attempts to extract medically-relevant insights from it have been limited.
+    PAT is notoriously noisy and challenging to work with, and there is a dearth of methods and tools for processing
+    and analyzing it. Moreover, the specific research questions that PAT can support are not obvious: determining
+    what data PAT encodes, and how these data are encoded, is a challenge in and of itself.
+
+    <br><br>
+
+    In this thesis, I develop methods for automatically extracting medically-relevant data from PAT. I focus specifically
+    on the topic of Addiction: a stigmatized and prevalent medical condition. Building on close readings of source
+    text  to inform schema induction, data annotation, and feature engineering, I train classifiers that accurately
+    identify (1) medically-relevant terms in PAT; (2) users'' motivations for participating in an Addiction online
+    health community; (3) users'' drugs of choice, and (4) users'' transitions through relapse and recovery. Using
+    our classifiers to scale our analyses to large PAT corpora, we derive novel insights into the process of Addiction,
+    as well as the role that online health communities play in giving users informational and emotional support
+    and, ultimately, in enabling recovery.
+
+    <br><br>
+
+    In concert, our contributions both underscore PAT''s latent value for illuminating poorly understood or clandestine
+    medical topics, and offer viable methods that dramatically improve our ability to realize this value.'
+  bio: Diana MacLean is a PhD candidate in the Computer Science Department at Stanford University, where she is
+    advised by Jeffrey Heer. Her thesis comprises cross-disciplinary research focused on extracting medically-relevant
+    data from patient-authored text on the topic of substance abuse. Out of the office, Diana is an avid rock climber
+    and Tomb Raider fan. Diana received her BA from Harvard University in 2009 in Computer Science.
+  video_id: WYiD8VhPHD0
+  date: '2014-10-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-10-24
+  photo: false
+- speaker: Elizabeth Churchill
+  affiliation: Google
+  title: 'Reflecting on HCI: Perennial Questions, Emerging Technoscapes'
+  abstract: "Human Computer Interaction as a discipline emerged when computers became things to communicate with\
+    \ rather than machines to manage. Decades later, we live in a world where interactive applications, intelligent\
+    \ agents (some with multimodal capabilities), and reactive, \"smart\" environments are commonplace ideas. Even\
+    \ when executed without the greatest of finesse, these are within grasp; they are no longer science fiction\
+    \ nor marketing magic. \n<br><br>\nThe field of HCI with its continuing focus on building systematic models\
+    \ and methods for usability, with its perennial drive for understanding what constitutes usefulness in different\
+    \ contexts, and with its (albeit more recent) engagement with the value of enchantment has never been more relevant.\
+    \ \n<br><br>\nIn this talk, I will revisit some of my favourite projects, contemplate some HCI-related questions\
+    \ that reemerge with every technology \"revolution\", invite commentary on emerging methods, and lay out some\
+    \ emerging challenges for our field."
+  bio: "Dr. Elizabeth Churchill is an applied social scientist working in the area of human computer interaction,\
+    \ computer mediated communication, mobile/ubiquitous computing and social media. She is currently Director of\
+    \ User Experience at Google. \n<br><br>\nOriginally a psychologist by training, throughout her career Elizabeth\
+    \ has focused on designing interactive technologies and understanding their impact on everyday lives. She has\
+    \ researched and published on many topics including: the psychology of implicit learning; the design, development\
+    \ and use of collaboration technologies, social media tools, augmented reality applications, virtual environments\
+    \ and locative/emplaced media spaces; interaction with \"conversational\" agents; social aspects of information\
+    \ seeking; mobility; digital archive and memory; the development of value sensitive design; and the role of\
+    \ feminism in design. She has been a regular columnist for ACM interactions since 2008 where she has explored\
+    \ many of these topics. Early in 2014 her co-authored volume introducing relevant research and concepts for\
+    \ systems design was published, <a href=\"https://www.springer.com/computer/hci/book/978-1-4471-5133-3\">Foundations\
+    \ for Designing User Centered Systems</a>.\n<br><br>\nElizabeth is the current Executive Vice President of ACM's\
+    \ Special Interest Group on Computer Human Interaction (SIGCHI). She serves on the advisory board for a number\
+    \ of university departments and is a Distinguished  Visiting Scholar at Stanford University's <a href=\"http://mediax.stanford.edu/\"\
+    >Media X</a>, the industry affiliate program to Stanford's <a href=\"http://hstar.stanford.edu/\">H-STAR Institute</a>.\
+    \ In 2010, she was recognised as a Distinguished Scientist by the Association for Computing Machinery (ACM).\
+    \ For more on Elizabeth, please see <a href=\"http://elizabethchurchill.com/bio/\">her bio</a>."
+  video_id: eAk25mfBgTA
+  date: '2014-10-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-10-31
+  photo: false
+- speaker: Ashish Goel
+  affiliation: Stanford MS&E
+  title: 'Decision Making at Scale: Algorithms, Mechanisms, and Platforms for Crowdsourced Democracy'
+  abstract: 'YouTube competes with Hollywood as an entertainment channel, and also supplements Hollywood by acting
+    as a distribution mechanism. Twitter has a similar relationship to news media, and Coursera to Universities.
+    But Washington has no such counterpart; there are no online alternatives for making democratic decisions at
+    large scale as a society. As opposed to building consensus and compromise, public discussion boards often devolve
+    into flame wars when dealing with contentious socio-political issues. In this talk, we will describe some of
+    the challenges in and approaches for solving this broad problem.
+
+    <br><br>
+
+    We will first describe an opinion formation process that leads to polarization. We will then describe three
+    algorithmic approaches towards large scale decision making that we are exploring, with some preliminary experimental
+    results:
+
+    <br><br>
+
+    a) Triadic consensus: Here, we divide individuals into small groups (say groups of three) and ask them to come
+    to consensus; the results of the triadic deliberations in each round form the inout to the next round. We show
+    that this method is efficient and strategy-proof in fairly general settings, whereas no pair-wise deliberation
+    process can have the same properties.
+
+    <br><br>
+
+    b) Knapsack voting and comparison based voting: All budget problems are knapsack problems at their heart, since
+    the goal is to pack as much "societal value" into a "spending capacity". We will describe our experience with
+    implementing knapsack voting in Chicago''s 49th ward and Vallejo, and show protocols that are weakly strategy-proof.
+    We will also show that comparison voting can elicit an approximate Condorcet winner efficiently when one exists,
+    and describe our experience with comparison-based voting in an experiment in Finland.
+
+    <br><br>
+
+    c) Probabilistic consensus: We will describe a probabilistic voting game which rewards consensus, and present
+    open problems.
+
+    <br><br>
+
+    This is joint work with Tanja Aitamurto, Pranav Dandekar, Anilesh Krishnaswamy, Helene Landermore, David Lee,
+    and Sukolsak Sakshuwong.'
+  bio: 'Ashish Goel is a Professor of Management Science and Engineering and
+
+    (by courtesy) Computer Science at Stanford University, and a member of
+
+    Stanford''s Institute for Computational and Mathematical
+
+    Engineering. He received his PhD in Computer Science from Stanford in
+
+    1999, and was an Assistant Professor of Computer Science at the
+
+    University of Southern California from 1999 to 2002. His research
+
+    interests lie in the design, analysis, and applications of algorithms;
+
+    current application areas of interest include social networks,
+
+    participatory democracy, Internet commerce, and large scale data
+
+    processing. Professor Goel is a recipient of an Alfred P. Sloan
+
+    faculty fellowship (2004-06), a Terman faculty fellowship from
+
+    Stanford, an NSF Career Award (2002-07), and a Rajeev Motwani
+
+    mentorship award (2010). He was a co-author on the paper that won the
+
+    best paper award at WWW 2009, and an Edelman Laureate in 2014.
+
+    <br><br>
+
+    Professor Goel was a research fellow and technical advisor at
+
+    Twitter, Inc. from July 2009 to Aug 2014.'
+  date: '2014-11-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-11-07
+  photo: true
+- speaker: Shaowen Bardzell
+  affiliation: Indiana University
+  title: 'Utopias of Participation: Working Towards Emancipatory Forms of Computing'
+  abstract: "From its earliest incarnation in labor movements in Scandinavia in the 1970s, Participatory Design\
+    \ has had an emancipatory politics inscribed in it. As PD is appropriated in other contexts, this emancipatory\
+    \ politics can continue to be foregrounded or, as Bannon & Ehn (2013) worry, it can be diluted into corporate\
+    \ practices of \"user-\ncentered design.\" One way to advance the emancipatory politics in PD is to continue\
+    \ PD's early embrace of utopian thinking. Yet utopianism today has a poor reputation, \nopenly rejected by many\
+    \ activists. In this talk, I will revisit some of the criticisms of utopianism, in particular, the dismissal\
+    \ of utopianism in Dunne & Raby's work on Critical Design. Next, I will explore an alternative framing of utopianism-derived\
+    \ from feminism and science fiction studies-that could productively inform PD, both epistemologically and methodologically,\
+    \ in its most openly political design goals. I will present some of the ways I have tied to engage with these\
+    \ ideas through design research projects ranging in scale from critical-participatory studies involving local\
+    \ makers to designing for and about the identities and aspirations of entire urban populations."
+  bio: Shaowen Bardzell is an Associate Professor in the School of Informatics and Computing at Indiana University
+    and the Affiliated Faculty of the Kinsey Institute. Known for her work in feminist HCI, Bardzell's research
+    centers on a network of concepts of interest to both feminists and HCI, including scientifically rigorous and
+    socially just research methodologies, human sexuality, embodiment, marginality, collective creativity, and everyday
+    aesthetics. Recent work has focused on exploring the intersections between HCI's rising interest in social change
+    and feminist social science, critical design, material interactions, and the application of critical and cultural
+    theories for developing concept-driven design strategies. Her work is supported by the National Science Foundation
+    and the Intel Science and Technology Center on Social Computing program. Bardzell is on the editorial board
+    of the journal Interacting with Computers and Journal of Peer Production. She is the co-author of Humanistic
+    HCI in the Synthesis Lectures on Human-Centered Informatics (Morgan & Claypool Publishers, forthcoming), and
+    a co-editor of Critical Theory and Interaction Design (MIT Press, forthcoming). She directs the Cultural Research
+    In Technology (CRIT) Group at Indiana University.
+  date: '2014-11-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-11-14
+  photo: false
+- speaker: Seth Cooper
+  affiliation: University of Washington
+  title: Video Games for Problem Solving
+  abstract: 'Rather than solving problems with a purely computational approach, combining humans and computers can
+    provide a means for solving problems neither could solve alone. Video games provide a compelling framework for
+    this approach: they are a natural space for problem solving and can foster the engagement necessary for people
+    to make a contribution.  I will describe the challenges of mapping real-world problems onto games and ways to
+    address these challenges.  As a primary example I will discuss Foldit, an online game about biochemistry whose
+    players have contributed to several scientific discoveries through gameplay.  I will also discuss other current
+    problem solving game projects and future possibilities.'
+  bio: Seth Cooper is the Creative Director of the Center for Game Science at the Computer Science and Engineering
+    department at the University of Washington, where he earned his PhD.  He is interested in using video games
+    to solve difficult real world problems.  He is the chief architect and lead designer of Foldit, a video game
+    that has allowed hundreds of thousands of players to contribute to biochemical scientific research. He is currently
+    working on games with applications in a variety of fields, from nanotechnology to software verification.  He
+    has also developed game technologies for real-time crowd simulation and character control that have been licensed
+    by game companies.
+  date: '2014-11-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-11-21
+  photo: false
+- speaker: Alex Olwal
+  affiliation: Google[x]
+  title: Augmented Realism through Relevant Minimalism
+  abstract: 'Augmented Reality (AR) merges virtual information with a real environment for intuitive and direct
+    user interfaces. I will give an overview of our research projects that emphasize a seamless blend of the digital
+    and physical.
+
+    <br><br>
+
+    We leverage exotic displays, sensing and context, to register digital content with the environment and to support
+    rich interactions. Our goal is to render less, with every pixel being relevant, dynamic and grounded in the
+    space. This is one of our key philosophies for enhancing the human senses and capabilities through minimal,
+    yet highly relevant augmentations, that embrace the realism of our physical world. Our projects include novel
+    interaction techniques, see-through displays, sensing technologies, immaterial user interfaces, and dynamic
+    shape displays.'
+  bio: 'Alex Olwal (Ph.D., M.Sc.) is an Interaction Researcher at Google [x], Affiliate Faculty at KTH, and Research
+    Affiliate at the MIT Media Lab.
+
+    <br><br>
+
+    Alex designs and develops interactions and technologies that embrace digital and physical experiences. He is
+    interested in tools, techniques and devices that enable new interaction concepts for the augmentation and empowerment
+    of the human senses.
+
+    <br><br>
+
+    Alex''s research includes augmented reality, spatially aware mobile devices, medical user interfaces, ubiquitous
+    computing, touch-screens, as well as novel interaction devices and displays.
+
+    <br><br>
+
+    He has previously worked with the development of new technologies for Human-Computer Interaction at MIT - Massachusetts
+    Institute of Technology (Cambridge, MA), KTH - Royal Institute of Technology (Stockholm), Columbia University
+    (NY), University of California (Santa Barbara, CA) and Microsoft Research (Redmond, WA).
+
+    <br><br>
+
+    For more, visit <a href="//www.olwal.com">www.olwal.com</a>'
+  date: '2014-12-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2014-12-05
+  photo: true

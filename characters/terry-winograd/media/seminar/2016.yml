@@ -1,0 +1,848 @@
+# The Stanford HCI seminar (CS547), 2016: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2016
+talks:
+- speaker: David Broockman
+  affiliation: Stanford University
+  title: 'Proposal: A System for Disclosing and Answering Concerns About Potential Flaws in Published Research'
+  abstract: '<p>Transparency measures for empirical social science research (e.g., replication data and pre-analysis
+    plans) make mistakes and misconduct easier to discover, but do not announce them on their own; this requires
+    third-party researchers to investigate and articulate concerns about mistakes or misconduct in others'' research.
+    Currently, there are significant disincentives for researchers to do so. This is especially the case when concerns
+    about others'' research have a `personal'' valence, such as concerns that another researcher has misrepresented
+    results, analyzed data incorrectly, deviated from a pre-analysis plan, p-hacked, or fabricated data. Articulating
+    concerns like these often involves great effort and can introduce negative personal consequences for critics
+    and potentially innocent researchers. These costs dissuade many potential critics from articulating concerns
+    about published research. That potential critics can be expected to remain silent reduces the disincentives
+    for dishonest conduct and the accuracy of the scientific record. It also does not give innocent authors the
+    opportunity to respond to concerns about their research.</p>
+
+    <p>This note proposes a web platform for disclosing concerns about published research and allowing authors to
+    respond. The key features of the proposed system are revokable anonymity, revokable confidentiality, and an
+    information escrow for communications between author and critic (Ayers and Unkovic 2012). Critic anonymity allows
+    for critics to express their concerns without fear of reprisal. Confidentiality allows innocent accused authors
+    to answer concerns without having their reputation unjustly tarnished before they have prepared a response.
+    Both protections are revokable together by the critic at any time, while only confidentiality and not critic
+    anonymity is revokable by the author at any time. The existence of a potentially public verified record of the
+    confidential exchange is expected to facilitate appropriate behavior during the confidential period. Minimal
+    additional structure is proposed, deferring to the judgment of critics and authors about what steps will be
+    viewed as appropriate within their fields and what information must be provided during a communication on the
+    platform. The role of the technology is providing 1) a third-party information escrow and 2) communication platform,
+    3) with the public disclosure features previously described.</p>'
+  bio: David Broockman is an Assistant Professor of Political Economy at the Stanford GSB. David received his PhD
+    in political science at UC Berkeley in 2015. His research focuses on public opinion and how politicians represent
+    it, and has appeared in the <i>American Journal of Political Science</i>, <i>Political Analysis</i>, and other
+    journals.
+  co_sponsor: This event is co-sponsored by the Brown Institute.
+  date: '2016-01-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-01-08
+  photo: false
+- speaker: Jeffrey Hancock
+  affiliation: Stanford University
+  title: Affect, Affordances and the Psychology of Social Media
+  abstract: How can social media play a role in our psychological well-being? Much has been written about how various
+    Internet activities are associated with depression, narcissism, or even addiction. Given the startling ubiquity
+    of social media in many aspects of everyday life in our society, we take a closer look at how some affordances
+    of social media can influence our emotional and mental state in a series of experiments. I'll talk about several
+    studies, including how Facebook can be self-affirming, how emotions can spread in a large-scale network experiment
+    and how texting can alter our perceptions of pain, including reducing the amount of narcotics required during
+    surgery. In contrast to studies that conclude that social media depresses us or makes us more narcissistic,
+    I'll draw conclusions about some of the psychological mechanisms that can allow social media to activate psycho-social
+    resources in our day-to-day lives. I'll also speak to some of the ethical issues associated with computational
+    social science.
+  bio: Jeff Hancock is a Professor in the Department of Communication at Stanford University. Professor Hancock
+    works on understanding psychological and interpersonal processes in social media by using computational linguistics
+    and behavioral experiments to examine deception and trust, emotional dynamics, intimacy and relationships, and
+    social support. Professor Hancock also works on understanding the mental models people have about algorithms
+    in social media, and more generally on the exciting opportunities and challenges of computational social science.
+  date: '2016-01-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-01-15
+  photo: true
+- speaker: Marti Hearst
+  affiliation: UC Berkeley
+  title: Teaching as Coaching and Learning at Scale
+  abstract: 'Massive open online courses are inspiring many to think anew about how they teach and learn, at all
+    levels of scale, remotely and in person.   I will describe two research results stemming from rethinking teaching,
+    inspired by learning at scale: a new method for  student-based evaluation of information visualizations, and
+    the results showing that small group discussions online can improve student outcomes.  I will then opine on
+    my view of teaching as coaching and an idea I call MOOCs in Progress.'
+  bio: Marti Hearst is a Professor at UC Berkeley in the School of Information and EECS.  Her research is in computational
+    linguistics, search user interfaces, information visualization, and improving learning at scale.  She wrote  "Search
+    User Interfaces" (Cambridge) in 2009,  co-founded the ACM Conference on Learning at Scale in 2014, and was named
+    an ACM Fellow in 2013. She has received four student-initiated Excellence in Teaching Awards, including in 2014
+    and 2015.
+  date: '2016-01-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-01-22
+  photo: true
+- speaker: Matthew Salganik
+  affiliation: Princeton University
+  title: Mass collaboration for social research in the digital age
+  abstract: '<p>The transition from the analog to digital age promises to dramatically improve our ability to conduct
+    social science research.  Currently, however, most  "big data" social research uses digital exhaust, the traces
+    of behavior that people leave behind during their everyday activities.  Rather than focusing on the scraps that
+    people leave behind, however, I think that more interesting research will come from using the tools of the digital
+    age to collect new forms of data.</p>
+
+    <p>In this talk, I''ll show how social scientists can use crowdsourcing, citizen science, and other forms of
+    mass collaboration to collect and analyze social data in new ways.  I''ll describe three main categories of
+    projects, and illustrate how they work with examples.  Finally, the talk will conclude with a number of open
+    questions and speculations about the future.</p>'
+  bio: '<p>Matthew Salganik is Professor of Sociology at Princeton University, and he is affiliated with several
+    of Princeton''s interdisciplinary research centers: the Office for Population Research, the Center for Information
+    Technology Policy, the Center for Health and Wellbeing, and the Center for Statistics and Machine Learning.
+    His research interests include social networks and computational social science. During the 2015-16 academic
+    year, he will be Visiting Professor at Cornell Tech.</p>
+
+
+    <p>Salganik''s research has been published in journals such as Science, PNAS, Sociological Methodology, and
+    Journal of the American Statistical Association. His papers have won the Outstanding Article Award from the
+    Mathematical Sociology Section of the American Sociological Association and the Outstanding Statistical Application
+    Award from the American Statistical Association. Popular accounts of his work have appeared in the New York
+    Times, Wall Street Journal, Economist, and New Yorker. Salganik''s research is funded by the National Science
+    Foundation, National Institutes of Health, Joint United Nations Program for HIV/AIDS (UNAIDS), Facebook, and
+    Google.</p>'
+  co_sponsor: This event is co-sponsored by the Brown Institute.
+  date: '2016-01-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-01-29
+  photo: true
+- speaker: Ingmar Riedel-Kruse
+  affiliation: Stanford University
+  title: 'Interactive Biotechnology: Cloud Labs, Biotic Games, Museum Exhibits, DIY
+
+
+    kits, and more'
+  abstract: Modern biotechnology gets increasingly powerful to manipulate and measure microscopic biological processes.
+    Nevertheless, no platform exists to truly interact with these processes, certainly not with the convenience
+    that we are accustomed to from our electronic smart devices. In my talk I will provide the rational for such
+    "Interactive Biotechnology" and conceptualize its core component, the BPU (biotic processing unit), which is
+    then connected to an according user interface. I will demonstrate multiple platforms, such as scalable biology
+    cloud experimentation labs, tangible museum exhibits, biotic video games, or low-cost interactive DIY kits using
+    smartphones. The biophysical phenomena featured on these platforms utilize the photo- and chemotaxis response
+    of organisms like Euglena and Physarum - resulting in spatio-temporal dynamics from the single cell to the self-organized
+    multi-cellular scale, e.g., bioconvection. The enabling technology ranges from Lego mindstorms and Scratch all
+    the way to high-end hard- and software - depending on application and target group. I will discuss applications
+    for formal and informal education as well as for professional and citizen science and even diagnostics. Hence,
+    we turn traditionally observational microscopy into an interactive experience.
+  bio: Ingmar H. Riedel-Kruse is an Assistant Professor of Bioengineering at Stanford University. His lab focuses
+    on Multi-cell Biophysics and Interactive Biotechnology. The advancements of "interactive and playful" electronics
+    provide a major inspiration for the lab as current biotechnology has many parallels with electronics 5 decades
+    ago, suggesting novel means for putting microbiology into the hands of experts and lay people alike. Ingmar
+    received his Diploma in Theoretical Physics at the Technical University Dresden, did his PhD in experimental
+    biophysics at the Max Planck Institute for Molecular Cell Biology and Genetics, followed by a postdoc at Caltech.
+  date: '2016-02-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-02-05
+  photo: true
+- speaker: Judith Donath
+  affiliation: Harvard Berkman Center
+  title: Trust and the Cute Machine
+  abstract: 'Robots and software agents are increasingly sociable and cute, mimicking familiar human and animal
+    traits such as emotional facial expressions and colloquial speech to win our trust and affection.
+
+
+    Their deployment - as pets, household companions, therapists, etc...  - raises many challenging social and ethical
+    questions: Should we trust them?  Who do they benefit? And our responses to them shed new light on our relationship
+    with animals, objects and with other people.
+
+
+    I will address these issues using the framework of signaling theory, which models communication between beings
+    with possibly conflicting goals, showing when can they can communicate reliably and when does deception become
+    too rewarding.'
+  bio: '<p>Judith Donath synthesizes knowledge from urban design, evolutionary biology and cognitive science to
+    design innovative interfaces for on-line communities and virtual identities. A Harvard Berkman Faculty Fellow
+    and formerly director of the MIT Media Lab''s Sociable Media Group, she is known internationally for her writing
+    on identity, interface design, and social communication. She is the creator of  many pioneering online social
+    applications; her work and that of the Sociable Media Group have been shown in museums and galleries worldwide.
+    She is the author of  <i>The Social Machine: Designs for Living Online</i> (MIT Press, 2014).  Her current research
+    focuses on how we signal identity in both mediated and face-to-face interactions, and she is working on a book
+    about how the economics of honesty shape our world.</p><p>She received her doctoral and master''s degrees in
+    Media Arts and Sciences from MIT and her bachelor''s degree in History from Yale University.</p>'
+  date: '2016-02-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-02-12
+  photo: true
+- speaker: Philip Guo
+  affiliation: University of Rochester
+  title: Interactive Systems for Learning Programming at Scale
+  abstract: '<p>Computer programming is now a vital skill, but millions of people around the world struggle to learn
+    it on their own without being able to get help from a human tutor. To address this significant access gap, I
+    created Python Tutor (pythontutor.com), a pedagogical code visualization and social learning system. I then
+    generalized Python Tutor''s visualization engine into a language-independent platform called Rosetta, which
+    now visualizes code written in seven popular languages: Python, Java, C, C++, Ruby, JavaScript, and TypeScript.</p>
+
+    <p>So far, over 1.5 million people in over 180 countries have used Rosetta to visualize over 15 million pieces
+    of code, making it by far the most widely-used system of its kind. This unique scale inspires new types of user
+    interfaces for online learning, along with the ability to evaluate those interfaces on orders of magnitude more
+    subjects than is possible in traditional lab studies.</p>
+
+    <p>This talk will describe the Rosetta visualization platform and two social learning systems built upon it:
+    1.) Codechella enables multiple people to simultaneously write code together, visually explore its run-time
+    state using multiple cursors, and text chat to perform tutoring and collaborative learning. 2.) Codeopticon
+    enables a single tutor to efficiently monitor dozens of learners as they are coding and then step in to offer
+    proactive assistance. Taken together, these systems help people around the world learn programming even when
+    they do not have access to scarce in-person tutoring resources.</p>'
+  bio: Philip Guo is an assistant professor of computer science at the University of Rochester. His research spans
+    human-computer interaction, online learning, and data science. To enable learning programming at scale, he created
+    Python Tutor (pythontutor.com), a code visualization and social learning platform that over 1.5 million people
+    in over 180 countries have used to visualize over 15 million pieces of code. Philip received S.B. and M.Eng.
+    degrees in EECS from MIT in 2006 and a Ph.D. in Computer Science from Stanford in 2012. His Ph.D. dissertation
+    was one of the first to create productivity tools for data scientists. Before becoming an assistant professor
+    in 2014, he developed online learning tools at Google, edX, and MIT CSAIL. Learn more at www.pgbovine.net
+  date: '2016-02-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-02-19
+  photo: false
+- speaker: Munmun De Choudhury
+  affiliation: Georgia Tech
+  title: Opportunities and Challenges of Social Media in Personal and Societal Well-Being
+  abstract: Social media platforms have emerged as rich repositories of information relating to our activities,
+    emotion and linguistic expression. In this talk I will discuss how this data may be harnessed to reason about
+    our well-being. First, I will discuss a series of projects that examine how cues derived from social media around
+    life-altering events (e.g., giving birth to a child, experience of abuse) and societal disruptions (e.g., urban
+    violence, socio-political unrest) may help infer risks to mental health challenges. Second, I will discuss the
+    emergent role of social media in providing a platform of self-disclosure and support to distressed, vulnerable,
+    and under-privileged communities. Broadly, I will reflect on how this new line of research bears potential in
+    informing the design of timely and tailored interventions, provisions for improved personal and societal well-being
+    assessment, privacy and ethical considerations, and in this context, the challenges and opportunities of the
+    increasing ubiquity of social media.
+  bio: Munmun De Choudhury is currently an assistant professor at the School of Interactive Computing, Georgia Tech.
+    Munmun's research interests are in computational social science, with a focus on reasoning about personal and
+    societal well-being from social digital footprints. She has been recipient of ACM SIGCHI 2014 best paper award
+    and ACM SIGCHI honorable mention awards in 2012, 2013 and 2016 (forthcoming), and has authored nearly 50 peer-reviewed
+    publications. Her work has also been extensively covered by venues like the New York Times, the TIME magazine,
+    the Wall Street Journal, and the NPR. Earlier, Munmun was a faculty associate with the Berkman Center for Internet
+    and Society at Harvard, a postdoctoral researcher at Microsoft Research, and obtained her PhD in Computer Science
+    from Arizona State University in 2011.
+  date: '2016-02-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-02-26
+  photo: true
+- speaker: Ed Cutrell
+  affiliation: Microsoft Research
+  title: 'HCI4D: Cultural learnings of India for make benefit glorious field of HCI'
+  abstract: 'In 2010 I moved to India to begin working in what was for me a new and exciting area of research, ICT4D
+    (ICTs for global development). An important thread in ICT4D research is understanding how the unique context
+    and constraints of developing communities affects the design and goals for systems and technologies, and how
+    these are taken up by end users and beneficiaries: HCI, or what we''ve come to call HCI4D. Like Borat in America,
+    I will guide you through some fascinating experiences in India that illustrate the importance of understanding
+    the broader context and motivations of the people you''re working with. What are their needs and how do we understand
+    if our designs actually meet them? When you ask people what they think about your work, they''ll almost inevitably
+    tell you whatever they think you want to hear, even when it''s obviously untrue. And an easy-to-use, special
+    purpose system for collecting health information may be junked for a complicated phone application because users
+    want to use the phone for lots of *other* things. To paraphrase Field Marshall Moltke, "No system design survives
+    contact with users in the field", and these issues are massively amplified in the context of HCI4D. As Gary
+    Marsden from University of Cape Town liked to say, HCI for developing regions isn''t a different field - it''s
+    just <i>extreme</i> HCI.'
+  bio: Ed Cutrell manages the Technology for Emerging Markets (TEM) group at Microsoft Research India. TEM is a
+    multidisciplinary group working to study, design, build, and evaluate technologies and systems useful for people
+    living in underserved rural and urban communities. The goal of this work is to understand how people in the
+    world's poor and developing communities interact with information technologies, and to invent new ways for technology
+    to meet their needs and aspirations. Ed has worked in the field of human-computer interaction (HCI) since 2000;
+    he is trained in cognitive neuropsychology, with a PhD from the University of Oregon.
+  date: '2016-03-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-03-04
+  photo: true
+- speaker: Corinna Gardner
+  affiliation: Victoria and Albert Museum
+  title: 'Small Objects, Big Questions: Rapid Response Collecting at the V&A'
+  abstract: Recent acquisitions at the Victoria and Albert Museum in London include a WeChat enabled soft toy, a
+    set of Christian Louboutin shoes in five shades of 'nude', the world's first 3D-printed firearm, the mobile
+    game Flappy Bird, and an all-female LEGO set. All have been acquired as part of the V&A's Rapid Response Collecting
+    activities, a collecting model that through objects seeks to raise questions of globalisation, mass-manufacture,
+    and demography, or regulation and the law. Rapid Response has led to the year-long pursuit of a set of broken
+    computer parts, albeit ones used to store top-secret NSA files, the sourcing of a painted umbrella on the streets
+    of Hong Kong in the days immediately after what became known as the 'umbrella revolution', and an effort to
+    establish precisely what a VW 'defeat device' is, and how we might bring it into the museum. Taking Rapid Response
+    as a starting point, in this talk I will make a case for designed things and their ability to tell political
+    and social stories about our digital age, and the role of the museum as a place to foster informed public debate.
+  bio: 'Corinna Gardner is curator of contemporary product design at the Victoria and Albert Museum, London. Part
+    of the Design, Architecture and Digital department, Corinna leads on the Rapid Response Collecting activities
+    of the museum and has curatorial responsibility for product and digital design. In 2015, Corinna curated All
+    of This Belongs to You, an exhibition about the design of public life, and the role institutions play in shaping
+    public debate. The exhibition included Ways to be Secret, a display which included devices that force us to
+    question who owns our personal data and what right we have to privacy. Corinna trained as a design historian
+    at the Royal College of Art and prior to joining the V&A, worked at Barbican Art Gallery, London on exhibitions
+    including OMA: Progress, Bauhaus: Art as Life, Random International''s Rain Room and Cory Arcangel''s Beat the
+    Champ.'
+  co_sponsor: This event is co-sponsored by the Brown Institute.
+  date: '2016-03-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-03-11
+  photo: true
+- speaker: Ivan Poupyrev
+  affiliation: Google ATAP
+  title: Making Everything Interactive or Why Physical World is The Next Frontier for Interaction Technology
+  abstract: 'Information is no longer confined to the pixels on our screens. Instead the entire physical world,
+    even living and breathing matter, are being infused with digital data, changing the essence of how we live,
+    work, and play. As the line between real and virtual blurs, the technology disappears into background, demanding
+    new, unprecedented forms of interactivity. In this talk I will present a progression of projects where I explored
+    these emerging forms of interaction. Spanning over last 15 years these projects explored early Augmented Reality
+    interaction, tactile and haptic feedback, shape-changing interfaces and digital manufacturing of interactive
+    objects, novel sensors and energy harvesting techniques from paper-like materials among many others. I will
+    talk about design and development process behind those projects and finish with two initiatives that I undertook
+    in Google: Project Soli, i.e. developing a pico-radar for interaction, and Project Jacquard, where we created
+    highly manufacturable interactive textiles.'
+  bio: 'Dr. Ivan Poupyrev is an award-winning scientist, engineer and designer working at the cutting edge of interaction
+    technologies and techniques blending digital and physical. Ivan is currently a Technical Program Lead at the
+    Google''s Advanced Technology and Projects (ATAP) division where he leads a team developing novel interaction
+    technologies for wearable and ubiquitous computing. Prior to Google he was Principal Research Scientist at Walt
+    Disney Imagineering and before that Ivan was Researcher at Sony Computer Science Laboratories in Tokyo. He also
+    did stints at the Human Interface Technology Laboratory at the University of Washington as a Visiting Scientist
+    and at Princeton University School of Architecture as a Visiting Lecturer.
+
+
+    Ivan''s research focuses on inventing new technologies and interaction paradigms that seamlessly blend digital
+    and physical interactivity in devices, everyday objects, and living environments on a very large scale. The
+    results of his work have been presented at major research conferences, such as SIGGRAPH, UIST and CHI and was
+    broadly reported in popular media including BBC, CNN, New York Times, Wired, New Scientist, Time, MIT Technology
+    Review to name a few. His research was released on the market in a variety of products worldwide and received
+    numerous awards including the Nokia Ubimedia Award, Honorable Mention at ARS Prix Electronica and multiple research
+    awards at the major scientific conferences. Forrester Media featured him as one of the leading Digital Disruptors
+    in 2013 and Fast Company Magazine recognized him as one of the World''s 100 Most Creative People of 2013 calling
+    him ''one of the best interaction designers in the world''.'
+  date: '2016-04-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-04-01
+  photo: true
+- speaker: Tanzeem Choudhury
+  affiliation: Cornell University
+  title: Tracking behavioral symptoms of mental health and delivering personalized interventions using smartphones
+    and wearables
+  abstract: 'Mobile and ubiquitous computing research has led to new techniques for cheaply, accurately, and continuously
+    collecting data on human behavior that include detailed measurements of physical activities, social interactions
+    and conversations, sleep quality and duration and more. Continuous and unobtrusive sensing of behaviors has
+    tremendous potential to support the lifelong management of mental health by: (1) acting as an early warning
+    system to detect changes in mental well-being, (2) delivering context-aware, personalized micro-interventions
+    to patients when and where they need them, and (3) by significantly accelerating patient understanding of their
+    illness. In this presentation, I will give an overview of our work on turning sensor-enabled mobile devices
+    into well-being monitors and instruments for administering real-time/real-place interventions.'
+  bio: Tanzeem Choudhury is an associate professor in Computing and Information Sciences at Cornell University and
+    a co-founder and CTO of HealthRhythms. At Cornell, she directs the People-Aware Computing group, which works
+    on inventing the future of technology-assisted wellbeing. Tanzeem received her PhD from the Media Laboratory
+    at MIT. Tanzeem was awarded the MIT Technology Review TR35 award, NSF CAREER award and a TED Fellowship. Follow
+    the group's work on twitter @pac_cornell
+  date: '2016-04-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-04-08
+  photo: true
+- speaker: Julie Kientz
+  affiliation: University of Washington
+  title: Understanding and Reducing the User Burdens in Applications for Health and Families
+  abstract: 'The use of interactive technologies to improve health and in families has grown dramatically over the
+    last two decades. However, there are many reasons why people still do not adopt or quickly abandon different
+    types of health technologies, and families have begun resisting various types of technology. In my research,
+    my students and I have been seeking to understand and characterize the reasons why people abandon otherwise
+    potentially useful computing systems and design ways of reducing various user burdens to improve outcomes for
+    technology use in health and families. We have been working toward a model of user burden in computing systems
+    that consists of six constructs: 1) difficulty of use burdens, 2) physical burdens, 3) time and social burdens,
+    4) mental and emotional burdens, 5) financial burdens, and 6) privacy burdens. In this talk, I will first give
+    an overview of this model and describe several formative studies that contributed toward our understanding the
+    various burdens of interactive technologies. I will then describe the design and evaluation of six different
+    applications my lab has developed in which we have sought to reduce user burden. These applications target areas
+    such as improving sleep behaviors, helping parents track developmental progress, helping families manage screen
+    time, helping the visually impaired with exercise, and helping people identify health-based triggers through
+    self-experimentation. Finally, I will discuss future directions in helping to understand, evaluate, and reduce
+    the user burden of interactive technologies for health and families.'
+  bio: Julie A. Kientz is an Associate Professor in the department of Human Centered Design & Engineering at the
+    University of Washington. She directs the Computing for Healthy Living and Learning Lab, is active in the Design,
+    Use, Build (dub) alliance, and has adjunct appointments in The Information School and Computer Science & Engineering.
+    Dr. Kientz's primary research areas are in the fields of Human-Computer Interaction, Ubiquitous Computing, Health
+    Informatics, and Interaction Design & Children. Her research focuses on understanding and reducing the user
+    burdens of interactive technologies for health and families through the design of future applications. She has
+    designed, developed, and evaluated mobile, sensing, and social applications for many different populations,
+    including individuals with sleep problems, parents of young children tracking developmental progress, individuals
+    with visual impairments, people who want to quit smoking, families wanting to and special education teachers
+    working with children with autism. Her primary research methods involve human-centered design, technology development,
+    and a mix of qualitative and quantitative methods. Dr. Kientz received her Ph.D. in Computer Science from the
+    Georgia Institute of Technology in 2008. She was awarded a National Science Foundation CAREER Award, named an
+    MIT Technology Review Innovator Under 35 in 2013, and was given the UW College of Engineering Faculty Research
+    Innovator award in 2014. Her research has been featured in The New York Times, The Seattle Times, Today, Good
+    Morning America, Slate, GeekWire, and Technology Review.
+  date: '2016-04-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-04-15
+  photo: true
+- speaker: Eric Gilbert
+  affiliation: Georgia Tech
+  title: 'When Anyone Can Say Anything: Credibility, Censorship, and Moderation in Social Media'
+  abstract: 'Perhaps the defining attribute of social media is that anyone anywhere can say anything. This is often
+    wonderful. Then again: *anyone anywhere* can say *anything*. In this talk, I will concentrate on two lines of
+    inquiry: 1) What if people say things that aren''t true?; 2) What if people say things their government doesn''t
+    like? First, I will discuss the development and analysis of a large-scale, systematic credibility corpus, called
+    CREDBANK. With CREDBANK''s 66M tweets nested in 1,377 real-world events, we have found temporal and linguistic
+    regularities differentiating credible and non-credible information on Twitter. Second, I will discuss a prototype
+    linguistic algorithm we built to circumvent censorship on Chinese social media. Taking advantage of Mandarin''s
+    natural homophones, we transformed previously-censored posts to stay on Sina Weibo three times longer and create
+    millions of false positives for censors--while remaining human-interpretable. Finally, I will close the talk
+    with a preview of a new line of work emerging from a different question: What if people say horrible things
+    to each other? Here, we are working on machine learning-based interventions to help moderate online spaces.'
+  bio: Eric Gilbert is an Assistant Professor in the School of Interactive Computing at Georgia Tech. He joined
+    the Tech faculty in 2011 after a Ph.D. in CS at Illinois. Dr. Gilbert leads the comp.social lab--a research
+    group that focuses on building and studying social media. His work has been supported by grants from Facebook,
+    Samsung, Yahoo!, Google, Yik Yak, NSF, ARL, and DARPA. He is the recipient of an NSF CAREER award and the Georgia
+    Tech Sigma Xi Young Faculty Award. Recently, Dr. Gilbert served as program co-chair of ICWSM 2016. In addition
+    to founding several widely-used, experimental social computing systems, he has received four best paper awards
+    and six nominations from ACM's SIGCHI. Dr. Gilbert's work has also appeared in the New York Times, Wired and
+    on NPR.
+  date: '2016-04-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-04-22
+  photo: false
+- speaker: Ramesh Raskar
+  affiliation: MIT Media Lab
+  title: 'Innovating for Billions: Inverting the Research and Funding Models'
+  abstract: 'We live in a very confusing world. The largest taxi service company doesn''t own any taxis. The largest
+    hospitality company doesn''t own any hotels and the largest media company doesn''t own any media. The proliferation
+    of mobile devices and wide connectivity, as well as the availability and growth of machine learning, crowdsourcing,
+    Big Data, and the Internet of Things offer new possibilities for research and development. The Camera Culture
+    group at the MIT Media Lab aims to influence and improve human lives through the invention of DIPS and DAPS,
+    digital interfaces and applications for physical systems. We look to impact technology in many areas including
+    health, education, transportation, agriculture, and hospitality. It is clear to see that our interface to the
+    digital world is ever changing in unique ways.
+
+
+    In this talk Professor Raskar will discuss the development and deployment of a new innovation platform that
+    brings together technical experts, innovators, academic institutions, and progressive corporate collaborators
+    to solve the most pressing challenges in India, and other emerging countries. The platform aims to create solutions
+    that can enter the market and scale by equipping innovators with mentorship, training and technical support
+    from the MIT Media Lab and other leading institutions resulting in novel technical solutions for rapidly emerging
+    and pop-up cities.'
+  bio: 'Ramesh Raskar is an Associate Professor at MIT Media Lab. Ramesh Raskar joined the Media Lab from Mitsubishi
+    Electric Research Laboratories in 2008 as head of the Lab''s Camera Culture research group. His research interests
+    span the fields of computational photography, inverse problems in imaging and human-computer interaction. Recent
+    projects and inventions include transient imaging to look around a corner, a next generation CAT-Scan machine,
+    imperceptible markers for motion capture (Prakash), long distance barcodes (Bokode), touch+hover 3D interaction
+    displays (BiDi screen), low-cost eye care devices (Netra,Catra), new theoretical models to augment light fields
+    (ALF) to represent wave phenomena and algebraic rank constraints for 3D displays(HR3D).
+
+
+    In 2004, Raskar received the TR100 Award from Technology Review, which recognizes top young innovators under
+    the age of 35, and in 2003, the Global Indus Technovator Award, instituted at MIT to recognize the top 20 Indian
+    technology innovators worldwide. In 2009, he was awarded a Sloan Research Fellowship. In 2010, he received the
+    Darpa Young Faculty award. Other awards include Marr Prize honorable mention 2009, LAUNCH Health Innovation
+    Award, presented by NASA, USAID, US State Dept and NIKE, 2010, Vodafone Wireless Innovation Project Award (first
+    place), 2011. He holds over 50 US patents and has received four Mitsubishi Electric Invention Awards. He is
+    currently co-authoring a book on Computational Photography. [Personal webpage http://raskar.info] http://www.media.mit.edu/~raskar'
+  date: '2016-04-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-04-29
+  photo: true
+- speaker: Jaime Teevan
+  affiliation: Microsoft Research
+  title: Slow Search
+  abstract: 'We live in a world where the pace of everything from communication to transportation is getting faster.
+    In recent years a number of "slow movements" have emerged that advocate for reducing speed in exchange for increasing
+    quality. These include the slow food movement, slow parenting, slow travel, and even slow science. We propose
+    the concept of "slow search," where search engines use additional time to provide a higher quality search experience
+    than is possible given conventional time constraints. While additional time can be used to identify particularly
+    relevant results within the existing search engine framework, it can also be used to create new search artifacts
+    and enable previously unimaginable user experiences. In this talk I focus on how search engines can make use
+    of additional time to employ a resource that is inherently slow: people. Using crowdsourcing, friendsourcing,
+    and selfsourcing, I will highlight opportunities for search systems to support new search experiences with high
+    quality result content that takes time to identify.'
+  bio: '[Jaime Teevan](http://research.microsoft.com/~teevan) is a Principal Researcher at Microsoft Research and
+    affiliate faculty at the University of Washington. Working at the intersection of human computer interaction
+    and information retrieval, she studies people''s information seeking activities. Much of her research focuses
+    on the social and temporal context of information use, and she developed the first personalized search algorithm
+    used by Bing. Her accomplishments have been honored with Technology Review (TR35) Young Innovator and Borg Early
+    Career awards. She has published over one hundred technical articles, books, award papers, and patents, and
+    has given keynotes at CIKM, UMAP, TEDx, and Web Science. Jaime received a Ph.D. from MIT and a B.S. from Yale
+    University.'
+  date: '2016-05-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-05-06
+  photo: false
+- speaker: Jun Rekimoto
+  affiliation: University of Tokyo
+  title: 'A New You: From Augmented Reality to Augmented Human'
+  abstract: 'Traditionally, the field of Human Computer Interaction (HCI) was primarily concerned with designing
+    and investigating interfaces between humans and machines. However, with recent technological advances, the concepts
+    of "enhancing", "augmenting" or even "re-designing" humans themselves are becoming feasible and serious topics
+    of scientific research as well as engineering development.
+
+
+    "Augmented Human" is a term that I use to refer to this overall research direction. Augmented Human introduces
+    a fundamental paradigm shift in HCI: from human-computer-interaction to human-computer-integration, and out
+    abilities will be mutually connected through the networks (what we call IoA, or Internet of Abilities, as the
+    next step of IoT: Internet of Things).  In this talk, I will discuss rich possibilities and distinct challenges
+    in enhancing human abilities. I will introduce our recent projects including design of flying cameras as our
+    remote and external eyes, a home appliance that can increase your happiness, an organic physical wall/window
+    that dynamically mediates the environment, and an immersive human-human connection system called "JackIn."'
+  bio: 'Jun Rekimoto received his B.A.Sc., M.Sc., and Ph.D. in Information Science from Tokyo Institute of Technology
+    in 1984, 1986, and 1996, respectively. Since 1994 he has worked for Sony Computer Science Laboratories (Sony
+    CSL). In 1999 he formed and directed the Interaction Laboratory within Sony CSL. Since 2007 he has been a professor
+    in the Interfaculty Initiative in Information Studies at The University of Tokyo. Since 2011 he also has been
+    Deputy Director of Sony CSL
+
+
+    Rekimoto''s research interests include human-computer interaction, computer augmented environments and computer
+    augmented human (human-computer integration). He invented various innovative interactive systems and sensing
+    technologies, including NaviCam (a hand-held AR system),  CyberCode (the world''s first marker-based AR system),
+    Augmented Surfaces, HoloWall, and SmartSkin (two earliest representations of multi-touch systems).  He received
+    iF Interaction Design Award in 2000, the Japan Inter-Design Award in 2003, iF Communication Design Award in
+    2005, Good Design Best 100 Award in 2012, Japan Society for Software Science and Technology Fundamental Research
+    Award in 2012, and ACM UIST Lasting Impact Award , Zoom Japon Les 50 qui font le Japon de demain in 2013. In
+    2007, He also elected to ACM SIGCHI Academy.'
+  date: '2016-05-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-05-13
+  photo: true
+- speaker: Bjoern Hartmann
+  affiliation: UC Berkeley
+  title: Interactive Design Tools for the Maker Movement
+  abstract: 'My group''s research in Human-Computer Interaction focuses on design, prototyping and implementation
+    tools for the era of ubiquitous embedded computing and digital fabrication. We focus especially on supporting
+    the growing ranks of amateur designers and engineers in the Maker Movement. Over the past decade, a resurgence
+    in interest how the artifacts in our world are designed, engineered and fabricated has led to new approaches
+    for teaching art and engineering; new methods for creating artifacts for personal use; and new models for launching
+    hardware products. The Maker Movement is enabled by a confluence of new technologies like digital fabrication
+    and a sharing ethos built around online tutorials and open source design files. A crucial missing building block
+    are appropriate design tools that enable Makers to translate their intent into appropriate machine instructions
+    - whether code or 3D prints. Makers'' expertise and work practices differ significantly from those of professional
+    engineers - a reality that design tools have to reflect.
+
+
+    I will present research that enables Makers and designers to rapidly prototype,  fabricate and program interactive
+    products. Making headway in this area involves working in both hardware and software. Our group creates new
+    physical fabrication hardware such as augmented power tools and custom CNC machines; new design software to
+    make existing digital fabrication tools more useful; software platforms for the type of connected IoT devices
+    many Makers are creating; and debugging tools for working at the intersection of hardware and software. We also
+    create expertise sharing tools that lower the cost and increase the quality of online tutorials and videos through
+    which knowledge is disemminated in this community.
+
+
+    Our work on these tools is motivated by our daily experience of teaching and building in the Jacobs Institute
+    for Design Innovation - a 24,000 sq ft space for 21st-century design education that opened in 2015. I will give
+    an overview of institute activities and projects, and how they inform our research agenda.'
+  bio: Bjoern Hartmann is an Associate Professor in EECS at UC Berkeley. He is the founding CTO of the new Jacobs
+    Institute for Design Innovation. He previously co-founded the CITRIS Invention Lab and also co-directs the Berkeley
+    Institute of Design and the CITRIS Connected Communities initiative. His research has received numerous Best
+    Paper Awards at top Human-Computer Interaction conferences, a Sloan Fellowship, an Okawa Research Award and
+    an NSF CAREER Award. He received Berkeley's Diane S. McEntyre Award for Excellence in Teaching. He completed
+    his PhD in Computer Science at Stanford University in 2009, and received degrees in Digital Media Design, Communication,
+    and Computer and Information Science from the University of Pennsylvania in 2002.
+  date: '2016-05-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-05-20
+  photo: true
+- speaker: Joy Kim
+  affiliation: Stanford University
+  title: Designing Crowdsourcing Techniques Based on Expert Creative Practice
+  abstract: Current crowdsourcing workflows comprise of discrete tasks that guide the crowd towards predetermined
+    goals. However, this approach is ill-suited towards supporting massively collaborative open-ended creative work,
+    which often involves an exploration of possible end results and revision of creative goals. However, adapting
+    expert creative practice into social computing and crowdsourcing environments can enable the web to collaborate
+    at scale on complex creative goals, such as writing short fiction stories. In this talk, I'll describe four
+    projects through which I'm exploring this approach -- the first two projects look at how to design creative
+    collaboration tools around a core expert practice, while the other two projects look at how we can make expert
+    examples of creative work accessible sources of strategies to scaffold novices' individual creative work.
+  bio: Joy Kim is a PhD candidate in Stanford University's Computer Science department, where she is advised by
+    Michael Bernstein. Her research work focuses on designing tools for online collaborative creativity, especially
+    for non-expert or novice creators. Joy received her B.S. in Computer Science from the University of Washington
+    in 2011.
+  date: '2016-05-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-05-27
+  photo: true
+- speaker: Steve Mann
+  affiliation: University of Toronto
+  title: 'Wearable Computing and Humanistic Intelligence: 42 years of Phenomenological Augmented Reality for Natural/Reality/Direct
+    User-Interfaces'
+  abstract: 'I''ll begin with a wearable "Phenomenological Augmented Reality" computer (http://wearcam.org/par/)
+    that I designed and built during my childhood in 1974, which facilitated direct interaction with electromagnetic
+    radio waves overlaid in near-perfect alignment with reality.  Thus began a series of what I called "Natural
+    User Interfaces" to help people see and understand their world, leading to the invention of HDR (High Dynamic
+    Range) imaging (http://wearcam.org/hdr.htm) as the basis for wearable "Augmediated Reality" (augmentational
+    sensory mediation).
+
+
+    I''ll also discuss a more recent project that builds on the seminal work of Sean Follmer and his team (Follmer
+    Lab: Tactile Physical Interfaces), resulting in systems that allow us to touch and feel radio waves, sound waves,
+    and other waves in the environment around us.  The result is to make visible, as well as graspable, the otherwise
+    invisible intangible electrical signals that are ubiquitous but otherwise hidden.
+
+
+    Finally, I''ll demonstrate some musical fitness (planned collaboration with CCRMA) and hydraulic (truly immersive
+    multimedia in water) fitness applications.
+
+    Please bring a bathing suit and towel, or comfortable exercise wear, to experience the full range of demonstrations
+    possible that we can setup outdoors after the talk.
+
+
+    References and links:
+
+    Humanistic Intelligence (1998): http://www.eyetap.org/papers/docs/HumanisticComputing_Mann1998_ProcIEEE.pdf
+
+    Wearable Computing (1997): http://www.eyetap.org/papers/docs/first_step.pdf
+
+    Mathematical framework for HDR digital eyeglass: http://www.eyetap.org/papers/docs/comparametric.pdf
+
+    Phenomenological Augmented Reality: http://wearcam.org/par/
+
+    Phenomenological Augmented Reality at IEEE CVPR2016: http://wearcam.org/kineveillance.pdf
+
+    Metavision (vision of vision): http://www.eyetap.org/docs/Veillametrics_JanzenMann2014.pdf'
+  bio: 'Prof. Steve Mann, PhD (MIT), P.Eng. (Ontario), is widely regarded as "The Father of Wearable Computing"
+    [IEEE ISSCC 2000]. His work as an artist, scientist, designer, and inventor made Toronto the world''s epicentre
+    of wearable technologies back in the 1980s. In 1992 Mann took this invention from Toronto to Massachusetts Institute
+    of Technology, founding the MIT Media Lab''s Wearable Computing project as its first member. In the words of
+    the Lab''s founding Director, Nicholas Negroponte: "Steve Mann is the perfect example of someone... who persisted
+    in his vision and ended up founding a new discipline.".
+
+    Mann also invented the smartwatch videophone (wearable computer) in 1998, which was featured on the cover of
+    Linux Journal in 2000, and presented at IEEE ISSCC2000, 2000 February 7, where he was named "The Father of Wearable
+    Computing".
+
+
+    Some of Mann''s other inventions include HDR (High Dynamic Range) Imaging, now used in nearly every commercially
+    manufactured camera, and the EyeTap Digital Eye Glass which predates the Google Glass by 30 years. Now as the
+    Chief Scientist at Meta, a California-based startup, wearable AR glasses will be brought to a mass market. Recently,
+    Steve (as one of the co-founders, and as the Chief Scientist) and his team successfully raised US$73 million
+    in funding to support MetaVision digital eye glass.
+
+
+    http://wearcam.org/bio.htm'
+  speaker_url: http://www.eecg.toronto.edu/~mann/
+  date: '2016-09-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-09-30
+  photo: true
+- speaker: Ge Wang
+  affiliation: Stanford University
+  title: 'Ocarina Retrospective: Designing the iPhone''s Magic Flute'
+  abstract: 'This retrospective re-examines Ocarina, one of the first iPhone apps that was also an expressive musical
+    instrument/toy, an anonymous social experience, and the beginning of a series of technology-mediated artifacts
+    for musical expression and social exchange.  We look back to the dawn of app-based mobile computing (8 short
+    human years seem like lifetimes ago in the evolution of mobile apps!) and ruminate on Ocarina''s design -- its
+    origin, interaction, aesthetics, users (10+ million), use of technology, and context as computer-mediated artifact
+    that -- through design -- brokered a new type of expressive, social
+
+    encounter.'
+  bio: 'Ge Wang is an Assistant Professor at Stanford University''s Center for Computer Research in Music and Acoustics
+    (CCRMA). He specializes in computer music and design -- researching programming language and software design
+    for music, interaction design, mobile music, laptop orchestras, aesthetics of music technology design, and education
+    at the intersection of engineering, art, and design.  Ge is the author of the ChucK music programming language,
+    the founding director of the Stanford Laptop Orchestra (SLOrk), the Co-founder of Smule (reaching over 125 million
+    users), the designer of the iPhone''s Ocarina, Magic Piano and Leaf Trombone: World Stage, and a 2016 Guggenheim
+    Fellow.'
+  speaker_url: https://ccrma.stanford.edu/~ge/
+  date: '2016-10-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-10-07
+  photo: true
+- speaker: Sharad Goel
+  affiliation: Stanford University
+  title: 'Law, Order & Algorithms: A computational approach to criminal justice'
+  abstract: 'Statistical and algorithmic methods are increasingly used throughout the criminal justice system, from
+    predictive policing to sentencing. I’ll discuss two recent applications of this approach: (1) real-time risk
+    assessments for stop-and-frisk and for bail decisions; (2) tests for discrimination in traffic stops. For the
+    former, I’ll argue that simple, statistically informed heuristics can outperform expert human decision makers
+    in both efficiency and equity. For the latter, I’ll show that popular tests for racial bias suffer from subtle
+    flaws, and will propose a new method for measuring discrimination.'
+  bio: Sharad Goel is an Assistant Professor at Stanford in the Department of Management Science and Engineering,
+    and, by courtesy, Computer Science and Sociology. He draws on a combination of methods from computer science
+    and statistics to study contemporary issues in public policy, including police practices, collective decision-making,
+    voter laws, media bias, and online privacy. Prior to joining the Stanford faculty, Sharad was a Senior Researcher
+    at Microsoft.
+  speaker_url: https://5harad.com/
+  date: '2016-10-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-10-14
+  photo: false
+- speaker: Diana Tamir
+  affiliation: Princeton University
+  title: 'Old desires, new media: The causes and consequences of using social media'
+  abstract: Humans are social animals. We live, work, and play side-by-side with other people, constantly communicating,
+    interacting, and connecting. These social motives are rooted in the brain’s reward system. Social media offer
+    simple solutions to our complex social needs. However, media use may diminish our engagement with and memory
+    of an experience. By capitalizing on our fundamental desire to connect, media may ironically impair our ability
+    to do so.
+  bio: Diana Tamir is an Assistant Professor of Psychology at Princeton University. She uses functional neuroimaging,
+    behavioral techniques, and machine learning to study the cognitive and neural basis of self-referential thought
+    and social behaviors. She received her Sc.B in cognitive neuroscience from Brown University, her Ph.D. in Psychology
+    from Harvard University, and her postdoctoral training at Stanford University.
+  speaker_url: http://psnlab.princeton.edu/
+  date: '2016-10-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-10-21
+  photo: true
+- speaker: Joseph DeLappe
+  affiliation: University of Nevada, Reno
+  title: Playing Politics
+  abstract: 'Media artist Joseph DeLappe will present his ideas and creative works engaging art and activism through
+    the discussion of a range of works that creatively engage our contemporary geopolitical and technological context
+    through critical strategies. In his talk he will address such projects such as dead-in-iraq, The Salt Satyagraha
+    Online: Gandhi’s March to Dandi in Second Life and an the ongoing Drone Series, critically engaging weaponized
+    drones through public actions, social media and computer gaming. Does this type of artistic intervention affect
+    change? How does one creatively navigate the inherent conflicts between art and activism? How do creative individuals
+    who seek to dissent, demonstrate or otherwise participate in oppositional actions choose to function in our
+    present media saturated environment? DeLappe will present his ideas regarding art, activism and new technologies
+    as realized in both virtual and real territories.'
+  bio: 'Joseph DeLappe is a Professor of the Department of Art at the University of Nevada where he directs the
+
+    Digital Media program. Working with electronic and new media since 1983, his work in online gaming
+
+    performance, sculpture and electromechanical installation have been shown throughout the United
+
+    States and abroad - including exhibitions and performances in Australia, the United Kingdom, China,
+
+    Germany, Spain, Belgium, the Netherlands and Canada. In 2006 he began the project dead-in-iraq , to
+
+    type consecutively, all names of America''s military casualties from the war in Iraq into the America''s Army
+
+    first person shooter online recruiting game. He also directs the iraqimemorial.org project, an ongoing web
+
+    based exhibition and open call for proposed memorials to the many thousand of civilian casualties from
+
+    the war in Iraq. More recently, in 2013, he rode a specially equipped bicycle to draw a 460 mile long chalk
+
+    line around the Nellis Air Force Range to surround an area that would be large enough to create a solar
+
+    farm that could power the entire United States.
+
+
+    He has lectured throughout the world regarding his work, including the Museum of Modern Art in New
+
+    York City, LACMA and the School of the Art Institute of Chicago. He has been interviewed on CNN, NPR,
+
+    CBC, the Australian Broadcasting Corporation and on The Rachel Maddow Show on Air America Radio. His
+
+    works have been featured in the New York Times, The Guardian, The Australian Morning Herald, Artweek,
+
+    Art in American and in the 2010 book from Routledge entitled Joystick Soldiers The Politics of Play in
+
+    Military Video Games. He has authored two book chapters, including “The Gandhi Complex: The Mahatma
+
+    in Second Life.” Net Works: Case Studies in Web Art and Design, (New York, Routledge 2011) and “Playing
+
+    Politics: Machinima as Live Performance and Document”, Understanding Machinima Essays on
+
+    Filmmaking in Virtual Worlds, (London, UK, Continuum 2012).'
+  speaker_url: http://www.delappe.net/
+  date: '2016-10-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-10-28
+  photo: true
+- speaker: Daniela Retelny
+  affiliation: Stanford University
+  title: Expert Crowdsourcing with Flash Teams and Organizations
+  abstract: "Online crowdsourcing marketplaces provide access to millions of individuals with a range of expertise\
+    \ and experiences. To date, however, most research has focused on microtask platforms, such as Amazon Mechanical\
+    \ Turk. While microtask platforms have enabled non-expert workers to complete goals like text shortening and\
+    \ image labeling, highly complex and interdependent goals, such as web development and design, remain out of\
+    \ reach. Goals of this nature require deep knowledge of the subject matter and cannot be decomposed into independent\
+    \ microtasks for anyone to complete. \n\nIn this talk, I will present my dissertation research, which shifts\
+    \ away from paid microtask work and introduces diverse expert crowds as a core component of crowdsourcing systems.\
+    \ Specifically, I introduce and evaluate two generalizable approaches for crowdsourcing complex work with experts.\
+    \ The first approach, flash teams, is a framework for dynamically assembling and computationally managing crowdsourced\
+    \ expert teams.  The second approach, flash organizations, is a framework for creating rapidly assembled and\
+    \ reconfigurable organizations composed of large groups of expert crowd workers. Both of these approaches for\
+    \ interdependent expert crowd work are manifested in Foundry, which is a computational platform we have built\
+    \ for authoring and managing teams of expert crowd workers."
+  bio: Daniela Retelny is a PhD Candidate at Stanford University in the Department of Management Science and Engineering.
+    She is advised by Michael Bernstein and Melissa Valentine and is a member of the Center for Work, Technology
+    and Organization and the Stanford HCI Group. Daniela's research focuses on the design and appropriation of coordination
+    approaches and collaboration technologies for interdependent expert crowd work and globally distributed teams
+    and organizations. Daniela holds a B.S. with honors in Information Science from Cornell University. In the past,
+    Daniela has interned at Facebook, IBM and SONY BMG and has worked as a Product Manager at Wellcoin, a health
+    and wellness startup.
+  speaker_url: http://danielaretelny.com/
+  date: '2016-11-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-11-04
+  photo: false
+- speaker: Pramod Sharma and Jerome Scholler
+  affiliation: Osmo
+  title: Q&A with Osmo founders
+  abstract: 'Osmo, an educational gaming company, is using its proprietary reflective artificial intelligence, to
+    fuse physical play with digital engagement. It allows any object  - tiles, pen & paper, blocks, toys, you name
+    it, to interact with the iPad. This hands-on play promotes creativity, problem solving and social interaction.
+    Osmo is using the screen to create a new healthy, hands-on learning experience. The company is headquartered
+    in Palo Alto, CA.
+
+    Learn more about Osmo at www.playosmo.com'
+  bio: "Jerome Scholler is CTO and Co-founder of Osmo. He is a seasoned engineer from the game industry (Lucasarts\
+    \ and Ubisoft) and is an ex-googler. \n\nPramod Sharma is CEO and Co-founder at Osmo. After graduating from\
+    \ Stanford, he spent many years at Google architecting book scanning machines and held senior management roles\
+    \ in Search, Gmail & Distributed Computing."
+  speaker_url: http://www.playosmo.com
+  date: '2016-11-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-11-11
+  photo: true
+- speaker: Anne Marie Piper
+  affiliation: Northwestern University
+  title: 'CANCELLED: Creating, Sharing, and Privacy:  Designing Social Technologies for Older Adults'
+  abstract: Staying socially connected in older adulthood has important implications for health and wellbeing. Online
+    engagement throughout the lifespan has also become a critical aspect of full participation in society. While
+    increasing numbers of older adults are now active online, late-life disability can make staying socially connected
+    through technology difficult. In this talk, I will describe the complexities of designing social technologies
+    for older adults with cognitive impairments and introduce prototypes that help understand how to bridge gaps
+    in online participation. These systems leverage familiar communication interfaces that allow older adults to
+    express themselves in new ways while also attending to the role of caregivers, therapists, and family members
+    in social interaction. Drawing on my work with older adults, I will argue that the field of human-computer interaction
+    faces pressing challenges around how to help people sustain their online lives throughout the lifespan.
+  bio: Anne Marie Piper is an Assistant Professor in Communication Studies at Northwestern University. She holds
+    courtesy appointments in Electrical Engineering and Computer Science and in Communication Sciences and Disorders.
+    Her research in human-computer interaction investigates natural user interfaces to support communication, social
+    interaction, and learning across the lifespan. Much of her work focuses on new technologies for individuals
+    with disabilities and older adults. Anne Marie is the recipient of an NSF CAREER Award, 2014 Alumnae of Northwestern
+    Award for Curriculum Development, Best Paper Awards and Nominations at ACM CHI, DIS, and ASSETS, and a 2011
+    UC-San Diego Interdisciplinary Scholar Award. Anne Marie received her PhD in Cognitive Science from the University
+    of California, San Diego, her MA in Education from Stanford University, and her BS in Computer Science from
+    the Georgia Institute of Technology. Anne Marie also worked as a user experience researcher at Microsoft and
+    LeapFrog.
+  speaker_url: http://ampiper.soc.northwestern.edu/
+  date: '2016-11-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-11-18
+  photo: false
+- speaker: Carla Diana
+  affiliation: University of Pennsylvania
+  title: 'Robotics in Our Everyday Lives: A Product Designer''s Perspective'
+  abstract: Something exciting has been happening to our everyday objects. Things that were once silent and static
+    can now sing, glow, buzz and be tracked online. Some are constantly listening for sounds, sights and touches
+    to translate into meaningful inputs. Others have the ability to learn, refining their behaviors over time. They
+    can be connected to one another as well as the Internet and will behave as robotic entities that accompany us
+    through all aspects of everyday life, whether we are ready for them or not. In this talk, product designer and
+    design futurist Carla Diana will explore the emergence of smart objects in home and office contexts, highlighting
+    designers’ opportunities to pioneer new territory in rich interaction, while emphasizing the importance of creating
+    products that are meaningful and responsible. She will share case studies from the front lines of design and
+    creative technology, showcasing how art, science and business are merging to enable new product experiences.
+  bio: 'Carla Diana is a designer, author and educator who explores the impact of future technologies through hands-on
+    experiments in product design and tangible interaction. In her studio she works on future-specting projects
+    in areas such as domestic robots, mobile devices and sentient kitchen appliances, combining experience in industrial
+    and interaction design to create solutions that bridge the gap between the physical and the digital. Her seminal
+    article, “Talking, Walking Objects”, which appeared on the cover of The New York Times Sunday Review, is a good
+    representation of her view of our robotic future.
+
+
+    Carla writes and lectures extensively on the subject of design and emerging technology. She has taught at several
+    universities, including a year as visiting faculty at the Georgia Institute of Technology, where she was creative
+    director for the iconic humanoid robot, Simon. Currently, she is a faculty member in the Integrated Product
+    Design program at the University of Pennsylvania where she created the first courses focused on the design and
+    analysis of smart objects.
+
+
+    Her background combines an MFA in 3D Design from Cranbrook Academy of Art with a B.E. in Mechanical Engineering
+    from the Cooper Union.'
+  speaker_url: http://carladiana.com/
+  date: '2016-12-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-12-02
+  photo: true
+- speaker: Greg Niemeyer
+  affiliation: UC Berkeley
+  title: 'State Change: What Media Will Communicate Climate Change?'
+  abstract: "All media magnify a fraction of reality. This magnification has an opportunity cost. It covers up other\
+    \ things we could perceive. Events like #brexit, climate change, and the 2016 election illustrate this opportunity\
+    \ cost. Greg Niemeyer's ongoing field study about the impact of climate change on Native Americans explores\
+    \ these issues and asks which media can best convey the impact of the thawing permafrost on soil and soul in\
+    \ Barrow, AK. The northernmost town in the United States, Barrow is home to about 8000 people, predominantly\
+    \ Eskimo of the Iñupiat tribe, contractors and arctic researchers. Photographs, data visualizations and immersive\
+    \ media show how climate change affects this community. What media innovations could advance the understanding\
+    \ of the complexities and paradoxes of climate change more broadly? \n\nWhat fundamental aesthetics do Eskimo\
+    \ and Scientists have in place to communicate the uncertainties and dynamics of climate change, and how can\
+    \ these aesthetics be leveraged for a broader understanding of climate change?\n\nNiemeyer has been collaborating\
+    \ with Chafe for many years, and their current media innovation question is how to distinguish meaningful uncertainty\
+    \ from noise. What graphics, sounds, images, customs and other media exist for communicating uncertainty while\
+    \ retaining actionability?\n\nChris Chafe discusses the role of sonification in making vast datasets such as\
+    \ the Vostok Ice Core more approachable. Together, Chafe and Niemeyer will also demonstrate a live sonification\
+    \ of data provided by audience members.\n\nChris Chafe is the director of CCRMA and the Lucca Professor for\
+    \ Electronic Music at Stanford University. Greg Niemeyer is the former director of the Berkeley Center for New\
+    \ Media, and is currently on Sabbatical at the Brown Institute for Media Innovation, also at Stanford.\n\nThis\
+    \ talk is co-sponsored by the Brown Institute for Media Innovation."
+  bio: "Born in Switzerland in 1967, Greg Niemeyer studied Classics and Photography. He started working with new\
+    \ media when he arrived in the San Francisco Bay Area in 1992. He received his MFA from Stanford University\
+    \ in New Media in 1997. At the same time, he founded the Stanford University Digital Art Center. In 2001 was\
+    \ appointed at UC Berkeley as a Professor for New Media. He is involved in the Center for New Media, focusing\
+    \ on the critical analysis of the impact of new media on human experiences. His creative work focuses on the\
+    \ mediation between individuals, communities and environments. Selected projects include Gravity (Cooper Union,\
+    \ NYC, 1997), PING (SFMOMA, 2001), Oxygen Flute (SJMA, 2002), Ping 2.0 (Paris, La Villette Numerique, 2004),\
+    \ Organum Playtest (BAMPFA 2005),  Good Morning Flowers (SFIFF 2006, Townhouse Gallery, Cairo, Egypt, 2006),\
+    \ Maldives Pavillion (Venice Biennale, 2013), gnosisong (CCD Mexico City, 2015) blackcloud.org, sevenairs.org,\
+    \ polartide.org, gifcollider.com, tsarbell.com and radioflux.org. \n\nChris Chafe is a composer, improvisor,\
+    \ and cellist, developing much of his music alongside computer-based research. He is Director of Stanford University's\
+    \ Center for Computer Research in Music and Acoustics (CCRMA). At IRCAM (Paris) and The Banff Centre (Alberta),\
+    \ he pursued methods for digital synthesis, music performance and real-time internet collaboration. CCRMA's\
+    \ SoundWIRE project involves live concertizing with musicians the world over."
+  speaker_url: https://sites.google.com/site/gregniemeyerstudio/
+  date: '2016-12-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2016-12-09
+  photo: true

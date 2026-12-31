@@ -1,0 +1,697 @@
+# The Stanford HCI seminar (CS547), 2023: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2023
+talks:
+- speaker: Scott Hudson
+  affiliation: Carnegie Mellon University
+  title: 'The Future is Not What it Used to Be: Some Thoughts on Why the Fun Stuff in Technical HCI is All Ahead
+    of Us'
+  abstract: 'In this talk I will consider how the future of HCI, and in particular technical HCI, is different than
+    it used to be - what has changed, what has stayed the same, and mostly what should we do about it.  Although
+    it seems mundane, when we consider change in any sort of computing technology, we must consider "the elephant
+    in the room" of Moore''s law.  I will present two quick thought experiments in this talk to try to convince
+    you that you really don''t understand the implications of Moore''s law, that this really does matter, and that
+    you should perhaps be thinking a little differently about your work as a result. (Spoiler alert: you are dramatically
+    underestimating how much change in computing power is ahead of you, and probably under-utilizing it''s potential
+    for HCI advances.)  Based on this, the core of my talk will consider what we might  be missing in terms of how
+    we go about our work, and talk about several exemplars of where a different view of a "new future" might lead
+    in terms of specific research directions. With these exemplars as motivation, I will consider some more general
+    thoughts about the methodologies we use in our work, and suggest a few ways we might consider thinking differently
+    about how we go about our work.'
+  bio: Scott Hudson is a Professor of Human-Computer Interaction at Carnegie Mellon and previously held positions
+    at the University of Arizona and Georgia Tech.  He has published extensively in technical HCI. He recently received
+    the ACM SIGCHI Lifetime Research Award. Previously he received the ACM SIGCHI Lifetime Service Award, was elected
+    to the CHI Academy, and received the Allen Newell Award for Research Excellence at CMU.  His research interests
+    within HCI are wide ranging, but tend to focus on technical aspects of HCI.  Much of his recent work has been
+    considering advanced fabrication technologies such as new machines, processes, and materials for 3D printing,
+    as well as computational knitting and weaving, and applications of mechanical meta-materials.
+  date: '2023-01-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-01-13
+  photo: true
+- speaker: Elena Glassman
+  affiliation: Harvard University
+  title: 'Systems for Supporting Intent Formation and Human-AI Communication: Existing Challenges and Promising
+    Design Strategies'
+  abstract: Communication between humans is often a multimodal conversation. It can be a recurring loop with optional
+    steps depending on the complexity of the situation and our possibly evolving understanding of what we want.
+    The same is true of our communication with computers. When a human is reasoning about complex data and asking
+    for automated assistance, this conversation can be especially hard. Carefully designed data rendering and interface
+    affordances can help significantly. I will present a selection of novel interactive systems whose interface
+    designs help users (1) quickly and accurately form a mental model of a concept from relevant data, (2) form
+    - and update - their beliefs about what they want (3) communicate what they want to a computer when its automation
+    capabilities are helpful and/or (4) have justified confidence that the automation being carried out reflects
+    their current intentions. Systems discussed will include an interface for comparing and contrasting similar
+    but distinct programming libraries based on real-world usage and a mixed-initiative neurosymbolic system that
+    helps users perform qualitative coding, i.e., label large volumes of short texts with emergent themes.
+  bio: Elena L. Glassman is an Assistant Professor of Computer Science at the Harvard Paulson School of Engineering
+    & Applied Sciences, specializing in human-computer interaction. She recently served as the Stanley A. Marks
+    & William H. Marks Professor at the Radcliffe Institute for Advanced Study. At MIT, she earned a PhD and MEng
+    in Electrical Engineering and Computer Science and a BS in Electrical Science and Engineering. Before joining
+    Harvard, she was a postdoctoral scholar in Electrical Engineering and Computer Science at the University of
+    California, Berkeley, where she received the Berkeley Institute for Data Science Moore/Sloan Data Science Fellowship.
+    Her recent work has been awarded funding by the Harvard Data Science Institute, the NSF programs on Fairness
+    in Artificial Intelligence, Formal Methods in the Field, Cyber-Human Systems, and the Science of Learning and
+    Augmented Intelligence.
+  date: '2023-01-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-01-20
+  photo: true
+- speaker: Evelyn Doeuk
+  affiliation: Stanford University
+  title: Content Moderation as Systems Thinking
+  abstract: The stylized picture of content moderation that forms the basis for most regulatory and academic discussion
+    of online speech governance is misleading and incomplete. That picture depicts content moderation as a rough
+    online analog of offline judicial adjudication of speech rights, with legislative-style substantive rules being
+    applied over and over again to individual pieces of content by a hierarchical bureaucracy of moderators. But
+    content moderation should instead be understood as a project of mass speech administration and that looking
+    past a post-by-post evaluation of platform decisionmaking reveals a complex and dynamic system that needs a
+    more proactive and continuous form of governance than the vehicle of individual error correction allows.
+  bio: "Evelyn Douek is an Assistant Professor of Law at Stanford Law School. Before joining the Stanford faculty\
+    \ she was the Senior Research Fellow at the Knight First Amendment Institute at Columbia University and did\
+    \ a doctorate at Harvard Law School on the topic of private and public regulation of online speech.\r\n\r\n\
+    Evelyn's research has appeared or is forthcoming in the Harvard Law Review, Columbia Law Review, the University\
+    \ of Chicago Law Review Online, Lawfare, The Atlantic, WIRED, Slate, and a number of other publications. Being\
+    \ human, Evelyn naturally has a couple of podcasts, most recently as host of Moderated Content, podcast content\
+    \ from Stanford Law School about content moderation."
+  date: '2023-01-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-01-27
+  photo: true
+- speaker: Audrey Desjardins
+  affiliation: University of Washington
+  title: Data Imaginaries
+  abstract: "0s and 1s on a screen. The Cloud. Fast moving. Clean. Efficient. Exponentially growing. Data Centers.\
+    \ Code on the black screen of a terminal window. Buzzing. Such images construct part of commonly shared imaginaries\
+    \ around data. As data increasingly become part of the most intimate parts of people's lives (often at home),\
+    \ it remains a largely invisible phenomenon. In particular, one of the leading challenges currently facing Internet\
+    \ of Things (IoT) is algorithmic transparency and accountability with regards to how IoT data are collected,\
+    \ what is inferred and who they are shared with. From a home dweller's perspective, data may be available for\
+    \ review and reflection via graphs, spreadsheets, and dashboards (if at all available!). \r\n\r\nIn this talk,\
+    \ I instead argue for other modes of encountering IoT data: ways that are creative, critical, subtle, performative,\
+    \ and at times analog or fictional. By translating data into ceramic artifacts, performance and interactive\
+    \ installation experiments, fiction stories, imagined sounds, faded fabric, and even data cookies, I show a\
+    \ diversity of approaches for engaging data that might capture people's attention and imagination. As a result,\
+    \ this work uncovers ways to make data more real, showing its messiness and complexities, and opens questions\
+    \ about how data might be interpreted, and by whom."
+  bio: "Audrey Desjardins is an interaction designer who speculatively and critically examines how people live with\
+    \ technology. She designs interactive artifacts and systems that reimagine the familiar co-existence of humans\
+    \ and things. Her current projects touch on ways to inquire and reclaim Internet of Things data through crafting\
+    \ and materializing ways of living with that data. As a design scholar, she believes that the design and making\
+    \ of artifacts is a rich site of knowledge production. She designs to articulate questions, to propose alternatives\
+    \ and to provoke reflection.\r\n\r\nAudrey is an associate professor in interaction design, director of Studio\
+    \ Tilt, and graduate program chair for the Master of Design at University of Washington, in the School of Art\
+    \ + Art History + Design, and adjunct assistant professor in Human Centered Design and Engineering (HCDE) and\
+    \ Digital Arts and Experimental Media (DXARTS). She holds a PhD and Master of Arts from the School of Interactive\
+    \ Arts + Technology at Simon Fraser University, and a bachelor degree in industrial design at Université de\
+    \ Montreal.  Photo Credit: Tegra Stone Nuess"
+  date: '2023-02-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-02-03
+  photo: true
+- speaker: Robin Brewer
+  affiliation: University of Michigan
+  title: An Intersectional Approach to Designing for Disability
+  abstract: Recent reports show that nearly 1 in 4 people, globally, have at least one disability. These numbers
+    increase with age and can be more common in non-Western contexts. In this talk, I argue for a departure from
+    accessibility research that focuses solely on disability and discuss how intersectional approaches can help
+    designers and researchers create technologies that represent a more holistic and nuanced approach to disability.
+    I will focus on designing for better information access and use at the intersection of (1) disability and older
+    age and (2) disability and ethnicity.
+  bio: Robin Brewer (she/her) is an Assistant Professor in the School of Information at the University of Michigan.
+    Her research lies at the intersection of accessibility and social computing where she studies how disabled people
+    engage with technology, leveraging strengths of these communities to design for expression, representation,
+    and agency. Currently, her research focuses on conversational technologies for late-life disability and care,
+    and better disability and age representation in systems. Robin received her Ph.D. in Technology and Social Behavior
+    (joint program in Computer Science and Communication Studies) from Northwestern University. Her research has
+    been supported by the National Science Foundation, the National Institutes of Health, the Retirement Research
+    Foundation, Google, and the U.S. Department of Transportation
+  date: '2023-02-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-02-10
+  photo: true
+- speaker: Q. Vera Liao
+  affiliation: Microsoft Research
+  title: 'Human-Centered Explainable AI: From Algorithms to User Experiences'
+  abstract: Artificial Intelligence technologies are increasingly used to aid human decisions and perform autonomous
+    tasks in critical domains. The need to understand AI in order to improve, contest, develop appropriate trust,
+    and better interact with AI systems has spurred great academic and public interest in Explainable AI (XAI).
+    The technical field of XAI has produced a vast collection of algorithms in recent years. However, explainability
+    is an inherently human-centric property and the field is starting to embrace human-centered approaches. Human-computer
+    interaction (HCI) research and user experience (UX) design in this area are increasingly important especially
+    as practitioners begin to leverage XAI algorithms to build XAI applications. In this talk, I will draw on my
+    own research and broad HCI works to highlight the central role that human-centered approaches should play in
+    shaping XAI technologies, including driving technical choices by understanding users' explainability needs,
+    uncovering pitfalls of existing XAI methods, and providing conceptual frameworks for human-compatible XAI.
+  bio: Q. Vera Liao is a Principal Researcher at Microsoft Research Montréal, where she is part of the FATE (Fairness,
+    Accountability, Transparency, and Ethics in AI) group.  Her current research interests are in human-AI interaction,
+    explainable AI, and responsible AI. Prior to joining MSR, she worked at IBM Research and studied at the University
+    of Illinois at Urbana-Champaign and Tsinghua University. Her research received multiple paper awards at ACM
+    and AAAI venues. She currently serves as the Co-Editor-in-Chief for Springer HCI Book Series, on the Editorial
+    Board of ACM Transactions on Interactive Intelligent Systems (TiiS), an Editor for CSCW, and an Area Chair for
+    FAccT 2023.
+  date: '2023-02-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-02-17
+  photo: true
+- speaker: Erin Malone
+  affiliation: California College of The Arts
+  title: Hidden Histories - The Lost Women of Interaction Design
+  abstract: The history of computing and interaction design is full of tales of the lone genius white male and occasionally
+    gives a nod to the same handful of women we see in history book after history book. This talk looks to challenge
+    the status-quo with stories about a few of the interaction and information pioneers—the women of all colors
+    who were trailblazers in male dominated areas. The rise of women in the field maps to the different waves of
+    feminism and the spread of technology through American culture. We'll look at these women's stories and achievements
+    against the backdrop of these cultural and technological shifts.
+  bio: "Erin is principal at Experience Matters Design, a UX consulting firm specializing in designing systems,\
+    \ complex internal tools and social interfaces, as well as providing research and creating products that matter\
+    \ to under-serviced populations. She consults with the ADL's Center for Technology and Society working on projects\
+    \ to explain, reveal, mitigate and prevent online hate in online social and game platforms. Erin chairs the\
+    \ Interaction Design program at California College of the Arts and teaches a variety of Interaction courses\
+    \ including IXD History and many of the introductory foundational classes.\r\n\r\nErin is the author of the\
+    \ forthcoming book about the women in interaction design history to be published by MIT Press spring 2024 and\
+    \ the co-author of the book Designing Social Interfaces 2nd and 1st editions, published by O'Reilly Media"
+  date: '2023-02-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-02-24
+  photo: true
+- speaker: Andrew Head
+  affiliation: University of Pennsylvania
+  title: Designing the Interactive Paper
+  abstract: In this talk, I share a vision of interactive research papers, where user interfaces surface information
+    for readers when and where they need it. Grounded in tools that I and my collaborators have developed, I discuss
+    what it takes to design reading interfaces that (1) surface definitions of terms where readers need them (2)
+    explain the meaning of math notation and (3) convey the meaning of jargon-dense passages in simpler terms. In
+    our research, we have found that effective reading support requires not only sufficient document processing
+    techniques, but also the careful presentation of derived information atop visually complex documents. I discuss
+    tensions and solutions in designing interactive papers, and identify future research directions that can bring
+    about powerful augmenting reading experiences.
+  bio: Andrew Head is an assistant professor at the University of Pennsylvania in the Department of Computer and
+    Information Science. He co-leads Penn HCI, Penn's research group in human-computer interaction, alongside Stanford
+    alum Danaë Metaxa. Andrew's research focuses on how interactive systems can support the tasks of reading, writing,
+    and programming. His most recent work has focused on how scientific documents can be enhanced with interactivity
+    to help people understand them. Often, his systems incorporate novel backends for document authoring, processing,
+    and understanding. Andrew partners with the Allen Institute for AI in conducting this line of research. His
+    research frequently appears in the top ACM and IEEE-sponsored venues for HCI research, and has been recognized
+    with best paper awards and nominations on numerous occasions.
+  date: '2023-03-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-03-03
+  photo: true
+- speaker: Jessica Cauchard
+  affiliation: Ben Gurion University of the Negev
+  title: On and Out-of-Body Interactions & Experiences
+  abstract: Mobile devices have become ubiquitous to our everyday life, changing the way we behave, interact with
+    technology and with one another. While initially carried in our hands and pockets, mobile technologies are changing
+    form to fit our lifestyles, enabling interactions on-body (e.g., wearables) and out-of-body (e.g., robots and
+    drones). Yet, much work is needed for them to make sense of complex human situations and enable symbiotic integration
+    of man and machine. My research explores the design, development, and evaluation of natural techniques for on-
+    and out-of-body experience, using a human-centered approach, and exploring diverse form factors and modalities
+    towards human-machine co-existence. In this talk, I will present how we can leverage techniques at the intersection
+    between technology and design to build novel interaction techniques. I will then highlight how interfaces are
+    traditionally bound by form factor, so that on-body ones cater for wearables that remain on the person's body
+    while out-of-body interfaces are built to interact at arm's reach. Finally, I will describe opportunities for
+    future technology development by transitioning between the two states, therefore enabling novel applications,
+    such as extending one's physical abilities.
+  bio: Dr. Jessica Cauchard is an assistant professor in the department of Industrial Engineering and Management
+    at Ben Gurion University of the Negev in Israel, where she founded and heads the Magic Lab. Her research is
+    rooted in the fields of Human-Computer and Human-Robot Interaction with a focus on novel interaction techniques
+    and ubiquitous computing. Previously, she was faculty of Computer Science at the Interdisciplinary Center Herzliya
+    between 2017 and 2019. Before moving to Israel, Dr. Cauchard worked as a postdoctoral scholar at Stanford University.
+    She has a strong interest in autonomous vehicles and intelligent devices and how they change our device ecology.
+    She completed her PhD in Computer Science at the University of Bristol, UK in 2013.
+  date: '2023-03-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-03-17
+  photo: true
+- speaker: Kishonna Gray
+  affiliation: University of Kentucky
+  title: '#TechFail: From Intersectional (In)Accessibility to Inclusive Design'
+  abstract: This talk provides an exploration into the (in)accessibility of gaming technologies.  Using the logic
+    that gaming is the canary in techs coalmine, we are given a glimpse into what could go right and wrong from
+    the innovations within gaming. Using narrative data and thematic analyses from a decade long ethnography, this
+    work highlights tech's unlimited potentials and their insistence on inaccessibility. But also this talk also
+    illustrates the possibilities that appear when inclusivity is at the core of design. Further, I will provide
+    an intersectional exploration into (in)accessible gaming technologies, and morph into a discussion of inclusive
+    design, highlighting various design approaches to increasing accessibility in gaming technologies.  I consider
+    how accessibility in technology affects marginalized users' adoption of technologies.
+  bio: 'Dr. Kishonna Gray is an Associate Professor of Writing, Rhetoric, & Digital Studies and Africana Studies
+    at the University of Kentucky. She is also a faculty associate at the Berkman-Klein Center at Harvard University.
+    Dr Gray is the author or co-editor of numerous books and articles including her foundational 2014 work Race,
+    Gender, & Deviance in Xbox Live: Theoretical Perspectives from the Virtual Margins, 2018''s edited collections
+    Woke Gaming and Feminism in Play (from University of Washington press) and most recently Intersectional Tech:
+    Black Users in Digital Gaming. She also has a book currently under contract with NYU Press entitled Black Game
+    Studies. She''s a highly sought after speaker and regularly addresses both academic and industry audiences such
+    as at the Game Developers Conference. She is the winner of a number awards over the years including The Evelyn
+    Gilbert Unsung Hero Award and the Blacks in Gaming Educator Award.'
+  date: '2023-04-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-04-07
+  photo: true
+- speaker: Tobias Gerstenberg
+  title: 'Going beyond the here and now: Counterfactual simulation in human cognition'
+  abstract: 'As humans, we spend much of our time going beyond the here and now. We dwell on the past, long for
+    the future, and ponder how things could have turned out differently. The capacity to simulate counterfactual
+    possibilities is an important feat of human cognition. Counterfactuals are critical for how people make causal
+    judgments, how they explain what happened, and how they hold others responsible for their actions. To simulate
+    counterfactuals, we need three key ingredients: a generative mental model of the world, the ability to perform
+    counterfactual interventions on that model, and the capacity to simulate what the consequences of these interventions
+    would have been. I introduce the counterfactual simulation model (CSM) which incorporates these ingredients
+    and applies them to capturing people''s intuitive understanding of the physical and psychological world. In
+    the physical domain, the CSM predicts people''s causal judgments about a variety of physical scenes, including
+    dynamic collision events, complex situations that involve multiple causes, omissions as causes, and causal responsibility
+    for a system''s stability. It also captures the cognitive processes that underlie these judgments as revealed
+    by spontaneous eye-movements. People not only look at what actually happened; they spontaneously simulate whether
+    the outcome in the counterfactual situation would have been different. In the psychological domain, the CSM
+    explains what agent''s actions made a difference to the outcome, whether one agent helped or hindered another,
+    and how responsible different agents are for a joint outcome. Together these results demonstrate that much of
+    human thought can be understood as cognitive operations over mental models, and that counterfactual simulation,
+    in particular, plays a critical role in how humans make sense of the world.'
+  bio: 'Tobias Gerstenberg is an Assistant Professor of Psychology at Stanford University. He leads the Causality
+    in Cognition Lab. The CiCL studies the role of causality in people''s understanding of the world, and of each
+    other. Professor Gerstenberg''s research is highly interdisciplinary. It combines ideas from philosophy, linguistics,
+    computer science, and the legal sciences to better understand higher-level cognitive phenomena such as causal
+    inferences and moral judgments. The CiCL''s research uses a variety of methods that include computational modeling,
+    online experiments, eye-tracking experiments, as well as developmental studies with children. Professor Gerstenberg''s
+    work has appeared in top journals including Psychological Review, Journal of Experimental Psychology: General,
+    Psychological Science, Cognitive Psychology, Cognition, and Cognitive Science.'
+  date: '2023-04-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-04-14
+  photo: true
+- speaker: Arvind Satyanarayan
+  affiliation: MIT
+  title: Intelligence Augmentation through the Lens of Interactive Data Visualization
+  abstract: Recent rapid advances in machine learning have brought new energy to the future of human + machine partnerships.
+    In this talk, I will use three research threads on interactive data visualization to better understand the balance
+    between automation and augmentation. First, I will describe how new specifications of visual and non-visual
+    data representations allow us to reason about visual perception and cognition. Second, I will explore how visualization
+    can be used to bridge human mental models and machine-learned representations. And, finally, I will discuss
+    how data visualization already exhibits an epistemological crisis of truth—one that generative models threaten
+    to further widen.
+  bio: Arvind Satyanarayan is Associate Professor of Computer Science at MIT, and a member of the Computer Science
+    and Artificial Intelligence Laboratory (CSAIL). He leads the MIT Visualization Group, which uses visualization
+    as a lens to explore how software systems can enhance our creativity and cognition, while respecting our agency.
+    Arvind's work has been recognized with an IEEE VGTC Significant New Researcher award, an NSF CAREER and Google
+    Research Scholar award, a Kavli fellowship, best paper awards at academic venues (e.g., ACM CHI and IEEE VIS),
+    and honorable mentions amongst practitioners (e.g., Kantar's Information is Beautiful Awards). Visualization
+    systems he has helped develop are widely used in industry (including at Apple, Google, Microsoft, and Netflix),
+    on Wikipedia, and by the Jupyter/Python data science communities.
+  date: '2023-04-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-04-21
+  photo: true
+- speaker: N/A
+  title: No Seminar
+  date: '2023-04-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-04-28
+  photo: true
+- speaker: Lauren Lee McCarthy
+  affiliation: UCLA
+  title: I Heard Talking Is Dangerous
+  abstract: I am captivated by the ways we are taught to interact with algorithms, and how this shapes the way we
+    interact with each other. Central to my work is a critique of the simultaneous technological and social systems
+    we're building around ourselves. What are the rules, what happens when we introduce glitches? I invite participants.
+    To remote control my dates. To be followed. To welcome me in as their human smart home. To attend a party hosted
+    by artificial intelligence. In these interactions, there is a reciprocal risk taking and vulnerability, as performer
+    and audience are both challenged to relinquish control, both implicated. We must formulate our own opinions
+    about the systems that govern our lives. We begin to notice their effects play out on our identity, relationships,
+    and society. Each work feels like an attempt to hack my way out of myself and into closeness with others. I
+    am embodying machines, trying to understand that distance between the algorithm and myself, the distance between
+    others and me. There's humor in the breakdown, and also moments of clarity. Who builds these artificial systems,
+    what values do they embody? Who is prioritized and who is targeted as race, gender, disability, and class are
+    programmatically encoded? Where are the boundaries around our intimate spaces? In the midst of always on networked
+    interfaces, what does it mean to be truly present?
+  bio: Lauren Lee McCarthy (she/they) is an artist examining social relationships in the midst of surveillance,
+    automation, and algorithmic living. She is a Creative Capital Awardee, United States Artists Fellow, LACMA Art+Tech
+    Lab Grantee, and has been awarded fellowships and residencies from Sundance, Eyebeam, Pioneer Works, Autodesk,
+    and Ars Electronica. Her work SOMEONE was awarded the Ars Electronica Golden Nica and the Japan Media Arts Social
+    Impact Award, and her work LAUREN was awarded the IDFA DocLab Award for Immersive Non-Fiction. Lauren's work
+    has been exhibited internationally, including the Barbican Centre, Haus der elektronischen Künste, SIGGRAPH,
+    Onassis Cultural Center, IDFA DocLab, Science Gallery Dublin, and Seoul Museum of Art. She holds an MFA from
+    UCLA and a BS Computer Science and BS Art and Design from MIT. She is the creator of p5.js, an open source programming
+    language for learning creative expression through code online. Lauren is a Professor at UCLA Design Media Arts.
+  date: '2023-05-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-05-05
+  photo: true
+- speaker: Megan Hofmann
+  affiliation: Northeastern University
+  title: 'Optimizing Medical Making: Applications of Generative Design for Fabrication in Healthcare Settings'
+  abstract: "Digital fabrication technologies, everything from consumer 3D printers and laser cutters to industrial\
+    \ knitting machines, are changing the way we build the world around us and, more importantly, who gets to build\
+    \ that world. In the context of healthcare, 3D printing is changing how we create assistive and medical devices\
+    \ at the point-of-care and proved to be an essential tool for producing PPE during the COVID-19 pandemic. Despite\
+    \ these recent successes, a more careful examination of how healthcare professionals are adopting digital fabrication\
+    \ technologies reveals a mismatch between what design tools are made to do and what clinicians want to do. This\
+    \ research reverses our expectations of who uses design tools and who builds them by bringing clinical domain\
+    \ experts into the process of building digital fabrication systems.\r\n\r\nThis talk summarizes extensive work\
+    \ on digital fabrication in a variety of healthcare contexts and what we have learned about how medical domain\
+    \ experts approach fabrication challenges. Next, we discuss three design systems developed to better meet the\
+    \ needs of non-technical domain experts. First, a compiler for machine knitting creates new opportunities to\
+    \ support automated textile design. Second,  a framework for object-oriented 3D modeling supports collaborative\
+    \ design reuse and verification. Third, an optimization toolkit helps programmers and domain experts collaboratively\
+    \ build generative design tools in novel domains. Each of these systems presents opportunities to change how\
+    \ we build in the context of healthcare, accessibility for people with disabilities, and design tools for sustainable\
+    \ textile manufacturing."
+  bio: Megan Hofmann is an Assistant Professor of Computer Science and Mechanical Engineering at the Khoury College
+    of Computer Sciences at Northeastern University where she directs the Accessible Creative Technologies (ACT)
+    Lab.  She is a leading accessibility and fabrication researcher and her work on the emerging area of Medical
+    Making, the application of digital fabrication in healthcare, has won multiple best-paper awards at ACM-CHI
+    and ASSETS and the 2022 SIGCHI Outstanding Dissertation award. Additionally, she is a leader in the burgeoning
+    field of Automatic Machine Knitting. Megan received her PhD in Human-Computer Interaction from Carnegie Mellon
+    University in 2022
+  date: '2023-05-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-05-12
+  photo: true
+- speaker: Mitchell Gordon
+  affiliation: Stanford University
+  title: Human-AI Interaction Under Societal Disagreement
+  abstract: 'Whose voices - whose labels - should a machine learning algorithm learn to emulate? For AI tasks ranging
+    from online comment toxicity detection to poster design to medical treatment, different groups in society may
+    have irreconcilable disagreements about what constitutes ground truth. Today''s supervised machine learning
+    pipeline typically resolves these disagreements implicitly by majority vote over annotators'' opinions. This
+    majoritarian procedure abstracts individual people out of the pipeline and collapses their labels into an aggregate
+    pseudo-human, ignoring minority groups'' labels. In this talk, I will present Jury Learning: an interactive
+    AI architecture that enables developers to explicitly reason over whose voice a model ought to emulate through
+    the metaphor of a jury. Through our exploratory interface, practitioners can declaratively define which people
+    or groups, in what proportion, determine the classifier''s prediction. To evaluate models under societal disagreement,
+    I will also present The Disagreement Deconvolution: a metric transformation showing how, in abstracting away
+    the individual people that models impact, current metrics dramatically overstate the performance of many user-facing
+    tasks. These components become building blocks of a new pipeline for encoding our goals and values in human-AI
+    systems, which strives to bridge principles of HCI with the realities of machine learning.'
+  bio: Mitchell L. Gordon is a computer science PhD student at Stanford University in the Human-Computer Interaction
+    group, advised by Michael Bernstein and James Landay. He designs interactive systems and evaluation approaches
+    that bridge principles of human-computer interaction with the realities of machine learning. His work has won
+    awards at top conferences in human-computer interaction and artificial intelligence, including a Best Paper
+    award at CHI and an Oral at NeurIPS. He is supported by an Apple PhD Fellowship in AI/ML, and has interned at
+    Apple, Google, and CMU HCII.
+  date: '2023-05-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-05-19
+  photo: false
+- speaker: CANCELLED - Jingyi Li
+  affiliation: Stanford University
+  title: CANCELLED - Rethinking power dynamics in software tools for artists
+  abstract: "NOTE - THIS TALK HAS BEEN CANCELLED BECAUSE THE SPEAKER IS NO LONGER AVAILABLE\r\n\r\nFor many creative\
+    \ fields, computation has become a staple tool for art and design. However, many software tools for artists\
+    \ limit user functionality to preset options and filters on a digital toolbar, which may be restrictive for\
+    \ professional artists who have unique goals and workflows. While artists can learn to code to circumvent these\
+    \ presets, the structured and abstract nature of programming is in tension with the exploratory and concrete\
+    \ nature of visual art making. From Photoshop to Processing, tools give artists the power to create, but the\
+    \ designers of such tools also exert power over artists by dictating what is available to them.\r\n\r\nThis\
+    \ talk offers three contributions towards understanding, enabling, and questioning power relationships in software\
+    \ tools for visual art. First, through a thematic analysis of interviews with over a dozen professional artists,\
+    \ I show that pre-existing software tools are most powerful when they enable fine grain aesthetic control and\
+    \ adaptable to artists' idiosyncratic workflows, and that artists learn to program their own tools to gain various\
+    \ forms of power. Second, to support visual artists in programming, I present the Demystified Dynamic Brushes\
+    \ (DDB) system. DDB is a creative coding environment that visualizes program information on the ongoing artwork\
+    \ and grounds debugging interactions in the hand, giving artists the power to understand their programs in a\
+    \ way aligned with their existing expertise. Finally, I argue that the traditional way software tools empower\
+    \ their users—through defining abstractions and representations that align with user needs—also disempower them\
+    \ by exerting a \"normative ground\" that structures and limits how users can and should act, think, and express\
+    \ themselves. Backed by interviews with creative practitioners and tool designers, I build a preliminary theory\
+    \ of how power relationships manifest in creativity support tools, and what tool designers can do, both technically\
+    \ and methodologically, to mitigate imbalances in power relationships.\r\n\r\nIt is my goal to show you that\
+    \ supporting creative practices beyond accomplishing tasks with more efficiency or lower mental load—supporting\
+    \ wonderful creative practices that are unpredictable, emergent, and messy—means taking power relationships\
+    \ - and creative practitioners themselves—more seriously in software design."
+  bio: Jingyi Li is a PhD candidate in Computer Science at Stanford University. Their research in human-computer
+    interaction focuses on investigating ways in which computation can empower artists in their creative practices
+    and building inclusive media authoring tools. Jingyi is passionate about supporting underrepresented students
+    in the academy through teaching, mentorship, and organizing. They hold a BS in Electrical Engineering & Computer
+    Science from UC Berkeley, and their PhD has been funded by the NSF GRFP, a Stanford DARE (Diversifying Academia,
+    Recruiting Excellence) fellowship, and the Brown Institute for Media Innovation. Jingyi will join Pomona College
+    as an assistant professor in CS starting January 2024.
+  date: '2023-05-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-05-26
+  photo: true
+- speaker: Cynthia Bennett
+  affiliation: Google PAIR
+  title: Towards Respectful Representation of People in Text Descriptions of Visual Information
+  abstract: "An approach to increasing nonvisual access to information for people who are blind or low vision is\
+    \ artificial intelligence (AI), which promises automation and scalability. However, research and media reports\
+    \ continue to illuminate AI-bias and malicious applications. As these harms tend to impact people who already\
+    \ experience marginalization, the ethics of applying AI to solve perennial accessibility challenges is complicated.\
+    \ This impact is compounded by the conversational communication style of recent generative AI advancements,\
+    \ which may make false information read as convincing to audiences who experience accessibility barriers to\
+    \ confirming ground truth (e.g., people who are blind or low vision may not be able to decide whether an AI-generated\
+    \ image description is accurate since the description remediates fundamental access).\r\n\r\nIn this talk I\
+    \ will overview one project I led concerning one facet of information accessibility—how people are represented\
+    \ in human and AI-generated alternative (alt) text descriptions. I will share findings from interviews I conducted\
+    \ with blind people who rely on alt text to understand visual information and who also identified as a minoritized\
+    \ race or gender shown to be disproportionately misrepresented and harmed by algorithmic decision-making. From\
+    \ their experiences and perspectives, triangulated with recent disability activism and artistic visual description\
+    \  movements, I synthesized human representation alt text design considerations. I will conclude the talk with\
+    \ brief windows into my current research and collaborations which explores how context might be represented\
+    \ in datasets, towards richer and more situated alt text."
+  bio: Dr. Cynthia (Cindy) Bennett is a Senior Research Scientist in Google's Responsible AI and Human-Centered
+    Technology organization. Her research concerns the intersection of AI ethics and disability. Bennett is regularly
+    invited to speak; recent hosts include Stanford University's Center for Spatial and Textual Analysis (2022)
+    and Apple's Worldwide Developers Conference (2021). Previously, Bennett has worked at Carnegie Mellon University,
+    Apple, and the University of Washington. Her work has received grant funding from Microsoft Research and the
+    National Science Foundation, and eight of her peer reviewed publications have received awards. Bennett is a
+    disabled woman scholar working in the tech and academic sectors, and she regularly volunteers to continue raising
+    participation of people systemically excluded from STEM. She welcomes people to check out her website at www.bennettc.com
+  date: '2023-06-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-06-02
+  photo: true
+- speaker: Harman Kaur
+  affiliation: University of Minnesota
+  title: Leveraging Social Theories to Enhance Human-AI Interaction
+  abstract: Human-AI partnerships are increasingly commonplace. Yet, systems that rely on these partnerships are
+    unable to effectively capture the dynamic needs of people, or explain complex AI reasoning and outputs. The
+    resulting socio-technical gap has led to harmful outcomes such as propagation of biases against marginalized
+    populations and missed edge cases in sensitive domains. My work follows the belief that for human-AI interaction
+    to be effective and safe, technical development in AI must come in concert with an understanding of human-centric
+    cognitive, social, and organizational phenomena. Using human-AI interaction in the context of ML-based decision-support
+    systems as a case study, in this talk, I will discuss my work that explains why interpretability tools do not
+    work in practice. Interpretability tools exacerbate the bounded nature of human rationality, encouraging people
+    to apply cognitive and social heuristics. These heuristics serve as mental shortcuts that make people's decision-making
+    faster by not having to carefully reason about the information being presented. Looking ahead, I will share
+    my research agenda that incorporates social theories to design human-AI systems that not only take advantage
+    of the complementarity between people and AI, but also account for the incompatibilities in how (much) they
+    understand each other.
+  bio: Harman Kaur is an Assistant Professor in the Department of Computer Science and Engineering at the University
+    of Minnesota. Her research areas are human-centered AI, explainability and interpretability, and hybrid intelligence
+    systems. She studies these areas in a variety of domains (e.g., exploratory data analysis, workplace wellbeing
+    and productivity, knowledge search and sensemaking), applying methods towards both critically evaluating existing
+    systems on meeting their intended goals, and designing and building new human-centered systems. She has published
+    several papers at top-tier human-computer interaction venues, such as CHI, CSCW, UIST, and IUI. Her work has
+    won Best Paper Honorable Mention awards at CHI and IUI. Harman received her PhD in both Computer Science and
+    Information from the University of Michigan, and a BS in Computer Science from the University of Minnesota.
+  date: '2023-09-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-09-29
+  photo: true
+- speaker: Jingyi Li
+  affiliation: Stanford University
+  title: Rethinking power dynamics in software tools for artists
+  abstract: "For many creative fields, computation has become a staple tool for art and design. However, many software\
+    \ tools for artists limit user functionality to preset options and filters on a digital toolbar, which may be\
+    \ restrictive for professional artists who have unique goals and workflows. While artists can learn to code\
+    \ to circumvent these presets, the structured and abstract nature of programming is in tension with the exploratory\
+    \ and concrete nature of visual art making. From Photoshop to Processing, tools give artists the power to create,\
+    \ but the designers of such tools also exert power over artists by dictating what is available to them.\n This\
+    \ talk offers three contributions towards understanding, enabling, and questioning power relationships in software\
+    \ tools for visual art. First, through a thematic analysis of interviews with over a dozen professional artists,\
+    \ I show that pre-existing software tools are most powerful when they enable fine grain aesthetic control and\
+    \ adaptable to artists' idiosyncratic workflows, and that artists learn to program their own tools to gain various\
+    \ forms of power. Second, to support visual artists in programming, I present the Demystified Dynamic Brushes\
+    \ (DDB) system. DDB is a creative coding environment that visualizes program information on the ongoing artwork\
+    \ and grounds debugging interactions in the hand, giving artists the power to understand their programs in a\
+    \ way aligned with their existing expertise. Finally, I argue that the traditional way software tools empower\
+    \ their users  through defining abstractions and representations that align with user needs  also disempower\
+    \ them by exerting a 'normative ground' that structures and limits how users can and should act, think, and\
+    \ express themselves. Backed by interviews with creative practitioners and tool designers, I build a preliminary\
+    \ theory of how power relationships manifest in creativity support tools, and what tool designers can do, both\
+    \ technically and methodologically, to mitigate imbalances in power relationships.\nIt is my goal to show you\
+    \ that supporting creative practices beyond accomplishing tasks with more efficiency or lower mental load  supporting\
+    \ wonderful creative practices that are unpredictable, emergent, and messy  means taking power relationships\
+    \ - and creative practitioners themselves more seriously in software design."
+  bio: Jingyi Li is a PhD candidate in Computer Science at Stanford University. Their research in human-computer
+    interaction focuses on investigating ways in which computation can empower artists in their creative practices
+    and building inclusive media authoring tools. Jingyi is passionate about supporting underrepresented students
+    in the academy through teaching, mentorship, and organizing. They hold a BS in Electrical Engineering & Computer
+    Science from UC Berkeley, and their PhD has been funded by the NSF GRFP, a Stanford DARE (Diversifying Academia,
+    Recruiting Excellence) fellowship, and the Brown Institute for Media Innovation. Jingyi will join Pomona College
+    as an assistant professor in CS starting January 2024.
+  date: '2023-10-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-10-06
+  photo: true
+- speaker: Kai Lukoff
+  affiliation: Santa Clara University
+  title: Designing to Support Sense of Agency for Time Spent on Digital Interfaces
+  abstract: 'Interface designers often exploit psychological vulnerabilities to maximize clicks, views, and time
+    on site. When people attempt to resist such media use, their failure rate is higher than for any other temptation
+    in everyday life. Consequently, users often report feeling dissatis?ed and regretful of the time that they spend
+    on mobile apps. In response, concerned design practitioners and researchers have innovated screen time tools
+    that let users track and limit the time they spend on their phones. Yet users report that reducing screen time
+    is a poor proxy for their actual goals, so the problem persists.
+
+    In my work, I investigate how to respect the users time and attention by designing digital interfaces for a
+    greater sense of user agency, i.e., the experience of control over ones actions and their outcomes. My research
+    on the YouTube mobile app, a common site of problematic use, finds that a majority of user goals are about shifting
+    the quality of the content they consume on smartphones, not the quantity. Through a survey and co-design activities,
+    I identify specific features that lead users to feel more or less control over how they spend their time on
+    YouTube. Based on these features, I design and develop the SwitchTube mobile app, in which users can toggle
+    between two interfaces when watching YouTube videos: Focus Mode (search-first) and Explore Mode (recommendations-first).
+    In a field deployment of the SwitchTube app with 46 U.S. participants, I find that Focus Mode helps them realize
+    a greater sense of agency without reducing their time spent in the app. My work highlights the need to think
+    beyond screen time and advances sense of agency as an alternative lens for addressing user frustrations with
+    digital interfaces.'
+  bio: Kai Lukoff is an Assistant Professor at Santa Clara University in the Department of Computer Science & Engineering.
+    He uses human centered methods to research, design, and develop technologies with social impact. His work explores
+    how digital interfaces can lead to meaningful or meaningless experiences and support or undermine user sense
+    of agency. He has redesigned features of YouTube, Facebook, and Twitter and tested their effects on digital
+    wellbeing in field experiments. His research has been published at CHI, CSCW, IMWUT, DIS, and in Mindfulness
+    Journal and his dissertation received the 2023 Outstanding Dissertation Award from ACM SIGCHI. He recently completed
+    his PhD at the University of Washington in the Department of Human Centered Design & Engineering, where he was
+    co-advised by Sean Munson and Alexis Hiniker. He also previously lived in China for 6 years where he worked
+    as a product manager at mobile internet startups.
+  date: '2023-10-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-10-13
+  photo: true
+- speaker: Leo Zhicheng Liu [REMOTE]
+  affiliation: University of Maryland
+  title: Human-Machine Symbiosis in Data Visualization
+  abstract: A tight coupling of humans and machines is often required to address many challenges in data visualization.
+    In this talk, I will present two threads of work that explore different human-machine configurations to effectively
+    support analytic and design tasks. The first thread focuses on interactive analysis of event sequence data,
+    where the machine automatically generates visual summaries of the data, and the user employs the visual summaries
+    as overviews to guide analysis. The second thread focuses on visualization authoring and reuse through manipulable
+    semantic components, where the user specifies desired designs, and the machine assists by performing data binding
+    and example deconstruction. Based on these two threads, I will reflect on the lessons and principles to enhance
+    human-machine symbiosis in data visualization.
+  bio: Leo Zhicheng Liu is an assistant professor in the Department of Computer Science at the University of Maryland
+    College Park. He directs the Human-Data Interaction research group, focusing on human-centered techniques and
+    systems that support interactive data analysis and visual communication. Before joining UMD, he worked at Adobe
+    Research as a research scientist and at Stanford University as a postdoc fellow. He obtained his Ph.D. in Human-Centered
+    Computing from Georgia Tech. He is the recipient of an NSF CAREER award, a Test-of-Time award at IEEE VIS, and
+    multiple Best Paper Awards and Honorable Mentions at ACM CHI and IEEE VIS.
+  date: '2023-10-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-10-20
+  photo: false
+- speaker: Valkyrie Savage
+  affiliation: University of Copenhagen
+  title: Input with Deeply Custom Interfaces
+  abstract: Physical input devices are the ultimate bridge between humans and computers, as they translate human
+    actions into digital commands. My work pushes for a world where such devices fit a specific users needs for
+    a particular time, place, and task, culminating in deeply custom interfaces designed, fabricated, or simply
+    picked up to solve a problem. I'll discuss ongoing work on automatic design of anthropometrically- and biomechanically-informed
+    input devices for specific users, and on opportunities for 3D printing passive input devices with fewer constraints
+    than today. I will also describe a wrist-based technique that measures human anatomy to capture user interactions
+    with existing objects, thereby removing the need for dedicated input devices. Finally, I'll close by describing
+    my vision for adaptive objects, which can detect their usage and failures in-situ and adjust to improve.
+  bio: 'Valkyrie Savage is an Assistant Professor at the University of Copenhagen in the Human-Centred Computing
+    Section of the Department of Computer Science (DIKU HCC for short), and her research focuses on the intersections
+    of human bodies, digital fabrication, and sensing. At DIKU, she advises students from various fields, including
+    electrical and mechanical engineering and communications, as well as computer science. She received her PhD
+    from UC Berkeley in 2016, where she worked with Björn Hartmann; her thesis was entitled "Fabbed to Sense: Integrated
+    Design of Geometry and Sensing for Interactive Objects." Valkyrie has lived many lives before and after that,
+    including founding and working for startups, interning at Google and CERN, presenting work at SXSW, advocating
+    for bike lanes, organizing the March for Science Toronto, and becoming an internationally-renowned player in
+    the sport of jugger.'
+  date: '2023-10-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-10-27
+  photo: true
+- speaker: Wendy Mackay
+  affiliation: Inria, Paris-Saclay, and the Universite Paris-Saclay
+  title: Creating Human-Computer Partnerships
+  abstract: How can we can design human-computer partnerships that take optimal advantage of human skills and system
+    capabilities? Artificial Intelligence research is usually measured in terms of the effectiveness of an algorithm,
+    whereas Human-Computer Interaction research focuses on enhancing human abilities. I argue that better AI algorithms
+    are neither necessary nor sufficient for creating more effective intelligent systems. Instead, we need to focus
+    on the details of interaction and how to successfully balance the simplicity of the user's interaction with
+    the expressive power of the system. After describing our approach to generative theories of interaction, I will
+    illustrate how to create interactive intelligent systems where users can discover relevant functionality, express
+    individual differences and appropriate the system for their own personal use.
+  bio: Professor Wendy Mackay is a Research Director, Classe Exceptionnelle, at Inria Saclay where she leads the
+    Ex-Situ research lab in Human-Computer Interaction, joint with the LISN (Université Paris-Saclay, CNRS) Computer
+    Science Research laboratory. She was the 2021-2022 Annual Chair for Computer Science for the Collège de France,
+    and is a Doctor Honoris Causa, Aarhus University, an ACM Fellow and a member of the ACM CHI Academy. She received
+    a six-year European Research Council Advanced Grant for her research on human-computer partnerships, where she
+    introduced the theory of reciprocal co-adaptation. She has published over 200 research articles in the area
+    of Human-Computer Interaction. Her work combines theoretical, empirical and design contributions with a current
+    focus on re-envisioning the interaction between human users and intelligent systems. She has introduced numerous
+    multi-disciplinary design and evaluation methods, and is currently exploring how to design systems where users
+    and intelligent agents share agency, both interactively and over long time periods, to avoid deskilling and
+    instead increase human human capabilities. Current application areas range from work with creative professionals
+    (choreographers, designers, and musicians) to safety critical settings (smart cockpits and emergency control
+    rooms).
+  date: '2023-11-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-11-03
+  photo: true
+- speaker: Stevie Chancellor
+  affiliation: University of Minnesota
+  title: How Do We Make Human-Centered AI for Mental Health Prediction in Social Media Data?
+  abstract: 'Machine learning and AI are now at the forefront of technological interest in solving socially challenging
+    problems. Specifically, there is much interest in identifying and intervening in physically dangerous mental
+    health behaviors discussed on social media, such as promoting disordered eating, suicide crisis, or self-injury.
+    There is an urgent need to innovate data-driven systems to handle the volume and risk of this content in social
+    networks and its contagion to others in the community. However, traditional approaches to prediction have mixed
+    success, partly because technical solutions oversimplify complex behavior for technical tractability, and these
+    problems are uniquely human and messy.
+
+    In this talk, I will discuss the importance of human-centered machine learning as a lens to make predictions
+    about mental health in social media more technically rigorous, ethical, and compassionate. My approach to this
+    problem combines my disciplinary training in Media Studies and Computer Science, drawing on social science theory
+    for more informed technological innovation. Together, these inform an agenda for human-centered machine learning
+    that is scientifically and technically rich, more ethical, and considerate of social contexts in data.'
+  bio: Dr. Stevie Chancellor is an Assistant Professor in the Department of Computer Science & Engineering at the
+    University of Minnesota - Twin Cities. Her research combines approaches from HCI and ML to build and critically
+    evaluate human-centered systems, focusing on high-risk health behaviors in online communities. Her work has
+    been recognized with awards from CHI, CSCW, and ICWSM. Her work has been covered in international outlets, such
+    as the United Nations ITU, The New York Times, The Washington Post, The Atlantic, and other popular press.  Dr.
+    Chancellor received her doctorate in Human-Centered Computing from Georgia Tech and completed a CS+X Postdoctoral
+    Fellowship at Northwestern University.
+  date: '2023-11-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-11-10
+  photo: false
+- speaker: Ceren Budak
+  affiliation: University of Michigan
+  title: How to change environments to regulate problematic behaviors
+  abstract: 'This talk is inspired by the role of environments in shaping problematic behaviors. Through the discussion
+    of two studies, we will ask: how do/should we construct environments in ways that regulate problematic behaviors?
+    We will first focus on our social environments and their role in the misinformation ecosystem. Many studies
+    explore how individuals get exposed to misinformation. A big part of this is the social environments we build/tear
+    down for ourselves. Focusing on the ''tearing down,'' we will ask: Do people organically sever ties to misinformation
+    spreaders? And what predicts doing so? In the second part of the talk, we will focus on designing environments.
+    Focusing on out-party animosity this time, we will discuss the use of games for delivering polarization reduction
+    interventions in a fun and engaging environment.'
+  date: '2023-11-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-11-17
+  photo: true
+- speaker: N/A
+  affiliation: Happy Thanksgiving!
+  title: No Seminar
+  date: '2023-11-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-11-24
+  photo: true
+- speaker: N/A
+  affiliation: Canceled today!
+  title: No Seminar
+  abstract: 'Today, online social systems have become integral to our daily lives. Yet, these systems and the algorithms
+    driving them surface problematic content, whether they be harmful misinformation or damaging conspiracy theories.
+    Left unchecked, these problems can negatively impact our democracy. How do we systematically investigate algorithmic
+    misinformation? How do we govern algorithmic systems to safeguard against problematic content? In this talk,
+    I will present results of algorithmic audits for misinformation conducted on the search and recommendation algorithms
+    driving two platforms: 1) YouTube, the most popular video search platform and 2) Amazon, world''s leading e-commerce
+    platform. I will end with ideas for how we can develop effective long-term algorithmic governance, the challenges
+    in doing so and the new governance challenges and opportunities that are emerging with the recent advances in
+    the field of large language models.'
+  date: '2023-12-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-12-01
+  photo: true
+- speaker: Tanu Mitra
+  affiliation: University of Washington
+  title: 'Algorithmic Governance: Auditing Search and Recommendation Algorithms for Problematic Content'
+  abstract: 'Today, online social systems have become integral to our daily lives. Yet, these systems and the algorithms
+    driving them surface problematic content, whether they be harmful misinformation or damaging conspiracy theories.
+    Left unchecked, these problems can negatively impact our democracy. How do we systematically investigate algorithmic
+    misinformation? How do we govern algorithmic systems to safeguard against problematic content? In this talk,
+    I will present results of algorithmic audits for misinformation conducted on the search and recommendation algorithms
+    driving two platforms: 1) YouTube, the most popular video search platform and 2) Amazon, world''s leading e-commerce
+    platform. I will end with ideas for how we can develop effective long-term algorithmic governance, the challenges
+    in doing so and the new governance challenges and opportunities that are emerging with the recent advances in
+    the field of large language models.'
+  bio: 'Tanu Mitra is an Assistant Professor at the University of Washington, Information School, where she leads
+    the Social Computing and ALgorithmic Experiences (SCALE) lab group. Her research focuses on studying and building
+    large-scale social computing systems to understand and counter problematic information online. Her work employs
+    a range of interdisciplinary methods from the fields of human computer interaction, data mining, machine learning,
+    and natural language processing. Tanu''s work has been supported by grants from the DoD, Social Science One,
+    and other Foundations.
+
+
+    Dr. Mitra''s work has been supported by grants from the NSF, NIH, DoD, Social Science One, and other Foundations.
+    Her research has been recognized through multiple awards and honors, including an NSF-CRII, an early career
+    ONR-YIP, Adamic-Glance Distinguished Young Researcher award and Virginia Tech College of Engineering Outstanding
+    New Assistant Professor award, along with several best paper awards. Dr. Mitra received her PhD in Computer
+    Science from Georgia Tech''s School of Interactive Computing.'
+  date: '2023-12-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2023-12-08
+  photo: true

@@ -1,0 +1,913 @@
+# The Stanford HCI seminar (CS547), 2007: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2007
+talks:
+- speaker: Byron Reeves
+  affiliation: Stanford Dept. of Communication
+  title: Psychological Engagement in Complex Multiplayer Games and Implications for Learning and Work
+  abstract: <p>Online multiplayer games and virtual environments engage people with features,   some new and some
+    familiar, that heighten psychological involvement in mediated   interactions.  Important features includes new
+    forms of self-representation,   virtual economies and scoring systems, rich narratives where people play defined   roles,
+    and voice and chat communication systems that are configurable for   simultaneous public and private interactions.  New
+    experimental research will be   presented that shows the effects of game features on psychological arousal and   learning.  Ideas
+    and new software will be presented that apply games features   (especially features of self-representation,
+    collaboration and virtual   economies) to real work in ways that may increase business productivity.     </p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong><a href=\"http://www.stanford.edu/~reeves/\">Byron\
+    \ Reeves</a></strong> is Paul C. Edwards Professor in the Department of Communication at   Stanford and Co-Director\
+    \ of the new Stanford H-STAR Institute (Human Sciences   and Technology Advanced Research).  He is also faculty\
+    \ director of the Stanford   Media X Program that is part of the H-STAR Institute.  He does experimental   research\
+    \ on the psychological processing of media in the areas of attention,   emotions, learning, and physiological\
+    \ responses, and is co-author o<em>f The   Media Equation:  How People Respond to Computer, Television and New\
+    \ Media Like   Real People and Places</em>.  His research has been the basis for new media   products for companies\
+    \ such as Microsoft, IBM, and Hewlett-Packard, in the areas   of voice interfaces, automated dialogue systems\
+    \ and conversational agents.  He   is currently working on the applications of multi-player online games to\
+    \ the   conduct of serious work.</p>\r\n  </DIV>"
+  video_id: RFmG_2e4R4U
+  speaker_url: http://www.stanford.edu/~reeves/
+  date: '2007-01-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-01-12
+  photo: true
+- speaker: Harold Thimbleby
+  affiliation: University of Swansea
+  title: Problems and solutions with "simple" interactive devices
+  abstract: <p>Even simple interactive devices have many usability and safety problems. This   talk reviews some
+    of those problems, and how they can be detected either in   design (using formal methods) or by getting feedback
+    from users (using new   digital story telling techniques).</p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong><a href=\"http://www.cs.swansea.ac.uk/~csharold\"\
+    >Harold Thimbleby</a></strong> is Professor of Computer Science at Swansea University, Wales.   He is Director\
+    \ of the Future Interaction Technology Lab. His latest book, Press   On (MIT Press), will be published in 2007.</p>\r\
+    \n  </DIV>"
+  video_id: GI6_8-J10a0
+  speaker_url: http://www.cs.swansea.ac.uk/~csharold
+  date: '2007-01-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-01-19
+  photo: true
+- speaker: Bonnie John
+  affiliation: HCI Institute, Carnegie-Mellon University
+  title: 'Usability and Software Architecture: The forgotten quality attribute and the forgotten design problem'
+  abstract: "<p>The usability analyses or user test data are in; the  development team is poised to respond. The\
+    \ software had been carefully  modularized so that modifications to the UI can be fast and easy. When the  usability\
+    \ problems are presented, someone around the table exclaims, \"Oh,  no, we can't change THAT!\"</p>\r\n    <p>\
+    \      As a field, HCI has produced methods for every phase of the  software development lifecycle except architecture\
+    \ design. In many projects,  HCI professionals have input into system formulation and functional  requirements.\
+    \ They routinely do detailed design and evaluation of the UI and  final overall system. They analyze log files\
+    \ and calls to the help desk to  improve future versions. BUT the design of the software architecture can have\
+    \  important ramifications for the usability of the end product and HCI has  traditionally had no role in those\
+    \ design decisions.</p>\r\n    <p>      Len Bass (Software Engineering Institute, author of several  best-selling\
+    \ textbooks on software architecture) and I have teamed up to bring  usability to the architecture design table\
+    \ as a \"first-class citizen\"  on a par with other quality attributes like performance, security, and  modifiability.\
+    \ I will present our research, proposed solution, and empirical  results supporting the efficacy of that solution.</p>"
+  bio: "<p><a href=\"http://www.cs.cmu.edu/~bej/\"><strong>Bonnie John</strong></a>  researches techniques to improve\
+    \ the design of computer systems  with respect to their usefulness and  usability. She has investigated the\
+    \  effectiveness  and usability of several HCI techniques (e.g., think-aloud  usability studies, cognitive walkthrough,\
+    \  human performance modeling) and  produced  new techniques and tools for bringing usability concerns to the\
+    \  design process (e.g., CPM-GOMS, CogTool,  Usability-Supporting Architectural  Patterns).  Much of her work\
+    \ focuses on human behavior modeling, where she  develops models that assist in the design of  computer systems.\
+    \ She creates  prototyping  environments and tools for human behavior modeling, designed  for use by UI designers\
+    \ without psychology  training. She also brings the  psychology  of human-computer interaction into software\
+    \ engineering  techniques, e.g., including usability concerns  in software architecture  design. </p>\r\n  \
+    \  <p>With a bachelors and masters  in Mechanical Engineering, (The Cooper Union,  1977; Stanford University,\
+    \ 1978), and six  years experience as a  professional  engineer, Dr John turned to Human-Computer Interaction\
+    \ in  the  early 1980s to “beat psychology into  a shape that engineers can use it.”  Earning  her doctorate\
+    \ in Cognitive Psychology (Carnegie Mellon University,  1988), she was on the faculty of the Computer  Science\
+    \ Department and helped  to form  the Human-Computer Interaction Institute in CMU’s School of  Computer Science.\
+    \ Dr. John  has had research contracts with many government  and industrial organizations, including the  Office\
+    \ of Naval Research, NASA,  DARPA,  NSF, SRI, Boeing, General Motors, Xerox, AT&T, NYNEX, and U.S.West.  Elected\
+    \ to the ACM  SIGCHI Academy  in 2005, she has won both the NASA  Turning  Goals into Reality Administrator's\
+    \ Award and the Group Achievement  Award in 2004, NSF’s Young Investigator Award,  and she was a Professional\
+    \  Engineer in  the State of New York.  She was is currently  the Thomas A. Wasow  Visiting Scholar in Symbolic\
+    \ Systems at Stanford.</p>\r\n  </DIV>"
+  video_id: CRx4h4ITx9g
+  speaker_url: http://www.cs.cmu.edu/~bej/
+  date: '2007-01-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-01-26
+  photo: true
+- speaker: Bill Moggridge
+  affiliation: Stanford Design Division and IDEO
+  title: Designing Interactions
+  abstract: "<p>Digital technology has changed the way we interact with everything from the   games we play to the\
+    \ tools we use at work. Designers of digital technology   products no longer regard their job as designing a\
+    \ physical object--beautiful or   utilitarian--but as designing our interactions with it. In <a href=\"http://www.designinginteractions.com\"\
+    ><em>Designing Interactions</em></a>, Bill Moggridge introduces us to forty influential designers who   have\
+    \ shaped our interaction with technology. Moggridge, designer of the first   laptop computer (the GRiD Compass,\
+    \ 1981) and a founder of the design firm IDEO,   tells us these stories from an industry insider's viewpoint,\
+    \ tracing the   evolution of ideas from inspiration to outcome. The innovators he   interviews--including Will\
+    \ Wright, creator of The Sims, Larry Page and Sergey   Brin, the founders of Google, and Doug Engelbart, Bill\
+    \ Atkinson, and others   involved in the invention and development of the mouse and the desktop--have   been\
+    \ instrumental in making a difference in the design of interactions. Their   stories chart the history of entrepreneurial\
+    \ design development for technology.  </p>\r\n  <p align=\"center\"><a href=\"http://www.designinginteractions.com\"\
+    ><img src=\"http://hci.stanford.edu/courses/cs547/Resources/Pictures/moggridge-book.jpg\" alt=\"designing interactions\
+    \ book\" width=\"288\" height=\"299\" border=\"0\"></a></p>"
+  bio: "<DIV lang=\"x-western\">\r\n    <p><a href=\"http://www.designinginteractions.com/bill\"><strong>Bill Moggridge</strong></a>\
+    \ was a cofounder of IDEO, a firm that helps companies innovate   through the design of products, services,\
+    \ environments and digital experiences. \r\n      Bill founded his design firm in London in 1969, adding a second\
+    \ office   in 1979 in Palo Alto, at the heart of California's Silicon Valley. He designed   the first laptop\
+    \ computer, the GRiD Compass, and pioneered Interaction Design as   a discipline. In 1991 he merged his company\
+    \ with David Kelley and Mike Nuttall   to form IDEO, which now has offices in Palo Alto, San Francisco, Chicago,\
+    \   Boston, London, Munich and Shanghai. Bill has been active in design education   throughout his career, notably\
+    \ as Visiting Professor in Interaction design at   the Royal College of Art in London, and Associate Professor\
+    \ in the Design   program at Stanford University. He is most interested in what people want, who   they are,\
+    \ and how they interact with other people, things and places. His book,   <a href=\"http://www.designinginteractions.com\"\
+    ><em>Designing Interactions</em></a> is available from The MIT Press.<BR>\r\n    </p>\r\n  </DIV>"
+  video_id: kVkQYvN4_HA
+  speaker_url: http://www.designinginteractions.com/bill
+  date: '2007-02-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-02-02
+  photo: true
+- speaker: Don Norman
+  affiliation: Northwestern Univ. and Nielsen-Norman Group
+  title: 'The Design of Future Things: Cautious Cars and Cantankerous Kitchens'
+  abstract: "<p>Intelligent devices are  entering our everyday lives in interesting and sometimes disconcerting\
+    \ ways. In  this talk, Don Norman discuses his latest book , <em>The Design of Future Things</em>  (to be published\
+    \ in October). The book discuses the increasing intrusion of  intelligent devices into the automobile and home\
+    \ with both expected benefits  and unexpected dangers.  </p>\r\n    The aviation industry knows a lot about\
+    \ the dangers of  overautomation. Similarly, the HCI community has learned a lot about  appropriate design.\
+    \ The issues here, however, are different: most studies of  automation and intelligent devices look at industrial\
+    \ settings, with  well-trained operators who do the same operations over and over again. In the  home and automobile,\
+    \ we have ill-trained operators, with little understanding (and  little interest in gaining understanding),\
+    \ and in the case of the automobile,  who may have to react in seconds. In the home, poor design decisions may\
+    \ simply  lead to annoyance and frustration. But with the automobile, significant safety  issues are involved.\
+    \  All the usual suspects are here: issues of privacy,  the perceived benefits, costs, safety, control, and\
+    \ trust. Expectations and  perceived versus real needs. These are important areas for research and product \
+    \ innovation. <br>"
+  bio: "<p><a href=\"http://www.jnd.org\"><strong>Don  Norman</strong></a>  is cofounder of the Nielsen Norman Group,\
+    \ an executive consulting firm that helps companies  produce human-centered products and services, Professor\
+    \ at Northwestern University and Prof. Emeritus of the University of California,  San Diego. He  has been Vice\
+    \ President of Apple Computer and an executive at Hewlett Packard.  He was President of the Learning Systems\
+    \ division of UNext, an early, online  education company.</p>\r\n    <p>He  serves on many advisory boards,\
+    \ such as Chicago’s  Institute of Design and Encyclopedia Britannica. He  is a fellow of many organizations,\
+    \ including the American Academy of Arts and  Sciences. He has received the Benjamin  Franklin Medal in Computer\
+    \ & Cognitive Science from the Franklin Institute  (Philadelphia), honorary degrees from the University of Padova\
+    \ (Italy)  and the Technical University of Delft (the Netherlands), the “Lifetime  Achievement Award” from SIGCHI,\
+    \ the professional organization for  Computer-Human Interaction, the Mental Health award for contributions to\
+    \  Business from Psychology Today, and the Taylor Award for outstanding  contribution to the field of Applied\
+    \ Experimental and Engineering Psychology  from the American Psychological Association. </p>\r\n    <p>He  is\
+    \ well known for his books <em>“The Design of Everyday Things”</em> <em>and “Emotional Design.</em>” <em>Business\
+    \ Week</em> called <em>The Invisible  Computer</em> “the bible of the “post PC thinking.” He is now writing\
+    \ <em>“The Design of Future Things</em>,”  discussing the role that automation plays in such everyday places\
+    \ as the home,  and automobile. He lives at www.jnd.org.</p>\r\n  </DIV>"
+  video_id: wQmwEjL6K1U
+  speaker_url: http://www.jnd.org
+  date: '2007-02-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-02-09
+  photo: true
+- speaker: Tina Blaine
+  affiliation: Entertainment Technology Center, Carnegie-Mellon University
+  title: Designing Interfaces for Musical Experience
+  abstract: "<p>As designers,  we seek to create meaningful experiences, regardless of the media delivery  platform.\
+    \ Enabling technologies coupled with the widespread availability of  computers and low-cost sensors has led\
+    \ to the development of a surprising array  of new interfaces related to sound and music. Recent  years have\
+    \ also brought a proliferation of inexpensive controller devices that  enhance player interaction with musical\
+    \ video games, mobile devices and other  interactive entertainment play experiences. With various design constraints,\
+    \  playing music can be made accessible to non-musicians in ways that give players  a sense of belonging and\
+    \ access to a new community. </p>\r\n    <p>This new  frontier of musical interface design has embraced the\
+    \ act of participation and  changed the role of music in the design process toward metrics that involve the\
+    \  player experience. Particularly when developing for mobile devices, casual  games and public exhibitions\
+    \ intended for “walk-up and play” interactions, the  designer must account for the limited amount of time that\
+    \ someone can spend  learning an interface. This also poses a challenge to create readily accessible  musical\
+    \ experiences that can sustain continued exploration. This talk  will give an overview of several interfaces\
+    \ developed to foster musical  expression, with a focus on performance, public installation and videogames.\
+    \ \r\n    </p>"
+  bio: "<p><a href=\"http://www.jnd.org\"></a><strong><a href=\"http://www.jamodrum.net\">Tina Blaine</a></strong>\
+    \ (aka Bean) teaches in Carnegie  Mellon University's  Entertainment Technology Center,  developing collective\
+    \ experiences that integrate game design, sonic discovery  and interactive media. As a musical interactivist\
+    \ at Interval Research, she led  a development team in the creation of a collaborative audiovisual instrument\
+    \  known as the Jam-O-Drum, now on permanent exhibit at the Experience Music  Project in Seattle.  Her subsequent\
+    \ research and project teamwork with ETC students has been  featured at SIGGRAPH's Emerging Technologies, Zeum's\
+    \ Youth Art and Technology  Center in San Francisco, Give Kids the World Resort in Orlando, FL and Ars  Electronica's\
+    \ Museum of the Future in Linz, Austria. Inspired by global  traditions and spontaneous music-making, Blaine\
+    \  has explored musical interaction since the mid-80's building electronic MIDI controller instruments and large-scale\
+    \ audience  participation devices for live performance with the multimedia ensemble  D’CuCKOO. Blaine  has written\
+    \ for numerous publications including Electronic Musician, Computer  Life and the Journal for New Music Research,\
+    \ and is co-founder of the New  Interfaces for Musical Expression (NIME) conference. In September 2005, she\
+    \ was  honored for her inspiring and innovative work in the sciences by the Women and  Girls Foundation of Southwestern\
+    \ Pennsylvania and the Carnegie  Science Center  in Pittsburgh PA. </p>\r\n  </DIV>"
+  speaker_url: http://www.jamodrum.net
+  date: '2007-02-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-02-16
+  photo: true
+- speaker: Scott Jenson
+  affiliation: Google
+  title: Why Phones are not Computers
+  abstract: "<p>This talk will give a brief history of the mobile phone: \r\n      how it grew and   blossomed as\
+    \ a communicator but \r\n      has badly stumbled with the advent of data   services.  \r\n      The solution\
+    \ is to deeply understand the pros/cons of \r\n      phone   capabilities and create new services that are \r\
+    \n    not \"scaled down web designs.\"</p>"
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong><a href=\"http://www.jensondesign.com/scott.html\"\
+    >Scott Jenson</a></strong> is the lead mobile UI designer for Google. Before joining Google he ran an independent\
+    \ design consultancy, after having worked in the Apple Human Interface Group and Newton Project, and serving\
+    \ as director of the Symbian Design Lab. </p>\r\n  </DIV>"
+  video_id: Mz9MELz1F-o
+  speaker_url: http://www.jensondesign.com/scott.html
+  date: '2007-02-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-02-23
+  photo: true
+- speaker: Katherine Isbister
+  affiliation: Rensselaer Polytechnic
+  title: 'Better Game Characters by Design: A Psychological Approach'
+  abstract: <p>Increasingly, HCI practitioners are turning to digital games  and other leisure technologies for
+    insights into how to approach design outside  the workplace and the office. Games themselves are currently engaged
+    in a major  evolution, driven by growth in technical sophistication and audience reach. One  essential innovation
+    games can bring to HCI practice is the tremendous success  of interactive characters in games--both as player
+    avatars, and as 'NPCs' (non-  player characters). In this session we'll examine the underlying psychological  principles
+    that help to make the best game characters compelling to players.  Taking a psychological approach to understanding
+    their design allows us to  extend the insights their designers have had into other application areas in  which
+    social and emotional principles come into play. </p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong><a href=\"http://www.katherineinterface.com/about.html\"\
+    >Katherine Isbister</a></strong> is Director (and founder) of the Games  Research Lab and Program Chair of the\
+    \ HCI M.S. program at Rensselaer (RPI).  Before joining RPI's faculty, she developed and taught a course at\
+    \ Stanford on  the Design of Characters for Games. She received her Ph.D. from Stanford, with  a focus on using\
+    \ ideas from social psychology to design better, more effective  interactive characters. Katherine's recently\
+    \ completed book--Better Game  Characters by Design: A Psychological Approach--was awarded 4.5 out of 5  “skunks”\
+    \ in a review in the October issue of Game Developer magazine, and also  nominated for a Frontline Award (given\
+    \ every year to tools and books that help game  developers do their jobs better and more efficiently.) She has\
+    \ published in a  wide variety of venues, and given invited talks at research and academic venues  including\
+    \ Sony research labs in Japan,  Banff Centre in Canada,  IBM, Electronic Arts, the Royal Institute of Technology\
+    \ in Stockholm, and others. In 1999 Isbister was  chosen as one of MIT Technology Review's Young Innovators,\
+    \ for her work on trans-cultural  interface agents. More information about her work is available at <a href=\"\
+    http://www.friendlymedia.org/\" EUDORA=\"AUTOURL\">www.friendlymedia.org</a> </p>\r\n  </DIV>"
+  video_id: yyEimb-oGqg
+  speaker_url: http://www.katherineinterface.com/about.html
+  date: '2007-03-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-03-02
+  photo: true
+- speaker: Maneesh Agrawala
+  affiliation: UC Berkeley Computer Science
+  title: Interactive Diagrams of Complex 3D Objects
+  abstract: <p>Diagrams are essential for communicating the structure of  complex 3D objects such as mechanical
+    assemblies, architectural environments  and biological organisms.  Yet, creating illustrations that clearly
+    depict  the structural relationships between the parts of such objects is not an easy  task. The primary problem
+    is occlusion -- important interior structures are  often hidden by opaque exterior surfaces. Therefore, illustrators
+    use  conventions such as exploded views, cutaways, ghosting (i.e. varying the  transparency of the occluder),
+    and hidden-object stylization (i.e. varying the  rendering style of the hidden object) to reduce or eliminate
+    occlusions and  reveal internal parts. In this talk I'll present several interactive systems  that are based
+    on these design conventions and make it easy to generate illustrative  diagrams of complex 3D objects.  </p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong><a href=\"http://vis.berkeley.edu/~maneesh/\">Maneesh\
+    \ Agrawala</a></strong> is Assistant Professor in the Visualization Lab in the Department  of Electrical Engineering\
+    \ and Computer Science at the University  of California, Berkeley. \r\nHis research interests are visualization,\
+    \ human computer  interaction and computer graphics. For the last several years he has been  investigating the\
+    \ techniques and principles graphic designers use to improve  the effectiveness of visualizations. The goals\
+    \ of this work are to discover the  cognitive design principles and then instantiate them in automated design\
+    \  tools. This approach was demonstrated <a href=\"http://graphics.stanford.edu/papers/routemaps/\">LineDrive</a>,\
+    \ an automated system that uses  visual abstraction techniques to create highly effective route maps. LineDrive\
+    \  maps are currently available at Mappoint Driving Directions.</p>\r\n  </DIV>"
+  video_id: asXu3HmcO6A
+  speaker_url: http://vis.berkeley.edu/~maneesh/
+  date: '2007-03-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-03-09
+  photo: true
+- speaker: Adam Barker
+  affiliation: Google
+  title: 'Google Design in Practice: the Challenge of Simplicity'
+  abstract: <p>Google search is deceptively simple. This homepage, with its single text input and whimsical, seasonal
+    logo, masks an extraordinary quantity of engineering effort and speaks volumes about Google's design philosophy.
+    Over the years, the Google product family has expanded and diversified, but each new product retains a focus
+    on simplicity. In this talk, Adam will describe some of the tools and processes used by the Google user experience
+    team, as well as some of the challenges caused by Google's unique environment.</p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><strong>Adam Barker</strong> is a user experience designer\
+    \ at Google, where he works on Gmail and related social software projects. He has nearly a decade of professional\
+    \ experience in the high tech industry, working for companies like Amazon and Trilogy. He holds a BS in Computer\
+    \ Science from Indiana University.</p>\r\n  </DIV>"
+  date: '2007-03-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-03-16
+  photo: true
+- speaker: Brian P. Bailey
+  affiliation: University of Illinois Urbana Champlaign
+  title: 'Paying Attention to Interruption: A Human-Centered Approach to Intelligent Interruption Management'
+  abstract: <p>Proactive computing offers many  desired benefits to users, such as enabling a high degree of awareness
+    of  peripheral information. However, notifications from proactive systems run the  serious risk of interrupting
+    users’ tasks at inopportune moments, decreasing  performance and increasing frustration. In this talk, I will
+    discuss our  ongoing empirical and systems development work aimed at maintaining timely  delivery of notifications
+    while reducing costs of interruption. Grounded in  cognitive theories of attention, a central theme of our work
+    has been to  leverage deeper understanding of the structure of user tasks in order to  pinpoint lower cost moments
+    for interruption. Our empirical work has shown  favorable results for deferring notifications until meaningful
+    breakpoints in a  task, while our systems development work has begun to understand how to  efficiently automate
+    this process in practice. The work discussed should be  applicable in most situations in which users perform
+    goal-directed tasks in the  midst of periodic interruption.</p>
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><a href=\"http://www-faculty.cs.uiuc.edu/%7Ebpbailey/index.html\"\
+    ><strong>Biran Bailey</strong></a> has been an Assistant  Professor in the Department of Computer Science at\
+    \ the University of  Illinois-Urbana since 2002. His research interests include developing  theoretically-based\
+    \ tools, interfaces, and systems for managing user attention,  designing computational tools that better support\
+    \ creativity and storytelling,  and user interfaces for pervasive computing. Dr. Bailey’s multi-disciplinary\
+    \  research efforts have been recognized with affiliate academic appointments in  Aviation Psychology, the Beckman\
+    \ Institute, and the Graduate School of Library  and Information Science at UIUC.</p>\r\n  </DIV>"
+  video_id: _jHzbmYx-aY
+  speaker_url: http://www-faculty.cs.uiuc.edu/%7Ebpbailey/index.html
+  date: '2007-04-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-04-06
+  photo: true
+- speaker: Manu Kumar
+  affiliation: Stanford Computer Science - HCI Group
+  title: 'GUIDE: Gaze-Enhanced User Interface Design'
+  abstract: "<p>The  eyes are a rich source of information for gathering context in our everyday  lives. Using eye-gaze\
+    \ information as a form of input can enable a computer  system to gain more contextual information about the\
+    \ user's task, which in turn  can be leveraged to design interfaces which are more intuitive and intelligent.\
+    \  With the increasing accuracy and decreasing cost of eye gaze tracking systems  it will soon be practical\
+    \ for able-bodied users to use gaze as a form of input  in addition to keyboard and mouse   – provided the resulting\
+    \ interaction is an  improvement over current techniques. Our research explores how gaze information  can be\
+    \ effectively used as an augmented input in addition to traditional input  devices. <br>\r\n    <br>\r\n  We\
+    \ present a series of novel prototypes that explore the use of gaze as an  augmented input to perform everyday\
+    \ computing tasks. In particular we explore  the use of gaze-based input for pointing and selection, application\
+    \ switching,  password entry, scrolling, zooming and document navigation. We present the  results of user experiments\
+    \ which compare the gaze-augmented interaction  techniques with traditional mechanisms and show that the resulting\
+    \ interaction  is either comparable to or an improvement over existing input methods. These  results show that\
+    \ it is indeed possible to devise novel interaction techniques  that use gaze as a form of input without overloading\
+    \ the visual channel and  minimizing false activations. We also discuss some of the problems and  challenges\
+    \ of using gaze information as a form of input and proposes solutions  which, as discovered over the course\
+    \ of the research, can be used to mitigate  these issues.  </p>\r\n  <p>For more information see the <a href=\"\
+    http://hci.stanford.edu/research/GUIDe/\">GUIDe Project page</a> </p>\r\n  <DIV>"
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><a href=\"http://www.sneaker.org/\"><strong>Manu Kumar</strong></a>\
+    \ is a Doctoral Candidate in Computer Science at Stanford University. Prior  to joining Stanford, Manu started\
+    \ two successful companies – SneakerLabs, Inc.  which developed web-based customer interaction tools and iMeet,\
+    \ Inc. which  developed webconferencing software. Manu served on the Board of Directors of  Netspoke, Inc. a\
+    \ company which provides both audio and web conferencing. Manu  holds a Bachelors degree in Electrical and Computer\
+    \ Engineering with Honors and  a Masters degree in Software Engineering and Business, both from Carnegie  Mellon\
+    \ University and a Masters in Computer Science from Stanford University.  He has worked on research, development\
+    \ and commercialization of interactive  technologies ranging from chat, web conferencing, application sharing,\
+    \ distance  learning, audio conferencing, and CRM applications. He holds one patent in this  space with additional\
+    \ patents pending. His prior research has been in the area  of automobile interfaces. </p>\r\n  </DIV>"
+  video_id: 7-OmM31MvBw
+  speaker_url: http://www.sneaker.org/
+  date: '2007-04-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-04-13
+  photo: true
+- speaker: Elizabeth F Churchill
+  affiliation: Yahoo! Research
+  title: 'Social perturbations and posited practices: looking at prototypes as more than immature proto-products'
+  abstract: "<p>Prototypes  are an effective way of communicating. But communicating what precisely? This  talk\
+    \ explores the role of different types of prototypes in researching and  designing interactive artifacts - I\
+    \ will emphasize the critical role prototypes  play in the exchange and development of potential product ideas\
+    \ but also in the  development of social theories of action and interaction.</p>\r\n  <p>Using  notions from\
+    \ innovation management, design studies, social theory and critical  theory, I will illustrate how prototypes\
+    \ are understood and misunderstood when  people talk at cross purposes about the illustrative intent of the\
+    \ prototype.  Using a long term research project that resulted in a product as an example, I  will discuss the\
+    \ different mock-ups and early prototypes that were used to  illustrate the technical, informational and social\
+    \ concepts that were being  illustrated; each one played a role many times clarifying and sometimes  confusing\
+    \ the conversation between different stakeholders in the design and production  process.</p>\r\n  <DIV>"
+  bio: "</DIV>\r\n  <DIV lang=\"x-western\">\r\n    <p><a href=\"http://elizabethchurchill.com/\"><strong>Elizabeth\
+    \ Churchill</strong></a> is a principal research scientist at Yahoo! Research, where she is  developing the\
+    \ area of Media Experience Research. Originally a psychologist by  training, for the past 15 years she has drawn\
+    \ on diverse areas to consider how  to design effective communication situations­ both face to face and  technologically\
+    \ mediated. Influences on her work include psychology, sociology,  anthropology, cultural studies, architecture,\
+    \ and film studies. Applications developed  and/or evaluated include cell phone interfaces, textual and 3d graphical\
+    \ social  interaction environments, interactive digital posterboards and animated  interface personas. Until\
+    \ 2006 she worked at PARC, the Palo Alto Research  Center in Palo Alto, California. Before that she was the\
+    \ project lead of the  Social Computing Group at FX Palo Laboratory, Fuji Xerox’s research lab in Palo  Alto.</p>\r\
+    \n  </DIV>"
+  video_id: _D6ir9SDryI
+  speaker_url: http://elizabethchurchill.com/
+  date: '2007-04-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-04-20
+  photo: true
+- speaker: Joseph (Jofish) Kaye
+  affiliation: Cornell Univ.
+  title: 'Evolving Evaluation from Engineers to Experience: What History can Teach us About Evaluation in HCI'
+  abstract: <p>Human-Computer Interaction sits at the boundary between technical and social   practice. Unlike entirely
+    technical disciplines, we cannot always evaluate our   work on clearly defined criteria such as bits-per-second
+    or megahertz. Unlike   social science disciplines, our focus on the /building /of novel technology   requires
+    evaluation to determine what (intended and unintended) effects are   induced by that particularly technology.
+    Over the history of HCI, different   criteria have been key for evaluation, and these criteria have changed
+    and   shifted over time. In this talk, I'll discuss the evolution of HCI's notion of   evaluation, and redefinitions
+    over time of what HCI considers valid knowledge. I   culminate with case studies showing how this understanding
+    may be of use in   light of current questions about the evaluation of experience-focused rather   than task-focused
+    HCI</p>
+  bio: <strong><a href="http://jofish.com/">Joseph ‘Jofish’Kaye</a></strong> is a Ph.D Candidate in Information
+    Science at Cornell   University. He recently spent six months as a Visiting Researcher at Microsoft   Research
+    Cambridge, and has also worked with the Domestic Design &   Technology Research Group at Intel and several startups.
+    His work includes   ethnographic, cultural, critical and technological studies of, among other   topics, academics’archiving
+    practices, couples in long distance relationships,   affective computing, ubiquitous computing, social networking,
+    and smart homes   and kitchens. He has a B.S. in Cognitive Science from MIT, and Masters degrees   in Media
+    Arts & Sciences from MIT and Information Science from   Cornell.
+  video_id: pgoPtM5xELY
+  speaker_url: http://jofish.com/
+  date: '2007-04-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-04-27
+  photo: true
+- speaker: Ron Baecker
+  affiliation: University of Toronto
+  title: Knowledge Media to Aid Multimedia Communications and Human Cognition
+  abstract: "<p>Knowledge media were anticipated although not named as such  in seminal papers by Vannevar Bush\
+    \ in 1945 and JCR Licklider in 1960.  This talk reviews 40 years (1966-2006) of my  work in the design of knowledge\
+    \ media for multimedia communications, and  previews 40 years (2001-2041) of work in the design of knowledge\
+    \ media that aid  human cognition.</p>\r\n  <p>The review of tools for multimedia communications begins  with\
+    \ a seminal interactive computer animation system, digresses to a landmark  example of algorithm animation,\
+    \ returns to the main thread with tools for  creating and publishing structured digital videos (including our\
+    \ current  ePresence Interactive Media system), and concludes with an attempt to abstract  lessons learned.</p>\r\
+    \n  <p>I will then describe current work (funded by the Alzheimer’s  Association) in the participatory design\
+    \ of DVD-based multimedia biographies  for individuals with Alzheimer’s disease (AD) or mild cognitive impairment\
+    \  (MCI) and their families.  Result from  this last project are aids to cognition, specifically, the memory\
+    \ process of  reminiscence by AD or MCI individuals.</p>\r\n  <p>Since demographers forecast significant increases\
+    \ in the  numbers of senior citizens and in the prevalence of cognitive impairments  caused by afflictions such\
+    \ as AD, it is compelling to consider how information  technology, and especially advances in mobile, ubiquitous,\
+    \ and multimedia  computing, could allow us to create powerful new aids to cognition.  I have therefore begun\
+    \ a research programme  to envision, prototype, design, construct, and evaluate powerful and flexible  electronic\
+    \ cognitive aids.  These should  help people, including individuals who are aging and who have cognitive  impairments,\
+    \ carry out activities of daily living; remember names, faces, and  appointments; find objects of importance,\
+    \ such as glasses, wallets, and keys;  understand and remember procedural instructions, such as taking medications;\
+    \  reminisce about their lives; and communicate with distant loved ones.</p>\r\n  <p>I shall then describe one\
+    \ other current project, the work of  PhD student Mike Wu with individuals who have anterograde amnesia and\
+    \ their  families, and conclude with mention of several projects that illustrate  different points in the design\
+    \ space of technological aids to cognition.  Of particular interest is whether the  technology is intended as\
+    \ a <em>prosthesis</em>,  or as an aid to <em>rehabilitation</em>, or  most ambitiously as a mechanism for <em>prevention</em>,\
+    \  e.g., helping to delay cognitive decline.</p>"
+  bio: <p><a href="http://kmdi.utoronto.ca/rmb/"><strong>Ron Baecker</strong></a> is Professor of Computer Science,
+    Bell  University Laboratories Chair in Human-Computer Interaction, founder and Chief  Scientist of the <a href="http://www.kmdi.utoronto.ca/">Knowledge
+    Media Design Institute</a> at the University of Toronto,  and Affiliate Scientist with Baycrest’s Kunin-Lunenfeld
+    Applied Research Unit.  Baecker is Principal Investigator of the  Canada-wide Network for Effective Collaboration
+    Technologies through Advanced  Research (NECTAR), has been named one of the 60 Pioneers of Computer Graphics  by
+    ACM SIGGRAPH, has been elected to the CHI Academy by ACM SIGCHI, and has  been awarded the Canadian Human Computer
+    Communications Society Achievement  Award.  He has published over 125 papers  and articles, is author or co-author
+    of 4 books, and has founded and run 2  software companies.  His current  University of Toronto “entrepreneurial”
+    venture (<a href="http://epresence.tv/">http://epresence.tv</a>) develops and distributes the open  source ePresence
+    Interactive Media system.  </p>
+  video_id: zsU3O1_bJSs
+  speaker_url: http://kmdi.utoronto.ca/rmb/
+  date: '2007-05-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-05-04
+  photo: true
+- speaker: Ken Goldberg
+  affiliation: IEOR and EECS, UC Berkeley
+  title: 'Collaborative Observatories for Natural Environments: Searching for the Ivory Billed Woodpecker and other
+    Elusive Creatures'
+  abstract: "<p>I'll  describe a new class of systems that combine networks, robots, cameras,  sensors, actuators,\
+    \ and human input to observe and record detailed animal  behavior in remote settings. In one application, we\
+    \ are assisting the Cornell  team that is searching a remote area of Arkansas for the elusive Ivory Billed \
+    \ Woodpecker, thought extinct since the 1940s. </p>\r\n  <p>I'll present a series of results  on robots collaboratively\
+    \ controlled by humans via networks. My lab has been  investigating the algorithmic foundations for such observatories:\
+    \ new metrics,  models, data structures, and algorithms, that will comprise a robust,  mathematical framework\
+    \ for collaborative observation. Newly available robotic cameras  offer pan, tilt, and extreme zoom capabilities\
+    \ with built-in network servers at  low cost. These  cameras motivate the Single Frame \r\n  Selection (SFS)\
+    \ problem, where $n$  users share control of a single robotic camera. I'll present several  algorithms, <em>O(n^2\
+    \ m)</em> for a set of <em>m</em> zoom levels, and <em>O((n + 1/\\epsilon^3)  log^2 n)</em> for an infinite\
+    \ set of zoom levels. The algorithms can be distributed  to run in <em>O(n m)</em> time at each client and in\
+    \ <em>O(n \\log n)</em> time at the server.  We are building prototypes that will be accessible via the internet\
+    \ to  scientists, students, and the public worldwide. <a href=\"http://www.c-o-n-e.org/\">http://www.c-o-n-e.org/</a>\
+    \ </p>\r\n  This work is joint with Prof. Dez Song at Texas  A&M and supported in part by the National Science\
+    \ Foundation."
+  bio: "<p><strong><a href=\"http://goldberg.berkeley.edu/index-flash.html\">Ken Goldberg</a></strong> is an artist\
+    \ and professor at UC Berkeley.  He is  Professor of Industrial Engineering and Operations Research, with an\
+    \  appointment in Electrical Engineering and Computer Science.  He  received his PhD in Computer Science from\
+    \ CMU in 1990 and studied at  the University of Pennsylvania, Edinburgh University, and the  Technion.  From\
+    \ 1991-95 he taught at the University of Southern  California, and in Fall 2000 was visiting faculty at MIT\
+    \ Media Lab.  </p>\r\n  <p>Goldberg and his students work in two areas: Geometric Algorithms for  Automation,\
+    \ and Networked Robots.  In the first category, he develops  algorithms for feeding, sorting, and fixturing\
+    \ industrial parts, with  an emphasis on mathematically rigorous solutions that require a  minimum of sensing\
+    \ and actuation so as to reduce costs and increase  reliability.  In the area of Networked Robots, Goldberg\
+    \ and colleagues  developed the first robot publically operable via the Internet (in  1994).  He has published\
+    \ over 100 research papers and edited four  books.  In 2004, Goldberg co-founded the IEEE Transactions on Automation\
+    \  Science and Engineering and is Founding Chair of its Advisory Board.  Goldberg was named National Science\
+    \ Foundation Young Investigator in  1994 and NSF Presidential Faculty Fellow in 1995.  He is the recipient \
+    \ of the Joseph Engelberger Award (2000), the IEEE Major Educational  Innovation Award (2001) and was elected\
+    \ IEEE Fellow in 2005. </p>"
+  video_id: 0cj3n5o3rfQ
+  speaker_url: http://goldberg.berkeley.edu/index-flash.html
+  date: '2007-05-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-05-11
+  photo: true
+- speaker: Wendy Ju
+  affiliation: Stanford Center for Design Research
+  title: The Design of Implicit Interactions
+  abstract: "<p>The infiltration of computer  technologies into everyday life has brought the problems of traditional\
+    \  interaction design to a head. As we begin to design products which adapt their  behaviors, which infer what\
+    \ we are doing, and which try to assist us proactively,  we need new ways of thinking about how to design these\
+    \ interactive products so  that they are more helpful than they are annoying.</p>\r\n  <p>In this presentation,\
+    \ I outline  implicit interactions as an emerging area of applied design research that  investigates the design\
+    \ of implicit interactions, which occur without the  behest or awareness of the user. Implicit interactions\
+    \ allow computers to be  more proactive and less distracting through the use of the implicit signals  inherent\
+    \ in physical interaction. I present a framework for implicit  interactions, and a methodology for implicit\
+    \ interaction design; these are  illustrated by projects which apply implicit interaction to the design of \
+    \ electronic whiteboards, automatic doors, and automotive navigation.</p>"
+  bio: <p><a href="http://www-cdr.stanford.edu/~wendyju/"><strong>Wendy Ju</strong></a> is a PhD candidate at the
+    Center for Design  Research, Stanford University. She received her MS from the MIT Media Lab in  2001. She is
+    also the founder and Editor at Large for <a href="http://ambidextrousmag.org/">Ambidextrous Magazine</a>,  Stanford's
+    Journal of Design.</p>
+  video_id: p9D1bDbPwPY
+  speaker_url: http://www-cdr.stanford.edu/~wendyju/
+  date: '2007-05-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-05-18
+  photo: true
+- speaker: Joe Britt
+  affiliation: Danger Inc.
+  title: 'Building the Danger Hiptop: Striking the Right Balance for a New Mobile Internet Platform'
+  abstract: "<p>When  mobile telephones became within the financial grasp of the everyman, the value  was easily\
+    \ understood.  Telephone-accessible “content” (other people with  phones) could now be enjoyed from a car, while\
+    \ waiting in line, or from a table  at a restaurant (sometimes to the dismay of other patrons).   </p>\r\n \
+    \ <p>    With the  rise in popularity of the Internet, new kinds of valuable but tethered content  became available\
+    \ to ordinary people.  The most popular included the web,  email with friends and family, and, especially for\
+    \ the younger generation,  instant messaging.   In early 2000 Danger began developing an analogue to  the mobile\
+    \ phone for Internet content. The goal was to create a pocket-sized,  inexpensive, and easy to use device with\
+    \ always-on connectivity to provide a  computer-like Internet experience anywhere.  The result was the Danger\
+    \  hiptop, also known as the T-Mobile Sidekick.   </p>\r\n  <p>    Though  most end users are aware only of\
+    \ the device, achieving the design goal required  a tight marriage of custom hardware, operating system software,\
+    \ application  software, user interface design, and a back-end service.  Together, these  components comprise\
+    \ the Danger mobile Internet platform.   </p>\r\n  <p>    In this  talk, I will discuss several key aspects\
+    \ of the platform¹s development and  share the design philosophy applied by the team.  Strong belief in the\
+    \  importance of hardware/software integration and an organic, iterative design  process were critical for success.\
+    \   Lessons learned at companies like  Apple, General Magic, and WebTV provided the team with a context for\
+    \  partitioning a complex problem across hardware, software, and a powerful  back-end service.   The result\
+    \ is a product that enjoys widespread  popularity among the 18-34 year old set.  To the relief of  restaurant-goers\
+    \ everywhere, this form of mobile communication is silent.  </p>"
+  bio: "<p>As Chief Technology Officer, Joe acts as a strategic and  tactical guide for the technical and intellectual\
+    \ property aspects of Danger's  business. Joe brings more than 14 years of experience building consumer  products\
+    \ to Danger, and he has been awarded 13 patents as a result of his work.  His specialty is designing system\
+    \ software for consumer electronic devices.<br>\r\n    <br>\r\nPrior to co-founding Danger, Joe spent over four\
+    \ years at WebTV Networks, which  was acquired by Microsoft in 1995. As the first non-founding employee, he\
+    \ was  responsible for the architecture and creation of the system software used in  the WebTV set-top boxes.\
+    \ Joe was involved in the design of every hardware  product shipped by WebTV during his time there.\r\nBefore\
+    \ WebTV, Joe worked at Catapult Entertainment. Joe was part of the team  that created the Xband Video Game Network,\
+    \ a system which enabled multi-player  gaming over the Internet. Joe contributed to the system software as well\
+    \ as the  technology required to enable video games for network play. Before Catapult,  Joe worked at the 3DO\
+    \ Company, contributing to the design of a game console  powered by a PowerPC CPU.<br>\r\n<br>\r\nJoe started\
+    \ his Silicon Valley career at Apple Computer, working in the RISC  (Reduced Instruction Set Computer) Products\
+    \ Group. Joe was a core member of the  ROM (Read Only Memory) development team for the first generation PowerPC-based\
+    \  Macintosh. He holds a B.S. in Computer Engineering from North Carolina State University.</p>"
+  video_id: eu-skd9t3TA
+  speaker_url: http://www.danger.com/about/mgmt.php?id=britt_joe
+  date: '2007-05-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-05-25
+  photo: true
+- speaker: Bill Buxton
+  affiliation: Microsoft Research
+  title: Sketching and Experience Design
+  abstract: "<p>Among others, Hummels, Djajadiningrat and Overbeeke (Knowing, Doing  and Feeling:  Communication\
+    \ with your  Digital Products.  <em>Interdisziplinäres  Kolleg Kognitions und Neurowissenschaften</em>, Günne\
+    \ am Möhnesee, March 2-9  2001, 289-308.), have expressed the notion that the real product of design is  the\
+    \ resultant “context for experience” rather than the object or software that  provokes that experience.  This\
+    \ closely  corresponds to what I refer to as a transition in focus from a <em>materialistic</em> to an <em>experiential</em>\
+    \ view of design.   Paraphrasing what I have already said, is not the physical entity or  what is in the box\
+    \ (the “material” product) that is the true outcome of the  design process.  Rather, it is the  behavioural,\
+    \ experiential and emotional responses that come about as a result  of its existence and use in the “wild”.\
+    \  </p>\r\n  <p>Designing for experience comes with a whole new level of  complexity.  This is especially true\
+    \ in  this emerging world of information appliances, reactive environments and  ubiquitous computing, where,\
+    \ along with those of their users, we have to factor  in the convoluted behaviours of the products themselves.\
+    \ Doing this effectively  requires both a different mind-set, as well as different techniques.  </p>\r\n  <p>This\
+    \ talk is motivated by a concern that, in general, our current  training and work practices are not adequate\
+    \ to meet the demands of this level  of design.  This is true for those coming  from a computer science background,\
+    \ since they do not have sufficient grounding  in design, at least in the sense that would be recognized by\
+    \ an architect or  industrial designer.  Conversely, those  from the design arts, while they have the design\
+    \ skills, do not generally have  the technical skills to adequately address the design issues relating to the\
+    \  complex embedded behaviours of such devices and systems.<br>\r\n      <br>\r\n    Hence, in this talk, we\
+    \ discuss the design process itself, from the perspective  of methods, organization, and composition.   Fundamental\
+    \ to our approach is the notion that sketching is a  fundamental component of design, and is especially critical\
+    \ at the early  ideation phase.  Yet, due to the temporal  nature of what we are designing, conventional sketching\
+    \ is not – on its own –  adequate. Hence, if we are to design experience or interaction, we need to  adopt something\
+    \ that is to our process that is analogous to what traditional  sketching is to the process of conventional\
+    \ industrial design.</p>\r\n  <p>It is the motivation and exploration of such a sketching process  that is the\
+    \ foundation of this presentation.</p>"
+  bio: "<p><strong><a href=\"http://www.billbuxton.com/\">Bill Buxton</a></strong> is a designer and a researcher\
+    \ concerned  with human aspects of technology.  His work reflects a particular  interest in the use of technology\
+    \ to support creative activities such as  design, film making and music.  Buxton's research specialties include\
+    \  technologies, techniques and theories of input to computers,  technology  mediated human-human collaboration,\
+    \ and ubiquitous computing. </p>\r\n  <p>In December 2005, he was appointed <a href=\"http://www.microsoft.com/presspass/press/2005/dec05/12-19BuxtonPR.mspx\"\
+    > Principal Researcher at Microsoft Research</a>. Prior to that, he was  Principal of his own Toronto-based\
+    \ boutique  design and consulting firm, <em>Buxton Design,</em> where his time was split   between working \
+    \ for clients, lecturing, and trying to finish a   long-delayed book on sketching and interaction design. As\
+    \ well, he is  an Associate Professor in the <em><a href=\"http://www.cs.toronto.edu/\">Department  of Computer\
+    \ Science</a></em> at the <em><a href=\"http://www.toronto.edu/uoft.html\">University  of Toronto</a></em>,\
+    \ where he still works with graduate students.  </p>\r\n  <p>Buxton began his career in music, having done \
+    \ a Bachelor of Music degree at Queen's University. He then studied and taught  at the <em><a href=\"http://www.koncon.nl/\"\
+    >Institute of Sonology,</a> </em>Utrecht,  Holland, for two years. After completing an M.Sc. in Computer Science\
+    \ on  Computer Music at the University of Toronto, he joined the faculty as a  lecturer. Designing and using\
+    \ computer-based tools for music composition  and performance is what led him into the area of human-computer\
+    \ interaction.  From 1994 until December 2002, he was Chief Scientist of <em>Alias|Wavefront</em>, (now   part\
+    \ of Autodesk)  and from 1995, its parent company <em>SGI  Inc</em>.  In the fall of 2004,  he was a part-time\
+    \ instructor in the Department of Industrial Design at the <em><a href=\"http://www.ocad.ca\">Ontario College\
+    \ of Art and Design</a></em>.  In 2004/05 he was also Visiting Professor  at the <a href=\"http://www.kmdi.utoronto.ca/\"\
+    >Knowledge Media Design Institute</a> (KMDI) at the University of Toronto. And from January through April 2005\
+    \   and 2006,  was a Visiting Researcher with the <a href=\"http://research.microsoft.com/cml/\">Computer-Mediated\
+    \ Living Group</a> at <a href=\"http://research.microsoft.com/aboutmsr/labs/cambridge/\">Microsoft Research</a>,\
+    \  Cambridge England.  He currently splits his time between Redmond and Toronto.</p>"
+  video_id: xx1WveKV7aE
+  speaker_url: http://www.billbuxton.com/
+  date: '2007-06-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-06-01
+  photo: true
+- speaker: Brad Myers
+  affiliation: Human Computer Interaction Institute, School of Computer Science, Carnegie Mellon University
+  title: More Natural Programming Through User Studies
+  abstract: "<P>The Natural Programming Project is working on making programming \r\n    languages and environments\
+    \ easier to learn, more effective, and less \r\n    error prone. We are taking a human-centered approach, by\
+    \ first\r\n    studying how people perform their tasks, and then designing languages \r\n    and environments\
+    \ that take into account people's natural\r\n    tendencies. Early work focused on designing languages for novices\r\
+    \n    based on how people think about expressing algorithms and\r\n    tasks. Current work is focused on programming\
+    \ environments and \r\n    libraries. We studied novice and expert programmers working on \r\n    every-day\
+    \ bugs, and found that they continuously are asking \"Why\" and    \"Why Not\" questions, so we developed the\
+    \ \"WhyLine\" debugging tool which allows programmers to directly ask these questions of their\r\n    programs\
+    \ and get a visualization of the answers. The WhyLine decreased\r\n    debugging time by a factor of 8 and increased\
+    \ programmer productivity\r\n    by 40%. We studied typical maintenance tasks and discovered that\r\n    programmers\
+    \ spend about 38% of their time navigating around code, and\r\n    so we are in the process of designing a new\
+    \ tool to help eliminate\r\n    this overhead. When learning how to use new libraries, we observed\r\n    that\
+    \ programmers tend to try to adapt examples, so developed \r\n    techniques to make reuse of example code easier.\
+    \ For editing of code,\r\n    our studies show that people do not require the full flexibility of\r\n    text\
+    \ editing, so we designed a prototype environment that provides<br>\r\n  more support.</P>\r\n  <p>This talk\
+    \ will provide an overview of our studies and resulting\r\n    designs as part of the Natural Programming project.</p>\r\
+    \n  <p>For more information, see <a href=\"http://www.cs.cmu.edu/%7ENatProg\">http://www.cs.cmu.edu/~NatProg</a></p>"
+  bio: "<p><a href=\"http://www.cs.cmu.edu/%7Ebam/\">Brad A. Myers</a> is a Professor in the Human-Computer Interaction\
+    \ Institute in the School of Computer Science at Carnegie Mellon University. He is an ACM Fellow, and a member\
+    \ of the CHI Academy, an\r\n    honor bestowed on the principal leaders of the field. He is the principal investigator\
+    \ for the Pebbles Handheld Computer Project and the Natural Programming Project, and previously led the Amulet\
+    \ and \r\n    Garnet projects. He is the author or editor of over 300 publications, including the books \"Creating\
+    \ User Interfaces by Demonstration\" and \"Languages for Developing User Interfaces,\" and he is on the editorial\
+    \ \r\n    board of five journals. He has been a consultant on user interface design and implementation to over\
+    \ 50 companies, and regularly teaches courses on user interface design and software. Myers received a PhD in\r\
+    \n    computer science at the University of Toronto where he developed the \r\n    Peridot UIMS. He received\
+    \ the MS and BSc degrees from the \r\n    Massachusetts Institute of Technology during which time he was a\r\
+    \n    research intern at Xerox PARC. From 1980 until 1983, he worked at PERQ\r\n    Systems Corporation. His\
+    \ research interests include user interface\r\n    development systems, user interfaces, handheld computers,\
+    \ programming\r\n    environments, programming language design, programming by example, \r\n    visual programming,\
+    \ interaction techniques, and window management. He\r\n    is a Senior Member of the IEEE, and also belongs\
+    \ to SIGCHI, ACM, the\r\n    IEEE Computer Society, and Computer Professionals for Social\r\n  Responsibility.</p>"
+  speaker_url: http://www.cs.cmu.edu/%7Ebam/
+  date: '2007-09-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-09-28
+  photo: true
+- speaker: Ron B. Yeh
+  affiliation: Department of Computer Science, Stanford University
+  title: Designing Interactions that Combine Pen, Paper, and PC
+  abstract: "<P>\r\n    Pen and paper are powerful tools for visualizing designs, penning music, and communicating\
+    \ through art and written language. This pairing provides many benefits—it is mobile, flexible, and robust.\
+    \ Our use of paper has even adapted to fit into today's electronic workplace. We print electronic documents\
+    \ so that we can annotate them. We scribble meeting notes on pads, before we type them up and email them to\
+    \ our colleagues. We sometimes attach sticky notes to our LCD monitors, because writing down a to-do can be\
+    \ faster than entering it into our online task list.\r\n    <br>\r\n    <br>\r\n    My work explores how we\
+    \ can combine the power of pen and paper with the benefits of computation, including search, remote collaboration,\
+    \ and data storage. In this talk, I will discuss the impact that this will have on end users and the software\
+    \ developers that will have to create these applications. First, I will describe our observational study of\
+    \ field biology researchers, one example of a community that will benefit from this technology. Second, I will\
+    \ present a set of interactions to demonstrate the potential of pen-and-paper computing. Finally, I will describe\
+    \ a toolkit architecture and development environment that will enable programmers to create these applications.\r\
+    \n  </P></div>"
+  bio: "<div id=\"main\">\r\n  <p><a href=\"http://window.stanford.edu/%7Eronyeh/\">Ron Yeh</a> is a Ph.D. candidate\
+    \ in Computer Science at Stanford University. He studies Human-Computer Interaction, and is advised by Scott\
+    \ Klemmer. He has also worked closely with Andreas Paepcke and Terry Winograd. Much of his work is part of <a\
+    \ href=\"http://infolab.stanford.edu/bioact/\">BioACT</a>, which contributes new technology approaches for field\
+    \ biology researchers. He received his B.S. in EECS from UC Berkeley in 2001.\r\n\r\n\r\n  </p>\r\n  <p>\r\n\
+    \  \r\n  </p>\r\n  </div>"
+  video_id: HpSs_MPLwj0
+  speaker_url: http://window.stanford.edu/%7Eronyeh/
+  date: '2007-10-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-10-05
+  photo: true
+- speaker: Paul Dourish
+  affiliation: Department of Informatics, University of California, Irvine
+  title: 'The Accountability of Presence: Location Tracking beyond Privacy'
+  abstract: "In all the media hubbub around the recent release of Apple's iPhone,\r\n    one consistent critique\
+    \ is that  it lacks a GPS unit. It's\r\n    interesting that, at that point, a claim to technological leadership\r\
+    \n    for a mobile device can founder on this. Mobility is no longer\r\n    sufficient; location-tracking is\
+    \ a key feature. However, the\r\n    introduction of location-based technologies has traditionally been\r\n\
+    \    accompanied by a series of concerns over privacy. These discussions,\r\n    though, adopt a fairly reductive\
+    \ model of privacy, concerned\r\n    primarily with the trade-offs involved in service provision and\r\n   \
+    \ location disclosure.\r\n    \r\n    Following a strategy of selecting extreme examples as prototypical\r\n\
+    \    cases for potential futures, we have been studying a group of paroled\r\n    sex offenders who are tracked\
+    \ via GPS as part of their parole\r\n    conditions. We were interested in the way in which pervasive location\r\
+    \n    tracking in a complex social context affects one's experience of\r\n    everyday space. While the issues\
+    \ that arise are highly specific to\r\n    their particular situation, they are suggestive of a new set of\r\
+    \n    considerations for location tracking in consumer devices. Based on\r\n    our preliminary studies, I will\
+    \ discuss some of these concerns,\r\n    including the multiple accountabilities of presence at specific\r\n\
+    \    places and times, the legibilities of everyday space both from within\r\n    and without, and the underexamined\
+    \ relationship between mobile\r\n  technologies and the bodies that carry them."
+  bio: "<a href=\"http://www.ics.uci.edu/%7Ejpd/\">Paul Dourish</a> is a Professor of Informatics in the Donald\
+    \ Bren School of Information and Computer Sciences at UC Irvine, with courtesy appointments in Computer Science\
+    \ and Anthropology. His primary research interests lie at the intersection of computer science and social science,\
+    \ and he is known particularly for his research in the areas of Ubiquitous Computing, Computer-Supported Cooperative\
+    \ Work, and Human-Computer Interaction. His book, \"Where the Action Is: The Foundations of Embodied Interaction\"\
+    \ was published by MIT Press in 2001; it explores how phenomenological accounts of action can provide an alternative\
+    \ to traditional cognitive analysis for understanding the embodied experience of interactive and computational\
+    \ systems.\r\n  Before coming to UCI, he was a Senior Member of Research Staff in the Computer Science Laboratory\
+    \ of Xerox PARC; he has also held research positions at Apple Computer and at Rank Xerox EuroPARC. He holds\
+    \ a Ph.D. in Computer Science from University College, London, and a B.Sc. (Hons) in Artificial Intelligence\
+    \ and Computer Science from the University of Edinburgh"
+  video_id: aK3F7Y_4YC0
+  speaker_url: http://www.ics.uci.edu/%7Ejpd/
+  date: '2007-10-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-10-12
+  photo: true
+- speaker: Ed Chi
+  affiliation: Palo Alto Research Center
+  title: 'Research meets Web2.0: Augmented Social Cognition sheds light on Coordination, Trust, Wikipedia, and Social
+    Tagging'
+  abstract: "<P>Over the last few years, we've realized that many of the information\r\n    environments are gradually\
+    \ turning people into social foragers and\r\n    sharers. People spend much time in communities, and they are\
+    \ using these\r\n    communities to share information with others, to communicate, to\r\n    commiserate, and\
+    \ to establish bonds. This is the \"Social Web\". While not\r\n    all is new, this style of enhanced collaboration\
+    \ is having an impact on\r\n    people’s online lives, so we've formed a new research area here at PARC\r\n\
+    \  to go after these ideas in depth.    </P>\r\n  <P>“Augmented Social Cognition” is trying to understand the\r\
+    \n  enhancement of a group of people’s ability to remember, think, and reason.  This has been taking in the\
+    \ form of many Web2.0 systems like\r\n  social networking sites, social tagging systems, blogs, and Wikis. \
+    \ In\r\n  this talk, I will summarize examples of recent research on:</P>\r\n  <P> - how decreasing the interaction\
+    \ costs might change the number of people\r\n    who participate in social tagging systems?<br>\r\n    - how\
+    \ conflict and coordination have played out in Wikipedia?<br>\r\n    - how social transparency might affect\
+    \ reader trust in Wikipedia?</p>"
+  bio: "<a href=\"http://www2.parc.com/istl/groups/uir/people/ed/ed.htm\">Ed H. Chi</a> is area manager and senior\
+    \ research scientist at Palo Alto\r\n    Research Center's Augmented Social Cognition Group. Ed completed his\
+    \ \r\n    three degrees (B.S., M.S., and Ph.D.) in 6.5 years from University of\r\n    Minnesota, and has been\
+    \ doing research on user interface software \r\n    systems since 1993. He has been featured and quoted in the\
+    \ press, such\r\n    as the Economist, Time Magazine, LA Times, and the Associated Press.<br>\r\n    <br>\r\n\
+    \    His most well-known project is the study of Information Scent ---\r\n    understanding how users navigate\
+    \ and understand information environments\r\n    such as the Web. His past works include an information visualization\r\
+    \n    project called \"Spreadsheet for Visualization\" --- a data exploratory\r\n    tool using a 'spreadsheet\
+    \ metaphor' that allows each cell to hold an\r\n    entire data set with a full-fledged visualization. He has\
+    \ also worked on\r\n    computational molecular biology, ubicomp, and recommendation/search\r\n    engines.\
+    \ He has won awards for both teaching and research. In his spare\r\n    time, Ed is an avid Taekwondo martial\
+    \ artist, photographer, and snowboarder."
+  video_id: 5ZvQATghV_8
+  date: '2007-10-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-10-19
+  photo: true
+- speaker: Paul Tang
+  affiliation: M.D., M.S, Palo Alto Medical Foundation
+  title: Designing a Health Care Interface
+  abstract: <P><font size="3"> Even more fragmented than American health care is the management of health care information.
+    Faced with a barrage of poorly organized health information, physicians and other clinicians must sift through
+    uninspired displays to glean pearls of information necessary to make clinical decisions.  Ineffective displays
+    can lead to delays in care or inappropriate decisions.  The human-computer interface can either shroud or reveal
+    the important elements of patient information and integrate it with domain knowledge bearing on the decisions
+    at hand. Beyond the walls of health care institutions, patients and consumers will be the recipients and users
+    of primary health information. New tools for information gathering from patients and for information rendering
+    to patients must be developed in order to activate patients to become fully informed and fully empowered members
+    of their health care team.</font></P>
+  bio: "<span id=\"DisplayVersion\"><span id=\"PrintVersionContent\"> <a href=\"http://www.pamf.org/ProviderSearch/?action=providerdetail&isLevelOne=1&masterid=7133&sitecfg=41\"\
+    >Paul Tang</a>, M.D., M.S., is an internist and vice president, chief medical information officer at the Palo\
+    \ Alto Medical Foundation (PAMF). He is also associate clinical professor at the University of California, San\
+    \ Francisco (UCSF) School of Medicine. At PAMF, Dr. Tang is responsible for clinical information systems, including\
+    \ an enterprise-wide electronic health record system and an integrated personal health record system.\r\n  \
+    \  <p>Dr. Tang received his B.S. and M.S. degrees in electrical engineering from Stanford University and his\
+    \ M.D. degree from the UCSF School of Medicine. He completed his residency in internal medicine at Stanford\
+    \ University and is board certified in internal medicine. </p>\r\n  </span></span>"
+  video_id: C1nO_rWZkjc
+  date: '2007-10-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-10-26
+  photo: true
+- speaker: Cathy Marshall
+  affiliation: Microsoft Research
+  title: '‘It’s like a fire. You just have to move on’: Toward adaptive services for personal archiving'
+  abstract: "<P> Most of us engage in magical thinking when it comes to the long term fate of our digital stuff.\
+    \ This magical thinking may manifest itself in several ways: technological optimism (\"JPEG is so common; why\
+    \ would it stop working?\"), radical ephemeralism (\"It's like a fire: you just have to move on\"), or simply\
+    \ a gap between principals and practice (\"I should move my novel off of that zip disk while the drive still\
+    \ works, but I'm too busy right now\"). At this point, a strategy that hinges on benign neglect and lots of\
+    \ copies seems to be the best we can hope for. </P>\r\n  <p>For the last few years, with various collaborators,\
+    \ I have tried to understand the current state of personal digital archiving in practice with the aim of designing\
+    \ services for the long-term storage, preservation, and access of digital belongings. Our studies have not only\
+    \ confirmed that experienced computer users have accumulated a substantial amount of digital stuff that they\
+    \ care about, but also that they have already lost irreplaceable artifacts such as photos, creative efforts,\
+    \ research data, and important records. Although informants report digital safekeeping strategies, they are\
+    \ neither able to implement them consistently, nor will these strategies address many of the real problems associated\
+    \ with archiving. I will discuss four central themes of personal digital archiving and some additional challenges\
+    \ introduced by home computing environments. I’ll also talk about how these themes relate to emerging institutional\
+    \ archiving technologies, best practices, and information policies. </p>\r\n  <p>This talk will reveal how far\
+    \ we’ve gotten on our quixotic mission and why we won’t give up, even in the face of adversity, table-pounding,\
+    \ and social ostracism. </p>"
+  bio: <p>Cathy Marshall is a Senior Researcher at Microsoft Corporation. Her research on personal digital libraries
+    lies in the disciplinary interstices of computer science, information science, and the humanities. She was a
+    long-time member of the research staff at Xerox PARC and is an affiliate of the Center for the Study of Digital
+    Libraries at Texas A&M University. She has delivered keynote addresses at the WWW and Hypertext Conferences
+    as well as at CNI and other library and information science venues. She has served as Program Chair for the
+    IEEE/ACM Joint Conference on Digital Libraries (twice) and for the ACM Hypertext Conference. Her homepage is
+    <a href="http://www.csdl.tamu.edu/%7Emarshall/">http://www.csdl.tamu.edu/~marshall</a>; there you will find
+    her publications, her blog, her contact information, and how she is related to Elvis.</p>
+  video_id: X---GW5ALIQ
+  speaker_url: http://www.csdl.tamu.edu/%7Emarshall/
+  date: '2007-11-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-11-02
+  photo: true
+- speaker: Monty Hammontree
+  affiliation: Director of User Experience Microsoft Developer Products Division
+  title: Data Modeling and Conceptual Sketching in the Design Process at Microsoft
+  abstract: "<P> <b></b>This talk delves into 5 interrelated keys that Microsoft teams focus on\r\n    to elevate\
+    \ the impact of \"design research\".  Namely how to:  team\r\n    insightfully as project teams; observe our\
+    \ users holistically; broker\r\n    user and design patterns proudly; distill fresh insights collectively; \r\
+    \n    and envision design essence vividly.  A model of various design research \r\n    modeling approaches is\
+    \ used to spur discussion around the strengths and\r\n    weakness of each approach.  For a subset of the techniques\
+    \ discussed\r\n    their value is characterized as being derived from their systematic\r\n    approach to yielding\
+    \ a broad set of bottom up objects to think with.  A\r\n    contrasting set of approaches is characterized as\
+    \ best suited to\r\n    distilling or characterizing the overall gist or essence of a body of\r\n    design\
+    \ research.  The position is taken that the most effective design\r\n    research models capture the essence\
+    \ of the design research while at the\r\n    same time conveying stories that serve to \"re-hydrate\" the richness\
+    \ of\r\n    the data behind them, making the real world 'come alive' for Microsoft\r\n    product teams.<br>\r\
+    \n  </P>"
+  bio: "<p style=\"margin-top: 3pt;\">Monty joined Microsoft in October of 2001. He is currently serving as the\
+    \ Director of User Experience for Microsoft’s developer tools division. A primary thread that has run throughout\
+    \ his career has been the development and utilization of team-based techniques for uncovering innovation opportunities,\
+    \ exploring creative concepts, visualizing solution alternatives, and evaluating/refining candidate solutions.\
+    \ He has over 15 years of industry experience in product design and usability management. Prior to joining Microsoft\
+    \ Monty co-founded and served as Vice President of User Experiences for ChannelPoint. Prior to his tenure with\
+    \ ChannelPoint, Monty spent 5 years with Sun Microsystems managing product design and usability. Monty holds\
+    \ a Ph.D. in Human Factors Engineering from Old Dominion University. </p>\r\n  <p></p>"
+  video_id: w23fiSVWyM8
+  date: '2007-11-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-11-09
+  photo: true
+- speaker: Ge Wang
+  affiliation: CCRMA, Stanford University
+  title: '"ChucK: A Computer Music Programming Language, Designing Instruments for Laptop Orchestras"'
+  abstract: "<P>In the first part of this talk, we present the design, philosophy, and\r\n    development of <a\
+    \ href=\"http://chuck.cs.princeton.edu/\">ChucK</a>, a\r\n    computer music programming language intending\
+    \ to provide a different \r\n    approach, expressiveness, and thinking with respect to time and\r\n  parallelism\
+    \ in audio programming - as well as a platform for precise and rapid experimentation. The basic tenets of ChucK\
+    \ include a syntax for\r\n    representing audio flow, a new time-based programming model that allows\r\n  \
+    \  programmers to precisely control time across concurrent program\r\n    components\r\n    (we call this \"\
+    strongly-timed\"), and facilities to rapidly experiment\r\n    with\r\n  programs \"on-the-fly\" (i.e., as they\
+    \ run). A ChucKian approach to \"live coding\" as a new musical performance paradigm is also discussed. This\r\
+    \n    in\r\n    turn motivates the Audicle: a graphical environment to visualize audio \r\n    programming in\
+    \ real-time. We also present the applications of ChucK in\r\n  audio research, composition/performance, and\
+    \ education.</P>\r\n  <P>In the second part of this presentation, we describe our adventures with the \"laptop\
+    \ orchestra\": a new type of large-scale, computer-mediated\r\n    music\r\n    ensemble. The laptop orchestra\
+    \ consists of 12 or more sets of laptops,\r\n    humans, special hemispherical speakers, sensors, and software,\
+    \ and\r\n    presents new challenges in music technology, instrument design,\r\n    composition, performance,\
+    \ and pedagogy. Since its instantiation at\r\n    Princeton University in 2005 (as the <a href=\"http://plork.cs.princeton.edu/\"\
+    >Princeton Laptop Orchestra</a>, or PLOrk), the orchestra has premiered more than 50 new compositions and\r\n\
+    \    offered four new courses (in Computer Science and Music), using ChucK as\r\n    a\r\n    primary tool for\
+    \ teaching, composition, and instrument design in the\r\n    ensemble and classroom. In these contexts, we present\
+    \ our ongoing\r\n    experiences in building new human-computer musical instruments and\r\n    performances,\
+    \ and discuss the potential of the laptop orchestra as a\r\n    unique platform for teaching and experimentation\
+    \ with music and\r\n    technology. Lastly, we present plans for the upcoming \"Stanford Laptop\r\n    Orchestra\"\
+    .</P>\r\n  <P>  </P>"
+  bio: "<p>  Ge Wang received his B.S. in Computer Science in 2000 from Duke University, PhD (soon) in Computer\
+    \ Science (advisor Perry Cook) in 2007 from Princeton University, and is currently an assistant professor in\
+    \ the Center for Computer Research in Music and Acoustics (CCRMA) at Stanford University. His research interests\
+    \ include interactive software systems (of all sizes) for computer music, programming languages, sound synthesis\
+    \ and analysis, music information retrieval, new performance ensembles (e.g., laptop orchestra) and paradigms\
+    \ (e.g., live coding), visualization, interfaces for human-computer interaction, interactive audio over networks,\
+    \ and methodologies for education at the intersection of computer science and music. Ge is the chief architect\
+    \ of the ChucK audio programming language and the Audicle environment. He is a founding developer and co-director\
+    \ of the Princeton Laptop Orchestra (PLOrk), and a co-creator of the TAPESTREA sound design environment. Ge\
+    \ composes and performs via various electro-acoustic and computer-mediated means, including with PLOrk, with\
+    \ Perry as a live coding duo, and with Princeton graduate student and comrade Rebecca Fiebrink in a duo exploring\
+    \ new performance paradigms, cool audio software, and great food. </p>\r\n  <p>Ge joins the Stanford music faculty\
+    \ as an assistant professor in the Center for Computer Research in Music and Acoustics (CCRMA). He excitedly\
+    \ looks forward to many things, including working with the strong faculty, researchers, and students and forging\
+    \ new directions in computer music research, software, and pedagogy, as well as writing music and initiating\
+    \ and developing new performance ensembles and paradigms, including a Stanford Laptop Orchestra. </p>\r\n  <p>\
+    \ </p>"
+  video_id: 2rpk461T6l4
+  speaker_url: http://ccrma.stanford.edu/%7Ege/
+  date: '2007-11-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-11-16
+  photo: true
+- speaker: Ted Selker
+  affiliation: MIT Media Lab
+  title: 'Context Aware Computing: Understanding and Responding to Human Intention'
+  abstract: "<P> This talk will demonstrate that Artificial intelligence can competently Improve human interaction\
+    \ with systems and even each other in a myriad of natural scenarios. <br>\r\n<br>\r\nHumans work to understand\
+    \ and react to each others intentions.  The context aware computing group at the MIT Media lab has demonstrated\
+    \ that across most aspects of our life, computers can do this too.  The groups demonstrations range from car\
+    \ to office kitchen to and even bed.  The goal is to show that human intentions can be recognized considered\
+    \ and responded to appropriately by computer systems.   Understanding and acting appropriately to intentions\
+    \ requires more than good sensors, it requires understanding of the value of the input.  The context aware demonstrations\
+    \ therefore rely completely on models of what the system can do, what the tasks are that can be performed and\
+    \ what is known about the user .  These models of system task and user form a central basis for deciding when\
+    \ and how to respond in a specific situation </P>"
+  bio: "<p>Dr. Ted Selker is an Associate Professor at the MIT Media Laboratory, the Director of the Context Aware\
+    \ Computing Lab, co-director of the Caltech/MIT Voting Technology Project, and also of the Counter Intelligence/\
+    \ Design Intelligence special interest group on product design of the future. His work strives to demonstrate\
+    \ that people’s intentions can be recognized and respected by the things we design. His work is recognized for\
+    \ creating demonstrations of a world in which people’s demonstration of desires causes computers to help them\
+    \ across natural and complex domains, such as kitchens, cars, email and voting. This work uses sensors and artificial\
+    \ intelligence in adaptive models of users’ systems and tasks to create keyboardless computers. Ted’s work takes\
+    \ the form of prototype concept products supported by cognitive science research. He particularly works to show\
+    \ how this approach helps product design to bridge communication gaps for technology and people. Ted’s work\
+    \ is also applied to developing and testing user experience technology and security architectures for recording\
+    \ voter intentions securely and accurately.<br>\r\n    <br>\r\n  Prior to joining MIT faculty in November 1999,\
+    \ Ted was an IBM fellow and directed the User Systems Ergonomics Research lab. He has served as a consulting\
+    \ professor at Stanford University, taught at Hampshire, University of Massachusetts at Amherst and Brown Universities\
+    \ and worked at Xerox PARC and Atari Research Labs.</p>\r\n  <p>Ted's research has contributed to products ranging\
+    \ from notebook computers to operating systems. He is known for the design of the TrackPoint in-keyboard pointing\
+    \ device found in many notebook computers, as well as many other innovations at IBM. Ted’s work has resulted\
+    \ in numerous awards, patents, and papers and is often featured by the press. Ted was co-recipient of the Computer\
+    \ Science Policy Leader Award for Scientific American 50 in 2004 and the American Association For People with\
+    \ Disabilities Thomas Paine Award for his work on voting technology in 2006. </p>"
+  video_id: N7zb0EjzFPY
+  speaker_url: http://web.media.mit.edu/%7Eselker/index.htm
+  date: '2007-11-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-11-30
+  photo: true
+- speaker: Brian Lee
+  affiliation: Stanford HCI
+  title: Adaptive Interaction Techniques for Sharing and Reusing Design Resources
+  abstract: "<P>Today's designers generate content both on paper and online. Designers spread\r\ntheir work over\
+    \ physical and digital media, each of which has powerful – but distinct – sets of affordances. Recent work suggests\
+    \ that augmented paper interfaces can marry the ubiquity of paper interactions with the ease of search, annotation,\
+    \ and presentation afforded by digital representation. This dissertation examines novel ways to support and\
+    \ augment the practice of design through sharing and reappropriation of digitally captured design content.<br>\r\
+    \n<br>\r\nThe thesis of this dissertation is that an ecology for design that integrates augmented paper and\
+    \ digital tools can facilitate collaboration between designers and improve the visibility of design resources.\
+    \ Our contributions are twofold: we study actual use of augmented paper tools for capture and access of design\
+    \ content, and we design selection and presentation algorithms for proactive display of design materials.<br>\r\
+    \n<br>\r\nTo investigate the potential value of augmented tools for design, we developed the iDeas design ecology,\
+    \ which integrates physical notebooks with a digital faceted metadata browser that offers explicit annotation\
+    \ and sharing mechanisms, and conducted four studies with student design teams. Our findings indicate that while\
+    \ there are clear benefits to use, such as increased excerpting and sharing of design material, naïve sharing\
+    \ mechanisms carry significant perceived costs to adoption, including concerns<span style=\"color: black;\"\
+    > over permissions</span>, which depress usage.<br>\r\n<br>\r\nThe findings from these studies motivated our\
+    \ second tool, Adaptive Ideas, which explores the use of implicit sharing mechanisms to improve visibility of\
+    \ example design resources. We describe an optimization-based approach to selecting and presenting design material\
+    \ adaptively, using decision-theoretic selection, designer specification, and end-user preference as inputs.\
+    \ Results from two laboratory studies of an example-based web page builder indicate that proactive presentation\
+    \ of examples is useful in helping designers explore and understand spaces of design alternatives.</P>"
+  bio: <p>Brian Lee is a Ph.D. candidate in Computer Science at Stanford University. He studies Human-Computer Interaction,
+    and is advised by Scott Klemmer.</p>
+  video_id: zPR_GlN4fC8
+  speaker_url: http://graphics.stanford.edu/%7Ebalee/
+  date: '2007-12-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2007-12-07
+  photo: true

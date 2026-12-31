@@ -1,0 +1,34 @@
+# The Stanford HCI seminar (CS547), 1990: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 1990
+talks:
+- speaker: Dan Russell
+  affiliation: Xerox PARC
+  title: 'IDE: a system to support instructional design'
+  abstract: "<P> </P>\r\n  <P>Imagine a CAD system for designing and developing instructional\r\n  materials. What\
+    \ would such a system be? IDE -- the Instructional\r\n  Design Environment -- is a hypermedia system built atop\
+    \ an RDBMS\r\n  to assist in analyzing, organizing, designing and developing\r\n  materials for use in education\
+    \ / training. That is, IDE combines\r\n  features of CAD systems and knowledge representation workbenches\r\n\
+    \  into a single -- hopefully easy-to-use -- system. To do this,\r\n  IDE provides a (tailorable) representation\
+    \ for the substance\r\n  of a course, and ways of expressing the rationale for the course\r\n  design. IDE provides\
+    \ an infrastructure for instructional design\r\n  and tools to support work in that structure. Thus, IDE implements\r\
+    \n  a way of articulating the design and development process by providing\r\n  a framework for design. In this\
+    \ talk, I'll spend the first half\r\n  talking about IDE the system: what is it, what's interesting\r\n  about\
+    \ it technically, and what have we done to help designers\r\n  do design. In the second half, I'll talk about\
+    \ the IDE experience:\r\n  why did we build IDE, what is it supposed to do, and what happens\r\n  when groups\
+    \ use IDE in practice.</P>"
+  bio: "<P>Daniel Russell is currently a Member of the Research Staff\r\n  at Xerox Palo Alto Research Center (PARC)\
+    \ in the User Interface\r\n  Group. He is an affiliate member of the Institute for Research\r\n  on Learning\
+    \ (IRL) in Palo Alto, and a visiting lecturer on the\r\n  Engineering and Computer Science faculty of Santa\
+    \ Clara University\r\n  teaching the graduate level Artificial Intelligence sequence\r\n  -- and yes, he uses\
+    \ IDE to help teach this course. His research\r\n  interests revolve around building access tools and interfaces\r\
+    \n  to large, heterogenous databases, cognitive modelling, planning\r\n  and problem-solving. He is not, however,\
+    \ above conducting intensive\r\n  and personal research in culinary matters, music, and bicycling\r\n  science,\
+    \ largely by riding long distances just to see what can\r\n  be seen. Dr. Russell received his B.S. in Information\
+    \ and Computer\r\n  Science from U.C. Irvine, and his M.S. and Ph.D. degrees in Computer\r\n  Science from the\
+    \ University of Rochester. While at Rochester,\r\n  he did work in the neuropsychology of laterality and motor\
+    \ behavior.\r\n  Subsequently, he has published papers in the fields of education,\r\n  foreign language studies,\
+    \ neuropsychology, computer vision, hypermedia,\r\n  intelligent tutoring systems, planning, problem-solving,\
+    \ and\r\n  design support systems.</P>"
+  date: '1990-11-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1990-11-07
+  photo: true

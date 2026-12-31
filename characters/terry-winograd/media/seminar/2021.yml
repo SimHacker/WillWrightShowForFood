@@ -1,0 +1,652 @@
+# The Stanford HCI seminar (CS547), 2021: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2021
+talks:
+- speaker: Eugenia Rho
+  affiliation: Virginia Tech
+  title: Design of Online Environments and the Quality of Democratic Discourse At-Scale
+  abstract: Facilitating democratic discourse, or people's ability to access factual information in service of thoughtful
+    discussion of social issues, is critical for democracies to function properly. However, with the rise of online
+    fake news, misinformation, and political extremism, it is becoming increasingly difficult to have civil conversations
+    on the internet. As a first step to addressing this issue, scholars need to understand how the current design
+    of online environments shapes the ability of people to respectfully engage across social and political differences.
+    In this talk, I call upon two projects to demonstrate how common online design features and practices (such
+    as the use of hashtags and unfiltered comments) directly impact the quality of democratic discourse at-scale.
+    Using natural language processing, statistics, and experimental design, I find that the political reputation
+    of a news platform and the presence of political hashtags in online news articles both affect the quality of
+    discussion on race and gender equality topics. Collectively, these projects are motivated to understand how
+    online spaces can be better designed to foster interaction and discourse that can bridge rather than sharpen
+    social differences.
+  bio: "Eugenia Rho is an assistant professor at Virginia Tech Computer Science. Her research intersects computational\
+    \ social science and human-computer interaction with a focus on applying computational linguistics to understand\
+    \ and improve how people talk to each other.\r\n\r\nBy examining linguistic behavior at-scale through natural\
+    \ language processing (NLP) and experimental design, she demonstrates how technology contributes to the way\
+    \ people consume and discuss information with applications to news consumption, online communities, and institutional\
+    \ contexts. Her research has been published at ACM venues including Conference on Human Factors in Computing\
+    \ Systems (CHI) and Computer Supported Cooperative Work (CSCW). Empirical insights from her research have been\
+    \ shared with the public audience through popular media (The Conversation, Yahoo Finance, Newsweek Japan, Neiman\
+    \ Journalism Lab at Harvard, Quartz, CBS San Francisco Radio, and Radio New Zealand).  \r\n\r\nCurrently, she\
+    \ is spending her time as a postdoc researcher at Stanford Computer Science as part of the NLP group where she\
+    \ applies computational techniques to predict linguistic patterns around escalation in police interactions captured\
+    \ through body-worn cameras. She received her PhD from the School of Information and Computer Sciences at the\
+    \ University of California Irvine and her BA in Political Science from Columbia University."
+  date: '2021-01-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-01-15
+  photo: false
+- speaker: Patrick Carrington
+  affiliation: Carnegie Mellon University
+  title: 'Building Chairables: Designing Technologies for Accessibility and Engagement'
+  abstract: Mobile and wearable technologies offer the promise of great opportunity, connection, new experiences,
+    and natural interactions. However, what happens when these designs do not fully consider the relationship between
+    people and the devices they use? For example, wheelchair users often use and carry multiple mobile computing
+    devices, such as laptops, tablets, and smartphones. Upper body motor impairments or physically restrictive wheelchair
+    frames may limit wheelchair users’ ability to interact with these devices. Designing technology for wheelchair
+    users requires constant negotiation between the user’s needs, technological and functional constraints, and
+    the context in which the technology is used. My research aims to support a broad range of people with diverse
+    abilities as they interact with the world and people around them. I use Chairables to conceptualize the design
+    approach that leverages the affordances of wheelchairs for mobile interaction. Our ongoing research aims to
+    support and empower people with disabilities as they engage in a range of activities, including online social
+    interactions, competitive sports, and mobility.
+  bio: Patrick Carrington is an Assistant Professor in the Human-Computer Interaction Institute in the School of
+    Computer Science at Carnegie Mellon University. He received his Ph.D. at the University of Maryland, Baltimore
+    County, and his research emphasizes the design of systems to support people with diverse abilities. He studies
+    mobile and wearable technology, builds assistive devices, and explores how computing can be used to support
+    empowerment, independence, and improved quality of life. His current projects span topics from accessing digital
+    content and media to developing technologies for athletes with disabilities. Dr. Carrington has multiple conference
+    and journal publications, winning Best Paper and Honorable Mention awards at the CHI and ASSETS conferences.
+  date: '2021-01-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-01-22
+  photo: true
+- speaker: Monroe Kennedy III
+  affiliation: Stanford University
+  title: Considerations for Collaborative Robotics
+  abstract: The field of robotics has evolved over the past few decades. We've seen robots progress from the automation
+    of repetitive tasks in manufacturing to the autonomy of mobilizing in unstructured environments to the cooperation
+    of swarm robots that are centralized or decentralized. These abilities have required advances in robotic hardware,
+    modeling, and artificial intelligence. The next frontier is robots collaborating in complex tasks with human
+    teammates, in environments traditionally configured for humans. While solutions to this challenge must utilize
+    all of the advances of robotics, the human element adds a unique aspect that must be addressed. Collaborating
+    with a human teammate means that the robot must have a contextual understanding of the task as well as all participant's
+    roles. We will discuss what constitutes an effective teammate and how we can capture this behavior in a robotic
+    collaborator.
+  bio: Monroe Kennedy III is an assistant professor in Mechanical Engineering at Stanford University.  He leads
+    the Assistive Robotics and Manipulation laboratory (arm.stanford.edu), which will develop robotic assistants
+    by focusing on combining modeling and control techniques together with machine learning tools. Together, these
+    techniques will improve performance for tasks that are highly dynamic, require dexterity, have considerable
+    complexity and require human-robot collaboration.  Prof. Kennedy received his Ph.D. in Mechanical Engineering
+    and Applied Mechanics and Masters in Robotics at the University of Pennsylvania, advised by Dr. Vijay Kumar,
+    with a focus in robotics in the GRASP Lab.  He was the recipient of GEM and NSF graduate fellowships. During
+    his graduate studies, his research focused on increasing the abilities and effectiveness of robotic mobile manipulators
+    performing complex service tasks in unstructured environments with considerations for working alongside human
+    collaborators.
+  date: '2021-01-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-01-29
+  photo: true
+- speaker: Brian A. Smith
+  affiliation: Columbia University
+  title: 'Designing Assistive Technologies for Agency: Blind-Accessible Video Games and Audio Navigation Tools'
+  abstract: 'Accessibility alone has not been enough to allow visually impaired people (VIPs) to experience the
+    world with the same level of independence and richness as others can. Audio-based assistive technologies such
+    as navigation aids and audio games (audio-only video games) succeed in making navigating and playing games *accessible*
+    to VIPs, but they come far from providing an experience equivalent to what sighted people enjoy. These technologies
+    often act as guides that tell VIPs what to do, but our goal should be to give VIPs the ability to make decisions
+    themselves. In this talk, I will show how to design assistive technologies to foster agency rather than merely
+    acting as a guide. I will show two examples from my new lab, which both to blind-accessible video games: the
+    racing auditory display (RAD), which makes racing video games equivalently accessible to VIPs; and NavStick,
+    which gives users the ability to “look around” within virtual worlds. I will also discuss the implications that
+    these systems have on real-world navigation.'
+  bio: "Brian A. Smith is an Assistant Professor of Computer Science at Columbia University, where he directs the\
+    \ Computer-Enabled Abilities Laboratory (CEAL). He is also a Research Scientist in Snap Inc.’s HCI Research\
+    \ group. His research goal is to develop computers that can grant people new abilities, abilities that help\
+    \ people better experience the world. His research approach is interdisciplinary and incorporates AI,  accessibility,\
+    \ computer vision, game design, and social computing.\r\n\r\nBrian received his Ph.D. in Computer Science from\
+    \ Columbia University. Prior to joining Columbia and Snap, he worked at Google Research and several small game\
+    \ development studios."
+  date: '2021-02-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-02-05
+  photo: true
+- speaker: Martez Mott
+  affiliation: Microsoft Research
+  title: Accessible Virtual Reality for People with Limited Mobility
+  abstract: Virtual reality (VR) offers new and compelling ways for users to interact with digital content. VR provides
+    immersive experiences that can be beneficial in various domains, such as gaming, training simulations, education,
+    communication, and design. As VR technologies continue to mature, and as commercial VR systems continue to grow
+    in popularity, an opportunity exist to understand how to incorporate accessibility as a fundamental component
+    in the design of VR systems and applications. This talk will describe ongoing research to understand and eliminate
+    accessibility barriers that prevent people with limited mobility from engaging with VR.
+  bio: Martez Mott is a Senior Researcher in the Ability Group at Microsoft Research. His research is focused on
+    designing, implementing, and evaluating intelligent interaction techniques that improve the accessibility of
+    computing devices for people with diverse motor and sensory abilities. His current research focuses on identifying
+    and overcoming accessibility barriers embedded in the design of virtual and augmented reality systems. Martez
+    is passionate about improving diversity in the CS and HCI communities. He co-chaired the 2020 CHIMe Workshop,
+    is serving on the steering committee for CHIMe 2021, and co-created the Black Researchers @ MSR group. Martez
+    received his Ph.D. in Information Science from the Information School at the University of Washington. Prior
+    to attending UW, he received his B.S. and M.S. in Computer Science from Bowling Green State University.
+  date: '2021-02-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-02-12
+  photo: false
+- speaker: Erin Hoffman-John
+  affiliation: Stadia
+  title: Machine Learning for Designers
+  abstract: Machine learning is the next great technological revolution, working hand-in-hand with distributed datacenter
+    technology to achieve a paradigm shift in computing over the next decade. We often discuss machine learning
+    and AI technologies in pure engineering terms -- this talk will posit how to think about ML from a design perspective,
+    and why it is critically important for us to do so.
+  bio: Erin is currently Head of Creative for Stadia R&D, the gameplay research and development team for the streaming
+    video games platform called Stadia. Stadia R&D produces prototypes aimed at unlocking the potential of cloud
+    based games for game developers to create new kinds of game experiences. Prior to Stadia she was a game designer,
+    speaker/professor, and author for orgs including Carnegie Mellon University, Konami, DreamWorks, Zynga, GlassLab,
+    and Simutronics.
+  date: '2021-02-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-02-19
+  photo: false
+- speaker: Sherry Ruan
+  affiliation: Stanford University
+  title: 'Thesis Defense: Smart Tutoring Through Conversational Interfaces'
+  abstract: "In the well-known two sigma problem introduced in 1984, Bloom found that students tutored by a one-on-one\
+    \ expert tutor achieved a learning outcome two standard deviations higher than those taught using traditional\
+    \ classroom methods. Since one-on-one tutoring is too costly to scale up to the majority of students, technology-based\
+    \ solutions have been suggested as promising solutions to simulate one-on-one human tutoring experiences. However,\
+    \ current automated computer-based tutors still primarily consist of learning\r\n activities with limited interactivity\
+    \ such as multiple-choice questions, review-and-flip flash cards, and listen-and-repeat practices. These tutors\
+    \ tend to be unengaging and thus their effectiveness typically relies on students’ desire to learn. With recent\
+    \ advances in artificial intelligence (AI), we now have the potential to create conversation-based tutoring\
+    \ systems with the ability to provide personalized feedback to make learning more engaging and effective and\
+    \ eventually help bridge the gap between one-on-one human tutoring and computer-based tutoring. \r\n\r\nIn this\
+    \ dissertation, I present the design, development, and testing of four AI-based conversational tutoring systems\
+    \ that personalize learning for adults and children. For adult learning, I present two systems: QuizBot for\
+    \ helping college students learn factual knowledge and EnglishBot for tutoring second language learners in speaking\
+    \ English. For child learning, I present two systems embedding conversational tutors into narrative stories\
+    \ to supplement elementary school students’ math learning: the first implemented using Wizard-of-Oz techniques\
+    \ and the second powered by online reinforcement learning algorithms. I conducted human evaluations with over\
+    \ 500 students using these tutoring systems to better understand how humans interact with AI in these educational\
+    \ systems. Our results show that, compared to current learning systems, conversation-based tutoring systems\
+    \ that leverage new natural language processing and reinforcement learning techniques to provide adaptive feedback\
+    \ can engage students more, motivate them to spend more time using tutoring systems, and improve student learning\
+    \ outcomes."
+  bio: Sherry (Shanshan) Ruan is a Ph.D. candidate in Computer Science at Stanford University, where she is advised
+    by James Landay. Her research lies at the intersection of human-computer interaction and artificial intelligence
+    with a focus on designing and building smart tutoring systems to improve student learning. Her work has been
+    published in academic outlets such as CHI, UbiComp, IUI, IDC, LAS, and AAAI, and featured in media outlets such
+    as NPR and WEF. Sherry received her B.Sc. in Mathematics and Computer Science from McGill University in Canada.
+  date: '2021-02-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-02-26
+  photo: false
+- speaker: Ken Holstein
+  affiliation: Carnegie Mellon University
+  title: Designing for Human - AI Complementarity
+  abstract: "AI systems are increasingly used to support human work in richly social contexts such as education,\
+    \ healthcare, and social work. To ensure that AI systems do more good than harm, it is critical that they are\
+    \ designed to bring out the best of human ability while also helping to overcome human limitations. In some\
+    \ cases, AI has the potential to help humans scale the delivery of services, make more equitable decisions,\
+    \ and free up human time for more meaningful activities. Yet if not carefully designed, AI systems risk rigidly\
+    \ scaling practices without sensitivity to local context, propagating harmful inequities, or automating away\
+    \ valuable human–human interactions. \r\n\r\nIn this talk, I will share work towards the design of systems that\
+    \ combine complementary strengths of human and AI decision-making, across two main research strands: 1) co-designing\
+    \ effective human–AI partnerships for K-12 education and 2) supporting fairer decision-making in human–AI systems.\
+    \ As a case study, I will first discuss insights from the co-design, development, and field evaluation of Lumilo,\
+    \ a form of real-time, wearable augmentation for K-12 teachers who work with AI tutors in the classroom. Then,\
+    \ I will share research exploring commercial product teams’ challenges and needs for support in developing fairer\
+    \ AI systems. Finally, I will discuss some ongoing research directions within my group, exploring core challenges\
+    \ in designing for human–AI complementarity."
+  bio: 'Ken Holstein is an Assistant Professor in the Human–Computer Interaction Institute at Carnegie Mellon University
+    and director of the Co- Augmentation, Learning, & AI (CoALA) Lab: https://www.thecoalalab.com/. Their group
+    creates and studies human–AI collaborative systems to support fundamentally human forms of work (i.e., ones
+    projected to resist full automation, such as care-based, creative, and social work). In their work, they typically
+    partner with relevant stakeholders in real-world contexts to co-design and build novel human–AI systems that
+    draw upon complementary strengths of human and AI decision-makers. Finally, they conduct field studies to understand
+    the dynamics and impacts of human–AI collaborations in real-world contexts.'
+  date: '2021-03-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-03-05
+  photo: false
+- speaker: Ishtiaque Ahmed
+  affiliation: University of Toronto
+  title: 'Designing for Voice: Access, Autonomy, and Justification Questions in Designing Computing Technologies
+    with Marginalized Communities'
+  abstract: The benefits of computing are often confined within the populations with certain privileges. Those benefits
+    rarely reach billions of underprivileged lives around the world fighting extreme poverty, illiteracy, gender
+    discrimination, forced migration, and various other exploitations and marginalization. The services that are
+    available through computing often fail to address their needs and constraints. My research with various marginalized
+    communities in the Indian subcontinent over the last twelve years has revealed how this failure is often associated
+    with some of the core issues of computing, including access, autonomy, and justification. In this talk, I will
+    explain these three topics by describing three projects that I have been working on, each of which involves
+    ethnography and design work with marginalized communities in Bangladesh, India, Pakistan, and Canada. My talk
+    will focus on how access to computing becomes limited by the imposition of colonial perspectives, how autonomy
+    over a digital platform is curtailed by discriminatory standards, and how computing technologies often silence
+    local voices by using western scientific rationalities. In this talk, I will further demonstrate how my design
+    research explores possible ways to strengthen the voice of marginalized communities by focusing on local values,
+    participation, and pluralism.
+  bio: Syed Ishtiaque Ahmed is an Assistant Professor of Computer Science at the University of Toronto. He directs
+    the ‘Third Space” research group in the “Dynamics Graphics Project (DGP)” Lab. He conducts research in the intersection
+    between Human-Computer Interaction (HCI) and Information and Communication Technology and Development (ICTD).
+    His research focuses on the design challenges around ‘voice’, which he defines through access, autonomy, and
+    accountability. Most of his research is situated in the Indian subcontinent, where he conducted ethnography
+    and design studies with many underprivileged communities including readymade garments factory workers, evicted
+    slum dwellers, rickshaw drivers, mobile phone repairers, and victims of sexual harassment. His current work
+    has expanded from there and is also addressing pressing concerns of the marginalization in Iran, Iraq, Turkey,
+    China, Canada, and the US. Ishtiaque is a Bangladeshi citizen and Canadian resident. He received his PhD and
+    Masters from Cornell University in the USA, and his Bachelor from BUET in Bangladesh. He received the International
+    Fulbright Science and Technology Fellowship in 2011, Intel Science and Technology Center for Social Computing
+    graduate Fellowship in 2014, Connaught Early Researcher Award in 2018, and Fulbright Centennial Fellowship in
+    2019. He has also received multiple awards for best research papers in top computer science conferences including
+    CHI and CSCW. His research has been funded by all three branches of Canadian tri-council research (NSERC, CIHR,
+    SSHRC), NSF, NIH, Google, Microsoft, Facebook, Intel, Samsung, the World Bank, UNICEF, and UNDP, among others.
+  date: '2021-03-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-03-19
+  photo: true
+- speaker: Nicole Ellison
+  affiliation: University of Michigan
+  title: 'Why we don''t click: Interrogating the relationship between viewing and clicking in social media contexts
+    by exploring the ''non-click'''
+  abstract: 'Scholarship on well-being outcomes of social media use highlights two key mechanisms: social comparison
+    (associated with viewing social media content) and social connectedness (enhanced by direct interaction facilitated
+    by social media platforms). This literature often characterizes view-based social media practices as passive
+    use, contrasting it with more desirable, interactive active use such as clicking. However, we lack deep understanding
+    of how users experience viewing and clicking practices and the empirical relationship between them. In this
+    talk I will highlight findings from a study that employed a combination of eye tracking, survey, and interview
+    methods (N=42) to investigate the *non-click* - instances where people intentionally and thoughtfully withhold
+    from clicking on content they spend time viewing. I will discuss implications of this work for researchers,
+    users, and designers.'
+  bio: Nicole B. Ellison is the Karl E. Weick Collegiate Professor of Information in the School of Information at
+    the University of Michigan. She received her PhD in Communication Theory and Research from USC's Annenberg School.  Nicole's
+    research has explored social and interpersonal aspects of online technologies and computer-mediated communication,
+    including research on self-presentational strategies used by online dating participants; the role of social
+    media in reshaping college access patterns for low-income and first-generation college students; and the ways
+    in which users employ the communication affordances of Facebook to exchange social and informational support
+    with members of their network. She enjoyed her months at CASBS last year until COVID joined the chat.
+  date: '2021-04-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-04-02
+  photo: false
+- speaker: Daniela Rosner
+  affiliation: University of Washington
+  title: Reckoning with Design
+  abstract: In this talk, I foreground situated histories always present but too often suppressed by design practices.
+    Drawing on examples ranging from classroom experiments to collective action, I show that design impacts our
+    everyday lives, often in small ways, along existing lines of inequity. Design methods tend to produce solutions
+    that carry the problems with them. But they also create opportunities for noticing and addressing injustices.
+    They show us that sitting with tension is an important part of working toward something new.
+  bio: 'Daniela Rosner is an Associate Professor in Human Centered Design & Engineering (HCDE) at the University
+    of Washington and co-director of the Tactile and Tactical Design (TAT) Lab. Her research investigates the social,
+    political, and material circumstances of technology development and use. In this work, she focuses on sites
+    historically marginalized within engineering cultures such as electronics maintenance and needlecraft. Rosner''s
+    work has produced several best paper nominations and awards and appeared in Public Culture, New Media & Society,
+    and other journals, conference proceedings, and edited volumes. She is the author of Critical Fabulations: Reworking
+    the Methods and Margins of Design (MIT Press). Her work has been supported by multiple awards from the U.S.
+    National Science Foundation, including an NSF CAREER award. Rosner earned her Ph.D. from the University of California,
+    Berkeley. She also holds a BFA in Graphic Design from the Rhode Island School of Design and an MS in Computer
+    Science from the University of Chicago. Rosner serves as an Editor-in-Chief of Interactions magazine, a bimonthly
+    publication of ACM SIGCHI.'
+  date: '2021-04-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-04-09
+  photo: false
+- speaker: Charlton McIlwain
+  affiliation: New York University
+  title: What is Anti-Racist Technology?
+  abstract: Anti-Racism has become a new buzzword among those looking for more strident ways to push back against
+    racial discrimination and press for racial justice, but it is clear from early evidence that efforts to define
+    and execute so called "anti-racist technology" are already heading off track; some target anti-racist workplace
+    cultures in tech companies, while others focus on diminishing elements of "unconscious bias" within individual
+    employees at tech companies, while others target seemingly random forms of information or seek to correct racially
+    problematic language (like master/slave). I will define and discuss Anti-Racist technology as that which addresses
+    specific, systemic, structural and institutional elements of racism in specific domains of life. I will briefly
+    illustrate this with an example from the domain of housing and mortgage lending in the U.S.
+  bio: 'Author of the new book, Black Software: The Internet & Racial Justice, From the Afronet to Black Lives Matter,
+    Charlton McIlwain is Vice Provost for Faculty Development & Engagement at New York University, and Professor
+    of Media, Culture, and Communication at NYU Steinhardt. His work focuses on the intersections of computing technology,
+    race, inequality, and racial justice activism. He has served as an expert witness in landmark U.S. Federal Court
+    cases on reverse redlining/racial targeting in mortgage lending, and recently testified before the U.S. House
+    Committee on Financial Services about the impacts of automation and artificial intelligence on the financial
+    services sector. He writes regularly for outlets such as The Guardian, Slate''s Future Tense, MIT Technology
+    Review and other outlets about the intersection of race and technology. McIlwain is the founder of the Center
+    for Critical Race & Digital Studies, heads NYU''s Alliance for Public Interest Technology and is NYU''s Designee
+    to the Public Interest Technology University Network.'
+  date: '2021-04-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-04-16
+  photo: false
+- speaker: Ranjay Krishna
+  affiliation: Stanford University
+  title: Visual Intelligence from Human Learning
+  abstract: "At the core of human development is the ability to adapt to new, previously unseen stimuli. We comprehend\
+    \ new situations as a composition of previously seen information and ask one another for clarification when\
+    \ we encounter new concepts. Yet, this ability to go beyond the confounds of their training data remains an\
+    \ open challenge for artificial intelligence agents. My research designs visual intelligence to reason over\
+    \ new compositions and acquire new concepts by interacting with people. My talk will explore these challenges\
+    \ and present the two following lines of work:\r\n\r\nFirst, I will introduce scene graphs, a cognitively-grounded,\
+    \ compositional visual  representation. I will discuss how to integrate scene graphs into a variety of computer\
+    \ vision tasks, enabling models to generalize to novel compositions from a few training examples. Since our\
+    \ introduction of scene graphs, the Computer Vision community has developed hundreds of scene graph models and\
+    \ utilized scene graphs to achieve state-of-the-art results across multiple core tasks, including object localization,\
+    \ captioning, image generation, question answering, 3D understanding, and spatio-temporal action recognition.\r\
+    \n\r\nSecond, I will introduce a framework for socially situated learning. This framework pushes agents beyond\
+    \ traditional computer vision training paradigms and enables learning from human interactions in online social\
+    \ environments. I will showcase a real-world deployment of our agent, which learned to acquire new visual concepts\
+    \ by asking people targeted questions on social media. By interacting with over 230K people over 8 months, our\
+    \ agent learned to recognize hundreds of new concepts. This work demonstrates the possibility for agents to\
+    \ adapt and self-improve in real-world social environments."
+  bio: Ranjay Krishna is a 5th-year Ph.D. candidate at Stanford University, where he is co-advised by Fei-Fei Li
+    and Michael Bernstein. His research lies at the intersection of computer vision and human-computer interaction;
+    it draws on ideas from behavioral and social sciences to improve visual intelligence. He is also an instructor
+    at Stanford, where he teaches an undergraduate course on Computer Vision and graduate  course on Convolutional
+    Neural Networks. He has a M.Sc. from Stanford University. Before that, he conferred a B.Sc. with a double major
+    in Electrical Engineering and in Computer Science from Cornell University. In the past, he has interned at Google
+    AI, Facebook AI Research, and Yahoo Research.
+  date: '2021-04-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-04-23
+  photo: true
+- speaker: Kasper Hornbaek
+  affiliation: University of Copenhagen
+  title: The Theory Predicament in HCI
+  abstract: Nothing is as practical as a good theory. Or so they say. Yet, the field of human-computer interaction
+    (HCI) lacks theory. We rarely build theory, routinely design user interfaces without using theory, and often
+    add empirical findings to the literature without connecting them to existing theory. This situation hurts our
+    field by preventing cumulative knowledge building and by leaving central questions unanswered (say, about usability
+    or interaction). In this talk, I will substantiate these claims and discuss some ways forward for theory building
+    and theory use in HCI.
+  bio: Kasper Hornbæk received his M.Sc. and Ph.D. in Computer Science from the University of Copenhagen, in 1998
+    and 2002, respectively. Since 2014 he has been a professor in computer science at the University of Copenhagen.
+    His core research interest is human-computer interaction, including usability research, shape-changing interfaces,
+    large displays, body-based user interfaces, and information visualization. He serves on the editorial board
+    of ACM Transactions on Human-computer Interaction and has served for more than 10 years as an associate chair
+    for ACM Conference on Human Factors in Computing, CHI. In 2020, he was inducted to the CHI Academy. More information
+    at kasperhornbaek.dk.
+  date: '2021-04-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-04-30
+  photo: true
+- speaker: Amy Bruckman
+  affiliation: Georgia Institute of Technology
+  title: Should you believe Wikipedia? An introduction to social and virtue epistemology, with questions about the
+    utility of philosophy for HCI researchers
+  abstract: How do we know what is "true"?  Understanding the fundamental nature of truth and knowledge are increasingly
+    critical for HCI researchers.  In this talk, I'll introduce ideas from social and virtue epistemology, and explain
+    their relevance for us as designers of socio-technical systems, and as teachers of future computing professionals.
+  bio: Amy Bruckman is Professor and Senior Associate Chair in the School of Interactive Computing at the Georgia
+    Institute of Technology. Her research focuses on social computing, with interests in online collaboration, social
+    movements, content moderation, and internet research ethics. Bruckman received her Ph.D. from the MIT Media
+    Lab in 1997. She is a Fellow of The ACM and a member of the SIGCHI Academy.  Her book "Should You Believe Wikipedia?
+    Online Community Design and the Social Construction of Knowledge" will be published by Cambridge University
+    Press in 2021.
+  date: '2021-05-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-05-07
+  photo: true
+- speaker: Danae Metaxa
+  affiliation: Stanford University
+  title: Bias and Representation in Sociotechnical Systems
+  abstract: "Algorithms play a central role in our lives today, mediating our access to civic engagement, social\
+    \ connections, employment opportunities, news media and more. While the sociotechnical systems deploying these\
+    \ algorithms--search engines, social networking sites, and others--have the potential to dramatically improve\
+    \ human life, they also run the risk of reproducing or intensifying social inequities and tensions. In my research,\
+    \ I ask whether and how these systems are biased and how those biases impact users, towards the aim of building\
+    \ better sociotechnical systems. \r\n\r\nUnderstanding sociotechnical systems and their effects requires a combination\
+    \ of computational and social techniques. In this talk, I will describe my work conducting algorithm audits\
+    \ and randomized controlled user experiments to study representation and bias. For example, by auditing gender\
+    \ and race in image search results for common U.S. occupations and comparing to baselines in the U.S. workforce\
+    \ we find that marginalized people are underrepresented relative to their workforce participation rates. When\
+    \ measuring people's responses to synthetic search results in which the gender and racial composition are manipulated,\
+    \ however, we see that the effect of diverse image search results is complex and mediated by the user's own\
+    \ identity. I will also touch on extensions of this strategy in other domains, such as my algorithm audit of\
+    \ partisan political media in web search results, and my most recent work building tools to make such work more\
+    \ accessible and sustainable for researchers."
+  bio: Danaë Metaxa (they/them) is a PhD candidate in Computer Science at Stanford University, advised by James
+    Landay (Computer Science) and Jeff Hancock (Communication). A member of the Human-Computer Interaction group
+    and Social Media Lab, Danaë's research interests focus on sociotechnical systems and their effects on users
+    in high-stakes social contexts like employment and politics. Danaë has also been a fellow with the McCoy Center
+    for Ethics in Society and the winner of an NSF Graduate Research Fellowship. Next year Danaë will join Stanford's
+    Center for Philanthropy and Civil Society as a postdoctoral scholar with the Program on Democracy and the Internet,
+    and the following year will be an assistant professor of Computer and Information Science at the University
+    of Pennsylvania, with a secondary appointment in the Annenberg School for Communication.
+  date: '2021-05-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-05-14
+  photo: false
+- speaker: Alexandra Ion
+  affiliation: Carnegie Mellon University
+  title: 'Interactive structures: Advancing the next material revolution by broadening participation'
+  abstract: "We investigate and develop interactive computational design tools that enable digital fabrication of\
+    \ complex structures for novice users. Interactive structures embed functionality within their geometry such\
+    \ that they can react to simple input with complex behavior. Such structures enable materials that can, e.g.,\
+    \ embed robotic movement, can perform computations, or communicate with users.\r\n\r\nWe focus on material discovery\
+    \ by broadening participation. We develop optimization-based interactive design tools that enable novices to\
+    \ contribute their creativity and experts to apply their intuition in order to foster the advancement of high-tech\
+    \ materials. We investigate the entire pipeline, i.e., their mechanical structure, the algorithms for efficient\
+    \ design, the unforeseen application areas and fabrication methods."
+  bio: Alex is an Assistant Professor at the Human-Computer Interaction Institute at Carnegie Mellon University's
+    School of Computer Science, where she directs the Interactive Structures lab. Her research and expertise lie
+    at the intersection of human-computer interaction, computational fabrication and material engineering. Her work
+    has been published in and awarded by premier venues, including ACM UIST and CHI.
+  date: '2021-05-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-05-28
+  photo: false
+- speaker: Michael Nebeling
+  affiliation: University of Michigan
+  title: Extended Reality for Everybody
+  abstract: Technical advances in virtual, augmented reality, and mixed reality (XR) have paved the way for these
+    technologies to become increasingly mainstream technologies; however, there is still a high barrier to entry
+    and creating new XR applications is difficult and time-consuming with existing methods and tools. In this talk,
+    I will present novel methods and tools designed for novice XR creators to design usable, safe, and inclusive
+    XR experiences. This includes conceptual frameworks to navigate the landscape of XR technologies and tools;
+    methods for building security and privacy considerations into the design process; and prototyping tools to accelerate
+    design and development. Drawing from my research and ongoing work with the U-M wide XR initiative, I will share
+    examples of how to enable instructors to incorporate XR technologies into teaching and learning and will discuss
+    key challenges to wider adoption of XR in education.
+  bio: Michael Nebeling is an Assistant Professor of Information at the University of Michigan, where he leads the
+    Information Interaction Lab (https://mi2lab.com), an HCI research group focused on virtual, augmented, and mixed
+    reality applications. He is XR Faculty Innovator-in-Residence with the U-M wide XR Initiative and created the
+    XR MOOC series (https://xrmooc.com), a three-course AR/VR specialization on Coursera. He is active in the ACM
+    CHI and UIST conferences, currently as UIST 2021 Program co-chair. His research has contributed new techniques,
+    tools, and technologies to make AR/VR interface development easier and faster; established principles, methods,
+    and tools for the design, development, and evaluation of multi-device and cross-device user interfaces; and
+    demonstrated how to use crowdsourcing to create adaptive user interfaces, design gesture recognizers, or even
+    write a paper from your smartwatch. He joined U-M in 2016 after completing a postdoc in the HCI Institute at
+    Carnegie Mellon University and a PhD in the Department of Computer Science at ETH Zurich.
+  special_location: Remote
+  date: '2021-10-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-10-01
+  photo: true
+- speaker: Marshini Chetty
+  affiliation: University of Chicago
+  title: Imagine All The People On A Trustworthy Internet
+  abstract: "Imagine a world where the Internet caters to all types of users and hosts trustworthy content. Right\
+    \ now, this world seems far off for many reasons. For instance, this world would require us to think more broadly\
+    \ of user needs beyond an 'average' tech-savvy adult user - one who is assumed to be always online with a reliable\
+    \ Internet connection. Moreover, this world would require us to host content that is not misleading or manipulative\
+    \ in some way - content that can be evaluated at face value by various users. To\r\nachieve this lofty goal,\
+    \ we first need to deeply understand and catalogue different types of Internet users’ needs and also develop\
+    \ ways to assess and make misleading online content more apparent to end-users.\r\n\r\n\r\nIn this talk, I will\
+    \ present a set of case studies from my research lab that helps further the goal of a trustworthy Internet for\
+    \ all. I will describe various projects geared at understanding a wide variety of Internet users’ needs for\
+    \ online privacy and security\r\nin different contexts from children to those in developing contexts. I will\
+    \ also describe work to determine different kinds of misleading content online such as 'dark patterns' and disguised\
+    \ advertisements and show solutions to help users to better evaluate this content. These case studies will demonstrate\
+    \ how important it is to study the privacy and security needs of those who do not fit the “average” user mold\
+    \ and demonstrate possible solutions for helping users gain more trust in information on the Internet. I conclude\
+    \ with open questions for imagining an Internet which is more trustworthy and inclusive to all people."
+  bio: "Marshini Chetty is an assistant professor in the Department of Computer Science at the University of Chicago\
+    \ where she directs the Amyoli\r\nInternet Research Laboratory (AIR lab). She specializes in human-computer\
+    \ interaction, usable privacy and security, and ubiquitous computing. Her work has won best paper and honorable\
+    \ mention awards at SOUPS, CHI, and CSCW, and she was a co-recipient of the Annual Privacy Papers for Policymakers\
+    \ award. Her research has been featured in the NYTimes, CNN, Washington Journal, BBC, Chicago Tribune, The Guardian,\
+    \ WIRED, and Slashdot. She has received generous funding from the National Science Foundation, through grants\
+    \ and a CAREER award, as well as the National Security Agency, Facebook, and multiple Google\r\nFaculty Research\
+    \ Awards."
+  special_location: Remote
+  date: '2021-10-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-10-08
+  photo: true
+- speaker: Kosa Goucher-Lambert
+  affiliation: University of California, Berkeley
+  title: Discovering Inspirational Examples in Engineering Design Using Computational, Behavioral, and Neuroimaging
+    Techniques
+  abstract: What can studies of human cognition teach us about creativity and design? What makes a computational
+    system “useful” to humans during design tasks? This talk will describe our recent work investigating creativity
+    and inspiration within the context of engineering design. The majority of the talk will focus on a series on
+    complementary studies we conducted on analogical reasoning and concept generation in early-stage design. Here,
+    I will introduce the concept of analogical reasoning and its role in helping designers develop more innovative
+    solutions (e.g., creative, feasible, etc.). I will show some of the methods we have developed to discover useful
+    inspirational stimuli using both human powered (e.g., crowdsourced) and computational techniques. Next, the
+    talk will cover collaborative studies we conducted with cognitive neuroscientists to help uncover the cognitive
+    states of analogical reasoning during design ideation. The talk will close with a discussion of how this work
+    inspired a variety of our ongoing projects focused on the development of new, data-driven tools that enhance
+    human capabilities in design. For example, we are working on techniques that help designers to discover useful
+    sources of inspiration using a variety of input modalities, including, sketch, 3D CAD models, and textual descriptions.
+  bio: Kosa Goucher-Lambert is an Assistant Professor of Mechanical Engineering at the University of California,
+    Berkeley, where he directs the Cognition and Computation in Design (Co-Design) Lab. He is an Affiliate Faculty
+    member in the Jacobs Institute of Design Innovation and the Berkeley Institute of Design. Kosa received his
+    B.A (2011) in Physics from Occidental College, and his M.S. (2014) and Ph.D. (2017) in Mechanical Engineering
+    from Carnegie Mellon University. His research primarily focuses on understanding the mechanisms that allow both
+    humans and computers to excel at design tasks and leveraging this information to develop the next generation
+    of methods and tools that fundamentally improve the design process. Kosa was a recipient of the NSF GRFP Award,
+    ASME IDETC Design Theory and Methodology Best Paper Award (2014 and 2020), International Conference on Engineering
+    Design Reviewers Favorite Award (2015, 2017, 2019), and 2019 Excellence in Design Science Award.
+  special_location: In Person
+  date: '2021-10-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-10-15
+  photo: true
+- speaker: Hari Subramonyam
+  affiliation: Stanford University
+  title: Rethinking the AI-UX Boundary for Designing Human-AI Experiences
+  abstract: 'In conventional software development, the boundary between user experience (UX) design and engineering
+    is well defined: designers create specifications based on end-user needs, then engineers build to those specifications.
+    However, AI application design poses a challenge to this "separation of concerns." Emerging Human-AI guidelines
+    show that human-centered design extends beyond the user interface and into the design of AI sub-components and
+    training data, thus ''puncturing'' this separation. In this talk, I will share insights about collaboration
+    challenges at the AI-UX boundary and discuss approaches to operationalize the vision for human-centered AI.
+    Based on studies with industry practitioners, I will describe how "leaky" abstractions afford collaboration
+    across expertise boundaries and discuss the critical role of end-user data in generating both AI and UX design
+    specifications. Finally, I will present an approach for prototyping AI-powered interfaces for diverse users
+    and use contexts by directly incorporating end-user data and machine learning models within UX workflows.'
+  bio: Hari Subramonyam is an Assistant Professor (Research) at the Graduate School of Education and a Faculty Fellow
+    at Stanford's Institute for Human-Centered AI. He is also a member of the HCI Group at Stanford. Hari's research
+    focuses on augmenting critical human tasks (such as learning, creativity, and sensemaking) with AI by incorporating
+    principles from cognitive psychology. He also investigates support tools for multidisciplinary teams to co-design
+    Human-Centered AI. By combining technical HCI work with qualitative studies of AI software development in practice,
+    he brings multiple perspectives to bear on the cross-disciplinary problem of HAI. Hari received his Ph.D. in
+    Information from the University of Michigan School of Information. He also holds an M.S. from Michigan and B.E.
+    from Visvesvaraya Technological University in India.
+  special_location: In Person
+  date: '2021-10-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-10-22
+  photo: true
+- speaker: Phoebe Sengers & Kaiton Williams
+  affiliation: Cornell University & Impact America Fund
+  title: Speculation and the Design of Development
+  abstract: How do we make futures from the margins? In HCI, speculation is often framed as a tactic for expert
+    designers from the global North to open new spaces for innovation. In this work, we ask how our understandings
+    of speculation shift if we consider its progenitors to be those on the postcolonial periphery. Drawing on postcolonial
+    anthropology and research through design, we analyze two historical cases of technology-infused development
+    projects in Jamaica and in the Canadian province of Newfoundland and Labrador. The political leadership of both
+    these British ex-colonies invested heavily in state-sponsored projects that leveraged technological imaginaries
+    to envision modern futures as developed states. These imaginaries were bold, risky, and never realized. Viewing
+    these projects as forms of vernacular speculative design, we find that speculation in these contexts is simultaneously
+    constrained by, drawing on, and breaking out of imaginations of technological innovation arising from the global
+    North. We will explore the implications of these perspectives for using speculation for the benefit of historically
+    marginalized Black communities in the US.
+  bio: "Phoebe Sengers (left photo) is an associate professor in Information Science and Science & Technology Studies\
+    \ at Cornell University. Her work integrates ethnographic and historical analysis of the social implications\
+    \ of technology with design methods to suggest alternative future possibilities. Her group explores rural, working-class\
+    \ and global South experiences of technologies, traces the emerging entanglements between people and data, and\
+    \ uses design to speculate about alternative pasts and futures. At Cornell, she leads the Culturally Embedded\
+    \ Computing group. She led the Cornell campus of the Intel Science & Technology Center for Social Computing,\
+    \ has been a Fulbright Fellow, a Fellow in the Cornell Society for the Humanities, and a Public Voices Fellow,\
+    \ and received an NSF CAREER award. She holds an interdisciplinary PhD in Artificial Intelligence and Cultural\
+    \ Theory from Carnegie Mellon University.\r\n\r\nKaiton Williams (right photo) is the \"Cultural Technologist\"\
+    \ and Director of Research at Impact America Fund, a social impact venture capital firm focused on investments\
+    \ that help increase the economic agency and power of low income communities of color in the US. At the fund,\
+    \ he's particularly focused on the opportunities and challenges in connecting community-oriented design research\
+    \ with early stage tech entrepreneurship. Kaiton earned his Ph.D. in Information Science from Cornell University\
+    \ in 2017, where his ethnographic research focused on the experiences of tech entrepreneurs building products\
+    \ for and from communities outside of Silicon Valley's \"normal.\" He also held senior engineering and architecture\
+    \ roles at Microsoft for over a decade, where he helped build and manage early web applications for over a billion\
+    \ users, and received his B.Sc. in Electrical and Computer Engineering from Morgan State University."
+  special_location: Remote
+  date: '2021-10-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-10-29
+  photo: true
+- speaker: Danielle Szafir
+  affiliation: University of North Carolina - Chapel Hill
+  title: Driving Exploratory Visualization through Perception & Cognition
+  abstract: Visualizations allow analysts to rapidly explore and make sense of their data. The ways we visualize
+    data directly influence the conclusions we draw and decisions we make; however, our knowledge of how visualization
+    design influences data analysis is largely grounded in heuristics and intuition. My research instead empirically
+    models how people interpret visualized data to understand limitations in current visualization systems. We use
+    these results to develop novel visualization systems that support accurate analysis of complex data and better
+    scale to the needs of modern analytics challenges by incorporating interactive statistical analytics and immersive
+    display technologies to increase the accessibility, scalability, and pervasiveness of data-driven reasoning.
+    In this talk, I will discuss our efforts towards improving exploratory data analysis tools across a variety
+    of domains, including self-advocacy and emergency response.
+  bio: 'Danielle Albers Szafir is an Assistant Professor of Computer Science at the University of North Carolina-Chapel
+    Hill. Prior to joining the department, she was an Assistant Professor of Computer Science, an Affiliate Professor
+    of Information Science and Aerospace Engineering, and a Fellow in the ATLAS Institute and Institute of Cognitive
+    Science at the University of Colorado Boulder. Her research, which sits at the intersection of information visualization,
+    data science, and cognitive science, has been integrated into leading tools such as D3 and Tableau and received
+    best paper awards at IEEE VIS, IEEE VR, ACM CHI, and IS&T CIC. She was named to the Forbes 30 Under 30: Science
+    list in 2018 and received the NSF CAREER Award in 2021. Her work is funded by the NSF, U.S. Air Force, J.P.
+    Morgan Chase, U.S. Space Force, and DHHS. She received a B.S. in Computer Science at the University of Washington
+    as a NASA Space Grant Scholar and a Ph.D. in Computer Sciences at the University of Wisconsin-Madison.'
+  special_location: Remote
+  date: '2021-11-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-11-05
+  photo: true
+- speaker: Marcelo Worsley
+  affiliation: Northwestern University
+  title: 'Multimodal Interfaces for Equity: Exploring opportunities for more equitable and inclusive learning through
+    multimodal technology'
+  abstract: Innovations in multimodal technology continue to push the boundaries on how humans interact with one
+    another and their world around them. However, few of these innovations are centrally driven by questions of
+    equity, diversity, or inclusion. In this talk I describe some of my on-going research to leverage multimodal
+    technologies in ways that foster creativity among youth, support people with disabilities and allow researchers
+    to better understand student learning in non-traditional learning environment.  Ostensibly, I will highlight
+    opportunities for multimodal technologies to simultaneously support researchers and end-users, while also proposing
+    various ways that this work addresses important research questions.
+  bio: Marcelo Worsley is an Assistant Professor of Computer Science and Learning Sciences at Northwestern University.
+    His research integrates artificial intelligence and data mining with multimodal interfaces to study and support
+    human learning. He directs the technological innovations for inclusive learning and teaching (tiilt) lab which
+    works with community and industry partners around the world to empower people and organizations through the
+    design and use of novel analytic tools. Additionally, he develops pedagogical and technological solutions for
+    supporting learning among marginalized communities. Marcelo holds degrees in Chemical Engineering (BS '07),
+    Spanish & Portuguese (BA '07), Computer Science (MS '14), and Learning Sciences and Technology Design (PhD '14),
+    all from Stanford University.
+  special_location: Remote
+  date: '2021-11-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-11-12
+  photo: true
+- speaker: Steve Oney
+  affiliation: University of Michigan
+  title: Designing Tools for Remote Communication in Programming
+  abstract: More often than not, programming is collaborative. Whether this collaboration is implicit (such as referencing
+    a post on StackOverflow) or explicit (such as merging into a multi-user codebase), effective communication tools
+    can help programmers write better code. In this talk, I will describe work that our research group has done
+    to (1) study how programmers communicate when working in teams and (2) build systems to improve communication
+    between programmers. I will focus particularly on our work with data scientists and mixed-ability programming
+    teams.
+  bio: Steve Oney is an Assistant Professor at the University of Michigan School of Information. His research focuses
+    on enabling and encouraging more people to write and customize computer programs by creating new programming
+    tools and exploring usability issues in programming environments. Steve completed his Ph.D in Carnegie Mellon's
+    Human-Computer Interaction Institute where he was advised by Professor Brad Myers and Dr. Joel Brandt. He also
+    attended MIT (CS & math S.B. in 2007, CS M.Eng in 2008).
+  special_location: Remote
+  date: '2021-11-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-11-19
+  photo: false
+- speaker: Jessica Hullman
+  affiliation: Northwestern University
+  title: Theories of inference for visual analysis
+  abstract: Research and development in computer science and statistics have produced increasingly sophisticated
+    software interfaces for interactive and exploratory analysis, optimized for easy pattern finding and data exposure.
+    But design philosophies that emphasize exploration over other phases of analysis risk confusing a need for flexibility
+    with a conclusion that exploratory visual analysis is inherently “model free” and cannot be formalized. I will
+    motivate how without a grounding in theories of human statistical inference, research in exploratory visual
+    analysis can lead to contradictory interface objectives and representations of uncertainty that can discourage
+    users from drawing valid inferences. I will discuss how the concept of a model check can help bridge traditionally
+    exploratory and confirmatory activities, and suggest new directions for software and empirical research around
+    exploratory and visual analysis, including how to facilitate external representation and exploration of candidate
+    models during visual analysis. More broadly, I will motivate formalization of the role of graphics in statistical
+    practice as a counterpoint to relying on intuition or brute force empiricism to guide research and practice.
+  bio: Jessica Hullman is an Associate Professor of Computer Science at Northwestern University, where she co-directs
+    the Midwest Uncertainty Collective, a lab devoted to modeling and visualizing uncertainty for decision making
+    from data. Her research looks at how to design, evaluate, coordinate, and think about visual representations
+    of data for inference, decision making, and communication, and has contributed uncertainty visualization techniques
+    and theory, experimental results on visualization-based decision making, and design frameworks and automated
+    approaches to communicative and responsive visualization. Jessica is the recipient of a Microsoft Faculty Fellowship,
+    NSF CAREER Award, and multiple best papers at top visualization and human-computer interaction conferences.
+  special_location: In Person
+  date: '2021-12-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2021-12-03
+  photo: true

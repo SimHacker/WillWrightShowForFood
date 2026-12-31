@@ -1,0 +1,853 @@
+# The Stanford HCI seminar (CS547), 2008: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2008
+talks:
+- speaker: Doantam Phan
+  affiliation: Stanford HCI
+  title: Supporting the Visualization and Analysis of Network Events
+  abstract: "<P>The  flow of traffic among computers on the Internet and the exchange of  goods between countries\
+    \ are examples of causally connected measurable  events in a network. Understanding the behavior of such networks\
+    \ often  requires the ability to discover temporal connections among the events  in a large data set. One challenge\
+    \ is that the volume of data makes it  difficult to explore the data and organize the events into a narrative\
+    \  sequence. This dissertation contributes new interactive visualization  techniques for analyzing, organizing,\
+    \ and presenting network event data  at multiple levels of detail for the purpose of forensic analysis -  tracking\
+    \ down causal sequences of importance.   <br>\r\n    <br>\r\n  The first contribution is a technique that supports\
+    \ event analysis, called progressive multiples. Our techniques are instantiated in a system for network incident\
+    \ investigation,   Isis, which we validated with  a long-term collaboration and deployment with the principal\
+    \ network  analyst of the EE and CS departments. The second contribution is a  technique for   automatically\
+    \ generating flow maps,  which present summaries of network topology and behavior at a higher  level than event\
+    \ plots and timelines. Our technique has been adopted by  a diverse group of users to depict the flow of computer\
+    \ networks,  documents, and international ecological trade.   </P>"
+  bio: <p>Doantam Phan has recently completed his  Ph.D.  in Computer Science at Stanford University. He studies
+    Human-Computer Interaction, and was advised by Terry Winograd.</p>
+  speaker_url: http://graphics.stanford.edu/%7Edphan/
+  date: '2008-01-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-01-11
+  photo: true
+- speaker: Dan Russell
+  affiliation: Google
+  title: How good Google searchers get to be that way
+  abstract: <P> Some searchers are very  effective at finding stuff with search engines, others seem to have  trouble
+    getting their questions answered.  Why are some searchers so  good, and what do they do differently than others?  I'll
+    talk about  some of the differences between searchers at different proficiency  levels and what it means to
+    learn how to search and research… and what  the difference is.  It's not the same as what you might have learned
+    in  a library skills class 20 years ago.  </P>
+  bio: <p>Daniel M Russell is a  research scientist at Google where he works in the area of search  quality, with
+    a focus on understanding what makes Google users happy in  their use of web search. He studies how people do
+    their searches,  trying to understand the most common traps and pathways to successful  Google use. Dan has
+    been a researcher at IBM's Almaden Research Center,  Apple's Advanced Technology Group and Xerox PARC. He received
+    his PhD  from the University of Rochester before there was a world-wide web, and  remembers a time when email
+    addresses didn't end in .com or .edu. He  enjoys long distance running, making music and word play, becoming  disgruntled
+    when he can't do all three in one day. </p>
+  speaker_url: http://dmrussell.googlepages.com/
+  date: '2008-01-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-01-18
+  photo: true
+- speaker: Ronny Kohavi
+  affiliation: Microsoft
+  title: 'Practical Guide to Controlled Experiments on the Web: Listen to Your Customers not to the HiPPO'
+  abstract: "<div>The web provides an unprecedented opportunity to evaluate ideas  quickly using controlled experiments,\
+    \ also called randomized  experiments or A/B tests. In this talk, I'll provide multiple  real-world examples\
+    \ of control experiments that were run at Microsoft  and Amazon, many with very surprising results. Significant\
+    \ learning and  return-on-investment (ROI) are seen when development teams listen to  their customers, not to\
+    \ the Highest Paid Person's Opinion (HiPPO). I'll  review the important ingredients of running controlled experiments,\
+    \ and  discuss their limitations (both technical and organizational). <br>\r\n  </div>\r\n  <div>The talk is\
+    \ based partially on the following paper:</div>\r\n  <div><em><strong>    <a href=\"http://exp-platform.com/stanford.aspx\"\
+    >Practical Guide to Controlled Experiments on the Web: Listen to Your Customers not to the HiPPO</a> , </strong></em></div>\r\
+    \n\r\n  <div>which appeared in KDD 2007 (August 2007).</div>"
+  bio: "<p>Ronny Kohavi is the General Manager for Microsoft's <a href=\"http://exp-platform.com/stanford.aspx\"\
+    \ target=\"_blank\">Experimentation Platform</a>, a  team whose mission is to build a platform that will accelerate\
+    \ software  innovation through trustworthy experimentation. Controlled experiments, also  called A/B tests,\
+    \ allow evaluating ideas through randomized assignment of users  to a Control group or different Treatment groups. \
+    \ The methodology is  practically the only scientific method we know to establish causal  relationships between\
+    \ ideas and metrics of interest.  </p>\r\n  <p>Prior to joining Microsoft in 2005, Ronny was the director  of\
+    \ data mining and personalization at <a href=\"http://Amazon.com\" target=\"_blank\">Amazon.com</a>, where he\
+    \ was responsible for  personalization, automation, search engine marketing (SEM), consumer behavior /  data\
+    \ mining, site experimentation, and automated e-mail.  His teams  introduced several features estimated to be\
+    \ worth several hundred million  dollars in incremental revenue. Prior to Amazon, Ronny was the Vice President\
+    \  of Business Intelligence at Blue Martini Software, where he led the engineering  group responsible for the\
+    \ data collection, analysis, visualization, reporting, and  campaign management modules in Blue Martini's applications. \
+    \ Prior to  joining Blue Martini, Kohavi managed the <a href=\"http://www.purpleinsight.com/products/index.shtml\"\
+    \ target=\"_blank\">MineSet</a> product,  Silicon Graphics' award-winning product for data mining and visualization. \
+    \  MineSet was based in part on <a href=\"http://www.sgi.com/tech/mlc/\" target=\"_blank\">MLC++,</a> a machine\
+    \ learning library developed at Stanford University.</p>\r\n\r\n  <p>Ronny received a Ph.D. in Machine Learning\
+    \ from Stanford  University and a BA from the Technion, Israel.  He was the General Chair  for <a href=\"http://www.sigkdd.org/kdd/2004/\"\
+    \ target=\"_blank\">KDD 2004</a>, he co-chaired KDD  99's industrial track with Jim Gray, and he co-chaired\
+    \ the KDD Cup 2000.   He was an invited speaker at <a href=\"http://emetrics.org/2007/washingtondc/\" target=\"\
+    _blank\">Emetrics  2007</a>, the <a href=\"http://sfbayacm.org/events/2006-06-14.php\" target=\"_blank\">SF\
+    \ ACM Data  Mining SIG</a> in 2006, Emetrics 2004, KDD 2001's industrial track, the  National Academy of Engineering\
+    \ in 2000.</p>\r\n  <p>More information about Ronny is available at <a href=\"http://www.kohavi.com\" target=\"\
+    _blank\">http://www.kohavi.com</a>.</p>"
+  speaker_url: http://ai.stanford.edu/~ronnyk/
+  date: '2008-01-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-01-25
+  photo: true
+- speaker: Fernanda Viégas||Martin Wattenberg
+  affiliation: IBM Research||IBM Research
+  title: 'Many Eyes: Democratizing Visualization'
+  abstract: "<p>Data visualization has historically  been accessible only to the elite in academia, business, and\
+    \ government.  But in recent years web-based visualizations--ranging from political art  projects to news stories--have\
+    \ reached audiences of millions. Unfortunately,  while lay users can view many sophisticated visualizations,\
+    \ they have few  ways to create them. In order to \"democratize\" visualization,  we have built <a href=\"http://services.alphaworks.ibm.com/manyeyes/home\"\
+    >Many Eyes</a>, a web site where people may upload their own data,  create interactive visualizations, and carry\
+    \ on conversations. The goal  is to foster a social style of data analysis in which visualizations serve  not\
+    \ only as a discovery tool for individuals but also as a means to spur  discussion and collaboration. We will\
+    \ provide an overview of Many Eyes,  patterns of usage on the site, and what those patterns suggest about the\
+    \  future of visualization. </p>\r\n  <p align=\"center\"> </p>\r\n  <p align=\"center\"><a href=\"http://services.alphaworks.ibm.com/manyeyes/home\"\
+    ><img src=\"http://hci.stanford.edu/courses/cs547/Resources/Pictures/many-eyes.jpg\" alt=\"Many-eyes\" border=\"\
+    0\" height=\"175\" width=\"592\"></p>"
+  bio: <p><a href="http://www.research.ibm.com/visual/fernanda.html"><strong>Fernanda Vié gas</strong></a> and <strong><a
+    href="http://domino.watson.ibm.com/cambridge/research.nsf/pages/martin_wattenberg.html">Martin Wattenberg</a></strong>  are
+    research scientists in <a href="http://www.research.ibm.com/visual/">IBM's Visual Communication Lab</a>. Vié
+    gas is known  for her pioneering work on depicting chat histories and email. Wattenberg's  visualizations of
+    the <a href="http://www.smartmoney.com/marketmap/">stock market</a> and <a href="http://www.babynamewizard.com/namevoyager/lnv0105.html">baby
+    names</a> are considered internet  classics. Both Vié gas and Wattenberg are also known for their visualization-based  artwork,
+    which has been exhibited in venues such as the Museum of Modern  Art in New York, London Institute of Contemporary
+    Arts and the Whitney  Museum of American Art. The two became a team in 2003 when they decided  to visualize
+    Wikipedia, leading to the "history flow" project  that revealed the self-healing nature of the online encyclopedia.
+    They  are currently exploring the power of web-based visualization and the social  forms of data analysis it
+    enables.</p>
+  speaker_url: http://www.research.ibm.com/visual/fernanda.html||http://domino.watson.ibm.com/cambridge/research.nsf/pages/martin_wattenberg.html
+  date: '2008-02-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-02-01
+  photo: true
+- speaker: Kurt Partridge||Ellen Isaacs
+  affiliation: PARC||PARC
+  title: User Interaction With a Personalized Mobile Recommender of Leisure Activities
+  abstract: "<p>How do you decide where to go for fun?  In this talk, we will discuss a mobile system\r\n    that\
+    \ helps people discover places to go during their leisure time by recommending nearby\r\n    venues such as\
+    \ restaurants, shops, museums, events, and parks.  This system,\r\n    codenamed Magitti, personalizes its recommendations\
+    \ by combining explicit general\r\n    preferences, collaborative filtering, and predictions of your current\
+    \ activity and interests\r\n    from past behavior.  We will give an overview of the initial fieldwork, system\
+    \ design,\r\n  and user evaluation, and present a demonstration of the system.</p>"
+  bio: "<P><B></B><a href=\"http://www2.parc.com/csl/members/kpartrid/\"><strong>Kurt Partridge</strong></a> is\
+    \ a researcher in the  Ubiquitous Computing Area in the Palo Alto Research Center (PARC). His  research spans\
+    \ a variety of areas, including context awareness,  activity modeling, location modeling, mobile device interaction,\
+    \ and  wearable computing. He is particularly interested in systems and  devices that blend naturally with people's\
+    \ everyday activities. Kurt  received a Ph.D. in Computer Science from the University of Washington  in 2005.<br>\r\
+    \n    <br>\r\n    <strong><a href=\"http://www.izix.com/\">Ellen Isaacs</a></strong> is an interaction designer\
+    \  and researcher in the Socio-Technical and Interaction Research group at  Palo Alto Research Center. During\
+    \ her career, Ellen has moved between  design, evaluation, research, and management at a variety of Silicon\
+    \  Valley companies, including Sun Microsystems, Electric Communities,  Excite, AT&T Labs, and most recently,\
+    \ Izix Consulting, her own  interaction design consulting firm. Her research interests have focused  primarily\
+    \ on systems that support collaboration and communication  through a variety of media. She is the co-author\
+    \ with Alan Walendowski  of \"Designing From Both Sides of the Screen,\" a book about the process  of interaction\
+    \ design and the collaboration between interaction  designers and software engineers. Ellen is also an accomplished\
+    \  photographer who sells her images professionally. She received her PhD  in psycholinguistics from Stanford\
+    \ University.<br>\r\n  </P>"
+  speaker_url: http://www2.parc.com/csl/members/kpartrid/||http://www.izix.com/
+  date: '2008-02-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-02-08
+  photo: true
+- speaker: S. Joy Mountford
+  affiliation: Yahoo!
+  title: Visualizations and Ambient Interfaces
+  abstract: <P>    Big companies with access to immense amounts of data can  offer some insights into how big the
+    information world around us really is. Joy  will show a series of compelling visualizations that her Design
+    Innovation  Groups at Yahoo, in SF, has produced. Her YHaus team has created dozens of  innovative, interactive
+    feeds of real Yahoo! data. These show flight segments  from Y!Trip Planner turned into dynamic parabolic trails
+    of light, Yahoo  Answers feeds showing key words as animated word clouds, the extent of mail  traffic reach
+    and topical search query bursts around the world. Some people  have described these applications as 'useful'
+    art, but Joy thinks they may be a  start towards a different type of interface, an ambient one.  </P>
+  bio: "<p><strong><a href=\"http://www.idbias.com/people.html\">S. Joy Mountford</a></strong> has been designing\
+    \ interfaces for over 25  years for applications from aircraft to personal computers to consumer devices.  She\
+    \ has become an internationally recognized leader in user-centered  interaction design. She has led design efforts\
+    \ creating interfaces to audio and  visual devices, interfaces between the electronic world and the physical\
+    \ world  of printed materials, and for toys, as well as for interactive music creation  and generation. In 1990\
+    \ she pioneered forming the Interface Design Project  which sponsors interdisciplinary design at universities\
+    \ around the world, and  continues to lead this effort for various sponsor companies. She headed the  Human\
+    \ Interface Group at Apple Computer for 8 years and then moved to Interval  Research for 6 years to lead a series\
+    \ of consumer music product teams. She then  led her own interaction design company, idbias, consulting on creating\
+    \  interaction designs for a range of client companies.</p>\r\n  <p>In 2005, Joy joined Yahoo Inc. Her initial\
+    \ focus was on  leading a team for re-designing for the most trafficked Web page, Yahoo's Front  Page. Currently\
+    \ she is leading the user experience and design efforts for  Yahoo's Communications and Community products.\
+    \ In addition she leads a Design  Innovation Group in San Francisco focusing on data visualizations that are\
+    \  useful, as well as beautiful. Her project interests center around building more  extensive creative spaces\
+    \ to position technology in an appealing way.</p>"
+  speaker_url: http://www.idbias.com/people.html
+  date: '2008-02-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-02-15
+  photo: true
+- speaker: Daniel Fallman
+  affiliation: University of Umeå
+  title: Supporting Studio Culture in Interaction Design Research
+  abstract: "<P>The concept of studio-based work is central to education as well as practice in traditional design\
+    \ disciplines such as architecture and industrial design. Typical studio culture brings together a variety of\
+    \ forms of knowledge to contrast the increased specialization of many other professional settings, promoting\
+    \ creative, collaborate, multidisciplinary, and interactive activities. The design studio itself is typically\
+    \ quite material; walls are covered with photographs, images, diagrams, sketches, and PostIt-notes. Newspaper\
+    \ scraps, models in various stages of completion, and other seemingly unrelated objects render it slightly chaotic\
+    \ from an outside perspectivebut a highly creative environment for those involved.<br>\r\n    <br>\r\nDuring\
+    \ the last three years, I have been involved in building up a new Ph.D. education in industrial design at Umeå\
+    \ Institute of Design, Umeå University, Sweden, with a strong focus on interaction design, creativity, and innovation.\
+    \ In this seminar, I will make a case for also conducting design research as a studio activity, and support\
+    \ this argument with examples of our current projects.<br>\r\n<br>\r\nIn our experience, the coexistence between\
+    \ design and research activities comes to pose a number of pertinent questions and challenges to design research.\
+    \ Is there a difference between design and research? Of whom is design research in support? Who guarantees the\
+    \ results?<br>\r\n<br>\r\nTo approach these issues, we have developed a simple triangular model that we find\
+    \ useful as a tool for thinking, both in practical situations as well as when discussing more theoretical and\
+    \ foundational questions in the area of studio-based design research. .  </P>"
+  bio: "<p><strong><a href=\"http://daniel.fallman.org/\">Daniel Fallman</a></strong> is an Associate Professor\
+    \ in the Department of Informatics at Umeå University, Sweden, and Research Director at Umeå Institute of Design,\
+    \ where he leads Umeå Design Research group, a multidisciplinary design research studio seeking confluence between\
+    \ industrial design, interaction design, and HCI.<br>\r\n    <br>\r\nFallman's own research is focused on developing\
+    \ interaction design research while keeping a strong design focus. Currently, he works with developing a series\
+    \ of rapid sketching techniques for interaction designers. His previous work has addressed the design, use,\
+    \ and experience of mobile information technology through applying novel interaction styles and service models\
+    \ more suitable in a mobile use context. In this work, Fallman has a theoretical interest in the concept of\
+    \ embodiment from phenomenological discourse</p>"
+  speaker_url: http://daniel.fallman.org/
+  date: '2008-02-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-02-22
+  photo: true
+- speaker: Elaine Chew||Alexandre François
+  affiliation: Radcliffe Institute for Advanced Study, University of Southern California||Radcliffe Institute for
+    Advanced Study, University of Southern California
+  title: Analytical Listening through Interactive Visualization
+  abstract: "<p>This talk introduces the project of our research cluster at  the Radcliffe Institute for Advanced\
+    \ Study.   Our goal is to make discerning listening of music accessible by offering  interactive visualizations\
+    \ of musical structures, captured and analyzed from music  streams in real-time.  There are two  components\
+    \ to the project: the mathematical model and algorithms for tonal  analysis, and the underlying software architecture\
+    \ for enabling the real-time  interaction.  </p>\r\n  <p>Our tonal analysis and visualization system, MuSA.RT,\
+    \ is  based on Chew's Spiral Array model, a geometric model with algorithms to  identify and track evolving\
+    \ tonal contexts.   The system displays the pitches played, and the closest triad and key,  as the music piece\
+    \ unfolds in a performance.   The pitch spelling, chord, and key, are computed by a nearest neighbor  search\
+    \ in the spiral array, using two centers of effect (CEs), which summarize  the current short-term and long-term\
+    \ contexts.   The three-dimensional model dances to the rhythm of the music, spinning  smoothly so that the\
+    \ current triad forms the background for the CE trails.</p>\r\n  <p>A challenge of building a system like MuSA.RT\
+    \ is that a  human performer can never play a piece the same way twice.  Apart from natural perturbations in\
+    \ timing  from one performance to the next, expert performers can deliberately use  expressive devices, such\
+    \ as pedaling or tempo variations, to highlight  different structures so as to produce different interpretations\
+    \ of the same  piece.  A system for identifying and  tracking evolving tonal structures must be robust to, yet\
+    \ flexible enough to  capture, such performance variations.</p>\r\n  <p>MuSA.RT was designed using François'\
+    \ Software Architecture  for Immersipresence (SAI), a general formalism for the design, analysis and  implementation\
+    \ of complex software systems.   Based on a concurrent asynchronous processing model, SAI defines  primitives\
+    \ and organizing principles that bridge the disconnect between  mathematical models and natural interaction.\
+    \   From its underlying principles to its graphical notation and derived  tools, SAI embraces a human-centered\
+    \ approach to the design of computing  artifacts.</p>"
+  bio: "<P><B></B><a href=\"http://www-rcf.usc.edu/~echew\"><strong>Elaine Chew</strong></a> is an Associate  Professor\
+    \ of Industrial and Systems Engineering and of Electrical Engineering  at the University of Southern California\
+    \ (USC) Viterbi School of Engineering.  She was the first honoree of the Viterbi Early Career Chair. She earned\
+    \ PhD and  SM degrees in Operations Research from MIT, and a BAS in Mathematical and  Computational Sciences\
+    \ and Music Performance from Stanford University.  Professor Chew also holds diplomas and degrees  in piano\
+    \ performance from the Trinity College, London, and Stanford University.</P>\r\n\r\n  <p>Her research interests\
+    \ center on the computational modeling  of music and its performance. She founded and heads the Music Computation\
+    \ and  Cognition Laboratory at USC, where she conducts and directs research on music  and computing. She received\
+    \ the US National Science Foundation Career Award and  Presidential Early Career Award for Scientists and Engineers\
+    \ for her research  and education activities at the intersection of music and engineering. </p>\r\n  <p>Professor\
+    \ Chew is on the founding editorial boards of the  Journal of Mathematics and Music,  the  Journal of Music\
+    \ and Meaning, and ACM Computers in Entertainment. She has  served on numerous program committees for conferences\
+    \ in music and computing;  this year, she is Program Co-Chair for the International Conference on Music  Information\
+    \ Retrieval.</p>\r\n  <p>Professor Chew is on sabbatical in 2007-2008, during which  she is the Edward, Frances,\
+    \ and Shirley B. Daniels Fellow at the Radcliffe  Institute for Advanced Study.  At  Radcliffe, she and her\
+    \ collaborator Alexandre François form a research cluster  on Analytical Listening through Interactive Visualization.</p>"
+  speaker_url: http://www-rcf.usc.edu/~echew||http://www.alexandrefrancois.org
+  date: '2008-02-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-02-29
+  photo: true
+- speaker: Golan Levin
+  affiliation: Carnegie Mellon University
+  title: Looking at Looking at Looking
+  abstract: '<p>This talk will present a survey of Golan Levin''s personal research into  the "medium of response",
+    with consideration given to the conditions  that enable people to experience sustained creative feedback with  reactive
+    systems; to the potential for audiovisual abstraction to  connect viewers to realities beyond language; and
+    more generally, to  information visualization as a mode of art practice. The talk concludes  with a presentation
+    of Levin''s most recent attempts to create  engrossing and uncanny interactions structured by gaze: by endowing  responsive
+    artworks with new perceptive capacities -- the ability to  know where we are looking -- and new expressive means,
+    through simulated  eyes that can return and meet our own.  </p>'
+  bio: <p>Golan  Levin's work combines equal measures of the whimsical, the provocative,  and the sublime in an
+    exploration of abstract communication and  interactivity. Through performances, digital artifacts, and responsive  environments,
+    Levin applies creative twists to digital technologies  that highlight our relationship with machines, make visible
+    our ways of  interacting with each other, and explore the potential for non-verbal  communication in cybernetic
+    systems. He is best known for performances  and installation works which generate real-time visualizations of
+    their  participants' speech and gestures, and for interactive information  visualizations which offer new perspectives
+    onto millions of online  communications. His current projects employ interactive robotics and  machine vision
+    to explore the theme of gaze as a primary new mode for  human-machine communication. Levin is Associate Professor
+    of Electronic  Time-Based Art at Carnegie Mellon University, where he also holds  Courtesy Appointments in the
+    School of Computer Science and the School  of Design. </p>
+  speaker_url: http://www.flong.com/
+  date: '2008-03-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-03-07
+  photo: true
+- speaker: Mira Dontcheva
+  affiliation: University of Washington and Adobe
+  title: Interaction Techniques for Automating Collecting and Organizing Personal Web Content
+  abstract: "The growth of the World Wide Web has led to a dramatic increase in accessible information. Today, people\
+    \ use the Web for a large variety of activities including travel planning, comparison shopping, entertainment,\
+    \ and research. However, the tools available for collecting, organizing, and sharing Web content have not kept\
+    \ pace with the rapid growth in information. Today people continue to use bookmarks, email, and printers to\
+    \ manage their Web content.<br>\r\n  <br>\r\nIn this talk, I will present a set of semi-automatic interaction\
+    \ techniques for retrieving content from the Web using the structure of webpages, presentation principles based\
+    \ on layout templates for user-guided organization of content from any number of Web sources, and a new template-based\
+    \ search paradigm for the Web that transforms keyword search into a goal-oriented rich visual experience. To\
+    \ demonstrate the efficacy of these ideas I combined them into a working system and evaluated them through a\
+    \ three-month longitudinal user study. If popularized by an online Web community, this approach would allow\
+    \ the average Web users to build a machine-readable semantic Web piece-by-piece as they go about accomplishing\
+    \ their personal tasks."
+  bio: <p> Mira completed her Ph.D. in Computer Science in January 2008 at the University of Washington where she
+    worked with David Salesin, Michael Cohen, and  Steven Drucker.  Mira is interested in a variety of research
+    problems in the areas of computer graphics and human-computer interaction. Mira joined the Advanced Technology
+    Labs at Adobe Systems in February.</p>
+  speaker_url: http://www.cs.washington.edu/homes/mirad/
+  date: '2008-03-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-03-14
+  photo: true
+- speaker: Beth Noveck
+  affiliation: Microsoft Research
+  title: Technologies for collaborative democracy
+  abstract: "<p>Almost contemporaneously to the beginnings of the World Wide  Web, pundits heralded a new Periclean\
+    \ Golden Age of e-democracy.  They wrote about and designed software for online  deliberation and the public\
+    \ exchange of reason that would transform our  political culture.</p>\r\n  <p>Software might make it possible\
+    \ to \"do  deliberation\" and overcome the problems complained of by 1950s  sociologists, such as “groupthink”\
+    \ where like-minded people fail to consider  alternatives or debate proposals sufficiently or \"cascading\"\
+    \ where  members of the community acquiesce in the opinions propounded by the loudest  speakers.  But, with\
+    \ software, we could control  who speaks when and induce everyone to participate, rather than only those who\
+    \  are willing to speak up face-to-face. Designed right, new technology could  inculcate such ideals as open\
+    \ discourse, equal participation, reasoned  discussion and diverse viewpoints into the practices of on-line\
+    \ deliberation.  This would make it possible not only to talk  but also to truly deliberate at a distance. The\
+    \ new era of cyber-democracy was  just around the corner, right?</p>\r\n  <p>It didn’t happen.</p>\r\n  <p>We\
+    \ will discuss why, despite the deliberative potential of  new technologies, current political institutions\
+    \ have changed little in  response to Web 2.0.  We will explore the  role of visual and social interfaces in\
+    \ producing better democracy and talk  about the progress of the Peer-to-Patent project, the first example of\
+    \ opening  up federal government decision-making to a self-selected network of scientific  experts. This talk\
+    \ will focus on how both law and technology might be better  deployed together to bring about not only deliberation\
+    \ but collective action  and a new kind of collaborative democracy that connects institutions to  networks.\
+    \ </p>"
+  bio: '<p><a href="http://www.nyls.edu/pages/591.asp"><strong>Beth Simone Noveck</strong></a> is professor of law
+    and director of the  Institute for Information Law & Policy at New York Law School and the  McClatchy Visiting
+    Associate Professor at Stanford University, Department of Communication.  She teaches in the areas of intellectual
+    property, e-government/e-democracy,  and First Amendment.  Her work lies at  the intersection of technology
+    and civil liberties and focuses on how  institutions democratize in response to networks.  Professor Noveck
+    is the founder of the  Democracy Design Workshop, an interdisciplinary "<a href="http://dotank.nyls.edu">Do
+    Tank</a>"  (http://dotank.nyls.edu) dedicated to deepening democratic practice through the  application of both
+    legal code and software code.  She is the designer of numerous civic  software projects.  With the support of  the
+    MacArthur Foundation, Omidyar Network, IBM, Microsoft, HP, GE, Intellectual  Ventures and Red Hat, she created
+    "<a href="http://www.peertopatent.org">Peer to Patent</a>"  (http://www.peertopatent.org) a cooperation with
+    the United States Patent and Trademark  Office to open the patent examination process to online public participation  for
+    the first time.  Noveck is founder of  the annual <a href="http://www.nyls.edu/stateofplay">State of Play</a>
+    conference on virtual worlds  (http://www.nyls.edu/stateofplay) and editor of the NYU Press Ex Machina book  series
+    on law, technology and society. She (and her students) <a href="http://cairns.typepad.com">blog</a> at  http://cairns.typepad.com.  Her
+    book,  <em>Wiki Government: How Technology Can Make Government Better, Democracy Stronger,  and Citizens More
+    Powerful</em> will appear with Brookings Press in 2009.</p>'
+  video_id: QIHUGO4HAmQ
+  speaker_url: http://www.nyls.edu/pages/591.asp
+  date: '2008-04-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-04-04
+  photo: true
+- speaker: Gwendolyn Floyd||Joshua Kauffman
+  affiliation: REGIONAL||REGIONAL
+  title: 'Designing for Cuba: necessary in(ter)vention'
+  abstract: "<p>Cubans  live in acute technological scarcity and political captivity yet thrive off  technological\
+    \ improvisation, the informal market and a burgeoning Sneakernet  that makes up for the lack of internet. The\
+    \ reaction to the information on this  Sneakernet has recently brought Cubans a newfound sense of the possibility\
+    \ in  political awareness and engagement. To put it in historical context,  Sneakernets in Russia and Iran were\
+    \ vital in creating alternate dialogues and  agendas.<br>\r\n <br>\r\nMany  thought that the recent succession\
+    \ in Cuban leadership would be an opportunity  to accelerate Cuba's liberalization and integration into the\
+    \ global economy.  Instead Cuba has shown that it is steadfast in proceeding with an  unconventional developmental\
+    \ pattern that has to this point witnessed the  emergence of technological revelations spanning community-based\
+    \ sustainable  agriculture, to leadership in hardware and software development for the  developing world.</p>\r\
+    \n  <p>This  lecture shares REGIONAL's recent in-field Cuban research that spans the  socio-technological, the\
+    \ political, and the top-secret. It will reveal how  their research led to the design of a simple and affordable\
+    \ digital device that  would potentially accelerate Cuban social change. And it discusses how an  understanding\
+    \ of Cuba's development in a technologically walled garden offers  us the chance to consider this closed-system\
+    \ metaphor for how the world is  increasingly accepting itself to be. </p>"
+  bio: "<p><a href=\"http://www.regional-office.com/\"><strong>REGIONAL</strong></a>    performs and applies original\
+    \ analysis of global society, culture and commerce,  uncovering and developing opportunities for profitable\
+    \ innovation and  meaningful cultural intervention. They have recently spent months in Cuba and  China researching\
+    \ emerging social and technological change, and have recently  spoken at Etech, Hong Kong Polytechnic University,\
+    \ UC San Diego and the  Institute for the Future.</p>\r\n  <p><strong>Gwendolyn  Floyd</strong> is an internationally\
+    \ recognized designer who researches and consults on  the frontiers of technology and design. Her work is currently\
+    \ featured in  \"Design and the Elastic Mind\" at New York's MOMA, and in the  Smithsonian Cooper-Hewitt's National\
+    \ Design Triennale.</p>\r\n  <p><strong>Joshua  Kauffman</strong> is a globally-active advisor in technology-related\
+    \ urban, social and  consumer scenarios. He frequently facilitates collaborative exploration and  creation between\
+    \ global organizations and independent experts, and lectures  about geopolitics and strategic design. </p>"
+  video_id: jjhe1Vq592o
+  speaker_url: http://www.regional-office.com/
+  date: '2008-04-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-04-11
+  photo: true
+- speaker: Steve Whittaker
+  affiliation: UKPARC, University of Sheffield
+  title: The Past Present and Future of Digital Memories
+  abstract: '<p> Recent technical developments have inspired an interest in ''digital  memories'': repositories
+    for capturing our entire personal history of  personal and work related information that will substitute for
+    our  fragile organic memories. I will first review the Digital Memories  vision, briefly present various studies
+    that challenge that vision,  moving on to suggest an alternative approach to the topic that is  informed by
+    cognitive science, suggesting that instead of focusing on  exhaustive capture we should be designing prosthetic
+    memory devices  that are (a) synergistic with our organic memories (b) have mechanisms  for selecting and abstracting
+    critical events from the memory record.</p>'
+  bio: '<p> <a href="http://dis.shef.ac.uk/stevewhittaker/"><strong>Steve Whittaker</strong></a>  is Chair in Information
+    Studies at Sheffield University. Previously he  worked in industrial research at HP, Lotus/IBM and AT&T Bell
+    Labs.  His research interests are in the theory, design and evaluation of  collaborative systems, multimedia
+    retrieval, and personal information  management. In the past he has designed and built many novel HCI and  CSCW
+    systems: one of the first IM clients, shared workspaces, social  email clients, meeting capture systems, personal
+    memory and various  tools for accessing and browsing speech. He has co-authored over 100  refereed journal or
+    conference papers (excluding workshop papers) which  have been cited over 4000 times. He is holder of 11 US
+    and UK patents,  and is currently working on digital tools that help us remember and  share our memories. He
+    was recently elected to the CHI Academy.</p>'
+  video_id: Z-TuF2i49v8
+  speaker_url: http://dis.shef.ac.uk/stevewhittaker/
+  date: '2008-04-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-04-18
+  photo: true
+- speaker: Leah Buechley
+  affiliation: University of Colorado
+  title: Computational Textiles and the Democratization of Ubiquitous Computing
+  abstract: "<p>Computational textile researchers weave, solder and sew electronics into cloth to build soft, flexible\
+    \ and wearable computers.<br>\r\nComputational textiles or \"e-textiles\" is a young discipline, and developments\
+    \ in the field have so far been relegated almost exclusively to research labs in industry and academia.  This\
+    \ talk will present advancements that make the designing and building of e- textiles accessible to new audiences,\
+    \ describing developments in engineering, design and applications that are helping to democratize creative ubiquitous\
+    \ computing. It will:</p>\r\n  <ul>\r\n    <li>    detail techniques that enable researchers (and others) to\
+    \ integrate electronics with cloth, including a method for creating printed circuit boards on fabric</li>\r\n\
+    \    <li> provide demonstrations of several novel e-textile designs, including a  programmable beaded bracelet,\
+    \ and</li>\r\n    <li> discuss educational applications of e-textiles.</li>\r\n  </ul>\r\n  <p>    The discussion\
+    \ of educational e-textiles will focus on the development of the commercially-available LilyPad Arduino, a construction\
+    \ kit that enables novices to build their own soft computers by sewing microcontroller, sensor, and actuator\
+    \ modules together with conductive thread. The construction kit was developed through an iterative design process\
+    \ that involved several user studies, and preliminary results indicate that the kit could provide a powerful\
+    \ means to engage diverse audiences in ubiquitous computing, and computer science and electrical engineering\
+    \ more generally.  </p>"
+  bio: <p><a href="http://www.cs.colorado.edu/~buechley/"><strong>Leah Buechley</strong></a> received her PhD in
+    Computer Science from the University of Colorado at Boulder in December 2007 and is currently a postdoctoral
+    researcher there, where she works with the Craft Technology group.  Her research explores the intersection of
+    ubiquitous computing, human computer interaction and education.  It investigates these topics primarily through
+    computational textiles or e-textiles--soft, flexible, fabric-based computers.  Her work was the recipient of
+    the best paper award at the 2006 International Symposium on Wearable Computers and has been featured in Popular
+    Science, the Boston Globe, CRAFT Magazine, the Journal of Architectural Design, the Denver Post, and the Taipei
+    Times.  She holds MS and PhD degrees in Computer Science from the University of Colorado at Boulder and a BA
+    in Physics from Skidmore College. </p>
+  video_id: VrgF0mRGvtk
+  speaker_url: http://www.cs.colorado.edu/~buechley/
+  date: '2008-04-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-04-25
+  photo: true
+- speaker: Krzysztof Gajos
+  affiliation: University of Washington
+  title: Automatically Generating Personalized Adaptive User Interfaces
+  abstract: "<p>User Interfaces delivered with today's software are usually created in a one-size-fits-all manner,\
+    \ making implicit assumptions about the needs, abilities, and preferences of the \"average user\" and the characteristics\
+    \ of the \"average device.\"  I argue that personalized user interfaces, which are adapted to a persons devices,\
+    \ tasks, preferences, and abilities, can improve user satisfaction and performance.  In this talk, I focus on\
+    \ the portion of my research, which demonstrates how this approach benefits people with motor impairments. \
+    \ I present three concrete systems:<br>\r\n    <br>\r\n-- SUPPLE, which uses decision-theoretic optimization\
+    \ to automatically generate user interfaces adapted to a persons device;<br>\r\n<br>\r\n-- ARNAULD, which allows\
+    \ optimization-based systems to be adapted to users preferences; and<br>\r\n<br>\r\n-- SUPPLE++, a system that\
+    \ first performs a one-time assessment of a persons motor capabilities and then automatically generates user\
+    \ interfaces adapted to that user.</p>\r\n  <p>    My experiments show that these automatically generated, personalized\
+    \ user interfaces significantly improve speed, accuracy, and satisfaction for users with motor impairments compared\
+    \ to manufacturers' default interfaces.  </p>"
+  bio: <p><strong><a href="http://www.cs.washington.edu/homes/kgajos/">Krzysztof Gajos</a></strong> is a doctoral
+    candidate in the Department of Computer Science and Engineering at the University of Washington, working with
+    professors Daniel Weld and Jacob Wobbrock. His research interests include human-computer interaction, artificial
+    intelligence, and machine learning. He was a recipient of a Microsoft Graduate Research Fellowship and he has
+    also been a visiting faculty member at the Ashesi University in Ghana where he designed and taught an introductory
+    course in artificial intelligence. Krzysztof received his B.Sc. and M.Eng. degrees in Computer Science from
+    MIT.  Prior to attending University of  Washington, he was a research scientist at the MIT Artificial Intelligence
+    Laboratory, where he managed The Intelligent Room Project. . </p>
+  speaker_url: http://www.cs.washington.edu/homes/kgajos/
+  date: '2008-05-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-05-02
+  photo: true
+- speaker: Dan Morris
+  affiliation: Microsoft Research
+  title: 'MySong: Automatic Accompaniment for Vocal Melodies'
+  abstract: "<p>MySong  is a system that automatically chooses chords to accompany a vocal melody. A  user with\
+    \ no musical experience can create a song with instrumental  accompaniment just by singing into a microphone,\
+    \ and can experiment with  different styles and chord patterns using interactions designed to be intuitive \
+    \ to non-musicians.  Our goal is to let people with no training in chords or  harmonization get a taste of songwriting.</p>\r\
+    \n  <p>In  this talk, I’ll describe how MySong works, I’ll discuss results from a recent  usability study, and\
+    \ I’ll show lots of audio examples to demonstrate that  non-musicians are in fact able to use this system as\
+    \ a powerful creative tool.</p>"
+  bio: <p><strong><a href="http://research.microsoft.com/users/dan">Dan Morris</a></strong>  is a researcher in
+    the Computational User Experiences (CUE) group at Microsoft  Research, focusing on human-computer interaction,
+    with a particular emphasis on  creativity support and alternative input systems.  He received his PhD  from
+    Stanford, where he worked primarily on haptics and physical simulation for  virtual surgery.  He has also worked
+    on medical devices, particularly  human neural prosthetic systems, as an undergraduate at Brown and later as
+    a  consulting engineer.. </p>
+  speaker_url: http://research.microsoft.com/users/dan
+  date: '2008-05-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-05-09
+  photo: true
+- speaker: Rob Miller
+  affiliation: MIT CSAIL
+  title: Automating & Customizing the Web With Keyword Programming
+  abstract: "<p>The migration of applications to the World Wide Web opens up new  opportunities for user interface\
+    \ customization.  Applications that  would have been uncustomizable on the desktop sprout numerous hooks for\
+    \  customization when implemented in a web browser, without any effort on  the application developer’s part.\
+    \  These hooks can be used not only for  automating web user interfaces (clicking links, filling in forms, and\
+    \  extracting data) but also for customizing them (changing appearance,  rearranging components, and inserting\
+    \ or removing user interface  widgets or data).  The openness and flexibility of the web platform  enables customizations\
+    \ that would not have been possible on the desktop.<br>\r\n    <br>\r\nWeb browsers provide interfaces for scripting,\
+    \ but many web users do  not know how to write script commands.   By drawing from experience  with search engines,\
+    \ however, we have found that users can write a set  of keywords expressing a command, such as \"click I'm Feeling\
+    \ Lucky  button\", \"push the Lucky button\", or even just \"feeling lucky\", which  an interpreter can convert\
+    \ into an appropriate script command.  We call  this technique \"keyword programming\", since it relies only\
+    \ on keywords,  and not on formal syntax or even natural language grammar.<br>\r\n<br>\r\nThis talk will discuss\
+    \ some of our explorations into keyword  programming in the web automation domain, and also in other domains\
+    \  such as Java development.  One surprising result is that programming  language syntax often has relatively\
+    \ little information content, and  can be inferred automatically from only a handful of keywords --  allowing\
+    \ us to design programming systems that reduce the learning and  complexity burdens on their users.</p>"
+  bio: <p><strong><a href="http://people.csail.mit.edu/rcm/">Rob Miller</a></strong> is an associate professor in
+    MIT's Department of Electrical  Engineering and Computer Science, and a member of the Computer Science  and
+    Artificial Intelligence Laboratory.  He earned his Ph.D. in  Computer Science from Carnegie Mellon University
+    in 2002, and his  dissertation earned the CMU SCS Distinguished Dissertation award and  received an honorable
+    mention in the ACM Distinguished Dissertation  competition.  He received the NSF CAREER award in 2005.  His
+    research  interests span human-computer interaction, user interfaces, software  engineering, and artificial
+    intelligence.  His current research focus  lies at the intersection of programming and user interfaces, with
+    the  goal of reducing the complexity barriers that make programming  difficult for novices and experts alike.</p>
+  video_id: UX4_-YFmwXc
+  speaker_url: http://people.csail.mit.edu/rcm/
+  date: '2008-05-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-05-16
+  photo: true
+- speaker: Ben Shneiderman
+  affiliation: University of Maryland
+  title: 'Science 2.0: The Design Science of Collaboration'
+  abstract: "<p>Studying individual sense-making, collaborative discovery,  and social creativity require new forms\
+    \ of science. The traditional sciences of  the natural world (let’s call them Science 1.0) have brought astonishing\
+    \  advances during the past 400 years. Science 1.0 will continue to be important,  but many modern interdisciplinary\
+    \ problems such as emergency/ disaster  response, healthcare, environmental protection, energy sustainability,\
+    \ and  international development are resistant to traditional reductionist  thinking.  Science  2.0 focuses\
+    \ on the human-designed world in which the dynamics of trust,  privacy, responsibility, and empathy are determinants\
+    \ of success.  Advancing Science 2.0 will require a shift in  priorities to promote intense collaboration, integrative\
+    \ thinking,  teamwork-based education/training, and case study ethnographic research  methods.  Science 2.0\
+    \ will reduce the  gulf between basic and applied research, while bringing theory and practice  closer together.\
+    \ This talk lays out an ambitious vision that will impact  research funding, educational practices, and democratic\
+    \ principles.</p>\r\n  <p>NOTE: This is the fourth in a series of talks that Prof. Shneiderman will be delivering\
+    \ at Stanford during his visit as a <a href=\"https://symsys.stanford.edu/ssp_static?page=dist_spkrs.htm\">Symbolic\
+    \ Systems Distinguished Speaker</a>. The others are:</p>\r\n  <ul>\r\n    <li>..details TBA..: <strong>Information\
+    \ Visualization for Insight and Communication</strong></li>\r\n    <li>...details TBA: <strong>Visual Analystics\
+    \ for Collaborative Knowledge Discovery</strong></li>\r\n    <li>Symbolic Systems Forum, Thursday May 22, 4:15\
+    \ pm: <strong>Creativity Support Tools: Individual and Social</strong>  </li>\r\n  </ul>"
+  bio: "<p><strong><a href=\"http://www.cs.umd.edu/~ben/\">Ben Shneiderman</a></strong>  is a Professor in the Department\
+    \  of Computer Science and Founding Director (1983-2000) of the Human-Computer  Interaction Laboratory (http://www.cs.umd.edu/hcil/)\
+    \ at the University of Maryland.  He was elected as a Fellow of the Association  for Computing Machinery (ACM)\
+    \ in 1997 and a Fellow of the American Association  for the Advancement of Science (AAAS) in 2001.   He received\
+    \ the ACM SIGCHI Lifetime Achievement Award in 2001.</p>\r\n  <p>Ben is the author of <em>Software Psychology:\
+    \  Human Factors in Computer and Information Systems</em> (1980) and <em>Designing  the User Interface: Strategies\
+    \ for Effective Human-Computer Interaction</em> (4th ed. 2004) http://www.awl.com/DTUI/ . He pioneered the highlighted\
+    \ textual  link in 1983, and it became part of Hyperties, a precursor to the web.  His move into information\
+    \ visualization  helped spawn the successful company Spotfire http://www.spotfire.com/ . He is a  technical\
+    \ advisor for the HiveGroup and Groxis.   With S Card and J. Mackinlay, he co-authored <em>Rea</em><em>dings\
+    \ in Information Visualization: Using  Vision to Think</em> (1999).  His books  include <em>Leonardo's Laptop:\
+    \ Human Needs and the New Computing Technologies </em>(MIT  Press), which won the IEEE Distinguished Literary\
+    \ Contribution award in 2004.</p>"
+  video_id: nxBmKkLJCEc
+  speaker_url: http://www.cs.umd.edu/~ben/
+  date: '2008-05-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-05-23
+  photo: true
+- speaker: Hiroshi Ishii
+  affiliation: MIT Media Lab
+  title: The Art of Tangible Bits
+  abstract: "<p>Our vision of <a href=\"http://tangible.media.mit.edu/\">Tangible Bits</a> is carried out through\
+    \ an artistic  approach. Whereas today's mainstream Human Computer Interaction (HCI)  and Design research address\
+    \ functional concerns – the needs of users,  practical applications, and usability evaluation – Tangible Bits\
+    \ is a  vision driven by concepts.  This is because today's technologies will  become obsolete in one year,\
+    \ and today's applications will be replaced  in 10 years, but true visions – we believe – can last longer than\
+    \ 100  years.<br>\r\n    <br>\r\nTangible Bits seeks to realize seamless interfaces between humans,  digital\
+    \ information, and the physical environment by giving physical  form to digital information, making bits directly\
+    \ manipulable and  perceptible.  Our goal is to invent new design media for artistic  expression as well as\
+    \ for scientific analysis, taking advantage of the  richness of human senses and skills – as developed through\
+    \ our lifetime  of interaction with the physical world – as well as the computational  reflection enabled by\
+    \ real-time sensing and digital feedback.<br>\r\n<br>\r\nTangible Bits is an artistic vision that seeks to transform\
+    \ the way we  see and interact with the world. I will present examples of Tangible  Bits projects that were\
+    \ at once inspired by Art and are inspiring  artists. They were presented and exhibited in Media Arts, Design,\
+    \ and  Science communities including ICC, Ars Electronica, Centre Pompidou,  Victoria and Albert Museum, Venice\
+    \ Biennale, ArtFutula, IDSA, ICSID,  AIGA, ACM CHI, SIGGRAPH, UIST, CSCW.</p>"
+  bio: <p><a href="http://www.regional-office.com/"><strong>Hiroshi Ishii</strong></a> founded the <a href="http://tangible.media.mit.edu/">Tangible
+    Media Group</a> at the <a href="http://www.media.mit.edu/">MIT Media Lab</a> in the end of 1995.He is a co-director
+    of <a href="http://www.media.mit.edu/ttt/" title="TTT (Things That Think) home page">Things That Think (TTT)</a>
+    consortium and a project leader of <a href="http://dl.www.media.mit.edu/dl/" title="Digital Life Consortium
+    Web Page">Digital Life (DL)</a> consortium at the MIT Media Lab. He  has done extensive research on Computer-Supported
+    Cooperative Work  (CSCW) and Human-Computer Interaction (HCI). His team at NTT Human  Interface Laboratories
+    invented <a href="http://web.media.mit.edu/%7Eishii/TWS.html">TeamWorkStation</a> and <a href="http://web.media.mit.edu/%7Eishii/CB.html">ClearBoard</a>.
+    He has been active in a variety of academic, industrial design, and media art communities including <a href="http://www.acm.org/sigchi/">ACM
+    SIGCHI</a>, <a href="http://www.siggraph.org/">SIGGRAPH</a>, <a href="http://www.idsa.org/">IDSA</a>, and <a
+    href="http://www.aec.at/en/index.asp">Ars Electronica</a>.</p>
+  video_id: 88AeriIshXc
+  speaker_url: http://web.media.mit.edu/~ishii/
+  date: '2008-05-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-05-30
+  photo: true
+- speaker: Tristan Harris
+  affiliation: Apture
+  title: New models for browsing
+  abstract: '<p>For the last decade, two  main browsing models have seemingly dominated the web navigation experience:
+    1)  using the forward/back navigation stack to navigate pages synchronously, and 2)  opening new browser windows
+    and tabs to navigate pages asynchronously.   Both of these models respect the basic idea that the web should
+    be  composed fundamentally of <em>pages</em>.  But contemporary  web "2.0" applications continue to show us
+    that there is a need for  alternative models.  Apture is a new company pioneering new ways to both  publish
+    and browse information more efficiently and in a richer format for the  end user.  I will talk about several
+    of these models, and demonstrate how  it is being applied to applications such as blogging and large online  publishing
+    websites.</p>'
+  bio: <p><a href="http://www.apture.com/team/">Tristan  Harris</a> stopped out of the Stanford Computer Science
+    Masters program to start Apture. A  Mayfield Fellow with the Stanford Technology Ventures Program in  entrepreneurship,
+    Tristan is an alumnus of Wikia and has two pending patents  from his work at Apple Computer. When not evangelizing
+    Apture, he spends his  time playing <span id="apture_prvw1"> </span> <a href="http://www.youtube.com/watch?v=o8lPEgqE16o"><strong>Yann
+    Tiersen music</strong></a> on the piano and dancing<span id="apture_prvw2"> </span> <a href="http://www.youtube.com/watch?v=RrhlyM-_yos"><strong>Argentine
+    Tango</strong></a> in San Francisco. Tristan  holds a <abbr title="Bachelor of Science">BS in Computer Science
+    from  Stanford, with a focus in <span id="apture_prvw3"> </span> <a href="http://en.wikipedia.org/wiki/Human-computer%20interaction"><strong>Human
+    Computer Interaction</strong></a>.</p>
+  speaker_url: http://www.apture.com/team/
+  date: '2008-09-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-09-26
+  photo: true
+- speaker: David Merrill
+  affiliation: MIT Media Lab
+  title: Natural Interactions with Digital Content
+  abstract: "<p>The graphical  user interface has become the de facto metaphor for most of our diverse activities\
+    \  using computers, yet the desktop environment provides a one size fits all  interaction. Tangible and ubiquitous\
+    \ computing research, along with recent  consumer products such as the Wii and the iPhone, suggest an opportunity\
+    \ to  enable more compelling and natural interactions through the co-design of  sensing hardware, software algorithms,\
+    \ and physical form. For the computer to  realize its potential as a tool that significantly extends our intellectual\
+    \ and  expressive abilities, new interaction techniques must call upon our bodily  abilities to manipulate objects\
+    \ and must be more usable in our everyday  physical environment. Furthermore, the technology enabling these\
+    \ techniques  will increasingly need to bridge the boundaries of traditional research  specializations</p>\r\
+    \n  <p>In this talk, I  will begin with an overview of my research on a number of novel platforms for  accessing\
+    \ and manipulating digital content. These systems use expressive  gesture and visual attention as inputs, explore\
+    \ multi-user interaction, and  leverage our understanding of physical materials. I will focus on my most  ambitious\
+    \ project and Ph.D. topic, Siftables, a tangible interaction platform  that gives physical embodiment to information\
+    \ and digital media items. The  system utilizes sensing, graphical display, embedded computation and wireless\
+    \  communication to free interactions with digital content from the desktop  environment. Siftables points the\
+    \ way toward a new generation of interactive  tools that bend to our needs, rather than bending us to meet their\
+    \ limitations.</p>"
+  bio: <p><strong><a href="http://web.media.mit.edu/~dmerrill/">David Merrill</a></strong>  recently defended his
+    Ph.D. at the MIT Media Lab, where he works with professor  Pattie Maes in the Ambient Intelligence Group. He
+    holds a masters degree in  Computer Science (advised by Terry Winograd) and a bachelors in Symbolic  Systems
+    from Stanford. David's research is focused on physical interfaces and  ubiquitous computing. His work has produced
+    novel interaction techniques for  music and digital sound that leverage existing knowledge and expressive  gestures,
+    systems for mobile, attention-sensitive browsing of information in  the physical world, and the first general-purpose,
+    distributed, inch-scale  tangible user interface platform. He has lectured in computer science at  Stanford
+    and led music controller design workshops at the MIT Media Lab. David  was a Mayfield fellow in 2001, and has
+    been awarded graduate fellowships from  Motorola (2005, 2006) and Samsung (2007). He is a member of IEEE, ACM
+    SIGCHI  and ACM SIGGRAPH.</p>
+  speaker_url: http://web.media.mit.edu/~dmerrill/
+  date: '2008-10-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-10-03
+  photo: true
+- speaker: Karrie Karahalios
+  affiliation: University of Illinois
+  title: Visualizing Voice
+  abstract: "<p> Audio  communication research to date has been primarily dominated by work in the areas of speech\
+    \  recognition, transmission and compression, synthesis,  computer music theory, and some music information\
+    \ retrieval. Looking at many research laboratories and universities,  we tend to find audio processing groups\
+    \  focusing exclusively on the above areas. </p>\r\n  <p>    In the area of  Human Computer Interaction (HCI),\
+    \ research in audio is in the minority.  For example,  there are several textual search engines and  even image\
+    \ search engines, yet barely a voice browser for public use.  One reason is that a voice or audio browser  relies\
+    \ heavily on speech recognition and  audio classification which are not very accurate in general use scenarios.\
+    \ Given different speakers and  different speaking environments, the  problem becomes increasingly more difficult.\
+    \ </p>\r\n  <p>    In this talk, we  are taking a step back and looking at voice from a simpler perspective.\
+    \  We will  show examples of conversational dynamics, retreaval  through the use of a real time voice visualization\
+    \ on a tabletop, and examples of new interactions by using this  interface as a social mirror.  </p>"
+  bio: "<p><strong><a href=\"http://www-faculty.cs.uiuc.edu/~kkarahal/\">Karrie Karahalios</a></strong> is an assistant\
+    \ professor in computer science at the University of Illinois where she  heads the Social Spaces Group. Her\
+    \ work focuses  on the interaction between people and the social cues they perceive in networked electronic\
+    \ spaces.  Of  particular interest are interfaces for  pubic online and physical gathering spaces such as chatrooms,\
+    \ cafes, parks, etc.  The goal is to  create interfaces that enable users to  perceive conversational patterns\
+    \ that are present, but not obvious, in traditional communication interfaces. </p>\r\n  <p>    Karrie completed\
+    \  a S.B. in electrical engineering, an M.Eng. in electrical engineering and computer  science, and an S.M.\
+    \ and Ph.D in media arts  and science at MIT.</p>"
+  speaker_url: http://www-faculty.cs.uiuc.edu/~kkarahal/
+  date: '2008-10-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-10-10
+  photo: true
+- speaker: Jesse James Garrett
+  affiliation: Adaptive Path
+  title: 'Aurora: Envisioning the Future of the Web'
+  abstract: <p>Jesse James Garrett provides an inside look at the process  of creating Aurora, a concept video depicting
+    one possible future user  experience for the Web. Learn about the technology trends that will shape the  future
+    Web, discover the challenges of designing a future product, and go  behind the scenes at the creation of the
+    Aurora concept video.</p>
+  bio: "<p><strong><a href=\"http://adaptivepath.com/aboutus/jjg.php\">Jesse James Garrett</a></strong>, co-founder\
+    \ and president of Adaptive Path, is one of the world's  most widely recognized technology product designers.\
+    \ At Adaptive Path, Jesse  supports the company's designers and strategists with creative guidance and  helps\
+    \ them advance the company's thought leadership position.</p>\r\n  <p>    Every  day, product designers around\
+    \ the world depend on Jesse's tools and concepts,  which have been published in more than a dozen languages.\
+    \ His book, <a href=\"http://jjg.net/elements/\">The Elements of User Experience</a>, has been  called \"brilliant\"\
+    \ and \"essential\" and is considered one of  the seminal works on user-centered design. In 2005, Jesse gained\
+    \ worldwide  attention for coining the term <em>Ajax</em> and defining the concepts behind this  emerging trend\
+    \ in Web technology. Since then, Ajax has become one of the  driving forces in Web product design, and Jesse's\
+    \ leadership role in this trend  has been featured in publications such as <em>The New York Times, The Wall\
+    \ Street  Journal</em>, and <em>BusinessWeek</em>.</p>\r\n  <p>    Jesse is  the recipient of <em>WIRED Magazine's</em>\
+    \ 2006 Rave Award for Technology. He has been  named one of the \"50 Most Important People on the Web\" by <em>PC\
+    \ World</em>  magazine, one of the \"Top 100 Most Influential People in IT\" by <em>eWeek</em>  magazine, and\
+    \ one of the top 100 technology industry leaders by <em>Software  Development Times</em> magazine.</p>"
+  speaker_url: http://adaptivepath.com/aboutus/jjg.php
+  date: '2008-10-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-10-17
+  photo: true
+- speaker: Peter Pirolli
+  affiliation: PARC
+  title: Information Foraging Theory
+  abstract: '<p>Information Foraging Theory is a theory of human-information  interaction that aims to explain and
+    predict how people will best shape  themselves to their information environments, and how information environments  can
+    best be shaped to people.  The  approach involves a kind of reverse engineering in which the analyst asks (a)  what
+    is the nature of the task and information environments, (b) why is a given  system a good solution to the problem,
+    and (c) how is that “ideal” solution  realized (approximated) by mechanism. Typically, the key steps in developing
+    a  model of information foraging involve: (a) a rational analysis of the task and  information environment (often
+    drawing on optimal foraging theory from biology)  and (b) a computational production system model of the cognitive
+    structure of  task. This talk will provide a survey of models and applications developed  within the theory,
+    including recent models of Web surfing, exploratory search,  and interaction with information visualizations,
+    as well as outlines of  extension of the theory to social information foraging.</p>'
+  bio: '<p><strong><a href="http://www.peterpirolli.com">Peter Pirolli</a></strong> is a Research Fellow in the
+    Augmented Social  Cognition Area at the Palo Alto Research Center (PARC), where he has been  pursuing studies
+    of human information interaction since 1991. Prior to joining  PARC, he was an Associate Professor in the School
+    of Education at UC Berkeley.  Pirolli received his doctorate in cognitive psychology from Carnegie Mellon  University
+    in 1985.  He is an elected  Fellow of the American Association for the Advancement of Science, the Association  for
+    Psychological Science, the National Academy of Education, and the  Association for Computing Machinery Computer-Human
+    Interaction Academy. His  recent book is titled “Information Foraging Theory: Adaptive Interaction with  Information.”.</p>'
+  speaker_url: http://www.peterpirolli.com
+  date: '2008-10-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-10-24
+  photo: true
+- speaker: Justine Cassell
+  affiliation: Northwestern University
+  title: 'Building Theories: People''s Interaction with Computers'
+  abstract: "<p>How do we  build an HCI that contributes equally to social theory and engineering  practice?  On\
+    \ the one hand, how do we  maximize the benefits that theory can bring to actual artifacts that improve  health,\
+    \ well-being, learning, and self-efficacy?  On the other hand, how do we maximize the use  of technological\
+    \ artifacts in pushing the boundaries of social theory?  In sum, how do we understand human behavior  with,\
+    \ through, and in response to new technologies, and how do we design new  technologies shaped by this understanding?<br>\r\
+    \n <br>\r\nIn this talk,  I use my recent research to illustrate dimensions of these questions.   By referencing\
+    \ a range of work that depends  intrinsically on both social theory and engineering practice, I point to ways\
+    \  that HCI can contribute to both.   Specifically, I'll draw from work exploring the nature of rapport  between\
+    \ people as well as between people and computers, investigating civic  engagement and leadership among young\
+    \ people online, delving into the neuroscientific  evidence for how we interact with virtual humans, and translating\
+    \ this  knowledge into tools to scaffold learning and help young people with  developmental disorders.  As these\
+    \ topics  suggest, my own work reflects my perspective on the power and promise of HCI  research to make significant\
+    \ contributions to social theory and to engineering  practice, and the power and promise of a partnership between\
+    \ social theory and  engineering practice to build a stronger HCI for tomorrow.</p>"
+  bio: "<p><strong><a href=\"http://www.soc.northwestern.edu/justine/\">Justine Cassell</a></strong>  holds the\
+    \ AT&T Research Chair and is a full professor in the departments of  Communication Studies and Electrical Engineering\
+    \ and Computer Science at  Northwestern University, with courtesy appointments in Linguistics and Learning \
+    \ Science.  She is also the director of the Northwestern Center for  Technology and Social Behavior.  Before\
+    \ coming to Northwestern, Cassell  was a tenured professor at the MIT Media Lab where she directed the Gesture\
+    \ and  Narrative Language Research Group.  In 2001, Cassell was awarded the  Edgerton Faculty Award at MIT;\
+    \ in 2008 she was awarded the Anita Borg Institute  Women of Vision Leadership Award.  <br>\r\n      <br>\r\n\
+    \    Cassell's research builds on her multidisciplinary  background: she holds undergraduate degrees in Comparative\
+    \ Literature from  Dartmouth and in Lettres Modernes from the Universite de Besançon (France). She  holds a\
+    \ M.Phil in Linguistics from the University of Edinburgh (Scotland) and a  double Ph.D. from the University\
+    \ of Chicago in Linguistics and  Psychology.  After having spent ten years studying verbal and non-verbal  aspects\
+    \ of human communication through microanalysis of videotaped data she  began to bring her knowledge of human\
+    \ conversation to the design of computational  systems.  Cassell's research concentrates on better understanding\
+    \ everyday  kinds of conversation and social interaction as practiced by children and  adults, and on building\
+    \ computational systems that simulate, mediate, and  facilitate those everyday kinds of activities.  These technologies,\
+    \ such  as Embodied Conversational Agents, Story Listening Systems, and Online  Communities, in turn allow her\
+    \ to study the nature of human interaction with  and through technology.</p>"
+  speaker_url: http://www.soc.northwestern.edu/justine/
+  date: '2008-10-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-10-31
+  photo: true
+- speaker: Meredith Ringel Morris
+  affiliation: Microsoft Research
+  title: 'SearchTogether and CoSearch: New Tools for Enabling Collaborative Web Search'
+  abstract: "<p>Today, Web  search is a solitary experience. All major Web browsers and search engine sites  are\
+    \ designed to support a single user, working alone. However, collaboration on  information-seeking tasks is\
+    \ actually quite commonplace! For example, students  work together to complete homework assignments, friends\
+    \ seek information about  entertainment opportunities, family members jointly plan vacation travel, and  colleagues\
+    \ jointly conduct research for their projects.<br>\r\n    <br>\r\nIn this talk I'll discuss the findings of\
+    \ our  surveys and interviews that reveal the challenges users face when attempting to  collaborate on Web search\
+    \ using status quo technologies. Then, I will present  two systems, SearchTogether and CoSearch, that address\
+    \ these challenges.  SearchTogether is an augmented Web browser that enables collaboration among  groups of\
+    \ remote users via integrated chat, group query histories, automatic  division of labor, visitation awareness,\
+    \ comments, ratings, and shared  summaries. CoSearch is a system that enables collaboration among groups of\
+    \  co-located users by enabling users' mobile phones to augment a shared computer,  then using a browser with\
+    \ special queuing areas to manage query and URL  requests sent from the supplementary devices.  </p>"
+  bio: <p><a href="http://research.microsoft.com/~merrie/">Meredith Ringel Morris</a> is a researcher in the  Adaptive
+    Systems and Interaction Group at Microsoft Research. She is also an  affiliate assistant professor of computer
+    science and engineering at the  University of Washington.  Merrie's main research areas are human-computer interaction  and
+    computer-supported cooperative work. Her current research focus is on  developing and evaluating systems that
+    support collaborative Web search. She  earned her SB in computer science from Brown University and her MS and
+    PhD in  computer science from Stanford University, where her dissertation introduced  interaction techniques
+    for supporting cooperative work around tabletop  displays.</p>
+  speaker_url: http://research.microsoft.com/~merrie/
+  date: '2008-11-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-11-07
+  photo: true
+- speaker: Gail Wight
+  affiliation: Stanford Art Dept.
+  title: Unreasonable Interactions
+  abstract: "<p>The fine art world has traditionally been a finicky white-gloved  environment, replete with security\
+    \ guards, alarms, and velvet-roped stanchions.  As electronic, interactive, and experimental art becomes more\
+    \ commonplace and  normalized within museum and gallery settings, the audience becomes prey to a  complicated\
+    \ set of mixed signals. Add to this artists who often prefer working  with non-conventional modes of communication\
+    \ and unexpected encounters, and a  heady cocktail of confusion emerges.</p>\r\n  <p>This talk will address\
+    \ my long intrigue with making art in these  evolving environments. Art offers no right or wrong, no specific\
+    \ agenda or even  problem set. In fact, it tends toward provocation more than problem solving.  Perhaps because\
+    \ of this very open-endedness, I find that new art forms offers  tantalizing insights into human behavior, for\
+    \ better or worse.</p>"
+  bio: "<p>Artist <a href=\"http://www.stanford.edu/~gailw\"><strong>Gail Wight</strong></a> investigates issues\
+    \ of biology and the history  of science and technology. Her work engages the cultural impact of  scientific\
+    \ practice, and plays with our constant redefinition of self  through our epistemologies. </p>\r\n  <p>Gail\
+    \ Wight holds an MFA in New Genres from the San Francisco Art  Institute where she was a Javits Fellow, and\
+    \ a BFA from the Studio for  Interrelated Media at Massachusetts College of Art. Wight has exhibited  her work\
+    \ internationally, in both science and art museums. She has worked for a  research project on cognition at the\
+    \ Massachusetts Institute of Technology,  in the Exploratorium's Performance Program, and has held residencies\
+    \ at  the Rockefeller Foundation in Bellagio, Italy, at Capp Street Project, the  Exploratorium, the Albuquerque\
+    \ High Performance Computing Center,  and Headlands Center for the Arts. She is on the faculty of Stanford \
+    \ University’s Department of Art & Art History, where she teaches  Experimental Media Arts.</p>"
+  speaker_url: http://www.stanford.edu/~gailw
+  date: '2008-11-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-11-14
+  photo: true
+- speaker: Sergi Jordà
+  affiliation: Pompeu Fabra University, Barcelona
+  title: 'Exploring the Synergy between Live Music Performance and Tabletop Tangible Interfaces: the Reactable'
+  abstract: <p>In this talk we will  explore one of the application domains in which tangible and tabletop  interfaces
+    have currently shown more positive results, studying and unveiling  the essential reasons that turn live music
+    performance and tabletop interaction  into promising and exiting fields of multidisciplinary research and  experimentation.
+    The talk will be structured in three parts. In the first one I  will expose the main reasons that turn live
+    music performance into an ideal  test-bed for tangible interaction and advanced HCI. Reciprocally, in the second  part
+    we will study why tabletop interfaces promise remarkable new musical  instruments. In the third part I will
+    describe the main design issues that lead  to the development of the reactable, a tabletop musical instrument
+    that has  been conceived based on many of the criteria exposed on the previous two parts.</p>
+  bio: <p>Sergi Jordà  holds a PhD in Computer Science and Digital Communication. He is a lecturer at  the Pompeu
+    Fabra University of Barcelona, where he teaches computer music,  audio programming, HCI, and interactive media
+    arts.  Sergi discovered  the magic of computer programming while completing a Bachelor of Science in  Fundamental
+    Physics in the early 1980s, and he immediately decided to give up  the saxophone practice in order to become
+    a computer music improviser. Since  these early days, he has therefore pursued the complexity, delicacy and  futility
+    of real-time, multidimensional performer-instrument interaction. He  has written many articles, books, given
+    workshops and lectured though Europe,  Asia and America, always trying to bridge HCI, music performance and
+    interactive  media arts. He is currently best known as one of the luthiers inventors of the  reactable, a tangible
+    interface and a new musical instrument that accomplished  mass popularity after being integrated in Icelandic
+    artist Bjork’s new world  tour, and which has recently won the Ars Electronica Golden Nica for Digital  Musics.
+    As a luthier and improviser,  Sergi likes  to invent new digital musical instruments without forgetting to make
+    music with  them, and although his music has been released on various labels and he has  composed for different
+    instrumental setups and for films, he prefers the  immediacy and volatility of free improvisation.</p>
+  speaker_url: http://reactable.iua.upf.edu/
+  date: '2008-11-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-11-21
+  photo: true
+- speaker: Jaroslaw Kapuscinski
+  affiliation: Stanford Dept. of Music
+  title: Catch the Tiger! Composing with Sounds and Images
+  abstract: "It is widely accepted that in everyday environment human perception is dominated by vision. Among the\
+    \ senses sound is usually secondary but gains particular importance when providing information that is not visible.\
+    \ In artistic communication this balance can be manipulated. Music can still be used to help read and interpret\
+    \ images, it can focus attention and control what is seen and when. More importantly though, carefully composed\
+    \ correspondences of sound and image can point to information beyond what either of them or their simple sum\
+    \ seem to carry.\r\n  As an intermedia composer I am in constant search for such synergetic relationships. I\
+    \ often perform on a piano interfaced with a computer through MIDI in the Max/MSP programming environment. This\
+    \ puts images and sounds under my fingers but in a vary flexible way. Using score following and similar techniques\
+    \ I can dynamically change how each of the piano keys controls the computer in different sections of the piece.\
+    \  In the lecture I will present both the process of composition and audiovisual performance. I will demonstrate\
+    \ how various realtime musical actions reinterpret animated sequences. I will also briefly talk about current\
+    \ research at the newly formed Intermedia Performance Lab at Stanford."
+  bio: <p>Jaroslaw Kapuscinski is an intermedia composer and pianist. He holds M.Mus degrees in composition and
+    piano performance from  Chopin Academy of Music in Warsaw and Ph.D. in composition from UC San Diego. He was
+    awarded prizes at UNESCO Film sur l'Art Festival in Paris (1992), VideoArt Festival in Locarno (1993), Manifestation
+    Internationale Vidéo et Art Éléctronique in Montréal (1994) and International Festival of New Cinema and New
+    Media in Montréal (2000). He received commissions from Center for Art and Media Technology (ZKM) in Karlsruhe,
+    INA/GRM in Paris, Warsaw Autumn Festival, Toshiba/EMI and Polish TV.  He has performed and exhibited at New
+    York MOMA, Museum of Modern Art Centre Pompidou and Palais de Tokyo in Paris, ZKM, National Reina Sofia Museum
+    in Madrid, Museum of Contemporary Art in Montréal, Annecy Animation Festival, Warsaw Autumn Festival of Contemporary
+    Music, National Art Center in Ottawa, Worldwide Video Festival and numerous other venues as well as in broadcasts
+    on French/German ARTE, Belgian and Polish television. Jaroslaw Kapuscinski taught intermedia courses and workshops
+    at McGill University, Royal Conservatory in the Hague, Art Conservatory and Music Academy in Odense and Academy
+    of Music in Krakow. Currently he is on faculty at Stanford University's Department of Music where he also leads
+    Intermedia Performance Lab.</p>
+  speaker_url: http://www.jaroslawkapuscinski.com/
+  date: '2008-12-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2008-12-05
+  photo: true

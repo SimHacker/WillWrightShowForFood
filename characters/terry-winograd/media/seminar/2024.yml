@@ -1,0 +1,710 @@
+# The Stanford HCI seminar (CS547), 2024: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2024
+talks:
+- speaker: Narges Mahyar
+  affiliation: University of Massachusetts Amherst
+  title: 'Harnessing Data for Social Impact: Empowering Communities through Visualization and Social Computing'
+  abstract: Today's world faces several complex problems, such as climate change, transportation, infrastructure,
+    education, and healthcare. Technology, if designed right, can play an essential role in informing people, raising
+    awareness, sharing data, and connecting communities and decision-makers to take data-informed actions. In this
+    talk, I present examples of my recent work on building and studying community-centered tools to empower the
+    general public to engage in real-world socio-technical problems such as urban planning and climate change and
+    bring their ideas and comments for shaping future policies. These examples demonstrate my multidisciplinary
+    approach in combining information visualization, HCI, applied ML, and human-centered AI to design and build
+    innovative tools and technologies to address complex socio-technical problems. I then describe a vision for
+    expanding my research to further advance democracy, equity, well-being, and sustainability by fostering the
+    inclusion and empowerment of marginalized populations. I also briefly present my work on inclusive data visualization
+    to empower the public to understand the data that is increasingly part of their lives and make better data-informed
+    decisions. I close with a discussion of how my work can be applied to other socio-technical problems, such as
+    health informatics and learning sciences.
+  bio: Narges Mahyar is an Assistant Professor in the Manning College of Information and Computer Sciences at the
+    University of Massachusetts Amherst. Currently she holds a position as a Radcliffe Fellow at Harvard University.
+    Narges’s research falls at the intersection of Human-Computer Interaction, Information Visualization, Social
+    Computing, and Design. She designs, develops, and evaluates novel social computing and visualization techniques
+    that help people explore, understand, and make data-informed decisions. In addition, over the past nine years,
+    she has focused on an emerging interdisciplinary area of “Digital Civics,” which explores new strategies for
+    scaling and diversifying public engagement in massive decision-making processes related to civic issues. She
+    holds a Ph.D. in Computer Science from the University of Victoria, an MS in Information Technology from the
+    University of Malaya, and a BS in Electrical Engineering from Tehran Azad University. She was a postdoctoral
+    fellow in the Department of Computer Science at the University of British Columbia from 2014 to 2016 and in
+    the Design Lab at the University of California San Diego from 2016 to 2018. Her recognition in the field has
+    been repeatedly confirmed through many accolades for her research, including five Best Paper Awards from CHI
+    2023, Eurovis 2022, CSCW 2020, the Council of Educators in Landscape Architecture 2017, and VAST 2014; and three
+    Best Paper Honorable Mention Awards from TiiS 2022, DIS 2021 and ISS 2016.
+  date: '2024-01-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-01-12
+  photo: true
+- speaker: Xiang 'Anthony' Chen
+  affiliation: UCLA
+  title: Catalyzing AI Advances with Human-Centered Interactive systems
+  abstract: 'Despite the promises of AI, what we often ignore is the gap between a high-performing AI model and
+    how such AI models can serve humanity. In this talk, I discuss how my research closes this gap by developing
+    interactive systems that catalyze advances in AI to achieve three levels of human-centered objectives: aligning
+    with human values, assimilating human intents, and augmenting human abilities.'
+  bio: Xiang ‘Anthony' Chen is an Assistant Professor in UCLA's Department of Electrical & Computer Engineering.
+    He received a Ph.D. in the School of Computer Science at Carnegie Mellon University. Anthony's area of expertise
+    is Human-Computer Interaction (HCI). His research employs human-centered design methods to build systems that
+    catalyze advances in AI to augment human activities, supported by NSF CAREER Award, ONR YIP Award, Google Research
+    Scholar Award, Intel Rising Star Award, Hellman Fellowship, NSF CRII Award, and Adobe Ph.D. Fellowship. Anthony’s
+    work has resulted in 50+ publications with three best paper awards and three honorable mentions in top-tier
+    HCI conferences.
+  date: '2024-01-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-01-19
+  photo: false
+- speaker: David Rand
+  affiliation: MIT
+  title: Reducing misinformation sharing at scale using digital accuracy prompt ads
+  abstract: Interventions to reduce misinformation sharing have been a major focus in recent years. Developing 'content-neutral'
+    interventions that do not require specific fact-checks or warnings related to individual false claims is particularly
+    important in developing scalable solutions. Here, we provide the first evaluations of a content-neutral intervention
+    to reduce misinformation sharing that are conducted at scale in the field. Specifically, across two large-scale
+    on-platform randomized control trials, one on Meta's Facebook and the other on Twitter, we find that simple
+    messages reminding people to think about accuracy--delivered to large numbers of users using digital advertisements--reduce
+    misinformation sharing, with effect sizes on par with what is typically observed in digital advertising experiments.
+    These findings suggest that content-neutral interventions which prompt users to consider accuracy have the potential
+    to complement existing content-specific interventions in reducing the spread of misinformation online.
+  bio: David Rand is the Erwin H. Schell Professor and Professor of Management Science and Brain and Cognitive Sciences
+    at MIT. Bridging the fields of cognitive science, behavioral economics, and social psychology, David's research
+    combines behavioral experiments and online/field studies with mathematical/computational models to understand
+    human decision-making. His work focuses on illuminating why people believe and share misinformation and "fake
+    news"; understanding political psychology and polarization; and promoting human cooperation. He has published
+    over 200 articles in peer-reviewed journals such Nature, Science, PNAS, the American Economic Review, Psychological
+    Science, CHI, CSCW, Management Science, New England Journal of Medicine, and the American Journal of Political
+    Science, and his work has received widespread media attention. David regularly advises technology companies
+    such as Google, Meta/Facebook, and TikTok in their efforts to combat misinformation, and has provided testimony
+    about misinformation to the US and UK governments. He has also written for popular press outlets including the
+    New York Times, Wired, and New Scientist. He was named to Wired magazine's Smart List 2012 of "50 people who
+    will change the world," chosen as a 2012 Pop!Tech Science Fellow, awarded the 2015 Arthur Greer Memorial Prize
+    for Outstanding Scholarly Research, chosen as fact-checking researcher of the year in 2017 by the Poyner Institute's
+    International Fact-Checking Network, awarded the 2020 FABBS Early Career Impact Award from the Society for Judgment
+    and Decision Making, and selected as a 2021 Best 40-Under-40 Business School Professor by Poets & Quants. Papers
+    he has coauthored have been awarded Best Paper of the Year in Experimental Economics, Social Cognition, and
+    Political Methodology.
+  date: '2024-01-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-01-26
+  photo: true
+- speaker: Jasmine Roberts
+  affiliation: Microsoft Research
+  title: 'From Flat to Phantasmal: How Spatial Computing Advancements Enhance Contextual and Creative User Experiences'
+  abstract: '''What tools and systems will streamline the spatial computing creation pipeline?'' Advances in semantic
+    understanding, object recognition, depth detection, and machine learning are needed to create tools that empower
+    developers to prototype in a spatial context    instead of current pipelines that require creators to transition
+    between 3D creator tools and 3D game engines. ''How will we personalize experiences to accommodate a wide range
+    of abilities?'' By understanding the context and environment in which people are using applications, we can
+    dynamically modify the scale and location of interactive content relative to a person''s needs. A combination
+    of voice controls, wearables, and configurable UI are needed to adapt the application to fit each individual''s
+    preferences. Hard-coded components interfere with the ability to scale testing and reduce the amount of actionable
+    feedback from a variety of demographics. ''How will the diverse set of capabilities provided by adjacent technologies
+    advance mixed-reality?''How can we use physiological, gestural, and biometric data to both determine the effectiveness
+    of VR and to drive immersive experiences? How will the blending of quantitative data, informed with insights
+    from qualitative interpretation, emphasize user-determined creativity?'
+  bio: 'Jasmine Roberts is a software engineer and research design prototyper. Contributing to Google''s ARCore
+    Depth API, PlayStation VR 2''s eye-tracking and interface design, and Unity MARS (Mixed and Augmented Reality
+    Studio), Jasmine has played a pivotal role in shaping cutting-edge mixed-reality technologies. Notably, in her
+    role as part of the Microsoft Research team, she is actively involved in the initial investigations of generative
+    AI within game engines and mixed-reality environments.
+
+
+    Jasmine has been acknowledged by the industry for her dedication to practical application, earning distinctions
+    such as the Oculus Launch Pad Fellowship, Snap''s AR Creator Residency Fellowship, Mozilla XR Studio Fellowship,
+    Intel Scholar Award, and Epic Games'' Unreal Engine Fellowship. In 2020, she was recognized as Forbes 30 Under
+    30 for Games.'
+  date: '2024-02-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-02-02
+  photo: true
+- speaker: Pedro Lopes
+  affiliation: University of Chicago
+  title: Integrating interactive devices with the user's body
+  abstract: 'The main question that drives my research is: what is the next interface paradigm that supersedes wearable
+    devices? I argue that the new paradigm is one in which interactive devices will integrate with the user''s body.
+
+    My way of engineering devices that intentionally borrow parts of the user  s biology puts forward a new generation
+    of miniaturized devices; allowing us to circumvent traditional physical constraints. For instance, in the case
+    of my devices based on electrical muscle stimulation, they demonstrate how to circumvent the constraints imposed
+    by the size of motors used in traditional haptic devices (e.g., robotic exoskeletons). Taking this further,
+    we can apply this integrated approach to other modalities. For instance, we engineered a device that delivers
+    chemicals to the user to create temperature sensations, without the need to rely on cumbersome thermal actuators,
+    such as air conditioners or heaters. My approach to miniaturizing devices is especially useful to advance mobile
+    interactions, such as in virtual or augmented reality, where users have a desire to remain untethered & free.
+
+    Integrating devices with the users body allows to give users new physical abilities. For example, we have engineered
+    a device that allows users to locate odor sources by smelling in stereo as well as a device that physically
+    accelerates the users reaction time using muscle stimulation, which allows users to steer to safety or even
+    catch a falling object that they would normally miss.
+
+    While this integration can offer many benefits (e.g., faster reaction time, realistic simulations in VR/AR,
+    or faster skill acquisition), it also requires tackling new challenges, such as the question of agency: do we
+    feel in control when our body is integrated with an interface? Together with our colleagues in neuroscience,
+    we have been measuring how our brain encodes agency to improve the design of this new type of integrated interface.
+    We found that, even in the extreme case of interfaces that electrically control the users muscles, it is possible
+    to improve the sense of agency. More importantly, we found that it is only by preserving the user''s sense of
+    agency that these integrated devices provide benefits even after the user takes them out.'
+  bio: 'Pedro Lopes is an Associate Professor in Computer Science at the University of Chicago. Pedro focuses on
+    integrating interfaces with the human body—exploring the interface paradigm that supersedes wearables. These
+    include: muscle stimulation wearables that allow users to manipulate tools they have never seen before or that
+    accelerate reaction time, or a device that leverages the smell to create an illusion of temperature. Pedro’s
+    work has received several academic awards, such as six CHI/UIST Best Papers, the Sloan Fellowship and the NSF
+    CAREER award, and captured the interest of the public (e.g., New York Times, exhibited at Ars Electronica, etc.;
+    more: https://lab.plopes.org).'
+  date: '2024-02-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-02-09
+  photo: true
+- speaker: Tawanna Dillahunt
+  affiliation: University of Michigan
+  title: 'Community-Engaged Approaches to Rethinking Safety Infrastructures: Cases of Speculative Design and Photovoice'
+  abstract: Moving toward equitable inclusive and sustainable futures requires new and evolved approaches to conducting
+    human-computer interaction research. As academics practitioners and policymakers this requires that we embrace
+    community-engaged approaches to our work reaching out to the often-overlooked voices in society who possess
+    profound insights into technologys ethics potential and future. I will present two such cases---a journey through
+    speculative design and an illuminating exploration through photovoice both undertaken in collaboration with
+    two vibrant Detroit community organizations. Within these narratives lies the power to redefine the fabric of
+    our technological infrastructure especially the critical realm of safety systems. This presentation will unravel
+    the theoretical and methodological implications of redesigning and rethinking safety infrastructure through
+    the wisdom and voices of those who have long been marginalized.
+  bio: 'Tawanna Dillahunt is a 2023-2024 MIT MLK Fellow in the Department of Urban Studies and Planning and an associate
+    professor at the University of Michigans School of Information. She holds a courtesy appointment with the Electrical
+    Engineering and Computer Science Department. She leads the Social Innovations Group SIG, an interdisciplinary
+    group of individuals whose vision is to design, build, and enhance technologies to solve real-world problems
+    affecting marginalized groups and individuals primarily in the US. Her current projects aim to address unemployment,
+    environmental sustainability, and technical literacy by fostering social and socio-technical capital within
+    these communities. At MIT, she is working to explore and raise the visibility of alternative economic futures
+    for Black and Brown Detroiters.
+
+
+    Tawanna is a 2022-2023 William Bentinck-Smith Fellow at the Harvard Radcliffe Institute, an ACM Distinguished
+    Member, and an inaugural Skip Ellis Early Career Award recipient.'
+  date: '2024-02-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-02-16
+  photo: true
+- speaker: Anne Marie Piper
+  affiliation: University of California, Irvine
+  title: Rethinking Design for Accessibility
+  abstract: Approximately 61 million Americans, or one in four U.S. adults, have a disability that affects daily
+    life. Despite the prevalence of disability, accessibility is often an afterthought in technology design. Discussions
+    of accessibility often center on checklists of requirements and whether or not a system has particular features.
+    In this talk, I draw on theories from disability studies to argue for a view of accessibility that is collaboratively
+    negotiated, situated, and enacted. Grounded in extensive field work, I will present three cases of design for
+    accessibility that shift how we think about building systems with and for individuals with disabilities. Collectively,
+    these projects reveal the interactive nature of accessibility that is often missing in individualistic system
+    design and call attention to the importance of the social and political dimensions of accessibility alongside
+    the technological.
+  bio: Anne Marie Piper is an Associate Professor in the Department of Informatics at the University of California,
+    Irvine. Her research in human-computer interaction focuses on designing and studying new technologies to support
+    communication, social interaction, and learning for people across the lifespan. Her research is funded by NSF,
+    including a CAREER award, the Mellon Foundation, and Microsoft, and has been recognized with numerous Best Paper
+    Awards and Nominations at ACM CHI, CSCW, DIS, and ASSETS. Anne Marie earned her PhD in Cognitive Science from
+    the University of California, San Diego, MA in Education from Stanford University, and BS in Computer Science
+    from Georgia Tech. Prior to joining UC-Irvine, she was a tenured faculty member at Northwestern University
+  date: '2024-02-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-02-23
+  photo: true
+- speaker: Krzysztof Gajos
+  affiliation: Harvard University
+  title: The State of Design Knowledge in Human-AI Interaction
+  abstract: 'My research is at the intersection of HCI and AI. I design, build and evaluate interactive systems
+    that have some kind of machine intelligence under the hood. I strive to build intelligent interactive systems
+    that are useful, that give people a meaningful sense of control, and whose behavior aligns with the mental models
+    held by their users. This is challenging because the underlying AI technology can be occasionally wrong, it
+    delivers the most value if it is allowed to act proactively, and it frequently behaves in unexpected ways. In
+    the past two decades, the human-AI interaction community has grown and has made substantial progress in producing
+    useful design knowledge that addresses these challenges. Machine intelligence is now present in many real-world
+    interactive systems from nearly invisible (like predictive text helping with mobile text entry), to highly consequential
+    (like AI-powered decision-support systems). However, there are also some important gaps in our knowledge. For
+    example, the results of our behavioral experiments indicate that adaptive user interfaces require more cognitive
+    effort to operate than we had assumed, predictive text changes the content of what people write instead of just
+    making text entry more efficient, and decision makers presented with AI-generated decision recommendations and
+    explanations rarely engage cognitively with the content of what the AI communicates. Meanwhile the results of
+    our other studies point out some unverified assumptions underlying the common choices of what (and whose) problems
+    we solve with AI in clinical and public sector settings.
+
+    This said, I believe that we can design useful and usable AI-powered interactive systems but the relevant design
+    knowledge is relatively knew and is still a work in progress. The contemporary enthusiasm for using machine
+    intelligence in interactive systems is an opportunity to grow our knowledge. It is also a danger in that it
+    creates conditions where following the best practices of others, without having the time or opportunity to examine
+    them, can turn unverified assumptions into fundamental principles of our field.'
+  bio: "Krzysztof Gajos is a Gordon McKay professor of Computer Science at the Harvard Paulson School of Engineering\
+    \ and Applied Sciences. Krzysztof’s current interests include 1. Principles and applications of intelligent\
+    \ interactive systems; 2. Tools and methods for behavioral research at scale (e.g., LabintheWild.org); and 3.\
+    \ Design for equity and social justice. He has also made contributions in the areas of accessible computing,\
+    \ creativity support tools, social computing, and health informatics. \n\n\nKrzysztof received his Ph.D. from\
+    \ the University of Washington and his M.Eng. and B.Sc. degrees from MIT. He was a postdoctoral researcher at\
+    \ Microsoft Research at the Adaptive Systems and Interaction group. From 2013 to 2016 Krzysztof was a coeditor-in-chief\
+    \ of the ACM Transactions on Interactive Intelligent Systems (ACM TiiS), he was the general chair of ACM UIST\
+    \ 2017, and he was a program co-chair of the 2022 ACM Conference on Intelligent User Interfaces. His work was\
+    \ recognized with a Sloan Fellowship and with best paper awards at ACM CHI, ACM COMPASS, and ACM IUI. In 2019,\
+    \ he received the Most Impactful Paper Award at ACM IUI for his work on automatically generating personalized\
+    \ user interfaces."
+  date: '2024-03-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-03-01
+  photo: true
+- speaker: No Seminar!
+  affiliation: Ph.D. Admit Weekend
+  title: TBD
+  date: '2024-03-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-03-08
+  photo: true
+- speaker: Eunice Jun
+  affiliation: UCLA
+  title: Data analysis tools for statistical non-experts
+  abstract: Statistical analyses are challenging to author for non-experts, requiring translation of high-level
+    research questions into low-level statistical code. This talk introduces Tea and Tisane, tools that enable researchers
+    to express their domain knowledge in higher-level abstractions, facilitating the validation and selection of
+    appropriate statistical analyses. Tea simplifies statistical test selection by framing it as a constraint satisfaction
+    problem. Tisane allows analysts to create generalized linear models, including mixed effects, using a high-level
+    domain-specific language, translating these into causal DAGs for model disambiguation. These tools have aided
+    real-world research, demonstrating the impact of integrating human-computer interaction with computer science
+    to create user-centered software. The talk will discuss further research directions for tools that integrate
+    domain knowledge to enhance scientific reproducibility and explain analyses.
+  bio: Eunice Jun is an incoming Assistant Professor of Computer Science at UCLA. She is currently visiting the
+    EPIC Data Lab at UC Berkeley. Her research mission is to enhance how people understand and use data for discovery
+    and decision-making.  Close collaborations with scientists and other researchers outside of computer science
+    inspire her work. She obtained her PhD from the Paul G. Allen School of Computer Science & Engineering at the
+    University of Washington. She has received an NSF Graduate Research Fellowship, paper awards at ACM CHI and
+    ACM CSCW, and an honorable mention from the Barry Goldwater Foundation.
+  date: '2024-03-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-03-15
+  photo: false
+- speaker: Shaowen Bardzell and Heidi Biggs
+  affiliation: Georgia Tech
+  title: Posthumanist Approaches to Environmental Entanglements for Sustainable HCI
+  abstract: 'As critical scholars of Human-Computer Interaction (HCI) and design, our research pursues social justice
+    via IT innovation, leveraging humanistic traditions of critical theory, interpretivist social science, and interventionist
+    approaches to design and deploy technological solutions aiming to improve quality of life. This talk illustrates
+    a major thread of that broad agenda, which is an environmental posthumanist approach to sustainable HCI. Environmental
+    posthumanism is a group of theories that argues one way to address systemic, wicked problems such as climate
+    change is to reimagine the human relationship to the non-human away from human-dominant towards human-entangled
+    models where humans and non-humans are seen as existentially reliant on each other. To design and imagine technologies
+    from this perspective suggests an inherent shift from human- and user-centered approaches to HCI toward more-than-human
+    approaches.
+
+
+    In this talk, we share how we, along with our collaborators, leverage HCI, environmental science, and posthumanist
+    theory to unpack two ethnographic agricultural cases: Redlining as a historic data practice tied to ongoing
+    exposure to environmental harms in African American communities in Indianapolis and rural queer farmers on TikTok
+    who enact queer utopias by connecting farming to social justice and radical sustainability. The work—integrating
+    both empirical and theoretical moves—advances a deliberative discourse about HCI’s roles and responsibilities
+    in contributing to new paradigms of cooperation between humans and nonhumans while still attending to human
+    concerns of racial, gender, socioeconomic, and environmental inequality.'
+  bio: "Shaowen Bardzell is a Professor at Georgia Institute of Technology’s School of Interactive Computing, where\
+    \ she is also the School Chair. Bardzell holds a Ph.D. in Comparative Literature from Indiana University and\
+    \ pursues a humanistic research agenda within the research and practice of Human-Computer Interaction (HCI).\
+    \ Throughout her work, she augments contributions of feminism, design, and social science to support technology’s\
+    \ role in social change. She has published over 100 peer-reviewed scientific papers and is co-author of Humanistic\
+    \ HCI (Morgan Claypool, 2015) and co-editor of Critical Theory and Interaction Design (MIT Press, 2018). She\
+    \ is a recipient of the SIGCHI Societal Impact Award in 2023. \n\nHeidi Biggs is an HCI and design researcher\
+    \ and Research Scientist at the School of Interactive Computing at Georgia Institute of Technology. They hold\
+    \ a PhD in Informatics with a focus on HCI from Penn State University’s College of Information Sciences and\
+    \ Technology, a Master of Design (MDes) and a B.A. in English Literature from the University of Washington.\
+    \ Biggs uses their interdisciplinary background to explore critical approaches to posthuman environmental sustainability\
+    \ and agriculture in HCI. Biggs’ work is featured in ACM SIGCHI conference proceedings such as CHI, CSCW, and\
+    \ DIS, and the HCI Journal."
+  date: '2024-04-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-04-05
+  photo: true
+- speaker: Shriram Krishnamurthi
+  affiliation: Brown University
+  title: The Human Factors of Formal Methods
+  abstract: 'As formal methods improve in expressiveness and power, they create new opportunities for non-expert
+    adoption. In principle, formal tools are now powerful enough to enable developers to scalably validate realistic
+    systems artifacts without extensive formal training. However, realizing this potential for adoption requires
+    attention to not only the technical but also the human side  which has received extraordinarily little attention
+    from formal-methods research.
+
+    This talk presents some of our efforts to address this paucity. We apply ideas from cognitive science, human-factors
+    research, and education theory to improve the usability of formal methods. Along the way, we find misconceptions
+    suffered by users, how technically appealing designs that experts may value may fail to help, and how our tools
+    may even mislead users.'
+  bio: 'Shriram is the Vice President for Programming Languages at Brown University in Providence, RI, USA. He’s
+    not, really, but that’s what it says on his business card. At heart, he''s a person of ill-repute: a Schemer,
+    Racketeer, and Pyreteer. He believes tropical fruit are superior to all other kinds. He is terrified of success,
+    because he may be forced to buy a suit. On a more serious note, he''s a professor at Brown who has created several
+    influential systems (such as DrRacket, Margrave, Flapjax, and Lambda-JS) and written multiple widely-used books.
+    He has won SIGPLAN''s Robin Milner Young Researcher Award, SIGPLAN''s Software Award (jointly), SIGSOFT''s Influential
+    Educator Award, SIGPLAN''s Distinguished Educator Award (jointly), and other recognitions.'
+  date: '2024-04-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-04-19
+  photo: true
+- speaker: Sheena Erete
+  affiliation: University of Maryland
+  title: 'Breaking chains: Co-designing with Communities to Address Power and Structural
+
+    Oppression'
+  abstract: New emerging technologies (e.g., generative AI tools) have ushered in a wave of conversations about
+    the impact that such tools will have on historically marginalized communities. As such, it is more important
+    than ever that we engage with design methods that center such communities, particularly by examining the role
+    of structural oppression and power. In this talk, I will describe two projects that illustrate how I leverage
+    Black feminist epistemologies in the co-design of technologies, practices, and policies. Working with community
+    organizations and residents, I will discuss how we design tools that support existing community efforts to counter
+    social issues that are a result of long-term structural oppression. Specifically, I describe (1) our co-design
+    and evaluation process of a mobile application to support violence prevention efforts by street outreach workers
+    and (2) the evolution of Digital Youth Divas, our program that encourages middle school Black and Latina girls
+    to engage and participate in STEAM experiences. The first project is an example of how to design with organizations
+    that intentionally attempt to counter traditional policing practices by law enforcement by taking a community-led
+    approach to public safety in neighborhoods that experience high violence. The second project illustrates how
+    we can address policies and infrastructure that create barriers for Black and Latina girls and their families
+    to engage in informal learning opportunities. I conclude by sharing our ongoing research efforts to address
+    power inequities with a specific focus on the impact of emerging technologies on Black and brown communities.
+  bio: 'Dr. Sheena Erete is a researcher, educator, designer, and community advocate, whose research focuses on
+    co-designing socio-cultural technologies, practices, and policies with historically marginalized populations
+    to amplify their existing efforts in addressing social issues. The objective of her work is to create more just
+    and equitable outcomes and futures for those who have historically and who currently face structural oppression
+    by designing technologies and methods that center their knowledge, strengthens, and joys. She leverages Black
+    feminist epistemologies and transformative justice practices in her current work which focuses on issues such
+    as equity in AI/ML tools, community safety, education, political efficacy, and economic development in communities
+    that have been historically oppressed and resource-constrained due to unfair policies and State violence.
+
+    Her research has won several best paper awards in top venues such as ACM CHI, CSCW, and SIGCSE as well a diversity
+    and inclusion award for her collaborative work dissecting oppression that exists in the field of computing,
+    HCI, and design. Her research has been supported by the National Science Foundation, Illinois Criminal Justice
+    Information Authority, and several philanthropic foundations including the Polk Bros. Foundation, Pritzker Pucker
+    Family Foundation, and McCormick Foundation.
+
+    Dr. Erete is an associate professor in the College of Information at the University of Maryland, College Park
+    and the inaugural associate director of research for the Artificial Intelligence Interdisciplinary Institute
+    at Maryland (AIIIM). She is also the founder and director of the Community Research, Equity, and Design Collective
+    (CREED). Dr. Erete received Bachelors of Science degrees in Mathematics and Computer Science from Spelman College.
+    She received a Masters in Computer Science from Georgia Tech and a Ph.D. in Technology & Social Behavior (joint
+    degree in Computer Science and Communication) from Northwestern University.'
+  date: '2024-04-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-04-26
+  photo: true
+- speaker: Norman Makoto Su
+  affiliation: UC Santa Cruz
+  title: Pushing the Boundaries of "Doing" Research Papers in Computing
+  abstract: '<p>In computing, papers (conference papers or journal articles) are the primary means by which researchers
+    disseminate new knowledge. Despite greater acceptance of alternative mediums to communicate research (e.g.,
+    blogs, podcasts) to a wider audience, academics are primarily judged by their peer-reviewed publications. We
+    are incentivized to do innovative research but less so on innovative ways to communicate research. Lest we face
+    the wrath of Reviewer 2, it is often safer to draw on established norms of writing to communicate research.</p><p>In
+    this talk, I describe a series of studies with colleagues that scrutinize how we ''do'' papers in two fields
+    of computing: HCI and Computer Vision. I will also describe efforts to push the boundaries of what can be written,
+    within the constraints of the (usually PDF) paper. Lastly, I will close on future directions for writing papers
+    that have a more active and affective impact on their readers.</p>'
+  bio: Norman Makoto Su is an Associate Professor of Computational Media in the Baskin School of Engineering at
+    University of California, Santa Cruz. His research interests lie in human–computer interaction (HCI) and computer–supported
+    cooperative work (CSCW). He directs the Authentic User Experience Lab (AUX Lab), where they integrate empirical
+    and humanistic methods in HCI to study and design with subcultures. He is a recipient of the NSF CAREER award
+    to conduct research on data-driven technologies to support rural subcultures in the US. He has also received
+    funding from HP Labs and Facebook. He has published in top venues such as CHI, CVPR, ToCHI, DIS, CSCW, ECSCW,
+    HRI, and ICWSM. Norman received his Ph.D. in Information and Computer Science from the University of California,
+    Irvine and a B.A. in Computer Science from the University of California, Berkeley. Previously, he was a postdoctoral
+    research fellow in the School of Information and Library Studies at University College Dublin, Ireland. He has
+    done internships at PARC, The Aerospace Corporation, and IBM.
+  date: '2024-05-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-05-03
+  photo: true
+- speaker: Seth Frey
+  affiliation: UC Davis
+  title: Online communities as model systems for commons governance
+  abstract: The best citizens of a large-scale democracy are those who have built and broken several small ones
+    to see how they work. By empowering people to build any kind of community together, the Internet has become
+    a laboratory for self-governance experimentation. Groups who start online communities must overcome the challenges
+    of recruiting finite resources around difficult common goals. Fortunately, they can draw on a growing range
+    of support technologies, peer networks, and scholarship. With their transparency, the Internet's millions of
+    online communities can be surveyed for insights into their design and functioning. Looking at three large platforms
+    for small self-governing online communities, we will pose several questions of institutional processes at the
+    population level, as drawn from the literatures on common-pool resource management and institutional analysis
+    and design.
+  bio: 'Dr. Seth Frey is a computational social scientist who studies commons governance institutions and other
+    complex social systems. He specializes in using online communities as model systems for emergent institutional
+    and organizational phenomena. His expertise is in computational approaches to self-governance and the cognitive
+    science of strategic behavior.
+
+
+    He is an associate professor in Communication at the University of California Davis, an affiliate of the Ostrom
+    Workshop at Indiana University, and a Research Director at Metagov. He was a behavioral economist at Disney
+    Research in Walt Disney Imagineering, and a complex systems scholar at NECSI. Seth earned his Ph.D. in Cognitive
+    Science and Informatics (complex systems) at Indiana University in 2013, and a B.A. in Cognitive Science from
+    UC Berkeley.
+
+
+    Seth’s research has appeared in PNAS, Nature Scientific Reports, and Proceedings of the Royal Society. It has
+    been covered in The New Yorker, New York Times Magazine, and TEDx. It has been funded by the NSF, NASA, and
+    the Ford Foundation.'
+  date: '2024-05-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-05-10
+  photo: true
+- speaker: Aaron Shaw
+  affiliation: Northwestern University
+  title: Replication strategies for more robust human simulation
+  abstract: Increasingly, Large Language Models (LLMs) are used to simulate human behavior and social systems. However,
+    despite rapidly growing scientific and commercial applications of LLMs along these lines, threats to the validity
+    and robustness of such applications remain poorly understood and responses to these threats remain ad hoc. Replication
+    strategies inspired by prior social science and statistical research offer insights into these challenges. This
+    talk characterizes some key threats to LLM simulations of human behavior and explores two strategies---perturbation
+    and iteration---to evaluate LLM simulations of human behavior in the context of social scientific replication.
+  bio: Aaron Shaw is Associate Professor of Communication Studies and Sociology (by courtesy) at Northwestern University
+    and a Faculty Associate of the Berkman Klein Center for Internet and Society at Harvard University. He is a
+    co-founder of the Community Data Science Collective. Around Northwestern, he is also affiliated with the Center
+    for Human-Computer Interaction + Design (HCI+D), the Institute for Policy Research, and the Buffett Institute
+    for Global Affairs.
+  date: '2024-05-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-05-17
+  photo: true
+- speaker: Blase Ur
+  affiliation: University of Chicago
+  title: How Can Privacy Exist in a Data-Driven World?
+  abstract: Huge amounts of personal data underpin the algorithms that drive modern life. How can privacy exist
+    in such a world, and what does privacy even mean in this context? In this talk, I will partially answer these
+    questions by discussing how our group employs data-driven methods to help users understand how their data is
+    collected and used. In particular, I will present tools we have developed both to provide transparency about
+    online tracking and to help users engage with the personal data companies hold about them. To further contextualize
+    the meaning of privacy, I will describe user studies investigating how privacy is perceived. I will conclude
+    by describing our ongoing collaborations with artists to recenter privacy as a societal value.
+  bio: Blase Ur is an Associate Professor of Computer Science at the University of Chicago, where he researches
+    computer security, privacy, human-computer interaction, and ethical AI. His lab, the UChicago SUPERgroup, uses
+    data-driven methods to make complex computer systems more usable and to help users make better security and
+    privacy decisions. He has received an NSF CAREER Award, Quantrell Award for Undergraduate Teaching, five best/distinguished
+    paper awards, and five honorable mention paper awards. He has also received the Allen Newell Award for Research
+    Excellence, SIGCHI Outstanding Dissertation Award, IEEE Cybersecurity Award for Practice, and a Fulbright scholarship
+    to Hungary. He holds degrees from Carnegie Mellon University (PhD and MS) and Harvard University (AB). He also
+    likes bicycles, photography, punk rock, and cacti/succulents.
+  date: '2024-05-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-05-24
+  photo: true
+- speaker: Hancheng Cao
+  affiliation: Stanford University
+  title: Evaluating and Designing Computing Systems for the Future of Work
+  abstract: From collaborative software to generative AI, computing technologies are redefining the way we work,
+    communicate and collaborate. Yet with the growing complexities of computing platforms, it becomes increasingly
+    challenging to foresee their impacts on human behavior, leading to not only poor user experience but also problematic
+    applications that mirror and amplify societal issues. How can we better understand machine behavior and machine-mediated
+    user behavior over computing platforms? How can we build applications that align with our needs and values with
+    emerging computing technologies? My research aims to answer these questions through developing novel empirical
+    measurements, technical methods and design. In this talk, I will present my work demonstrating this approach
+    in the future of work context, where I have established data-driven, AI-powered and human-centered methods to
+    understand, evaluate and design information systems at the workplace. I will present an analysis of remote meeting
+    experience through mining millions of meetings, a study on how an AI algorithm can be built to predict team
+    fracture, and a development and evaluation study on a generative AI-based scientific feedback system for researchers.
+    These projects exemplify the opportunities to leverage computation to better understand, support and augment
+    work practices.
+  bio: ancheng Cao is a final year PhD candidate in computer science (with a PhD minor in management science and
+    engineering) at Stanford University. He works in the field of computational social science and human computer
+    interaction, where he mines large-scale data, develops algorithms and builds systems to study human behavior.
+    Recognized as a Stanford Interdisciplinary Graduate Fellow, he has published 30 academic papers across fields,
+    with three works he led recognized as Best Paper (CHI 2023) or Honorable Mention (CSCW 2020, CHI 2021) awards.
+    His research has also appeared in leading social science journals (e.g. American Sociological Review). His research
+    has been widely covered in the media, including Wired, Forbes, New Scientist, TED among others.
+  date: '2024-05-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-05-31
+  photo: true
+- speaker: Wendy Ju
+  affiliation: Cornell Tech
+  title: 'If we can make it there: Notes on urban interaction'
+  abstract: 'Human Computer Interaction is increasingly engaged with the social-cultural context that people live
+    in everyday. The city, in all its grit and glory, provides a complex and rich context in which to understand
+    the challenges technologies face when they are adopted by people in the real world. In this presentation, I
+    discuss three on-going research initiatives from my group at Cornell Tech in New York City which grapple with
+    interaction in the urban context: Trashbots in the City, Urban Fingerprinting, and Communal eXtended Reality.
+    These projects highlight different aspects of urban interaction--culture, scale, engagement--which demand new
+    approaches from researchers and practitioners in HCI. In this talk, I will also champion the perspectives that
+    HCI brings to the already crowded urban landscape.'
+  bio: Wendy Ju is an Associate Professor of Information Science at Cornell Tech. She is also an inaugural faculty
+    member of Cornell's new campus-wide multidisciplinary Design Tech department, and an Associate Professor at
+    the Jacobs Technion-Cornell Institute at Cornell Tech and the Technion. Wendy has innovated numerous methods
+    for early-stage prototyping of automated systems to understand how people will respond to systems before the
+    systems are built. Her design approach has been influential in the areas of human-robot interaction and automated
+    vehicle interfaces, where early stage prototyping enables safer and more socially appropiate systems. Wendy's
+    current research focuses on everyday urban interaction. She has a PhD in Mechanical Engineering from Stanford,
+    and a Master’s in Media Arts and Sciences from MIT. Wendy's monograph, The Design of Implicit Interactions,
+    was published in 2015.
+  date: '2024-09-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-09-27
+  photo: false
+- speaker: Ming Yin
+  affiliation: Purdue University
+  title: Accounting for Human Engagement Behavior to Enhance AI-Assisted Decision Making
+  abstract: Artificial intelligence (AI) technologies have been increasingly integrated into human workflows. For
+    example, the usage of AI-based decision aids in human decision-making processes has resulted in a new paradigm
+    of AI-assisted decision making---that is, the AI-based decision aid provides a decision recommendation to the
+    human decision makers, while humans make the final decision. The increasing prevalence of human-AI collaborative
+    decision making highlights the need to understand how humans engage with the AI-based decision aids in these
+    decision-making processes, and how to promote the effectiveness of the human-AI team in decision making. In
+    this talk, I'll discuss a few examples illustrating that when AI is used to assist humans---both an individual
+    decision maker or a group of decision makers---in decision making, people's engagement with the AI assistance
+    is largely subject to their heuristics and biases, rather than careful deliberation of the respective strengths
+    and limitations of AI and themselves. I'll then describe how to enhance AI-assisted decision making by accounting
+    for human engagement behavior in the designs of AI-based decision aids. For example, AI recommendations can
+    be presented to decision makers in a way that promotes their appropriate reliance on AI by leveraging or mitigating
+    human biases, informed by the analysis of human competence in decision making. Alternatively, AI-assisted decision
+    making can be improved by developing AI models that can anticipate and adapt to the engagement behavior of human
+    decision makers.
+  bio: Ming Yin is an Assistant Professor in the Department of Computer Science, Purdue University. Her current
+    research interests include human-AI interaction, crowdsourcing and human computation, and computational social
+    sciences. Before joining Purdue, Ming was a postdoctoral researcher at Microsoft Research, New York City. Ming
+    completed her Ph.D. in Computer Science at Harvard University and received her bachelor's degree from Tsinghua
+    University. Ming is a recipient of the NSF CAREER award, and she was the Conference Co-Chair of the AAAI Conference
+    on Human Computation and Crowdsourcing (HCOMP) in 2022. Her work was recognized with multiple best paper and
+    honorable mention awards at CHI, CSCW, and HCOMP, and was covered by ACM Ubiquity, New Scientist, World Economic
+    Forum, and more.
+  date: '2024-10-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-10-04
+  photo: true
+- speaker: Lilly Irani
+  affiliation: University of California, San Diego
+  title: 'Algorithms of Suspicion: Quasi-criminalization and the erosion of worker data rights'
+  abstract: 'This talk examines the combination of policies, practices, and algorithms of suspicion that control
+    workers'' access to wages and work on digital labor platforms. I show how ''fraud'' acts as a quasi-legal category
+    that legitimizes and protects platform operators'' unilateral decisions to fire workers. This case study begins
+    with the problem of opaque account suspensions suffered by good faith workers on the platform Amazon Mechanical
+    Turk. Through an investigation of
+
+    patents, research papers, and industry documentation, the chapter constructs a view of the models and assumptions
+    Amazon deploys to guess the difference between good and bad workers. These algorithms and the opaque organizational
+    routines that deploy them submit workers to automated surveillance, suspicion, and terminating action -- managing
+    workers at scale and at a distance.
+
+
+    These practices may have discriminatory consequences, sometimes in ways recognized by legally recognized protected
+    categories and sometimes not. I conclude by arguing that existing digital rights frameworks must be revised
+    to give workers rights and protections against platforms'' algorithmic forms of management.'
+  bio: 'Lilly Irani is an Associate Professor of Communication & Science Studies at University of California, San
+    Diego where she co-directs the Just Transitions Initiative. She also serves as faculty in the Design Lab, Institute
+    for Practical Ethics, the program in Critical Gender Studies. She is author of Chasing Innovation: Making Entrepreneurial
+    Citizens in Modern India (Princeton University Press, 2019) and Redacted (with Jesse Marx) (Taller California,
+    2021). Chasing Innovation has been awarded the 2020 International Communication Association Outstanding Book
+    Award and the 2019 Diana Forsythe Prize for feminist anthropological research on work, science, or technology,
+    including biomedicine. Her research examines the cultural politics of high-tech work and the counter-practices
+    they generate, as both an ethnographer, a designer, and a former technology worker. She is a co-founder of the
+    digital worker advocacy organization Turkopticon. Her work has appeared at ACM SIGCHI, New Media & Society,
+    Science, Technology & Human Values, South Atlantic Quarterly, and other venues. She sits on the Editorial Committee
+    of Public Culture and on the Editorial Advisory Boards of New Technology, Work, and Employment and Design and
+    Culture. She has a Ph.D. in Informatics from University of California, Irvine.'
+  date: '2024-10-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-10-11
+  photo: true
+- speaker: Tim Althoff
+  affiliation: University of Washington
+  title: Language models as temporary training wheels to facilitate learning
+  abstract: "While language model (LM) assistants can provide valuable support, there is a risk that they may inadvertently\
+    \ do the thinking for us, leading to dependence and hindering the development of essential skills. This reliance\
+    \ can prevent individuals from fully engaging in the learning process, ultimately stifling critical thinking,\
+    \ problem-solving, and social skills. \n In this talk, I will describe how human-AI collaboration, critically\
+    \ enabled by language models, can facilitate learning of essential social and communication skills. Language\
+    \ models have the potential to act as temporary training wheels providing immediate support and guidance. This\
+    \ approach emphasizes the importance of using these tools as initial aids rather than long-term crutches. By\
+    \ offering structured assistance, practice, and feedback, language models can help individuals and professionals\
+    \ learn skills, such as cognitive reframing, emotional regulation, and conflict resolution. However, the ultimate\
+    \ goal is for individuals to gradually transition away from dependence on these models, fostering sustained\
+    \ skill development and long-term well-being. This talk will describe how language models can be developed towards\
+    \ these aims and evaluate their effectiveness across multiple randomized trials and real-world deployments with\
+    \ over 150,000 participants."
+  bio: Tim Althoff is an associate professor in the Allen School of Computer Science & Engineering at the University
+    of Washington. Tim’s research seeks to better understand and empower people through data and computation. His
+    AI research has directly improved mental health services utilized by over ten million people and informed federal
+    policy. Tim holds a Ph.D. degree from the Computer Science Department at Stanford University. His work has received
+    various awards including WWW, 2x ICWSM, ACL, UbiComp, and IMIA Best Paper Awards, the SIGKDD Dissertation Award
+    2019, and an NSF CAREER Award. Tim's research has been covered internationally by news outlets including BBC,
+    CNN, The Economist, The Wall Street Journal, and The New York Times.
+  date: '2024-10-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-10-18
+  photo: true
+- speaker: Kristina Höök
+  affiliation: KTH Royal Institute of Technology
+  title: Soma Design -- intertwining aesthetics, movement and emotion in design work
+  abstract: 'Soma Design is a design stance that allows designers to examine and improve on connections between
+    sensation, feeling, emotion, subjective understanding and values -- and their relationships to technology. Soma
+    Design foregrounds the lived body of the designer, involving extensive bodily experience through personal practice.
+    It entails an active stance, inviting us to seek out new bodily practices and, in its application within HCI,
+    new digital technologies to support these. I will argue that by engaging in a soma design process we can better
+    probe which designs lead to: deepened somatic awareness; social awareness of others in the environment and how
+    they are affected by the human-technology assemblage; enactments of bodily freedoms rather than limitations;
+    making norms explicit; engage with a pluralist feminist position on who we are designing for; aesthetic experience
+    and expression; and, ultimately an aesthetic and ethical position on how to design for being human.'
+  bio: Kristina Höök is a professor in Interaction Design at the Royal Institute of Technology KTH and also works
+    part-time at RISE. Höök has published numerous journal papers, books and book chapters, and conference papers
+    in highly renowned venues. A frequent keynote speaker, she is known for her work on social navigation, seamfulness,
+    mobile services, affective interaction and lately, designing for bodily engagement in interaction through soma
+    design. Her competence lies mainly in interaction design and user studies helping to form design. She has obtained
+    numerous national and international grants, awards, and fellowships including the Cor Baayen Fellowship by ERCIM
+    (European Research Consortium for Informatics and Mathematics), the INGVAR award, she is an ACM Distinguished
+    Scientist and elected ACM SIGCHI Academy. Höök is a horseback rider, mother, grandmother, and feminist.
+  date: '2024-10-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-10-25
+  photo: true
+- speaker: Lionel Robert
+  affiliation: University of Michigan
+  title: 'The Rise of the Robot Waiter: Extending the Job Characteristics Model in the Age of Automation'
+  abstract: 'The global service robot market is projected to grow significantly, with robots promising cost savings,
+    productivity gains, and enhanced customer satisfaction. However, their adoption also raises concerns about employee
+    apprehension and the need for new theoretical frameworks. Utilizing the Job Characteristics Model (JCM), this
+    research examines how robots alter work experiences, bridging the gap between established theories and contemporary
+    realities. Two mixed-method studies were conducted: Study 1 (exploratory survey) Surveyed 220 restaurant employees,
+    identifying themes like ''perceptions of robots being useful with employees'' (PUwE) and ''perceptions of robots
+    being useful without employees'' (PUwoE). Study 2 (confirmatory study): Validated the JCM''s relevance in this
+    context and confirmed the significance of PUwE and PUwoE with a sample of 346 employees. This research expands
+    the JCM by revealing new dimensions introduced by robots, such as altered skill variety and task identity, and
+    explores their psychological impact on job satisfaction and performance. It lays the groundwork for future studies
+    on job design and technology, offering a methodological framework to examine the influence of AI and emerging
+    technologies on workplace dynamics.'
+  bio: Dr. Robert is a Professor of Information and Robotics at the University of Michigan, affiliated with the
+    School of Information and the College of Engineering Robotics Department. His research focuses on collaboration
+    through and with technology.  He holds the titles of ACM Distinguished Member, AIS Distinguished Member 'Cum
+    Laude,' and Senior Member of INFORMS and IEEE. Dr. Robert directs the Michigan Autonomous Vehicle Research Intergroup
+    Collaboration (MAVRIC), part of the university's Robotics Institute and the National Center for Institutional
+    Diversity, and is affiliated with Indiana University's Center for Computer-Mediated Communication. He serves
+    on the AAAS Community Advisory Board. His work has been published in top-tier journals such as MIS Quarterly,
+    Information Systems Research, PACM on Human-Computer Interaction, IEEE Robotics and Automation Letters, and
+    the Journal of the Association for Information Science and Technology. His research is also featured at leading
+    conferences, including the ACM Conference on Human Factors in Computing Systems, ACM/IEEE Human-Robot Interaction,
+    and the International Conference on Robotics and Automation. His research funding comes from the AAA Foundation,
+    U.S. Army Automotive Research Center, Army Research Laboratory, Toyota Research Institute, MCity, Lieberthal-Rogel
+    Center for Chinese Studies, and the National Science Foundation. Dr. Robert has been featured in media outlets,
+    including ABC, CNN, CNBC, Michigan Radio, Inc., The New York Times, and the Associated Press.
+  date: '2024-11-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-11-01
+  photo: true
+- speaker: Sarah Fox
+  affiliation: Carnegie Mellon University
+  title: '(Re)Working AI: Designing workplace technologies with and for labor'
+  abstract: 'Work is transforming rapidly. While some might suggest labor is in a perpetual state of change, the
+    accelerated development and deployment of artificially intelligent (AI) systems within workplaces is set to
+    meaningfully reshape the livelihoods of millions of workers across industries for decades to come. Though proponents
+    see potential in automation as a means to rid work of monotony and boost productivity, many workers and worker
+    advocates view AI as an existential threat to "good jobs" or those that provide meaningful employment, adequate
+    pay, and necessary health benefits. This disconnect is rooted in a fundamental distance between those whose
+    interests are prioritized in the development process and those who end up using the technology. Although the
+    fields of computer-supported cooperative work (CSCW) and human-computer interaction (HCI) have a legacy of exploring
+    methods of promoting worker participation in the design of particular workplace systems, less is understood
+    about how participatory research approaches could be applied across the technology lifecycle--from procurement
+    and integration to governance—to increase value for those on the frontlines. In this talk, Fox will outline
+    the concept of "worker-centered design," an approach that emphasizes the well-being and input of employees,
+    aiming to enhance not only productivity but also cooperation, autonomy, and fulfillment. Drawing on ongoing
+    ethnographic and design research, she will discuss three distinct cases in sectors facing different forms of
+    technological change: 1) waste management, which is seeing a rise in robotics for sorting and disinfection;
+    2) public transportation, for which autonomous vehicle technologies are being developed; and 3) hospitality,
+    which regularly employs algorithmic management. Across these sites, Fox describes labor-aligned efforts to evaluate
+    the impacts of AI technologies on work practices and to develop methods and tools to ensure that working people
+    have a voice in the creation, implementation, and governance of technologies in their workplaces.'
+  bio: Sarah Fox is an Assistant Professor at Carnegie Mellon University in the Human-Computer Interaction Institute,
+    where she directs the Tech Solidarity Lab. Her work examines the impacts of AI and automation on essential work
+    sectors, with a focus on developing systems that center workers’ needs and expertise. Her work has earned awards
+    in leading computing venues including ACM CSCW, CHI, and DIS, and has been featured in Design Issues, the Journal
+    of Peer Production, and New Media and Society. Prior to CMU, she was a Postdoctoral Scholar at the University
+    of California, San Diego. She holds a Ph.D. in Human Centered Design & Engineering from the University of Washington.
+  date: '2024-11-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-11-08
+  photo: true
+- speaker: Michael Madaio
+  affiliation: Google Research
+  title: Responsible AI (h)as a Learning and Design Problem
+  abstract: To address the potential harms of AI systems, prior work has developed resources (e.g., toolkits) to
+    support responsible AI (RAI) development and studied how AI practitioners use such resources in their development
+    practices. However, recent work suggests that AI practitioners may not have the relevant skills or knowledge
+    to effectively use RAI resources--particularly as pre-trained AI models have made it easier for more people
+    to build AI-based applications. In this talk, I will share findings from my recent research on 1) what and how
+    AI practitioners in industry contexts are learning about responsible AI on-the-job, and 2) opportunities to
+    support practitioners' in situ learning during AI design. I will close with implications of our findings and
+    open questions for how HCI, design, and the learning sciences might contribute to the responsible design and
+    development of AI.
+  bio: Michael Madaio is a Senior Research Scientist at Google Research. His current research draws on methods from
+    human-computer interaction to help AI practitioners responsibly design AI systems. Prior to joining Google,
+    he was a postdoc at Microsoft Research’s FATE research group on fairness, accountability, transparency, and
+    ethics in AI, and he completed his Ph.D. in Human-Computer Interaction from Carnegie Mellon University, where
+    he was a fellow in the Institute for Education Sciences' Program for Interdisciplinary Education Research (PIER).
+    His research has received several best paper awards, including at the ACM Conference on Fairness, Accountability,
+    and Transparency (FAccT), the ACM Conference on Human Factors in Computing Systems (CHI), the International
+    Conference of the Learning Sciences (ICLS), and others.
+  date: '2024-12-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2024-12-06
+  photo: false

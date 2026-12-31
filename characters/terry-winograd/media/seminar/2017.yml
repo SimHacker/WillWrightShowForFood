@@ -1,0 +1,821 @@
+# The Stanford HCI seminar (CS547), 2017: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2017
+talks:
+- speaker: Sep Kamvar
+  affiliation: MIT Media Lab
+  title: 'Software/Architecture: Designing social technologies to create a more beautiful physical world'
+  abstract: 'In this talk, I will be discussing my book Syntax and Sage, which weaves together ideas about software,
+    nature, art, and urban design to show how software shapes the world, how the world shapes people, and how people
+    shape software.  More specifically, I will introduce two ideas from the book: the idea of creating things that
+    reduce the need for themselves, and the idea of using software to unlock people''s natural capacities to shape
+    the physical world around them.  I will then show some examples of software/architecture couplets that arise
+    naturally from these concepts, including a new kind of school called Wildflower Montessori schools.'
+  bio: 'Sep Kamvar is an associate professor of Media Arts and Sciences at MIT and the Director of the Social Computing
+    Group at the MIT Media Lab. Prior to MIT, Sep led the personalization team at Google and was a consulting professor
+    of Computational and Mathematical Engineering at Stanford University. Prior to that, he was founder and CEO
+    of Kaltix, a personalized search company that was acquired by Google in 2003.
+
+
+    Sep is the author of three books and over 40 technical publications in the fields of search and social computing.
+    His artwork has been exhibited at the Museum of Modern Art in New York, the Victoria and Albert Musem in London,
+    and the National Museum of Contemporary Art in Athens. Sep received his Ph.D. in Scientific Computing and Computational
+    Mathematics from Stanford University and his A.B. in Chemistry from Princeton University.'
+  speaker_url: https://www.media.mit.edu/people/sdkamvar/overview/
+  date: '2017-01-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-01-13
+  photo: true
+- speaker: Karrie Karahalios
+  affiliation: UIUC and Adobe Creative Labs
+  title: Making Sense of Algorithms in News Feeds
+  abstract: Millions of people use News Feeds daily.  Take Facebook's NewsFeed for example.  This list of updating
+    stories that appears front and center on Facebook home pages displays a curated or filtered list of stories
+    selected from a pool of all stories written by one's network of friends. How does the News Feed "algorithm"
+    choose which stories to include in News Feed?  Such algorithms are buried not only outside of human perception,
+    but behind walls of intellectual property. How does one begin to make sense of them?!  While occasionally mentioned
+    in blog posts, the News Feed algorithm is a black box - most often discussed when it's perceived as "broken"
+    or "illegally" fixed. Some people know their feed is curated; some don't. People may have theories about how
+    algorithms filter their feeds, but proving such theories is difficult. In this talk I discuss algorithm awareness
+    of feeds through a series of social media narrative visualizations, viewers reactions to their feed, and folk
+    theories created by users to make sense of their feed. This leads to a discussion of how to use design as a
+    signal for algorithmic process.
+  bio: Karrie Karahalios is an Associate Professor of Computer Science, Co-Founder of the Center for People and
+    Infrastructures at the University of Illinois at Urbana-Champaign, and a Senior Research Scientist at Adobe.
+    Karahalios completed a S.B. in electrical engineering, an M.Eng. in electrical engineering and computer science,
+    and an S.M. and Ph.D in media arts and science at MIT. Her work focuses on the interaction between people and
+    the social cues they perceive in networked electronic spaces. She is particularly interested in the design/analysis
+    of social media systems, communication dynamics, and assistive technologies for communication and their use
+    in non-lab environments. She received the Alfred P. Sloan Research Fellowship, the Faculty Early-Career Development
+    Award from the US National Science Foundation (NSF CAREER) in the area of human-centered computing. In addition,
+    she is four-time winner of the ACM Best Paper award for her work on social media.
+  speaker_url: http://social.cs.uiuc.edu/people/kkarahal.html
+  date: '2017-01-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-01-20
+  photo: true
+- speaker: Jonathan Gratch
+  affiliation: USC
+  title: AI's Final Frontier? Buildings machines that understand and shape human emotion
+  abstract: 'Affective Computing is the field of research directed at creating technology that recognizes, interprets,
+    simulates and stimulates human emotion. In this talk, I will broadly overview my fifteen years of effort in
+    advancing this nascent field, and emphasize the rich interdisciplinary connections between computational and
+    scientific approaches to emotion. I will touch on several broad questions:  Can a machine understand human emotion?
+    To what end? Can a machine "have" emotion, and how would this impact the humans that interact with them? I will
+    address these questions in the context of several domains, including healthcare, economic decision-making and
+    interpersonal-skills training. I will discuss the consequences of these findings for theories of intelligence
+    (i.e., what function does emotion serve in human intelligence and could this benefit machines?) as well as their
+    practical implications for human-computer, computer-mediated and human-robot interaction. Throughout, I will
+    argue the need for an interdisciplinary partnership between the social and computational sciences around to
+    topic of emotion.'
+  bio: Jonathan Gratch (http://www.ict.usc.edu/~gratch) is a Research Professor of Computer Science and Psychology
+    at the University of Southern California (USC) and Director for Virtual Human Research at the USC's Institute
+    for Creative Technologies. He completed his Ph.D. in Computer Science at the University of Illinois in Urban-Champaign
+    in 1995.  Dr. Gratch's research focuses on computational models of human cognitive and social processes, especially
+    emotion, and explores these models' role in shaping human-computer interactions in virtual environments. He
+    studies the relationship between cognition and emotion, the cognitive processes underlying emotional responses,
+    and the influence of emotion on decision making and physical behavior. He is the founding Editor-in-Chief of
+    IEEE's Transactions on Affective Computing, Associate Editor of Emotion Review and the Journal of Autonomous
+    Agents and Multiagent Systems, and President Emeritus of the Association for the Advancement of Affective Computing.
+    Dr. Gratch is a member of the International Society for Research on Emotion a Senior Member of IEEE, a SIGART
+    Autonomous Agent's Award recipient, and AAAI Fellow.
+  speaker_url: http://www.ict.usc.edu/~gratch
+  date: '2017-01-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-01-27
+  photo: false
+- speaker: Matt Gentzkow
+  affiliation: Stanford University
+  title: 'Measuring Polarization in High-Dimensional Data: Method and Application to Congressional Speech'
+  abstract: 'We study trends in the partisanship of Congressional speech from 1873 to 2009. We define
+
+    partisanship to be the ease with which an observer could infer a congressperson''s party from
+
+    a fixed amount of speech, and we estimate it using a structural choice model and methods
+
+    from machine learning. The estimates reveal that partisanship is far greater today than at any
+
+    point in the past. Partisanship was low and roughly constant from 1873 to the early 1990s,
+
+    then increased dramatically in subsequent years. Evidence suggests innovation in political
+
+    persuasion beginning with the Contract with America, possibly reinforced by changes in the
+
+    media environment, as a likely cause. Naive estimates of partisanship are subject to a severe
+
+    finite-sample bias and imply substantially different conclusions.'
+  bio: 'Matthew Gentzkow is Professor of Economics at Stanford University. He studies empirical industrial organization
+    and political economy, with a focus on media industries. He received the 2014 John Bates Clark Medal, given
+    by the American Economic Association to the American economist under the age of forty who has made the most
+    significant contribution to economic thought and knowledge. He is a fellow of the American Academy of Arts and
+    Sciences and the Econometric Society, and  a former co-editor of American Economic Journal: Applied Economics.
+    Other awards include the 2016 Calvó-Armengol International Prize, the Alfred P. Sloan Research Fellowship, several
+    National Science Foundation grants for research on media, and a Faculty Excellence Award for teaching. He was
+    educated at Harvard University, where he earned a bachelor''s degree in 1997, a master''s degree in 2002, and
+    a PhD in 2004.'
+  speaker_url: https://people.stanford.edu/gentzkow/bio
+  date: '2017-02-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-02-03
+  photo: false
+- speaker: Alex Leavitt
+  affiliation: USC/Facebook Research
+  title: 'The People''s News: High-Tempo Peer Information Aggregation in Response to Developing Events'
+  abstract: With the increase in adoption of social media platforms for consuming news, ordinary people are also
+    using these spaces to share original media or recirculate published news products. Recent systems build on the
+    scale and connectedness of online social communities to allow people to do faster collaborative work. How then
+    do people come together in networked sociotechnical systems to collaborate on the peer production of breaking
+    news? In this lecture, I illustrate the practices of "peer information aggregation," where individuals and large
+    groups collaborate in the collection and redistribution of information from social media platforms and mainstream
+    media organizations in response to developing events. I use the case study of reddit.com, a social news site,
+    where participants may contribute links and information from around the internet and rank those contributions
+    through voting, filtering algorithms, and commenting. Through the analysis of more than 50 ethnographic interviews
+    and participant observation, situated in a 2+ billion message historical trace data corpus, I explore the values,
+    decisions, and designs of peer information aggregation in response to local and global crises.
+  bio: Alex Leavitt is currently a Quantitative UX Researcher at Facebook, where he helps designers and engineers
+    understand the role of social media technologies in people’s everyday lives. He recently received his PhD from
+    the Annenberg School for Communication & Journalism at the University of Southern California, where he researched
+    social media platforms and online games, centering his work around mixed method applications of computational
+    social science with traditional ethnography. His dissertation looked at high-tempo information aggregation around
+    breaking news events on reddit.com and the impact of algorithms and crowdwork on collaborative peer production.
+    He has also previously worked with SonyPlayStation, Disney Interactive, Microsoft Research New England, and
+    MIT as a data scientist and researcher.
+  speaker_url: http://alexleavitt.com/
+  date: '2017-02-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-02-10
+  photo: true
+- speaker: Candace Thille
+  affiliation: Stanford University
+  title: 'The Science of Learning, Data, and Transformation in Higher Education:'
+  abstract: The goal of the science of learning is to understand, predict and explain human learning.  A great deal
+    of learning research has resulted in principles of learning that could be used to enhance education; however,
+    the results of that research often have not translated into successful changes in teaching practice, educational
+    technology design, or student learning. In this talk, I will describe a model for using educational technology
+    to shift the relationship between learning research and teaching practice in service of simultaneously improving
+    student learning and contributing to our fundamental understanding of human learning.  I will also describe
+    a new Open Analytics Research System (OARS) that we are developing at Stanford. The OARS collects fine-grained
+    student learning data and models that data to make predictions about the learner.  We will have an audience
+    participation part of the session to leverage the HCI design expertise in the room to address the question of
+    how to represent the data we have to help faculty using OARS make informed choices for the classroom.
+  bio: Candace Thille is the founding director of the Open Learning Initiative (OLI) at Carnegie Mellon University
+    and at Stanford University. She is a senior research fellow in the Office of the Vice Provost for Teaching and
+    Learning and an assistant professor in the Graduate School of Education at Stanford University. Her focus is
+    in applying the results from research in the science of learning to the design and evaluation of open web-based
+    learning environments and in using those environments to conduct research in human learning. Dr. Thille serves
+    on the board of directors of the Association of American Colleges and Universities; as a fellow of the International
+    Society for Design and Development in Education; on the Assessment 2020 Task Force of the American Board of
+    Internal Medicine; on the advisory council for the Association of American Universities STEM initiative; and
+    on the advisory council for the National Science Foundation Directorate for Education and Human Resources.  She
+    served on the working group of the President¹s Council of Advisors on Science and Technology (PCAST) that produced
+    theEngage to Excel report.   She served on the U.S. Department of Education working groups, co-authoring the
+    2010 and 2015National Education Technology Plans. She was recently named one of The Sixteen Most Innovative
+    People in Higher Education by the Washington Monthly.
+  speaker_url: https://ed.stanford.edu/faculty/cthille
+  date: '2017-02-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-02-17
+  photo: true
+- speaker: Christopher Le Dantec
+  affiliation: Georgia Tech
+  title: 'Beyond Deliberation: Designing Community Engagement'
+  abstract: 'Community engagement is to cities what user experience is to computing: it signifies a large category
+    that simultaneously speaks to general qualities of interaction and to specific ways of doing that interaction.
+    Recently, digital civics has emerged as a research area moving towardwith a comprehensive approach to designing
+    for civic encounters where community engagement is a primary concern. As an example of these efforts, my lab
+    worked with municipal officials, service providers, and city residents to design a community engagement playbook
+    detailing best practices for city-scale engagement. The playbook, as well as the collaborative process that
+    produced it, provides a roadmap for thinking through the kinds of systems that might populate the design space
+    of city-scale digital civics. This talk will outline the community-based design process as well as the key points
+    of intersection documented through the playbook. We will then spend time working through some of the key intersections
+    documented in the playbook to imagine tools and processes to support them across different civic contexts.'
+  bio: Dr. Christopher Le Dantec is an Assistant Professor in the Digital Media Program in the School of Literature,
+    Media, and Communication at the Georgia Institute of Technology. His research is focused on the area of digital
+    civics emerging from the intersection of participatory design, digital democracy, and smart cities. He is specifically
+    interested in developing community-based design practices that support new forms of collective action through
+    the production and use of civic data. After earning his Ph.D. in Human-Centered Computing in 2011 from the Georgia
+    Institute of Technology, where he advanced theoretical and practice-based approaches to bridge the digital divide
+    experienced by homeless families in the U.S., he has worked closely with the City of Atlanta and a range of
+    community-based partners to explore new forms of civic participation through community-centered design inquiry.
+    His research has direct impact on how policy makers and citizens work together to address issues of community
+    engagement, social justice, urban transportation and development. In addition to publishing in a range of ACM
+    conferences, he is the Community+Culture forum editor for interactions magazine and the author of Designing
+    Publics (MIT Press).
+  speaker_url: https://ledantec.net/
+  date: '2017-02-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-02-24
+  photo: true
+- speaker: Ramesh Johari
+  affiliation: Stanford University
+  title: 'Peeking at A/B Tests: Why it matters, and what to do about it'
+  abstract: 'I''ll describe a novel statistical methodology that has been deployed by the commercial A/B testing
+    platform Optimizely to communicate experimental results to their customers.  Our methodology addresses the issue
+    that traditional p-values and confidence intervals give unreliable inference. This is because users of A/B testing
+    software are known to *continuously monitor* these measures as the experiment is running.  We provide *always
+    valid* p-values and confidence intervals that are provably robust to this effect.  Not only does this make it
+    safe for a user to continuously monitor, but it empowers her to detect true effects more efficiently.  I''ll
+    cover why continuous monitoring is a problem, and how our solution addresses it.
+
+
+    The talk will be presented at a level that does not presume much statistical background.
+
+
+    Joint work with Pete Koomen (Optimizely), Leo Pekelis (Optimizely/OpenDoor), David Walsh (Stanford).  (This
+    work was done under my relationship with Optimizely as a technical advisor.)'
+  bio: Ramesh Johari is an Associate Professor at Stanford University, with a full-time appointment in the Department
+    of Management Science and Engineering (MS&E), and courtesy appointments in the Departments of Computer Science
+    (CS) and Electrical Engineering (EE). He is a member of the Operations Research group and the Social Algorithms
+    Lab (SOAL) in MS&E, the Information Systems Laboratory (ISL) in EE, and the Institute for Computational and
+    Mathematical Engineering (ICME).
+  speaker_url: http://web.stanford.edu/~rjohari/
+  date: '2017-03-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-03-03
+  photo: true
+- speaker: Shumin Zhai
+  affiliation: Google
+  title: 'Modern Touchscreen Keyboards as
+
+    Intelligent User Interfaces: A Research Review'
+  abstract: 'Essential to mobile communication, the touchscreen keyboard is the most ubiquitous intelligent user
+    interface on modern mobile phones. Developing smarter, more efficient, easy to learn, and fun to use keyboards
+    has presented many fascinating IUI research and design questions. Some have been addressed by academic research
+    and practitioners in industry, while others remain significant ongoing research challenges.
+
+
+    In this talk I will review and synthesize the progress and open research questions of the past 15 years in text
+    input, focusing on those my colleaguges and I have directly dealt with through publications, such as the cost–benefit
+    equations of automation and prediction,  the power of machine/statistical intelligence, the human performance
+    models fundamental to the design of error-correction algorithms,  spatial scaling from a phone to a watch and
+    the implications on human–machine labor division, user behavior and learning innovation, and the challenges
+    of evaluating the longitudinal effects of personalization and adaptation.
+
+
+    Through this research program review, I will illustrate why intelligent user interfaces, or the combination
+    of machine intelligence and human factors, holds the future of  human-computer interaction, and information
+    technology at large.'
+  bio: Shumin Zhai is a Senior Staff Research Scientist at Google. He works on fundamental and practical aspects
+    of human-computer interaction, particularly user interface design and development informed by scientific and
+    technology insight. From 1996 to 2010 he was a Research Staff Member at the IBM Almaden Research Center where
+    he led product innovations and foundational user interface research. He originated and led the SHARK/ShapeWriter
+    project and a start-up company that pioneered the touchscreen word-gesture keyboard paradigm, filing the first
+    patents of this paradigm, publishing the first generation of scientific papers and dissertations (by his former
+    Ph.D. student Per Ola Kristensson) of the area, publicly releasing the first word-gesture keyboard in 2004 through
+    IBM Alphaworks, and a top ranked (6th) iPhone app called ShapeWriter WritingPad in 2008. With his team and colleagues
+    at Google he continues to lead the state of the art of input and UI research and development. His publications
+    have won the ACM UIST Lasting Impact Award and a IEEE Computer Society Best Paper Award. He regularly serves
+    on academic boards and committees and served as the 4th Editor-in-Chief of ACM Transactions on Computer-Human
+    Interaction. He received his Ph.D. degree at the University of Toronto in 1995.  In 2006, he was named one of
+    ACM's inaugural class of Distinguished Scientists. In 2010 he was named Member of the CHI Academy and ACM Fellow.
+  date: '2017-03-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-03-10
+  photo: true
+- speaker: Anne Marie Piper
+  affiliation: Northwestern University
+  title: 'Creating, Sharing, and Privacy:  Designing Social Technologies for Older Adults'
+  abstract: Staying socially connected in older adulthood has important implications for health and wellbeing. Online
+    engagement throughout the lifespan has also become a critical aspect of full participation in society. While
+    increasing numbers of older adults are now active online, late-life disability can make staying socially connected
+    through technology difficult. In this talk, I will describe the complexities of designing social technologies
+    for older adults with cognitive impairments and introduce prototypes that help understand how to bridge gaps
+    in online participation. These systems leverage familiar communication interfaces that allow older adults to
+    express themselves in new ways while also attending to the role of caregivers, therapists, and family members
+    in social interaction. Drawing on my work with older adults, I will argue that the field of human-computer interaction
+    faces pressing challenges around how to help people sustain their online lives throughout the lifespan.
+  bio: Anne Marie Piper is an Assistant Professor in Communication Studies at Northwestern University. She holds
+    courtesy appointments in Electrical Engineering and Computer Science and in Communication Sciences and Disorders.
+    Her research in human-computer interaction investigates natural user interfaces to support communication, social
+    interaction, and learning across the lifespan. Much of her work focuses on new technologies for individuals
+    with disabilities and older adults. Anne Marie is the recipient of an NSF CAREER Award, 2014 Alumnae of Northwestern
+    Award for Curriculum Development, Best Paper Awards and Nominations at ACM CHI, DIS, and ASSETS, and a 2011
+    UC-San Diego Interdisciplinary Scholar Award. Anne Marie received her PhD in Cognitive Science from the University
+    of California, San Diego, her MA in Education from Stanford University, and her BS in Computer Science from
+    the Georgia Institute of Technology. Anne Marie also worked as a user experience researcher at Microsoft and
+    LeapFrog.
+  speaker_url: http://ampiper.soc.northwestern.edu/
+  date: '2017-03-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-03-17
+  photo: false
+- speaker: Merrie Ringel Morris
+  affiliation: Microsoft Research
+  title: Enhancing the Expressivity of Augmentative Communication Technologies for People with ALS
+  abstract: ALS (amyotrophic lateral sclerosis) is a degenerative neuromuscular disease; people with late-stage
+    ALS typically retain cognitive function, but lose the motor ability to speak, relying on gaze-controlled AAC
+    (augmentative and alternative communication) devices for interpersonal interactions. State-of-the-art AAC technologies
+    used by people with ALS do not facilitate natural communication; gaze-based AAC communication is extremely slow
+    (typically below 20 wpm, compared to 190 wpm for conversational speech), and the resulting synthesized speech
+    is flat and robotic. In this talk, I will present a series of novel technology prototypes from the Microsoft
+    Research Enable team that aim to address the challenges of improving the expressivity of AAC for people with
+    ALS.
+  bio: Meredith Ringel Morris is a Principal Researcher at Microsoft Research; she is also an affiliate faculty
+    member in the Department of Computer Science & Engineering and in the School of Information at the University
+    of Washington. Dr. Morris’ area of expertise is human-computer interaction, particularly computer-supported
+    cooperative work and social computing. Her present work examines the intersection between social technologies
+    and accessible technologies; past contributions include being a pioneer in the area of multi-user interactions
+    for surface computing and in collaborative and social web search. Dr. Morris earned her Ph.D. and Master’s degrees
+    in computer science at Stanford University, and her Bachelor’s degree in computer science at Brown University.
+    Her publications are available online at http://merrie.info
+  speaker_url: http://merrie.info
+  date: '2017-04-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-04-07
+  photo: true
+- speaker: Anand Kulkarni
+  affiliation: Crowdbotics
+  title: 'Crowdbotics: Writing Software Faster with Crowds'
+  abstract: Crowd computing systems are now capable of doing more sophisticated work than ever before, accelerating
+    the pace of creative work such as creating movies, carrying out research, and writing stories.  How can crowds
+    be used to accelerate software creation? This is a complex problem, requiring good methods for expert selection,
+    program synthesis and collaboration.  We’ll discuss strategies for accelerating software creation using crowds
+    of geographically-diverse communities of software engineers, as well as the cultural and technical challenges
+    that emerge.
+  bio: Anand is founder of Crowdbotics, a startup using crowdsourcing and machine intelligence to accelerate the
+    process of software development. Crowdbotics brings developers worldwide into a global community of software
+    engineers that collaborate 1-1 with technology companies.  Prior to that, Anand was Chief Scientist of LeadGenius,
+    a Y Combinator-backed startup using human computation and deep learning to automate account-based marketing
+    (ABM).  Anand has been named as one of Forbes Magazine's "30 under 30" Top 30 Entrepreneurs Under 30. Anand
+    has published in ACM, AAAI and IEEE magazines, journals, and conferences. Anand previously held a National Science
+    Foundation graduate research fellowship in mathematics. He holds degrees in Industrial Engineering and Operations
+    Research, Mathematics, and Physics from UC Berkeley.
+  date: '2017-04-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-04-14
+  photo: true
+- speaker: Leila Takayama
+  affiliation: UC Santa Cruz
+  title: On Being Re-Embodied as a Robot
+  abstract: Have you ever wondered what it’s like to be a robot? While others are wildly speculating about what
+    the future of robots will look like, we actually already know quite a bit about what it’s like to live and work
+    around robots. We also know a lot about what it’s like to telecommute to work everyday via telepresence robot.
+    Coming from a human-robot interaction perspective, I’ll be sharing some of those experiences and lessons with
+    you. Over the past several years, I’ve collaborated with remote colleagues via robotic telepresence systems
+    that enabled them to drive themselves around the office, join in those impromptu hallway meetings, pounce on
+    us when we didn’t respond to emails, and ultimately build stronger working relationships. I’ll present the research
+    lessons learned from several years of fielding prototype telepresence robots in multiple companies and running
+    quantitative user studies in the lab to figure out how to better support remote collaboration.
+  bio: "Leila Takayama is a human-robot interaction researcher. In 2016, she founded Hoku Labs and joined the faculty\
+    \ at the University of California, Santa Cruz, as an acting associate professor of Psychology. Prior to UC Santa\
+    \ Cruz, she was a senior user experience researcher at GoogleX, and was a research scientist and area manager\
+    \ for human-robot interaction at Willow Garage. She is a World Economic Forum Global Futures Council Member\
+    \ and Young Global Leader. In 2015, she was presented the IEEE Robotics & Automation Society Early Career Award.\
+    \ In 2012, she was named a TR35 winner and one of the 100 most creative people in business by Fast Company.\
+    \ \nWith a background in Psychology, Cognitive Science, and Human-Computer Interaction, she examines human encounters\
+    \ with new technologies. Dr. Takayama completed her PhD in Communication at Stanford University in 2008, advised\
+    \ by Professor Clifford Nass. She also holds a PhD minor in Psychology from Stanford, a master's degree in Communication\
+    \ from Stanford, and bachelor's of arts degrees in Psychology and Cognitive Science from UC Berkeley (2003).\
+    \ During her graduate studies, she was a research assistant in the User Interface Research (UIR) group at Palo\
+    \ Alto Research Center (PARC).\n\nMore info: http://www.leilatakayama.org"
+  date: '2017-04-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-04-21
+  photo: true
+- speaker: Steven Feiner
+  affiliation: Columbia University
+  title: 'Taking AR to Task: Explaining Where and How in the Real World'
+  abstract: "Researchers have been actively exploring Augmented Reality (AR) and Virtual Reality (VR) for a half\
+    \ century, first in the lab and later in the streets. Over the past year, however, VR head-worn display developer\
+    \ kits have metamorphosed into early consumer products that are far superior to what most VR researchers previously\
+    \ had available. And compelling AR head-worn display developer kits are now being released that promise to beget\
+    \ everyday see-through eyewear.\rWhat can the upcoming generation of consumer AR make possible by interactively\
+    \ integrating virtual media with our experience of the physical world? I will try to answer this question in\
+    \ part by presenting some of the research being done by Columbia’s Computer Graphics and User Interfaces Lab\
+    \ to explore how we can support users in performing skilled tasks. Examples I will discuss range from providing\
+    \ standalone assistance, to enabling collaboration between a remote expert and a local user. I will address\
+    \ infrastructure spanning the gamut from lightweight, monoscopic eyewear, to hybrid user interfaces that synergistically\
+    \ combine tracked, stereoscopic, see-through head-worn displays with other displays and interaction devices."
+  bio: 'Steve Feiner is a Professor of Computer Science at Columbia University, where he directs the Computer Graphics
+    and User Interfaces Lab, and codirects the Columbia Vision and Graphics Center. His lab has been doing VR, AR
+    and wearable research for over 25 years, designing and evaluating novel 3D interaction and visualization techniques,
+    creating the first outdoor mobile AR system using a see-through head-worn display, and pioneering experimental
+    applications of AR to fields such as tourism, journalism, maintenance, and construction. Steve received an A.B.
+    in Music and a Ph.D. in Computer Science, both from Brown University. He is coauthor of Computer Graphics: Principles
+    and Practice, received the IEEE VGTC Virtual Reality Career Award, and was elected to the CHI Academy. Together
+    with his students, he has won the ACM UIST Lasting Impact Award and best paper awards at ACM UIST, ACM CHI,
+    ACM VRST, IEEE ISMAR, and IEEE 3DUI. Steve is lead advisor to Meta, the AR company.'
+  date: '2017-04-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-04-28
+  photo: true
+- speaker: Steven Dow
+  affiliation: UC San Diego
+  title: Advancing Collective Innovation
+  abstract: Society’s most daunting problems call for new strategies that engage many diverse stakeholders in a
+    design process in order to solve bigger and messier problems. While the Internet makes it easy to find and coordinate
+    people, we need to advance fundamental knowledge and technologies for "collective innovation", where groups
+    collectively explore and refine solutions for big problem areas. To explore this, my research group contributes
+    novel interactive systems to better understand 1) how to productively select and build on the most promising
+    and creative ideas; 2) how to effectively engage in large-scale participatory design by gathering feedback from
+    communities of stakeholders; and 3) how to engage citizens in decision-making processes related to civic issues.
+    To guide and motivate the design of these systems, this research builds on theories of design thinking and collective
+    intelligence.
+  bio: Steven Dow is an Assistant Professor in Cognitive Science at UC San Diego where he researches human-computer
+    interaction, social computing, and creativity. Steven received the National Science Foundation CAREER Award
+    in 2015 and was co-PI on three other NSF grants, a Google Faculty Grant, and the Hasso Plattner Design Thinking
+    Research Grant. Before UCSD, Steven was an Assistant Professor of Human-Computer Interaction at Carnegie Mellon
+    University and a postdoc in Computer Science at Stanford University where he won the Postdoctoral Research Award.
+    He received an MS and PhD in Human-Centered Computing from the Georgia Institute of Technology, and a BS in
+    Industrial Engineering from University of Iowa.
+  speaker_url: http://spdow.ucsd.edu/
+  date: '2017-05-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-05-05
+  photo: false
+- speaker: Kurt Luther
+  affiliation: Virginia Tech
+  title: Solving Photo Mysteries with Expert-Led Crowdsourcing
+  abstract: Despite the old adage that a picture is worth a thousand words, images often need context to be meaningful
+    to their viewers. In this talk, I show how expert-led crowdsourcing, a novel approach that combines the relative
+    strengths of experts and amateur crowds, can be used to solve photo mysteries. In one example, I conducted a
+    qualitative study of image verification experts in journalism, national security, and human rights organizations
+    to understand how they perform geolocation, the process of mapping the precise location where a photo or video
+    was taken. This research informed the design of GroundTruth, a system where experts collaborate with crowds
+    to geolocate unknown images. In another example, I partnered with a historical photography magazine to develop
+    Civil War Photo Sleuth, a system that leverages crowdsourcing and computer vision techniques to help experts
+    identify unknown soldier portraits from the 19th century. I also discuss broader challenges and opportunities
+    in crowdsourced investigations, open-source intelligence, and collaborative sensemaking illustrated by these
+    examples.
+  bio: Kurt Luther is an assistant professor of computer science at Virginia Tech, where he is also affiliated with
+    the Center for Human-Computer Interaction, the Department of History, and the Hume Center for National Security
+    and Technology. He directs the Crowd Intelligence Lab (http://crowd.cs.vt.edu), an interdisciplinary research
+    group exploring how crowdsourcing systems can support creativity and discovery. He is principal investigator
+    for over $1.5M in sponsored research, including an NSF CAREER Award. Previously, Dr. Luther was a postdoctoral
+    fellow in the HCI Institute at Carnegie Mellon University. He received his Ph.D. in human-centered computing
+    from Georgia Tech, where he was a Foley Scholar, and his B.S. in computer graphics technology from Purdue University.
+    He has also worked at IBM Research, Microsoft Research, and YouTube/Google.
+  date: '2017-05-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-05-12
+  photo: true
+- speaker: Dan Weld
+  affiliation: University of Washington
+  title: High-Quality Crowdsourcing
+  abstract: 'Requestors often complain about the low-quality of crowd work, but whose fault is this? We argue that
+    techniques like majority vote and expectation maximization (EM) miss the point and don’t solve the true, underlying
+    problems: confusing task instructions and poor worker training. Instead we advocate three new methods: 1) gated
+    instruction, 2) adaptive testing, 3) micro-argumentation,  and 4) self-improving workflows.  These methods fuse
+    ideas from HCI with AI methods such as partially-observable Markov decision problems & reinforcement learning.
+    As a bonus, we’ll present recent work on active learning, where the crowd does more than just label examples.'
+  bio: Daniel S. Weld is Thomas J. Cable / WRF Professor of Computer Science & Engineering and Entrepreneurial Faculty
+    Fellow at the University of Washington. After formative education at Phillips Academy, he received bachelor's
+    degrees in both Computer Science and Biochemistry at Yale University in 1982. He landed a Ph.D. from the MIT
+    Artificial Intelligence Lab in 1988, received a Presidential Young Investigator's award in 1989, an Office of
+    Naval Research Young Investigator's award in 1990, was named AAAI Fellow in 1999 and deemed ACM Fellow in 2005.
+    Dan was a founding editor for the Journal of AI Research, was area editor for the Journal of the ACM, guest
+    editor for Computational Intelligence and Artificial Intelligence.
+  date: '2017-05-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-05-19
+  photo: false
+- speaker: Erik Andersen
+  affiliation: Cornell University
+  title: Designing Engaging Learning Experiences through Automatic Instructional Scaffolding
+  abstract: A key challenge in education is designing engaging instructional content that can be tailored to the
+    needs of each student. I believe we can do this automatically by building cognitive models of the knowledge
+    we want to teach and using these models to generate, sequence, and optimize educational materials. I will discuss
+    results from Crystallize, a virtual reality language learning game that simulates immersion in a foreign language
+    environment, Reduct, a game that teaches programming to novices through gamified operational semantics, and
+    Checkmark, a tool that reverse-engineers students' thought processes to diagnose misconceptions in K-12 math.
+    This is joint work with Ian Arawjo, Alan Cheng, Gabriel Culbertson, Molly Feldman, François Guimbretière, Malte
+    Jung, Andrew C. Myers, Shuhan Wang, Yiting Wang, Zikai Wen, and others.
+  bio: Erik Andersen is an Assistant Professor of Computer Science at Cornell University. His research aims to make
+    education more engaging, automated, and adaptive. He is a co-creator of multiple educational video games that
+    have attracted millions of players and received major awards from Disney and NHK.
+  date: '2017-05-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-05-26
+  photo: true
+- speaker: Justin Cheng
+  affiliation: Stanford University
+  title: 'Antisocial Computing: Explaining and Predicting Negative Behavior Online'
+  abstract: Antisocial behavior and misinformation are increasingly prevalent online. As users interact with one
+    another on social platforms, negative interactions can cascade, resulting in complex changes in behavior that
+    are difficult to predict. My research introduces computational methods for explaining the causes of such negative
+    behavior and for predicting its spread in online communities. It complements data mining with crowdsourcing,
+    which enables both large-scale analysis that is ecologically valid and experiments that establish causality.
+    First, in contrast to past literature which has characterized trolling as confined to a vocal, antisocial minority,
+    I instead demonstrate that ordinary individuals, under the right circumstances, can become trolls, and that
+    this behavior can percolate and escalate through a community. Second, despite prior work arguing that such behavioral
+    and informational cascades are fundamentally unpredictable, I demonstrate how their future growth can be reliably
+    predicted. Through revealing the mechanisms of antisocial behavior online, my work explores a future where systems
+    can better mediate interpersonal interactions and instead promote the spread of positive norms in communities.
+  bio: Justin Cheng is a PhD candidate in the Computer Science Department at Stanford University, where he is advised
+    by Jure Leskovec and Michael Bernstein. His research lies at the intersection of data science and human-computer
+    interaction, and focuses on cascading behavior in social networks. This work has received a best paper award,
+    as well as several best paper nominations at CHI, CSCW, ICWSM, and WWW. He is also a recipient of a Microsoft
+    Research PhD Fellowship and a Stanford Graduate Fellowship.
+  date: '2017-06-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-06-02
+  photo: true
+- speaker: Vi Hart and Evelyn Eastmond
+  affiliation: Human Advancement Research Community
+  title: 'Year of the Body: Explorations into Embodied Knowledge and AR/VR'
+  abstract: It's the Year of the Body for our AR/VR research team. We're using embodied cognition research to develop
+    insight into knowledge usually labeled as intuition, bringing light to human capabilities that have been ignored
+    by technology thus far. We'll talk about some of our project-based experimentation including a design for a
+    3D spatial programming language, interactive virtual museums, and studio art explorations.
+  bio: 'Evelyn Eastmond is an artist and researcher exploring the psychology of trauma through sculpture, performance
+    and new media. She has been adjunct faculty in Digital+Media at RISD where she also received her MFA. She received
+    MEng and BS degrees in Computer Science at MIT, where she helped develop open source frameworks for creative
+    computation including Scratch, DesignBlocks and p5.js. She is currently researching embodied artistic experiences
+    in virtual reality. Her work has been exhibited in Boston and Providence, and the coding frameworks she has
+    contributed to are used globally and have appeared in the New York Times, BBC, Fast Company and Wired Magazine.
+
+
+    Vi Hart is a mathemusician and philosopher known primarily for work in mathematics, musical structure, and social
+    justice. Vi has publications in computational geometry, symmetry, mathematics and music, mathematical art, and
+    math education, and is the principle investigator of eleVR, a research group focused on understanding how virtual
+    and augmented reality technology can impact how humans think, see, and feel. Vi is the creator of math-related
+    videos that have together gathered over 100 million views, including the "Doodling in Math Class" series, "Hexaflexagons",
+    and "Twelve Tones". Vi is also known as co-creator of "Parable of the Polygons," an explorable explanation of
+    systemic bias that has been played over 5 million times.'
+  speaker_url: https://en.wikipedia.org/wiki/Vi_Hart
+  date: '2017-09-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-09-29
+  photo: true
+- speaker: Georg Petschnigg
+  affiliation: FiftyThree
+  title: 'Tools for creativity: The story of Paper, Pencil, and Paste by FiftyThree'
+  abstract: 'People are at their best when they create, and FiftyThree has been reimagining technology to unlock
+    creativity and innovation for millions of creative thinkers around the world. This started with Paper, which
+    set the standard for touch based creation on iPad, Pencil, the first commercial digital stylus to support simultaneous
+    pen and touch, and now Paste the first presentation tool designed for Slack.
+
+
+    This talk will share the story of FiftyThree, the art and science that went into its products, and the inspiration
+    that came from sitting at the intersection of design and engineering. Topics include: mobile applications, hardware
+    and software design, collaboration tools, bots, business and entrepreneurship.'
+  bio: "Georg is the Co-Founder and CEO of FiftyThree, makers of Paper, the fast and beautiful productivity app\
+    \ for getting ideas down, Paste the first presentation tool for the messaging era, and Pencil, the award-winning\
+    \ digital stylus. FiftyThree’s products reach more than 20 Million creative thinkers worldwide. \n\nBefore starting\
+    \ FiftyThree, he co-founded the Pioneer Studios, a design venture studio, where he led the incubation of mobile\
+    \ products like Microsoft Courier, and digital media businesses. He shipped graphic tools in PowerPoint, Word,\
+    \ Excel. At Microsoft Research he published seminal work on computational photography. He holds a B.S. from\
+    \ Columbia in Computer Engineering and Economics, and a M.S. in Electrical Engineering with a concentration\
+    \ in Computer Graphics and Product Design from Stanford."
+  date: '2017-10-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-10-06
+  photo: true
+- speaker: Haoqi Zhang
+  affiliation: Northwestern University
+  title: 'Computational Ecosystems: Tech-enabled Communities to Advance Human Values at Scale'
+  abstract: "Despite the continued development of individual technologies and processes for supporting human endeavors,\
+    \ major leaps in solving complex human problems will require advances in system-level thinking and orchestration.\
+    \ In this talk, I describe efforts to design, build, and study Computational Ecosystems that interweave community\
+    \ process, social structures, and intelligent systems to unite people and machines to solve complex problems\
+    \ and advance human values at scale. Computational ecosystems integrate various components to support ecosystem\
+    \ function; the interplay among components synergistically advances desired values and problem solving goals\
+    \ in ways that isolated technologies and processes cannot. Taking a systems approach to design, computational\
+    \ ecosystems emphasize (1) computational thinking to decompose and distribute problem solving to diverse people\
+    \ or machines most able to address them; and (2) ecological thinking to create sustainable processes and interactions\
+    \ that support jointly the goals of ecosystem members and proper ecosystem function.  \n\nI present examples\
+    \ of computational ecosystems designed to advance community-based planning and research training, that respectively\
+    \ engages thousands of people in planning an event and empowers a single faculty member to provide authentic\
+    \ research training to 20+ students. These solutions demonstrate how to combine wedges of human and machine\
+    \ competencies into integrative technology-supported, community-based solutions. I will preview what's ahead\
+    \ for computational ecosystems, and close with a few thoughts on the role of computing technologies in advancing\
+    \ human values at scale."
+  bio: 'Haoqi Zhang is the Allen K. and Johnnie Cordell Breed Junior Chair of Design and assistant professor in
+    Computer Science at Northwestern University. His work advances the design of integrated socio-technical models
+    that solve complex problems and advance human values at scale. His research bridges the fields of Human-Computer
+    Interaction, Artificial Intelligence, Social & Crowd Computing, Learning Science, and Decision Science, and
+    is generously supported by National Science Foundation grants in Cyber-Human Systems, Cyberlearning, and the
+    Research Initiation Initiative.
+
+
+
+    Haoqi received his PhD in Computer Science and BA in Computer Science and Economics from Harvard University.
+    At Northwestern he founded and directs the Design, Technology, and Research (DTR) program, which provides an
+    original model for research training for 50 graduate and undergraduate students. With Matt Easterday, Liz Gerber,
+    and Nell O''Rourke, Haoqi co-directs the Delta Lab, an interdisciplinary research lab and design studio across
+    computer science, learning science, and design.'
+  speaker_url: http://users.eecs.northwestern.edu/~hq/
+  date: '2017-10-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-10-13
+  photo: true
+- speaker: Gillian Hayes
+  affiliation: UC Irvine
+  title: 'Beyond Personalization: How Changing Platforms Can Enable Truly Customized Experiences'
+  abstract: 'Humans are infinitely complex and different, and yet, until recently most computing systems have
+
+    treated us similarly. We are living in an age in which virtual and augmented reality, 3D printing, and
+
+    algorithmic messaging is not only possible but nearly ubiquitous and unremarkable. These new
+
+    platforms offer exciting new possibilities for mental health encounters, education, accessibility, and
+
+    supporting the most vulnerable and underserved among us. In this talk, I will describe three efforts, one
+
+    commercial and two from my research lab, that use these new platforms to serve and reach those in
+
+    need. Specifically, I will describe our efforts to bring mental health support and social skills training to
+
+    individuals with autism, rethink the computing experience for blind and low-vision computer users, and
+
+    to find and insure people who current data models cannot well serve.'
+  bio: 'Gillian Hayes is the Robert A. and Barbara L. Kleist Professor in Informatics in the Donald Bren School
+    of
+
+    Information and Computer Sciences and in the School of Education and School of Medicine at UC Irvine. Her
+
+    research interests are in human-computer interaction, assistive and educational technologies, and health
+
+    informatics. Her research focuses on supporting vulnerable populations, such as children and under-
+
+    represented groups, in engaging with design and research activities. As the Director of Technology Research
+
+    for the Center for Autism and Neurodevelopmental Disorders (http://www.thecenter4autism.org/), she
+
+    focuses on developing novel technology-based treatments to support children with autism and their families.
+
+    As the Faculty Director for the Master of Human Computer Interaction and Design, she focuses on mentoring
+
+    the user experience professionals of the future. Finally, she serves as the CTO for Assure Point, an insurance
+
+    technology startup focused on using new data models to reach new markets and serve the underserved.'
+  speaker_url: http://www.gillianhayes.com/
+  date: '2017-10-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-10-20
+  photo: false
+- speaker: Brad Myers
+  affiliation: Carnegie Mellon University
+  title: Human-Centered Methods for Improving API Usability
+  abstract: 'Application programming interfaces (APIs) are the user interface
+
+    between a body of code and a developer who wants to use it. APIs
+
+    include libraries, software development kits (SDKs), toolkits,
+
+    frameworks, web services, etc. By adapting a variety of user-centered
+
+    methods from human-computer interaction (HCI), we have studied
+
+    usability problems both for API users and for API designers. These
+
+    studies revealed barriers both at a low level (such as using the
+
+    factory pattern in an API) and at a high level (such as the lack of
+
+    example code in the documentation). In lab studies, we have shown that
+
+    some patterns can slow programmers down by a factor of 10, and in the
+
+    field, we have seen problematic APIs block programmers for up to a
+
+    week while they waited for an answer from the API designer. A
+
+    comparison of 32 different style guides for REST API designs shows
+
+    surprising inconsistencies, and interviews with API designers reveal
+
+    best practices and barriers to API usability. The implications of our
+
+    research can guide the design of APIs, the processes and tools used by
+
+    API designers to create those designs, and novel documentation and
+
+    tools to help the users of the APIs. Our collaboration with SAP
+
+    resulted in significant improvements to their APIs, documentation and
+
+    tools, and our new collaboration with Google is revealing
+
+    opportunities to help with current practices.'
+  bio: 'Brad A. Myers is a Professor in the Human-Computer Interaction
+
+    Institute in the School of Computer Science at Carnegie Mellon
+
+    University. He was chosen to receive the ACM SIGCHI Lifetime
+
+    Achievement Award in Research in 2017, for outstanding fundamental and
+
+    influential research contributions to the study of human-computer
+
+    interaction. He is an IEEE Fellow, ACM Fellow, member of the CHI
+
+    Academy, and winner of 12 Best Paper type awards and 4 Most
+
+    Influential Paper Awards. He is the author or editor of over 475
+
+    publications, including the books "Creating User Interfaces by
+
+    Demonstration" and "Languages for Developing User Interfaces," and he
+
+    has been on the editorial board of six journals. He has been a
+
+    consultant on user interface design and implementation to over 80
+
+    companies, and regularly teaches courses on user interface design and
+
+    software. Myers received a PhD in computer science at the University
+
+    of Toronto. He received the MS and BSc degrees from the Massachusetts
+
+    Institute of Technology during which time he was a research intern at
+
+    Xerox PARC. From 1980 until 1983, he worked at PERQ Systems
+
+    Corporation. His research interests include user interfaces,
+
+    programming environments, programming language design, end-user
+
+    software engineering (EUSE), API usability, interaction techniques,
+
+    programming by example, handheld computers, and visual programming.'
+  speaker_url: http://www.cs.cmu.edu/~bam
+  date: '2017-10-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-10-27
+  photo: true
+- speaker: Sauvik Das
+  affiliation: Georgia Tech
+  title: 'Social Cybersecurity: Reshaping Security Through An Empirical Understanding of Human Social Behavior'
+  abstract: 'Entering an era of pervasive, connected smart things, our cybersecurity decisions increasingly interfere
+    with our social lives. Yet, little is known of the complex social consequences of our security behaviors, and
+    vice versa. Absent this knowledge, it is difficult to develop better, more socially intelligent security systems
+    that are intuitive for the layperson. My work on social cybersecurity bridges this gap. First, I will highlight
+    some data science work on how social factors affect security behaviors through two empirical analyses: (i) an
+    exploratory analysis of how optional-use security tools diffused through the social networks of 1.5 million
+    Facebook users and (ii) a randomized, controlled experiment with 50,000 people. I will then discuss Thumprint,
+    an inclusive authentication system I created based on the results of the prior empirical analyses. Using techniques
+    from both supervised and unsupervised machine learning, Thumprint authenticates and identifies individual members
+    of small, local groups (e.g., families or small work teams) through the acoustic and acceleration profiles of
+    a single, shared secret knock. Taken together, my work points towards a future of socially intelligent security
+    systems that understand and accommodate basic human behaviors, desires and capabilities.'
+  bio: Sauvik Das is an Assistant Professor of Interactive Computing at the Georgia Institute of Technology. His
+    research, which intersects HCI, data science and cybersecurity, aims to empower people with novel security systems
+    that mitigate costs of time, effort and social capital. His work has won three best paper and best paper honorable
+    mention awards at premier venues (UbiComp 2013, CHI 2016 and 2017) as well as an Honorable Mention for the NSA’s
+    Best Scientific Cybersecurity Paper Award in 2014. His work has also been widely covered by the popular press,
+    including features on the Financial Times, Slate, Ars Technica and The Atlantic. In addition, he was a NDSEG
+    Fellow, a Qualcomm Innovation Fellow, a Stu Card Graduate Fellow, and a NSF EAPSI Fellow. Sauvik earned his
+    Ph.D. and M.S. in Human-Computer Interaction at Carnegie Mellon University and his B.S. in Computer Science
+    at Georgia Institute of Technology.
+  speaker_url: http://sauvikdas.com/
+  date: '2017-11-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-11-03
+  photo: true
+- speaker: Julian Bleecker
+  affiliation: Near Future Laboratories
+  title: Design Fiction
+  abstract: Design Fiction is the use of prototype objects that tell stories about possible near futures. In the
+    world of storytelling, whether film, narrative, visual or written, the “props” that fill out the story often
+    say as much about the storyworld as the narrative itself. Design Fiction harnesses this power of props by allowing
+    them to become prototype objects upon which the designed near future world takes on meaning.
+  bio: Julian Bleecker (PhD) is a designer, engineer and photographer. He is Co-Founder and CTO of OMATA, Inc. He
+    has had a varied career spanning multiple interests with an emphasis on exploring the intersections of creative
+    practice and technology research. During DotCom 1. 0 he helped start-up the New York City office of Organic
+    Online, was in the first cohort of Engineers-in-Residence at Eyebeam Atelier, and has exhibited Design Technology
+    projects at the Walker Art Center, Bitforms Gallery, Ars Electronica, SIGGRAPH, SK Telecom’s Nabi Art Center
+    and was a co-recipient of a project grant from Creative Time NYC in 2003. He was founding faculty at USC’s School
+    of Cinematic Arts for four years during which time he founded the design-technology studio Near Future Laboratory.
+    Before co-founding OMATA, he worked for seven years as a Design Lead at Nokia’s Advanced Design Studio in Los
+    Angeles. He has a BS in Electrical Engineering from Cornell University and an MS in computer-human interaction
+    from the University of Washington, Seattle. He earned his PhD from the University of California, Santa Cruz
+    where his doctoral dissertation focused on science, fiction, technology and culture. Despite the degrees, he’s
+    been accused of being a trouble-making autodidact.
+  speaker_url: http://nearfuturelaboratory.com/about/julian-bleecker.html
+  date: '2017-11-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-11-10
+  photo: true
+- speaker: Aaron Halfaker
+  affiliation: Wikimedia
+  title: Engineering at the Intersection of Productive Efficiency, Ideology, and Ethical AI in Wikipedia
+  abstract: Wikipedia has become the dominant source of reference information for more than half a billion people.
+    Through its improbable rise to popularity, this "free encyclopedia that anyone can edit" has also become a synecdoche
+    for open production communities online. In order to operate at massive scales (~160k edits per day), Wikipedians
+    have embraced algorithmic technologies that bring efficiency and consistency to the wiki's complex, distributed
+    processes. These algorithms mediate social processes, governance decisions, and editors' perceptions of each
+    other. Specifically, so-called "black box" artificial intelligences have proven invaluable for supporting curation
+    activities at scale, but they also have the potential to silence voices and introduce ideologically founded
+    biases in insidious ways. Despite Wikipedians' open/audit-able processes, that's exactly what's been happening.
+    In this talk, I'll introduce "ORES," an open AI platform that is designed to enable Wikipedia's technologists
+    to enact alternative ideological visions and to enable researchers to more easily perform audits. I'll share
+    some lessons that we've learned maintaining a large-scale, generalized AI service and discuss a call to action
+    direct towards critical algorithms researchers to take advantage of this platform for their studies.
+  bio: Dr. Halfaker is a principal research scientist at the Wikimedia Foundation and a senior scientist at the
+    University of Minnesota.  He studies the intersection of advanced algorithmic technologies and social issues
+    in open production communities (like Wikipedia) using a mixture of experimental engineering, data science, and
+    ethnographic methods.  His studies of Wikipedia's editor decline and his development of "ORES", an open AI platform
+    for Wikipedians, have received substantial attention from the technology press.
+  speaker_url: http://www-users.cs.umn.edu/~halfak/
+  date: '2017-11-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-11-17
+  photo: true
+- speaker: Mary Czerwinski
+  affiliation: Microsoft Research
+  title: Lessons Learned from Designing Interventions for Health and Wellbeing
+  abstract: Affective computing is emerging as an important field in the design of emotional, intelligent, conversational
+    agents that can be used in the healthcare arena, but also in everyday life.  In addition, ubiquitous recording,
+    both in the field and in the doctor's office/patient's home, has influenced how we think about wellbeing in
+    the future.  In our research, we use sensing technologies to develop contextualized and precise delivery of
+    interventions, both in terms of the content and in the timing the intervention delivery, using machine learning
+    algorithms.  I will discuss how we use affective computing technologies to deliver just in time health interventions
+    for improved health and for personal, behavioral reflection. For example, I will describe the Entendre project,
+    which has implications for the design of visual feedback to encourage empathic patient-centered communication.
+    I will also talk about ParentGuardian, a wearable sensing system that delivers just in time interventions to
+    parents with ADHD children.  In addition, I'll present our findings from two applications that deliver interventions
+    and skills from psychology for coping with conditions ranging from general stress and depression to serious
+    mental illness, like the intent to commit suicide, using conversational agents that users trust. Finally, I'll
+    briefly touch on some of our designs for helping users to reflect on their daily behaviors in order to improve
+    general well-being.
+  bio: Dr. Mary Czerwinski is a Principle Researcher and Research Manager of the Visualization and Interaction (VIBE)
+    Research Group. Mary's latest research focuses primarily on emotion tracking and intervention design and delivery,
+    information worker task management and health and wellness for individuals and groups. Her research background
+    is in visual attention and multitasking. She holds a Ph.D. in Cognitive Psychology from Indiana University in
+    Bloomington. Mary was awarded the ACM SIGCHI Lifetime Service Award, was inducted into the CHI Academy, and
+    became an ACM Distinguished Scientist in 2010. She also received the Distinguished Alumni award from Indiana
+    University's Brain and Psychological Sciences department in 2014. Mary became a Fellow of the ACM in 2016.
+  speaker_url: https://www.microsoft.com/en-us/research/people/marycz/
+  date: '2017-12-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-12-01
+  photo: true
+- speaker: Cancelled
+  affiliation: Cancelled
+  title: Cancelled
+  abstract: Cancelled
+  date: '2017-12-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2017-12-08
+  photo: true

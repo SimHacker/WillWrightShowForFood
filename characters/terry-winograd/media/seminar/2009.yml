@@ -1,0 +1,789 @@
+# The Stanford HCI seminar (CS547), 2009: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2009
+talks:
+- speaker: Todd Mowry
+  affiliation: Carnegie Mellon University
+  title: 'Pario: the Next Step Beyond Audio and Video'
+  abstract: "<P>While audio and video technologies have had a profound impact on our  lives, it is important to\
+    \ remember that we do not live in a world of just  sounds and moving images: we live in a physical, 3D world.\
+    \  To enable new  classes of applications that are currently unthinkable, we would like to create  a new technology\
+    \ (which we call “pario”) that will allow us to physically  render moving 3D objects as real artifacts.  Similar\
+    \ to how audio and  video technologies allows us to capture and reproduce sound and moving images,  respectively,\
+    \ with “pario” we could capture and reproduce the shape, motion,  and appearance of arbitrary 3D objects.  At\
+    \ Carnegie Mellon University and  Intel Research Pittsburgh, we are exploring hardware and software techniques\
+    \ to  make this vision a reality through something that we call “claytronics”.   Claytronics is analogous to\
+    \ modeling clay that can control its own shape.   It is comprised of very large numbers of very tiny robots\
+    \ that can collectively  morph into arbitrary shapes under software control.  In this talk, I will  describe\
+    \ the technical progress that we have made so far on claytronics, as  well as suggesting what this technology\
+    \ might enable.<br>\r\n.  </P>"
+  bio: <p> Todd C. Mowry is a professor in the Computer Science Department at  Carnegie Mellon University.  He received
+    his PhD from Stanford University  in 1994, and he was an assistant professor at the University of Toronto from  1994
+    through 1997.  Professor Mowry’s research interests span a broad set  of systems areas, as well as database
+    performance and modular robotics.   He currently co-leads the Claytronics project and the Log-Based Architectures  project.
+    From 2004 through 2007, Professor Mowry served a rotation as the  Director of Intel’s research lab in Pittsburgh.  He
+    is currently on sabbatical  at Stanford during the 2008-2009 academic year.</p>
+  video_id: 4Ixc-DaAm1k
+  date: '2009-01-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-01-09
+  photo: true
+- speaker: Hayes Raffle
+  affiliation: Nokia Research
+  title: Sculpting Behavior - Developing a tangible language for hands-on play and learning
+  abstract: "<P>For over a century, educators and  constructivist theorists have argued that children learn by actively\
+    \ forming  and testing – constructing – theories about how the world works. Recent efforts  in the design of\
+    \ \"tangible user interfaces\" (TUIs) for learning have  sought to bring together interaction models like direct\
+    \ manipulation and  pedagogical frameworks like constructivism to make new, often complex, ideas  salient for\
+    \ young children. Tangible interfaces attempt to eliminate the  distance between the computational and physical\
+    \ world by making behavior  directly manipulable with one's hands. In the past, systems for children to  model\
+    \ behavior have been either intuitive-but-simple, e.g. curlybot or  complex-but-abstract, e.g. LEGO Mindstorms.\
+    \ In order to develop a system that  supports a user's transition from intuitive-but-simple constructions to\
+    \  constructions that are complex-but-abstract, I draw upon constructivist  educational theories, particularly\
+    \ Bruner's theories of how learning progresses  through enactive then iconic and then symbolic representations.</P>\r\
+    \n  <P align=\"center\"><img src=\"http://hci.stanford.edu/courses/cs547/Resources/Pictures/topobo.jpg\" alt=\"\
+    topobo\" width=\"300\" height=\"257\"></P>\r\n  <P>    I present the <a href=\"http://www.hayesraffle.com/projects/topobo\"\
+    >Topobo</a> system, a class  of tools that helps people transition from simple-but-intuitive exploration to\
+    \  abstract-and-flexible exploration. The system is designed to facilitate mental  transitions between different\
+    \ representations of ideas, and between different  tools. A modular design approach, with an inherent grammar,\
+    \ helps people make  such transitions. With Topobo, children use enactive knowledge, e.g. knowing  how to walk,\
+    \ as the intellectual basis to understand a scientific domain, e.g.  engineering and robot locomotion. Queens,\
+    \ backpacks, Remix and Robo add various  abstractions to the system, and extend the tangible interface. Children\
+    \ use  Topobo to transition from hands-on knowledge to theories that can be tested and  reformulated, employing\
+    \ a combination of enactive, iconic and symbolic representations  of ideas.</P>"
+  bio: "<p><a href=\"http://www.hayesraffle.com/\">Hayes Raffle</a>is an award-winning product designer and inventor\
+    \ specializing  in hybrid physical/digital objects to nurture learning, creative expression,  and interpersonal\
+    \ communication. He is currently a researcher at Nokia Research  Center, Palo Alto where he is inventing new\
+    \ technologies to connect children  with their long-distance families.</p>\r\n  <p>Hayes completed his Ph.D.\
+    \ in the Tangible Media Group a the MIT  Media Lab in 2008 and received his M.S. from MIT in 2004. His research\
+    \  integrates design, epistemology and human-computer interaction, with a focus on  educational toys. Hayes\
+    \ was a LEGO Fellow for six consecutive terms and  researched new technologies for hands-on learning. Major\
+    \ projects include the  Topobo robotic construction kit, Super Cilia Skin textural communication  medium, Jabberstamp\
+    \ drawing tools, and Fuzzmail emotional email application.  Hayes's inventions have received numerous international\
+    \ awards and recognition,  and have shown in Europe, Asia and North America. His work has received  outstanding\
+    \ press from major publications including the New York Times and BBC.  Hayes is the author of several patents\
+    \ and over a dozen peer-reviewed academic  publications.</p>\r\n  <p>Outside of the Media Lab, Hayes has done\
+    \ industrial design for  IDEO Palo Alto, and has run the Rafelandia design consultancy in Boston and San  Francisco\
+    \ serving diverse clients including SONY and Leapfrog Toys. While  completing his B.A. in Fine Arts from Yale\
+    \ University, Hayes helped design and  develop the award-winning ZOOB® building toy and later helped to found\
+    \  Primordial, LLC to market, manufacture and sell ZOOB internationally. He is  currently bringing Topobo toys\
+    \ to market as principal of Topobo, LLC.<br>\r\n    To stay inspired, Hayes enjoys windsurfing, mountain biking,\
+    \  cooking, and spending time with his wife and daughters. Hayes also continues an  active art practice creating\
+    \ sculpture and interactive artworks, and he has  shown his art in Europe, Asia, and the United States.</p>"
+  video_id: xG-ZJkK0tu8
+  speaker_url: http://www.hayesraffle.com/
+  date: '2009-01-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-01-16
+  photo: true
+- speaker: Dan Saffer
+  affiliation: Kicker Studio
+  title: Tap is the New Click
+  abstract: "<P> Even  though touchscreen and gestural technology has been around for decades,  Nintendo’s Wii,\
+    \ Apple's iPhone and Microsoft Surface have heralded a new era  of interaction design where gestures in space\
+    \ and touches on a screen will be  as prominent as pointing and clicking.<br>\r\n<br>\r\nBut  how do you create\
+    \ products for this new paradigm? While most of us know how to  design for web and desktop applications, many\
+    \ are still wondering how to  adequately design for interactive gestures. This talk covers the basics:  ergonomics,\
+    \ a brief history of gestural technology, prototyping and  documenting, and how to communicate the presence\
+    \ of a gestural interface to  users.\r\n  . </P>"
+  bio: "<p>Dan Saffer, principal designer at Kicker Studio, has  designed interactive products since 1995 that are\
+    \ currently used by millions  every day. Dan has led projects for large organizations like Nokia and Time  Warner\
+    \ to start-ups such as Ning and Foxmarks. An international speaker and  author, his acclaimed book Designing\
+    \ for Interaction (New Riders) has been  called \"a bookshelf must-have for anyone thinking of creating new\
+    \  designs\" and has been translated into several languages. His new book,  Designing Gestural Interfaces (O'Reilly)\
+    \ was published in December 2008.<br>\r\n    <br>\r\nDan is an internationally-recognized thought leader on\
+    \ design who has spoken at  conferences and taught workshops on interaction design all over the world.  Dan's\
+    \ writings on design have appeared in BusinessWeek, Vitamin, and Boxes and  Arrows. He has a Masters of Design\
+    \ in Interaction Design from Carnegie Mellon  University.</p>"
+  video_id: Wv81bKdc2Hs
+  speaker_url: http://www.odannyboy.com/
+  date: '2009-01-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-01-23
+  photo: true
+- speaker: Bobby Fishkin
+  affiliation: Reframe It
+  title: 'Social Annotation, Contextual Collaboration and Online Transparency: A history of the past and future
+    of social annotation in printed books and on the web'
+  abstract: "<P>We will look at the ways in which annotation  practices and technologies that enable discussion\
+    \ and contextual textual  transparency have evolved from printed books to online interfaces from blogs to  Third\
+    \ Voice/Stickies to Comment Press to <a href=\"http://reframeit.com/\">Reframe It</a>. We will look at how \
+    \ certain interface innovations can allow time shifting in the interpretation of  scholarly texts and online\
+    \ content and how these same interface innovations  have a long history among great thinkers and ordinary readers\
+    \ who have placed  texts of centrality into their social context through contextual use of  marginalia.    \
+    \ .<br>\r\n  </P>"
+  bio: '<p><span mso-bidi-font-family:Arial;color:black''><a href="http://communication.ucsd.edu/barry/BarryBrown.html"></a></span>Bobby
+    Fishkin is CEO and Co-Founder of Reframe It Inc-  a company that allows users to comment in the margin of any
+    web page without  the permission of the site. Bobby came up with the idea for Reframe It while  working on an
+    academic project looking at marginalia in Shakespeare''s work.  Bobby has been a Special Advisor to Tomorrow''s
+    Europe, a project of the  European Commission, & Special Advisor to the Center For Deliberative  Democracy at
+    Stanford University. He worked as a social entrepreneur and Fellow  of the Richard Florida Creativity Group
+    and Fellow of the Office of the Mayor  of Baltimore, USA. He conceived and developed ACCESS Baltimore Arts Creating  Community
+    Energy and Social Solutions, a program which creates opportunities  for at-risk youth and the mentors who work
+    with them to attend cultural events  together. He also conceived and developed the Books for Teachers program,
+    which  has created hundreds of classroom libraries in the state of Connecticut. A  magna cum laude graduate
+    of Yale College with a B.A. in Philosophy, Bobby is  also a playwright who has been produced in London and New
+    York. A documentary  about the making of one of his plays is available at: <a href="http://www.fishkin.net/bobby/richardiii/"
+    target="_blank">Richard III.</a>. </p>'
+  video_id: zt4kuqe-5z0
+  speaker_url: http://reframeit.com/
+  date: '2009-01-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-01-30
+  photo: true
+- speaker: Björn Hartmann
+  affiliation: Stanford HCI Group
+  title: Enlightened Trial and Error - Gaining Design Insight Through New Prototyping Tools
+  abstract: '<P>The progress of any creative discipline changes significantly with  the quality of the tools available.
+    As the diversity of user interfaces multiplies  in the shift away from personal desktop computing, yesterday''s
+    tools and  concepts are insufficient to serve the designers of tomorrow''s interfaces. My  research in human-computer
+    interaction focuses on the earliest stages in UI  creation - activities that take a novel idea and transform
+    it into a concrete,  interactive artifact that can be experienced, tested, and compared against  other ideas.
+    In this talk I will give an overview of different prototyping  tools I have built with collaborators to address
+    two research questions: How  can tools enable a wider range of designers to create functional prototypes of  ubiquitous
+    computing interfaces? And how can design tools support the larger  process of learning from these prototypes?</P>'
+  bio: <p><a href="http://www.bjoern.org/">Björn Hartmann</a> is a PhD candidate in <a href="http://hci.stanford.edu/">Human
+    Computer Interaction at  Stanford University</a> and Editor-in-Chief of <a href="http://ambidextrousmag.org/">Ambidextrous</a>
+    magazine, Stanford's  Journal of Design. His research focuses on design prototyping and physical  computing
+    tools. His prototyping tools have been used at companies such as  Nokia, Leapfrog, IDEO, and Frog. He received
+    degrees in Communication, Digital  Media Design, and Computer and Information Science from the University of  Pennsylvania
+    in 2002. He is a recipient of the UIST 2006 Best Paper, CHI 2007 Best  Paper and UIST 2008 Best Student Paper
+    Awards. Before moving to the Bay Area,  Björn had a successful career as an electronic musician and record label
+    owner.</p>
+  video_id: wxJRgORV-Lg
+  speaker_url: http://www.bjoern.org/
+  date: '2009-02-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-02-06
+  photo: true
+- speaker: Vladlen Koltun
+  affiliation: Stanford Computer Science
+  title: Computer Graphics as a Telecommunication Medium
+  abstract: "<P>A key  contribution of computer graphics in the next decade could be to enable richer social interaction\
+    \ at  a distance. The integration of real-time  computer graphics and large-scale distributed systems is giving\
+    \ rise to a rich telecommunication medium,  currently referred to as virtual worlds.  This medium provides open-ended\
+    \ face-to-face communication among ad-hoc groups of people in custom  environments and decouples shared spatial\
+    \  experiences from geographic constraints. Two stumbling blocks precluding the flourishing of the  medium are\
+    \ the difficulty of creating  compelling content and the stilted communication  mechanisms currently utilized\
+    \ by consumer-grade systems. I will describe recent research that attempts to  alleviate these difficulties.\
+    \ \r\n  </P>"
+  bio: <p><span mso-bidi-font-family:Arial;color:black'><a href="http://communication.ucsd.edu/barry/BarryBrown.html"></a></span><a
+    href="http://vw.stanford.edu/~vladlen/">Vladlen Koltun</a> is an Assistant Professor of  Computer Science at
+    Stanford University. He is currently interested in  computer graphics and interactive  techniques, particularly
+    in the context of telecommunication  and creative expression. His prior work in computational  geometry and
+    theoretical computer science was recognized with the NSF CAREER Award, the Alfred P. Sloan  Fellowship, and
+    the Machtey Award. </p>
+  video_id: gbhKWNqhxqE
+  speaker_url: http://vw.stanford.edu/~vladlen/
+  date: '2009-02-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-02-13
+  photo: true
+- speaker: Michal Migurski||Tom Carden
+  affiliation: Stamen Design||Stamen Design
+  title: 'Not Invented Here: Online Mapping Unraveled'
+  abstract: <P>At Stamen we  learn by doing, often for clients and sometimes not. <a href="http://oakland.crimespotting.org/">Oakland
+    Crimespotting</a> is a  multi-year project which serves as equal parts public good, design testing  ground and
+    thinking piece. Much of our studio's output in online maps over the  last two years can be traced back to ideas
+    which we first explored in the  Oakland Crime work. We'll present an overview of the project and its effect
+    on  our work, our thoughts on open source mapping code and wiki-style community  maps. For the first time we'll
+    also dig deep into some of the technical bits  we're most proud of, including what we've learned about web scraping,
+    image  processing, geocoding, open geodata, cartography, heatmaps, slippy (tiled) maps  and interactive graphical
+    data filtering in Flash.</P>
+  bio: "<p>Stamen partner Michal Migurski architects the technical aspects of  Stamen’s work, moving comfortably\
+    \ from active participation in Stamen’s design  process, designing database schemas and API’s, to creating the\
+    \ dynamic  applications that Stamen delivers to clients. \r\nMichal  has been building for the web since 1995,\
+    \ specializing in data design and  publishing for a diverse range of clients and numerous public, technical\
+    \  research projects and active open source codebases. He’s a Polish National and  holds a degree in Cognitive\
+    \ Science from UC Berkeley. He maintains an active  weblog at <a href=\"http://mike.teczno.com\">mike.teczno.com</a>,\
+    \  and likes to talk in front of groups.</p>\r\n  <p>Tom  Carden joined Stamen in November 2006. Before that,\
+    \ he wrote passenger flow  simulation software for London-based architecture firm<a href=\"http://www.yrm.co.uk/\"\
+    >YRM</a> and studied for his Masters in Virtual  Environments, Imaging and Visualisation at <a href=\"http://www.ucl.ac.uk/\"\
+    >University College  London</a>. He also has a Bachelor's degree in Artificial  Intelligence with Mathematics\
+    \ from the <a href=\"http://www.leeds.ac.uk/\">University of Leeds</a>.<br>\r\n  Tom's  computer science background\
+    \ has always been balanced with a strong interest in  design and visual arts and he is actively involved in\
+    \ the community surrounding  the <a href=\"http://processing.org/\">Processing</a> development environment.\
+    \ He was an  early participant in <a href=\"http://wiki.openstreetmap.org/index.php/Main_Page\">OpenStreetMap</a>,\
+    \ a project that aims to create  free maps of the world using GPS and aerial photography, and his personal \
+    \ weblog <a href=\"http://tom-carden.co.uk\">Random Etc.</a> has been a place for thoughts,  sketches, interactive\
+    \ maps and visualisations since 2003.</p>"
+  video_id: LxbuAvp850Y
+  speaker_url: http://stamen.com/studio/mike||http://stamen.com/studio/tom
+  date: '2009-02-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-02-20
+  photo: true
+- speaker: Sep Kamvar
+  affiliation: Stanford Institute for Computational and Mathematical Engineering
+  title: 'We Feel Fine and I Want You To Want Me: Case Studies in Internet Sociology'
+  abstract: "<P>The past few years has seen a tremendous growth of public human  communication and self-expression\
+    \ on the web through blogs, social networks,  online dating sites, and social media in general.  This offers\
+    \ a great  opportunity for artists, sociologists, and computer scientists to study human  nature at a scale\
+    \ that has not been possible before.</P>\r\n  <P>This talk explores 2 projects that I have done, that collect\
+    \ large  amounts of data of self-expression on the web and analyzes and visualizes that  data.  The first project,\
+    \ called <a href=\"http://www.wefeelfine.org\" target=\"_blank\"><em>We Feel Fine</em></a>,  explores human\
+    \ emotion through the lens of blogs.  The second, called <a href=\"http://www.iwantyoutowantme.org\" target=\"\
+    _blank\"><em>I Want You To Want Me</em></a>, explores the search  for love and self through the lens of online\
+    \ dating profiles.<br>\r\n  </P>"
+  bio: "<p><span mso-bidi-font-family:Arial;color:black'><a href=\"http://communication.ucsd.edu/barry/BarryBrown.html\"\
+    ></a></span><span mso-bidi-font-family:Arial;color:black'><a href=\"http://www.kamvar.org/\">Sep Kamvar</a></span>\
+    \ is a computer scientist and artist.  His research focuses on  information management in large-scale adaptive\
+    \ networks such as the web,  peer-to-peer and social networks. His artwork tends to use large amounts of  data\
+    \ and accessible media in the study of human nature. <br>\r\nFrom 2003 to 2007, Sep  was the head of personalization\
+    \ at Google.  Prior to Google, he was the  founder and CEO of Kaltix, a personalized search company that was\
+    \ acquired by  Google in 2003.  His artwork is in the permanent collections of the Museum  of Modern Art in\
+    \ New York and the Museum of Fine Art in Houston. </p>"
+  speaker_url: http://www.kamvar.org/
+  date: '2009-02-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-02-27
+  photo: true
+- speaker: Jeffrey Heer
+  affiliation: Stanford Computer Science (HCI)
+  title: A Brief History of Data Visualization
+  abstract: <P>In this talk, I will chart the course of visual depictions  of data over the last 200 years, from
+    the classic data graphics of Playfair and  Minard to modern interactive visualization systems. Along the way,
+    we will  consider the factors that contribute to the effectiveness of information  graphics and the role of
+    computational tools in the visualization process. I  will conclude with a review of current research directions
+    in interactive  visualization and suggest opportunities for future investigation.</P>
+  bio: <p><a href="http://jheer.org">Jeffrey Heer</a> is an Assistant Professor of Computer Science  at Stanford
+    University, where his research focuses on human-computer  interaction, interactive visualization, and social
+    computing. His work has  produced novel visualization techniques for exploring data, software tools that  simplify
+    visualization creation and customization, and collaborative analysis  systems that leverage the insights of
+    multiple analysts. He is the author of  the prefuse and flare open-source visualization toolkits, currently
+    in use by  the visualization research community and numerous corporations. Over the years,  he has also worked
+    at Xerox PARC, IBM Research, Microsoft Research, and Tableau  Software. He holds B.S., M.S., and Ph.D. degrees
+    in Computer Science from the  University of California, Berkeley.</p>
+  speaker_url: http://jheer.org
+  date: '2009-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-03-06
+  photo: true
+- speaker: Barry Brown
+  affiliation: Department of Communication, University of California San Diego
+  title: Experts at Play
+  abstract: <P>As computer games have increased in popularity, gameplay has gained  renewed attention across many
+    research fields. Yet one of the most popular game  mechanics - perhaps <em>the</em> most popular -  has received
+    little attention.  Developing from existing  accounts of expert skill, this talk examines<em> running and shooting</em>
+    in  Counter-Strike, one of the most popular of collaborative online games. While  Counter-Strike at first appearance
+    may seem an unsophisticated pursuit, players  display complex skills developed through many hours of concerted
+    play.  Participating in and analysing videos of gameplay, we examine Counter-Strike as  an example of expert
+    technology use. Players move beyond physical dexterity to  chain their movements with the online environment.
+    They develop a sense of the  terrain of play as contingent to the state of play, rather than as static  spatial
+    knowledge. The game's design also makes available to players an  analysis of their successes and failures as
+    an integral part of play. From  these observations I draw concepts for better conceiving of expert skill,  alongside
+    some general suggestions for supporting expert use.</P>
+  bio: <p><span mso-bidi-font-family:Arial;color:black'><a href="http://communication.ucsd.edu/barry/BarryBrown.html">Barry
+    Brown</a> </span><span mso-bidi-font-family:Arial;color:black'>is an associate  professor of communications
+    at UCSD San Diego. His recent work has focused on  the sociology and design of leisure technologies - computer
+    systems for leisure  and pleasure. Recent publications include studies of activities as diverse  as games, tourism,
+    museum visiting, the use of  maps, television watching and sport spectating. Before coming to  California he
+    was a research fellow on the Equator project at  the University of Glasgow and a research scientist  at Hewlett-Packard's
+    research labs in Bristol.</span></p>
+  speaker_url: http://communication.ucsd.edu/barry/BarryBrown.html
+  date: '2009-03-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-03-13
+  photo: true
+- speaker: John Lilly||Mike Beltzner
+  affiliation: Mozilla Foundation||Mozilla Foundation
+  title: Firefox, Mozilla & Open Source -- Software Design at Scale
+  abstract: "<P> Firefox 3 is a web  browser used by at least a quarter of a billion people worldwide, in more than\
+    \  60 languages, and is routinely cited as being one of the easiest to use and  most flexible software products\
+    \ available today. It's also one of the largest  open source projects in the world -- with thousands of contributors,\
+    \ thousands  of community-built add-ons, and more than 40% of the code contributed by  non-Mozilla employees.\
+    \ </P>\r\n  <p>How can such an open  project result in coherent end-user design? What happens as the community\
+    \ &  user base scale? How do you find your way through the complexity and  chaos? </p>\r\n  <p>Mike & John will\
+    \  share their backgrounds (John went through the Stanford HCI program in the  early 1990s) and perspectives\
+    \ on how the Mozilla project produces Firefox and  other products: what works, what could be better, and what\
+    \ issues they've found  themselves thinking about most recently.</p>"
+  bio: "<p><strong><a href=\"http://john.jubjubs.net/\">John</a></strong><a href=\"http://john.jubjubs.net/\"><strong>\
+    \ Lilly</strong></a><strong>, CEO</strong> <br>\r\nAs the chief executive  officer of Mozilla, John Lilly is\
+    \  responsible for guiding the product and organizational development efforts for  Mozilla Corporation. Before\
+    \ becoming CEO, John was Mozilla’s COO and focused  primarily on day-to-day and international operations of\
+    \ Mozilla. Prior to his  career at Mozilla, John was the founder, CTO and VP products of Reactivity, an  XML\
+    \ Security company. He served as a senior scientist at Apple Computer  Research Labs, and has held positions\
+    \ at Trilogy Software, Sun Microsystems and  HP, among other companies. John is a regular speaker at industry\
+    \ events and  serves on the board of directors of the Open Source Application Foundation and  Participatory\
+    \ Culture Foundation. He is also a member of the board of library  trustees for the City of Sunnyvale. He earned\
+    \ a B.Sc. and M.Sc. in computer  science from Stanford University and holds five US patents.</p>\r\n  <p><strong><a\
+    \ href=\"http://beltzner.ca/mike/\">Mike Beltzner</a>, Director  of Firefox</strong> <br>\r\n  Mike Beltzner\
+    \ is  responsible for coordinating the efforts of a  talented cast of  thousands of people to ensure each thrilling\
+    \ Firefox  release is made  with quality and love. He is a cognitive scientist and  teacher by  education, usability\
+    \ specialist and product manager by  training, and  an optimist and compromise-seeker by nationality. He  lives\
+    \ in  Toronto, Canada with his wife and his cat. </p>"
+  speaker_url: http://john.jubjubs.net/||http://beltzner.ca/mike/
+  date: '2009-04-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-04-03
+  photo: true
+- speaker: Clara Shih
+  affiliation: Salesforce.com
+  title: Social Enterprise Software Design
+  abstract: "<p>Why is Facebook so appealing? What about the design  differed from prior social networking sites\
+    \ and has allowed its viral,  exponential growth? The emergence of ubiquitous, persistent online identity, \
+    \ social graph, and feeds are fundamentally transforming individuals' behavior,  expectations, and experience\
+    \ across the Web. Clara Shih, Stanford HCI alumna  and creator of the <a href=\"http://blogs.forrester.com/groundswell/2007/09/from-facebook-t.html\"\
+    \ target=\"_blank\">first business application on Facebook</a>, will talk about her  application and what the\
+    \ World Wide Web of <em>people</em><em> </em>means for interaction, relationships, and enterprise software design.\
+    \ </p>\r\n  <p align=\"center\"><a href=\"http://www.amazon.com/Facebook-Era-Online-Networks-Products/dp/0137152221/\"\
+    ><img src=\"http://hci.stanford.edu/courses/cs547/abstracts/08-09/facebook-era.jpg\" alt=\"facebook era\" border=\"\
+    0\" height=\"300\"></a><br>\r\n   </p>"
+  bio: "<p>Clara Shih created <a href=\"http://sites.force.com/appexchange/apex/listingDetail?listingId=a0N300000016bPNEAY\"\
+    \ target=\"_blank\">Faceconnector</a>, the first business  application on Facebook, in 2007 as a weekend project.\
+    \ Faceconnector integrates  Facebook profiles and friend data into Salesforce CRM. At <a href=\"http://salesforce.com\"\
+    \ target=\"_blank\">salesforce.com</a>, Clara is responsible for Social Media Product  Strategy and Alliances,\
+    \ including the company's <a href=\"http://developers.facebook.com/force.php\" target=\"_blank\">formal partnership\
+    \ with  Facebook</a>. Previously, she was the product line director of AppExchange, <a href=\"http://salesforce.com/\"\
+    \ target=\"_blank\">salesforce.com</a>’s online business  applications marketplace, for which she led the development\
+    \ of the Checkout payment  services for partner applications.  <br>\r\nClara is the author of a new book, <a\
+    \ href=\"http://www.amazon.com/Facebook-Era-Online-Networks-Products/dp/0137152221/\" target=\"_blank\"><em>The\
+    \ Facebook Era</em></a> (Prentice Hall),  about how online social networks are transforming vendor-customer\
+    \ relationships  and what sales and marketers must do to adapt and succeed. Clara is a  frequently invited speaker\
+    \ on social media at global conferences including Web  2.0 Expo, Enterprise 2.0, Toronto TechWeek, Social Ad\
+    \ Summit, and others. Clara  has held positions at Google and Microsoft, and has degrees in computer  science,\
+    \ economics, and internet studies from Stanford and Oxford. She blogs at<a href=\"http://thefacebookera.com\"\
+    \ target=\"_blank\">http://thefacebookera.com</a> and Twitters as @clarashih. </p>"
+  speaker_url: http://www.thefacebookera.com/
+  date: '2009-04-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-04-10
+  photo: true
+- speaker: Alex Payne
+  affiliation: Twitter
+  title: The Interaction Design of APIs
+  abstract: <P> APIs, whether on the web or in a library of  local code, are what  programmers interact with day
+    in and day out. The term "API" is  loose and all-encompassing, and while programmers  may not be able to define
+    exactly what one  is, they know a bad one when they see it. This talk explores the interaction design of APIs,  particularly
+    through the lens of the  speaker's experience evolving the popular Twitter API. The speaker will argue for the
+    notion of a "humane  API", one derived from simplicity,  "explorability", and consistency   </P>
+  bio: <p>Alex Payne is  API Lead at Twitter, Inc., a communications service used by millions to share short  messages.
+    Since taking on the support and  development of Twitter’s API, the service has grown to hundreds of millions
+    of requests per day. Alex’s background is in  web application development and information  security, and his
+    code has powered mission-critical  operations, political campaigns, and non-profit initiatives. Alex lives and
+    works in San Francisco. </p>
+  speaker_url: http://twitter.com/al3x
+  date: '2009-04-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-04-17
+  photo: true
+- speaker: Jim Campbell
+  affiliation: Electronic Artist
+  title: Far Away Up Close
+  abstract: <P>I’ll discuss the progression that my work has taken over  the last 20 years and how my explorations
+    have gone from creating interactive  environments to creating informationally minimal perceptual experiences.  I’ll
+    show video examples of both my earlier  work which used complex algorithms to control a viewer’s experience
+    and my  recent work which looks at drastically reduced systems that rely much more on  the viewer’s imagination
+    and memory associations.   How and what kind of meaning can be expressed  with very small amounts of visual
+    information?  Can an event be reduced to an essential  minimum and still have meaning?   </P>
+  bio: <p>Jim Campbell was born in Chicago in  1956 and lives in San Francisco.  He received 2 Bachelor of Science
+    Degrees in Mathematics and Engineering from  MIT in 1978.  His work has been shown  internationally and throughout
+    North America in institutions such as the  Whitney Museum of Art,  San Francisco  Museum of Modern Art; the
+    Carpenter Center, Harvard University; The  International Center for Photography, New York, and the Intercommunication
+    Center  in Tokyo.  His electronic art work is  included in the collections of the Museum of Modern Art in New
+    York, the  Whitney Museum of American Art, the Metropolitan Museum of Art, the San  Francisco Museum of Modern
+    Art; the University Art Museum at Berkeley.  In 1992 he created one of the first permanent  public interactive
+    video artworks in the United   States in Phoenix,   Arizona.  He has lectured on interactive media art at  many
+    Institutions throughout the world, including the Museum of Modern Art  in NY.  He has received many grants and  awards
+    including a Rockefeller Grant in Multimedia, three Langlois Foundation  Grants, and a Guggenheim Fellowship.
+    As an engineer he  holds almost twenty patents in the field of video image processing. </p>
+  speaker_url: http://www.jimcampbell.tv/
+  date: '2009-04-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-04-24
+  photo: true
+- speaker: Gary Olson||Judy Olson
+  affiliation: UC Irvine||UC Irvine
+  title: What Still Matters about Distance?
+  abstract: <P>  Almost a decade ago Olson and Olson (2000) summarized  the challenges to working in a  geographically
+    distributed team. Despite these challenges, such teams are increasingly common in many  organizations. Where
+    are we now, and where  are we likely to be going? There has been a  decade of new research, and a variety of
+    new technologies have appeared. Have some of the challenges been reduced? Are  there prospects for future reduction?
+    The  talk will briefly summarize the "Distance  Matters" story, then bring it up to date and project it forward
+    to the coming years.    </P>
+  bio: "<p><u>Gary Olson</u> is Donald Bren Professor of Information and Computer Science  at the University of\
+    \ California at Irvine. His research investigates the  socio-technical factors involved in geographically-distributed\
+    \ science and  engineering.  He is a co-editor and co-author  of a number of chapters in the forthcoming book\
+    \ <em>Scientific Collaboration on the Internet, </em>which includes a theory  of remote collaboration and a\
+    \ number of case examples.  He is an ACM Fellow, a member of the CHI  Academy, and a winner of the CHI Lifetime\
+    \ Achievement Award (with Judy). Email:  gary.olson@uci.edu </p>\r\n  <p><u>Judith Olson</u> is Donald Bren\
+    \ Professor of Information and Computer Science  with appointments also in the Merage School of Business and\
+    \ the School of  Social Ecology at the University of California at Irvine. Her research  interests are in the\
+    \ area of distance work, doing fieldwork, laboratory  experiments, and agent-based modeling of collaborations\
+    \ in science,  engineering, non-profits, and corporations. She is co-author of a number of  chapters in the\
+    \ forthcoming book, <em>Scientific  Collaboration on the Internet, </em> including the theory of remote scientific\
+    \  collaboration and several case studies.She is an ACM Fellow, a member of the  CHI Academy, and a winner of\
+    \ the CHI Lifetime Achievement Award (with Gary).  Email: jsolson@uci.edu </p>\r\n  <p>.</p>"
+  video_id: SEFhY1NYOJQ
+  date: '2009-05-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-05-01
+  photo: true
+- speaker: Dan Siroker
+  affiliation: Obama Campaign and CarrotSticks
+  title: How We Used Data to Win the Presidential Election
+  abstract: "<P>Of the 129  million people who voted in the election last November nearly 70 million voted  for\
+    \ Barack Obama. Obama's popular vote percentage (52.9%) was the highest for a  Democratic presidential candidate\
+    \ since 1964, and his margin of victory was the  largest ever for a non-incumbent. These are all astounding\
+    \ facts but they are  just part of the story. A story about what went into securing those 70 million  votes.\
+    \ A story about data.<br>\r\n    <br>\r\nIn this talk, Dan will describe how the campaign  used data to win\
+    \ the presidential election. He will share the lessons his team  learned along the way and how you can apply\
+    \ them to any data-driven decision  you need to make-- whether you are a developer, designer, or even a marketer.\
+    \  If you are building a product or selling an idea, you can use data to do it  better. Data can be a powerful\
+    \ force for good.   </P>"
+  bio: "<p><a href=\"http://www.siroker.com/\">Dan Siroker</a>  recently founded CarrotSticks, a startup focused\
+    \ on using technology to help  kids learn.</p>\r\n  <p>During the  presidential transition, Dan was the Deputy\
+    \ New Media Director where he was  responsible for strategic planning of the administration's use of the internet\
+    \  and technology. He led several online initiatives on <a href=\"http://change.gov/\" target=\"_blank\">change.gov</a>\
+    \ including a way for the American  people to publicly comment on proposed policy, ask a question, or a submit\
+    \ an  idea-- all of which could be voted on by others and went directly to President  Obama and his cabinet.</p>\r\
+    \n  <p>Prior to working  on the presidential transition, Dan led the analytics team for the Obama  presidential\
+    \ campaign and served as a senior member of the larger New Media  team. He led a team of software engineers\
+    \ and analysts responsible for  optimizing the effectiveness of the campaign's online operations that ended\
+    \ up  raising over half a billion dollars, registering over 2 million voters, and  enabling 3 million phone\
+    \ calls to be made in the final four days of the  campaign.</p>\r\n  <p>Before joining  the campaign, Dan was\
+    \ a Product Manager for Google Chrome, the open-source web  browser from Google. Dan worked previously as a\
+    \ Product Manager for Google  AdWords.</p>"
+  video_id: 71bH8z6iqSc
+  speaker_url: http://www.siroker.com/
+  date: '2009-05-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-05-08
+  photo: true
+- speaker: Scott Snibbe
+  affiliation: Sona Research and Snibbe Interactive Inc
+  title: Social Immersive Media
+  abstract: '<P>    Based on ten years of experience developing  interactive camera/projector systems for art, science
+    and culture museums,  Snibbe will discuss a distinct form of augmented reality focused on social  interaction:
+    social immersive media. His work builds on the language of cinema,  casting users as actors within simulated
+    narrative models. He will discuss  design principles and interaction techniques to create strong emotional  responses
+    and social engagement through visceral interaction. He will also  describe approaches to clearly communicate
+    cultural and scientific ideas  through the medium, and how to promote specific distinct social behaviors in  users.   </P>'
+  bio: "<p>Scott Snibbe creates immersive interactive media  that evokes powerful emotional and social engagement\
+    \ from viewers. His works  are known for their positive social effects: fostering a sense of  interdependence,\
+    \ promoting social interaction among strangers, and increasing  viewers' concentration. His artwork is in the\
+    \ permanent collection of the  Whitney Museum of American Art (New York) and The Museum of Modern Art (New \
+    \ York). His works have been shown in over one hundred solo and group exhibitions  since 1995 including the\
+    \ Institute of Contemporary Arts (London), The Berkeley  Art Museum (California), InterCommunications Center\
+    \ (Tokyo); and Ars  Electronica (Austria). His has received grants and awards from the National  Science Foundation,\
+    \ Renew Media, the Rockefeller Foundation, the Ford  Foundation, Prix Ars Electronica, and the National Endowment\
+    \ for the Arts. He  is the founder of two companies: Snibbe Interactive, Inc., which sells and  distributes\
+    \ social interactive media; and Sona Research, which engages in  educational and cultural research. </p>\r\n\
+    \  <p>    Snibbe was born in 1969 in New York City. He holds  Bachelors degrees in Computer Science and Fine\
+    \ Art, and a Masters in Computer  Science from Brown University. Snibbe studied experimental animation at the\
+    \  Rhode Island School of Design and his films have been widely shown  internationally. He has taught media\
+    \ art and experimental film at Brown  University, The San Francisco Art Institute, the California Institute\
+    \ of the  Arts, The Rhode Island School of Design and UC Berkeley. Snibbe worked at Adobe  Systems as a Computer\
+    \ Scientist where he made substantial contributions to the  special effects software Adobe After Effects and\
+    \ research projects at Adobe  Research. Snibbe held research positions at Interval Research where he  performed\
+    \ basic research in haptics, computer vision and interactive cinema.  Snibbe has published numerous articles\
+    \ and academic papers, and is an inventor  on over a dozen patents.</p>"
+  speaker_url: http://snibbe.com/
+  date: '2009-05-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-05-15
+  photo: true
+- speaker: Will Wright
+  affiliation: Maxis / Electronic Arts
+  title: 'Launching Creative Communities: Lessons from the Spore community experience'
+  abstract: <P>As user  generated content moves more into the mainstream of entertainment we are seeing  larger
+    and more diverse communities forming around the idea of community  creativity. This talk will look at some of
+    the more prominent examples of these  communities; how they grow, what attracts the members and why people pour
+    so  much time into them. The computer game "Spore" is a recent data point  in this area and will be a major
+    focus   </P>
+  bio: <p>Game designer Will Wright founded his own company, Maxis, in 1989  and has since created some of the best-known
+    simulation games in existence,  including SimCity, SimEarth, SimAnt, The Sims (the best selling game of all
+    times) and the 2008 blockbuster <em>Spore</em>. Maxis is now part of Electronics Arts, the world's largest video  game
+    company. He is the winner of many awards, which you can see in his <a href="wright-long-bio.pdf">full-length
+    biography</a> </p>
+  speaker_url: http://en.wikipedia.org/wiki/Will_Wright_(game_designer)
+  date: '2009-05-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-05-22
+  photo: true
+- speaker: Robert E. Kraut
+  affiliation: Carnegie Mellon University
+  title: Designing Online Communities from Theory
+  abstract: "<P>Online communities are the fastest-growing portion of the Internet  and provide members with information,\
+    \ social support, and entertainment. While  a minority, such as Wikipedia, MySpace, Facebook and the Apache\
+    \ Server project  are highly successful, many others fail. To be successful, online communities  must overcome\
+    \ challenges common in almost all groups, organizations and  voluntary associations. They must handle the start-up\
+    \ paradox, when early in  their lifecycle they have few members to generate content and little content to  attract\
+    \ members. Throughout their lifecycle, they must recruit and socialize  newcomers, encourage commitment and\
+    \ contribution from members, solve problems  of coordination and encourage appropriate behavior among members\
+    \ and  interlopers alike.</P>\r\n  <p>The social sciences can tell us a lot about how to create thriving  online\
+    \ communities. Social science theories can inform choices about how to get  a community started, integrate newcomers,\
+    \ encourage commitment, regulate  behavior when there are conflicts, motivate contributions, and coordinate\
+    \ those  contributions to maximize benefits for the community. </p>\r\n  <p>This talk focuses on ways to build\
+    \ members’ commitment to online  communities, based on theories of social identity and interpersonal bonds.\
+    \ It  provides an overview of the relevant theory, describes results of a 6-month  field experiment in which\
+    \ an existing site was redesigned based on principles  derived from social identity and interpersonal-bond theories,\
+    \ and describes the  results of an agent-based model that examines how different approaches to  moderating the\
+    \ content in a group influence social identity and interpersonal  bonds. Finally, it illustrates a number of\
+    \ design claims that translate the  abstract principles from the social sciences into concrete design choices.</p>"
+  bio: <p><a href="http://www.cs.cmu.edu/~kraut">Robert Kraut</a> is Herbert A. Simon Professor of Human-Computer  Interaction
+    at Carnegie Mellon University. Dr. Kraut has broad interests in the  design and social impact of computing and
+    conducts research on everyday use of  the Internet, technology and conversation, collaboration in small work
+    groups,  computing in organizations and contributions to online communities. His most  recent work examines
+    factors influencing the success of online communities and  ways to apply psychology theory to their design.
+    He received his Ph.D. in  Social Psychology from Yale University in 1973 and has previously taught at the  University
+    of Pennsylvania and Cornell University. He was a research scientist  at AT&T Bell Laboratories and Bell Communications
+    Research for twelve  years. More information is available at http://www.cs.cmu.edu/~kraut</p>
+  speaker_url: http://www.cs.cmu.edu/~kraut
+  date: '2009-05-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-05-29
+  photo: true
+- speaker: Lukas Biewald
+  affiliation: Dolores Labs
+  title: Crowdsourcing Work
+  abstract: <p>This talk will focus on what we've learned from outsourcing tens of  millions of small tasks to hundreds
+    of thousands of anonymous online  workers.  Some work for cash, others for virtual goods, others for  charity.  What
+    really motivates people to work more?  What motivates  people to work more carefully?  What aspects of the interface
+    really  matter?  What kinds of new things can you do when you can access  thousands of people for a couple dollars?
+    </p>
+  bio: <p><a href="http://www.lukasbiewald.com/">Lukas Biewald</a> is founder and CEO of Dolores Labs,  a company
+    offering on-demand work with quality guarantees.  He recently  published a chapter in the book Beautiful Data
+    published by O'Reilly.   Previously he worked on machine learning and search relevance problems  for Powerset
+    and Yahoo.  He has a BS and MS from Stanford.</p>
+  video_id: iXiqUEM0M1s
+  speaker_url: http://www.lukasbiewald.com/
+  date: '2009-09-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-09-25
+  photo: true
+- speaker: David Akers
+  affiliation: Stanford CS
+  title: Backtracking Events as Indicators of Software Usability Problems
+  abstract: "<p> Creation-oriented software applications such as photo editors and word processors are often difficult\
+    \ to test with traditional laboratory usability testing methods. A diversity of creation goals and strategies\
+    \ results in a diversity of usability problems encountered by users. This diversity in problems translates into\
+    \ the need for a large pool of participants in order to identify a high percentage of the problems. However,\
+    \ recruiting a large pool of participants can be prohibitively expensive, due to the high costs of traditional,\
+    \ expert-moderated think-aloud usability testing.<br>\r\n   <br>\r\n   To address this problem, this talk describes\
+    \ a new usability evaluation method called backtracking analysis, designed to automate the process of detecting\
+    \ and characterizing usability problems in creation-oriented applications. The key insight is that interaction\
+    \ breakdowns in creation-oriented applications often manifest themselves in simple backtracking operations that\
+    \ can be automatically logged (e.g., undo operations, erase operations, and abort operations). Backtracking\
+    \ analysis synchronizes these events to contextual data such as screen capture video, helping the evaluator\
+    \ to characterize specific usability problems.<br>\r\n   <br>\r\n  The claim of this talk is that backtracking\
+    \ events are effective indicators of usability problems in creation-oriented applications, and can yield a scalable\
+    \ alternative to traditional laboratory usability testing. The investigation of this claim consists of five\
+    \ parts. First, a set of experiments demonstrate that it is possible to extract usability problem descriptions\
+    \ from backtracking events without the aid of a human test-moderator, by pairing participants during an automated\
+    \ retrospective interview. Second, a within-subjects experiment with the Google SketchUp 3D modeling application\
+    \ shows that backtracking analysis is comparable in effectiveness (number and severity of usability problems\
+    \ identified, and percentage of false alarms) to the user-reported critical incident technique, a cost-effective\
+    \ usability evaluation method that relies on participants to report their own difficulties. Third, another experiment\
+    \ generalizes this result to the Adobe Photoshop application. Fourth, to situate backtracking analysis within\
+    \ usability evaluation practice, a between-subjects experiment explores the strengths and weaknesses of backtracking\
+    \ analysis compared to traditional think-aloud usability testing. Finally, this work contributes a theory to\
+    \ help explain the influence of task design on the effectiveness of backtracking analysis. </p>"
+  bio: <p> <a href="http://graphics.stanford.edu/~dakers/">David Akers</a> is a PhD student in computer science
+    at Stanford, working with Professor Terry Winograd. His research interests include usability testing methodologies,
+    interactive data visualization, and the design of educational software. After completing his PhD this fall,
+    David will begin working as an Assistant Professor of Computer Science at the University of Puget Sound in Tacoma,
+    WA. </p>
+  video_id: k2rULFQGcDg
+  speaker_url: http://graphics.stanford.edu/~dakers/
+  date: '2009-10-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-10-02
+  photo: true
+- speaker: Ras Bodik
+  affiliation: UC Berkeley
+  title: Synthesizing Programs from Programmer Insight
+  abstract: "<p>Massive compute power has long been available to us but we need  more ideas on how to harness it\
+    \ in programming. While testing and verification  dutifully number-crunch programs, they do not fix the bugs\
+    \ they find. Moving  closer to programmers, recent tools have become true cognitive assistants:  search engines\
+    \ find relevant code samples, verifiers explain bugs, and software  miners discover properties absent in the\
+    \ documentation. Still, these tools do  not directly address the problem of writing programs.</p>\r\n  <p>This\
+    \ talk will describe a growing family of programmer tools  that assist in writing programs. Their premise is\
+    \ that programs can be  decomposed into insight and mechanics, and that the later can be synthesized  from the\
+    \ former. The first research problem is how to describe the insight  without spelling out the details. I will\
+    \ describe the idea of sketching  (programs with holes) and how we move beyond programming by demonstration\
+    \ by  asking an oracle for a demonstration. The second problem is how to synthesize  the program from the insight.\
+    \ Some of our tools combine mining of examples with  program analysis, and some rely on recent advances in decision\
+    \ procedures, such  as SAT, that combine search with algebraic reasoning. I will conclude with open  problems\
+    \ motivated by some of our more ambitious ideas.</p>"
+  bio: <p><a href="http://www.eecs.berkeley.edu/~bodik/">Ras Bodik</a> is Associate Professor of Computer Science
+    at UC  Berkeley. He is interested in programming systems, from the HCI aspect of  programmer tool and language
+    design, to program analysis, compilation, and  computer architecture. He has worked on mining of program specifications,  debugging.
+    He is currently leading projects on synthesis for programmer masses  and on a web browser for mobile devices.
+    </p>
+  video_id: e1CGCQbpA6M
+  speaker_url: http://www.eecs.berkeley.edu/~bodik/
+  date: '2009-10-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-10-09
+  photo: true
+- speaker: Stephen E. Palmer
+  affiliation: Psychology Department and Cognitive Science Program, UC Berkeley
+  title: 'Aesthetic Science of Color: WAVEs of Color, Culture, Music, and Emotion'
+  abstract: <p>Color preference is an important aspect of human behavior, but little is known about why people like
+    some colors and color combinations more than others. Recent results from the Berkeley Color Project provide
+    detailed measurements of preferences among 37 colors and other relevant aspects of color perception.  I will
+    describe the fit of several models, based on cone outputs, color-emotion associations, and the ecological valence
+    of colored objects.  The best model predicts more than 75% of the variance in average preferences from the Weighted
+    Affective Valence Estimates (WAVEs) of correspondingly colored objects. I will also describe how hue preferences
+    for single colors  differ as a function of object-type, gender, expertise, culture, and personality. Further
+    results concern people's preferences for pairs of colors, which are well predicted by their perceived "harmony"
+    with smaller effects due to preferences for the individual colors.  Individuals differ greatly in the extent
+    to which they prefer harmonious colors, however.  These differences seem to generalize to other aesthetic domains,
+    such as preference for simple, symmetrical shapes, good-fitting spatial compositions, and possibly even harmonious
+    music, suggesting the possibility of “aesthetic personalities” across aesthetic domains.</p>
+  bio: '<p><a href="http://socrates.berkeley.edu/~plab/">Stephen Palmer </a>(Ph.D., U.C. San Diego) is a faculty
+    member in the Psychology Department (in the Cognition, Brain and Behavior group) at UC Berkeley, and has strong
+    ties to the Cognitive Science program on campus. He works mainly on organizational issues in visual perception
+    but also is interested in color. He is the author of <em>Vision Science: Photons to Phenomenology</em> (1999,
+    MIT Press) and is currently writing a book about color. </p>'
+  video_id: _PZZYuSCmWI
+  speaker_url: http://socrates.berkeley.edu/~plab/
+  date: '2009-10-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-10-16
+  photo: true
+- speaker: Barbara Tversky
+  affiliation: Columbia Teachers College and Stanford University
+  title: 'Segmenting and Connecting: From Event Perception to Comics'
+  abstract: <p> The stuff of life comes at us as a multi-media barrage of information. From this, people abstract
+    meaningful events.  When people relate those events, they impose a narrative, with a beginning, middle, and
+    end.  The first part of the talk will describe research on people's perception and cognition of ongoing events.  The
+    second part describe how events are conveyed in visual narratives, from instructions to comics. </p>
+  bio: <p> <a href="http://www-psych.stanford.edu/~bt/">Barbara Tversky</a> studied cognitive psychology at the
+    University of Michigan.  She taught at Hebrew University in Jerusalem and then moved to Stanford, where she
+    taught many years before taking early retirement and transferring to Columbia Teachers College, although she
+    happily maintains ties with Stanford.  Her research integrates the basic with the applied, from memory, categorization,
+    spatial language and thinking, event perception and cognition to eyewitness testimony, human-computer interaction,
+    visualizations, design, and more.  She has enjoyed interdisciplinary collaborations with linguists, philosophers,
+    architects, designers, biologists, chemists, and especially computer scientists. </p>
+  video_id: tSHZDfx86T0
+  speaker_url: http://www-psych.stanford.edu/~bt/
+  date: '2009-10-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-10-23
+  photo: true
+- speaker: Pamela Samuelson
+  affiliation: UC Berkeley School of Information
+  title: Why Is the Google Book Search Settlement So Controversial?
+  abstract: <P> Last October Google announced it had reached an agreement to settle two lawsuits brought against
+    it for copyright infringement based on its scanning of in-copyright books for purposes of indexing their contents
+    and making snippets available.  The settlement claims that the Authors Guild and the Association of American
+    Publishers (AAP) represent the class of all persons or entities that have U.S. copyright interests in one or
+    more books.  If approved, the settlement will give Google a right to commercialize all out-of-print books (unless
+    the rights holder opts out of the commercialization scheme) and to make non-display uses of in-print books (e.g.,
+    testing algorithms on the corpus of millions of books).  The settlement also envisions the establishment of
+    a Book Rights Registry which is tasked with finding rights holders, signing them up, and then paying out revenues
+    from Google's commercialization of the books to the appropriate rights holders.  This talk will consider the
+    implications of the settlement for academic authors and researchers and will assess the likelihood of the settlement
+    being approved. </P>
+  bio: "<p><a href=\"http://people.ischool.berkeley.edu/~pam/\">Pamela Samuelson</a> is the Richard M. Sherman ’74\
+    \ Distinguished Professor of Law and Information at the University of California at Berkeley and a Director\
+    \ of the Berkeley Center for Law & Technology.  She teaches courses on intellectual property, cyberlaw, and\
+    \ information privacy.  She has written and spoken extensively about the challenges that new information technologies\
+    \ pose for traditional legal regimes, especially for intellectual property law.  She is a Fellow of the Association\
+    \ for Computing Machinery (ACM), a Contributing Editor of Communications of the ACM, a past Fellow of the John\
+    \ D. & Catherine T. MacArthur Foundation, and an Honorary Professor of the University of Amsterdam.  She is\
+    \ a member of the Board of Directors of the Electronic Frontier Foundation, as well as a member of the Advisory\
+    \ Boards for the Electronic Privacy Information Center and Public Knowledge. </p>\n  <p>A 1971 graduate of the\
+    \ University of Hawaii and a 1976 graduate of Yale Law School, Samuelson practiced law as a litigation associate\
+    \ with the New York law firm Willkie Farr & Gallagher before turning to academic pursuits.  From 1981 through\
+    \ June 1996 she was a member of the faculty at the University of Pittsburgh Law School, from which she visited\
+    \ at Columbia, Cornell, and Emory Law Schools.  She has been a member of the Berkeley faculty since 1996 and\
+    \ was a Visiting Professor at Harvard Law School during the fall term 2007.</p>"
+  video_id: Rywmm8XCFIs
+  speaker_url: http://people.ischool.berkeley.edu/~pam/
+  date: '2009-10-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-10-30
+  photo: true
+- speaker: Marc Levoy
+  affiliation: Stanford Graphics Group
+  title: Computational photography and the Stanford Frankencamera
+  abstract: "<P>Computational photography refers broadly to sensing strategies and algorithmic \n    techniques\
+    \ that enhance or extend the capabilities of digital photography.  The \n    output of these techniques is an\
+    \ ordinary photograph, but one that could not \n    have been taken by a traditional camera.  Representative\
+    \ techniques include \n    high dynamic range imaging, flash-noflash imaging, coded aperture and coded \n  \
+    \  exposure imaging, photography under structured illumination, multi-perspective \n    and panoramic stitching,\
+    \ digital photomontage, all-focus imaging, and light \n  field imaging.</P>\n  <p>Although interest in computational\
+    \ photography has been increasing, progress is \n    hampered by the lack of a portable, programmable camera\
+    \ with enough image \n    quality and computing power for everyday photography.  To address this problem, \n\
+    \    the Stanford Computer Graphics Laboratory is building an open-source camera \n    platform that runs Linux,\
+    \ is programmable at the microsecond time scale, and is \n    connected to the Internet, and accommodates SLR\
+    \ lenses and SLR-quality sensors. \n    Our current prototype is big and ugly - hence the name.  Our immediate\
+    \ goal is \n    to distribute this platform to computational photography researchers and \n    courses worldwide.\
+    \  Our long-term goal is to spur the growth of an open-source \n    camera community, leading eventually to\
+    \ commercial cameras that accept plugins \n    and apps.</p>"
+  bio: "<p><a href=\"http://graphics.stanford.edu/~levoy/\"><strong>Marc Levoy</strong></a>  is a Professor of Computer\
+    \ Science and Electrical Engineering at \n    Stanford University.  He received degrees in Architecture from\
+    \ Cornell \n    University in 1976 and 1978 and a PhD in Computer Science from the University \n    of North\
+    \ Carolina in 1989.  His research interests include computer-assisted \n    cartoon animation, volume rendering,\
+    \ 3D scanning, light field sensing and \n    display, computational photography, and computational microscopy.\
+    \  At Stanford \n    he teaches computer graphics, photography, and the science of art.  He is a NSF \n    Presidential\
+    \ Young Investigator, 1996 winner of the SIGGRAPH Achievement award, \n  and a fellow of the ACM.).</p>"
+  speaker_url: http://graphics.stanford.edu/~levoy/
+  date: '2009-11-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-11-06
+  photo: true
+- speaker: Hamid Aghajan
+  affiliation: Stanford Dept. of Electrical Engineering
+  title: 'Human-centered Vision Systems: Ideas for enabling Ambient Intelligence and serving Social Networks'
+  abstract: "<p>Vision offers rich information  about events involving human activities in user‐centric applications\
+    \ from gesture recognition to occupancy  reasoning. Multi‐camera vision allows for  applications based on 3D\
+    \ perception and reconstruction, offers opportunities  for collaborative decision making, and enables hybrid\
+    \ processing through task  assignment to different cameras based on their views. </p>\r\n <p>In addition to\
+    \ the  inherent complexities in vision processing stemming from perspective view and  occlusions, setup and\
+    \ calibration requirements have challenged the creation of  meaningful applications that can operate in uncontrolled\
+    \ environments.  Moreover, the task of studying user acceptance criteria such as privacy  management and the\
+    \ implications in visual ambient communication has for the  most part stayed out of the realm of technology\
+    \ design, further hindering the  roll‐out of vision‐based applications in spite of the available sensing,  processing,\
+    \ and networking technologies. </p>\r\n <p>The output of visual processing often  consists of instantaneous\
+    \ measurements such as location and pose, enabling the  vision module to yield quantitative knowledge to higher\
+    \ levels of reasoning.  The extracted information is not always flawless and often needs further  interpretation\
+    \ at a data fusion level.   Also while quantitative knowledge is essential in many smart  environments applications\
+    \ such as gesture control and accident detection, most  ambient intelligence applications need to also depend\
+    \ on qualitative knowledge  accumulated over time in order to learn user’s behavior models and adapt their \
+    \ services to the preferences explicitly or implicitly stated by the user.  </p>\r\n <p>Proper interfacing of\
+    \ vision to high‐level reasoning allows for integration of information  arriving at different times and from\
+    \ different cameras, and application‐level interpretation according to the associated  confidence levels, available\
+    \ contextual data, as well as the accumulated  knowledge base from the user history and behavior model.   </p>\r\
+    \n <p>This talk presents ideas for interfacing  vision to other modules to enable real applications in presence\
+    \ of imperfect  vision processing output. A number of data fusion models and potential  applications are discussed\
+    \ involving the recognition of user activities, namely  environment discovery based on user interaction, context‐based\
+    \ ambience control services, speaker assistance  system, and experience sharing using avatars.. </p>"
+  bio: '<p> <strong><a href="http://wsnl.stanford.edu/hamid.html">Hamid Aghajan</a></strong> is a professor of Electrical
+    Engineering (consulting) at Stanford University since 2003. Areas of research in his group consist of multi-camera
+    networks and human interfaces for ambient intelligence and smart environments, with application to smart homes,
+    occupancy-based services, assisted living and well being, ambience control, smart meetings and speaker assistance
+    systems, and avatar-based communication and social interactions. Hamid is editor-in-chief of the Journal of
+    Ambient Intelligence and Smart Environments. He has authored 3 edited volumes on: Multi-Camera Networks – Principles
+    and Applications, Human-centric Interfaces for Ambient Intelligence, and Handbook of Ambient Intelligence and
+    Smart Environments. He has chaired workshops at ICCV, ECCV, ECAI, ACM Multimedia, ICMI-MLMI, and has offered
+    short courses and tutorials at CVPR, ICCV, ICASSP, and ICDSC. Hamid obtained his Ph.D. degree in electrical
+    engineering from Stanford University in 1995. </p>'
+  video_id: IbtjQTtomYU
+  speaker_url: http://wsnl.stanford.edu/hamid.html
+  date: '2009-11-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-11-13
+  photo: true
+- speaker: Shwetak Patel
+  affiliation: University of Washington CS
+  title: Enabling Practical Ubiquity
+  abstract: The use of sensing systems in the home has   the potential to impact various application areas such
+    as chronic care   management, aging in place, and sustainability.  However, a major challenge   remains in identifying
+    and developing truly ubiquitous sensing solutions that   address deployment challenges of cost-effectiveness,
+    installation, maintenance,   and overall acceptability for a general audience. In the home, the goal of   practical
+    ubiquity has led me to develop a new sensing approach, which I call   "Infrastructure Mediated Sensing," or
+    IMS. Infrastructure mediation refers to   the simple augmentation and probing of existing home infrastructure,
+    such as the   electrical power lines, plumbing, or HVAC systems, to sense human activity. In   this talk, I
+    will discuss my work in infrastructure and wireless sensing,   applications of these technologies for demand
+    side energy monitoring, and some   new research directions.
+  bio: <p><a href="http://abstract.cs.washington.edu/~shwetak/">Shwetak N. Patel</a> is an Assistant Professor   in
+    the departments of Computer Science and Engineering and Electrical   Engineering at the University of Washington.
+    Dr. Patel is also a member of dub.   His research interests are in the areas of Human-Computer Interaction,   Ubiquitous
+    Computing, and User Interface Software and Technology. He is   particularly interested in developing easy-to-deploy
+    sensing technologies and   approaches for location and activity recognition applications. Shwetak is also   the
+    co-founder of Unsenso, Inc., a demand side energy monitoring solutions   provider. Shwetak received his Ph.D.
+    in Computer Science from the Georgia   Institute of Technology in 2008 and B.S. in Computer Science in 2003.
+    He was   also the Assistant Director of the Aware Home Research Initiative at Georgia   Tech. Dr. Patel was
+    recently a TR-35 award recipient for 2009.</p>
+  video_id: 5lknHUTbEdw
+  speaker_url: http://abstract.cs.washington.edu/~shwetak/
+  date: '2009-11-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-11-20
+  photo: true
+- speaker: Jaime Teevan
+  affiliation: Microsoft Research
+  title: 'The Web Changes Everything: How Dynamic Content Affects the Way People Find Online'
+  abstract: When you visit a colleague's Web page, do the new papers she's posted jump out at you? When you return
+    to your favorite Web news site, is it easy to find the front page article you saw yesterday? The Web is a dynamic,
+    ever-changing collection of information, and the changes can affect, drive, and interfere with people's information
+    seeking activities. This talk will explore how and why people revisit Web content that has changed, and illustrate
+    how understanding the association between change and revisitation might improve browser, crawler, and search
+    engine design.
+  bio: <p><a href="http://research.microsoft.com/en-us/um/people/teevan/"><strong>Jaime Teevan</strong></a> is a
+    Researcher in the Context, Learning, and User Experience for Search (CLUES) group at Microsoft Research. Her
+    research centers on how our digital past can help shape our future. Jaime was named to a Technology Review TR35
+    2009 Young Innovator for her work on personalized search. She co-edited (with William Jones) the first book
+    on Personal Information Management, co-edited a special issue of Communications of the ACM on the topic, and
+    organized workshops on PIM and query log analysis.  Jaime has published more than 40 technical papers, including
+    several best papers, and received a Ph.D. and S.M. from MIT and a B.S. in Computer Science from Yale University.</p>
+  video_id: gGJvDEDN9mE
+  speaker_url: http://research.microsoft.com/en-us/um/people/teevan/
+  date: '2009-12-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2009-12-04
+  photo: true

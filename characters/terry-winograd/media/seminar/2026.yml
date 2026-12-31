@@ -1,0 +1,473 @@
+# The Stanford HCI seminar (CS547), 2026: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2026
+talks:
+- speaker: Jeremy Foote
+  affiliation: Purdue
+  title: LLM Chatbots in the Online Social World
+  abstract: While researchers have long noted that people anthropomorphize computers, LLM-based chatbots represent
+    a qualitative shift; they are the first technology that can engage in genuinely human-like conversations. In
+    this talk, Jeremy Foote will discuss how the ongoing integration of LLMs into our social worlds is creating
+    new risks and opportunities, using findings from recent work done by his group as examples. The first project
+    argues that companion AI like Replika introduce new privacy risks, because in order to provide emotional support
+    they rely on the sharing of sensitive information. Interviews with chatbot users find that they often employ
+    heuristics based in interpersonal communication when deciding what to share, but also engage in fairly sophisticated
+    strategies to safeguard private information from AI companies. The second project considers how the social affordances
+    of chatbots can be used for good. This project invited users who had posted toxic content on Reddit to engage
+    in a conversational intervention with a chatbot designed to elicit self-reflection. Results show that people
+    are willing to engage with chatbots, often in good faith, but these conversations did not cause a measurable
+    change in toxic behavior. The results suggest best practices for designing rehabilitative bots, as well as other
+    opportunities for integrating helpful AI agents into other online social processes.
+  bio: Jeremy Foote is an Assistant Professor in the Brian Lamb School of Communication at Purdue University and
+    a faculty member in the Community Data Science Collective, a multi-university research group studying online
+    communities. Jeremy's research uses (mostly) computational methods to investigate the social processes underlying
+    online attention and community dynamics. Recently, he his work has focused on how AI agents can be integrated
+    into online community processes to build safer, healthier communities. Jeremy received his PhD from Northwestern
+    University. His work has been supported by the NSF and Google, has been published in top social science and
+    computer science venues, and has received awards from the International Communication Association and the ACM.
+  date: '2026-01-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-01-09
+  photo: true
+- speaker: Polo Chau
+  affiliation: Georgia Tech
+  title: Visual and Algorithmic Interpretation for Responsible AI
+  abstract: The Polo Club of Data Science builds visual and algorithmic tools that make sense of AI behaviors and
+    risks. Our Safe AI work reveals AI vulnerabilities and innovates countermeasures. We pioneer the LLM Safety
+    Landscape, uncovering a universal 'safety basin' outside of which LLM safety collapses. We state-of-the-art
+    Dynamic Safety Shaping (DSS) method pinpoints safe vs. unsafe text segments to preserve alignment during fine-tuning.
+    Our complementary interpretable AI research creates interactive visual systems that help people probe models
+    and their vulnerabilities. We present the first 'interpretation meets safety' EMNLP survey that surfaces key
+    gaps, and we build tools to close them. LLM Attributor traces generations back to the responsible training data;
+    WizMap enables scalable, on-device exploration of large AI embeddings; ConceptAttention (top 1%, ICML'25) visualizes
+    arbitrary text concepts in generated images and videos without training; ComplicitSplat exposes emerging threats
+    in 3D Gaussian Splatting. Finally, our AI Explainers (Transformer Explainer, Diffusion Explainer, CNN Explainer,
+    GAN Lab, ManimML) have reached over 1 million learners in 200+ countries.
+  bio: 'Duen Horng (Polo) Chau is a Professor at Georgia Tech’s School of Computational Science and Engineering,
+    holding a Machine Learning (ML) Ph.D. from Carnegie Mellon University (Dissertation Award, Honorable Mention).
+    He co-directs the MS Analytics program. He was the Director of Industry Relations at The Institute for Data
+    Engineering and Science, and the Associate Director of Corporate Relations at the Center for Machine Learning.
+    His research bridges ML and visualization, creating scalable interpretable tools that enhance human understanding
+    of large-scale data and complex ML models. He received 19 best paper/poster/demo type awards and published 200+
+    refereed articles. He received many faculty awards (Google, Meta, Intel), the GT-wide Senior Faculty Outstanding
+    Undergraduate Research Mentor Award, and the Dean’s Award for Faculty (group) for establishing GT’s AI leadership
+    for the College of Computing. His work has been deployed by Google, Microsoft, Meta, Nvidia, NASA, ADP, NortonLifeLock,
+    and Atlanta Fire Rescue Department. His students won PhD fellowships (Google, Apple, IBM, JPMorgan, NASA, NSF).
+    He teaches 1,000+ students each semester. His work has been covered by popular media: The Wall Street Journal,
+    Wired, MIT Technology Review, Fortune, MSNBC, USA Today, Los Angeles Times, The Washington Post, Engadget, Gizmodo.'
+  date: '2026-01-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-01-16
+  photo: true
+- speaker: Jeff Bigham
+  affiliation: CMU/Apple
+  title: Revisiting 8 Grand Challenges in Accessibility in the Age of AI
+  abstract: Accessibility poses a range of deep technical challenges. At their core, many of these challenges require
+    building systems that can perceive the world and interpret it well enough to communicate information through
+    alternative modalities for people with disabilities. In this talk, I revisit several classic grand challenges
+    in accessibility that I have worked on in my career, both to gauge how far we have come in light of rapid advances
+    in AI, and also to reflect on the new challenges that are revealed once some of the old challenges are solved.
+  bio: I am an Associate Professor in the Human-Computer Interaction and Language Technologies Institutes in the
+    School of Computer Science at Carnegie Mellon University, and the Director of Human-Centered Machine Learning
+    at Apple. I build systems that advance how people can responsibly work with machine learning to do interesting
+    and useful things. This has taken on a variety of focuses throughout my career – I have worked on applications
+    in accessibility for disabilities, used crowdsourcing to power a wide variety of real-time systems, and most
+    recently thought about how to design responsible and useful experiences using generative AI. Much of my work
+    focuses on accessibility because I see the field as a window into the future, given that people with disabilities
+    are often the earliest adopters of AI. I received my B.S.E degree in Computer Science from Princeton University
+    in 2003, and received my Ph.D. in Computer Science and Engineering from the University of Washington in 2009.
+    I have received the Alfred P. Sloan Foundation Fellowship (2014), the MIT Technology Review Top 35 Innovators
+    Under 35 Award (2009), and the NSF CAREER Award (2012). www.jeffreybigham.com
+  date: '2026-01-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-01-23
+  photo: true
+- speaker: Ian Arawjo
+  affiliation: University of Montreal
+  title: '[REMOTE] On the Creation, Evolution, and Formalization of Notations'
+  abstract: Recent AI models can instantly formalize rough ideas into formal representations like code and mathematics.
+    However, these models function by reproducing and amplifying notational systems that are already well-established,
+    like Python and sheet music notation. What about new notations? Humans working together frequently develop ad-hoc
+    notations to ground their communication, treating notations more like malleable resources that they may formalize
+    over time, rather than systems of rigid rules. How might we design future systems that honor and support the
+    dynamic processes of notation co-creation, evolution, and formalization? To address that question, we first
+    need to understand those processes more clearly than we do at present. In this talk, I present historical research
+    that identifies some common patterns and stages for the development of notations across computational, scientific,
+    and artistic fields, from computer notations such as JavaScript and Markdown, to physics notations such as Feynman-Dyson
+    diagrams, to dance notations such as Labanotation, to sign language writing notations such as SignWriting. Through
+    examples, I highlight the role of cultural context, linking and grounding metaphors, and cognitive processes
+    of analogical alignment. Finally, I present some implications and thoughts toward building a more pluralistic
+    future for human-AI communication.
+  bio: Ian Arawjo is an Assistant Professor of Human-Computer Interaction at Université de Montréal in the Department
+    of Computer Science and Operations Research (DIRO), and an Associate Member of the Mila-Quebec AI Institute.
+    He founded the Montréal HCI group and created the popular ChainForge visual programming environment for prompt
+    engineering and LLM evaluation. His current research areas include LLM evaluation, human-AI grounding, pen-based
+    notational interfaces, and meta-research around how LLMs are changing HCI systems research. Arawjo's work is
+    recognized with four Best Paper Honorable Mention awards at HCI venues (CSCW'19, CHI'20, UIST'22, and CHI'24).
+    Arawjo completed his Ph.D. in Information Science at Cornell University, and previously was a Postdoctoral Fellow
+    at Harvard University, where he worked with Dr. Elena Glassman.
+  date: '2026-01-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-01-30
+  photo: true
+- speaker: Xu Wang
+  affiliation: University of Michigan
+  title: 'Does GenAI Work in Education? Two Stories: Knowledge-Engineered Feedback Generation and Cognitively Aligned
+    Interface Design'
+  abstract: Generative AI is rapidly entering classrooms and learning platforms, yet evidence about its impact on
+    learning remains mixed. In this talk, I present a framework for making GenAI work in education through two complementary
+    lenses - knowledge engineering (to increase cognitive fidelity in what AI evaluates and generates) and cognitively
+    aligned interface design (to preserve learners' meaningful engagement). First, I present a randomized controlled
+    trial with 354 students examining the impact of AI-mediated feedback on students' disciplinary writing performance
+    and learning, compared to human-only feedback. We introduce and evaluate FeedbackWriter, a system that generates
+    rubric-level AI suggestions to teaching assistants (TAs) as they provide feedback on students' economics essays.
+    Students who received FeedbackWriter-supported feedback produced higher quality revisions than those who received
+    TA-only feedback. This story illustrates how knowledge engineering can enhance cognitive fidelity and enable
+    reliable feedback generation. Second, I illustrate cognitively-aligned interface (CAI) design with FeedbackWriter
+    and a second system NoteCopilot. The FeedbackWriter interface aligns with TAs' cognitive processes for feedback
+    provision, whereas NoteCopilot preserves cognitive engagement when learners use AI to take notes. In a controlled
+    study comparing multiple levels of AI assistance in NoteCopilot, we find that an intermediate level of AI support
+    can reduce extraneous cognitive load while preserving the necessary cognitive engagement to encode information.
+    I use these two stories to discuss how GenAI may shift instructional labor and classroom resources, and how
+    to navigate the AI assistance dilemma.
+  bio: Xu Wang is an Assistant Professor in Computer Science and Engineering and the School of Information (By courtesy)
+    at the University of Michigan. Xu develops and advances techniques for creating intelligent tutoring systems
+    to enable scalable expertise sharing and more efficient skill development for novice learners. Highlights of
+    her work include demonstrating the learning benefits of multiple-choice questions, specifically using student
+    solutions to generate authentic multiple-choice questions that exercise higher-order thinking, and designing
+    cognitively-aligned interfaces to support content authoring and learning. Xu's work is recognized by an NSF
+    CAREER award, five Best Paper honorable mention awards (CSCW'20, CHI'23, CHI'24, L@S'24, CSCW'25), and one Best
+    Short Paper award (LAK'24). Xu completed her Ph.D. in the Human-Computer Interaction Institute in the School
+    of Computer Science at Carnegie Mellon University. She received a Masters in Education from Harvard Graduate
+    School of Education and a Bachelor’s in Science from Beijing Normal University. She has also worked in the User
+    Interface Research Group at Autodesk Research.
+  date: '2026-02-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-02-06
+  photo: true
+- speaker: Terry Winograd
+  affiliation: Stanford
+  title: What's up with AI?
+  abstract: The current boom in AI has been accompanied by tremendous hype, both negative and positive. My goal
+    is to go beneath this surface and provide a better understanding of what AI systems are actually doing, and
+    what concerns we should have about where they are going. I am neither a doomer nor a booster. The very real
+    problems created by AI today and in the foreseeable future need to be approached by considering the ways we
+    (as a society) choose to apply it and the ways in which it can fit into our world. The bottom line is that we
+    need to approach all of the issues with the recognition that large language models and similar systems have
+    no real understanding or intention, even though they often promote the illusion that they do. They can still
+    be useful in many contexts, as long as we recognize the need for humans to always provide the foundation of
+    care.
+  bio: 'Terry Winograd is Professor of Computer Science Emeritus at Stanford, where he created and directed for
+    20 years the Human-Computer Interaction Group and the teaching and research program in Human-Computer Interaction
+    Design. He is also a founding faculty member of the Hasso Plattner Institute of Design at Stanford (d.school)  and
+    of the Liberation Technology Project  at the Center for Development, Democracy, and the Rule of Law. He has
+    been a consultant to Google, a search engine company founded by Stanford students he advised. They and many
+    others of his students have created companies and taken on leadership in Silicon Valley over the years. His
+    early research on natural language understanding by computers (SHRDLU) was the basis for two books and numerous
+    articles.  The book  Understanding Computers and Cognition: A New Foundation for Design (Addison-Wesley, 1987,
+    co-authored with Fernando Flores), took a critical look at work in artificial intelligence and suggested new
+    directions for the integration of computer systems into human activity.  He edited  Bringing Design to Software
+    (Addison-Wesley, 1996), which introduced a design thinking approach into the design of human-computer systems.
+    In the d.school he developed courses and research in designing mobile communication technologies for health
+    and development in the developing world, including a design course taught for several years in conjunction with
+    the University of Nairobi. Winograd was a founding member of Computer Professionals for Social Responsibility,
+    of which he was national president from 1987-1990. He was elected to the ACM CHI Academy in 2003, became an
+    ACM Fellow in 2010, and received the CHI Lifetime Research Achievement Award in 2011.  He is on the board of
+    Corporate Responsibility International. In 2018 he received the American Jewish World Service Global Justice
+    Award.He has been married for 57 years to Carol Hutner Winograd, MD, Professor Emerita of  Medicine at Stanford.  They
+    have two daughters, Rabbi Shoshana Ohriner, and Avra Durack.  They are blessed to have five grandsons living
+    nearby.'
+  date: '2026-02-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-02-20
+  photo: true
+- speaker: Meredith Ringel Morris
+  affiliation: Google
+  title: HCI for AGI
+  abstract: The past few years have seen rapid advances in frontier AI models, demonstrating increasing performance
+    and generality. As progress continues towards artificial general intelligence (AGI), Human-Computer Interaction
+    (HCI) scholarship and practice has a critical role to play in ensuring that AI technology is useful to and usable
+    by people to accomplish tasks they value. HCI insights can help us maximize the benefit of AI technologies to
+    individuals, communities, and society while allowing us to understand how to mitigate harms. In this talk, I
+    will describe a research vision for the field of HCI in the AGI era, examining how researchers can facilitate
+    progress toward and adoption of advanced AI via interaction techniques, interface designs, physical form factors,
+    design methods, evaluation methods, benchmarking approaches, and data collection techniques.
+  bio: Meredith Ringel Morris is Director for Human-AI Interaction Research at Google DeepMind. Prior to joining
+    DeepMind, she was Director of the People + AI Research team in Google Research's Responsible AI division. She
+    also previously served as Research Area Manager for Interaction, Accessibility, and Mixed Reality at Microsoft
+    Research. In addition to her industry role, Dr. Morris has a faculty appointment at the University of Washington,
+    where she is an Affiliate Professor in the Paul G. Allen School of Computer Science & Engineering and also in
+    the Information School. Dr. Morris has been recognized as a Fellow of the ACM and as a member of the ACM SIGCHI
+    Academy for her contributions to Human-Computer Interaction research. She earned her Sc.B. in computer science
+    from Brown University and her M.S. and Ph.D. in computer science from Stanford University. More details on her
+    research and publications are available at http://merrie.info
+  date: '2026-02-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-02-27
+  photo: true
+- speaker: Haoqi Zhang
+  affiliation: Northwestern
+  title: 'Computational Ecosystems: Advancing Human Values Through Integrative Computing and Changing Practice'
+  abstract: Despite decades of computing advances, some human problems and core human values have remained difficult
+    to solve or promote. Instead of advancing individual technologies, I focus our attention on making major leaps
+    in system-level thinking and orchestration. Specifically, I describe my efforts to design, build, and study
+    computational ecosystems that interweave effective practices, interactional structures, and intelligent systems
+    to form new, integrative solutions. Computational ecosystems emphasize (1) combining wedges of human and machine
+    intelligence to make effective practices feasible; and (2) creating processes, interactions, and communities
+    that sustain and deepen practice. In the first half of my talk, I will share examples of computational ecosystems
+    we built over the last decade that transform how we plan, coordinate, connect, learn, and innovate. The second
+    half of my talk will share our more recent efforts to support human practices and human experiences computationally.
+    I will close with a few thoughts on why we need computational ecosystems, especially if we intend to not only
+    meet our consequentialist aims but to deepen our engagement in intrinsically valuable human activities.
+  bio: Haoqi Zhang is an associate professor in Computer Science and Design at Northwestern University, where he
+    also holds a courtesy appointment in Learning Sciences. His work advances the design of integrated socio-technical
+    models that solve complex problems and advance human values. His research work bridges across Computer Science,
+    Design, Learning Science, Psychology, and Philosophy, and is generously supported by the National Science Foundation
+    and the Center for Advancing Safety in Machine Intelligence. Haoqi received his PhD in Computer Science and
+    BA in Computer Science and Economics from Harvard University. At Northwestern he founded and directs the Design,
+    Technology, and Research (DTR) program, which provides an original model for learning and growing through research
+    for over 180 students (read the DTR annual letters, available at dtr.northwestern.edu/letters; and watch the
+    DTR documentary, Forward, at http://forward.movie). With Matt Easterday, Liz Gerber, and Nell O’Rourke, Haoqi
+    co-directs the Delta Lab, an interdisciplinary research lab and design studio across computer science, learning
+    sciences, and design.
+  date: '2026-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-03-06
+  photo: true
+- speaker: Marti Hearst
+  affiliation: Berkeley
+  title: Show It or Tell It? Text, Visualization, and their Combination
+  abstract: 'In this talk, Professor Marti Hearst will share observations about the role of language in information
+    visualization, posing questions such as: how do we decide what to express via language vs via visualization?
+    How do we choose what kind of text to use when creating visualizations, and does that choice matter? Does anyone
+    prefer text over visuals, under what circumstances, and why? And how do multimodal large language models figure
+    into this?'
+  bio: Marti Hearst a Professor in the UC Berkeley School of Information and the Computer Science Division. She
+    was Interim Dean and Head of School for the I School from 2022-2024. Her current research encompasses information
+    visualization with a focus on text, and information spread in the current media ecosystem. She is the author
+    of Search User Interfaces, the first academic book on that topic. She is a former President of the Association
+    for Computational Linguistics, a member of the CHI Academy and the SIGIR Academy, an ACM Fellow, an ACL Fellow,
+    and has received four Excellence in Teaching Awards from the students of UC Berkeley. She received her PhD,
+    MS, and BA degrees in Computer Science from UC Berkeley and was a member of the research staff at Xerox PARC.
+  date: '2026-03-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-03-13
+  photo: true
+- speaker: Ian Bogost
+  affiliation: Washington University in St. Louis
+  title: 'Think Inside the Box: Lessons for Design from Play, Creativity, and Materials'
+  abstract: 'For the first ten or fifteen years of my career, beginning during the dot-com era, I worked as a game
+    designer and theorist. Some of my most well-known work made the case that games and simulations could be tools
+    of persuasion. I wrote an influential book called Persuasive Games, about the idea that games could make arguments
+    by presenting playable models of how the world should work. I started a design studio of the same name; we made
+    games about airport security, workers'' rights, tort reform, fast-food restaurant operations, hotel management,
+    even pandemic flu. The future seemed ludic—until it did not. We got social media instead.
+
+
+    I had seen games'' seriousness as a function of their content, of what they were about, even if that aboutness
+    was produced by a new structure of computer models. But what if that was wrong? What if the power of games came
+    from their nature rather than their content or their form? That led me to look more seriously at play, an activity
+    games share with many other devices, from guitars to steering wheels. You can learn to play anything, I argued
+    in the book I would eventually write on this subject, called Play Anything, and that meant that anything whatsoever
+    had the power to bear the meaning and delight and fun of games.
+
+
+    That was a decade ago now already. Since then, I have moved even further from play, toward the sensory encounter
+    with the physical world as a source of undervalued and substantial meaning. That idea is the subject of my new
+    book, out this summer, The Small Stuff: How to Lead a More Gratifying Life. This talk connects some of my thinking
+    from my scholarship on play to these new interests, offering something of an island on the sea between what
+    I used to think and where that thinking has evolved. Along the way, I''ll explain play, fun, creativity—concepts
+    you probably think you understand better than you really do.'
+  bio: 'Dr. Ian Bogost is a writer, designer, and scholar of media and technology. He is the Barbara and David Thomas
+    Distinguished Professor and Assistant Vice Provost at Washington University in St. Louis. At WashU, he is appointed
+    in three colleges and the co-executive director of the Office of Public Scholarship.
+
+
+    Bogost is also a contributing writer at The Atlantic and the founding partner of Persuasive Games LLC, a game
+    and design studio. He is the author of 11 books, most recently The Small Stuff: How to Lead a More Gratifying
+    Life. Bogost''s award-winning games and artworks, which include Cow Clicker and A Slow Year have been played
+    by millions of people and held in permanent collections around the world, including at the Smithsonian American
+    Art Museum.'
+  date: '2026-04-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-04-03
+  photo: true
+- speaker: Tracy Fullerton
+  affiliation: USC
+  title: 'Reading Games Well: A New Lens on Interpretive Play'
+  abstract: 'This talk will introduce the idea of "reading games" as the evocation of personal player responses,
+    exploring the core ideas from the recent book "The Well-Read Game: On Playing Thoughtfully" by Tracy Fullerton
+    and Matthew Farber. Fullerton will discuss the way in which "readings" of games go beyond the commonly understood
+    outcomes of play (winning or losing), or understandings of the formal game structures and highlight instead
+    the ephemeral and emotional experiences of play that all players have, though rarely discuss. When we play as
+    "readers" our responses share many of the same qualities of engaging with literary, cinematic, and other expressive
+    texts. Fullerton will share example readings as well as games and curriculum designed to enhance the potential
+    for effective student readings of games, showing the ways that personal player response can be used in classrooms,
+    reading groups, or co-play to deepen our understanding of games and share the experiences we have with them.
+    The audience for this talk is game scholars, designers, and the games and learning community. Interactive designers
+    looking to create transformational digital experiences will also find this talk illuminating.'
+  bio: 'Tracy Fullerton is an experimental game designer, professor, author and was the founding director of the
+    USC Games program. Her research center, the Game Innovation Lab, has produced a number of influential independent
+    games, including Cloud, flOw, Darfur is Dying, The Night Journey and Walden, a game, which was named "Game of
+    the Year" at Games for Change 2017 and "Developer Choice" at IndieCade 2017. Tracy is the author of "Game Design
+    Workshop: A Playcentric Approach to Creating Innovative Games" and "The Well-Read Game: On Playing Thoughtfully,"
+    co-authored with Matthew Farber. In addition to her academic positions, Fullerton currently sits on the boards
+    of directors for Square Enix Holdings and Games for Change and serves as "thatgameadvisor" for thatgamecompany''s
+    publishing group.'
+  date: '2026-04-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-04-10
+  photo: true
+- speaker: Elizabeth Goodman / Mike Kuniavsky
+  title: 'Observing the User Experience in 2026: UX research in the era of AI, shifting organizational power, and
+    remote work'
+  abstract: It's a weird time to be a UX researcher right now. There's more actual user research than ever before,
+    yet fewer people have "UX Researcher" in their title. Product development for UX research and design is booming,
+    yet chatter about their death pervades professional forums. What's going on? As Elizabeth Goodman and Mike Kuniavsky
+    prepared the third edition of their widely used UX research methods handbook, Observing the User Experience,
+    they realized they had to rewrite the whole thing. The completely rewritten and reconfigured third edition of
+    the book launches next year. This talk will share what they learned in the process about how research jobs have
+    changed, the new power dynamics of tech development, and the rise of AI.
+  bio: 'Elizabeth Goodman is a design and strategy leader who works to improve healthcare in the United States.
+    She currently serves as VP of Design and Strategy at A1M Solutions. Previously, she was Director of Design at
+    18F, a digital services group within the US government. Elizabeth has a PhD from UC Berkeley''s School of Information,
+    where she taught UX research. She is the lead author of the second and third editions of Observing the User
+    Experience.
+
+
+    Mike Kuniavsky builds high-performing, diverse R&D teams that deliver breakthrough technical innovations by
+    combining world-class research with cutting-edge product design. He is currently the Founding Product Lead at
+    PaperMoon AI, an AI risk evaluation, measurement, and management startup. Previously, he led product strategy
+    for AILuminate, an AI risk benchmark, at MLCommons. Before that he led an AI+neuroscience R&D group at Accenture
+    Labs, and before that he was Head of Design at Xerox PARC. He is the originator of Observing the User Experience.'
+  date: '2026-04-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-04-17
+  photo: true
+- speaker: Cheryl Platz
+  affiliation: Carnegie Mellon University
+  title: The Modern Motivators of Play
+  abstract: Player and customer tastes are changing thanks to years of broadband, cultural instability, and live-service
+    gaming. Learn about the six classic and three modern motivators of play, and find out how you can use them to
+    adapt your app and game design techniques to find new markets and new communities to address.
+  bio: 'Cheryl Platz is a game developer, designer, and author of The Game Development Strategy Guide: Crafting
+    Modern Video Games That Thrive, a new book from Rosenfeld Media which has been hailed by game design luminaries
+    Will Wright as "an amazingly broad and contemporary take on our industry" and Jesse Schell as "an amazing crash
+    course for anyone who wants to make games that actually succeed." Her past experience in the video game industry
+    includes roles as a Creative Director, Experience Design Director, Lead Producer, writer, game designer, and
+    voice talent for companies like Riot Games, Scopely, Inc., Electronic Arts, and independent studios like Griptonite
+    Games. Shipped and supported games include The Sims: Bustin'' Out, The Urbz: Sims in the City, Disney Friends
+    DS, MARVEL Strike Force, League of Legends, 2XKO, and more.'
+  date: '2026-04-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-04-24
+  photo: true
+- speaker: Patrick LeMieux / Stephanie Boluk
+  affiliation: University of California, Davis
+  title: 'Hands Free: A History of Accessible Alt Ctrls'
+  abstract: 'VR headsets, dual thumbsticks, mice and keyboards, smartphone screens -- standard interfaces structure
+    the way we design games and the way we play games, from the earliest project pitches to a product''s advertising
+    platforms. But what if instead of "universal" designs targeting generic technologies and normative players,
+    games were made for specific people with specific bodies and specific ways of playing? This presentation begins
+    with a brisk survey of the history of hands-free videogame interfaces -- from Reg Maling''s POSSUM in 1961 to
+    Ken Yankelevitz''s QuadStick in 1981 to Microsoft''s Adaptive Controller in 2018 -- before comparing and contrasting
+    two devices that articulate two different design philosophies: the NES Hands Free and the Octopad. Rather than
+    thinking about accessibility as a single-player problem, these controllers engage the social, political, and
+    environmental aspects of videogames to change the way we play.'
+  bio: 'Patrick LeMieux is a media artist, game designer, and associate professor in the Cinema and Digital Media
+    Department at the University of California, Davis. His research and teaching engage game studies, media theory,
+    and art practice to explore the material practices and community histories of play, from speedrunning and esports
+    to installation art and alternative control. For more information visit http://patrick-lemieux.com.
+
+
+    Stephanie Boluk is an associate professor who plays, makes, and writes about games in the English Department
+    and Cinema and Digital Media Department at University of California, Davis. She is the co-author of Metagaming:
+    Playing, Competing, Spectating, Trading, Making, and Breaking Videogames (2017) with Patrick LeMieux. For more
+    information see http://stephanieboluk.com.'
+  date: '2026-05-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-05-01
+  photo: true
+- speaker: Peter Washington
+  affiliation: UCSF
+  title: HCI and Human-Centered AI for Digital Health
+  abstract: Digital health AI systems are often evaluated solely based on model performance, but their real-world
+    impact depends on how their design choices shape the experiences, decisions, and workflows of patients and clinicians.
+    We will discuss HCI issues related to the design, evaluation, and deployment of AI-enabled systems in digital
+    health. For example, we will discuss how "easy to implement" AI engineering decisions that are usually default
+    parameters in Python machine learning code can have dramatic effects on the user experience of patients and
+    clinicians. We will discuss how the choice of evaluation metrics to optimize for can affect downstream user
+    experience, and why the traditional data science practice of focusing on precision, recall, and F1-score is
+    misaligned with the user experience goals of clinically-oriented systems. We will discuss how we can leverage
+    AI to optimize the user experience of mobile health systems. Ultimately, this talk will highlight how HCI approaches
+    can ensure that digital health AI-enabled solutions are aligned with the realities of patient and clinician
+    use.
+  bio: Dr. Peter Washington, PI of the UCSF TECH Lab (techlab.ucsf.edu), is an Assistant Professor in the Division
+    of Clinical Informatics and Digital Transformation (DoC-IT) in the Department of Medicine at the University
+    of California, San Francisco (UCSF). Dr. Washington's research, funded by the NIH, NSF, Weill Neurohub, and
+    other foundations, focuses on developing digital diagnostics and digital therapeutics for a wide range of health
+    conditions and addressing fundamental human-centered AI challenges on the way towards creating these digital
+    health innovations. He holds a PhD in Bioengineering from Stanford, MS in Computer Science from Stanford (with
+    a concentration in HCI!), and BA in Computer Science from Rice.
+  date: '2026-05-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-05-08
+  photo: true
+- speaker: Nava Haghighi
+  affiliation: Stanford University
+  title: Toward Ontological Multiplicity in AI and Computing
+  abstract: What we imagine possible shapes what we design and build, and what gets designed and built shapes what
+    we imagine possible. This recursive loop happens in part because to design and build any system, one must draw
+    ontological boundaries -- boundaries that define the nature of what is. Every cycle of design and development
+    that assumes the same boundaries reinforces them as a given rather than a choice, making other boundaries and
+    the worlds in which they exist difficult to imagine. As AI systems proliferate, this limitation becomes more
+    consequential because their embedded assumptions risk foreclosing alternative futures before they can be imagined.
+    Although the discourse around narrowing of possibilities is not new, systematic methods for translating such
+    critiques into practice remain elusive. This gap persists in part because critique typically occurs after systems
+    are deployed, leading to patchwork fixes that address symptoms without addressing the foundational assumptions
+    that frame the problem definition. Combining critical analysis with practice, demonstrate that revealing and
+    questioning the taken-for-granted boundaries through analytical frameworks, technical and design practice, and
+    participatory approaches expands the space of imaginable possibilities and creates the conditions for ontological
+    multiplicity in AI and computing development.
+  bio: Nava Haghighi is a doctoral candidate in Computer Science at Stanford University with a focus on human-centered
+    AI. Her research examines the ontological assumptions underlying the AI development pipeline to generatively
+    expand possibilities for technical and design development by bridging critique with practice, building systems
+    that make those assumptions visible, questionable, and thus, possible to design for. Nava's research has been
+    published at top HCI venues, such as the ACM CHI, DIS, and CSCW. Her work has been supported by the Stanford
+    Graduate Fellowship, Stanford Institute for Human-Centered Artificial Intelligence, Center for Mind, Brain,
+    Computation and Technology, and the EDGE Doctoral Fellowship. Prior to Stanford, Nava co-founded Atolla, an
+    AI skincare company acquired by Function of Beauty in 2021. Nava holds a dual Master of Science in Computer
+    Science and Integrated Design and Management from MIT, and a Bachelor of Architecture from California Polytechnic
+    State University, San Luis Obispo.
+  date: '2026-05-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-05-15
+  photo: true
+- speaker: Michelle Lam
+  affiliation: Stanford University
+  title: Just-in-Time Objectives for Specialized AI Interactions
+  abstract: 'Using a large language model is like talking to a personal assistant, confidant, topic expert, and
+    copyeditor all at once: and that''s a problem. By optimizing over many possible users, situations, and objectives,
+    today''s pre-defined AI systems ultimately produce generic AI interactions. In this talk, I argue that just-in-time
+    architectures can produce specialized AI interactions that enable users to redirect generic AI systems to realize
+    their specific, distinctive goals. I demonstrate this concept by introducing just-in-time (JIT) objectives,
+    which specialize outputs to a particular user by inducing user objectives from observed interaction traces.
+    JIT objectives enable on-the-fly generation of software tools that visualize a research statement''s logical
+    argument, test alternate color palettes for a figure, or provide feedback based on relevant academic experts.
+    Then, I demonstrate how this approach also enables interventions into other AI systems such as social media
+    rankers (Societal Objective Functions) and concept induction from unstructured text data (LLooM). This work
+    argues that just-in-time AI interactions are a viable strategy to expand user control and combat the issues
+    of generic AI interactions.'
+  bio: Michelle Lam is a Computer Science PhD candidate at Stanford University in the Human-Computer Interaction
+    Group. She designs, builds, and deploys novel systems for user-controllable AI, shifting the work of defining
+    and evaluating AI objectives closer to the time and place where end users interact with AI. Michelle publishes
+    at top HCI venues such as ACM CHI, UIST, and CSCW, where she has received Best Paper Awards (CSCW '24, CHI '22),
+    an Impact Recognition (CSCW '24), and Best Paper honorable mentions (CHI '26, CSCW '23). She was recognized
+    as a Rising Star in EECS, Stanford Interdisciplinary Graduate Fellow, and Siebel Scholar.
+  date: '2026-05-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-05-22
+  photo: true
+- speaker: Matthew Jörke
+  affiliation: Stanford University
+  title: 'Promoting Agency in Human-AI Interaction: Insights from AI Health Coaching'
+  abstract: As generative AI has rapidly grown in adoption, people are increasingly turning to LLMs as advisors
+    on personal topics like their health, careers, or relationships. Yet, LLMs are commonly designed and evaluated
+    as task-completing assistants, defaulting to unsolicited advice that limits agency. In this talk, I present
+    three projects from my dissertation on LLM-based physical activity coaching, demonstrating how LLMs can elicit
+    and reason about qualitative context to provide non-prescriptive and agency-promoting support. First, GPTCoach
+    is an LLM health coaching chatbot that implements the onboarding conversation from a validated health coaching
+    program and is grounded in motivational interviewing. Second, Bloom integrates GPTCoach into a mobile application
+    with established behavior change interactions such as goal setting, push notifications, and an ambient display,
+    evaluated in a four-week field study with 54 participants. Finally, I present a reinforcement learning algorithm
+    to enable LLM agents to explicitly reason about uncertainty in a user's goals.
+  bio: Matthew Jörke is a PhD candidate in Computer Science at Stanford, co-advised by James Landay and Emma Brunskill.
+    His research sits at the intersection of human-computer interaction and artificial intelligence, specializing
+    in human-AI interaction to support health and wellbeing. His work has been published at CHI, CSCW, AAAI, IUI,
+    CHIL, and EMNLP, and has received a Best Paper Award at CHI 2026 and Best Paper Honorable Mentions at CSCW 2023
+    and 2024. His research is supported by the Hasso Plattner Foundation and Stanford HAI.
+  date: '2026-05-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2026-05-29
+  photo: true

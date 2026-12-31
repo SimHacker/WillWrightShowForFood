@@ -1,0 +1,842 @@
+# The Stanford HCI seminar (CS547), 2013: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2013
+talks:
+- speaker: Jure Leskovec
+  affiliation: Stanford University
+  title: How users evaluate things and each other in social media
+  abstract: "Recommender systems are inherently driven by evaluations and reviews\r\nprovided by the users of these\
+    \ systems. Understanding ways in which\r\nusers form judgments and produce evaluations can provide insights\
+    \ for\r\nmodern recommendation systems. Many on-line social applications\r\ninclude mechanisms for users to\
+    \ express evaluations of one another, or\r\nof the content they create. In a variety of domains, mechanisms\
+    \ for\r\nevaluation allow one user to say whether he or she trusts another\r\nuser, or likes the content they\
+    \ produced, or wants to confer special\r\nlevels of authority or responsibility on them. We investigate a number\r\
+    \nof fundamental ways in which user and item characteristics affect the\r\nevaluations in online settings. For\
+    \ example, evaluations are not\r\nunidimensional but include multiple aspects that all together\r\ncontribute\
+    \ to user's overall rating. We investigate methods for\r\nmodeling attitudes and attributes from online reviews\
+    \ that help us\r\nbetter understand user's individual preferences. We also examine how\r\nto create a composite\
+    \ description of evaluations that accurately\r\nreflects some type of cumulative opinion of a community. Natural\r\
+    \napplications of these investigations include predicting the evaluation\r\noutcomes based on user characteristics\
+    \ and to estimate the chance of a\r\nfavorable overall evaluation from a group knowing only the attributes\r\
+    \nof the group's members, but not their expressed opinions."
+  bio: "Jure Leskovec is assistant professor of Computer Science at Stanford\r\nUniversity. His research focuses\
+    \ on mining large social and\r\ninformation networks. Problems he investigates are motivated by large\r\nscale\
+    \ data, the Web and on-line media. Jure received his bachelor's\r\ndegree in computer science from University\
+    \ of Ljubljana, Slovenia,\r\nPh.D. in machine learning from the Carnegie Mellon University and\r\npostdoctoral\
+    \ training at Cornell University. You can follow him on\r\nTwitter @jure."
+  video_id: LmQ_3nijMCs
+  date: '2013-01-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-01-11
+  photo: true
+- speaker: Brenda Laurel
+  title: 'Crossing Boundaries: Travels between Technology and the Humanities'
+  abstract: I've been working in computer technology for 36 years. I've lived through and participated in many major
+    shifts in our capability space, new lines of thought and purpose, and how we think about the our relationships
+    with technology. I've chosen four canonical experiences from my life during these times to elucidate the intricate
+    relationships I have seen between technology and the humanities in innovation.
+  bio: 'Brenda Laurel has worked in interactive media since 1976.She served as professor and founding chair of the
+    Graduate Program in Design at California College of the Arts from 2006 to 2012. She designed and chaired the
+    graduate Media Design Program at the Art Center College of Design in Pasadena (2001-2006) and was a Distinguished
+    Engineer at Sun Microsystems Labs (2005-2006). Based on her research in gender and technology at Interval Research
+    (1992-1996), she co-founded Purple Moon in 1996 to create interactive media for girls. In 1990 she co-founded
+    Telepresence Research, Inc., focusing on virtual reality and remote presence. Other employers include Atari,
+    Activision, and Apple. Her books include The Art of Human-Computer Interface Design(1990), Computers as Theatre(1991),
+    Utopian Entrepreneur (2001), and Design Research: Methods and Perspectives (2004). Her most recent writing,
+    Gaian IXD, was the cover article in the Sept.-Oct. 2011 issue of the journal Interactions. She earned her BA
+    (1972) from DePauw University and her MFA (1975) and PhD. in Theatre (1986) from the Ohio State University.'
+  video_id: _DjNLO9Q1dA
+  speaker_url: http://www.tauzero.com/Brenda_Laurel/
+  date: '2013-01-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-01-18
+  photo: true
+- speaker: Sean Munson
+  affiliation: University of Washington
+  title: Exposure to Political Diversity Online
+  abstract: "The Internet gives individuals more choice in political news and information sources and more tools\
+    \ to filter out disagreeable information. Citing the preference described by selective exposure theory - that\
+    \ people prefer information that supports their beliefs and avoid counter-attitudinal information - observers\
+    \ warn that people may use these tools to access and create ideological echo chambers, increasing the polarization\
+    \ of different political groups and decreasing society's ability to solve problems.\r\n\r\nIn this talk, I present\
+    \ research on political information exposure in two types of online spaces. First, I describe individuals' preferences\
+    \ for the range of political opinions tat news aggregators present, ways to measure the diversity of exposure\
+    \ in those spaces, and selection and presentation techniques for increasing the diversity of exposure. Second,\
+    \ I discuss non-political spaces, where preferences other than politics shape people's behavior, but where people\
+    \ may still serendipitously encounter political information."
+  bio: "Bio Sean Munson is an Assistant Professor at the University of Washington's Department of Human Centered\
+    \ Design and Engineering and a member of the dub group. He studies the use of software to support positive behavior\
+    \ changes. His work primarily focuses on the domains of (1) political news and opinion access and (2) health\
+    \ and wellness.\r\n\r\nSean completed a BS in Engineering with a concentration in Systems Design at Olin College\
+    \ in 2006 and his PhD at the University of Michigan's School of Information in 2012. He has been a political\
+    \ blogger and, while working at Boeing, designed concepts for future passenger airplane interiors."
+  video_id: c3qT-BPkpJY
+  date: '2013-01-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-01-25
+  photo: true
+- speaker: Bret Victor
+  title: Drawing Dynamic Visualizations
+  abstract: "This talk will present a tool for drawing dynamic visualizations. <br><br>\r\n\r\nThroughout the history\
+    \ of science, pictures have been essential thinking tools -- diagrams and graphs, drawn with pencils or pens\
+    \ on notepads or graph paper.<br><br>\r\n\r\nSuch static pictures are now obsolete.  The computer is a medium\
+    \ of dynamic pictures -- visualizations driven by parameters and data.  These visualizations are an unprecedentedly\
+    \ powerful way to discover, understand, and communicate.  But how can we draw them?<br><br>\r\n\r\nWe can do\
+    \ direct-manipulation drawing with tools such as Photoshop or Illustrator, but such pictures are static, not\
+    \ dynamic.  And we can create dynamic pictures with tools such as D3, R, or Processing, but such pictures are\
+    \ coded, not drawn.  We have no means to draw dynamic pictures -- to create data-dependent pictures via direct\
+    \ manipulation of the picture itself.<br><br>\r\n\r\nThis talk will discuss the importance of both drawing and\
+    \ dynamic pictures, and will demonstrate a dynamic drawing tool that embraces both.<br><br>"
+  bio: Bret Victor (@worrydream) invents tools that enable people to understand and create.  He has designed experimental
+    UI concepts at Apple, interactive data graphics for Al Gore, and musical instruments at Alesis.  He presented
+    "Inventing on Principle" and "Stop Drawing Dead Fish", and wrote "Magic Ink", "Learnable Programming", and "Up
+    and Down the Ladder of Abstraction".
+  date: '2013-02-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-02-01
+  photo: true
+- speaker: Elizabeth Losh
+  affiliation: UC San Diego
+  title: 'Designing the Digital University: Telepresence, Ubiquity, and Mess'
+  abstract: What would it mean to design the digital university with the understanding that existing practices,
+    values, and users would have to be accommodated? What if the transparency and access promised by networked computational
+    media platforms inevitably create conflict and confusion? This talk explores the assumptions currently shaping
+    the most ambitious efforts to remake higher education from Massively Open Online Courses to DIY Us and analyzes
+    some of the central analogies that define their approaches. Rather than presume that rhetoric is somehow extraneous
+    to these reform efforts, constituting mere salesmanship or boosterism, Losh asserts the value of rhetorical
+    attention as a fundamental design principle.
+  bio: 'Elizabeth Losh is the author of Virtualpolitik: An Electronic History of Government Media-Making in a Time
+    of War, Scandal, Disaster, Miscommunication, and Mistakes (MIT Press, 2009) and the forthcoming The War on Learning:
+    Gaining Ground in the Digital University (MIT Press). She is the co-author of the forthcoming textbook Understanding
+    Rhetoric (Bedford/St. Martin''s, 2013) with Jonathan Alexander and is co-editor of Tweeting the Revolution:
+    Networked Media, the Rhetorics of Activism, and Practices of the Everyday with Beth Coleman. She is Director
+    of the Culture, Art, and Technology program at Sixth College at U.C. San Diego and a blogger for Digital Media
+    and Learning Central. She writes about new forms of learning, institutions as digital content-creators, the
+    discourses of the "virtual state," the media literacy of policy makers and authority figures, and the rhetoric
+    surrounding regulatory attempts to limit everyday digital practices.'
+  video_id: ytPEDQYCuAI
+  date: '2013-02-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-02-08
+  photo: false
+- speaker: Kim Rees
+  affiliation: Periscopic
+  title: Living, Breathing Data
+  abstract: "Data doesn't exist on its own. It doesn't merely happen. There's a life to data--a living, breathing\
+    \ journey that happens which takes data from its source and abstracts it. The end result being to put it into\
+    \ rows and columns. <br/><br/>\r\n \r\nUnfortunately, this ultimately dehumanizes the data and allows us to\
+    \ focus on an abstract representation of real life places, people, and nature. This may seem okay because there\
+    \ are tools that are built specifically for us to do this sort of thing.<br/><br/>\r\n \r\nWe need to find a\
+    \ connection back through all this data. We need to use data as a looking glass to transport us into the meaning\
+    \ of it all. This is about how to get there."
+  bio: Kim Rees is co-founder of Periscopic, a socially-responsible data visualization firm. A prominent individual
+    in the data visualization community, Kim has presented at Visualized, Strata, OSCON, VisWeek, and Wolfram Data
+    Summit among others. She is an advisor to the US Congressional Budget Office and is a guest blogger for Infosthetics
+    and FlowingData.
+  video_id: xTQdR3Fnrd0
+  speaker_url: http://www.periscopic.com/our-company/#/people/kim
+  date: '2013-02-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-02-15
+  photo: false
+- speaker: Amy Jo Kim
+  affiliation: Shufflebrain
+  title: Collaboration & Collective Action the next wave of social gaming
+  abstract: "What do Kickstarter, Minecraft, CodeForAmerica, and Foldit have in common? They're leading examples\
+    \ of games and services that enrich people's lives through collaboration & collective action. People are opting-out\
+    \ of spammy social games and software because they're tired of being manipulated and distracted by programs\
+    \ that shorten their attention span and lowers the quality of their real-life relationships. Meanwhile, the\
+    \ audience for games is changing dramatically - it's an all-ages, cross-gender market now.\r\n<br/> <br/>\r\n\
+    The next big wave in social gaming will be driven by making games that are universally appealing AND especially\
+    \ attractive to females - and that doesn't mean pink. It means making non-zero-sum games and services - experiences\
+    \ where you WIN via collaboration, collection action and teamwork.  We'll look at hit games that incorporate\
+    \ these mechanics, and draw lessons for designing non-zero-sum game mechanics into your project."
+  bio: With an eclectic background in neuroscience, computer science, and psychology, Amy Jo Kim is both game designer
+    and web community architect. She has contributed to numerous games and services including Rock Band, The Sims,
+    Ultima Online, family.com, there.com, nytimes.com, and happify.com. Sbe pioneered the idea that game mechanics
+    make Web design more engaging, sticky, and viral by encouraging certain behaviors - and is well known for her
+    2000 book, Community Building on the Web, a design handbook for networked communities that is required reading
+    in game design studios and university classes worldwide. Kim holds a PhD in Behavioral Neuroscience from the
+    University of Washington and teaches Game Design at the USC School of Cinematic Arts.
+  video_id: Or9pLfTgtXo
+  date: '2013-02-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-02-22
+  photo: false
+- speaker: Tapan Parikh
+  affiliation: UC Berkeley
+  title: Representation Technologies
+  abstract: Information technologies are essential tools for the representation and communication of human knowledge.
+    However, there are significant disparities in the sources of knowledge currently represented on the Internet.
+    To address this, my research group developed Awaaz.De, a phone-based voice message board allowing small farmers
+    in India to ask, answer and listen to agricultural questions and answers. Awaaz.De has been deployed in Gujarat,
+    India for over four years, and receives hundreds of calls every week. I report on recent results from this deployment,
+    including empirical evidence of impact on farmer decision-making, such as reducing the use of less effective
+    and potentially harmful pesticides. While Awaaz.De illustrates the importance of appropriate user interfaces
+    for representing situated knowledge from underrepresented groups, this knowledge must be translated to structured,
+    quantitative forms for aggregation and policy decision-making. Local Ground is a data collection, mapping and
+    information visualization tool that helps youth develop data skills by making connections between different
+    representations of the same empirical phenomena. Students begin by collecting open-ended qualitative data, in
+    the form of free-hand drawings, pictures and audio interviews. This data is iteratively categorized and tagged,
+    leading to the design of structured data collection instruments for more systematic inquiry. Finally, these
+    various forms of data are combined into narratives that can articulate youth perspectives to a variety of stakeholders.  Local
+    Ground has thus far been used to contribute to the planning of a public park, ground-truth civic data about
+    food access, and document air quality issues across the BART transportation system. Within these projects, I
+    explore several themes in my work, including the design of more accessible interaction techniques allowing new
+    populations to author content, the importance of bottom-up data for planning and evaluating development projects,
+    and how we can bridge between diverse knowledge representations using participatory data processing techniques.
+  bio: Tapan Parikh is an Assistant Professor at the School of Information at the University of California, Berkeley,
+    where his research interests include human-computer interaction (HCI), mobile computing, paper and voice UIs
+    and information systems for microfinance, agriculture, health, governance and education. Tapan and his students
+    have started several social enterprises, including Awaaz.De, Captricity, NextDrop, Acopio and MobileWorks.  He
+    holds a Sc.B. degree in Molecular Modeling with Honors from Brown University, and M.S. and Ph.D. degrees in
+    Computer Science from the University of Washington, where his dissertation received the William Chan Memorial
+    award. Other accolades include the NSF CAREER award, TR35 Humanitarian of the Year, and several best paper awards
+    for his group's research.
+  video_id: -d-_rXpkSds
+  date: '2013-03-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-03-01
+  photo: false
+- speaker: Michael Bernstein
+  affiliation: Stanford University
+  title: Crowds, networks, and data as catalysts for interactive systems
+  abstract: 'What would it take to crowdsource a symphony? By tying together opportunities in crowdsourcing, social
+    computing and data mining, I will demonstrate how large-scale participation opens up opportunities in crowdsourcing,
+    personalization, and long-tail design. I will begin with a vision for the future of crowd work, motivated by
+    the question: can we design a future for crowd work that we''re proud of sending our children into? Second,
+    I will present the design of social computing systems as catalysts for crowds that would be otherwise quite
+    difficult to gather. Finally, I will demonstrate how user traces from crowd data can allow us to create experiences
+    that capture thousands of user goals a designer might not have envisioned.'
+  bio: 'Bio: Michael Bernstein is an Assistant Professor of Computer Science at Stanford University, where he is
+    a member of the Human-Computer Interaction group and a Robert N. Noyce Family Faculty Scholar. His research
+    in human-computer interaction focuses on the design of crowdsourcing and social computing systems. This work
+    has received Best Paper awards and nominations at premier venues in human-computer interaction and social computing
+    (ACM UIST, ACM CHI, ACM CSCW, AAAI ISWSM). Michael was awarded the George M. Sprowls Award for best doctoral
+    thesis in Computer Science at MIT. He holds Ph.D. and masters degrees in Computer Science from MIT, and a B.S.
+    in Symbolic Systems from Stanford University.'
+  video_id: 4im29fkjd4k
+  date: '2013-03-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-03-08
+  photo: true
+- speaker: Polo Chau
+  affiliation: Georgia Tech
+  title: 'Data Mining Meets HCI: Making Sense of Large Graphs'
+  abstract: "We have entered the era of big data. Datasets surpassing terabytes now arise in science, government\
+    \ and enterprises. Yet, making sense of these data remains a fundamental challenge. Where do we start our analysis?\
+    \ Where to go next? And how to visualize our findings? My research takes a step towards answering these questions.\r\
+    \n<br/><br/>\r\nI work in Data Mining and Human-Computer Interaction (HCI), and I combine the best from both\
+    \ worlds to create tools that help people make sense of graphs with billions of nodes and edges. I present my\
+    \ work in three interrelated topics.\r\n<br/><br/>\r\n(1) Attention Routing: I introduce this idea, based on\
+    \ anomaly detection and machine inference, that automatically draws people's attention to interesting parts\
+    \ of the graph. I describe two examples: the Polonium technology unearths malware from 37 billion machine-file\
+    \ relationships; the NetProbe system fingers bad guys who commit auction fraud.\r\n<br/><br/>\r\n(2) Mixed-Initiative\
+    \ Graph Sensemaking: I describe the Apolo system that combines machine inference and visualization to guide\
+    \ the user to interactively explore large graphs. The user gives examples of relevant nodes, and Apolo recommends\
+    \ which areas the user may want to see next. In a user study, Apolo helped participants find significantly more\
+    \ relevant articles than Google Scholar.\r\n<br/><br/>\r\n(3) Scaling Up: I show how we may enable interactive\
+    \ analytics of large graphs with a hybrid architecture that harnesses parallel computation for expensive tasks,\
+    \ and local computation for fast machine inference, visualization, and interaction."
+  bio: "Duen Horng \"Polo\" Chau is an Assistant Professor at Georgia Tech, in the School of Computational Science\
+    \ & Engineering of the College of Computing. Polo received a Ph.D. in Machine Learning and a Masters in Human-Computer\
+    \ Interaction (HCI), both from Carnegie Mellon.\r\n<br/><br/>\r\nPolo is working to bridge the fields of Data\
+    \ Mining and HCI to develop tools that combine the best of both worlds for making sense of billion-node graphs.\
+    \ His research interests span data mining, machine learning, information visualization and HCI.\r\n<br/><br/>\r\
+    \nPolo solves large-scale, real world problems. His NetProbe auction fraud detection system appeared on The\
+    \ Wall Street Journal, CNN, TV and radio. His Polonium malware detection technology (with Symantec, patent-pending)\
+    \ protects 120 million people worldwide.\r\n<br/><br/>\r\nPolo received CMU's SCS dissertation award, honorable\
+    \ mention. He is the only two-time Symantec fellow. He received a Yahoo! Key Scientific Challenges Award. He\
+    \ contributes to the PEGASUS peta-scale graph mining that won an Open Source Software World Challenge Silver\
+    \ Award. Polo is also an award-winning designer. He designed Carnegie Mellon's ID card."
+  video_id: DBwRdbwOuS0
+  date: '2013-03-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-03-15
+  photo: true
+- speaker: Dan Morris and Meredith Ringel Morris
+  affiliation: Microsoft Research
+  title: '"What Medicine and HCI Can Learn from Each Other" and "Microblog Credibility Perceptions"'
+  abstract: "This talk is a two-for-the-price-of-one: Dan Morris and Meredith Ringel Morris will each be speaking\
+    \ about their work at Microsoft Research.  Ergo you really get two abstracts.\n<br/><br/> \nDan's work sits\
+    \ at the intersection of HCI and Medicine.  That means that 50% of what he does is applying HCI methodology\
+    \ to clinical problems, so he can spend the other 50% of his time \"borrowing\" technologies from medicine and\
+    \ applying them to HCI.  Dan's talk, therefore, will focus on (a) making medical information useful and intuitive\
+    \ to patients, and (b) sensors and machine learning for computer input, inspired by stuff that happens every\
+    \ day in the hospital.  The cool-input part of the talk will have fun videos, so bring your popcorn.\n<br/><br/>\
+    \ \nMerrie will be speaking about microblog credibility perceptions.  Microblogs have become an increasingly\
+    \ important source of information, both in the U.S. (Twitter) and in China (Weibo). However, the brevity of\
+    \ microblog updates, combined with increasing access of microblog content through search rather than through\
+    \ direct network connections, makes it challenging to assess the credibility of news relayed in this manner.\
+    \ In this talk, she will present experimental and survey data that compare the impact of several features of\
+    \ microblog updates (author's gender, name style, profile image, location, and degree of network overlap with\
+    \ the reader) on credibility perceptions among U.S. and Chinese audiences. These findings illustrate the complex\
+    \ mechanism of credibility perceptions, identifying several key differences in how users from each country critically\
+    \ consume microblog content. She will discuss how to incorporate these findings into the design of improved\
+    \ user interfaces for accessing microblogs and social search results in different cultural settings."
+  bio: 'Dan Morris is a researcher in the Computational User Experiences group at Microsoft Research who is uncomfortable
+    writing bios in the third person.  My work at MSR has included sensors and machine learning for input systems,
+    making medical information more useful to hospital patients, and generating musical accompaniment for vocal
+    melodies (the "Songsmith" project).  These days my two main research worlds - "sensing stuff for input" and
+    "making medical information useful" - are finally coming together, and I''m working on sensing and machine learning
+    for health and wellness.  Before MSR, I studied neuroscience at Brown, and I developed brain-computer interfaces
+    for research and clinical environments.  My PhD work at Stanford focused on haptics and physical simulation
+    for virtual surgery.
+
+    <br/><br/>
+
+    Meredith Ringel Morris is a computer scientist in the neXus group at Microsoft Research. She is also an affiliate
+    associate professor in the department of Computer Science & Engineering and in the Information School at the
+    University of Washington. Dr. Morris''s research area is human-computer interaction, with a particular emphasis
+    on computer-supported cooperative work and social computing. She recently co-authored the book Collaborative
+    Web Search: Who, What, Where, When, and Why? (Morgan & Claypool, 2010). Technology Review recognized Dr. Morris''s
+    pioneering work on collaborative information seeking by naming her one of 2008''s "35 innovators under 35."
+    Dr. Morris earned a Ph.D. and M.S. in computer science from Stanford University, and an Sc.B. in computer science
+    from Brown University.'
+  date: '2013-04-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-04-05
+  photo: false
+- speaker: Leslie Wu
+  affiliation: Stanford University
+  title: Medical Checklists, Crisis Attention and Interactive Cognitive Aids
+  abstract: "Medical checklists improve performance in the volatile and complex domain \nof emergency medicine.\
+    \ Such cognitive aids are only now being adopted, in \npaper form, in hospitals and clinics across the world.\
+    \ I believe that \nsoftware and interactive technologies offer the opportunity to improve and \ndistribute these\
+    \ aids widely, with the hope of reducing medical errors and \nsaving lives.\n<br/><br/> \nHowever, these new,\
+    \ software-based medical checklists must work seamlessly \nin uncertain, time-pressured scenarios. In these\
+    \ team-based, multitasking \nenvironments, a users' attention is limited. These attentional aspects of \ncrisis\
+    \ computing---supporting highly trained teams as they respond to \nreal-life emergencies---have been underexplored\
+    \ in the user interface \ncommunity. This talk describes how we have begun to address these \nchallenges with\
+    \ design prototyping, engineering, and scientific evaluation.\n<br/><br/> \nIn this talk, I describe an interactive\
+    \ software system, iCogAid, that \nhelps medical teams follow Advanced Cardiac Life Support (ACLS) protocol,\
+    \ \nas they respond to emergency codes such as heart attacks in ORs or hospital \nwings. The design of this\
+    \ system was based on 18 months spent observing \nStanford medical residents responding to simulated crises\
+    \ in high-fidelity \nmedical simulators with realistic patient mannequins. I present data on the \nefficacy\
+    \ of dynamic and interactive aids for supporting doctors as they \nrespond to simulated ACLS scenarios, under\
+    \ time- and attention- \nconstraints, suggesting that our software-based iCogAid system effectively \nsupports\
+    \ doctors' crisis attention and performance.\n<br/><br/> \nhttp://hci.stanford.edu/research/icogaid/ && http://cogaids.stanford.edu/"
+  bio: "Leslie Wu is a Ph.D. candidate in Computer Science at Stanford University, \nadvised by Stuart Card and\
+    \ Pat Hanrahan. Her research applies modern, \nmobile software technologies to addressing issues in public health\
+    \ and \nmedicine. Her thesis work focuses on the development and evaluation of \niCogAid: effective interfaces\
+    \ for crisis medical checklists and interactive \ncognitive aids. iCogAid is a joint collaboration between Dr.\
+    \ Larry Chu and \nDr. Kyle Harrison at the Stanford School of Medicine (Anesthesia \nInformatics & Media Lab)\
+    \ and the Stanford Computer Science Human-Computer \nInteraction group, including Dr. Scott Klemmer, Ph.D. candidate\
+    \ Jesse \nCirimele, and Dr. Stuart Card. You can follow Leslie on Twitter @1wu, or \nvisit http://graphics.stanford.edu/~lwu2/"
+  video_id: rrBXknHGMfU
+  speaker_url: http://graphics.stanford.edu/~lwu2/
+  date: '2013-04-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-04-12
+  photo: true
+- speaker: DJ Patil
+  affiliation: Greylock Partners
+  title: "The things I wish I knew - lessons learned \nfrom making data product"
+  abstract: "Data Science is definitely a buzz word these days. Part of \nthe fascination with data is the hope/promise\
+    \ of new products that will \nmake our lives better. Yet, we've seen very little in the way of new \nproducts.\
+    \ What's holding back a wave? It's hard, really hard to build data \nproducts at scale. I'll walk through the\
+    \ things that burned us (in \nacademia, industry, and government) as we built data products."
+  bio: "Dr. DJ Patil is currently a Data Science in Residence at Greylock Partners. \n<br/><br/>\nHe has held a\
+    \ variety of roles in Academia, Industry, and \nGovernment. These include, the Chief Scientist, Chief Security\
+    \ Officer and \nHead of Analytics and Data Product Teams at the LinkedIn Corporation. \nAdditionally he has\
+    \ held a number of roles at Skype, PayPal, and eBay. He \nis known for co-coining the term Data Scientist. In\
+    \ 2011 he was ranked in \nForbes Data Scientist list as #2 behind Larry Page. In 2012 he along with \nother\
+    \ notable \"Gen Fluxers\" were featured on the cover of Fast Company.\n<br/><br/>\nAs a member of the faculty\
+    \ at the University of Maryland, his research \nfocused on nonlinear dynamcis and chaos theory and he helped\
+    \ start a major \nresearch initiative on numerical weather prediction. As an AAAS Science & \nTechnology Policy\
+    \ Fellow for the Department of Defense, Dr. Patil directed \nnew efforts to leverage social network analysis\
+    \ and the melding of \ncomputational and social sciences to anticipate emerging threats to the US. \nHe has\
+    \ also co-chaired a major review of US efforts to prevent bioweapons \nproliferation in Central Asia and co-founded\
+    \ the Iraqi Virtual Science \nLibrary (IVSL).\n<br/><br/>\nMore details can be found on his LinkedIn profile:\
+    \ \nhttp://www.linkedin.com/in/dpatil and can be followed on twitter @dpatil."
+  video_id: YqQ86NDeGpo
+  speaker_url: http://www.linkedin.com/in/dpatil
+  date: '2013-04-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-04-19
+  photo: false
+- speaker: Terry Winograd
+  affiliation: Stanford University
+  title: Filling in the H in CHI
+  abstract: Over the decades since the original framing of HCI as dealing with the "human information processor"
+    we have seen an ongoing expansion of the field's perspective on the human side of the interaction. The human
+    is physically embodied, non-rational, emotional, and social. An individual human's activity is part of collective
+    and interactive groups. Every human is enmeshed in a specific economic and political environment as well as
+    a global environment. Each time we broaden our view, we raise new challenges and opportunities for designing
+    interactions with computers and information devices. I will reflect on the ways in which the field has introduced
+    new dimensions of humanness over the years, and how that has shaped the research agenda and the kinds of designs
+    we create. I will speculate on where this may go in the future, and how we might expect to see HCI evolving
+    further.
+  bio: Terry Winograd has recently retired as director of the Human-Computer Interaction Group and the teaching
+    and research program in Human-Computer Interaction Design at Stanford University. He was a founding faculty
+    member of the Hasso Plattner Institute of Design at Stanford (d.school) and of the Liberation Technology Project
+    at the Center for Development, Democracy, and the Rule of Law and remains active in both. He is a consultant
+    to Google, and on the advisory boards of several technology companies. Winograd was a founding member of Computer
+    Professionals for Social Responsibility. He is a member of the CHI Academy and an ACM Fellow. He received the
+    2011 CHI Lifetime Research Achievement Award.
+  video_id: VtsvUoSjwmE
+  speaker_url: http://hci.stanford.edu/winograd/
+  date: '2013-04-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-04-26
+  photo: false
+- speaker: Josh Tyler
+  affiliation: Suitable Technologies
+  title: 'Beam Yourself Anywhere: The Research and Development of Remote Presence Technology'
+  abstract: Remote presence is a rapidly evolving field, bringing new, richer, and more human interaction to people
+    communicating over long distances. In this talk, I will discuss the past, present, and future of remote presence
+    technology, with a focus on our development of the Beam system at Suitable Technologies. I'll describe the results
+    of internal and external field studies on Beam, and some of the surprising things we've found in its adoption
+    and usage. Finally, I'll present our principles of remote presence -- guidelines crafted from our studies and
+    experimentation about what it takes to truly feel "there."
+  bio: Josh directs software development, user experience, and interface design at Suitable Technologies.<br/><br/>He
+    is a founding member of the company from Willow Garage where he researched, designed, and developed user interfaces
+    for both personal robot and remote presence devices. Previously, he led front-end development at Zvents (acquired
+    by eBay), and spent several years researching human-computer interaction and social networks at HP Labs and
+    Xerox Palo Alto Research Center (PARC). Josh holds a M.S. in computer science from Stanford and a B.S. in computer
+    science from Washington University.
+  video_id: NuzkIps_smQ
+  date: '2013-05-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-05-03
+  photo: false
+- speaker: Daniela Rosner
+  affiliation: Stanford STS & UW Human-Centered Design and Engineering
+  title: 'Modern Craft: Locating the Material in a Digital Age'
+  abstract: 'For many, the rise of computation suggests an accelerating transition from physical to digital media.
+    However, the mounting popularity of craft---knitting, sewing, pottery---asserts a central role for skilled handwork
+    in our digital world. How might the study of craft, which sits at the nexus of labor and leisure, reveal promising
+    avenues for design and new possibilities for its interrogation?<br/><br/>
+
+    Drawing on fieldwork conducted in both a knitting guild and bookbinding workshop, I will discuss how different
+    craft materials, digital or otherwise, suggest design opportunities. Across these examples, traces of craftsmanship,
+    wear and decay evoke shared narratives and confer valued status. I further explore these issues in a series
+    of design interventions intended to prompt responses to the process and products of handwork. For example, I
+    designed and developed Spyn, mobile phone software that associates digital records (audio/visual media, text,
+    and geographic data) with physical locations on knit fabric. With Spyn, knitters transformed marked stitches
+    into meaningful expressions for communicating with recipients: a vest became a "puzzle" and a fingerless glove
+    a "travel journal." Through this work, I discuss the potential of digital technology to enrich handwork by imbuing
+    it with additional symbolic value and emotional connotations. Moreover, I argue that digital media can be designed
+    for longevity by incorporating material traces of personal investment. Based on these insights, I suggest new
+    directions for human-centered design that emphasize the entanglement of social and material practices.'
+  bio: Daniela K. Rosner is a Postdoctoral Fellow in the Program in Science, Technology and Society (STS) at Stanford
+    University where she examines the role repair practices play in generating changes in design and engineering.
+    In the fall of 2013, she will join the University of Washington's Department of Human Centered Design and Engineering
+    as an assistant professor. Her research combines design, computing and fieldwork to reveal the social conditions
+    and cultural values that shape and are shaped by digital technology. She has taught interaction design at the
+    California College of the Arts (CCA) and worked in design research at Microsoft Research, Adobe Systems, Nokia
+    Research and as an exhibit designer at several museums, including the Adler Planetarium and Astronomy Museum.
+    She holds a Ph.D from UC Berkeley's School of Information, a M.S. in Computer Science from the University of
+    Chicago, and a B.F.A. from the Rhode Island School of Design in Graphic Design. Daniela is also a regular columnist
+    for Interactions Magazine, a bimonthly publication of ACM SIGCHI. In 2010, she was named an Anita Borg Memorial
+    Scholar.
+  speaker_url: http://www.danielarosner.com
+  date: '2013-05-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-05-10
+  photo: true
+- speaker: Jesse Cirimele
+  affiliation: Stanford University
+  title: Dynamic Procedure Aids Support Rapid Assimilation of Information
+  abstract: 'Checklist usage can increase performance in complex, perilous domains. While paper checklists are valuable,
+    they are static, slow to access, and show both too much and too little information. In response, we introduce
+    the Dynamic Procedure Aids approach. Dynamic Procedure Aids address four key problems in checklist usage: ready
+    access to the aids, rapid assimilation of their content,  professional acceptance of their use in medical procedures,
+    and the limited attention available to their users. To understand the efficacy of Dynamic Procedure Aids for
+    crisis response, we created dpAid, a software system for crisis medicine. dpAid''s design was based on more
+    than a year of observing medical teams responding to simulated crises. Dynamic Procedure Aids are assessed with
+    three narrative simulations. A study compared Dynamic Procedure Aids, paper, and no aid conditions, finding
+    that participants with Dynamic Procedure Aids performed significantly better than with paper or no aid.
+
+    <br/> <br/>
+
+    Focussing on rapid assimilation of content, Health professionals were evaluated on 5 different designs of aids
+    created to help cardiac arrest response. This study shows that dpAid was a clear winner in terms of response
+    time for information lookup. In addition eye-tracking data can help explain performance and help improve designs.
+    Finally, Data-driven design guidelines for checklists and cognitive aids are given.'
+  bio: Jesse Cirimele is a PhD candidate in Computer Science at Stanford University with a focus on Human-Computer
+    Interaction. Jesse has Bachelors degrees in cognitive science and mathematics from UCSD. His previous research
+    has investigated decision support in crisis medical care, adaptive mobile interfaces, mobile health interventions,
+    and improved browser history interfaces.
+  video_id: k3IMeYP9LBk
+  date: '2013-05-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-05-17
+  photo: false
+- speaker: Ranjitha Kumar
+  affiliation: Stanford University
+  title: Design Mining the Web
+  abstract: "<span class=\"paperSummary\">\n The billions of pages on the Web today provide an opportunity to understand\n\
+    \    design practice on a truly massive scale: each page comprises a concrete\n    example of visual problem\
+    \ solving, creativity, and aesthetics. In recent\n    years, data mining and knowledge discovery have revolutionized\
+    \ the Web,\n    driving search engines, advertising platforms, and recommender systems that\n    are used by\
+    \ billions of people every day. However, data mining traditionally\n    focuses on the <span style=\"font-style:italic;\"\
+    >content</span> of Web pages, ignoring how that content is\n    <span style=\"font-style:italic;\">presented</span>.\
+    \ What can we learn from mining <span style=\"font-style:italic;\">design</span>?\n\n<br><br>\nThis thesis presents\
+    \ Webzeitgiest, a scalable platform for Web design\n        mining. Webzeitgeist consists of a repository of\
+    \ pages processed into\n        data structures that facilitate large-scale design knowledge\n        extraction.\
+    \ With Webzeitgeist, users can find, understand, and leverage\n        visual design data in Web applications.\
+    \ In this talk, I'll demonstrate\n        how software tools built on top of Webzeitgeist can be used to\n \
+    \       dynamically curate design galleries, search for design alternatives,\n        retarget content between\
+    \ page designs, and even predict the semantic\n        role of page elements from design data.\n<br><br>\nAs\
+    \ more and more creative work is done digitally and shared in the cloud,\n        Webzeitgeist provides a concrete\
+    \ illustration of how design mining\n        principles can be applied to benefit content creators and consumers.\n\
+    <br><br>\nTo learn more, visit <a href=\"http://webzeitgeist.stanford.edu\">webzeitgeist.stanford.edu</a>.\n\
+    \n        </span>"
+  bio: "<span class=\"paperSummary\">\n            Ranjitha Kumar is a PhD candidate in the Computer Science Department\
+    \ at Stanford University, where she builds principled, data-driven tools for amplifying human creativity in\
+    \ design. Her work has received best paper awards or nominations at both of the premiere HCI conferences (<span\
+    \ style=\"font-style:italic;\">CHI</span> and <span style=\"font-style:italic;\">UIST</span>), and been recognized\
+    \ by the machine learning community through invited papers at <span style=\"font-style:italic;\">IJCAI</span>\
+    \ and <span style=\"font-style:italic;\">ICML</span>. She is the recipient of the 2011 Google PhD Fellowship\
+    \ in Design Development, and holds a BS in Computer Science from Stanford.\n        </span>"
+  video_id: or8OHjkvn4k
+  date: '2013-05-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-05-24
+  photo: false
+- speaker: Nicolas Kokkalis
+  affiliation: Stanford University
+  title: Managing Personal Information with Private, Accountable Crowdsourcing
+  abstract: "Crowd-powered systems combine the power of human judgment and creativity with the speed and precision\
+    \ of computers. These systems can efficiently help people be more productive in ways that no single human assistant\
+    \ or computer program can do alone.\rUnfortunately, crowd-workers may not be able to help people manage personal\
+    \ information unless they have access to it and people may feel uncomfortable sharing such private data with\
+    \ online workers. I introduce privacy and accountability techniques for parsimoniously sharing private data\
+    \ with online workers, and provide experimental evidence that people can be more productive with the assistance\
+    \ of the crowd. These techniques develop crowdsourcing as a platform so that it is trustworthy and responsive\
+    \ enough to be integrated to personal information management. \rThe work presented in this talk develops these\
+    \ ideas through two crowd-powered systems. The first, TaskGenies, is a task list that automatically breaks users'\
+    \ tasks down into actionable steps that they can complete one at a time. New tasks are decomposed through a\
+    \ crowdsourcing algorithm and tasks similar to existing tasks are selected using natural language processing.\
+    \ The second system, EmailValet, is a crowd-powered email client that introduces and applies the valet crowdsourcing\
+    \ technique for a user to share a limited subset of his inbox with an online assistant. The assistant reads\
+    \ the emails they can access and extracts tasks for the user.\rThese systems point to a future where people\
+    \ are personally empowered by the crowd and crowdsourcing can be trusted with people's personal information."
+  bio: Nicolas Kokkalis is a Stanford Ph.D. student graduating this year. His bio can be found <a href="http://www.stanford.edu/~kokkalis/bio">here</a>
+  video_id: pzGhLH_NrH0
+  date: '2013-05-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-05-31
+  photo: false
+- speaker: Genevieve Bell
+  affiliation: Intel
+  title: 'Magical thinking: fear, wonder & technology'
+  abstract: What do Ned Ludd, Mary Shelley and Turing have in common? They all helped shaped our current techno-fears
+    and anxieties. In this talk, Genevieve Bell will reflect on the ways in which we think about, talk about, design,
+    regulate, adopt and resist new technologies.  Drawing on historical accounts, critical science and technology
+    studies, as well as her extensive research, she will tease apart current socio-technical imaginings and provide
+    a historical context for our anxieties. This is NOT a talk about ethnographic fieldwork per se, nor about product
+    development. It is instead a meditation on magic and wonder and on why we might need to consider their place
+    in computer-human relationships.
+  bio: 'Dr. Genevieve Bell is an anthropologist and researcher with 15 years of experience driving innovation in
+    the high tech industry. As the Director of Interaction and Experience Research in Intel Labs, Bell leads a team
+    of social scientists, interaction designers, human factors engineers and computer scientists. This organization
+    researches new computing experiences that are centered around people’s needs and desires. This foundationally
+    shapes and then helps to create new Intel technologies and products. In this team and her prior roles, Bell
+    has fundamentally altered the way Intel envisions and plans its products so that they are centered on people''s
+    needs rather than simply silicon capabilities.
+
+
+    In addition to leading this increasingly important area at Intel, Bell is an accomplished industry commentator
+    on the intersection of culture and technology and has been extensively featured in publications that include
+    Wired, Forbes, The Atlantic, Fast Company, and the Wall Street Journal. In August 2013, Fast Company declared
+    her to be one of the top 25 smartest women on Twitter, where she goes by the handle, @feraldata. She is a regular
+    public speaker and panelist at technology conferences worldwide, sharing myriad insights gained from her extensive
+    international field work and research. In 2010, Bell was named one of Fast Company''s inaugural ''100 Most Creative
+    People in Business.'' Bell is a passionate advocate for the advancement of women in technology and in 2012 was
+    inducted into the Women In Technology International (WITI) hall of fame, as well being honored by the Anita
+    Borg Institute as the 2013 Woman of Vision for Leadership. Her first book, ''Divining the Digital Future: Mess
+    and Mythology in Ubiquitous Computing,'' was co-written with Prof. Paul Dourish of the University of California
+    at Irvine and released in April 2011. Bell is also the recipient of several patents for consumer electronics
+    innovations.
+
+
+    A native of Australia, Bell moved to the United States for her undergraduate studies and graduated from Bryn
+    Mawr in 1990 with a bachelor''s degree in anthropology. She then earned a master''s degree and a doctorate in
+    cultural anthropology from Stanford University where she also taught as an acting lecturer in the Department
+    of Anthropology from 1996-1998. With a father who was an engineer and a mother who was an anthropologist, perhaps
+    Bell was fated to ultimately work for a technology company, joining Intel in 1998.'
+  video_id: 5aKZwKFFDYw
+  date: '2013-09-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-09-27
+  photo: false
+- speaker: Mike Cafarella
+  affiliation: University of Michigan
+  title: Semiautomatic Spreadsheet Extraction
+  abstract: 'Spreadsheets have evolved into a "Swiss Army Knife" for data management that allows non-experts to
+    perform many database-style tasks. As a result, spreadsheet files are generally popular, easy for humans to
+    understand, and contain interesting data on a wide range of topics. Spreadsheets'' data should make them a prime
+    target for integration with other sources, but their lack of explicit schema information makes doing so a painful
+    and error-prone task.
+
+
+    We propose a two-phase semiautomatic approach for extracting relational data from spreadsheets. Unlike past
+    approaches, it is domain-independent and requires no up-front user guidance in the form of topic-specific schemas,
+    extraction rules, or training examples. In the first phase, an automatic extractor uses hints from spreadsheets''
+    graphical style and recovered metadata to extract data as accurately as possible.  In the second phase, the
+    system asks a human to manually repair any extraction errors; by identifying regions of the dataset that are
+    very similar, the system can amortize human effort over many possible extraction errors.  The result is a system
+    that can obtain 100% correct extractions with substantially less human effort than with a standard technique.
+    In addition to the extraction system, we will present a large-scale portrait of how spreadsheets are used for
+    data management by examining 400,000 spreadsheets crawled from the Web.'
+  bio: Michael Cafarella is an assistant professor in the division of Computer Science and Engineering at the University
+    of Michigan. His research interests include databases, information extraction, data integration, and data mining.
+    He has published extensively in venues such as SIGMOD, VLDB, and elsewhere. Mike received his PhD from the University
+    of Washington, Seattle, in 2009 with advisors Oren Etzioni and Dan Suciu. He received the NSF CAREER award in
+    2011. In addition to his academic work, he costarted (with Doug Cutting) the Hadoop open-source project, which
+    is widely used at Facebook, Yahoo!, and elsewhere.
+  speaker_url: http://web.eecs.umich.edu/~michjc/
+  date: '2013-10-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-10-04
+  photo: true
+- speaker: Dan Cosley
+  affiliation: Cornell
+  title: Big data as both a window and a mirror
+  abstract: 'People create enormous amounts of content in social media such
+
+    as Flickr, Twitter, Facebook, and Blogger -- and because these
+
+    media focus on awareness and current activity, most of this
+
+    content disappears under the sea of the new, never to be seen
+
+    again. In this talk we''ll explore how systems can re-use these
+
+    data to help create computational, social science, and personal
+
+    knowledge. We''ll use case studies around collaboration in Wikipedia,
+
+    making sense of relationships in Facebook, and supporting
+
+    personal reflection using social media to illuminate major themes around
+
+    re-using these past data, including the value of
+
+    multi-method approaches, the need to consider what is left out
+
+    in online contexts, the potential of helping people use these data
+
+    to better understand themselves, and the value of doing work that
+
+    combines research, commercial, and personal interests.'
+  bio: 'Dan Cosley is an assistant professor in information science at Cornell
+
+    University who does research around human-computer interaction and
+
+    social media. His high-level research goal is to build systems that
+
+    leverage people''s pre-existing behavior in digital media to create new
+
+    individual and social goods. These include SuggestBot, a recommender
+
+    system that uses Wikipedia editing behavior and link structure to help
+
+    contributors find articles they are interested in and that the community
+
+    has marked as needing work, and Pensieve, a system that reminds people
+
+    to reminisce and write about the past by sending them prompts based on
+
+    content they have created in social media. This work is supported by a
+
+    2009 NSF CAREER grant. Along the way, he has studied a number of
+
+    domains, including recommender systems, tagging, mobile interaction,
+
+    museum informatics, and online communities. He values interdisciplinary
+
+    research, sees research experience as a core component of undergraduate
+
+    as well as graduate education, and prefers work that makes contributions
+
+    both to academia and to society more broadly. He received his PhD in
+
+    computer science in 2006 from the University of Minnesota under the
+
+    guidance of advisors John Riedl and Loren Terveen.'
+  video_id: gaBdSvT1C3I
+  date: '2013-10-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-10-11
+  photo: false
+- speaker: Hrvoje Benko
+  affiliation: Microsoft Research
+  title: 'Beyond Flat Displays: Interactivity on Any Surface'
+  abstract: "Much of human-computer interaction today is confined to flat, rectangular displays. This has never\
+    \ been more apparent than with the mainstream adoption of touchscreens, where the same flat surface facilitates\
+    \ both the output and the input capabilities of the device. Recent advances in sensing and display technologies\
+    \ enable new modes of interaction that break the traditional boundaries of the screen, potentially enveloping\
+    \ the user's physical environment with interactive content.\n \nIn this talk, I argue that high-fidelity interactivity,\
+    \ through touch and gestures, can be facilitated on every surface and between surfaces. To illustrate my claims\
+    \ I present a series of research projects which demonstrate how depth-sensing cameras can be used to create\
+    \ augmented reality experiences far richer than previously imagined. I discuss how such experiences can be authored\
+    \ and created, and how to achieve high-fidelity interactions with virtual content without requiring the user\
+    \ to wear any additional gear. I draw from experiences in designing several highly publicized projects such\
+    \ as LightSpace, OmniTouch, MirageTable, and IllumiRoom to illustrate the concepts."
+  bio: "Hrvoje Benko is a researcher at Microsoft Research.  He explores novel interactive computing technologies\
+    \ and their impact on human-computer interaction. In particular, his research interests include augmented reality,\
+    \ computational illumination, surface computing, new input form factors and devices, as well as touch and freehand\
+    \ gestural input. He is fascinated by the intersection point where the digital technology world meets the curved,\
+    \ physical, 3D space we live in. He is the author of more than 30 scientific papers and journal articles. For\
+    \ his publications he received the best paper awards at both ACM UIST and ACM SIGCHI. His work has been featured\
+    \ in the mainstream media and on popular technology blogs. In 2010, he worked with Microsoft Hardware to turn\
+    \ one of his research projects into a product called Microsoft Touch Mouse. He received his Ph.D. in Computer\
+    \ Science from Columbia University in 2007 with prof. Steven Feiner.\n \nMore detail can be found on his website:\
+    \  http://research.microsoft.com/~benko/."
+  video_id: pusH8vcT4OI
+  date: '2013-10-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-10-18
+  photo: false
+- speaker: Marc Downie
+  affiliation: OpenEndedGroup
+  title: 'Fieldwork: Digital Art as inquiry in the open studio'
+  abstract: Computers grow more powerful every month, dressed in new interfaces and displays, wielding new algorithms
+    against ever expanding datasets. But the relationships on offer between artist and computer have remained, in
+    many ways, remarkably stable — tools, platforms and communities grow or shrink on timescales of decades. Disciplines,
+    and ultimately industries, often seem content to live on the surface of computation. How can art and the digital
+    catalyze each other? The immense challenges, and equally immense opportunities, for creating with computers
+    demands new tools and programming paradigms for art-making — yet these tools are hard to ground, make or even
+    theorize about. As a practicing artist I have caught glimpses of solutions to this growing dilemma in cinema,
+    performance and installation; each incorporating, but interrogating, techniques drawn from AI, games and computer
+    graphics. I will talk about these sightings in a series of artworks that my group has made that engage photography,
+    notation and large datasets. Ultimately, in an era where science and engineering are becoming increasingly open
+    — open source, open access, and open data — I propose that the practices of artists, scientists and engineers
+    have much more in common than their disciplinary boundaries and traditions might be comfortable with. I suggest
+    a conversation between art, science and the humanities that is both urgent and broad, and one that escapes conventionalized
+    attempts to share values or aesthetics and concentrates instead on commonalities of practice.
+  bio: "Marc Downie studied theoretical physics at Cambridge and artificial intelligence at MIT. He is a co-founder\
+    \ of OpenEndedGroup, an independent digital art collective based in New York, whose pioneering approach to digital\
+    \ art frequently combines three signature elements: non-photorealistic 3D rendering; the incorporation of body\
+    \ movement by motion-capture and other means; and the autonomy of artworks directed or assisted by artificial\
+    \ intelligence. Over the last ten years this group has worked in the broadest variety of media and venues: making\
+    \ art for façade, gallery, dance, stage and cinema; responding to an ever expanding range of materials — drawing,\
+    \ motion capture, photography, music and architecture.   Always in collaboration and always crossing disciplinary\
+    \ boundaries, they enter and exit fields without permission from, and without deference to, established disciplinary\
+    \ structures. \n\nTogether the group has presented their work at Lincoln Center, the New York Film Festival,\
+    \ the Barbican Center, the Hayward Gallery, ICA Boston, Sadler’s Wells, the Festival d’Automne, the Sundance\
+    \ Film Festival, the Detroit Institute of Art, the Rome Film Festival, the Museum of the Moving Image, SITE\
+    \ Santa Fe, EMPAC, MASS MoCA, the MIT Media Lab, ICA London, Jacobs Pillow Dance Festival, the Centre for Contemporary\
+    \ Art (Glasgow), the Kiasma museum, and other venues. OpenEndedGroup has had artists’ residencies at the Isabella\
+    \ Stewart Gardner Museum, the University of Michigan, EMPAC, Le Fresnoy: studio national des arts contemporains,\
+    \ Georgia Tech, Arizona State University, Harvard University, Columbia University, the MIT Media Lab, the Brooklyn\
+    \ Academy of Music/Bell Labs, and UC: Irvine.\n\nThe group will premier a new piece for musicians and stereoscopic\
+    \ animation — Linked Verse — in Bing Hall on December 7."
+  video_id: f3qD39-Xdvo
+  date: '2013-10-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-10-25
+  photo: false
+- speaker: Jeff Atwood
+  affiliation: StackOverflow / Discourse
+  title: Building Social (and Discussion) Software for the Anti-Social
+  abstract: Some important and not-so-intuitive things we learned while building a network of Q&A sites at Stack
+    Exchange, and now forums at Discourse.
+  bio: http://www.codinghorror.com/blog/2004/02/about-me.html
+  video_id: hEc6Eyogb9Y
+  date: '2013-11-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-11-01
+  photo: false
+- speaker: Karim Lakhani
+  affiliation: Harvard
+  title: 'Cumulative Innovation & Open Disclosure of Intermediate Results: Evidence from a Policy Experiment in
+    Bioinformatics'
+  abstract: Recent calls for greater openness in our private and public innovation systems have particularly urged
+    for more open disclosure and granting of access to intermediate works --- early results, algorithms, materials,
+    data and techniques --- with the goals of enhancing overall research and development productivity and enhancing
+    cumulative innovation. To make progress towards understanding implications of such policy changes we devised
+    a large-scale field experiment in which 733 subjects were divided into matched independent subgroups to address
+    a bioinformatics problem under either a regime of open disclosure of intermediate results or, alternatively,
+    one of closed secrecy around intermediate solutions. We observe the cumulative innovation process in each regime
+    with fine-grained measures and are able to derive inferences with a series of cross-sectional comparisons. Open
+    disclosures led to lower participation and lower effort but nonetheless led to higher average problem-solving
+    performance by concentrating these lesser efforts on the most performant technical approaches. Closed secrecy
+    produced higher participation and higher effort, while producing less correlated choices of technical approaches
+    that participants pursued, resulting in greater individual and collective experimentation and greater dispersion
+    of performance. We discuss the implications of such changes to the ongoing theory, evidence and policy considerations
+    with regards to cumulative innovation.
+  bio: Karim R. Lakhani is the Lumry Family Associate Professor of Business Administration at the Harvard Business
+    School and the Principal Investigator of the Harvard-NASA Tournament Lab at the Institute for Quantitative Social
+    Science. He specializes in the management of technological innovation in firms and communities. His research
+    is on distributed innovation systems and the movement of innovative activity to the edges of organizations and
+    into communities. He has extensively studied the emergence of open source software communities and their unique
+    innovation and product development strategies. He has also investigated how critical knowledge from outside
+    of the organization can be accessed through innovation contests. Currently Professor Lakhani is investigating
+    incentives and behavior in contests and the mechanisms behind scientific team formation through field experiments
+    on the TopCoder platform and the Harvard Medical School.
+  video_id: _tjG_L_Qc-A
+  date: '2013-11-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-11-08
+  photo: true
+- speaker: Brian Bailey
+  affiliation: UIUC
+  title: Design Thinking Tools for the Individual, Group and Community
+  abstract: "Software tools serve a critical role in modern design thinking, from collecting inspirational materials\
+    \ on the Web to implementing the selected prototype. Despite many advances in recent years, existing tools still\
+    \ struggle to address the needs of users engaged in design thinking. For example, a tenet of design thinking\
+    \ is to generate multiple alternatives, yet the interface representations used in existing design tools do not\
+    \ effectively support this behavior. \nIn this talk, I will describe the inspiration for and the design and\
+    \ evaluation of several recent research projects that address problems and opportunities relevant to design\
+    \ thinking for the individual, group and community. The contributions of these projects include (i) the use\
+    \ of interactive spatial maps to organize design alternatives, enabling users to project meaning onto their\
+    \ exploration; (ii) an interactive visualization of design process that enables the user to capture and extract\
+    \ lessons and patterns from prior design activity; (iii) an on-demand method for generating structured feedback\
+    \ on visual designs using a crowd of non-experts; and (iv) an interface to aid design thinking in distributed\
+    \ user interface design discussions. The talk will include critical reflections on these projects and conclude\
+    \ with pathways for future work."
+  bio: Brian Bailey is an Associate Professor in the Department of Computer Science at the University of Illinois,
+    where he has been on the faculty since 2002. He conducts research and teaches graduate and undergraduate courses
+    on user interface design and human-computer interaction. Dr. Bailey was a visiting researcher at Microsoft Research
+    in 2008-2009. He earned a B.S. in Computer Science from Purdue University in 1993 and an M.S. and Ph.D. from
+    the University of Minnesota in 1997 and 2002, respectively. His research interests include creativity support
+    tools, design studies, crowdsourcing, and attention management. He holds affiliate academic appointments in
+    Human Factors, the Beckman Institute, and the Graduate School of Library and Information Science. Dr. Bailey
+    received the NSF CAREER award in 2007. His research has been supported by the NSF, Microsoft, Google, and Ricoh
+    Innovations.
+  video_id: TOSrbmXsn20
+  date: '2013-11-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-11-15
+  photo: false
+- speaker: Daniel Wigdor
+  affiliation: University of Toronto
+  title: 'Zero-Latency Interfaces: Why we Care, How We''re Building Them'
+  abstract: Latency is a scourge which has long plagued interactive computing. In this talk, I will describe how
+    my team at the University of Toronto and Tactual Labs have been working to banish it once and for all. First,
+    by studying human perception of latency, and discovering that traditional "good enough" measures are two-orders
+    of magnitude worse than previously thought. Second, by developing all-new touch sensing technology, capable
+    of sub-millisecond response times. Third, by recognizing that traditional interactive computing architectures
+    intended to enable good software engineering create Moore's-law proof bottlenecks. Fourth, by re-architecting
+    modern hardware and operating systems to overcome these bottlenecks, while leaving the developer experience
+    unchanged for application designers. From these and other innovations, we hope to banish latency once and for
+    all, to finally provide truly zero-latency interaction experiences.
+  bio: Daniel Wigdor is an assistant professor of computer science and co-director of the Dynamic Graphics Project
+    at the University of Toronto. His research is in the area of human-computer interaction, with major focuses
+    on the architecture of highly-performant UI's, on development methods for ubiquitous computing, and on post-WIMP
+    interaction methods. Before joining the faculty at U of T in 2011, Daniel was a researcher at Microsoft Research,
+    the user experience architect of the Microsoft Surface Table, and a company-wide expert in Natural User Interfaces.
+    Simultaneously, he served as an affiliate assistant professor in both the Department of Computer Science & Engineering
+    and the Information School at the University of Washington. Prior to 2008, he was a fellow at the Initiative
+    in Innovative Computing at Harvard University, and conducted research as part of the DiamondSpace project at
+    Mitsubishi Electric Research Labs. He is also the co-founder of Iota Wireless, a startup dedicated to the commercialization
+    of his research in mobile-phone gestural interaction, and Tactual Labs, a startup dedicated to the commercialization
+    of his research in high-performance, low-latency user input.
+  date: '2013-11-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-11-22
+  photo: false
+- speaker: Aleksandra Sarcevic
+  affiliation: Drexel University
+  title: Supporting Fast-Response Medical Teams through Interactive Information Displays
+  abstract: 'Despite growing use of advanced technologies in healthcare, trauma resuscitation—a high-risk, fast-paced,
+    and information-laden process of treating severely injured patients in a dedicated facility in the emergency
+    department—remains one of the few settings that lack IT support and depend on paper artifacts. To bridge this
+    paper-digital gap, our multidisciplinary research group has studied the work of resuscitation teams over the
+    past seven years. Our long-term research goal has been the design and development of innovative approaches for
+    real-time presentation of process information to support situation awareness and coordination of these fast-response
+    medical teams.
+
+
+    In this talk, I will first highlight findings from a series of studies we performed in a pediatric trauma center
+    to derive system requirements. I will then describe how we designed and evaluated an information display prototype
+    through an iterative design process combined with rapid prototyping and user participation. Although our findings
+    showed the potential for information displays in this setting, the process also revealed several design tensions
+    that guided our designs for interdisciplinary teamwork in a safety-critical environment. For instance, we found
+    that teams'' attitudes towards the system shifted as the design went from personalized to common displays or
+    when the context-specific information changed from state-based to checklist-based presentation. I will conclude
+    by discussing these and other issues relevant to the use of IT for assisting dynamic work processes such as
+    emergency medical resuscitations.'
+  bio: 'Aleksandra Sarcevic is an Assistant Professor of Information Science at the College of Computing and Informatics
+    at Drexel University, Philadelphia, Pennsylvania. Her research interests are in computer supported cooperative
+    work and medical informatics, with a focus on ethnographic studies of practice and coordination in safety-critical
+    medical settings that inform technology design and implementation. Her recent work is in the area of emergency
+    medical resuscitations, where she hopes to reduce errors and increase teamwork efficiency by introducing a series
+    of technological interventions. Aleksandra''s research is supported by the National Institutes of Health (NIH)
+    and the National Science Foundation (NSF). She was awarded a 2013 National Science Foundation Early CAREER Grant
+    to continue her work on information technology design and development for fast-response medical teams.
+
+
+    Prior to her appointment at Drexel, Aleksandra was a Postdoctoral Research Associate at the School of Communication
+    and Information (SC&I) at Rutgers University, where she also completed her Ph.D. in October 2009. In 2010-2011,
+    Aleksandra was a visiting assistant professor at the University of Colorado, Boulder, where she worked with
+    Professor Leysia Palen on the Project EPIC.'
+  video_id: 4J9Db04bOP8
+  date: '2013-12-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2013-12-06
+  photo: false

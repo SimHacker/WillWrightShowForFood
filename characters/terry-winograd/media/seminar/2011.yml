@@ -1,0 +1,894 @@
+# The Stanford HCI seminar (CS547), 2011: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2011
+talks:
+- speaker: Shumin Zhai
+  affiliation: IBM Almaden Research Center
+  title: '"Progressive User Interfaces" and the journey of research, design, and development of touch screen gesture
+    keyboard'
+  abstract: "<p>Ease and efficiency are two critical qualities of user interfaces. Ideally an interface simultaneously\
+    \ possesses both. However the different cognitive bases to easy and efficient interactions make it difficult\
+    \ to support both in the same user interface design. In the consumer market, interface designs are often made\
+    \ as easy as possible at the cost of long term interaction efficiency. I will illustrate this dilemma in the\
+    \ current generation of touch screen products such as the iPhone. In my view, by systematically designing and\
+    \ utilizing stroke gestures,  many opportunities exist on designing \"progressive user interfaces\" which shift\
+    \ the user from easy to efficient interaction.</p>\r\n\r\n<p>From this perspective, I will review some of the\
+    \ key concepts, methods, and milestones in the <a href=\"http://bit.ly/SWRes\">ShapeWriter project</a> that\
+    \ started from a research idea, developed into a company, generated enthusiastic reception from early adopters,\
+    \ and in the process pioneered gesture keyboard, a new information input paradigm that facilitates progression\
+    \ from ease to efficiency in interaction.</p>"
+  bio: <p>Shumin Zhai  is a research scientist interested in both foundational issues of user interfaces (e.g. laws
+    of action and the cognitive aspect of gesture UI) and practical product and service innovations (e.g. FonePal
+    and the ScrollPoint mouse). He originated and led the ShapeWriter project that pioneered the touchscreen gesture
+    keyboard paradigm. He has published over 100 research papers, received about 30 patents, and contributed to
+    multiple IBM Research Division Accomplishments. His work has been reported in over 100 articles in the news
+    media including the New York Times and the BBC. He regularly serves on academic boards and committees and is
+    currently the Editor-in-Chief of  ACM Transactions on Computer-Human Interaction. He has been a visiting professor
+    and lectured at various universities in the US, Europe and China. Among the first to enter universities through
+    the competitive national entrance examination in 1977 after the 10 year Cultural Revolution, Shumin started
+    his academic and research career in China in 1984 after receiving his master's degree. He earned his Ph.D. degree
+    at the University of Toronto in 1995.  In 2006, he was named one of ACM's inaugural class of Distinguished Scientists.
+    In 2010 he was named a Fellow of the ACM and Member of the CHI Academy.</p>
+  video_id: GgoSFY_vgFA
+  speaker_url: http://www.almaden.ibm.com/u/zhai
+  date: '2011-01-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-01-07
+  photo: true
+- speaker: Fred Turner
+  affiliation: Department of Communication, Stanford University
+  title: 'Burning Man at Google: A Cultural Infrastructure for New Media Production?'
+  abstract: "<p>\r\nEvery August for more than a decade, thousands of information technologists and other knowledge\
+    \ workers have trekked out into a barren stretch of alkali desert and built a temporary city devoted to art,\
+    \ technology and communal living: Burning Man. Drawing on archival research, participant observation, and interviews,\
+    \ this talk explores the ways that Burning Man's bohemian ethos supports new forms of production emerging in\
+    \ Silicon Valley and especially at Google. It shows how elements of the Burning Man world -- including the building\
+    \ of a socio-technical commons, participation in project-based artistic labor, and the fusion of social and\
+    \ professional interaction -- help shape and legitimate the collaborative manufacturing processes driving the\
+    \ growth of Google and other firms. The paper thus develops the notion that Burning Man serves as a key cultural\
+    \ infrastructure for the Bay Area's new media industries.\r\n</p>"
+  bio: "<p>\r\nFred Turner is an Associate Professor of Communication at Stanford. His research focuses on media,\
+    \ technology and cultural change in American history. He is the author most recently of the award-winning cultural\
+    \ history of computing, <cite>From Counterculture to Cyberculture</cite>, in which he traced the impact of the\
+    \ social upheavals of the 1960s on the technological innovation of the 1990s. Before coming to Stanford, he\
+    \ taught Communication at Harvard University's John F. Kennedy School of Government and MIT's Sloan School of\
+    \ Management. He also worked for ten years as a journalist. He has written for publications ranging from the\
+    \ <cite>Boston Globe Sunday Magazine to Nature</cite>. Turner holds a Ph.D. in Communication from the University\
+    \ of California, San Diego, as well as an MA in English and American Literature from Columbia University. \r\
+    \n</p>"
+  video_id: _TSIhOyXk5M
+  speaker_url: http://www.stanford.edu/group/fredturner/cgi-bin/drupal/
+  date: '2011-01-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-01-14
+  photo: true
+- speaker: David Ayman Shamma
+  affiliation: Internet Experiences Group, Yahoo! Research
+  title: 'Staying together: Understanding People and Media in Synchronous Connected Systems'
+  abstract: "<p>\r\nThe things we do together spawn conversations; gathering with our\r\nfriends and families to\
+    \ watch programs, concerts, and events, we share\r\nthe experience through backchannel conversations, social\
+    \ asides and\r\nmutual displays of agreement and disagreement. How do these sharing of\r\nexperiences in turn\
+    \ shape how we understand the actual event? This\r\ntalk presents real-world applications designed to facilitate\r\
+    \nsynchronous conversations while sharing media. First,  I will present\r\nZync, a system for synchronized video\
+    \ sharing over instant messaging;\r\nin effect this is conversational video on demand. From observing how a\r\
+    \nYouTube video is shared within a conversation, we develop methods for\r\nmedia segmentation and summarization.\
+    \ Second, I will examine how\r\npeople use status updates, such as on Twitter, while they watch live\r\nevents\
+    \ on TV. By accounting for temporal and conversational features,\r\none can use tweets to segment a long political\
+    \ debate into logical\r\nquestions. I will also describe new methods for retrieving\r\nconversationally salient,\
+    \ not document salient, terms.  Finally, I\r\nwill show how using implicit conversational data can outperform\r\
+    \nexplicit annotations in automated classification tasks for online\r\nvideos. Throughout the talk, I will discuss\
+    \ how these examples extend\r\nonline infrastructures to build highly connected experiences.\r\n</p>"
+  bio: "<p>\r\nDavid Ayman Shamma is a research scientist in the Internet Experiences\r\ngroup at Yahoo! Research.\
+    \ He researches synchronous environments and\r\nconnected experiences both online and in-the-world. Focusing\
+    \ on\r\ncreative expression and sharing frameworks, he designs and prototypes\r\nsystems for multimedia-mediated\
+    \ communication, as well as, develops\r\ntargeted methods and metrics for understanding how people communicate\r\
+    \nonline in small environments and at web scale. Ayman is the creator\r\nand lead investigator on the Yahoo!\
+    \ Zync project.  Additionally, Ayman\r\ncreates media art installations that have been reviewed by The New\r\
+    \nYork Times, International Herald Tribune, and Chicago Magazine and\r\nexhibited internationally, including\
+    \ Second City Chicago, the Berkeley\r\nArt Museum, SIGGRAPH ETECH, Chicago Improv Festival, and Wired\r\nNextFest/NextMusic.\r\
+    \n</p>\r\n<p>\r\nAyman holds a B.S./M.S. from the Institute for Human and Machine\r\nCognition at The University\
+    \ of West Florida and a Ph.D. in Computer\r\nScience from the Intelligent Information Laboratory at Northwestern\r\
+    \nUniversity. Before Yahoo!, he was an instructor at the Medill School\r\nof Journalism; he has also taught\
+    \ courses in Computer Science and\r\nStudio Art departments. Prior to receiving his Ph.D., he was a\r\nvisiting\
+    \ research scientist for the Center for Mars Exploration at\r\nNASA Ames Research Center.\r\n</p>"
+  video_id: ukSOkW19g-g
+  speaker_url: http://research.yahoo.com/David_Ayman_Shamma
+  date: '2011-01-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-01-21
+  photo: true
+- speaker: Dan Jurafsky
+  affiliation: Departments of Linguistics and Computer Science, Stanford University
+  title: 'It''s Not You, It''s Me: Automatically Extracting Social Meaning from Speed Dates'
+  abstract: "Automatically detecting social intentions from spoken conversation is an\r\nimportant task for social\
+    \ computing, and key for building conversational agents.\r\nWe describe a system that detects whether a speaker\
+    \ is awkward, friendly, or flirtatious\r\nwith above 70% accuracy,  significantly outperforming not only the\
+    \ baseline but also, for\r\nflirtation, outperforming the human interlocutors.  We find that\r\nfeatures like\
+    \ pitch and the use of emotional vocabulary\r\nhelp detect flirtation, collaborative conversational style (laughter,\r\
+    \nquestions) help in detecting friendliness,  and disfluencies help in detecting awkwardness.\r\nIn analyzing\
+    \ why our system outperforms humans, we show that humans are very poor\r\nperceivers of flirtatiousness, and\
+    \ instead often project\r\ntheir own intended behavior onto their interlocutors.\r\nThis talk describes joint\
+    \ work with Dan McFarland (School of Education) and\r\nRajesh Ranganath (Computer Science Department)"
+  bio: "Dan Jurafsky is Professor in the\r\n<A HREF=\"http://www-linguistics.stanford.EDU\"> Department of Linguistics</A>,\r\
+    \nand by courtesy  in the\r\n<A HREF=\"http://www.cs.stanford.EDU\"> Department of Computer Science</A>,\r\n\
+    at\r\n<A HREF=\"http://www.stanford.edu\">Stanford University</A>.\r\nFrom 1996-2003 he was on the faculty of\r\
+    \nthe <A HREF=\"http://www.colorado.edu\">University of Colorado, Boulder</A>.\r\nDan received a B.A in Linguistics\
+    \ in 1983 and a Ph.D. in Computer Science\r\nin 1992, both from the University of California at Berkeley, and\
+    \ was\r\na postdoc 1992-1995 at the\r\n<A HREF=\"http://http.icsi.berkeley.edu/\">International Computer Science\
+    \ Institute</A>.\r\nHe is the recipient of a\r\n<a href=\"http://www.macfound.org/site/c.lkLXJ8MQKrH/b.959463/k.9D7D/Fellows_Program.htm\"\
+    >\r\n2002 MacArthur Fellowship</a>, and is the co-author\r\nwith Jim Martin of the widely-used textbook\r\n\
+    <a href=\"http://www.cs.colorado.edu/~martin/slp2.html\">\r\n\"Speech and Language\r\nProcessing\"</a>.\r\n\
+    He has research interests throughout computational linguistics;\r\nrecent topics include the induction of meaning,\r\
+    \nmachine translation,  the role of probability in\r\nhuman language processing, the application of natural\
+    \ language processing to\r\nsocial science topics including social psychology and the sociology of science,\r\
+    \nand the linguistics of food."
+  video_id: SIsHLM_-vWk
+  speaker_url: http://www.stanford.edu/~jurafsky/
+  date: '2011-01-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-01-28
+  photo: true
+- speaker: Niki Kittur
+  affiliation: HCI Institute, Carnegie Mellon University
+  title: 'Combining Minds: Making Sense of Information Together'
+  abstract: "<p>The amount of information available to individuals today is enormous and rapidly increasing. Continued\
+    \ progress in science, education, and technology is fundamentally dependent on making sense of and finding insights\
+    \ in overwhelming amounts of data. However, human cognition, while unparalleled at discovering patterns and\
+    \ linking seemingly-disparate concepts, is also limited in the amount of information it can process at once.\
+    \ One promising solution to this problem is through social collaboration, in which groups of individuals collaborate\
+    \ to produce knowledge and solve problems that exceed a single individual's cognitive capacity. Emerging online\
+    \ paradigms that aggregate the efforts of many individuals -- such as Digg, <a href=\"http://del.icio.us/\"\
+    >del.icio.us</a>, Wikipedia, and Mechanical Turk -- are existence proofs of the power of collective intelligence.\
+    \ However, what makes these systems successful, and what will the next generation of systems look like?</p>\r\
+    \n \r\n<p>Here I describe a series of studies examining harnessing the power of the crowds for complex and creative\
+    \ information processing tasks in Wikipedia, Mechanical Turk, and beyond. I also present research into visualization\
+    \ and machine learning tools aimed at increasing the effectiveness of these systems. Finally, I discuss early\
+    \ forays into extending social collaboration to support insight and discovery.</p>"
+  bio: "<p>\r\nAniket Kittur is an assistant professor in the Human-Computer Interaction Institute at Carnegie Mellon\
+    \ University.  He received his Ph.D. from UCLA in cognitive psychology and did his undergraduate work at Princeton\
+    \ University in psychology and computer science. His research focuses on understanding and augmenting how humans\
+    \ make sense of large amounts of information.  At the group level he studies the dynamics of social collaborative\
+    \ systems such as Wikipedia and Amazon's Mechanical Turk, and how visualization and machine learning tools can\
+    \ increase their effectiveness.  At the individual level, his research interests center on human information\
+    \ processing in categorization, schema induction, and memory.  His research employs multiple complementary techniques,\
+    \ including empirical experiments, statistical and computational modeling, visualization, data mining, and machine\
+    \ learning.\r\n \r\n</p>"
+  video_id: X9li45j7HPk
+  speaker_url: http://kittur.org/
+  date: '2011-02-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-02-04
+  photo: true
+- speaker: Ed Chi
+  affiliation: Google Research
+  title: Building Social Recommenders for Delicious and Twitter
+  abstract: "<p>\r\nInformation search and discovery engines now rely on not just personalized models of interests,\
+    \ but also the social cues created by a large number of people. The attention traces left behind by people are\
+    \ valuable navigational signposts for building social recommenders.  We can take advantage of the fact that\
+    \ these traces are being generated in a social context, with networks of friends and friends-of-friends as potential\
+    \ audiences and transceivers.  In this talk, I will talk about the use of these cues in two systems: \r\n</p>\r\
+    \n\r\n<p>\r\nFirst, in <a href=\"http://mrtaggy.com/\">MrTaggy.com</a>, we used the social cues from social\
+    \ bookmarks sites. Social tagging arose out of the need to organize found information that is worth revisiting.\
+    \ The collective behavior of users who tagged contents offer a good basis for recommendation engines.  We used\
+    \ information theory and probabilistic graph models to pre-compute recommendations, and evaluated this exploratory\
+    \ browsing system in the lab using end-user learning metrics.\r\n</p>\r\n\r\n<p>\r\nSecond, in <a href=\"http://zerozero88.com/\"\
+    >Zerozero88.com</a>, we constructed a tweet recommender for Twitter users. In a modular approach, we explored\
+    \ three separate dimensions in designing such a recommender: content sources, topic interest models for users,\
+    \ and social voting. We evaluated the system by having twitter users rank the recommendations we gave them over\
+    \ a 3 week period.  The results show how recommenders can profitably integrate social cues.\r\n</p>\r\n\r\n\
+    <p>\r\n(joint work with Jilin Chen and Rowan Nairn)\r\n</p>"
+  bio: "<p>\r\nEd H. Chi is a Research Scientist at Google Research in Mountain View, California.  Very recently,\
+    \ he was the Area Manager and a Principal Scientist at Palo Alto Research Center's Augmented Social Cognition\
+    \ Group. He led the group in understanding how Web2.0 and Social Computing systems help groups of people to\
+    \ remember, think and reason. Ed completed his three degrees (B.S., M.S., and Ph.D.) in 6.5 years from University\
+    \ of Minnesota, and has been doing research on user interface software systems since 1993. He has been featured\
+    \ and quoted in the press, including the Economist, Time Magazine, LA Times, and the Associated Press.\r\n</p>\r\
+    \n<p>\r\nWith 20 patents and over 80 research articles, his most well-known past project is the study of Information\
+    \ Scent --- understanding how users navigate and understand the Web and information environments. Most recently,\
+    \ he led a group of researchers at PARC to understand the underlying mechanisms in online social systems such\
+    \ as Wikipedia and social tagging sites. He has also worked on information visualization, computational molecular\
+    \ biology, ubicomp, and recommendation/search engines. He has won awards for both teaching and research. In\
+    \ his spare time, Ed is an avid Taekwondo martial artist, photographer, and snowboarder.\r\n</p>"
+  video_id: im4OoFi4oc4
+  speaker_url: http://www-users.cs.umn.edu/~echi/
+  date: '2011-02-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-02-11
+  photo: true
+- speaker: Mike Frank
+  affiliation: Psychology, Stanford
+  title: 'Numbers as tools for thinking: cross-cultural studies of numerical representations and routines'
+  abstract: "<p>\r\nWhat is the relationship between language and thought? Traditional approaches to this question\
+    \ have staked out extreme positions: either that language determines the shape of the thoughts you can entertain,\
+    \ or else that natural language is only an overlay on top of a more basic \"language of thought.\"  My work\
+    \ in the domain of numerical cognition supports a middle view: that language is a tool that can help with complex\
+    \ cognitive tasks, and that the  structure of linguistic representations matters immensely to how they are used.\
+    \ In this talk, I'll describe cross-linguistic and cross-cultural evidence from Brazil, India, and Papua New\
+    \ Guinea, showing some of the incredible variation in number representations across the world and how these\
+    \ representations affect the numerical cognition of their users. \r\n</p>"
+  bio: "<p>\r\nMichael Frank is Assistant Professor of Psychology at Stanford University. His work focuses on the\
+    \ interactions between language and cognition in both language acquisition and  language use. This work examines\
+    \ both how social cognition and general learning mechanisms help children acquire a language as well as how\
+    \ language in turn helps people think (focusing especially on the case study of exact number). Prior to joining\
+    \ the faculty at Stanford, he did his PhD work at MIT in the Department of Brain and Cognitive Sciences. \r\n\
+    </p>"
+  video_id: z4ikTCTAAHU
+  speaker_url: http://www.stanford.edu/dept/psychology/cgi-bin/drupalm/mcfrank
+  date: '2011-02-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-02-18
+  photo: true
+- speaker: Yvonne Rogers
+  affiliation: Open University
+  title: Designing in the Wild
+  abstract: There have been several turns in Interaction Design. Most notable has been 'a turn to the social', 'a
+    turn to design' and a 'turn to experience'. Each has called for a new way of framing research and conceptualizing
+    its discourse. Rcently, there has been a move towards doing everthing 'in the wild'; be it deploying and evaluating
+    new technologies in situ or observing whatever is happening out there. As part of this 'turn to messiness' I
+    will discuss what it means to design in the wild -- illustrating the new discoveries that can be achieved together
+    with the tensions and challenges that can arise when giving up control.
+  bio: "<p>\r\nYvonne Rogers is a professor of Human-Computer Interaction in the Computing Department at the Open\
+    \ University, where she directs the Pervasive Interaction Lab. From 2003-2006 she had a joint position in the\
+    \ School of Informatics and Information Science at Indiana University (US). Prior to that she was a professor\
+    \ in the former School of Cognitive and Computing Sciences at Sussex University. She has also been a Visiting\
+    \ Professor at Stanford, Apple, Queensland University and UCSD. Her research focuses on augmenting and extending\
+    \ everyday, learning and work activities with a diversity of interactive and novel technologies. Central to\
+    \ her work is a critical stance towards theory and conceptual frameworks. She was one of the principal investigators\
+    \ on the UK Equator project (2000-2007), where she pioneered and experimented with ubiquitous learning. She\
+    \ has published widely, beginning with her PhD work on graphical interfaces in the early 80s to her most recent\
+    \ work on public visualizations and behavioral change. She is one of the authors of the bestselling textbook\
+    \ 'Interaction Design; Beyond Human-Computer Interaction' and more recently instigated the manifesto, sponsored\
+    \ by Microsoft Research, 'Being Human: Human Computer Interaction in the Year 2020'.\r\n</p>"
+  video_id: 0t3gYfZMpKg
+  speaker_url: http://mcs.open.ac.uk/yr258/
+  date: '2011-02-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-02-25
+  photo: true
+- speaker: Susan Wyche
+  affiliation: Computing Innovation Fellow at Virginia Tech's Center for Human-Computer Interaction
+  title: 'Transnational Design: Exploring the Local and the Global in HCI'
+  abstract: Accelerated movements of technologies have generated an understanding of place and community that can
+    no longer be considered in purely local terms. However, HCI research tends to focus on local, place-based scenarios,
+    overlooking the new forms of interconnectedness resulting from flows of people and technology from one geographic
+    location to another.  In this talk I draw from prior and ongoing research projects to illustrate why technology
+    use must be considered in a national context, but also a transnational context. First, I present the design
+    and deployment of an application that supports Muslims' prayer practice. Findings from this project demonstrate
+    how religious uses of technology reveal the interconnectedness of ICTs and the people who use them. Second,
+    I present results from a study examining how professionals living and working in Nairobi, Kenya, use computers
+    in their everyday lives. I describe the constraints participants encountered when using ICTs to communicate
+    with co-workers in developed countries. Findings from this work demonstrate that ICT access is an issue not
+    confined to developing countries, but one that also had local implications. Throughout this talk I discuss the
+    design and methodological implications this work has for HCI research.
+  bio: "<p>\r\nSusan Wyche is a <a href=\"http://cifellows.org/\">Computing Innovation Fellow (CI Fellow)</a> at\
+    \ Virginia Tech's <a href=\"http://www.hci.vt.edu/\">Center for Human-Computer Interaction</a>. Her research\
+    \ focuses on human-computer interaction, design and cultural studies of technology. In her dissertation, Wyche\
+    \ used religion as a lens to understand how alternative worldviews can inform design. She has explored how Muslims\
+    \ in Atlanta, Charismatic Pentecostals in São Paulo, and Protestant Christians in Nairobi, use mobile phones,\
+    \ computers, and the Internet to support their religious practices. \r\n</p>\r\n\r\n<p>\r\nPrior to coming to\
+    \ VaTech, Wyche received her PhD in Human-Centered Computing from the Georgia Institute of Technology, her master's\
+    \ degree from Cornell University and her undergraduate degree in Industrial Design from Carnegie Mellon University.\
+    \ In addition to her academic pursuits, Wyche has professional design experience, most notably working at Libbey\
+    \ Inc. designing glassware and as a design researcher for S.C. Johnson Inc. She has also worked as a research\
+    \ intern at Microsoft Research, Cambridge (U.K.) and Intel Labs (Berkeley).\r\n</p>"
+  video_id: KaKfN47daDc
+  speaker_url: http://www.susanwyche.com/
+  date: '2011-03-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-03-04
+  photo: true
+- speaker: Elizabeth Gerber
+  affiliation: Segal Design Institute, Mechanical Engineering, Northwestern University
+  title: Technology that Motivates Creative Action
+  abstract: "Creativity is key to our economic and social prosperity. This talk\r\nexplores technology that motivates\
+    \ creativity by influencing emotion,\r\ngoals, and beliefs. I discuss three projects. In the first project I\r\
+    \nintroduce affective computational priming, a new method for\r\nmanipulating affect using digitally embedded\
+    \ stimuli. The second\r\nproject investigates how accomplishing small goals prior to\r\nbrainstorming influences\
+    \ task focus, quality and rate of ideation. The\r\nthird project explores how technology fosters capability\
+    \ and\r\nreceptivity beliefs necessary for creative action. I explore this\r\nrelationship through a design\
+    \ initiative I started with students at\r\nNorthwestern called Design for America."
+  bio: "<p>\r\nDr. Gerber is an expert in creativity, design, technology, and work.  As a professor in the <a href=\"\
+    http://segal.northwestern.edu/\">Segal Design Institute</a> at Northwestern University, she holds an appointment\
+    \ in Mechanical Engineering and by courtesy in Management Science and Industrial Engineering, the Kellogg School\
+    \ of Management, and the School of Education and Social Policy. \r\n</p>\r\n\r\n<p>\r\nDr. Gerber is the principal\
+    \ investigator for the <a href=\"http://www.mech.northwestern.edu_egerber/Creative_Action_Lab.html\">Creative\
+    \ Action Lab</a>, which investigates the role of technology (digital tools and work practices) in supporting\
+    \ individual and group creativity. In her Lab, she applies the behavioral sciences to the design of tools and\
+    \ practices to improve usability and creative performance. Dr. Gerber's Lab publishes work relevant to the design,\
+    \ management, and human computer interaction communities. Dr. Gerber is also the faculty founder of <a href=\"\
+    http://designforamerica.northwestern.edu/\">Design for America</a>, an award winning educational initiative\
+    \ building creative confidence in students through design for local and social impact. \r\n</p>\r\n\r\n<p>\r\
+    \nPrior to joining the Segal Institute at Northwestern, Dr. Gerber was deeply involved in developing the <a\
+    \ href=\"http://dschool.stanford.edu/\">Hasso Plattner Institute of Design</a> (or d.school) at Stanford University.\
+    \  She received a BA from Dartmouth College, a MS in Product Design and a PhD in Management Science and Engineering\
+    \ from Stanford University.\r\n</p>"
+  video_id: 05hhIToQJhs
+  speaker_url: http://www.mech.northwestern.edu/egerber/www.mech.northwestern.edu_egerber/About.html
+  date: '2011-03-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-03-11
+  photo: true
+- speaker: Thad Starner
+  affiliation: College of Computing, Georgia Tech
+  title: 'Wearable Computing:  Assimilating the Next Generation of ''Borg'
+  abstract: "Wearable computing is now a part of everyday life.  Bluetooth\r\nheadsets, iPods, and smart phones\
+    \ are commonly worn in public and have\r\nmuch of the functionality demonstrated by early researchers in the\r\
+    \nfield.  What is the next step?  In this talk, I will describe some of\r\nthe more unusual and surprising applications\
+    \ currently being explored\r\nat Georgia Tech.  These include Mobile Music Touch (a mobile, wireless\r\nglove\
+    \ that helps a wearer learn new piano melodies without active\r\nattention), BrainSign (a Brain Computer Interface\
+    \ effort which\r\nattempts to recognize sign language by scanning the user's motor\r\ncortex), and CHAT (the\
+    \ Cetacean Hearing Augmentation and Telemetry\r\nwearable computer designed for two way communication with Atlantic\r\
+    \nSpotted Dolphins).  I will also describe our ongoing, long-term effort\r\nusing wearable computers as a grand-AI\
+    \ experiment."
+  bio: "<p>Thad Starner directs the Contextual Computing Group at the Georgia\r\nInstitute of Technology where he\
+    \ is an Associate Professor in the\r\nSchool of Interactive Computing.</p>\r\n\r\n<p>\r\nStarner was perhaps\
+    \ the first to integrate a wearable computer into\r\nhis everyday life as a personal assistant, and he coined\
+    \ the term\r\n\"augmented reality\" in 1990 to describe the types of interfaces he\r\nenvisioned at the time.\
+    \  His group's prototypes on mobile\r\ncontext-based search, gesture-based interfaces, mobile MP3 players,\r\
+    \nand mobile instant messaging foreshadowed now commonplace devices and\r\nservices.\r\n</p>\r\n\r\n<p>\r\n\
+    Thad has authored over 100 peer-reviewed scientific publications with\r\nover 100 co-authors on mobile Human\
+    \ Computer Interaction (HCI),\r\npattern discovery, energy harvesting for mobile devices, and gesture\r\nrecognition.\
+    \  He is a founder and current chair of the IEEE Technical\r\nCommittee on Wearable Information Systems, and\
+    \ his work has been\r\ndiscussed on CNN, NPR, the BBC, CBS's 60 Minutes, ABC's 48 Hours, the\r\nNew York Times,\
+    \ and the Wall Street Journal.\r\n</p>\r\n\r\n<p>\r\nThad received a PhD from the MIT Media Laboratory and dual\
+    \ MIT\r\nS.B. degrees in Computer Science and Brain and Cognitive Science.\r\n</p>\r\n<p>\r\nHe is always looking\
+    \ for a good game of table tennis.\r\n</p>"
+  video_id: _V2i_7oX8mw
+  speaker_url: http://www.cc.gatech.edu/~thad
+  date: '2011-04-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-04-01
+  photo: true
+- speaker: Don Norman
+  affiliation: Segal Design Institute, Northwestern University
+  title: Living with Complexity
+  abstract: "<p>\r\nOur lives are too complicated, everyone agrees. Our technology is too\r\ncomplicated: everyone\
+    \ agrees. So why can't pour technology be simple?\r\n</p>\r\n\r\n<p>\r\nComplicated is bad. Complicated means\
+    \ confusing. Complexity is good. Our\r\nlives and activities are complex, so our tools must match the activities.\r\
+    \n</p>\r\n<p>\r\nPeople think they want simplicity, but they are wrong, as evidenced by the\r\nfact that when\
+    \ offered the choice between a very simple product and one with\r\nmore features, they opt for the feature-laden\
+    \ one. We don't want simplicity:\r\nwe want understanding. Complex things can be made understandable: that\r\
+    \nis the role of good design. One solution is modularity, which is why we have\r\nso many different kitchen\
+    \ utensils. Which is why owing a portable computer,\r\na desktop computer, a smart phone, and a pad computer\
+    \ -- all of them --\r\nmakes sense for some people. Each is used for a different reason, in a different\r\n\
+    setting for different purposes.\r\n</p>\r\n\r\n<p>\r\nManaging complexity is a partnership. Designers have to\
+    \ produce things that\r\ntame complexity. But we too have to do our part: we have to take the time to\r\nlearn\
+    \ the structure and practice the skills. This is how we mastered reading and\r\nwriting, driving a car, and\
+    \ playing sports, and this is how we can master our\r\ncomplex tools.\r\n</p>\r\n<p>\r\nComplexity is good.\
+    \ Simplicity is misleading. The good life is complex, rich, and\r\nrewardin--but only if it is understandable,\
+    \ sensible, and meaningful.\r\n</p>"
+  bio: "Don Norman is cofounder of the Nielsen Norman Group, an IDEO fellow, a\r\nTrustee of IIT's Institute of\
+    \ Design in Chicago, and former Vice President of\r\nApple. He is professor emeritus at Northwestern University\
+    \ and the University\r\nof California, San Diego. He is Distinguished Visiting Professor at Korea's\r\nAdvanced\
+    \ Institute of Science and Technology (KAIST). He was awarded the\r\nBenjamin Franklin medal in Computer and\
+    \ Cognitive Science, has honorary\r\ndegrees from the University of Padua (Italy) and the Delft University of\r\
+    \nTechnology (the Netherlands), is a member of the National Academy of\r\nEngineering, and a fellow of the American\
+    \ Academy of Arts and Sciences.\r\nHe is the author of numerous books, including \"The Design of Everyday\r\n\
+    Things,\" \"Emotional Design,\" and \"Living with Complexity.\" He can be found at\r\n<a href=\"http://www.jnd.org\"\
+    >www.jnd.org</a>"
+  video_id: flRuSn0df8Q
+  speaker_url: http://www.jnd.org
+  date: '2011-04-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-04-08
+  photo: true
+- speaker: Seth Raphael
+  affiliation: Magic Seth
+  title: Human-Computer Telepathy, and Other Illusions
+  abstract: "<p>Magic and Technology have gone hand in hand for centuries.  Magicians have been doing tricks that\
+    \ become reality years later, and charlatans have been using advanced technology to create the illusion of magical\
+    \ powers forever.  Beyond their historical back-and-forth, technology has much to learn from the world of magic.\
+    \  Recently magicians have been involved with serious breakthroughs in psychology, exploiting their robust knowledge\
+    \ of human perception to gain insights into the way the brain works.  Even the world of HCI has taken metaphors\
+    \ and lessons from magicians, and there is much low-hanging fruit yet to be discovered.\r\n</p>\r\n<p>\r\nCome\
+    \ watch a computer read minds, and learn how the techniques of the magician can be applied to UX to create the\
+    \ illusion of technology more advanced than its time.\r\n</p>"
+  bio: 'Seth Raphael is doing what he loves: helping others achieve the impossible and blowing their minds. Growing
+    up, Seth''s passion for magic had to compete with his love of computers. At times, one threatened to eclipse
+    the other as he alternatively wrote off magic as childish, and technology as soul less. He reconciled his two
+    obsessions by embracing his inner child and putting some soul into technology. He remixed the profound underpinnings
+    of magic with cutting edge technology in order to create wonder and inspire innovation. He makes Google read
+    your mind and technology awake your inner child. At Hampshire College he studied the historical relationship
+    of technology and magic, and he explored the emotion of wonder at the MIT Media Lab. Leaving awe and fantastic
+    technologies in his wake, he went on to found X-Pollinate, a team of interdisciplinary innovators who help organizations
+    all around the world come up with new solutions to impossible problems.'
+  video_id: Vz5IxJkBpmo
+  speaker_url: http://magicseth.com/
+  date: '2011-04-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-04-15
+  photo: true
+- speaker: Pam Hinds
+  affiliation: Stanford Department of Management Science and Engineering
+  title: 'Deepening Relational Coordination: Why Site Visits Matter in Global Work'
+  abstract: Distributed work is often characterized by long periods of time working apart, punctuated by face-to-face
+    meetings and site visits.  Little research, however, has explored the interplay between distant work and these
+    collocated intervals.  In an ethnographic study of 143 members of 12 software development teams, we explore
+    the interplay between site visits and distant work and its effects on interpersonal dynamics and the coordination
+    of work.  Our findings suggest that site visits promote situated knowing who -- knowledge about distant colleagues
+    that is situated in context and intertwined with practice -- that deepen relational coordination between co-workers.  During
+    site visits, people observed and interacted with their distant colleagues in these colleagues' context, thus
+    gaining a deeper understanding of their behavior within the social and physical context in which they were situated.  As
+    they interacted, they reconstituted collaborative practices which further enabled knowing who and promoted relational
+    coordination even after returning home, as evidenced by more frequent communication, responsiveness, problem-solving
+    communication, mutual respect, and disclosure of personal information among distant coworkers.  This work contributes
+    to understanding how relational coordination is accomplished in global work and points toward opportunities
+    for new technological affordances to support distant collaboration.
+  bio: Professor Hinds studies the effect of technology on groups and the interplay between information technologies,
+    information sharing, and human judgment. She is currently conducting research on the affect of remote and distributed
+    work on employees' shared understanding of work, the affect of intellectual property agreements on information
+    sharing, and the limitations of expertise. She has conducted extensive research on the dynamics of geographically
+    distributed work teams, particularly those spanning national boundaries. She explores issues of culture, language,
+    identity, conflict, and the role of site visits in promoting knowledge sharing and collaboration. She also conducts
+    research on professional service robots in the work environment, examining how people make sense of them and
+    how they affect work practices.
+  video_id: _gQUoe7Drek
+  speaker_url: http://soe.stanford.edu/research/layoutMSnE.php?sunetid=phinds
+  date: '2011-04-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-04-22
+  photo: true
+- speaker: Jeremy Bailenson
+  affiliation: Department of Communication, Stanford University
+  title: 'Infinite Reality: Avatars, Eternal Life, New Worlds, and the Dawn of the Virtual Revolution'
+  abstract: Cyberspace technology often grants us (or others) control over our self-representations. At the click
+    of a button, one can alter our avatars' appearance and behavior.  Indeed, in virtual reality we can often appear
+    to others as ideal in stature and weight, what ever we want in terms of age and gender, and exhibit perfect
+    form while surfing a forty foot wave.  Centuries of philosophical discussion and decades of social science research
+    has explored the concept of "the self", but in the digital age we are encountering identity-bending only imagined
+    by science fiction authors.  In this talk, I explore a research program that explores what William Gibson referred
+    to as "the infinite plasticity" of digital identity.  In particular, I address two research areas.  The first,
+    called The Proteus Effect, explores the consequences of choosing avatars whose /appearance/ differs from our
+    own.  Over forty years ago, social psychologists demonstrated self perception effects, for example wearing a
+    black uniform causes more aggressive behavior.  Similarly, as we choose our avatars online, do our avatars change
+    us in turn? A series of studies explore how putting people in avatars of different attractiveness, height, and
+    age alter not only behavior online but also subsequent actions in the physical world. The second area examines
+    the consequences of choosing avatars whose /behavior/ differs from our own, specifically the phenomenon of seeing
+    oneself in the third person performing an action one has never physically performed.  Once a three-dimensional
+    model resembling a specific person has been constructed, that model can be animated to perform any action fathomable
+    to programmers.  A series of studies examine how watching one's own self behave in novel manners affects memory,
+    health behavior, and persuasion.  I discuss related communication and psychological theories, as well as implications
+    for citizens living in the digital age.
+  bio: "<p>Jeremy Bailenson is founding director of Stanford University's Virtual Human Interaction Lab and an associate\
+    \ professor in the Department of Communication at Stanford. He earned a B.A. cum laude from the University of\
+    \ Michigan in 1994 and a Ph.D. in cognitive psychology from Northwestern University in 1999. Bailenson's main\
+    \ area of interest is the phenomenon of digital human representation, especially in the context of immersive\
+    \ virtual reality. He consults regularly for government agencies including the Army, the Department of Defense,\
+    \ the National Research Council, and the National Institute of Health on policy issues surrounding virtual reality.</p>\r\
+    \n<p>He is also the author of <a href=\"http://www.infinitereality.org/\"><i>Infinite Reality</i></a>.</p>"
+  video_id: lvGyK6vKIPE
+  speaker_url: http://communication.stanford.edu/faculty/bailenson/
+  date: '2011-04-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-04-29
+  photo: true
+- speaker: Eric Gilbert
+  affiliation: College of Computing, Georgia Tech
+  title: Social Media Research, Live on the Web
+  abstract: 'Social media presents a new chance to answer old questions from the social sciences. Recently, we''ve
+    seen lots of great work in this area. At some point, however, most academics find themselves asking, "Where
+    do I get data?" In this talk, I''ll present my best attempt at overcoming this problem: 1) build something people
+    want to use; 2) put it on the web; 3) as a side effect, answer the questions you care about. Usually this means
+    building something that is both informed by and will inform theory. I''ll start the talk by demoing my dissertation
+    project, We Meddle, a Twitter app that computes tie strength between you and the people you follow. Next, I''ll
+    discuss Link Different, a site to discover how many of your Twitter followers have already seen the link you''re
+    about to post. The talk will conclude with a demo of a new site called <a href="http://courteous.ly/">courteous.ly</a>,
+    designed to show people an abstract view of your current email load.'
+  bio: Eric Gilbert is an Assistant Professor in the School of Interactive Computing at Georgia Tech. He recently
+    joined the Georgia Tech faculty after finishing a Ph.D. in Computer Science at Illinois. His new research lab,
+    focused on building and studying social media, is called *comp.social* (http://comp.social.gatech.edu). While
+    at Illinois, Dr. Gilbert held the Google Fellowship in Social Computing. His work has received three best paper
+    awards from SIGCHI and been covered by ReadWriteWeb, Smart Money and New Scientist. He loves coffee.
+  video_id: lo8V8Nvx-HU
+  speaker_url: http://social.cs.uiuc.edu/people/gilbert/
+  date: '2011-05-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-05-06
+  photo: true
+- speaker: Neil Patel
+  affiliation: Department of Computer Science, Stanford University
+  title: Sharing Information in Rural Communities Through Voice Interaction
+  abstract: "<p>\r\nOnline communities enable people to access and share information, but they are out of reach\
+    \ for poor and isolated communities around the world. Mobile phones have the potential to overcome the PC's\
+    \ accessibility, affordability, and familiarity barriers. However, most mobile information services limit rural\
+    \ populations to being passive knowledge consumers, not active producers. My dissertation explores the design\
+    \ and usage of voice-based social media for rural communities. My collaborators and I designed Avaaj Otalo (\"\
+    voice stoop\") a voice message board application that allows small-scale farmers in India to share agricultural\
+    \ advice by posting, listening to, and replying to others' messages using any phone. AO has been live and accessed\
+    \ by thousands since 2009. We have deployed voice message boards with five other partners across India working\
+    \ in agriculture, labor rights, women's empowerment, and education, logging over 30,000 calls.\r\n</p>\r\n\r\
+    \n<p>\r\nThis talk presents research guided by three essential questions for designing systems in this context:\
+    \ how to design effective UIs for navigating audio content; what community dynamics emerge; and how to support\
+    \ sustained user engagement. Prior work has assumed that spoken input is most effective for technology novices\
+    \ with limited literacy. We tested this hypothesis in controlled and natural settings, instead finding that\
+    \ touchtone input was more effective and preferable. Next, we tested whether information on AO was more influential\
+    \ when it came from nominal authorities compared to peers. Contrary to stated preference, participants acted\
+    \ more upon the same information when it came from a peer. Finally, we tested various financial incentives and\
+    \ motivational messaging to elicit usage. Free calls increased usage and posting, but so did free access to\
+    \ just selected content and message recording. Phone broadcasts with twenty-second motivational messages increased\
+    \ both calling and posting.\r\n</p>"
+  bio: Neil Patel is a PhD student in Computer Science at Stanford University, where he works in the HCI group.
+    His research explores the design and usage of ICTs for underserved populations; specifically, he works on voice-based
+    social media for rural communities in India. Prior to graduate school, Neil had some of the best times of his
+    life studying Computer Science and Business Administration at UC Berkeley. He currently commutes between his
+    homes in California and Ahmedabad, Gujarat.
+  video_id: 7lG3ZRqhgKc
+  speaker_url: http://www.stanford.edu/~neilp/
+  date: '2011-05-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-05-13
+  photo: true
+- speaker: Nathan Shedroff||Chris Noessel
+  affiliation: California College of the Arts||Cooper
+  title: Make it So
+  abstract: <b>Make it So</b> explores how science fiction and interface design relate to each other. The authors
+    have developed a model that traces lines of influence between the two, and use this as a scaffold to investigate
+    how the depiction of technologies evolve over time, how fictional interfaces influence those in the real world,
+    and what lessons interface designers can learn through this process. This investigation of science fiction television
+    shows and movies has yielded practical lessons that apply to online, social, mobile, and other media interfaces.
+  bio: "<p>Nathan Shedroff is the chair of the ground-breaking MBA in Design Strategy at California College of the\
+    \ Arts (CCA) in San Francisco, CA. This program prepares the next-generation of innovation leaders for a world\
+    \ that is profitable, sustainable, ethical, and truly meaningful. The program unites the perspectives of systems\
+    \ thinking, design and integrative thinking, sustainability, and generative leadership into a holistic strategic\
+    \ framework. Students learn to create innovative products, services, and policy, as well as new business models.</p>\r\
+    \n\r\n<p>\r\nHe is a pioneer in Experience Design, Interaction Design and Information Design, speaks and teaches\
+    \ internationally, and is a serial entrepreneur. His many books include: <i>Experience Design 1.1</i>, <i>Making\
+    \ Meaning</i>, <i>Design is the Problem</i>, and the upcoming <i>Make It So</i>.\r\n</p>\r\n\r\n<p>\r\nHe holds\
+    \ an MBA in Sustainable Management from Presidio Graduate School and a BS in Industrial Design from Art Center\
+    \ College of Design. He worked with Richard Saul Wurman at The<b>Understanding</b>Business and, later, co-founded\
+    \ vivid studios, a decade-old pioneering company in interactive media and one of the first Web services firms\
+    \ on the planet. <b>vivid's</b> hallmark was helping to establish and validate the field of information architecture,\
+    \ by training an entire generation of designers in the newly emerging Web industry.\r\n</p>\r\n---------------------------------------\r\
+    \n<p>\r\nIn his job as a Director of Interaction Design at Cooper, Chris design products, services, and strategy\
+    \ for a variety of domains, including health, financial, and consumer. In prior experience he has developed\
+    \ interactive kiosks and spaces for museums, helped to visualize the future of counter-terrorism, built prototypes\
+    \ of coming technologies for Microsoft, and designed telehealth devices to accommodate the crazy facts of modern\
+    \ healthcare.\r\n</p>\r\n<p> \r\nHis spidey sense goes off about random topics, and this has led him to speak\
+    \ at conferences about a wide range of things including interactive narrative, ethnographic user research, interaction\
+    \ design, sex-related interactive technologies, free-range learning, and, most recently, the relationship between\
+    \ science fiction and interface design. He was one of the founding graduates of the now-passing-into-legend\
+    \ Interaction Design Institute Ivrea in Ivrea, Italy, where his grad thesis was a service design for lifelong\
+    \ learners called Fresh.\r\n</p>"
+  video_id: TxRoe5vk3dg
+  speaker_url: www.nathan.com||http://about.me/christophernoessel/
+  date: '2011-05-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-05-20
+  photo: true
+- speaker: Jacob Wobbrock
+  affiliation: University of Washington
+  title: 'Back to Basics: Making Pointing Accessible'
+  abstract: Fundamental to the operation of any graphical user interface is the ability to successfully acquire
+    targets on a screen. Despite years of research in computer access, studies show that most people who could benefit
+    from access technologies do not use them, citing cost, complexity, configuration, and maintenance as reasons,
+    especially for specialized hardware solutions. Over the last few years, my research group has explored cheap
+    software-only solutions to making pointing more accessible for everyday input devices like mice, trackballs,
+    and touchpads. In this talk, I will describe our efforts at rethinking how graphical targets can be acquired,
+    from using goal crossing on the desktop, to building a suite of advanced area cursors, to using control-display
+    gain based on movement angles, to automatically redesigning the underlying user interface to maximize a user's
+    pointing performance. I will conclude by introducing ability-based design, our new design approach that focuses
+    on a user's abilities throughout the design process to create systems that leverage the full range of human
+    potential. Just as user-centered design shifted the focus of interactive system design from systems to users,
+    ability-based design attempts to shift the focus of accessible design from disability to ability.
+  bio: Jacob O. Wobbrock is an Assistant Professor in the Information School and an Adjunct Assistant Professor
+    in the Department of Computer Science & Engineering at the University of Washington, where he directs the AIM
+    Research Group comprising students from UW's information and computer science programs. His research combines
+    computer science, interaction design, and social, cognitive & experimental psychology to investigate novel user
+    interface technologies, input and interaction techniques, human performance with computing systems, and accessible,
+    mobile & surface computing interfaces. He has won eight best paper awards, including five from ACM CHI, and
+    is a recipient of an NSF CAREER award and three other NSF grants. He received his Ph.D. from the Human-Computer
+    Interaction Institute of the School of Computer Science at Carnegie Mellon University. He also received B.S.
+    and M.S. degrees in Symbolic Systems and Computer Science, respectively, from Stanford University.
+  video_id: tTQ0-UjdcZ0
+  speaker_url: http://faculty.washington.edu/wobbrock/
+  date: '2011-05-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-05-27
+  photo: true
+- speaker: Ed Cutrell
+  affiliation: Development at Microsoft Research India
+  title: Natural Interactions & Computing for Global Development at Microsoft Research India
+  abstract: "The Technology for Emerging Markets (TEM) group at Microsoft Research India seeks to address the needs\
+    \ and aspirations of people in the world's developing communities. Our research targets people who are just\
+    \ beginning to use computing technologies and services as well as those for whom access to computing still remains\
+    \ largely out of reach. Most of our work falls under the rubric of the relatively young field of Information\
+    \ and Communication Technology for Development (ICTD or ICT4D). By combining a variety of backgrounds and training,\
+    \ we are able to engage deeply with some of the complex problems associated with poverty and scarce resources.\
+    \ Our goal is to study, design, build, and evaluate technologies and systems that are useful for people living\
+    \ in underserved rural and urban communities around the world. In this talk, I will give an overview of some\
+    \ of the recent work in the group, focusing on projects that explore modalities and interactions specifically\
+    \ designed for the unique contexts and users we're working with:\r\n\r\n1) a prototype pen-based system for\
+    \ rural microfinance\r\n2) a phone broadcast system designed to assist an NGO serving urban sex workers, and\r\
+    \n3) a mobile phone-based citizen news system for rural India\r\n4) maybe something else, depending on the interests\
+    \ of the audience"
+  bio: Ed Cutrell manages the Technology for Emerging Markets (TEM) group at Microsoft Research India. Ed has been
+    working in the field of human-computer interaction for more than a decade, studying everything from novel interaction
+    techniques to interfaces for search and information retrieval. His current research focuses on Information and
+    Communication Technologies for Development (ICT4D). In this work, he seeks to understand how people in the world's
+    poor and developing communities interact with information technologies, exploring new ways for technology to
+    meet their needs and support socio-economic development.
+  video_id: 0sBdQO2Xd6o
+  speaker_url: http://research.microsoft.com/~cutrell
+  date: '2011-09-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-09-30
+  photo: true
+- speaker: Lada Adamic
+  affiliation: University of Michigan
+  title: 'To friend and to trust: eliciting truthful and useful ratings online'
+  abstract: "Online rating and reputation systems have shown themselves to be essential for filtering content, building\
+    \ trust, and fostering communities. However, these ratings should not be taken at face value. When individuals\
+    \ submit ratings online, especially ratings of other people, they are being asked to quantify inherently subjective\
+    \ feelings.\r\n\r\nTo complicate matters, they may formulate their ratings differently if these are shown to\
+    \ others, and if those others can reciprocate. In this talk I will present two studies that combine data analysis\
+    \ of several online data sets. For one such system, CouchSurfing.org, I will discuss findings from a large-\
+    \ scale survey and in-depth interviews to examine from multiple angles the challenges that users have in providing\
+    \ useful and truthful ratings. We find, for example, that the potential to reciprocate produces higher and more\
+    \ correlated ratings than when individuals are unable to see how others rated them. Ratings further can depend\
+    \ on the gender, age and nationalities of the raters and rates.All of these findings indicate that ratings should\
+    \ not be taken at face value without considering social nuances."
+  video_id: HX6s3OEc-Jo
+  speaker_url: http://www.ladamic.com/
+  date: '2011-10-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-10-07
+  photo: true
+- speaker: Paul (Whitmore) Sas
+  affiliation: E*TRADE, XpcXpts
+  title: Interaction Design for the Quantified Self
+  abstract: "Benjamin Franklin confessed in his Autobiography to tracking and\r\nanalyzing aspects of his personal\
+    \ behavior; certainly long before Ben,\r\ncounting and writing enabled self-reflective monitoring (& control)\
+    \ of\r\nhuman behavior.\r\n\r\nYet, in 2007, when the Quantified Self's first meetup occurred at\r\nKevin Kelly's\
+    \ home in Pacifica, it was sparked by the realization that\r\nsomething is happening here, but, to paraphrase\
+    \ Bob Dylan, we didn't\r\nknow quite what it was.\r\n\r\nThe group's founders recognized that people today are\
+    \ generating huge\r\nvolumes of data as they go about interacting with their phones,\r\ncomputers, cars, etc.\
+    \ It's also increasingly easy to instrument\r\nbehavior with additional sensors. The QSelf movement attracts\
+    \ people\r\nwho collect, analyze, and experimentally manipulate tracked streams of\r\ndata.\r\n\r\nThe proliferation\
+    \ of tracking techniques & methods today reminds me of\r\nreports of the Homebrew Computer Club, which began\
+    \ meeting in Menlo\r\nPark in 1975. The current state of the QSelf field seems analogous to\r\nthe early stage\
+    \ of personal computers, before the incredible potential\r\nof the technology was liberated by progress in interface\
+    \ design.\r\n\r\nPaul will briefly review some of the more interesting light weight\r\ntools for self-tracking,\
+    \ before moving to his main topic: what\r\ninteraction designers still need to do in order to fully mobilize\
+    \ the\r\npower of the Quantified Self. By directly addressing psychological\r\ndimensions, such as motivation,\
+    \ attention, and the dynamics of\r\nidentity construction, as well as the complex interplay between our\r\n\
+    goals and passions, interaction design can embed these physical\r\ntracking devices into a system that empowers\
+    \ individuals to take\r\ngreater control of their health, mood, money, and more. The final\r\npoint of the talk\
+    \ examines how science may well be revolutionized when\r\nmillions of individuals willingly explore their own\
+    \ physiology,\r\npsychology, and social network via the tools of the Quantified Self."
+  bio: "Paul Whitmore Sas, experimental designer at XpcXpts (pronounced\r\n\"Experience Experiments\"), studied\
+    \ psychology at Stanford from 1994 to\r\n2000. His dissertation identified the Delmore Effect, which is\r\n\
+    relevant to finding those contexts that facilitate high-priority goal\r\nformulation. While at Stanford, he\
+    \ interned at Xerox PARC in the User\r\nInterface Research Group. For the past ten years, he has applied\r\n\
+    behavioral economics to improve the customer experience at E*TRADE.\r\nPaul is an active member of BayCHI, co-coordinating\
+    \ the general\r\nmeeting speaker series since 2004."
+  video_id: WFVlF8pjLBQ
+  date: '2011-10-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-10-14
+  photo: true
+- speaker: Andruid Kerne
+  affiliation: Computer Science and Engineering at Texas A&M University; Interface Ecology Lab
+  title: Human-Centered Computing for Creativity and Expression
+  abstract: "The <a href=\" http://ecologylab.net\">Interface Ecology Lab </a> develops computing as a medium of\
+    \ expression, coordination, and ideation. The interface-as-ecosystem is a border zone that juxtaposes disparate\
+    \ representational systems. We synthesize diverse fields to investigate -- art, design, cognitive psychology,\
+    \ ethnography, and cultural studies -- with computer science and engineering. We develop human-centered computing\
+    \ for creativity and expression: interaction and information visualization techniques, creativity support tools,\
+    \ games, metadata semantics, programming languages, cultural theories, and evaluation methodologies.\r\n\r\n\
+    The IEL fosters integrative research projects that span hardware and software. ZeroTouch is a high-resolution\
+    \ multi-finger sensor for free-air interaction or to augment LCD, pen-based, and haptic displays with multi-touch.\
+    \ Trans-surface interaction techniques connect personal and social multi-touch surfaces. Zero-fidelity simulation\
+    \ games, based on fire emergency response practice, teach team coordination in motivating, fun environments.\
+    \ Information composition is a holistic, integrative representation for information collections connecting visual\
+    \ semantic clippings and annotations as a connected whole. Information-based ideation is an evaluation methodology\
+    \ deriving ideation metrics to validate creativity support tools. Support for Information Mapping in Programming\
+    \ Languages (S.IM.PL) constitutes an open-source cross-language type system to support practical distributed\
+    \ computing, connecting iOS, Java, and .NET. Meta-metadata extends the cross-language type system to develop\
+    \ an outrageous alternative to RDF for representing a metadata semantics web."
+  bio: "Andruid Kerne is a researcher working at the intersection of arts and sciences. He is associate professor\
+    \ of Computer Science and Engineering at Texas A&M University, and director of the Interface Ecology Lab. Andruid\
+    \ holds a B.A. in applied mathematics / electronic media from Harvard, an M.A. in music composition from Wesleyan,\
+    \ and a Ph.D. in computer science from NYU.\r\n\r\nKerne's output has been presented by the Guggenheim Museum\
+    \ (New York), ACM CHI, SIGGRAPH, JCDL, Multimedia, CIKM, Creativity and Cognition, TEI, and Document Engineering,\
+    \ ISEA (Paris, San Jose), New York Digital Salon (New York, Spain, London, Beijing), the Milia New Talent Competition\
+    \ (Cannes), the Ars Electronica Center (Linz), the Boston Cyber Arts Festival, the Pan-African Theater Festival\
+    \ (Ghana), and the town square of the village of Anyako (Ghana). His work has been supported by the National\
+    \ Science Foundation, the Rockefeller Foundation, Dance Theater Workshop, the Spaulding-Potter Fund for Innovative\
+    \ Education, and the Texas A&M Department of Computer Science, Arts Foundation, and Humanities Informatics Initiative.\
+    \ He has served as co-chair of the ACM Multimedia Interactive Art program for 3 years, and on program committees\
+    \ including CHI, JCDL, C&C, TEI, WWW, IUI, and DocEng. Press coverage includes Time, MSNBC, Discovery News,\
+    \ Popular Science, PC World, New Scientist, Slashdot, Engadget, Gizmodo, InRumor.com, and Le Monde."
+  video_id: dHgysaHYRtI
+  speaker_url: http://ecologylab.net
+  date: '2011-10-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-10-21
+  photo: true
+- speaker: Daniel Fallman
+  affiliation: Umea University, Sweden
+  title: 'The New Good: Designing Engaging Information Technology'
+  abstract: "Contemporary Human-Computer Interaction (HCI) is seeing an increasing interest in experience-related\
+    \ themes such as engagement, involvement, and affection. As a result, HCI is now increasingly examining the\
+    \ nature of interactions between artifacts, humans, and environments through the concept of user experience.\
+    \ In the transition from usability metrics to user experience, what appears lacking however is a more explicit\
+    \ characterization of what it is HCI now strives for as a discipline: i.e. what constitutes a 'good' user experience?\r\
+    \n\r\nImplicitly or explicitly, information technology has typically been thought of and designed to do things\
+    \ for us as users: to make our lives easier or more convenient, to automate or help speed up boring tasks, to\
+    \ free us from geographical constraints to allow us to communicate ubiquitously, and to save us time to spend\
+    \ on more rewarding pursuits. However, what seems to be a common denominator among some very successful information\
+    \ technologies of late is that they strive to do the exact opposite: these technologies tend to engage rather\
+    \ than disengage mind and body; they require effort, patience, and skill; and they help shape new relations\
+    \ between humans, artifacts, and environments that draw us closer to genuine places, people, and things.\r\n\
+    \r\nIn this talk, the notion of a 'good user experience' will be analyzed and decomposed in light of these trends.\
+    \ Second, I will briefly introduce the work of two contemporary philosophers of technology---Albert Borgmann's\
+    \ notion of the device paradigm and Don Ihde's notion of the inherent non-neutrality of technology-mediated\
+    \ experience---that I have come to base much of my own thinking in this area around. Finally, the project The\
+    \ Design of Engaging Information Technology (DEIT) will be introduced. DEIT is a five-year-long project collaboration\
+    \ between the Interactive Institute and Umea University, Sweden, funded by the Swedish Foundation for Strategic\
+    \ Research. We aim to advance a new design philosophy for HCI and Interaction Design where the concepts of engagement,\
+    \ involvement, and embodiment form the keystones. As will be argued in this talk, there is a substantial difference\
+    \ in complexity between designing for usability and designing for engagement, involvement, and embodiment. For\
+    \ the latter, we must develop new guiding visions that provides us the means---the ideas, theories, concepts,\
+    \ models, tools, and techniques---for revealing, analyzing, and discussing the rich human, social, cultural,\
+    \ ethical, moral, ecological, and political implications of these experiences and how they foster new relationships\
+    \ between people, artifacts, and environments."
+  bio: Daniel Fallman is an Associate Professor of Informatics at Umea University, Sweden, and studio director for
+    Interactive Institute Umea where he leads a team of talented young interaction designers, researchers, doctoral
+    students, and engineers specializing in experimental interaction design, primarily within non-office type environments
+    such as paper mill factories, mountain bike paths, and scuba diving reefs. His own research interests are in
+    the confluence of HCI and design and include new interaction technologies and interaction styles, sketching
+    techniques for interaction designers, design theory, and the philosophy of technology.
+  video_id: HyxUFQzG-YA
+  date: '2011-10-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-10-28
+  photo: true
+- speaker: Steve Benford
+  affiliation: School of Computer Science, University of Nottingham
+  title: Trajectories Through Extended User Experiences
+  abstract: "Our interactions with digital technologies are increasingly interwoven\r\nwith our physical activities\
+    \ as part of extended user experiences that\r\nspan multiple (real and virtual) spaces, timescales, roles and\r\
+    \ninterfaces. By drawing on examples from more than a decade of working\r\nwith artists to create interactive\
+    \ performances, installations, games\r\nand rides, I will illustrate the nature of extended user experiences\r\
+    \nand the distinctive challenges that they raise for HCI. I will then\r\nintroduce a conceptual framework to\
+    \ express the structure of such\r\nexperiences in terms of interleaved trajectories. While initially\r\ninspired\
+    \ by artistic experiences, I will argue that trajectories can\r\nhelp explain, and ultimately design, a broad\
+    \ range of extended user\r\nexperiences and supporting digital services."
+  bio: "Steve Benford is Professor of Collaborative Computing at the\r\nUniversity of Nottingham where he is a founder\
+    \ member of the Mixed\r\nReality Laboratory. He is currently Head of the School of Computer\r\nScience and Director\
+    \ of the University's Horizon Doctoral Training\r\nCentre. He received CHI best paper awards in 2005, 2009 an\
+    \ 2011, the\r\nPrix Ars Electronica Golden Nica for Interactive Art in 2003, the\r\nNokia Mindtrek award in\
+    \ 2007, and four BAFTA nominations. He has\r\nrecently been awarded an EPSRC Dream Fellowship to explore future\r\
+    \ncreative uses of computing."
+  video_id: 8fi2Tvy9RKc
+  date: '2011-11-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-11-04
+  photo: true
+- speaker: Warren Sack
+  affiliation: University of California, Santa Cruz
+  title: 'Peer to PCAST: What does open video have to do with open government?'
+  abstract: The Obama Administration has outlined a set of principles and practices to support Open Government in
+    which citizens can collaborate with the government to solve problems. The Administration is using technology,
+    especially web-based technology, to support Open Government in practice. Many of the government's websites include
+    video. We examine the website built to support the President's Council of Advisers on Science and Technology
+    (PCAST). We critique it and argue that a number of important design decisions made for the current site should
+    be changed to better support Open Government. Key to our argument is what has come to be known as Open Video,
+    an application of the ideals of Open Source Software to video.  Our critique is followed by a discussion of
+    a prototype system we have built to demonstrate an alternative to the current PCAST site. Our prototype is called
+    Peer-to-PCAST to call attention to the similarities between our proposals and Peer-to-Patent, the first Open
+    Government system built for a different context, the US Patent and Trademark Office (Noveck, 2009).
+  bio: "Warren Sack is a software designer and media theorist whose work\r\nexplores theories and designs for online\
+    \ public space and public\r\ndiscussion. He is Chair of the Digital Arts & New Media Program at the\r\nUniversity\
+    \ of California, Santa Cruz and Associate Director of the\r\nData & Democracy Initiative at CITRIS (Center for\
+    \ Information\r\nTechnology Research in the Interest of Society).  He earned a B.A.\r\nfrom Yale College and\
+    \ an S.M. and Ph.D. from the MIT Media Laboratory.\r\nWarren's writings on new media and computer science have\
+    \ been\r\npublished widely and his art work has been shown at the ZKM|Center for\r\nArt and Media, Karlsruhe,\
+    \ Germany; the New Museum of Contemporary Art,\r\nNew York; the Walker Art Center, Minneapolis; the artport\
+    \ of the\r\nWhitney Museum of American Art; and, the San Francisco Museum of\r\nModern Art."
+  video_id: dXXz_fwsuTw
+  date: '2011-11-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-11-11
+  photo: true
+- speaker: Wendy Mackay
+  affiliation: INRIA/Stanford
+  title: Enhancing Creativity with Interactive Paper
+  abstract: 'Human context is critical: we need to provide designers with tools and methods that actively take context
+    into account. This requires a deeper understanding of the complementary characteristics of humans and computers
+    as well as an analysis of specific situations of use. My goal is to develop and facilitate the creation of such
+    situated interfaces, which take optimal advantage of context to provide users with the particular tools they
+    need to address the problems at hand. In order to move beyond the current generation of desktop environments
+    and envision the next generation of interactive environments, we create prototype interactive environments that
+    explore what this next generation of interactive systems will look like.'
+  bio: I am currently a Research Director with INRIA Saclay in France, currently on sabbatical at Stanford University.
+    I run a research group called in|situ|. Our focus is on the design of innovative interactive systems that truly
+    meet the needs of their users.
+  video_id: WaF22xncBQ8
+  speaker_url: http://www.lri.fr/~mackay/
+  date: '2011-11-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-11-18
+  photo: false
+- speaker: Tom Mullaney
+  affiliation: Stanford Dept. of History
+  title: From the Chinese Typewriter to Silicon Valley
+  abstract: "In 1862, an eccentric Frenchman published two essays about telegraphy:\r\nthe first, a proposal for\
+    \ a Chinese telegraph code, and the second, a\r\ncritique of Morse Code. Inspired by his study of Chinese, he\
+    \ said\r\nthat, while the physical technology of the telegraph - the machinery\r\nof it - was an immense achievement\
+    \ that granted humans a power\r\nbordering on the god-like, the semiotic architecture of telegraphy\r\nremained\
+    \ crude and bounded owing to the close connection between\r\ntelegraphic codes and actually existing human languages\
+    \ (namely\r\nEnglish - but also alphabetic languages more broadly). He called for\r\nthe development of a perfect\
+    \ universal symbolic language whose\r\nsophistication would measure up to the brilliance of the machine,\r\n\
+    rather than hold it back. As Professor Mullaney will show, this\r\nFrenchman's call to action was picked up\
+    \ and examined in China for\r\nsome 150 years, to a far greater extent than in any other part of the\r\nworld.\
+    \ Whereas the rest of the world, and particularly the\r\nEuro-American world, proceeded to develop ever-more\
+    \ sophisticated\r\napparatuses of information technology, it was in China where questions\r\nof semiotic interface,\
+    \ user-machine interaction, and mediation were\r\ncentral to experimentation and innovation for nearly two centuries.\r\
+    \nExamining three Chinese character information technologies - the\r\nChinese telegraph, the Chinese typewriter,\
+    \ and the Chinese dictionary\r\n- Professor Mullaney will examine the ways in which HCI questions were\r\ncentral\
+    \ to the history of modern Chinese information technology from\r\nthe start, and will show that the history\
+    \ of China has involved\r\nsomething like the inverse of the Frenchman's critique: those working\r\nin the Chinese\
+    \ character information environment went on to develop\r\ninterfaces and systems of mediation that far outstripped\
+    \ the\r\ncapacities of existing apparatuses, only becoming usable (and\r\nremarkably powerful) with the rise\
+    \ of electrical automation and modern\r\ncomputing. The paper will conclude with a reflection on a recent\r\n\
+    achievement in Chinese history: the development of a Chinese input\r\nmethod that posts speeds faster than in\
+    \ alphabetic typing, a feat that\r\nwas unimaginable only decades earlier."
+  bio: "Thomas S. Mullaney is Assistant Professor of Modern Chinese History at\r\nStanford University His first\
+    \ book, Coming to Terms with the Nation:\r\nEthnic Classification in Modern China (University of California\
+    \ Press,\r\n2011) examines the process by which Chinese social scientists and\r\nCommunist state authorities\
+    \ decided which of the country's minority\r\ngroups to recognize, and how this transformed the modern Chinese\r\
+    \nnation-state. He is also principal editor of Critical Han Studies: The\r\nHistory, Representation, and Identity\
+    \ of China's Majority (University\r\nof California Press, 2012), an edited volume that brings together path\r\
+    \nbreaking new research on China's ethnic majority. He is currently\r\nworking on a global history of China's\
+    \ nineteenth- and\r\ntwentieth-century development of a character-based information\r\ninfrastructure, examining\
+    \ in particular the development of Chinese\r\ntelegraph codes, typewriting, character retrieval systems, shorthand,\r\
+    \nand Braille."
+  video_id: tdT-oFxc-C0
+  date: '2011-12-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-12-02
+  photo: true
+- speaker: Chuck Clanton||Jon Fox
+  affiliation: Aratar
+  title: Interactive Body Gestures for Public Multiplayer Games and Toys
+  abstract: "Reactrix had a profitable interactive media network connecting 185 interactive floor displays (\"floor\
+    \ reactors\") in malls and theaters nationwide  Every day, the network delivered millions of multi-user interactions\
+    \ with games, toys and advertisements.  We did dozens of studies to answer questions about how to attract and\
+    \ keep players, and how to create memorable experiences. Our design best practices combined principles from\
+    \ cognitive psychology with principles from game design that I had developed at Electronic Arts while working\
+    \ on four best-seller games. In 2005, we commissioned a large Arbitron study to validate our effectiveness.\
+    \  It found that the floor Reactor had 3x the brand recall of the best results from any other medium they had\
+    \ ever studied, and 20x the message recall, along with high return rates, word of mouth, and praise for the\
+    \ experience.\r\nHaving cracked the code for fun and compelling game and toy interactions on the floor, in 2006\
+    \ we were ready to build a wall reactor using a large plasma TV display and a 3D camera system similar to today's\
+    \ xBox Kinect.  We began a 2 year research program to establish a gesture language and best practices for designing\
+    \ fun and compelling interactions in front of the display.  We evolved a 3-zone system with different goals\
+    \ and interaction styles for each zone: a far zone to attract players, an interaction zone for play and navigation,\
+    \ and a \"too-close\" zone to move them back into the interaction zone.  Observers greatly outnumber players\
+    \ in public gaming, so we kept players away from the wall display to support the view of the observers.\r\n\
+    Throughout our research, we designed our experiments as carefully as our games.  We built realistic  testing\
+    \ environments in order to simulate the task-orientation and physical environment of the typical mall. One environment\
+    \ resembled an educational chocolate gallery in a warehouse.  This installation had a wall reactor and a non-interactive\
+    \ TV display and our subjects were asked to go through the experience on their own so we could gauge their reactions\
+    \ to the 2 different displays. Based on this work, we then tested the wall reactor in two different malls and\
+    \ a hotel lobby. \r\nUnfortunately, Reactrix was torpedoed in the market crash of 2008, so the results of our\
+    \ research has only been seen by a few thousand mall-goers. In this talk, we will present a few of our more\
+    \ interesting findings on full body multiplayer interactions.  We will describe how to get messaging and information\
+    \ to stick in intense interactive environments and why it usually doesn't. We will also describe how we successfully\
+    \ mixed an interactive attract mode with compelling play interactions in an update of old arcade game consoles,\
+    \ and we will talk about how we did intuitive multiplayer play with natural body gestures that did not depend\
+    \ on keeping track of players or reliably identifying connections between arms and bodies.\r\n\r\nHaving cracked\
+    \ the code for fun and compelling game and toy\r\ninteractions on the floor, in 2006 we were ready to build\
+    \ a wall\r\nreactor using a large plasma TV display and a 3D camera.  We began a 2\r\nyear research program\
+    \ to establish a gesture language and best\r\npractices for designing fun and compelling interactions on the\
+    \ wall.\r\nWe evolved a 3-zone system with different goals and interaction styles\r\nfor each zone: a far zone\
+    \ to attract players, an interaction zone for\r\nplay, and a close zone to move them back into the interaction\
+    \ zone.\r\n(Observers greatly outnumber players on floor reactors, so we wanted\r\nto keep players in the interaction\
+    \ zone away from the wall display to\r\nbetter support observers.)\r\n\r\nWe did most of our initial testing\
+    \ in an educational chocolate gallery\r\nwe built in a warehouse.  It had a wall reactor and a non-interactive\r\
+    \nTV display showing similar media in order to simulate the mall\r\nenvironment with active passerbys.  As our\
+    \ research progressed, we\r\ndeveloped more sophisticated interactions and took our testing into\r\ntwo different\
+    \ malls.  Unfortunately, Reactrix was torpedoed in the\r\nmarket crash of 2008, so that the results of our research\
+    \ has only\r\nbeen seen by a few thousand mall-goers. In this talk, we will present\r\na few of our more interesting\
+    \ findings on full body multiplayer\r\ninteractions ."
+  bio: Dr. Chuck spent a number of years designing the user experience for serious software applications.  One day,
+    he realized that much of what he had learned years earlier in film school about the visual language of the screen
+    was not well known in the HCI community.  So, he developed a tutorial, Film Craft for User Interface Design,
+    that he taught at a well-attended tutorial at SIGCHI and SIGGRAPH for several years, as well as a course at
+    Stanford.  During this time, he was asked to create highly animated game-like interactions to support the development
+    of a new language that was eventually named Java.  In the process, he worked with game producers and became
+    interested in what game designers knew that was also not known to the HCI community.  He got a job in the game
+    industry and ended up as Studio Lead Designer at Electronic Art's UK Studio and became the first Design Fellow
+    at Electronic Arts. He worked on the design of four best-selling games, including the first lead game designer
+    on the first Harry Potter game.  After returning to the USA, he taught a class at Stanford on lessons from game
+    design for user experience designers which also was presented as a SIGCHI tutorial.  He co-designed avatar-centric
+    communication and other design elements of the Emmy-award winning virtual world, There.  He joined Reactrix  as
+    Director of User Experience Design where he did the research to develop design best practices for their interactive
+    floor and wall displays.  In the last few years, he has worked on the Kung Fu Panda and VIE virtual worlds,
+    as well as several serious software applications with interesting visualization and control challenges.<br /><br
+    />Jon is a seasoned business strategist with 15 years of interactive multimedia development, a wealth of international
+    experience and a track record of helping companies advance from start-up through merger and acquisition. Jon
+    was Executive Producer, responsible for directing content production, programming, and ad operations.  His CV
+    includes Producer and Director of over 200 videos and online events, founder and CTO of one of the first streaming
+    media companies, and tech-cowboy/pioneer in "against-all-odds" webcasting, connecting technologically challenged
+    environments such as West Africa's Sahara and Burning Man's Black Rock City to the Web. Jon helped design and
+    constructed the "chocolate gallery" research environment for Reactrix, managed the creation of research media,
+    and managed the research operations. He is now a managing partner at Helios Inteactive Technologies, where he
+    designs and manages the installation of interactive brand experiences using cutting edge technologies such as
+    3D depth sensing cameras, Augmented Reality, and large multitouch screens.
+  video_id: MCfUFpZUk6s
+  date: '2011-12-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2011-12-09
+  photo: true

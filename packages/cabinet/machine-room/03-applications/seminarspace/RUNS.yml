@@ -1,0 +1,8 @@
+# SeminarSpace: the CraftSpace page with the seminarspace pack. Its magnets start by decade; Magnets
+# for offers the other facets of catalogs/seminarspace/SEMINARSPACE.yml.
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/seminarspace/
+  facet: decade
+  facets: [decade, year, topic, org, speaker, online, person]

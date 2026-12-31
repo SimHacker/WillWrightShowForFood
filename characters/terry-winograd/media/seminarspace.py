@@ -142,6 +142,8 @@ def card(path, w, date, speaker, title, org):
     px = lambda n: str(int(n * s))
     esc = lambda t: (t or "").replace("%", "%%")
     def text(fill, font, body, y, pt):
+        if not (body or "").strip():
+            return []
         return ["(", "-size", f"{px(592)}x", "-background", "none", "-fill", fill, "-font", font,
                 "-pointsize", px(pt), f"caption:{esc(body)}", ")", "-geometry", f"+{px(24)}+{px(y)}", "-composite"]
     cmd = (["magick", "-size", f"{w}x{int(w * 0.75)}", f"xc:{color(int(date[:4]))}", "-gravity", "northwest"]

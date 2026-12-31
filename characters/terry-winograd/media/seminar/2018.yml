@@ -1,0 +1,775 @@
+# The Stanford HCI seminar (CS547), 2018: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2018
+talks:
+- speaker: Amy Ko
+  affiliation: University of Washington
+  title: 'Learning to code: why we fail, how we flourish'
+  abstract: Millions of people are learning to code, but most fail. Why? In this talk I argue that we actually know
+    very little about what programming is or how people learn it. I present my lab's numerous efforts to investigate
+    these problems, including including studies of programming expertise, the failures of classes, bootcamps, books,
+    and coding tutorials at promoting learning, and the challenges of sustaining interest in learning over time.
+    I also present several new tools and techniques for learning to code that can substantially increase learning,
+    productivity, and self-efficacy, including an approach to completely teaching rank novices a programming language
+    in just a few hours. These findings are just a glimpse into the rapidly evolving area of computing education
+    research.
+  bio: Amy J. Ko is an Associate Professor at the University of Washington Information School and an Adjunct Associate
+    Professor in Computer Science and Engineering. She directs the Code & Cognition Lab, where she invents and evaluates
+    interactions between people and code, spanning the areas of human-computer interaction, computing education,
+    and software engineering. She is the author of over 90 peer-reviewed publications, 9 receiving best paper awards
+    and 2 receiving most influential paper awards. In 2013, she co-founded AnswerDash, a SaaS company offering instant
+    answers on websites using a selection-based search technology invented in her lab. In 2010, she was awarded
+    an NSF CAREER award to support her research and teaching on evidence-based bug triage. She received her Ph.D.
+    at the Human-Computer Interaction Institute at Carnegie Mellon University in 2008. She received degrees in Computer
+    Science and Psychology with Honors from Oregon State University in 2002.
+  speaker_url: http://faculty.washington.edu/ajko/
+  date: '2018-01-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-01-12
+  photo: false
+- speaker: Karon MacLean
+  affiliation: University of British Columbia
+  title: 'Howto Haptic: Supporting Design of Haptic Interactions'
+  abstract: "Today's advances in tactile sensing and wearable, IOT and context-aware computing are spurring new\
+    \ ideas about  how to configure touch-centered interactions in terms of roles and utility, which in turn expose\
+    \ new technical and social design questions.  But while haptic actuation, sensing and control are improving,\
+    \ incorporating them into a real-world design process is extremely difficult and poses a major obstacle to adoption\
+    \ into everyday technology. \n\nIn this talk I'll focus on how my group has approached research into viable\
+    \ roles and design languages for physical communication  by digging into a few divergent examples. Recently,\
+    \ these include \n- affective physical human robot interaction: e.g. raising an interactive agent's physically\
+    \ expressed 'emotional intelligence' by exploiting low-cost, stretchy touch sensing and dynamic pattern recognition,\
+    \ and easily-evolved and programmed mechanical platforms, where motion input and evaluation of its expressivity\
+    \ are tricky;\n - case study observations of novice and expert haptic designers (e.g., while building a haptic\
+    \ learning environment) to establish their challenges and needs. \n\nThe broader question is how to support\
+    \ design. I'll describe how we've built what we've learned about users' cognitive and expressive frameworks\
+    \ from this and other research into a multitude of guidelines, tools and DIY systems, all available online,\
+    \ and our plans to push this into a broader openhaptics effort."
+  bio: "Karon MacLean is Professor in Computer Science at UBC, with degrees in Biology and Mechanical Engineering\
+    \ (BSc, Stanford; M.Sc. / Ph.D, MIT) and and time spent as a professional robotics engineer (Center for Engineering\
+    \ Design, University of Utah) and haptics / interaction researcher (Interval Research, Palo Alto).  At UBC since\
+    \ 2000, \nMacLean's research specializes in haptic (touch) interaction: cognitive, sensory and affective design\
+    \ for people interacting with the computation we touch, emote and move with and learn from, from robots to touchscreens\
+    \ and the situated environment.  MacLean leads UBC's Designing for People interdisciplinary research cluster\
+    \ and CREATE graduate training program (20 researchers spanning 8 departments and 4 faculties - dfp.ubc.ca),\
+    \ and is Special Advisor, Innovation and Knowledge Mobilization to UBC's Faculty of Science."
+  speaker_url: http://www.cs.ubc.ca/labs/spin
+  date: '2018-01-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-01-19
+  photo: true
+- speaker: Pattie Maes
+  affiliation: MIT Media Lab
+  title: 'The Future of Personal Computing:
+
+    Designing for Augmentation rather than Distraction'
+  abstract: "Smartphones and other personal devices have taken a central role in our lives, but they are far from\
+    \ perfect. Their use is disruptive - pulling us away from the present - negatively affecting our social interactions\
+    \ and encouraging short attention spans. Their effect on our lives, especially on our cognitive abilities and\
+    \ wellbeing, is questionable. It is time to radically rethink the devices we rely on 24/7. \n\nProfessor Pattie\
+    \ Maes heads the Fluid Interfaces research group at the MIT Media Lab. The group designs personal devices that\
+    \ are more closely aligned with the goals of their users, exploring what forms these systems could take, how\
+    \ we could interact with them, what they could do for us, and what novel user experiences they could provide.\
+    \ While today's phones and personal devices are focused on putting the world's information at our fingertips,\
+    \ these designs go beyond that, helping users with personal challenges and goals. \n\nThe prototypes built by\
+    \ the group rely on real-time sensor data about the user's context, body, and mind, and analyze these data to\
+    \ form predictions about the user's intentions and behavior. Using a variety of modalities, including visual,\
+    \ auditory and olfactory stimuli, these systems provide real-time, minimal interventions that augment and alter\
+    \ users' experiences of reality to help them accomplish goals and personal growth."
+  bio: Pattie Maes is a professor at the MIT Media Lab and head of the academic program in Media Arts and Sciences.
+    She founded and directs the Media Lab's Fluid Interfaces research group, which aims to radically redesign our
+    relationship and experience with personal digital devices. Coming from a background in artificial intelligence
+    and human-computer interaction, she is particularly interested in the topic of human augmentation, or how immersive
+    and wearable systems can actively assist people with attention, memory, learning, decision making, communication,
+    and wellbeing. Maes is the editor of four books, and is an editorial board member and reviewer for numerous
+    professional journals and conferences. Fast Company named her one of the 50 most influential designers; Newsweek
+    picked her as one of the "100 Americans to watch for"; TIME Digital selected her as a member of the "Cyber Elite,"
+    the top 50 technological pioneers of the high-tech world; the World Economic Forum honored her with the title
+    "Global Leader for Tomorrow"; Ars Electronica awarded her the 1995 World Wide Web category prize; and in 2000
+    she was recognized with a Lifetime Achievement Award from the Massachusetts Interactive Media Council. She has
+    also received an honorary doctorate from the Vrije Universiteit Brussel in Belgium, and her 2009 TED talk is
+    among the most-watched TED talks ever. In addition to her academic endeavors, Maes is an active entrepreneur,
+    co-founding several venture-backed companies, including Firefly Networks (sold to Microsoft), Open Ratings (sold
+    to Dun & Bradstreet), and Tulip (privately held). Prior to joining the Media Lab, Maes was a visiting professor
+    and a research scientist at the MIT Artificial Intelligence Lab. She holds a bachelor's degree in computer science
+    and a PhD in artificial intelligence from the Vrije Universiteit Brussel in Belgium.
+  speaker_url: http://fluid.media.mit.edu/
+  date: '2018-01-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-01-26
+  photo: true
+- speaker: Amy Hurst
+  affiliation: UMBC
+  title: Making "Making" Accessible
+  abstract: Assistive Technologies empower individuals to accomplish tasks they might not be able to do otherwise.
+    Unfortunately, a large percentage of Assistive Technologies end up unused or abandoned, leaving people with
+    solutions that are inappropriate for their needs. My students and I are working to help more people gain access
+    to the Assistive Technology they need by empowering non-engineers to "Do-It-Yourself" (DIY) and create, modify,
+    or build their own solutions. In this talk I will discuss our work understanding the potential and reality of
+    using 3D printing to create DIY Assistive Technologies from both the clinician and end-user perspective. I will
+    also discuss several of the challenges non-engineers face learning these technologies and our work to overcome
+    them.
+  bio: Amy Hurst is an associate professor of Human-Centered Computing in the Information Systems Department at
+    UMBC and studies accessibility challenges in real-world settings. Her research focuses on addressing accessibility
+    problems and understanding diverse user's abilities, habits, and preferences. At UMBC she founded the Prototyping
+    and Design Lab (a collaborative making space for technologists and artists) and is an active member of the Interactive
+    Systems Research Center. Amy received her PhD in Human-Computer Interaction from the HCII at Carnegie Mellon
+    in 2010 and has an undergraduate degree in Computer Science from Georgia Tech.
+  speaker_url: http://amyhurst.com/
+  date: '2018-02-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-02-02
+  photo: true
+- speaker: Alexis Hiniker
+  affiliation: University of Washington
+  title: User Frustration with "User Engagement:" Understanding Mindless and Intentional Technology Use
+  abstract: Have you ever found yourself checking your phone at an inappropriate moment? Or looking up from a casual
+    game and wondering where the time went? If so, you're not alone, as people report widespread feelings of dissatisfaction
+    with the way they engage with technology and a lack of control over their own behaviors. "User engagement" is
+    a fundamental design goal for many consumer-facing products, and the resulting technologies are often irresistibly
+    engaging. Though modern technology offers enormous value and convenience, many people report struggling to disengage
+    and an inability to change their habits. In this talk, I describe a series of studies to, first, understand
+    people's feelings about their engagement patterns and, second, create new systems and tools to support intentional
+    engagement for both children and adults.
+  bio: Alexis Hiniker is an assistant professor of Human-Computer Interaction in the Information School at the University
+    of Washington (UW) where she studies users’ frustration with the technologies they choose to use. She holds
+    a Ph.D. in Human Centered Design and Engineering from UW, a master’s degree in Learning, Design, and Technology
+    from Stanford and a bachelor’s degree in Computer Science from Harvard. She is the technical co-founder of Go
+    Go Games Studios, a startup company that builds educational games for children on the autism spectrum. Her past
+    and current research has been supported by Mozilla, the National Science Foundation, Sesame Workshop, the Google
+    Anita Borg Scholarship, the Facebook Fellowship Program, and more. Her work has been featured on Good Morning
+    America, in The New York Times, TIME Magazine, The Wall Street Journal, and many other media outlets. Before
+    returning to academia, Hiniker spent six years as a software engineer and engineering manager at Microsoft working
+    on Windows and the .NET Framework.
+  speaker_url: http://www.alexishiniker.com/
+  date: '2018-02-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-02-09
+  photo: true
+- speaker: Nicki Dell
+  affiliation: Cornell Tech
+  title: Digital Technologies and Intimate Partner Violence
+  abstract: Digital technologies, including mobile devices, cloud computing services, and social networks, play
+    a nuanced role in intimate partner violence (IPV) settings, including domestic abuse, stalking, and surveillance
+    of victims by abusive partners. In this talk I will survey our recent and ongoing work on understanding technology's
+    role in IPV, and improving technologies to increase privacy and safety for victims.
+  bio: Nicola Dell is an Assistant Professor of Information Science at Cornell Tech in New York City. Her research
+    interests are in information and communication technologies for development (ICTD) and human-computer interaction
+    (HCI), with a focus on designing and evaluating systems that improve the lives of underserved populations. Nicki
+    completed her Ph.D. in Computer Science and Engineering at the University of Washington in Seattle, where she
+    was a member of the Open Data Kit (ODK) research team and helped run the Change group from 2011-2015.
+  speaker_url: http://www.nixdell.com/
+  date: '2018-02-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-02-16
+  photo: true
+- speaker: Sunny Consolvo
+  affiliation: Google
+  title: Exploratory studies of privacy- & security-related beliefs and practices
+  abstract: This talk will present the results of two exploratory studies of people’s privacy- and security-related
+    practices. In the first study, we explore how people living in the same household share their devices and accounts.
+    In the second study, we explore the digital privacy and security motivations, practices, and challenges of survivors
+    of intimate partner abuse.
+  bio: Sunny Consolvo leads Google's Security & Privacy User Experience team. Her research focuses on a wide range
+    of topics within the space of usable privacy and security. Some of Dr. Consolvo’s recent research has explored
+    the top 3 things that security experts vs non-experts do to stay safe online, worked to improve the user experience
+    of browser security warnings, and looked at the digital privacy and security practices and challenges of survivors
+    of intimate partner abuse. Dr. Consolvo is a member of the Steering Committee for the Symposium on Usable Privacy
+    and Security (SOUPS) and the Editorial Board for IEEE Pervasive Computing. She became a Certified Information
+    Privacy Professional (US) in 2013. Dr. Consolvo received her Ph.D. in Information Science from the University
+    of Washington.
+  speaker_url: http://www.consolvo.org/
+  date: '2018-02-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-02-23
+  photo: false
+- speaker: Emma Brunskill
+  affiliation: Stanford
+  title: Human in the Loop Reinforcement Learning
+  abstract: While much of artificial intelligence has focused on automating human intelligence and behavior, there
+    exists an even more exciting parallel thread---how artificial intelligence can amplify human intelligence. We
+    focus on advancing reinforcement learning for human-in-the-loop scenarios, where an automated agent may be helping
+    to teach a student, work with a clinician, or benefit from other human experts. I will discuss several of our
+    recent results and our ongoing research in this direction.
+  bio: Emma Brunskill is an assistant professor of computer science at Stanford University. She is a Rhodes Scholar,
+    a Microsoft Faculty Fellow, a NSF CAREER awardee and a ONR Young Investigator Program recipient and her group's
+    has been recognized by multiple best paper nominations. She seeks to create interactive machine learning agents
+    that help people realize their goals. To do this her group works on both the algorithmic and theoretical reinforcement
+    learning challenges that arise in this pursuit, and in testing these ideas in real systems, with a particular
+    focus on creating learning software that learns.
+  speaker_url: http://cs.stanford.edu/people/ebrun/
+  date: '2018-03-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-03-02
+  photo: true
+- speaker: Yvonne Rogers
+  affiliation: University College London
+  title: 'Revealing data: creepy or curious?'
+  abstract: People are increasingly concerned about the data that is being collected about them; how it is being
+    used, by whom and where it ends up. A latest concern is facial recognition technology, which is beginning to
+    be deployed in physical and online stores, intended to help retailers improve how they customize the shopping
+    experience. Smart AI platforms are emerging that can detect - at a glance - our gender, race and approximate
+    age, where and how long we have been looking at something and what emotional state we are in. All without us
+    knowing what is going on behind the scenes. In contrast to this creepiness, I will present in my talk a more
+    open approach to data collection and use, that enables the general public to be more aware of, understand, accept
+    and act upon data collected about them. In particular, I will describe some of the research we have conducted,
+    as part of our Intel-funded, Interdisciplinary Collaboration Research Institute (ICRI) in the UK on the urban
+    Internet of Things. A focus of our work has been on how various kinds of data can be more openly sensed in people’s
+    homes, public places and outdoors with the aim of empowering communities to act upon it. As part of our approach,
+    we have been designing very visible physical interfaces, intended to entice and encourage people to be both
+    curious and comfortable with what is behind the data they help to create.
+  bio: 'Yvonne Rogers is the director of the Interaction Centre at UCL (UCLIC), and a deputy head of the Computer
+    Science department at UCL. She is the Principal Investigator for the Intel-funded Urban IoT collaborative research
+    Institute (cities.io) at UCL. Her research interests lie at the intersection of physical computing, interaction
+    design and human-computer interaction. Much of her work is situated in the wild - concerned with informing,
+    building and evaluating novel user experiences through creating and assembling a diversity of technologies (e.g.
+    tangibles, internet of things) that augment everyday, learning, community engagement and collaborative work
+    activities. She has been instrumental in promulgating new theories (e.g., external cognition), alternative methodologies
+    (e.g., in the wild studies) and far-reaching research agendas (e.g., “Being Human: HCI in 2020” manifesto),
+    and has pioneered an approach to innovation and ubiquitous learning. She is a co-author of the definitive textbook
+    on Interaction Design and HCI now in its 4th edition that has sold over 150,000 copies worldwide. She has also
+    published over 250 articles, including two monographs “HCI Theory: Classical, Modern and Contemporary” and "Research
+    in the Wild”.  She is a fellow of the ACM, BCS and the ACM CHI Academy.'
+  speaker_url: http://www.yvonnerogers.com/
+  date: '2018-03-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-03-09
+  photo: true
+- speaker: Eytan Adar
+  affiliation: University of Michigan
+  title: Bounced Checks at the UI/AI Intersection
+  abstract: 'A persistent mismatch has existed between the characteristics of
+
+    AI-driven features, current interface design-languages, and end-user
+
+    mental models. In simpler times we could joke that UI''s were writing a
+
+    check the AI couldn''t cash. AI systems couldn''t quite behave in the
+
+    way UI designers wanted—or promised—they would. In this talk, I''ll
+
+    illustrate how the problem has also flipped: AI designers are now
+
+    overpromising things interfaces can''t deliver. Decision-theoretic
+
+    constructs such as `mixed-initiative'' provide broad strategies—but not
+
+    tactics—for addressing this problem. While we have evolved a set of
+
+    examples for masking, controlling, and explaining, as ways to manage
+
+    the AI-UI bridge, a more generic design language (patterns & UI style)
+
+    is elusive. As more AI-driven features become integrated into
+
+    user-facing systems, the development of a modern design language is
+
+    critical. I''ll try to lay out the value (and challenges) of such a
+
+    language. If done correctly, both end-users navigating the
+
+    uncertainty/noise of AI-features and data-hungry AI subsystems will
+
+    benefit.'
+  bio: 'Eytan Adar is an Associate Professor in the School of Information &
+
+    Computer Science and Engineering at the University of Michigan (though
+
+    he’s currently on sabbatical at Adobe and UW). He works broadly at the
+
+    intersection of HCI and IR/Data Mining and ranges from empirical
+
+    studies of large-scale online behaviors to building new systems, tools
+
+    and methods. He completed his doctoral work in the Computer Science at
+
+    the University of Washington and has a Masters and Bachelors degree
+
+    from MIT. Before going back for his PhD, Eytan was a researcher at HP
+
+    Labs and Xerox PARC for a number of years (spinning out a company
+
+    called Outride somewhere in there). Eytan is co-founder of ICWSM and
+
+    has served as general chair for ICWSM and WSDM. His website is at
+
+    http://www.cond.org'
+  speaker_url: http://www.cond.org
+  date: '2018-03-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-03-16
+  photo: true
+- speaker: Lauren Wilcox
+  affiliation: Georgia Tech
+  title: Designing for teens' and young adults' engagement with digital health
+  abstract: 'The ongoing need to support patient participation in their own healthcare presents numerous challenges
+    and opportunities for computing research. My research focuses on how systems can be designed and developed to
+    facilitate personal health information awareness and understanding.  In this talk, I will provide an overview
+    of my work at Georgia Tech addressing adolescent and family engagement in healthcare. I will report on studies
+    investigating the large variability in adolescent access to their own electronic health records in the U.S.,
+    and the implications of unlocking these records for teens seeking care. I will also present findings from studies
+    conducted at Children’s Healthcare of Atlanta, focusing on design for a critical yet under-supported group:
+    teens with complex chronic illnesses. Finally, I will discuss opportunities and challenges in applying mobile
+    sensing approaches to capture and communicate about the personal health behaviors of emerging adults. I will
+    conclude with a discussion of the importance of supporting teens and young adults in communicating about multifaceted
+    health information in ways that respect their privacy and autonomy.'
+  bio: Lauren Wilcox, PhD is an assistant professor in the School of Interactive Computing at Georgia Institute
+    of Technology where she directs the Health Experience and Applications Lab (Hx Lab). Her research focuses on
+    designing, prototyping, and evaluating technology to support the needs of people working both individually and
+    together to achieve health-related goals. Her studies related to communicating health information in patient-centered
+    ways have been recognized by the Agency for Healthcare Research and Quality (AHRQ) through a Dissertation Award
+    in 2012 and by the NSF through a CRII award in 2015 and a CAREER award in 2017. Wilcox is a member of the Inaugural
+    Class of the ACM Future of Computing Academy. She served as general chair of WISH @ AMIA 2017, the scientific
+    program committee for AMIA 2016, and frequently serves on the technical program committees for ACM CHI and EAI
+    PervasiveHealth. Wilcox adopts research methods from the fields of Human-Computer Interaction (HCI) as well
+    as Health and Biomedical Informatics, to design patient- and family-facing health information technology in
+    human-centered ways.
+  date: '2018-04-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-04-06
+  photo: true
+- speaker: Gloria Mark
+  affiliation: UC Irvine
+  title: Understanding the workplace experience through sensor tracking of behavior
+  abstract: 'Understanding the workplace experience is important in order to develop solutions to improve health,
+    mood, and performance, and reduce stress. However, until recently, cognitive, emotional, and behavioral measurements
+    of the workplace experience have been constrained by methodologies based on infrequent measurements or self-reports.
+    The ongoing revolution in the development of sensor technologies is enabling new ways to measure human behavior
+    in situ with precision. With a mixed-methods approach using sensors, EMA, computer logging, and repeated surveys,
+    I have studied the workplace experience, showing for example, how attention focus, stress and affect are impacted
+    by digital media use, and how attention focus varies over the workday. This research shows that there are consequences
+    of having access to so many digital information sources: they compete for people''s attention, leading to continual
+    switching of attention among different information streams and devices. I will discuss the value and challenges
+    of multi-faceted quantitative measures of in situ behavior as we move towards designing interdisciplinary research
+    to study and design for digital media use.'
+  bio: Gloria Mark is a Professor in the Department of Informatics, University of California, Irvine. Her research
+    focuses on studying how the use of digital technology impacts our lives in real-world contexts. She received
+    her PhD in Psychology from Columbia University. Prior to UCI she worked at the German National Research Center
+    for Information Technology (GMD, now Fraunhofer Institute) and has been an ongoing visiting researcher at Microsoft
+    Research since 2012, as well as a visiting researcher at IBM, National University of Singapore, and the MIT
+    Media Lab. She was inducted into the ACM SIGCHI Academy and has been a Fulbright scholar. She was the general
+    co-chair for the ACM CHI 2017 conference, and is on the editorial boards of the ACM TOCHI and Human-Computer
+    Interaction journals. Her work has appeared in the popular press such as The New York Times, The Atlantic, the
+    BBC, NPR, Time, The Wall Street Journal and she has presented her work at SXSW and the Aspen Ideas Festival.
+  date: '2018-04-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-04-13
+  photo: true
+- speaker: Rebecca Fiebrink
+  affiliation: Goldsmiths College
+  title: Machine learning for creativity, interaction, and inclusion
+  abstract: "In computer science, machine learning algorithms are typically framed as a set of techniques for building\
+    \ accurate models of data, and research has traditionally focused on building better models more quickly, and\
+    \ for more types of modeling problems. Popular narratives around machine learning and AI center around visions\
+    \ of progress and disruption driven by automation, around a Terminator-style singularity, or increasingly around\
+    \ a dystopian future of surveillance and manipulation of the public. \n\nIn this talk, I’ll discuss how these\
+    \ perspectives obscure many of the opportunities for human benefit that can be found by applying machine learning\
+    \ to vastly different types of problems and by making it usable by more diverse people. I’ll describe my work\
+    \ exploring questions such as: How can machine learning support human creativity and embodied interaction? How\
+    \ can machine learning enable new groups of people to create and customise interactive technologies? How can\
+    \ machine learning fundamentally change people's relationships with technology? When and how should our computational\
+    \ framing of machine learning change to reflect different contexts of use or user goals? How can we build usable\
+    \ machine learning tools for people such as professional musicians and artists, kids, or software developers?\
+    \ And how might we change machine learning education to reflect machine learning's growing importance across\
+    \ society?"
+  bio: 'Dr. Rebecca Fiebrink is a Senior Lecturer (like an Associate Professor, but British) in the Computing Department
+    at Goldsmiths, University of London. Much of her research focuses on designing new ways for humans to interact
+    with computers in creative practice, including on the use of machine learning as a creative tool. Much of her
+    work is also driven by an interest in promoting inclusion, participation, and accessibility. She works frequently
+    with human-centred and participatory design processes, and she is currently working on projects creating new
+    accessible technologies with people with disabilities, designing inclusive machine learning curricula and tools,
+    and applying participatory design methodologies in the digital humanities.
+
+
+    Fiebrink is the developer of the Wekinator, open-source software for real-time interactive machine learning
+    whose current version has been downloaded over 10,000 times. She is the creator of a MOOC titled “Machine Learning
+    for Artists and Musicians,” which launched in 2016 on the Kadenze platform. She was previously an Assistant
+    Professor at Princeton University, where she co-directed the Princeton Laptop Orchestra. She has worked with
+    companies including Microsoft Research, Sun Microsystems Research Labs, Imagine Research, and Smule, where she
+    helped to build the #1 iTunes app "I am T-Pain." She holds a PhD in Computer Science from Princeton University.'
+  date: '2018-04-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-04-20
+  photo: true
+- speaker: Catherine Bracy
+  affiliation: Tech Equity Collective
+  title: 'Tech + Ethics: Who''s making sure the tech industry has our best interests in mind?'
+  abstract: High-profile incidents in the tech industry in the past few years, on issues as wide ranging as data
+    security and sexual harassment, are creating alarm from regulators and the general public alike. This increased
+    scrutiny is causing many in tech to examine the values of the industry -- and start working on ways to increase
+    ethical behavior across the sector. The approaches to developing ethics are as broad as the scandals driving
+    the conversation. In this session, we'll look at the emerging landscape of organizations and movements working
+    to build a more ethical tech sector and dive deep on one of them -- how tech is effecting economic inequality
+    -- to answer questions about the sustainability of the industry in the coming decades.
+  bio: 'Catherine Bracy is a civic technologist and community organizer whose work focuses on the intersection of
+    technology and political and economic inequality. She is the co-founder and Executive Director of the TechEquity
+    Collaborative, an organization in Oakland, CA that seeks to build an inclusive and community-oriented tech ecosystem
+    in California’s Bay Area.
+
+
+    She was previously Code for America’s Senior Director of Partnerships and Ecosystem where she grew Code for
+    America’s Brigade program into a network of over 50,000 civic tech volunteers in 80+ cities across the US. She
+    also founded Code for All, the global network of Code-for organizations with partners on six continents. Catherine
+    built Code for America’s civic engagement focus area, creating a framework and best practices for local governments
+    to increase public participation which has been adopted in cities across the US.
+
+
+    During the 2012 election cycle she was Director of Obama for America''s Technology Field Office in San Francisco,
+    the first of its kind in American political history. She was responsible for organizing technologists to volunteer
+    their skills for the campaign’s technology and digital efforts. Prior to joining the Obama campaign, she ran
+    the Knight Foundation’s 2011 News Challenge and before that was the administrative director at Harvard’s Berkman
+    Center for Internet & Society. She is on the board of directors at the Citizen Engagement Lab and the Public
+    Laboratory.'
+  date: '2018-04-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-04-27
+  photo: false
+- speaker: Lena Mamykina
+  affiliation: Columbia
+  title: 'From personal informatics to personal analytics: data-driven solutions for personal health'
+  abstract: The increasing abundance of personal data related to health and wellness presents new opportunities
+    for discovery and insight and can help individuals learn from their own experiences, as well as from experiences
+    of others. These trends inspired active research in machine learning and data mining; they also present new
+    opportunities for research in Human-Computer Interaction. There remain many open questions as to how to design
+    interactive systems that leverage new streams of personal and social data and new data science capabilities
+    to promote learning and decision-making in health. In my research, I investigate these questions in the context
+    of self-management of chronic diseases such as type 2 diabetes. In this talk I will discuss several ongoing
+    research initiatives that strive to facilitate reflection and learning, provide in-the-moment decision support,
+    and guide individuals’ actions.
+  bio: Dr. Lena Mamykina is a Florence Irving Assistant Professor of Biomedical Informatics at the Department of
+    Biomedical Informatics at Columbia University. Dr. Mamykina’s research resides in the areas of Biomedical Informatics,
+    Human-Computer Interaction, Ubiquitous and Pervasive Computing, and Computer-Supported Collaborative Work. Her
+    broad research interests include individual and collective cognition, sensemaking, and problem-solving in the
+    context of health and wellness. She is specifically interested in novel interactive solutions that take advantage
+    of new streams of personal and social data and novel data science capabilities. Dr. Mamykina received her B.S.
+    in Computer Science from the Ukrainian State University of Maritime Technology, M.S. in Human Computer Interaction
+    from the Georgia Institute of Technology, Ph.D. in Human-Centered Computing from the Georgia Institute of Technology,
+    and M.A. in Biomedical Informatics from Columbia University. Her dissertation work at Georgia Tech focused on
+    facilitating reflection and learning in context of diabetes management with mobile and ubiquitous computing.
+    Prior to joining DBMI as a faculty member, she completed a National Library of Medicine Post-Doctoral Fellowship
+    at the department.
+  date: '2018-05-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-05-04
+  photo: true
+- speaker: Ethan Fast
+  affiliation: Stanford
+  title: Capturing Human Behavior and Language for Interactive Systems
+  abstract: 'From smart homes that prepare coffee when we wake, to phones that know not to interrupt us during important
+    conversations, our collective visions of HCI imagine a future in which computers understand a broad range of
+    human behaviors. Today our systems fall short of these visions, however, because this range of behaviors is
+    too large for designers or programmers to capture manually. In this talk I will present two systems that mine
+    and operationalize an understanding of human life from large text corpora. The first system, Augur, focuses
+    on what people *do* in daily life: capturing many thousands of relationships between human activities (e.g.,
+    taking a phone call, using a computer, going to a meeting) and the scene context that surrounds them. The second
+    system, Empath, focuses on what people *say*: capturing hundreds of linguistic signals through a set of pre-generated
+    lexicons, and allowing computational social scientists to create new lexicons on demand. Between these projects,
+    I will demonstrate how unsupervised learning can enable many new applications and analyses for interactive systems.'
+  bio: Ethan Fast is a PhD Candidate in Computer Science at Stanford University where he studies Human-Computer
+    Interaction. His work covers the areas of data-driven software interfaces, programming tools, and computational
+    social science, where he draws on insights from artificial intelligence, natural language processing, and programming
+    languages. He has published more than 10 first author papers across venues such as CHI, UIST, EMNLP, AAAI, and
+    ICWSM, and has received a NSF Graduate Fellowship, a Brown Institute Grant for Media Innovation, and several
+    Best Paper awards.
+  date: '2018-05-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-05-11
+  photo: true
+- speaker: Tawanna Dillahunt
+  affiliation: University of Michigan
+  title: 'Designing for Employability: Envisioning Tools for Low-resource Job Seekers'
+  abstract: Today’s Information and Communication Technologies (ICTs) are designed to address one of society’s most
+    pressing problems---unemployment. These technologies support job seekers’ ability to search for jobs, create
+    resumes, highlight skills, and share employment opportunities. However, the benefits of employment tools and
+    technologies are unequally distributed and provide limited advantages for certain populations in our society.
+    Like other valuable resources, ICTs have done little to support individuals with limited knowledge, skills,
+    or experience to leverage them. Without an understanding of how people from low-resource settings use ICTs for
+    job seeking, the same employment inequalities that occur offline will be repeated in online contexts. In this
+    presentation, I will discuss the results of several studies that investigate how ICTs could lead to employment,
+    particularly among job seekers with limited digital skills, education, and income. I will also discuss new principles
+    for fostering innovations among these populations and identify barriers for designers and technologists to address
+    in the future. I conclude with a discussion of our current tools including those that help job seekers identify
+    career-related skills, obtain application feedback, and find employment opportunities that are aligned with
+    their career goals.
+  bio: Tawanna is an Assistant Professor at the University of Michigan’s School of Information and holds a courtesy
+    appointment with the Electrical Engineering and Computer Science Department. Tawanna earned her Ph.D. in Human-Computer
+    Interaction (HCI) from Carnegie Mellon University. She now leads the Social Innovations research group, an interdisciplinary
+    group of individuals whose vision is to design, build, and enhance technologies to solve real-world problems
+    affecting marginalized groups and individuals primarily in the U.S. Our current projects aim to address unemployment,
+    environmental sustainability, and technical literacy by fostering social and sociotechnical capital within these
+    communities.
+  date: '2018-05-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-05-18
+  photo: true
+- speaker: Jen Pan
+  affiliation: Stanford
+  title: How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument
+  abstract: The Chinese government has long been suspected of hiring as many as 2 million people to surreptitiously
+    insert huge numbers of pseudonymous and other deceptive writings into the stream of real social media posts,
+    as if they were the genuine opinions of ordinary people. Many academics, and most journalists and activists,
+    claim that these so-called 50c party posts vociferously argue for the government’s side in political and policy
+    debates. As we show, this is also true of most posts openly accused on social media of being 50c. Yet almost
+    no systematic empirical evidence exists for this claim or, more importantly, for the Chinese regime’s strategic
+    objective in pursuing this activity. In the first large-scale empirical analysis of this operation, we show
+    how to identify the secretive authors of these posts, the posts written by them, and their content. We estimate
+    that the government fabricates and posts about 448 million social media comments a year. In contrast to prior
+    claims, we show that the Chinese regime’s strategy is to avoid arguing with skeptics of the party and the government,
+    and to not even discuss controversial issues. We show that the goal of this massive secretive operation is instead
+    to distract the public and change the subject, as most of these posts involve cheerleading for China, the revolutionary
+    history of the Communist Party, or other symbols of the regime. We discuss how these results fit with what is
+    known about the Chinese censorship program and suggest how they may change our broader theoretical understanding
+    of “common knowledge” and information control in authoritarian regimes.
+  bio: 'Jennifer Pan is an Assistant Professor of Communication and Assistant Professor, by courtesy, of Political
+    Science and of Sociology at Stanford University. Her research examines information control and communication
+    in authoritarian (non-democratic) regimes: how autocrats constrain collective action through online censorship,
+    propaganda, and responsiveness; how information proliferation influences the ability of authoritarian regimes
+    to collect reliable information; how public preferences are arranged and formed. Her work combines experimental
+    and computational methods with large-scale datasets on political activity in China and other authoritarian regimes
+    to examine these questions. Pan’s work has appeared in peer-reviewed journals such as the American Political
+    Science Review, American Journal of Political Science, Journal of Politics, and Science. Her work has been covered
+    by the New York Times, The Wall Street Journal, The Washington Post, and numerous other media outlets.'
+  date: '2018-05-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-05-25
+  photo: true
+- speaker: Casey Pierce
+  affiliation: University of Michigan
+  title: 'Healthcare beyond the doctor''s office: Examining misalignments between telehealth smartphone applications
+    and U.S. healthcare policies'
+  abstract: 'A projected shortage of physicians presents numerous challenges for meeting the increased demand for
+    healthcare services in the US. Telehealth - the use of technology to provide healthcare services over distance
+    - has become increasingly utilized as a means to meet healthcare demands. A growing market of telehealth smartphone
+    applications offers advantages for healthcare consumers: eliminating unnecessary hospital visits, alleviating
+    scheduling burdens and reducing costs. Yet, concerns remain how to develop telehealth policies that protect
+    healthcare consumers and offer the appropriate quality of care. Moreover, policymakers also struggle to keep
+    up with the pace of new telehealth app offerings. In this presentation, I will present findings from a study
+    examining US telehealth policies and how telehealth apps are marketed to healthcare consumers. I discuss how
+    the findings shed light on the misalignments between telehealth policies and technologies as well as the implications
+    for healthcare delivery through telehealth apps.'
+  bio: Casey Pierce is an Assistant Professor in the School of Information at the University of Michigan. Her research
+    focuses on how technology influences knowledge sharing and work practices across geographic and occupational
+    boundaries. In this line of research, she has examined social media use in organizations, technology implementation
+    during a federal policy change, and offshoring work arrangements. Currently, Casey is studying how telehealth
+    technologies impact clinical work practices and patients' perceptions of healthcare. Her work has received awards
+    from the International Communication Association and Academy of Management. Casey received her BA in Psychology
+    and MA in Communication Management from the University of Southern California and her PhD in Communication from
+    Northwestern University’s Media, Technology, and Society program.
+  date: '2018-06-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-06-01
+  photo: true
+- speaker: CANCELED
+  affiliation: CANCELED
+  title: CANCELED
+  abstract: CANCELED
+  bio: CANCELED
+  date: '2018-09-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-09-28
+  photo: true
+- speaker: Cennydd Bowles
+  title: Future Ethics
+  abstract: 'Technology was never neutral; its social, political, and moral impacts have become painfully clear.
+    But the stakes will only get higher as connected cameras will watch over the city, algorithms oversee society’s
+    most critical decisions, and transport, jobs, and even war will become automated. The tech industry hasn’t yet
+    earned the trust these technologies demand.
+
+
+    Drawing on years of research for his new book Future Ethics, designer Cennydd Bowles will illuminate the moral
+    challenges that lie ahead for technologists, and discuss how practitioners and companies can create more thoughtful,
+    ethical products for future generations.'
+  bio: Cennydd Bowles is a London-based designer and writer with fifteen years of experience and clients including
+    Twitter, Ford, Cisco, and the BBC. His focus today is the ethics of emerging technology. He has lectured on
+    the topic at Carnegie Mellon University, Google, and New York’s School of Visual Arts, and is a sought-after
+    speaker at technology and design events worldwide. His second book, Future Ethics, was published in 2018.
+  date: '2018-10-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-10-05
+  photo: true
+- speaker: Allison Woodruff
+  affiliation: Google
+  title: 10 things you should know about algorithmic fairness
+  abstract: 'Algorithmic systems increasingly shape information people are exposed to as well as influence decisions
+    about employment, finances, and other opportunities. In some cases, algorithmic systems may be more or less
+    favorable to certain groups or individuals, sparking substantial discussion of algorithmic fairness in public
+    policy circles, academia, the press, and other venues. However, such discussions sometimes appear to rely on
+    assumptions that are at odds with observations from real-world practice, and these potentially disputable assumptions
+    may lead researchers in unproductive directions. In this talk, I will draw on my experience working on algorithmic
+    fairness in a corporate setting to make observations regarding the nature of this complex, emerging problem
+    space. My hope is that a richer understanding of on-the-ground practicalities and nuance can allow researchers
+    to more effectively tailor their agendas to high leverage problems.
+
+
+    **Note: This talk will not be recorded.**'
+  bio: Allison Woodruff is a user experience researcher at Google, currently focusing on privacy and algorithmic
+    fairness. Prior to working at Google, Allison worked at the Palo Alto Research Center (PARC) and Intel Labs
+    Berkeley. Allison is a co-inventor on 20 issued patents and has published extensively on topics such as algorithmic
+    fairness, privacy, mobile computing, domestic technology, sustainability, citizen science, and information visualization.
+    She has conducted research in a wide range of settings, such as green homes, low-income neighborhoods, religious
+    environments, museums, amusement parks, traditional work environments, and street sweeper maintenance yards.
+    She received her PhD in Computer Science from UC Berkeley.
+  date: '2018-10-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-10-12
+  photo: true
+- speaker: Bruno Martelli and Ruth Gibson
+  affiliation: Gibson / Martelli
+  title: Automated Away
+  abstract: 'Our engagement with digital technologies we disrupt, augment and interfere uncannily with our co-presence
+    in virtual and real space causing us to constantly reassess our perceptions of space, time & place. Our recent
+    artworks consider how we experience our bodies meeting virtual worlds. By exploring how we move in and around
+    the new spaces that emergent technologies afford we are engaged in new creative practices and models of performance
+    that are emerging and transforming in this arena.
+
+
+    Virtual reality enables us to experience the body in different ways, on a different somatic plane inhabiting
+    places and spaces as if they were physical, corporeal encounters. Automated Away unveils process in interdisciplinary
+    art collaborations - exploring virtual travel through bodily navigations of real and simulated environments
+    and performing data encryption resulting in rematerialisations of bodily data.'
+  bio: 'The practice that Bruno Martelli shares with artist and choreographer Ruth Gibson focusses on the interaction
+    between figures & landscapes. These landscapes can be digital, the figure a ''guide'' leading the viewer into
+    the environment.
+
+
+    Dissolving the separation between the spectator and spectacle, we use the term viewer, player, user, and performer
+    interchangeably here, immersion and interactivity is key. Our starting point is the user, working with performers
+    has given insights into how to embody the digital, blending it with the physical, aiming to create mixed-reality
+    experiences. Periodically player becomes the performer for other visitors, aiming to escape the conventions
+    of the gallery or theatre, technology enables the performance to be gifted to the audience, enjoyed in everyday
+    life, for example held in the palm of a hand.
+
+
+    The root of our practice is an exploration of the growing lexicon of new realities as they relate to immersion.
+    Exploring how we move in and around new spaces that emergent technologies afford, to uncover the mysteries of
+    these new encounters, focussing on human behaviour, modes of moving, and kinaesthetic response.
+
+
+    BAFTA Nominated, we are recipients of several awards: a Henry Moore Foundation New Commission, a National Endowment
+    for Science Technology and the Arts (NESTA) Award, and in 2015 winning the Lumen Gold Prize.  Commissions include
+    residencies in North America, China, Australia and New Zealand, exhibitions at The Barbican Gallery, Detroit
+    Institute for Art and The Venice Biennale. Our recent exhibitions include ''Enter through the Headset'', Gazelli
+    Art House, London 2017, ''Performance Arcade ''Wellington, New Zealand, 2018 and ''This Is Where We Came In'',
+    Angus Hughes Gallery, London 2018.  Our current film project ‘We Are Here And We Are Everywhere at Once’ is
+    selected for Lightmoves Screendance Festival in November. Ruth is Creative Fellow at the Centre for Dance Research
+    at Coventry University. We both live and work in London, UK.'
+  date: '2018-10-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-10-19
+  photo: true
+- speaker: Mark Algee-Hewitt
+  affiliation: Stanford
+  title: 'Microgenres: (Mis)Classifying Disciplinary Style'
+  abstract: This project takes a classification-based approach to the grammar and syntax of disciplinary writing.
+    While the use of machine learning to differentiate among, for example, authors or literary genres, has a long
+    history of use in the computational Humanities, these models tend to focus predominately on semantics, which
+    can only resolve high-level differences if they are based on subject or topic. In this talk, I explore the ways
+    in which style can serve as a set of features that can differentiate among academic writing from different fields.
+    With such a model, misclassifications can identify deviations in style and indicate interdisciplinary writing.
+    When authors incorporate history, anthropology, or psychology into their texts, do they signal these shifts
+    with stylistic markers that exist independently from semantics? Are there identifiable disciplinary signals
+    in academic writing and can these help us explain the incompatibilities between how different fields communicate
+    their information? And, can these micro-generic shifts help us understand the complex history of disciplinary
+    writing in novelistic contexts?
+  bio: Mark Algee-Hewitt is the Director of the Stanford Literary Lab and an Assistant Professor of English and
+    Digital Humanities. His research combines quantitative textual analysis and computational modeling with critical
+    and interpretive approaches to literary history. A scholar of eighteenth-century literature by training, his
+    work touches on a variety of texts and methods. He has published articles on network based approaches to early
+    modern dramatic history, changes in the language of race and ethnicity in nineteenth-century American fiction,
+    and dialogue as gendered performance in the novel. His current work includes projects on the conceptual history
+    of the sublime in the long eighteenth-century, the meaning of "security" in twentieth-century political discourse,
+    a deep-learning model of suspense in literature, and the detection of historical setting in twentieth century
+    fiction.
+  date: '2018-10-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-10-26
+  photo: true
+- speaker: Takeo Igarashi
+  affiliation: University of Tokyo
+  title: Human-in-the-loop Computational Design
+  abstract: "Computational design leverages computational methods such as \noptimization to design various forms\
+    \ of artifacts, ranging from visual \ndesign to product design. Most systems start with given requirements and\
+    \ \nthen searches for designs that satisfy such requirements. However, in \nsome cases these requirements are\
+    \ difficult to articulate at the \nbeginning, or search space is too large and human guidance is necessary \n\
+    to reach a goal efficiently. We are trying to address these issues by \nintegrating human interaction in the\
+    \ design process. One of our attempts \nis to integrate physical simulation and optimization into manual shape\
+    \ \nmodeling process. Another attempt is to use crowd-sourced \nhuman-computation to solve design problems.\
+    \ We are also developing smart \ndevices that support situated design and fabrication. This talk will \npresent\
+    \ these results and discuss future directions."
+  bio: "Takeo Igarashi is a professor at creative informatics department, the \nUniversity of Tokyo. He received\
+    \ PhD from Department of Information \nEngineering, the University of Tokyo in 2000. His research interest is\
+    \ \nin user interface and interactive computer graphics in general. He is \nknown as the inventor of sketch-based\
+    \ modeling system called Teddy, and \nreceived The Significant New Researcher Award at SIGGRAPH 2006.  He is\
+    \ \ncurrently directing JST CREST \"HCI for Machine Learning\" Project."
+  date: '2018-11-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-11-02
+  photo: true
+- speaker: Mark Steyvers
+  affiliation: UC Irvine
+  title: Learning, Memory, and Metacognitive Control
+  abstract: Learning in the real world involves many choices. We decide when to study, how to study, and when to
+    stop studying and turn to something else. On many online forums, we decide what items to provide feedback on
+    and what questions to answer. In the history of psychology research on learning and memory, the vast majority
+    of laboratory experiments on learning and memory attempt to control for these sources of variation in self-control.  Our
+    aim is to better understand learning and memory in real-world situations in which learners exert considerable
+    control over aspects of their learning. We propose a modeling approach that combines cognitive modeling, theories
+    of metacognitive control, and statistical ideas for handling missing data. We present two case studies that
+    illustrate this approach. In the first case study, we model the metacognitive processes in opt-in conditions
+    where individuals can select subsets of general knowledge questions to answer, and compare performance to a
+    control group for whom questions are randomly allocated to individuals. In the second study, we analyze a dataset
+    of 54 million gameplays from the online cognitive training platform Lumosity. Users on this platform make their
+    own decisions on when to practice a number of cognitive skills and when to dropout from the platform. We show
+    that individuals who drop out earlier lie on a different learning trajectory than those who continue, indicating
+    that group learning functions will be biased by differential participation. Specifically, older adults who withdraw
+    early exhibit a slower rate of improvement than older adults who continue with the task. Younger adults do not
+    reveal this systematic pattern of withdrawal.
+  bio: Dr. Steyvers is a Professor of Cognitive Science at UC Irvine and is affiliated with the Computer Science
+    department as well as the Center for Machine Learning and Intelligent Systems. Dr. Steyvers is Associate Editor
+    for Computational Brain & Behavior and consulting editor for Psychological Review. He served as the President
+    of the Society of Mathematical Psychology. For his computational modeling work, Dr. Steyvers received the New
+    Investigator Award from the American Psychological Association as well as the Society of Experimental Psychologists.
+  date: '2018-11-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-11-09
+  photo: false
+- speaker: Leah Findlater
+  affiliation: University of Washington
+  title: Augmented Reality and Accessibility
+  abstract: 'While augmented reality (AR) has long held great technological promise, we are only beginning to see
+    its mainstream application. With recent advances in wearable technologies, machine learning, computer vision,
+    and auditory scene analysis, my research group and I believe that we are at the point of a fundamental shift
+    in how AR experiences are created and who can benefit. Our primary focus is on applying AR to a traditionally
+    overlooked area: real-world accessibility. We have explored a broad range of questions, such as how we can support
+    a user with a language impairment in finding difficult words when needed, how we can sense and feedback sound
+    information for a user who is deaf or hard of hearing, and how we can augment a blind person’s sense of touch
+    to help interpret non-tactile information. In this talk, I will describe projects that address these questions
+    as well as related issues, including basic concerns of what it means to make augmented reality technologies
+    accessible and the potential social implications of these technologies.'
+  bio: Leah Findlater is an Assistant Professor in Human Centered Design & Engineering (HCDE) at the University
+    of Washington (UW). She directs the Inclusive Design Lab, whose mission is to lower barriers to technology use
+    and information access for users with a range of physical, sensory, and cognitive abilities. Her primary research
+    interests are in accessible technologies and human-centered machine learning. She has published 70 papers in
+    top-tier academic venues, ten of which have been recognized with Best Paper or Honorable Mention awards. She
+    holds an NSF CAREER Award and her research has been funded by NSF, the Department of Defense, Google, Mozilla,
+    Microsoft, and Nokia. Before joining HCDE, she was on the faculty at the University of Maryland's College of
+    Information Studies, and spent two years as an NSERC Postdoctoral Fellow at the UW Information School. She received
+    her PhD in Computer Science from the University of British Columbia.
+  date: '2018-11-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-11-16
+  photo: true
+- speaker: Ranjitha Kumar
+  affiliation: University of Illinois at Urbana-Champaign
+  title: 'Mobile, Social, and Fashion: Three Stories from Data-Driven Design'
+  abstract: "Having access to the right types of data at scale is increasingly the key to designing innovation.\
+    \ In this talk, I'll discuss how my group has created original datasets for three domains --- mobile app design,\
+    \ fashion retail, and social networks --- and leveraged them to build novel user experiences. \n\nFirst, I'll\
+    \ present a system for capturing and aggregating interaction data from third-party Android apps to identify\
+    \ effective mobile design patterns: open sourcing analytics that were previously locked away. Next, I'll discuss\
+    \ fashion data collected with Wizard of Oz chatbots, used to model deep learning frameworks for automating personal\
+    \ styling advice. Finally, I'll introduce an emoji-based social media designed to incentivize curation and map\
+    \ the \"taste graph\" of its users."
+  bio: Ranjitha Kumar is an Assistant Professor in the Department of Computer Science at the University of Illinois
+    at Urbana-Champaign (UIUC), where she leads the Data-Driven Design group. She is the recipient of a 2018 NSF
+    CAREER award, and UIUC’s 2018 C.W. Gear Outstanding Junior Faculty Award. Her research has won best paper awards/nominations
+    at premier conferences in HCI, and is supported by grants from Google, Amazon, and Adobe. She received her PhD
+    from the Computer Science Department at Stanford University in 2014, and was formerly the Chief Scientist at
+    Apropose, Inc., a data-driven design company she founded that was backed by Andreessen Horowitz and New Enterprise
+    Associates.
+  date: '2018-11-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-11-30
+  photo: true
+- speaker: Ryan Schmidt
+  affiliation: Epic Games
+  title: Making Legs and Practicing Neurosurgery with Maker Software
+  abstract: Computational Tools for Digital Fabrication have vastly expanded the spaces of what can be made and
+    who can make it. As consumer-level Fabrication hardware has become commonplace, new types of 3D design tools
+    have been developed for the creative/amateur Maker userbase, with the intention of making these machines more
+    accessible. However, as in past technological revolutions, there is increasing use of these "creative toys"
+    by professionals for serious applications. Autodesk Meshmixer is a Maker design tool that has been downloaded
+    over a million times by a userbase that includes aerospace engineers, dental surgeons, and fourth graders. I
+    will present two case studies of how this software has been used to address real-world problems in digital prosthetics
+    and neuroendovascular surgery. Widespread deployment of such workflows ultimately requires  design interfaces
+    tailored to professionals who do not have CAD expertise. I will describe open-source frameworks I am developing
+    that aim to simplify the creation of domain-specific design-to-fabricate 3D tools on the desktop and in VR.
+  bio: Ryan Schmidt is the founder of Gradientspace, a 3D software studio developing tools for Advanced Manufacturing
+    in Toronto, Canada. His 3D design/print tool Meshmixer began as a side project during his PhD at the University
+    of Toronto, was acquired by Autodesk in 2011, and is now the subject of thousands of online tutorial videos.
+    He previously led the Design & Fabrication group at Autodesk Research, is an adjunct professor in the DGP Lab
+    at the University of Toronto, and collaborates with Nia Technologies to bring 3D-printed prosthetics to the
+    developing world.
+  date: '2018-12-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2018-12-07
+  photo: true

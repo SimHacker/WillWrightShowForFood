@@ -1,0 +1,921 @@
+# The Stanford HCI seminar (CS547), 1998: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 1998
+talks:
+- speaker: Henry Lieberman
+  affiliation: MIT Media Lab
+  title: Integrating User Interface Agents with Conventional Applications
+  abstract: "<P> </P>\r\n  <P>In most experiments with user interface agents to date, it\r\n  has been necessary\
+    \ either to implement both the agent and the\r\n  application from scratch, or to modify the code of an existing\r\
+    \n  application to enable the necessary communication. Instead, we\r\n  would like to be able to \"attach\"\
+    \ an agent to an existing\r\n  application, while requiring only a minimum of advance planning\r\n  on the part\
+    \ of the application developer. Commercial applications\r\n  are increasingly supporting the use of APIs and\
+    \ scripting languages\r\n  as mean of achieving external control of applications. Are these\r\n  mechanisms\
+    \ sufficient for software agents to achieve communication\r\n  with applications? </P>\r\n  <P>I report some\
+    \ preliminary experiments in developing agent\r\n  software that works with existing, unmodified commercial\
+    \ applications\r\n  and agents that work across multiple applications. I describe\r\n  a programming by example\
+    \ agent, ScriptAgent, that uses a scripting\r\n  language, Applescript, to record example procedures that are\r\
+    \n  generalized by the agent.</P>\r\n  <P>Another approach is examinability, where the application grants\r\n\
+    \  to the agent the right to examine internal data structures. We\r\n  present another kind of learning agent,\
+    \ Tatlin, that compares\r\n  successive application states to infer interface operations.\r\n  Finally, we discuss\
+    \ broader systems issues such as parallelism,\r\n  interface sharing between agent and application, and access\
+    \ to\r\n  objects.</P>"
+  bio: "<P><A HREF=\"http://www.media.mit.edu/~lieber\">Henry Lieberman</A> has\r\n  been a Research Scientist at\
+    \ the <A HREF=\"http://www.media.mit.edu/\">MIT\r\n  Media Laboratory's</A> Software Agents group since 1987.\
+    \ His\r\n  interests are in the intersection of artificial intelligence\r\n  and the human interface. His current\
+    \ projects involve intelligent\r\n  agents for the Web that learn by \"watching what you do\". He\r\n  has also\
+    \ built an interactive graphic editor that learns from\r\n  examples, and from annotation on images and video.\
+    \ He worked\r\n  with graphic designer Muriel Cooper in developing systems that\r\n  supported intelligent visual\
+    \ design. Other projects involve\r\n  reversible debugging and visualization for programing environments,\r\n\
+    \  and new graphic metaphors for information visualization and navigation. </P>\r\n  <P>From 1972-87, he was\
+    \ a researcher at the MIT Artificial Intelligence\r\n  Laboratory. He started with Seymour Papert in the group\
+    \ that\r\n  originally developed the educational language Logo, and wrote\r\n  the first bitmap and color graphics\
+    \ systems for Logo. He also\r\n  worked with Carl Hewitt on actors, an early object-oriented,\r\n  parallel\
+    \ language, and introduced the notion of prototype object\r\n  systems and the first real-time garbage collection\
+    \ algorithm. He\r\n  holds a doctoral-equivalent degree from the University of Paris\r\n  VI and was a Visiting\
+    \ Professor there in 1989-90.</P>"
+  speaker_url: http://www.media.mit.edu/~lieber
+  date: '1998-01-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-01-09
+  photo: true
+- speaker: Robert C. Barrett
+  affiliation: IBM Almaden Research Center
+  title: 'WBI: Intermediaries for Manipulating Web Content'
+  abstract: "<P> </P>\r\n  <P>The current architecture of the web gives the server sole\r\n  responsibility for\
+    \ determining the content that results from\r\n  a browser's request. Because of the well-defined information\r\
+    \n  stream between browser and server, this architecture is easily\r\n  extended to allow multiple entities\
+    \ to cooperate in producing\r\n  the final delivered content. Applications can then be built\r\n  as intermediary\
+    \ components which live along the information stream. <A\r\n  HREF=\"http://wwwcssrv.almaden.ibm.com/wbi\">WBI</A>\
+    \ defines intermediaries\r\n  which can observe, produce, and edit web content anywhere between\r\n  browser\
+    \ and server. WBI provides a place for applications\r\n  to manipulate web content. These applications can be\
+    \ used\r\n  for personalization, protocol extensions, collaboration, advising,\r\n  and dynamic content generation.\
+    \ The same concepts can be\r\n  applied to non-web information streams, such as mouse/keyboard\r\n  input, information\
+    \ push, and e-mail.</P>"
+  bio: "<P>Dr. Barrett is a Research Staff Member of the <A HREF=\"http://www.almaden.ibm.com/cs/user/userproj.html\"\
+    >User\r\n  Ergonomics Research</A> department in the Computer Science function\r\n  at the Almaden Research\
+    \ Center.<BR>\r\n<BR>\r\n  He received B.S. degrees in physics and electrical engineering\r\n  and a M.S.degree\
+    \ in physics from Washington University (St. Louis)\r\n  in 1987, and M.S.and Ph.D. degrees in applied physics\
+    \ from Stanford\r\n  University in 1989 and 1991, respectively.  He subsequently\r\n  joined IBM at the Almaden\
+    \ Research Center, where he has worked\r\n  on magnetic storage, scanned probe storage, computer pointing\r\n\
+    \  devices, information retrieval technologies, and web-based intermediaries.</P>"
+  speaker_url: http://www.almaden.ibm.com/cs
+  date: '1998-01-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-01-16
+  photo: true
+- speaker: Dag Svanæs
+  affiliation: Norwegian University of Science and Technology, Trondheim
+  title: 'Kinesthetic Thinking: Interaction Design without Programming'
+  abstract: "<P> </P>\r\n  <P>Designers of computer-based material are currently forced\r\n  by the available design\
+    \ tools to express interactivity with concepts\r\n  derived from the logical-mathematical paradigm of computer\
+    \ science.\r\n  This includes most \"Visual Programming\" systems. For\r\n  designers without a training as\
+    \ programmers this represents a\r\n  barrier. Three psychological experiments are presented which\r\n  indicate\
+    \ that it is possible to express interactive behaviour\r\n  in a more direct fashion by letting the designers\
+    \ compose software\r\n  from interaction elements with built-in behaviour.</P>\r\n  <P>The resulting \"kinesthetic\
+    \ thinking\" of the software\r\n  designers shows similarities with visual and musical thinking.\r\n  As an\
+    \ illustration, a design tool is presented, based on a pixel-level\r\n  agent architecture.<BR>\r\n<BR>\r\n\
+    \  Paper on the web: <A HREF=\"http://www.ifi.ntnu.no/~dags/chb26.html\">http://www.ifi.ntnu.no/~dags/chb26.html</A></P>"
+  bio: "<P><BR>\r\n  <A HREF=\"http://www.ifi.ntnu.no/~dags/\">Dag Svanæs</A>\r\n  teaches in the Dept. of Computer\
+    \ and Information Science at the\r\n  <A HREF=\"http://www.ntnu.no/indexe.html\">Norwegian University\r\n  of\
+    \ Science and Technology</A> in Trondheim. His interests are\r\n  in human-computer interaction, object-oriented\
+    \ design and programming\r\n  and their intersection in end-user programming. He is currently\r\n  on sabbatical\
+    \ at Stanford, participating in the teaching of CS247a\r\n  (Human Computer Interaction Design) and CS378 (Phenomenological\r\
+    \n  Foundations of Cognition, Computation, and Language).</P>"
+  speaker_url: http://www.ifi.ntnu.no/~dags/
+  date: '1998-01-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-01-23
+  photo: true
+- speaker: Harry Saddler
+  affiliation: Xerox PARC
+  title: 'The Apple Design Project 1992-1997: A Retrospective'
+  abstract: "<P> </P>\r\n  <P>The Apple Design Project was begun in 1992 as a working collaboration\r\n  between\
+    \ Apple Computer's Advanced Technology Group and universities,\r\n  colleges, and design institutes worldwide.\
+    \ The goals of\r\n  the project have been to help instigate and improve curricula\r\n  in user-centered design,\
+    \ encourage the collaboration of engineering,\r\n  design, and other disparate academic disciplines, and expose\r\
+    \n  designers and others at Apple to the ideas and energy of the\r\n  students and faculty in these innovative\
+    \ programs.</P>\r\n  <P>After completing its sixth year, in July 1997, the project\r\n  was discontinued due\
+    \ to the demise of the Advanced Technology\r\n  Group. But the experience of the project lives on -- in\r\n\
+    \  the design programs of over two dozen schools, in the ongoing\r\n  work of over 1,200 former students, and\
+    \ in the lessons carried\r\n  forward by the (then-) Apple design staff that made this collaboration\r\n  happen\
+    \ year after year.</P>\r\n  <P>In this presentation and discussion, we'll sample the best\r\n  and most interesting\
+    \ of the student work, sharing the sense of\r\n  innovation, inspiration and incredulity it's given us, and\
+    \ ensuring\r\n  that this chapter in our collective history doesn't pass by unrecognized.</P>"
+  bio: "<P>HARRY SADDLER is a user experience designer, until recently\r\n  with the User Experience Research group\
+    \ within Apple's Advanced\r\n  Technology Group. He has been designing software user interfaces,\r\n  interactive\
+    \ instructional products, multimedia, and commercial\r\n  software since 1978.</P>"
+  date: '1998-01-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-01-30
+  photo: true
+- speaker: Eric Horvitz
+  affiliation: Microsoft Research
+  title: Probability, Utility, and Human-Computer Interaction
+  abstract: "<P> </P>\r\n  <P>After providing an overview of work at Microsoft Research,\r\n  I will present research\
+    \ on harnessing representations of uncertainty\r\n  and expected utility to enhance human-computer interaction.\
+    \ I\r\n  will focus on the Lumiere and Qualia projects. Lumiere research\r\n  centers on developing methods\
+    \ and architectures for inferring\r\n  a user's goals and needs by considering the ongoing stream of\r\n  user\
+    \ actions. An early Lumiere prototype served as the basis\r\n  for the Office Assistant, the help system in\
+    \ the Office '97 suite\r\n  of applications. In Qualia research, we are pursuing the use\r\n  of expected utility\
+    \ to control graphics rendering under scarce\r\n  resources.</P>"
+  bio: "<P><A HREF=\"http://research.microsoft.com/~horvitz\">Eric Horvitz</A>\r\n  is a Senior Researcher in the\
+    \ Decision Theory & Adaptive\r\n  Systems group at <A HREF=\"http://research.microsoft.com/\">Microsoft\r\n\
+    \  Research</A>. He received his PhD and MD degrees at Stanford,\r\n  focusing in his doctoral work on computation\
+    \ and action in time-critical\r\n  situations. His current interests include decision-theoretic\r\n  models\
+    \ of problem solving, particularly for reasoning and action\r\n  under limited time or memory, and applications\
+    \ of probability\r\n  and utility to solve problems in time-critical decision making,\r\n  user interfaces,\
+    \ operating systems, and medicine. He is\r\n  a Councilor of the AAAI and serves as the editor of the Decisions,\r\
+    \n  Uncertainty, and Computation Area of the Journal of the ACM.</P>"
+  speaker_url: http://research.microsoft.com/~horvitz
+  date: '1998-02-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-02-06
+  photo: true
+- speaker: Alan Cooper
+  affiliation: Cooper Interaction Design
+  title: The Inmates are Running the Asylum
+  abstract: "<P> </P>\r\n  <P>Are you an inmate? What if we switched the metaphor to, \"the\r\n  building contractors\
+    \ are telling the architects where to put\r\n  the windows?\" Strike a little closer to home? <BR>\r\n<BR>\r\
+    \n  The mechanics of building an application often end up taking\r\n  precedence over the aims of the project,\
+    \ to the point where nobody--user,\r\n  designer, programmer or manager--ends up getting what they want.\r\n\
+    \  Alan Cooper, the \"Father of Visual Basic\" and author\r\n  of About Face: The Essentials of User Interface\
+    \ Design, sees\r\n  a cure for this craziness in a new way to design interaction.\r\n  His Goal-Directed ® Design\
+    \ process creates applications that\r\n  provide power and pleasure to the people who use them. <BR>\r\n<BR>\r\
+    \n  This presentation will provide perspective on design issues and\r\n  include a case study of how a leading\
+    \ vendor has adopted Cooper's\r\n  approach. Come prepared to toss out some old ideas, hear some\r\n  new ones\
+    \ and perhaps even escape from the asylum.</P>"
+  bio: "<P><A HREF=\"http://www.cooper.com/staff/staff.html\">Alan Cooper</A>\r\n  believes that software should\
+    \ deliver power and pleasure to its\r\n  users, but rarely does either. He is the author of the influential\r\
+    \n  book <A HREF=\"http://www.cooper.com/stuff/stuff.html#aboutface\">About\r\n  Face: The Essentials of User\
+    \ Interface Design</A> (IDG Books).\r\n  Alan and his Palo Alto based consulting firm, <A HREF=\"http://www.cooper.com/\"\
+    >Cooper\r\n  Interaction Design</A>, have created breakthrough interactive\r\n  product designs for IBM, Sony,\
+    \ Logitech, and several internet/intranet\r\n  start-ups.<BR>\r\n<BR>\r\n  For twenty years Alan has designed\
+    \ and developed consumer software\r\n  products including SuperProject, published by Computer Associates;\r\n\
+    \  MicroPhone II for Windows, published by Software Ventures; and\r\n  the visual programming user interface\
+    \ for Visual Basic, published\r\n  by Microsoft. In 1976 Cooper founded Structured Systems Group,\r\n  Inc.-a\
+    \ company that Freiberger and Swaine in Fire in the Valley\r\n  said produced \"perhaps the first serious business\
+    \ software\r\n  for a microcomputer.\" Bill Gates gave Cooper a Windows Pioneer\r\n  Award at Windows World\
+    \ in 1994 which recognized how Alan's part\r\n  in the invention of Visual Basic contributed to the success\
+    \ of\r\n  Microsoft Windows. <BR>\r\n<BR>\r\n  Alan is a member of the Corporate Design Foundation and the American\r\
+    \n  Center for Design. He is a former director of the Association\r\n  for Software Design's Silicon Valley\
+    \ Chapter and a member of\r\n  the national organization's Board of Directors. Alan serves on\r\n  the advisory\
+    \ board of the Software Forum and was the founder\r\n  of SEF's Windows SIG, the largest Windows developers\
+    \ group in\r\n  the world. He is a frequent, opinionated and engaging industry\r\n  speaker and writer on the\
+    \ topics of user interface and conceptual\r\n  software design.</P>"
+  speaker_url: http://www.cooper.com/staff/staff.html
+  date: '1998-02-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-02-13
+  photo: true
+- speaker: Ben Shneiderman
+  affiliation: Human-Computer Interaction Laboratory, University of Maryland
+  title: 'The Eyes Have It: User Interfaces for Information Visualization'
+  abstract: "<P> </P>\r\n  <P>Human perceptual skills are remarkable, but largely underutilized\r\n  by current\
+    \ graphical user interfaces. The next generation\r\n  of animated GUIs and visual data mining tools can provide\
+    \ users\r\n  with remarkable capabilities if designers follow the Visual Information-Seeking\r\n  Mantra:<BR>\r\
+    \n<BR>\r\n    Overview first, zoom and filter, then details-on-demand.<BR>\r\n<BR>\r\n  But this is only a starting\
+    \ point in the path to understanding\r\n  the rich set of information visualizations that have been proposed.\
+    \ Two\r\n  other landmarks are:</P>\r\n  <UL>\r\n    <LI>Direct manipulation: visual representation of the objects\r\
+    \n    and actions of interest and rapid, incremental, and reversible\r\n    operations\r\n    <LI>Dynamic queries:\
+    \ user controlled query widgets, such as sliders\r\n    and buttons, that update the result set within 100msec.and\
+    \ are\r\n    shown in the FilmFinder, Visible Human Explorer (for National\r\n    Library of Medicine's anatomical\
+    \ data), NASA EOSDIS (for environmental\r\n    data), and LifeLines (for medical records and personal histories).\
+    \ \r\n  </UL>\r\n  <P>As a guide to research, information visualizations can be\r\n  categorized into 7 datatypes\
+    \ (1-, 2-, 3-dimensional data, temporal\r\n  and multi-dimensional data, and tree and network data) and 7\r\n\
+    \  tasks (overview, zoom, filter, details-on-demand, relate, history,\r\n  and extract). Research directions\
+    \ include algorithms for\r\n  rapid display update with millions of data points, strategies\r\n  to explore\
+    \ vast multi-dimensional spaces of linked data, and\r\n  design of advanced user controls.</P>\r\n  <P> </P>\r\
+    \n  <P>The following papers may be of interest to read in advance\r\n  of the talk. These are all available\
+    \ on the <A HREF=\"http://www.cs.umd.edu/hcil\">HCIL</A>\r\n  website under the Technical Reports. In declining\
+    \ order\r\n  of relevance (most important first):</P>\r\n  <UL>\r\n    <LI><A HREF=\"ftp://ftp.cs.umd.edu/pub/hcil/Reports-Abstracts-Bibliography/3131html/3131.html\"\
+    >93-14</A>\r\n<BR>\r\n    Ahlberg, C., Shneiderman, B. (Sept. 1993) <BR>\r\n    Visual Information Seeking:\
+    \ Tight coupling of dynamic query filters\r\n    with starfield displays, ACM CHI '94 Conference Proc.\r\n \
+    \   (Boston, MA, April 24-28, 1994) 313-317\r\n    <LI><A HREF=\"ftp://ftp.cs.umd.edu/pub/hcil/Reports-Abstracts-Bibliography/93-01html/3022.html\"\
+    >93-01</A>\r\n<BR>\r\n    Shneiderman, B. (Jan. 1993) <BR>\r\n    Dynamic Queries: for visual information seeking,\
+    \ <BR>\r\n    IEEE Software, vol. 11, #6 (Nov. 1994) 70-77.\r\n    <LI><A HREF=\"http://www.cs.umd.edu/projects/hcil/chi96/paper/cps1txt.htm\"\
+    >95-15</A>\r\n<BR>\r\n    Plaisant, C., Milash, B., Rose, A., Widoff, S., Shneiderman,\r\n    B. (Sept. 1995)\
+    \ <BR>\r\n    Life Lines: Visualizing personal histories, ACM CHI '96 Conference\r\n    Proc. (Vancouver, BC,\
+    \ Canada, April 13-18, 1996) 221-227,\r\n    color plate 518, http://www.acm.org/sigchi/sigchi96/proceedings.\r\
+    \n    <LI><A HREF=\"ftp://ftp.cs.umd.edu/pub/hcil/Reports-Abstracts-Bibliography/96-13html/96-13.html\">96-13</A>\r\
+    \n<BR>\r\n    Shneiderman, B. (July 1996) <BR>\r\n    The eyes have it: A task by data type taxonomy for information\r\
+    \n    visualizations, Proc. 1996 IEEE, Visual Languages (Boulder,\r\n    CO, Sept.3-6,1996) 336-343.\r\n   \
+    \ <LI><A HREF=\"ftp://ftp.cs.umd.edu/pub/hcil/Reports-Abstracts-Bibliography/97-01.html\">97-01</A>\r\n<BR>\r\
+    \n    Shneiderman, B. (January 1997) <BR>\r\n    Direct Manipulation for Comprehensible, Predictable, and Controllable\r\
+    \n    User Interfaces, Proceedings of IUI97, 1997 International\r\n    Conference on Intelligent User Interfaces,\
+    \ Orlando, FL, January\r\n    6-9, 1997, 33-39.\r\n  </UL>"
+  bio: "<P>Ben Shneiderman is a Professor in the Department of Computer\r\n  Science, Head of the Human-Computer\
+    \ Interaction Laboratory, and\r\n  Member of the Institute for Systems Research, all at the University\r\n \
+    \ of Maryland at College Park.<BR>\r\n<BR>\r\n  Dr. Shneiderman is the author of Software Psychology: Human\
+    \ Factors\r\n  in Computer and Information Systems (1980) and Designing the\r\n  User Interface: Strategies\
+    \ for Effective Human-Computer Interaction\r\n  (1987, second edition 1992, third edition 1997), Addison-Wesley\r\
+    \n  Publishers, Reading, MA. <BR>\r\n<BR>\r\n  Dr. Shneiderman has co-authored two textbooks, edited three technical\r\
+    \n  books, and published more than 180 technical papers and book\r\n  chapters. His 1993 edited book Sparks\
+    \ of Innovation in Human-Computer\r\n  Interaction collects 25 papers from ten years of research at\r\n  the\
+    \ University of Maryland. This collection includes Dr.\r\n  Shneiderman's seminal paper on direct manipulation,\
+    \ a term he\r\n  coined in 1981 to describe the graphical user interface design\r\n  principles: visual presentation\
+    \ of objects and actions combined\r\n  with pointing techniques to accomplish rapid incremental and\r\n  reversible\
+    \ operations.<BR>\r\n<BR>\r\n  Ben Shneiderman received his BS from City College of New York\r\n  in 1968, his\
+    \ PhD from State University of New York at Stony Brook\r\n  in 1973. He received an Honorary Doctorate of Science\
+    \ from\r\n  the University of Guelph, Ontario, Canada in 1996 and was elected\r\n  as a Fellow of the Association\
+    \ for Computing (ACM) in 1997.</P>"
+  speaker_url: http://www.cs.umd.edu/~ben
+  date: '1998-02-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-02-20
+  photo: true
+- speaker: Frankie James
+  affiliation: Stanford Computer Science and CSLI
+  title: 'AHA: Audio HTML Access'
+  abstract: "<P> </P>\r\n  <P>Every day, more and more information is being made available\r\n  online to the general\
+    \ public in the form of electronic documents. Since\r\n  the advent of the WWW, hypertext (in particular, HTML)\
+    \ has become\r\n  the medium of choice for the presentation of these documents. This\r\n  is because HTML can\
+    \ be used to present not only the text of a\r\n  document, but also much of its structure. The ability to\r\n\
+    \  use this structure in a generic (multi-modal) way would mean\r\n  that electronic documents could be accessible\
+    \ to everyone, even\r\n  non-standard users such as blind users or users connecting to\r\n  the WWW via the\
+    \ telephone.</P>\r\n  <P>In this talk, I will present my research into the development\r\n  of audio interfaces\
+    \ to HTML that can allow blind users (and others)\r\n  to access the WWW non-visually. In particular, I will\
+    \ discuss\r\n  the AHA (or Audio HTML Access) framework that I developed for\r\n  choosing the types of audio\
+    \ markings to use in an HTML interface.\r\n  This framework, which was based on user testing, can be used\r\n\
+    \  in conjunction with other information about the users and their\r\n  tasks to allow interface designers to\
+    \ select specific sounds\r\n  for the presentation of HTML in audio..</P>"
+  bio: "<P><A HREF=\"http://pcd.stanford.edu/~fjames/frankie.html\">Frankie\r\n  James</A> is completing her Ph.D.\
+    \ in Computer Science at Stanford\r\n  University. Her dissertation is on auditory interfaces to HTML\r\n  for\
+    \ blind computer users and others who might need to access\r\n  the WWW nonvisually, such as PDA users or people\
+    \ driving cars.\r\n  She has developed the AHA framework as a means for choosing sounds\r\n  to use in such\
+    \ interfaces, based on empirical evidence gathered\r\n  from user testing. Frankie has also worked for the <A\
+    \ HREF=\"http://www-cs/\">Archimedes\r\n  Project</A> at Stanford's <A HREF=\"http://www-csli.stanford.edu/csli\"\
+    >Center\r\n  for the Study of Language and Information</A> (CSLI), whose goal\r\n  is to promote equal access\
+    \ to computer technology for individuals\r\n  with disabilities.</P>"
+  speaker_url: http://pcd.stanford.edu/~fjames/frankie.html
+  date: '1998-02-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-02-27
+  photo: true
+- speaker: Charles Kerns||George Toye
+  affiliation: Stanford Learning Lab||Stanford Learning Lab
+  title: New Technologies for Learning
+  abstract: "<P> </P>\r\n  <P>The Stanford Learning Lab's primary mission is to improve\r\n  the undergraduate learning\
+    \ experience at Stanford. The lab explores\r\n  the use of pedagogically-informed technological solutions\r\n\
+    \  to learning problems in Stanford courses. Studies include design\r\n  and development of curricula and software,\
+    \ assistance to faculty\r\n  and students in the delivery of courses and extensive evaluation.<BR>\r\n<BR>\r\
+    \n  The large lecture course, which combines lectures to large audiences\r\n  with small discussion groups taught\
+    \ by junior instructors, has\r\n  long posed motivational, curricular, and learning problems to\r\n  faculty\
+    \ and students. In this type of course, coordination of\r\n  discussions and lectures is difficult, communication/\
+    \ collaboration\r\n  among students and faculty is lacking, and students typically\r\n  are not motivated to\
+    \ learn.<BR>\r\n<BR>\r\n  The Learning Lab's first project addressed these problems. A\r\n  course web site\
+    \ was developed that provided a virtual center\r\n  to the course--everything was available at the web site.\
+    \ One\r\n  design goal was to infuse a sense of community by supporting\r\n  many types of interactions among\
+    \ the lecturers and students. The\r\n  site provided a set of discussion forums, an assignment distribution\r\
+    \n  and collection system that feed all documents into individual\r\n  and course portfolios, and an alerting\
+    \ and announcement system. Design\r\n  decisions, rationale, and lessons learned in building and deploying\r\
+    \n  this web site will be shared in our presentation.<BR>\r\n<BR>\r\n  The course was evaluated by a team of\
+    \ graduate students who made\r\n  use questionnaires, interviews, video interaction analysis of\r\n  on-line\
+    \ and face-to-face discussion, peer review, and extensive\r\n  analysis of web logs.<BR>\r\n  Analysis of findings\
+    \ is currently in progress.</P>"
+  bio: "<P>Charles Kerns is the Associate Director for Curriculum Deployment\r\n  in Stanford's <A HREF=\"http://learninglab.stanford.edu/\"\
+    >Learning\r\n  Lab</A>. Most recently, he managed development and delivery of\r\n  a curriculum prototype, Stanford\
+    \ University's revamped freshman\r\n  \"Introduction to Humanities\" course, which used a web-based\r\n  instructional\
+    \ support system. Previously as Director of Stanford's\r\n  Curriculum Development Lab he assisted faculty in\
+    \ the use of\r\n  off-the-shelf software in courses, especially those studying\r\n  or collecting visual data.\
+    \ He also designed and tested the <A\r\n  HREF=\"http://rits.stanford.edu/rooms/flexlab/index.html\">Flexible\r\
+    \n  Classroom</A>, in a reconfigurable learning space that supports\r\n  many learning and teaching styles.\
+    \ The room has laptops, lightweight\r\n  moveable furniture, bright rear-screen projection and a grid\r\n  of\
+    \ network connections throughout the room.<BR>\r\n<BR>\r\n   From 1989 to 1994 he was a Research Engineer at\
+    \ Apple's\r\n  Advanced Technology Group. Projects that he managed included\r\n  testing networked collaborative\
+    \ science labs for middle school\r\n  students, developing new protocols for student documentation\r\n  of field\
+    \ trips using hand held devices and cameras, and studying\r\n  multimedia kiosks which linked student prepared\
+    \ \"baseball\r\n  cards\" to multimedia materials delivered at the kiosk. Before\r\n  1989, Mr.Kerns authored\
+    \ computer-based curriculum materials at\r\n  Stanford University's Courseware Authoring Tools Project. His\r\
+    \n  work included a theater staging program, jet and steam engine\r\n  simulations, and tutorials in biology.\
+    \ He is a graduate of the\r\n  Interactive Educational Technology Program of Stanford University.<BR>\r\n<BR>\r\
+    \n  George Toye is both Associate Director for Technology Development\r\n  at the Stanford Learning Laboratory\
+    \ and Associate Director at\r\n  the Stanford <A HREF=\"http://cdr.stanford.edu/\">Center for Design\r\n  Research</A>.\
+    \ His current research interests include internet\r\n  based collaboration technologies, integrated learning\
+    \ and knowledge\r\n  management. At Stanford, he has developed prototype electronic\r\n  notebook software,\
+    \ called PENS (Personal Electronic Notebook\r\n  with Sharing), that has been used by over 250 students in Mechanical\r\
+    \n  Engineering and English departments. PENS technology was also\r\n  utilized in a collaboration project with\
+    \ MIT, called \"Shakespeare\r\n  on the Web\".<BR>\r\n<BR>\r\n  George is a mechanical engineer by education\
+    \ and professionally\r\n  licensed to practice in California. Ultra-reliable mechatronic\r\n  systems is one\
+    \ of his core design interests. Before coming\r\n  to Stanford, he has been involved in a diversity of projects\r\
+    \n  that include modeling and simulation studies of the Three-Mile-Island\r\n  nuclear power plant, development\
+    \ of computer based training simulators\r\n  for nuclear power plant operators, optimization of pulp and paper\r\
+    \n  mill operation, design of the first digital controller of feedwater\r\n  flow control in nuclear power plant,\
+    \ and ultra-reliable control\r\n  of robots that assist quadriplegic, control system for dynamic\r\n  pricing\
+    \ of electricity in residential applications, porting Sun's\r\n  display postscript software to Microsoft-IBM\
+    \ OS/2 presentation\r\n  manager. George received his B.S. and M.S. from U.C. Berkeley\r\n  and his Ph.D. from\
+    \ Stanford.</P>"
+  speaker_url: http://learninglab.stanford.edu/
+  date: '1998-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-03-06
+  photo: true
+- speaker: John Canny
+  affiliation: Computer Science Division, UC Berkeley
+  title: '3DDI: 3D Direct interaction'
+  abstract: "<P> </P>\r\n  <P>The 3DDI project is about direct interaction with simulated\r\n  or remote 3D worlds.\
+    \ Users interact with the world without gloves\r\n  or motion capture sensors and view the world stereoscopically\r\
+    \n  without glasses. 3D interaction preserves the spatial relationships\r\n  and body language cues among a\
+    \ group of people in ways that 2D\r\n  video cannot. It also supports a strong form of direct interaction\r\n\
+    \  where humans see no interface at all, only 3d objects in the\r\n  world.<BR>\r\n<BR>\r\n  The project involves\
+    \ 3 campuses and covers the technologies from\r\n  real-time 3d capture through physical modeling, to rendering\r\
+    \n  on autostereoscopic and volumetric displays. This talk will summarize\r\n  the project, and give details\
+    \ of 3 of its components: real-time\r\n  depth capture, physical behavior prototyping, and volumetric\r\n  display.\
+    \ 3DDI is one of the seeds of a much larger effort\r\n  at Berkeley toward Human-Centered Computing (HCC). I\
+    \ will talk\r\n  about one other seed, which is strong telepresence through \"PRoPs\"\r\n  or robot avatars,\
+    \ and then say something about what the rest\r\n  of the HCC effort will comprise.</P>"
+  bio: "<P><A HREF=\"http://www.cs.berkeley.edu/~jfc/\">John Canny</A>\r\n  is a professor in <A HREF=\"http://www.cs.berkeley.edu/\"\
+    >Computer\r\n  Science at UC Berkeley</A>. He came from MIT in 1987 after his\r\n  thesis on robot motion planning,\
+    \ which won the ACM dissertation\r\n  award. He received a Packard Foundation Fellowship and a PYI\r\n  while\
+    \ at Berkeley. His robotics work was on path planning, grasping\r\n  and the co-creation (with Ken Goldberg)\
+    \ of RISC robotics, which\r\n  is a fusion of algorithmic intelligence and traditional manufacturing\r\n  hardware.\
+    \ He has worked in applied computational geometry and\r\n  with Brian Mirtich on the development of a physically-based\
+    \ simulator\r\n  called IMPULSE. He developed inexpensive, ubiquitous telepresence\r\n  robots called \"PRoPs\"\
+    , which evolved from airborne\r\n  to terrestrial locomotion. Two years ago, he started the 3DDI\r\n  project\
+    \ on direct 3D interaction with researchers from Berkeley,\r\n  MIT and UCSF. 3DDI includes the balanced co-development\
+    \ of simulation\r\n  and rendering algorithms with radically new hardware for acquiring\r\n  and displaying\
+    \ \"into the world\".</P>"
+  speaker_url: http://www.cs.berkeley.edu/~jfc/
+  date: '1998-03-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-03-13
+  photo: true
+- speaker: David Kurlander
+  affiliation: Microsoft Corporation
+  title: 'Comic Chat: Research and Productization War Stories'
+  abstract: "<P> </P>\r\n  <P>Comics have a rich visual vocabulary and people find them\r\n  appealing. They are\
+    \ also an effective form of communication. We\r\n  have built a system called Comic Chat, that represents on-line\r\
+    \n  communications in the form of comics. Comic Chat automates numerous\r\n  aspects of comics generation, including\
+    \ balloon construction\r\n  and layout, the placement and orientation of comic characters,\r\n  the default\
+    \ selection of character gestures and expressions,\r\n  the placement of panel breaks, and the choice of zoom\
+    \ factor\r\n  for the virtual camera. It uses techniques that we learned\r\n  by working with a professional\
+    \ comic artist, to create comics\r\n  depicting textual conversations. Comic Chat started out\r\n  as a project\
+    \ at Microsoft Research, and now ships with the latest\r\n  version of Windows '95, Internet Explorer 4, The\
+    \ Microsoft Network\r\n  and will be included as part of Windows '98 and Windows NT 5.\r\n  This talk will describe\
+    \ the technology behind Comic Chat and\r\n  our experiences trying to bring it to market.</P>"
+  bio: "<P>Dr. Kurlander joined Microsoft Research over five years ago. One\r\n  of his recent projects, called\
+    \ Comic Chat, was a SIGGRAPH paper\r\n  in 1996, and has since become an extremely successful product,\r\n \
+    \ shipping millions of copies. Kurlander graduated from Harvard\r\n  University with an A.B. in applied mathematics.\
+    \ Later he\r\n  received his Ph.D. in computer science from Columbia University\r\n  for work in graphical editing\
+    \ and example-based user interfaces.\r\n  He has worked at diverse places including the Pentagon and Xerox\r\
+    \n  PARC.</P>"
+  date: '1998-04-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-04-03
+  photo: true
+- speaker: Ramon Felciano
+  affiliation: Stanford Section on Medical Informatics
+  title: 'Graphical Style Sheets: Reusable Representations of Domain-Specific Information Graphics'
+  abstract: "<P> </P>\r\n  <P>Over time, practitioners in particular scientific or technical\r\n  domains may custom-tailor\
+    \ data graphics to display certain types\r\n  of information. Biomedicine in particular has many specialized\r\
+    \n  graphics used to display genetic, molecular, and physiologic\r\n  data. As these statistical and informational\
+    \ graphics become\r\n  increasingly specialized, their value to biomedical practitioners\r\n  increases, while\
+    \ their applicability to data from other fields\r\n  diminishes. If these specialized graphics, which we term\
+    \ \"Domain\r\n  Graphics\", become widely used and accepted by practitioners\r\n  in the field, they become\
+    \ part of the lingua franca of that field.\r\n  Domain graphics differ from generic visual formalisms in their\r\
+    \n  use of domain-specific layout rules, information symbols, and\r\n  other drawing conventions in the display\
+    \ of domain data. As they\r\n  become more specialized and specifically useful, they become\r\n  difficult to\
+    \ create because of the relative lack of specialized\r\n  drawing and visualization tools.</P>\r\n  <P>To support\
+    \ the use of domain graphics in interactive information\r\n  visualizations and specialized user interfaces,\
+    \ we propose to\r\n  model domain-specific graphic design conventions as declarative,\r\n  knowledge-based graphical\
+    \ style sheets. Graphical Style Sheets\r\n  (GSS) define the layout and drawing conventions shared by members\r\
+    \n  of a particular family of data graphics. We have developed a\r\n  conceptual that describes how a visualization\
+    \ system can use\r\n  graphical style sheets to determine how to represent domain data\r\n  elements as graphical\
+    \ elements positioned on a page (the essence\r\n  of information visualization). The framework includes (1)\
+    \ an\r\n  object-oriented representations of data, (2) a numeric and logical\r\n  metrics that measure and constrain\
+    \ the characteristics of graphical\r\n  elements (e.g. position, color) and (3) a declaration of mappings\r\n\
+    \  between domain concepts and these graphical objects and constraints.\r\n  We have developed a prototype constraint-based\
+    \ visualization\r\n  system (PALLADIO) and design representation language (P-SPEAK)\r\n  to evaluate this framework.</P>\r\
+    \n  <P>This is joint work done with Russ Altman at the Stanford Section\r\n  on Medical Informatics.</P>"
+  bio: "<P><A HREF=\"http://www.smi.stanford.edu/~felciano/\">Ramon M.\r\n  Felciano</A> is a Ph.D. candidate in\
+    \ Medical Informatics at the\r\n  Stanford <A HREF=\"http://www.smi.stanford.edu/\">Section on Medical\r\n \
+    \ Informatics</A>. He holds bachelors degrees from Stanford in\r\n  Computer Science and in English and French\
+    \ Literatures. Mr.Felciano¹s\r\n  research interests include innovative methods for designing intelligent\r\n\
+    \  user interfaces, interactive information graphics, and Internet\r\n  technologies. Prior to joining the Section\
+    \ on Medical Informatics,\r\n  Mr.Felciano co-founded <A HREF=\"http://summit.stanford.edu/\">SUMMIT</A>,\r\n\
+    \  the Stanford University Medical Media and Information Technologies\r\n  lab, where he held the position of\
+    \ Associate Director for 4 years.\r\n  Mr. Felciano is also the founder of <A HREF=\"http://www.digitalalchemy.com/\"\
+    >Digital\r\n  Alchemy</A>, a design and consulting firm based in Palo Alto,\r\n  California.</P>"
+  speaker_url: http://www.smi.stanford.edu/~felciano/
+  date: '1998-04-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-04-10
+  photo: true
+- speaker: Rob Haitani
+  affiliation: 3Com (Palm Computing)
+  title: The Design of the Palm Pilot
+  abstract: "<P> </P>\r\n  <P>Handheld devices present unique obstacles to user interface\r\n  design. The standard\
+    \ approach is to simulate a PC environment\r\n  and apply it on a smaller scale. There are two major problems\r\
+    \n  with this approach. First, the usage model for handheld\r\n  devices is fundamentally different than that\
+    \ of PC's and laptops. Handheld\r\n  devices are accessed frequently for short bursts (e.g., checking\r\n  one's\
+    \ schedule or looking up a phone number), whereas PC's are\r\n  accessed infrequently for long sessions (e.g.,\
+    \ creating spreadsheets\r\n  or writing memos). This results in different tradeoffs and\r\n  design decisions.</P>\r\
+    \n  <P>For example, it becomes critical to minimize the number of\r\n  steps to perform common functions. The\
+    \ second problem is\r\n  that PC designs are designed for 640 x 480 resolution. On\r\n  smaller screens, every\
+    \ pixel matters and control objects designed\r\n  for larger screens take up valuable real estate that could\
+    \ be\r\n  put to better use displaying information.</P>\r\n  <P>We have designed an operating system specifically\
+    \ for handheld\r\n  computers that addresses these issues. The presentation\r\n  focuses less on theory and\
+    \ more on the real-life application\r\n  of our design, covering the following topics</P>\r\n  <UL>\r\n    <LI>Lessons\
+    \ learned from early PDA software design\r\n    <LI>PalmPilot design goals and informal metrics used to measure\r\
+    \n    our success.<BR>\r\n    Special emphasis will be placed on addressing the conflicting\r\n    goals of\
+    \ minimizing the number of objects displayed for simplicity\r\n    vs. maximizing the number of objects for\
+    \ fast access. \r\n    <LI>PalmPilot design process\r\n  </UL>"
+  bio: "<P>Rob Haitani is a Product Line Manager at <A HREF=\"http://www.palm.com/home.html\">Palm\r\n  Computing\
+    \ Inc</A>., a 3Com company. Mr. Haitani was the\r\n  original product manager for the Pilot 1000, and was the\
+    \ lead\r\n  designer for the OS and application UI design. He also led\r\n  the UI design effort on a second\
+    \ generation of software for the\r\n  Zoomer, a predecessor to the PalmPilot, that ultimately did not\r\n  reach\
+    \ the market.</P>\r\n  <P>Prior to working for Palm, Mr. Haitani worked as a product\r\n  manager for Radius,\
+    \ a Macintosh peripheral company, and spent\r\n  five years working in product planning for Sony Corporation\
+    \ in\r\n  Japan. </P>"
+  speaker_url: http://www.palm.com/home.html
+  date: '1998-04-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-04-17
+  photo: true
+- speaker: Gary M. Olson||Judith S. Olson
+  affiliation: School of Information, University of Michigan||School of Information, University of Michigan
+  title: 'Distance Matters: Intellectual Work Among Geographically Separated Group Members'
+  abstract: "<P> </P>\r\n  <P>It is widely believed that effective intellectual work can\r\n  be done among team\
+    \ members who are geographically dispersed. We\r\n  have studied this in both the field and the laboratory,\
+    \ and are\r\n  beginning to understand the boundary conditions on when such\r\n  effective work can be achieved.\
+    \ Our research goal has been\r\n  to understand what kinds of tasks can be carried out effectively,\r\n  and\
+    \ what kinds of technology support are needed to support effective\r\n  task outcomes. In the field we have\
+    \ studied distributed\r\n  teams of scientists working in \"collaboratories\" (e.g.,\r\n  www.si.umich.edu/UARC/,\
+    \ a longitudinal project now in its sixth\r\n  year) and teams in global corporations as they try to work together\r\
+    \n  across great distances (cf. www.crew.umich.edu). We find\r\n  that closely coupled work is still difficult\
+    \ to support at a\r\n  distance.</P>\r\n  <P>Similarly, such critical stages of team work as establishing\r\n\
+    \  mutual trust appear to require some level of face-to-face interaction. However,\r\n  we have seen that teams\
+    \ of scientists are able to carry out effective\r\n  work, and indeed evolve totally new ways of working that\
+    \ have\r\n  great impact on their science. We have also examined cross-national\r\n  teams, and the support\
+    \ issues for them are somewhat different\r\n  than for within-nation teams. In the laboratory we have\r\n  compared\
+    \ face-to-face and distributed groups, and we have done\r\n  intensive analyses of the process as well as the\
+    \ outcome of work\r\n  under both kinds of conditions. We draw general conclusions\r\n  about the nature of\
+    \ distance-based work, including both the technical\r\n  challenges involved in supporting it and the social\
+    \ and organization\r\n  processes that mediate it.</P>"
+  bio: "<P><A HREF=\"http://www.si.umich.edu/directories/facstaffdetail.html?[recid]=21\">Gary\r\n  M. Olson</A>\
+    \ is Professor and Associate Dean in the <A HREF=\"http://www.si.umich.edu/\">School\r\n  of Information</A>\
+    \ and Professor of Psychology, all at the University\r\n  of Michigan. He received his Ph.D. from Stanford University\r\
+    \n  in cognitive psychology, and has been at Michigan since 1975.\r\n  He is also a Professor at the Institute\
+    \ of Psychology of the\r\n  Chinese Academy of Science.</P>\r\n  <P><A HREF=\"http://www.si.umich.edu/directories/facstaffdetail.html?[recid]=22\"\
+    >Judith\r\n  S. Olson</A> is Professor in the School of Information, Professor\r\n  of Computer and Information\
+    \ Systems in the School of Business\r\n  Administration, and Professor of Psychology, all at the University\r\
+    \n  of Michigan. She received her Ph.D. from the University\r\n  of Michigan in psychology, and did a postdoc\
+    \ at Stanford University. She\r\n  has been at Michigan since 1970, except for three years (1980-83)\r\n  when\
+    \ she was manager of a human factors group at Bell Labs.</P>\r\n  <P>The Olsons current research interests are\
+    \ in the cognitive\r\n  and social aspects of computer use, with a particular focus on\r\n  how people use computing\
+    \ and communiation technologies to enable\r\n  group work at a distance. Their work involves both laboratory\r\
+    \n  and field research on a variety of collaboration technologies. The\r\n  field work has been conducted in\
+    \ both companies and in science\r\n  communities.</P>"
+  speaker_url: http://www.si.umich.edu/directories/facstaffdetail.html?[recid]=21
+  date: '1998-04-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-04-24
+  photo: true
+- speaker: Phil Agre
+  affiliation: Department of Communication, UC San Diego
+  title: The Architecture of Identity
+  abstract: "<P> </P>\r\n  <P>Privacy issues arise, according to the traditional analysis,\r\n  when computers are\
+    \ used to capture and circulate individually\r\n  identifiable information. Unfortunately, this theory leads\
+    \ to\r\n  intractable political controversies because it only offers two\r\n  extreme options: complete identification\
+    \ and complete anonymity. It\r\n  is well known that new cryptographic protocols provide a complicated\r\n \
+    \ space of options between these two extremes. Before we can\r\n  make reasoned political and technical choices\
+    \ about the adoption\r\n  of these technologies, however, we need a much fuller understanding\r\n  of the \"\
+    natural history\" of identity in face-to-face\r\n  and computer-mediated interactions as they already exist.\
+    \ In\r\n  this talk, I will sketch some of the cognitive and institutional\r\n  aspects of identity. Then I\
+    \ will apply this analysis to\r\n  various questions of economics and Internet architecture.</P>"
+  bio: "<P><A HREF=\"http://communication.ucsd.edu/pagre/\">Phil Agre</A>\r\n  teaches in the Department of Communication\
+    \ at UC San Diego. He\r\n  is perhaps best known as the creator and editor of the popular\r\n  on-line information\
+    \ source, the <A HREF=\"http://communication.ucsd.edu/pagre/rre.html\">Red\r\n  Rock Eater</A>, which provides\
+    \ a wide range of material on computing,\r\n  technology, and society. He is also the author of Computation\r\
+    \n  and Human Experience (Cambridge University Press, 1997),\r\n  co-editor with Doug Schuler of Reinventing\
+    \ Techonology, Rediscovering\r\n  <FONT COLOR=\"#000000\">Community</FONT><FONT COLOR=\"#000000\"\r\n   SIZE=\"\
+    -1\"> </FONT>(Ablex, 1977) and co-editor with Marc Rotenberg\r\n  of Technology and Privacy : The New Landscape\
+    \ (MIT Press,\r\n  1997).</P>"
+  speaker_url: http://communication.ucsd.edu/pagre/
+  date: '1998-05-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-05-01
+  photo: true
+- speaker: BJ Fogg
+  affiliation: Sun Microsystems and Stanford University
+  title: 'Persuasive Computers: Examples, perspectives, and research directions'
+  abstract: "<P> </P>\r\n  <P>The study of computers as persuasive technologies <A HREF=\"http://www.captology.org/\"\
+    >(\"captology\")</A>\r\n  has developed over the last few years at Stanford. In exploring\r\n  this domain,\
+    \ I've found that computers can change attitudes and\r\n  behaviors by functioning in three ways as persuasive\
+    \ tools, media,\r\n  and social actors (a framework I call the \"functional triad\").\r\n  Various examples\
+    \ of persuasive computing already exist, and many\r\n  more--both good and bad--will likely emerge as computing\
+    \ technology\r\n  becomes increasingly pervasive. To be sure, the Internet opens\r\n  up new possibilities for\
+    \ persuasive technologies, not just by\r\n  providing information persuasively but also by creating persuasive\r\
+    \n  experiences. To achieve the potentials of persuasive computing\r\n  and to avoid the pitfalls, I outline\
+    \ key directions for research;\r\n  this includes an ongoing inquiry into the ethics of persuasive\r\n  technologies.</P>"
+  bio: "<P>BJ Fogg works at Sun Microsystems, where he directs the \"Sun\r\n  Summits on the Future,\" a series\
+    \ of workshops that explores\r\n  the implications of a networked work for basic human activities\r\n  and needs.\
+    \ In addition to his projects at Sun, last fall BJ taught\r\n  a Stanford HCI course (CS377) on persuasive computing.\
+    \ As a follow-up\r\n  on the course, he now directs a research group in the analysis,\r\n  design, and theory\
+    \ of persuasive technologies.</P>\r\n  <P>While completing his Ph.D. at Stanford, BJ worked at Interval\r\n\
+    \  Research and at HP Labs. At both companies, he researched and\r\n  designed new types of interactive technologies.</P>"
+  date: '1998-05-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-05-08
+  photo: true
+- speaker: Peter Mullen
+  affiliation: Visio
+  title: Experience from the Design of Visio
+  abstract: "<P> </P>\r\n  <P>Visio is a Microsoft Windows-based business drawing product\r\n  designed for non-computer\
+    \ professionals to create business diagrams\r\n  and technical drawings for their everyday work. The original\r\
+    \n  premise for the product was there is an unsatisfied market need\r\n  for this activity and that ease-of-use\
+    \ is critical to satisfying\r\n  this need. The product has sold over 2 million copies worldwide\r\n  in its\
+    \ 5 year life.</P>\r\n  <P>The presentation takes a practical look at creating and evolving\r\n  a shrink-wrapped\
+    \ software product by looking at the following\r\n  topics</P>\r\n  <OL>\r\n    <LI>The original Visio design\
+    \ goals intuitive for the casual\r\n    user, familiar interface metaphors, reduced modality, layered\r\n  \
+    \  functionality, persisted relationships, and adherence to platform\r\n    standards.\r\n    <LI>How these\
+    \ goals were embodied in the product.\r\n    <LI>How the product has evolved since its introduction.\r\n  </OL>\r\
+    \n  <P>In particular the presentation will cover investing in ease-of-use,\r\n  business and market pressures\
+    \ on design, and the pitfalls of\r\n  listening to your customers.</P>"
+  bio: "<P>Peter Mullen is Vice President and General Manager for the\r\n  <A HREF=\"http://www.visio.com/\">Visio</A>\
+    \ Business Products Business\r\n  Unit. Mullen joined Visio Corporation in 1991 as the lead developer\r\n  for\
+    \ Visio's flagship product, Visio 1.0, and has continued to\r\n  lead both the development and marketing teams\
+    \ through subsequent\r\n  releases. Prior to joining Visio, Mullen co-founded Elseware\r\n  Corporation, and\
+    \ was a software developer at Aldus Corporation\r\n  (since acquired by Adobe Systems Incorporated). While at\
+    \ Aldus,\r\n  Mullen worked on PageMaker and Persuasion.</P>"
+  date: '1998-05-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-05-15
+  photo: true
+- speaker: Justine Cassell
+  affiliation: MIT Media Lab
+  title: Communicating with Machines Using Speech, Gesture, and Facial Expression
+  abstract: "<P> </P>\r\n  <P>Humans communicate with one another using speech, prosodic\r\n  cues, hand gestures,\
+    \ gaze and facial expression. When we\r\n  try to communicate with computers, however, we are reduced to\r\n\
+    \  using text or limited speech. And computers respond with text\r\n  or monotone speech, depriving us of the\
+    \ cues provided by those\r\n  other communicative modalities. In this talk I will discuss\r\n  advances in giving\
+    \ computers the ability to produce and interpret\r\n  not only speech but also intonation, hand gesture, and\
+    \ facial\r\n  movements. I will show examples of 'embodied conversational\r\n  agents' -- animated human-like\
+    \ figures who increasingly are able\r\n  to produce and interpret the full range of human conversational\r\n\
+    \  behaviors.</P>"
+  bio: "<P><A HREF=\"http://www.media.mit.edu/~justine/\">Justine Cassell</A>\r\n  is faculty at <A HREF=\"http://www.media.mit.edu/\"\
+    >MIT's Media\r\n  Laboratory</A>. She holds a double PhD from the University of\r\n  Chicago, in Linguistics\
+    \ and Psychology. Cassell studies how autonomous\r\n  agents and toys can be designed with psychosocial competencies,\r\
+    \n  based on an understanding of human linguistic, cognitive and\r\n  social abilities. Current projects include\
+    \ embodied conversational\r\n  agents, interactive storytelling systems, and toys that encourage\r\n  technological\
+    \ fluency in both boys and girls. Justine Cassell\r\n  is co-editor of From Barbie to Mortal Kombat Gender and\
+    \ Computer\r\n  Games, published by MIT Press (to appear Fall '98), and has\r\n  published in journals as diverse\
+    \ as Poetics Today and\r\n  Computer Graphics.</P>"
+  speaker_url: http://www.media.mit.edu/~justine/
+  date: '1998-05-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-05-22
+  photo: true
+- speaker: Erich J. Neuhold
+  affiliation: GMD-IPSI & T.U. Darmstadt
+  title: 'Work beyond the Desktop: Our Cooperative Building and Roomware Projects'
+  abstract: "<P> </P>\r\n  <P>The availability of the worldwide information infrastructure\r\n  and the ever present\
+    \ computer power is profoundly changing the\r\n  way we do our work in every type of enterprise. Our notion\
+    \ of\r\n  Cooperative Building places the human into the center of attention\r\n  and tries to substantially\
+    \ reduce the currently unnecessary high\r\n  cognitive overload one faces when dealing with the opportunities\r\
+    \n  offered. This perspective needs to address issues from information\r\n  technology, new work practices,\
+    \ organizational innovation, new\r\n  physical and virtual architectural structures and facilities\r\n  management\
+    \ at work, at home, and on the road.</P>\r\n  <P> In this talk I will illustrate the general idea further\r\n\
+    \  and then concentrate on two specific project groups:</P>\r\n  <UL>\r\n    <LI>Virtual Cooperative Meeting\
+    \ Rooms are being developed for\r\n    discussions, on the job learning, and conferencing and are currently\r\
+    \n    utilized and evaluated in support of distributed government agencies,\r\n    global as well as virtual\
+    \ enterprises, and distributed congresses.\r\n    Multimedia and large screen based meeting support as well\
+    \ as\r\n    handling of distributed large document depositories (on SGML\r\n    and XML basis) are concentration\
+    \ points in our approach.\r\n    <LI> I-Land integrates several so-called 'room ware' components\r\n    into\
+    \ a combination of real architectural and virtual work environments\r\n    for dynamic teams. An Electronic\
+    \ Wall, an Interactive Table and\r\n    Computer-enhanced Chairs are currently explored, evaluated and\r\n \
+    \   integrated into this environment.\r\n  </UL>"
+  bio: "<P><A HREF=\"http://www.darmstadt.gmd.de/~neuhold\">Prof. Dr. Erich\r\n  J. Neuhold</A> is the Director\
+    \ of the <A HREF=\"http://www.darmstadt.gmd.de/IPSI\">Institute\r\n  for Integrated Publication and Information\
+    \ Systems</A> of the\r\n  <A HREF=\"http://www.darmstadt.gmd.de/index.html\">German National\r\n  Research Center\
+    \ for Information Technology</A> in Darmstadt,\r\n  Germany. His primary research and development interests\
+    \ are in\r\n  heterogeneous interoperable database systems, object-oriented\r\n  multimedia knowledge bases\
+    \ and intelligent information retrieval.\r\n  He also guides research and development in user interfaces including\r\
+    \n  virtual reality concepts for information visualization, computer\r\n  supported cooperative work, virtual\
+    \ meetings and conferences\r\n  as well as integrated publication and information systems with\r\n  special\
+    \ emphasize on multimedia hyperdocuments and on information\r\n  mining in complex distributed systems. He is\
+    \ also Professor of\r\n  Computer Science, Integrated Publication and Information Systems,\r\n  at the <A HREF=\"\
+    http://www.informatik.th-darmstadt.de/Welcome.en.html\">Darmstadt\r\n  University of Technolgy</A>, Germany.\
+    \ He has published 4 books\r\n  and about 100 papers.</P>"
+  speaker_url: http://www.darmstadt.gmd.de/~neuhold
+  date: '1998-05-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-05-29
+  photo: true
+- speaker: Gillian Crampton Smith
+  affiliation: Royal College of Art, London
+  title: Interaction Design
+  abstract: "<P> </P>\r\n  <P>One of the world's leading programs in Interaction Design\r\n  is the program in <A\
+    \ HREF=\"http://www.crd.rca.ac.uk/\">Computer\r\n  Related Design</A> at the <A HREF=\"http://www.rca.ac.uk/\"\
+    >Royal\r\n  College of Art</A> in London. From their web page:</P>\r\n  <BLOCKQUOTE>\r\n    <P>As new technologies\
+    \ develop, new fields of design emerge.\r\n    This course is one of the pioneers of a new field - interaction\r\
+    \n    design, the design of interactive products and experiences all\r\n    now made possible by information\
+    \ technology. Though the course\r\n    concerns design for emerging technologies, its focus is more\r\n    on\
+    \ people than technology. It is about designing things that\r\n    people will use and enjoy, drawing information\
+    \ technology into\r\n    everyday culture.</P>\r\n    <P>Computing, electronics and telecommunications are rapidly\r\
+    \n    merging to produce new products and media. The CRD course is\r\n    currently involved in three main areas\
+    \ of work:</P>\r\n  </BLOCKQUOTE>\r\n  <UL>\r\n    <UL>\r\n      <LI>Interactive information worlds: the design\
+    \ of computer software,\r\n      CD-ROM, World Wide Web, hypermedia, virtual information spaces\r\n      - for\
+    \ fun and function;\r\n      <LI>Tangible computing: the design of electronic products, ubiquitous\r\n     \
+    \ computing systems, intelligent objects and so on;\r\n      <LI>Intelligent environments: the design of spaces\
+    \ and installations\r\n      mediated by information and communications technology.\r\n    </UL>\r\n  </UL>\r\
+    \n  <P>Professor Crampton Smith will talk about the work of her department\r\n  and the growing role of artist-designers\
+    \ in the design of information technology\r\n  . She will discuss the differing contribution of artist-designers\r\
+    \n  and engineer designers.</P>"
+  bio: "<P>Gillian Crampton Smith is the Professor and Department Head\r\n  of <A HREF=\"http://www.crd.rca.ac.uk/\"\
+    >Computer Related Design</A>\r\n  and at the Royal College of Art in London, Britain¹s graduate\r\n  school\
+    \ of art and design.</P>\r\n  <P>After taking a degree in History of Art and Philosophy at\r\n  Cambridge University,\
+    \ she followed her long-held interest in\r\n  graphic design and worked in book and magazine design, spending\r\
+    \n  four years on London¹s Sunday Times before going freelance.\r\n  At the same time she wrote and designed\
+    \ an innovative series\r\n  of comic strips on social topics for high schools.</P>\r\n  <P>In 1981 an issue\
+    \ of the typographic magazine Upper & Lower\r\n  Case about computers in graphic design inspired her to buy\
+    \ a\r\n  computer and to write a program to do magazine layouts on the\r\n  screen‹early DTP. Convinced that\
+    \ other designers would have\r\n  ideas about the way computers might be used, she set up the computer\r\n \
+    \ studio at St Martin¹s, one of Britain¹s leading art\r\n  schools, and started the first graduate program for\
+    \ practising\r\n  graphic designers.</P>\r\n  <P>She joined the Royal College in 1989. Her experience writing\r\
+    \n  a page layout tool for designers convinced her of the important\r\n  contribution designers could have in\
+    \ the design of the human-computer\r\n  interface and she had expected, prematurely as it turned out,\r\n  that\
+    \ by the mid-eighties this would be an important field of\r\n  work for designers. She restructured the Computer\
+    \ Related Design\r\n  program, then a CAD course, to concentrate on how traditional\r\n  art and design skills\
+    \ and knowledge could be applied to the design\r\n  of information technology. The program has strong links\
+    \ with\r\n  industry, including a substantial collaboration with Interval\r\n  Research. </P>"
+  speaker_url: http://www.rca.ac.uk/
+  date: '1998-09-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-09-25
+  photo: true
+- speaker: Terry Winograd
+  affiliation: Computer Science Department, Stanford University
+  title: A Human-Centered Architecture for an Interactive Workspace
+  abstract: "<P> </P>\r\n  <P>Our research group in Graphics and HCI at Stanford University\r\n  is building an\
+    \ \"<A HREF=\"http://graphics.stanford.edu/projects/iwork\">interaction\r\n  space</A>\", integrating a number\
+    \ of computer displays and\r\n  devices in a single room. These devices include large high-resolution\r\n  displays\
+    \ (wall mounted and tabletop), personal devices (PDAs,\r\n  tablet computers, laser pointers, etc.), and environmental\
+    \ sensors\r\n  (cameras, microphones, floor pressure sensors, etc.).</P>\r\n  <P>The space will support joint\
+    \ work by multiple users, who can\r\n  move from device to device and adopt interaction modalities as\r\n  appropriate\
+    \ to the task and materials. Applications will integrate\r\n  activities that involve more than one physical\
+    \ device (e.g.,\r\n  the large display, pointers, voice, and one or more hand-held\r\n  devices).</P>\r\n  <P>This\
+    \ talk presents the concepts behind our high level architecture\r\n  for organizing multi-person multi-modal\
+    \ interactions with a computer\r\n  system at two levels. At the device-integration level, the architecture\r\
+    \n  provides mechanisms for coping with fundamental properties of\r\n  human interaction: object-based perception,\
+    \ context-dependent\r\n  interpretation, and action-perception coupling. At\r\n  the level of the user model,\
+    \ it moves away from the programming-oriented\r\n  context structure to a use-oriented context structure, designed\r\
+    \n  for a multi-device, multi-person work setting. For more details\r\n  see the <A HREF=\"http://graphics.stanford.edu/projects/iwork/papers/humcent\"\
+    >working\r\n  paper</A>.</P>"
+  bio: "<P>Terry Winograd is Professor of Computer Science at Stanford\r\n  University where he directs the teaching\
+    \ and research programs\r\n  on Human-Computer Interaction Design. His early research\r\n  on natural language\
+    \ understanding by computers led to two books\r\n  and numerous articles on that topic. His book, Understanding\r\
+    \n  Computers and Cognition: A New Foundation for Design (Addison-Wesley,\r\n  1987, co-authored with Fernando\
+    \ Flores), took a critical look\r\n  at work in artificial intelligence and suggested new directions\r\n  for\
+    \ the design of computer systems and their integration into\r\n  human activity. He co-edited a volume on usability\
+    \ with\r\n  Paul Adler, (Usability: Turning Technologies into Tools,\r\n  Oxford, 1992). His most recent book,\
+    \ <A HREF=\"http://hci.stanford.edu/winograd/book.html\">Bringing\r\n  Design to Software</A> (Addison-Wesley,\
+    \ 1996) brings together\r\n  the perspectives of a number of leading proponents of software\r\n  design.</P>\r\
+    \n  <P>Winograd is one of the principal investigators in the <A \r\n  HREF=\"http://www-diglib.stanford.edu/\"\
+    >Stanford Digital Libraries\r\n  Initative</A> project, a collaboration with industrial partners to\r\n  develop\
+    \ technologies for the future networked Digital Library. He\r\n  was a founder of <A HREF=\"http://www.actiontech.com/\"\
+    >Action\r\n  Technologies</A>, a developer of workflow software, and was a\r\n  founding member of <A HREF=\"\
+    http://www.cpsr.org/\">Computer Professionals\r\n  for Social Responsibility</A>, of which he is a past national\r\
+    \n  president. He is also a consultant to <A HREF=\"http://www.interval.com/\">Interval\r\n  Research Corporation</A>,\
+    \ on the national advisory board of the\r\n  Association for Software Design, and on the editorial board of\r\
+    \n  several journals, including Human-Computer Interaction and Computer-Supported\r\n  Cooperative Work.</P>"
+  speaker_url: http://hci.stanford.edu/winograd
+  date: '1998-10-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-10-02
+  photo: true
+- speaker: John Dowding||Robert Moore
+  affiliation: SRI International||NASA Ames Research Center
+  title: 'CommandTalk: A Spoken-Language Interface to a Battlefield Simulator'
+  abstract: "<P> </P>\r\n  <P>CommandTalk is a spoken-language interface to synthetic forces\r\n  in entity-based\
+    \ battlefield simulations, developed by SRI International\r\n  over the last 3 years. The principal goal of\
+    \ CommandTalk\r\n  is to let commanders interact with simulated forces by voice\r\n  in a manner as similar\
+    \ as possible to the way they would command\r\n  actual forces. CommandTalk was initially deployed in LeatherNet,\r\
+    \n  a simulation and training system for the Marine Corps developed\r\n  under direction of the of the Naval\
+    \ Command, Control and Ocean\r\n  Surveillance Center, RDT&E Division (NRaD). CommandTalk\r\n  was later adapted\
+    \ to support all 4 services, and used in support\r\n  of a large distributed joint exercise as part of DARPA's\
+    \ STOW\r\n  program. </P>\r\n  <P>This talk will focus on the technical aspects of the CommandTalk\r\n  architecture,\
+    \ on design decisions made while applying spoken-language\r\n  technology to a large legacy application, and\
+    \ on some of the\r\n  user's responses to those decisions. While no formal evaluation\r\n  of CommandTalk was\
+    \ carried out, we gathered extensive anecdotal\r\n  evidence regarding user preferences and user acceptance.</P>"
+  bio: "<P>John Dowding is a Senior Computer Scientist in the <A HREF=\"http://www.ai.sri.com/natural-language/\"\
+    >Natural\r\n  Language group</A> of the <A HREF=\"http://www.ai.sri.com/\">Artificial\r\n  Intelligence Center</A>\
+    \ at SRI International. John has been the\r\n  lead engineer designing the Gemini spoken-language understanding\r\
+    \n  system and its application in CommandTalk, a spoken-language\r\n  interface to a battlefield simulator,\
+    \ and principal investigator\r\n  on several related projects. Before joining SRI in 1990,\r\n  John was a researcher\
+    \ at Unisys Corporation in the Logic-Based\r\n  System group, working on parsing and related issues for the\
+    \ Pundit\r\n  text-processing project.</P>\r\n  <P> Robert C. Moore is the Director of the <A HREF=\"http://www.riacs.edu/\"\
+    >Research\r\n  Institute for Advanced Computer Science (RIACS)</A>, located\r\n  at NASA Ames Research Center\
+    \ in Mountain View, California. Before\r\n  joining RIACS in 1998, Dr. Moore spent 20 years in artificial\r\n\
+    \  intelligence research at SRI International, where at various\r\n  times he served as a Principal Scientist\
+    \ in SRI's Artificial\r\n  Intelligence Center, Director of SRI's Natural-Language Research\r\n  Program, and\
+    \ founding Director of SRI's Computer Science Research\r\n  Centre in Cambridge, England. Dr. Moore has also\
+    \ been a\r\n  Fellow of the Center for Advanced Study in the Behavioral Sciences,\r\n  a Visiting Industrial\
+    \ Lecturer at Stanford University, and a\r\n  Fellow Commoner of Churchill College, Cambridge. Areas of\r\n\
+    \  Dr. Moore's research have included natural-language processing,\r\n  speech understanding, knowledge representation,\
+    \ and automated\r\n  reasoning. He has been a Fellow of the American Association\r\n  for Artificial Intelligence\
+    \ since 1991, and has served on the\r\n  editorial boards of the journals \"Artificial Intelligence\"\r\n  and\
+    \ \"Computational Linguistics\". His numerous publications\r\n  include the recent book \"Logic and Representation,\"\
+    \r\n  published by Stanford University's Center for the Study of Language\r\n  and Information in 1995.</P>"
+  speaker_url: http://www.ai.sri.com/||http://www.riacs.edu/
+  date: '1998-10-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-10-09
+  photo: true
+- speaker: Don Norman
+  affiliation: Nielsen-Norman Group
+  title: 'The life cycle of a technology: Why it is so difficult for large companies to innovate'
+  abstract: "<P> </P>\r\n  <P>Why is it that good products can fail and inferior products\r\n  can succeed? The\
+    \ story is complex: it takes a book to explain\r\n  (see <A HREF=\"http://www.jnd.org/#RecentBooks\">The Invisible\r\
+    \n  Computer</A>). But there are three themes.</P>\r\n  <UL>\r\n    <DL>\r\n      <P>One: A successful product\
+    \ must be balanced: marketing, technology,\r\n      and user experience all play critical roles, but one cannot\
+    \ dominate\r\n      the others.\r\n      <P>Two: There is a big difference between infrastructure products,\r\
+    \n      which I call non-substitutable goods, and traditional products,\r\n      substitutable goods. With traditional\
+    \ goods, a company can survive\r\n      with a stable, but non-dominant market share. Coke and Pepsi\r\n   \
+    \   both survive. Cereals and soaps have multiple brands. With infrastructure\r\n      goods, there can be just\
+    \ one. MS-DOS won over the Macintosh OS,\r\n      and that was that. MS-DOS transitioned to Windows, and the\
+    \ dominance\r\n      continued. VHS tape triumphed over Beta. Most infrastructures\r\n      are dictated by\
+    \ the government, which assures agreement to a\r\n      single standard. When there is no standard, as in AM\
+    \ stereo or\r\n      digital cellular options in the US, there is chaos.\r\n      <P>Three: Different factors\
+    \ are important at different stages\r\n      in the development of a technology. In the early days, technology\r\
+    \n      dominates. Who cares if it is easy to use? All that matters is\r\n      better, faster, cheaper, more\
+    \ powerful technology. In the middle\r\n      stages, marketing dominates. And in t he end, mature stages --\r\
+    \n      where the technology is a commodity. User experience can dominate,\r\n      user experience and marketing.\
+    \ As in soap and cereal. As in watches.\r\n      Swatch sells its watches for their emotional appeal, not their\r\
+    \n      accuracy: accuracy is taken for granted.\r\n    </DL>\r\n  </UL>\r\n  <P>The computer industry is now\
+    \ mature. The customers want convenience\r\n  and value for their money. They want ease of use, emotional appeal.\r\
+    \n  But the computer companies are all teenagers, resisting the pressures\r\n  to grow up. Too bad. The customer\
+    \ is not well served..</P>\r\n  <P>For more discussion see the book, or my essay on <A HREF=\"http://www.jnd.org/dn.mss/life_cycle_of_techno.html\"\
+    >The\r\n  life cycle of a technology</A>.</P>"
+  bio: "<P>From <A HREF=\"http://www.jnd.org/\">Don Norman</A>: I'm based\r\n  in Silicon Valley, California: my\
+    \ goal is to humanize technology,\r\n  in part by making it disappear from sight, replaced by a human-centered,\r\
+    \n  task-based family of information-appliances. Easy to learn, easy\r\n  to use. Easy to understand. But with\
+    \ all the power of enhanced\r\n  communication, computational systems. Information appliances,\r\n  where the\
+    \ computer disappears into the tool and becomes<BR>\r\n  invisible.</P>"
+  speaker_url: http://www.jnd.org/
+  date: '1998-10-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-10-16
+  photo: true
+- speaker: Andreas Paepcke
+  affiliation: Stanford Computer Science, Digital Library Project
+  title: 'Interacting With Information: Lessons from the Stanford Digital Library Project'
+  abstract: "<P> </P>\r\n  <P>At this four year mark of our Stanford Digital Library project,\r\n  we step back\
+    \ and review our work. In this talk we will select\r\n  several aspects of our project, and discuss the tradeoffs\
+    \ we\r\n  made. First, we will explain how we approached the challenge\r\n  of providing a uniform, easy-to-use\
+    \ interface for a diverse digital\r\n  library. We will discuss our solutions to the user tasks of submitting\r\
+    \n  searches, interacting with document processing services, and\r\n  analyzing search results. Second, we explain\
+    \ how metadata plays\r\n  an important role in digital library interoperability, and why\r\n  existing metadata\
+    \ representations fell short when we tried to\r\n  use them for digital libraries. Finally, we will explain\
+    \ how\r\n  user traditions and expectations have impacted our designs at\r\n  a deeply technical level.</P>"
+  bio: "<P>Dr. Andreas Paepcke is a senior research scientist and project\r\n  director of the Digital Library project\
+    \ at Stanford University.\r\n  For several years he has been using object-oriented technology\r\n  to address\
+    \ interoperability problems. He was the first to demonstrate\r\n  how metaobject protocols could be used to\
+    \ couple an object-oriented\r\n  language to multiple, heterogeneous databases. He has designed\r\n  and prototyped\
+    \ post-market object-oriented interfaces to commercial\r\n  information providers. Most recently, he has been\
+    \ using distributed\r\n  object technology to address the problem of interoperability\r\n  in the context of\
+    \ distributed digital library services. Dr. Paepcke\r\n  received BS and MS degrees in applied mathematics from\
+    \ Harvard\r\n  University and a Ph.D. in computer science from the University\r\n  of Karlsruhe, Germany. Previously,\
+    \ he worked as a researcher\r\n  at Hewlett-Packard Laboratory, and as a research consultant at\r\n  Xerox PARC.</P>"
+  speaker_url: http://www-db.stanford.edu/~paepcke/
+  date: '1998-10-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-10-23
+  photo: true
+- speaker: Paul Saffo
+  affiliation: Institute for the Future
+  title: 'Sensors: The Next Wave in Information Technology'
+  abstract: "<P> </P>\r\n  <P>Every decade or so a new information technology arrives that\r\n  fundamentally transforms\
+    \ the IT landscape, overturning our assumptions\r\n  and creating important new opportunities for innovators\
+    \ and entrepreneurs.\r\n  The 1980s were shaped by the advent of cheap microprocessors,\r\n  and the ‘90s by\
+    \ cheap lasers. Now it is clear that a new\r\n  wave of sensor technology will shape the decade to come, with\r\
+    \n  very surprising consequences. This talk will cover what\r\n  is likely to lie ahead. For more detail see\
+    \ the paper, \"<A\r\n  HREF=\"http://www.iftf.org/sensors/sensors.html\">Sensors: The\r\n  next wave of Infotech\
+    \ Innovation.\"</A></P>"
+  bio: "<P><A HREF=\"http://www.saffo.org/\">Paul Saffo</A> is a technology\r\n  forecaster studying long-term information\
+    \ technology trends and\r\n  their impact on business, society and culture. His essays appear\r\n  in a wide\
+    \ range of publications, from highly specialized periodicals\r\n  to well-known publications, including The\
+    \ Harvard Business Review,\r\n  Wired Magazine, The Los Angeles Times, The New York Times, and\r\n  Fortune\
+    \ Magazine. A book of Paul¼s essays, Dreams in Silicon\r\n  Valley, is available in Japan. Paul holds degrees\
+    \ from Harvard\r\n  College, Cambridge University, and Stanford University. He served\r\n  as a 1997 McKinsey\
+    \ Judge for the Harvard Business Review.\r\n  Recently Paul was named one of one hundred \"Global Leaders\r\n\
+    \  for Tomorrow\" by the World Econcomic Forum.</P>\r\n  <P><A HREF=\"http://www.iftf.org/\">IFTF</A> is a 30-year\
+    \ old non-profit\r\n  foundation that provides strategic planning and forecasting services\r\n  to major corporations\
+    \ and government agencies.</P>"
+  speaker_url: http://www.saffo.org/
+  date: '1998-10-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-10-30
+  photo: true
+- speaker: Rosalind W. Picard
+  affiliation: MIT Media Laboratory
+  title: Toward Affective Interfaces
+  abstract: "<P> </P>\r\n  <P>Research in \"affective computing\" aims to give computers\r\n  the skills of emotional\
+    \ intelligence, such as the ability to\r\n  recognize, express, and in some cases \"have\" emotions. In\r\n\
+    \  this presentation I will describe our recent efforts to give\r\n  computers the ability to recognize and\
+    \ respond intelligently\r\n  to people's emotional expressions. I will show examples\r\n  of wearable computers\
+    \ with customized pattern recognition software,\r\n  including eyeglasses that communicate expressions such\
+    \ as confusion\r\n  or interest, and a wearable \"StartleCam,\" a first step\r\n  toward a system that reduces\
+    \ information overload by recognizing\r\n  and responding to the wearer's physiological signals. I\r\n  will\
+    \ also describe new software that responds to frustrated users\r\n  with a careful mix of empathy, sympathy,\
+    \ and other skills of\r\n  emotional intelligence. This \"emotionally savvy\" software\r\n  significantly improved\
+    \ users' willingness to interact with the\r\n  system, as measured in a behavioral study involving 70 subjects,\r\
+    \n  two control conditions, and a frustrating game-playing scenario.</P>"
+  bio: "<P><A HREF=\"http://www.media.mit.edu/~picard\">Rosalind W. Picard</A>\r\n  heads the <A HREF=\"http://www.media.mit.edu/affect\"\
+    >Affective\r\n  Computing Research Group</A> at the MIT Media Laboratory, addressing\r\n  computing that relates\
+    \ to, arises from, or deliberately influences\r\n  emotions. Picard holds a bachelors in electrical engineering\r\
+    \n  from the Georgia Institute of Technology, and a masters and doctorate\r\n  in electrical engineering and\
+    \ computer science from MIT. She\r\n  joined the MIT faculty in 1991, was awarded the NEC Development\r\n  Professorship\
+    \ of Computers and Communications in 1992, and was\r\n  promoted to Associate Professor in 1995. She has industry\r\
+    \n  experience with companies such as Apple, AT&T, BT, HP, IBM,\r\n  and Interval. The author of over 60 peer-reviewed\
+    \ scientific\r\n  publications in pattern recognition, multidimensional signal\r\n  modeling, and computer vision,\
+    \ Picard is known internationally\r\n  for pioneering research into digital libraries and content-based\r\n\
+    \  video retrieval. She is the author of a new book, <A HREF=\"http://mitpress.mit.edu/book-home.tcl?isbn=0262161702\"\
+    >Affective\r\n  Computing</A>, published by MIT Press, and recently received\r\n  a \"best paper\" prize from\
+    \ the Pattern Recognition Society\r\n  for an article published with Tom Minka on interactive computer\r\n \
+    \ learning with multiple models.</P>"
+  speaker_url: http://www.media.mit.edu/~picard
+  date: '1998-11-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-11-06
+  photo: true
+- speaker: Paul Rankin
+  affiliation: Philips Research, Redhill, UK
+  title: 'StarCursors in ContentSpace: Abstractions of people and places'
+  abstract: "<P> </P>\r\n  <P>From supermarkets to web sites, data are being gathered on\r\n  us all the time. Putting\
+    \ people in control of their data is key\r\n  to personalize services or empower communities which share common\r\
+    \n  interests. At home, on the move or at work we shift between diverse\r\n  social contexts, alternative representations\
+    \ of content, fragmented\r\n  communication aids and disconnected applications on a variety\r\n  of platforms.\
+    \ Virtual worlds modeled on a literal representation\r\n  of us and our surroundings promise intuitive navigation\
+    \ and communication\r\n  cues, but inherit all the natural constraints and barriers.</P>\r\n  <P>Some recent\
+    \ research and design in Philips has aimed to</P>\r\n  <UL>\r\n    <LI>Explore abstract representations, super-naturally\
+    \ linking\r\n    people and  content\r\n    <UL>\r\n      <LI>a unified two-way metaphor for the outer world\r\
+    \n    </UL>\r\n    <LI>Design sympathetic interfaces for users to control their\r\n    personal  data and its\
+    \ release to others\r\n    <UL>\r\n      <LI>a trusted metaphor for the inner world\r\n    </UL>\r\n    <LI>Facilitate\
+    \ smooth, ubiquitous access to personal data across\r\n    platforms and  applications\r\n    <UL>\r\n     \
+    \ <LI>a shared social ether, even when face-to-face\r\n    </UL>\r\n  </UL>\r\n  <P>Two-way interactions between\
+    \ people and content are proposed.\r\n  We continually switch between internal reflection and external\r\n \
+    \ observation of our environment and fellow humans. Accordingly,\r\n  the attempt to unify interface designs\
+    \ for our inner and outer\r\n  worlds in an abstract metaphor proves richly productive and provocative,\r\n\
+    \  challenging the more literal representations of virtual worlds\r\n  and suggesting many possible areas for\
+    \ academic research.</P>\r\n  <P>This talk will show of a whole range of concepts from a universal\r\n  personalized\
+    \ cursor, to conceptualized communication, to suggestions\r\n  for simple user interfaces for profile data disclosure,\
+    \ to abstract\r\n  representations for presence, greetings and body language in\r\n  an abstract 4D virtual\
+    \ world of content. The talk will be illustrated\r\n  by multimedia prototypes.</P>\r\n  <P>The reactions of\
+    \ researchers, users, content providers, advertisers\r\n  and platform builders are needed on the feasibility\
+    \ of the concepts\r\n  and their development for specific target users. Although\r\n  the concepts and mechanisms\
+    \ have been developed in the setting\r\n  of multi-user virtual worlds, there are important implications\r\n\
+    \  for the enhancement of physical products and traditional services.</P>"
+  bio: "<P>Paul Rankin is a Senior Principal Research Scientist in the\r\n  Interactive Systems Group at Philips\
+    \ Research Laboratories, Redhill.\r\n  Originally a physicist, he has spent 30 years researching a number\r\n\
+    \  of fields from magnetic field analysis and the mechanical properties\r\n  of ceramics, through integrated\
+    \ circuit design and statistical\r\n  process modeling, to advanced CAD support systems using knowledge-based\r\
+    \n  techniques steered under novel user interfaces. For the last\r\n  8 years, his interests have centered around\
+    \ engaging consumer\r\n  interaction in new forms of multimedia PhotoCD magazines, encouraging\r\n  teenage\
+    \ consumer creativity with music videos, interactive movies,\r\n  or multi-user networked games. He is currently\
+    \ working on the\r\n  facilitation of networked communities and computer-mediated communication..</P>"
+  date: '1998-11-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-11-13
+  photo: true
+- speaker: Scott Snibbe
+  affiliation: Interval Research
+  title: Dynamic Abstraction
+  abstract: "<P> </P>\r\n  <P>The holy grail of interface design is to create an interface\r\n  which combines immediate\
+    \ intuitive understanding with breadth\r\n  and depth of expression. In this talk I will present several\r\n\
+    \  example applications which attempt to achieve this goal. These\r\n  applications can be seen equally well\
+    \ as interactive artwork,\r\n  visual instruments or interface sketches. They all use human\r\n  gesture as\
+    \ their primary input. By choosing a small and purely\r\n  aesthetic domain, we can focus on the details of\
+    \ an engaging\r\n  interface in a more abstract and theoretical manner.</P>"
+  bio: "<P>Scott Sona Snibbe’s work emphasizes human expression\r\n  through movement and gesture. His output includes\
+    \ interactive\r\n  artwork, animated films and commercial and research software.\r\n  His commercial projects\
+    \ have included tools for interactive 3D\r\n  animation; motion control and image processing; data visualization;\r\
+    \n  simulation and computational physics for interaction and animation\r\n  and Computer Vision.</P>\r\n  <P>Snibbe\
+    \ has worked at the Brown University Computer Graphics\r\n  Group as a student and postgraduate researcher,\
+    \ at the Rhode\r\n  Island School of Design as an animation instructor, and at Adobe\r\n  Systems as a Computer\
+    \ Scientist. Currently he is employed as\r\n  a researcher at Interval Research in Palo Alto, California where\r\
+    \n  his work focuses on Haptics (the field of engaging touch through\r\n  digital computers), Digital Video\
+    \ and Interactive Graphics.</P>\r\n  <P>Snibbe’s commercial work has fed and informed his personal\r\n  artwork\
+    \ and films. Best known of his interactive projects is\r\n  the Motion Phone - a networked experiment in abstract\
+    \ visual\r\n  communication. His animated films focus on nonverbal storytelling,\r\n  primarily through movement\
+    \ and subtle significances. Both his\r\n  interactive work and animated films have been featured internationally\r\
+    \n  in such venues as SIGGRAPH, Ars Electronica, the Stuttgart, Hiroshima\r\n  and Ottawa Animation Festivals,\
+    \ the San Francisco and Seattle\r\n  film festivals.</P>"
+  speaker_url: http://www.interval.com/
+  date: '1998-11-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-11-20
+  photo: true
+- speaker: Miriam Reiner
+  affiliation: Department of Education In Science and Technology, Technion - Israel Institute of Technology
+  title: 'Access to tacit embodied knowledge: Force sensations and conceptualization'
+  abstract: "<P> </P>\r\n  <P>Bodily acts are often tacit, implicit, and are hard or impossible\r\n  to capture\
+    \ in propositional form. Yet some highly sophisticated\r\n  knowledge is evidenced in the dynamics of the body.\
+    \ For instance\r\n  in learning how to play tennis, even a novice tennis player is\r\n  capable of raising a\
+    \ hand accurately to meet the approaching\r\n  ball without necessarily being familiar with the rules of trajectile\r\
+    \n  motion. Asking players how they know what acts are needed to\r\n  accomplish this task, is unlikely to elicit\
+    \ a good propositional\r\n  description. What then, is the mechanism by which the player\r\n  knows how to act?\
+    \ How is this knowledge related to conceptual\r\n  learning?</P>\r\n  <P>This talk deals with the interaction\
+    \ between tacit, non-propositional\r\n  knowledge, evidenced in the dynamics of the body, and symbolic\r\n \
+    \ knowledge. Basically it will describe how cognitive knowledge\r\n  arises from bodily accumulated experience,\
+    \ such as force sensations\r\n  that are involved in problem solving in surgery, in learning\r\n  physics at\
+    \ the lab and in many other domains. In particular,\r\n  it will describe how tacit knowledge, of which learners\
+    \ are normally\r\n  not aware, and which is triggered unconsciously by sensations\r\n  of force patterns, can\
+    \ be accessed and exploited to improve learning\r\n  and training and to design force-feedback interfaces for\
+    \ virtual\r\n  environments and for the Web.</P>\r\n  <P>Three studies will be reported.</P>\r\n  <OL>\r\n \
+    \   <LI>Using force sensations for pattern recognition of force-fields\r\n    and invisible objects; Recognition\
+    \ of objects as a process of\r\n    mental construction of naive force-fields. The study was carried\r\n   \
+    \ out with the Phillips tactile interface\r\n    <LI>Basic 'force-sensation-elements' that evoke conceptual\
+    \ meaning;\r\n    Carried out on the SRI Int. tele-presence system.\r\n    <LI>Features of force-sensation-patterns\
+    \ that are necessary for\r\n    them to carry meaning ( or: why some force-sensation-patterns\r\n    carry meaning\
+    \ and some do not?)\r\n  </OL>\r\n  <P>The results of the studies show that force feedback interfaces\r\n  are\
+    \ a gate to tacit embodied knowledge, otherwise unavailable\r\n  for symbolic learning. Results also show that\
+    \ particular force\r\n  sensations constitute a primitive type of communication system,\r\n  non-propositional\
+    \ in its nature, that allows meaning construction.\r\n  Learners construct meaning of motor experience on the\
+    \ basis of\r\n  structures of embodied schemata of a figurative, dynamic, non-propositional\r\n  character.\
+    \ Furthermore, learners used such types of knowledge\r\n  to construct patterns and solve problems based on\
+    \ a non-propositional\r\n  knowledge. Implications to design of interfaces, virtual learning\r\n  environments\
+    \ and training in manual-conceptual domains such as\r\n  surgery will be discussed.</P>"
+  bio: "<P>Miriam Reiner is a senior lecturer in the Technion-Israel\r\n  Institute of Technology. Director of,\
+    \ \"Tomorrow 98\"\r\n  in the Upper Galilee - A Model for Improving learning in science\r\n  and technology.\
+    \ Works with \"Logitech\" on a cognitive\r\n  design of force interfaces. Head of group: Cognitive issues in\r\
+    \n  haptic interface design.</P>\r\n  <P>She is interested in the interaction between tacit, non-propositional\r\
+    \n  knowledge and symbolic knowledge. Her recent research is focused\r\n  on how tacit knowledge, of which learners\
+    \ are normally not aware,\r\n  can be accessed and exploited to improve learning and training.\r\n  The basic\
+    \ assumption is that particular force patterns trigger\r\n  a particular meaning. Identifying the elements of\
+    \ such force\r\n  patterns, the inter-relations of visual-haptic sensations, and\r\n  implications for interface\
+    \ design are the current studies in\r\n  her group.</P>"
+  date: '1998-12-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1998-12-04
+  photo: true

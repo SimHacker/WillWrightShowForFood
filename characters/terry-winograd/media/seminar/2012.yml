@@ -1,0 +1,812 @@
+# The Stanford HCI seminar (CS547), 2012: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2012
+talks:
+- speaker: David Stork
+  affiliation: Rambus Labs
+  title: 'Computer vision in the study of art: New rigorous approaches to the study of paintings and drawings'
+  abstract: "<p>New rigorous computer algorithms have been used to shed light on a number of recent controversies\
+    \ in the study of art. For example, illumination estimation and shape-from-shading methods developed for robot\
+    \ vision and digital photograph forensics can reveal the accuracy and the working methods of masters such as\
+    \ Jan van Eyck and Caravaggio. Computer box-counting methods for estimating fractal dimension have been used\
+    \ in authentication studies of paintings attributed to Jackson Pollock. Computer wavelet analysis has been used\
+    \ for attribution of the contributors in Perugino's Holy Family and works of Vincent van Gogh. Computer methods\
+    \ can dewarp the images depicted in convex mirrors depicted in famous paintings such as Jan van Eyck's Arnolfini\
+    \ portrait to reveal new views into artists' studios and shed light on their working methods. New principled,\
+    \ rigorous methods for estimating perspective transformations outperform traditional and ad hoc methods and\
+    \ yield new insights into the working methods of Renaissance masters. Sophisticated computer graphics recreations\
+    \ of tableaus allow us to explore \"what if\" scenarios, and reveal the lighting and working methods of masters\
+    \ such as Caravaggio.\r\n</p><p>\r\nHow do these computer methods work? What can computers reveal about images\
+    \ that even the best-trained connoisseurs, art historians and artist cannot? How much more powerful and revealing\
+    \ will these methods become? In short, how is the \"hard humanities\" field of computer image analysis of art\
+    \ changing our understanding of paintings and drawings?\r\n</p><p>\r\nThis profusely illustrate lecture for\
+    \ scholars interested in computer vision, pattern recognition and image analysis will include works by Jackson\
+    \ Pollock, Vincent van Gogh, Jan van Eyck, Hans Memling, Lorenzo Lotto, and several others. You may never see\
+    \ paintings the same way again.\r\n</p><p>\r\nJoint work with Antonio Criminisi, Andrey DelPozo, David Donoho,\
+    \ Marco Duarte, Micah Kimo Johnson, Dave Kale, Ashutosh Kulkarni, M. Dirk Robinson, Silvio Savarese, Morteza\
+    \ Shahram, Ron Spronk, Christopher W. Tyler, Yasuo Furuichi and Gabor Nagy</p>"
+  bio: 'Dr. David G. Stork is Distinguished Research Scientist and Research Director at Rambus Labs, where he currently
+    leads research into new methods for the design of optics, image processing and pattern recognition for new classes
+    of sensors and imagers.  He holds 40 US patents and has published eight books/proceedings volumes, including
+    Pattern Classification by Duda, Hart and Stork and Seeing the Light:  Optics in nature, photography, color,
+    vision and holography by Falk, Brill and Stork.  He is a Fellow of SPIE and of the International Association
+    for Pattern Recognition (IAPR) "...for the application of computer vision to the study of art."'
+  video_id: rbL_Y-hZh20
+  date: '2012-01-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-01-13
+  photo: true
+- speaker: Daniel Russell
+  affiliation: Google
+  title: 'Sensemaking III: What people do NOW to search-for and organize complex information.'
+  abstract: "Sensemaking is the practice of searching-for, collecting\r\nand organizing information in order to\
+    \ understand and make sense of\r\nsome complex domain.  What do people do NOW in the Age of Google when\r\n\
+    engaged in sensemaking behavior?  In some ways, it's the same as when\r\nintelligence analysts gathered notes\
+    \ in shoeboxes, but in many ways\r\nthe diversity, freshness and depth of information available online has\r\
+    \ntransformed sensemaking behaviors.  The ability of some people to take\r\nadvantage of the information and\
+    \ tools available for sensemaking is\r\nleading to a disparity between those who can take advantage, and those\r\
+    \nwho cannot.  This talk is partly observational (what do people do) and\r\npartly advocacy (how you can do\
+    \ it too) and summarizes the past 20\r\nyears of sensemaking research."
+  bio: "Daniel Russell is the Uber Tech Lead for Search Quality and User\r\nHappiness in Mountain View.  He earned\
+    \ his PhD in computer science,\r\nspecializing in Artificial Intelligence until he realized that\r\nmagnifying\
+    \ and understanding human intelligence was his real passion.\r\nTwenty years ago he foreswore AI in favor of\
+    \ HI, and enjoys teaching,\r\nlearning, running and music, preferably all in one day.  He has worked\r\nat Xerox\
+    \ PARC before it was PARC.com, and was in the Advanced\r\nTechnology Group at Apple where he wrote the first\
+    \ 100 web pages for\r\n<a href=\"http://www.apple.com\"> www.Apple.com </a> using SimpleText.  He has also worked\
+    \ at IBM as a\r\nthird-line manager for the HCI lab at Almaden, and for two years at a\r\nstartup developing\
+    \ tablet computers before there was an iPad."
+  video_id: 4bxvtpxa0Co
+  date: '2012-01-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-01-20
+  photo: true
+- speaker: Meredith Ringel Morris
+  affiliation: Microsoft Research
+  title: What Do People Ask Their Social Networks, and Why? Exploring the Complementary Roles of Social Networks
+    and Search Engines.
+  abstract: The Web has become an important information repository; often, it is the first source a person turns
+    to with an information need. One common way to search the Web is with a search engine. However, it is not always
+    easy for people to find what they are looking for with keyword search, and at times the desired information
+    may not be readily available online. An alternative, facilitated by the rise of social media, is to pose a question
+    to one's online social network.  In this talk, I will discuss recent projects at Microsoft Research that have
+    explored the differences in the types of questions that people choose to explore via asking their networks versus
+    using search engines, and comparing the speed, quality, and quantity of answers discovered using these two methods.
+    I will conclude by discussing the implications of these findings for next-generation information-seeking technologies
+    that integrate the benefits of using both search engines and social networks.
+  bio: 'Meredith Ringel Morris is a research scientist in the Adaptive Systems & Interaction group at Microsoft
+    Research. She is also an affiliate assistant professor of Computer Science & Engineering at the University of
+    Washington. Dr. Morris''s research area is human-computer interaction, with a particular emphasis on computer-supported
+    cooperative work and social computing. She has published numerous technical articles and patents on multi-user
+    interactive systems, and recently co-authored the book Collaborative Web Search: Who, What, Where, When, and
+    Why? (Morgan & Claypool, 2010). Dr. Morris served as the co-chair of the technical program for CHI 2009, the
+    ACM''s premier conference on the topic of human-computer interaction. She was named one of 2008''s 35 Innovators
+    Under 35 by Technology Review, and one of 2009''s 100 Notable Women in Seattle Technology by TechFlash. Dr.
+    Morris earned a Ph.D. and M.S. in computer science from Stanford University, and an Sc.B. in computer science
+    from Brown University.'
+  date: '2012-01-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-01-27
+  photo: false
+- speaker: Johnny Lee
+  affiliation: Google
+  title: Interface Technologies That Have Not Yet Left the Lab
+  abstract: 'Most consumers (and developers) only see interface technologies that have made it into widely successful
+    products: the mouse and keyboard, multi-touch, motion input, and basic speech recognition.  However for every
+    idea that has reached broad commercial success, there are hundreds of explorations that never left the lab.  Both
+    academic explorations and corporate research have generated a vast number of working prototypes that re-imagine
+    our relationship with computing.  In many cases, these technologies stay in the lab due to economic constraints,
+    competitive landscape, limited software support, business tunnel vision, or are simply ahead of their time.  In
+    this talk, I will cover several examples of interface technology research that have not yet seen the light of
+    day, but perhaps one day should.'
+  bio: Johnny Lee has a PhD. in Human Computer Interaction from Carnegie Mellon University exploring a wide range
+    of technologies to enhance the way we interact with computing devices. As a researcher in Microsoft's Applied
+    Sciences, he became a core contributor to the development of Xbox Kinect, a controller-free motion gaming device,
+    which sold over 8 million units in the first 60 days. His videos demonstrating how to create low-cost interactive
+    whiteboards and 3D displays using a Nintendo Wii remote have accumulated over 15 million views on YouTube, and
+    his talk at TED also remains one of their most viewed. In 2008, Lee received recognition by MIT's TR35.
+  video_id: Qh3OJH8ezNo
+  date: '2012-02-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-02-03
+  photo: true
+- speaker: Celine Latulipe
+  affiliation: UNC Charlotte
+  title: Expressive Interaction and the Evaluation of Creativity Support
+  abstract: Visionaries in Computer Science have long seen the computer as a tool to augment our intellect. However,
+    while it is relatively straightforward to measure the impact of a tool or technique on task efficiency for well-defined
+    tasks, it is much more difficult to measure a digital tool's impact on higher-level cognitive processes, such
+    as creativity. In my own research in Human-Computer Interaction, I create novel interaction techniques, but
+    run up against the problem of trying to evaluate how these tools impact creativity, expressiveness and exploration.
+    In this talk, I briefly present a variety of interaction techniques that I have developed, and I then describe
+    a survey metric that we have developed, the Creativity Support Index (CSI), to help researchers and designers
+    evaluate the level of creativity support provided by these types of systems, tools or interfaces. I also present
+    some current results using EEG and machine learning to classify the creative experience with more specific,
+    temporal granularity. I present this work within the context of my long term goal to develop a suite of tools
+    that provide both stronger analytical power and a general framework for evaluating computational support for
+    creative activities, engagement and aesthetic experience.
+  bio: Dr. Celine Latulipe has a PhD in Computer Science from the University of Waterloo in Canada. She is an Assistant
+    Professor of Human-Computer Interaction in the Department of Software and Information Systems in the College
+    of Computing and Informatics at UNC Charlotte. Dr. Latulipe has long been fascinated by two-handed interaction
+    in the real world, and the absence of it in the human-computer interface. She has developed numerous individual
+    and collaborative two-handed interaction techniques and these have blossomed into a more general exploration
+    of creative expression. Dr. Latulipe works on projects with choreographers, dancers, artists and theatre producers
+    to better understand creative work in practice and how technology may play a role in supporting and evaluating
+    creative work practices. Currently, Dr. Latulipe is working on many projects, including the NSF CreativeIT-funded
+    Dance.Draw project, which has received national media attention.
+  video_id: qac0CWVDh7A
+  date: '2012-02-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-02-10
+  photo: true
+- speaker: Deborah Tatar
+  affiliation: Computer Science at Virginia Tech
+  title: 'Microcoordination: a lens for studying the design of collaborative phenomena'
+  abstract: For the last 25 years I have studied the phenomena of human coordination in the small, using various
+    disciplines and methods.  However, taken singly, none these disciplines allow us to ask or answer some of the
+    most important questions that face designers today. Two years ago, I came up with the term "microcoordination"
+    to identify this use of multiple disciplines and methods. Last year NSF funded me to work on it. I will outline
+    a case for using the lens of microcoordination to uncover phenomena at the juncture of human coordinative behavior
+    and system design. Then I will talk about a series of probes my lab group has created to examine the social
+    and personal effects of the relationship between people utilizing collaborative artifacts.
+  bio: Deborah Tatar is Associate Professor of Computer Science and, by courtesy, Psychology, and a Member of the
+    Program for Women and Gender Studies at Virginia Tech.  She received her Ph.D. in Psychology from Stanford in
+    1998 and spent two years as a post-doctoral fellow in the Departments of Communication and at CSLI, before taking
+    the position of Cognitive Scientist in the Center for Technology and Learning at SRI International.  Prior to
+    obtaining her doctorate, she was a Member of the Research Staff at Xerox PARC and a Senior Software Engineer
+    at DEC.  She got her start in Computer Science at the Logo Lab at MIT.  Her BA was in English and American Literature
+    and Language, from Harvard.  In addition to trying to reconcile the diverse worlds of psychology, ethnomethodology
+    and epidemiological thinking into the design of interactive systems, she is also busy trying to integrate computational
+    thinking into middle school curriculum!
+  video_id: Sn7fE4m8yrA
+  speaker_url: http://www.cs.vt.edu/user/74
+  date: '2012-02-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-02-17
+  photo: true
+- speaker: Dan Schwartz
+  affiliation: Stanford School of Education
+  title: 'An unexpected place for HCI to improve education: Tests.'
+  abstract: 'Assessment is not a sexy topic.  Tests are tolerated as a necessary nuisance.  This underestimates
+    the power of assessments, and the degree to which they have shaped how you, and everyone else, thinks about
+    what counts as useful learning.  Most assessments of learning focus on factual recall and procedural fluency.  This
+    misses the goal of education, which is to enable people to make good choices.  Therefore, this is what assessments
+    should measure.  Current assessments employ a few well-worn scripts: multiple choice, true/false, fill-in-the-blank,
+    short answer, and so on.  Choice-based assessments require new types of interactive environments that do not
+    rely on the usual scripts.  This is where HCI can help.'
+  bio: Daniel Schwartz is a Professor in Education and the Symbol Systems program at Stanford. After teaching in
+    public schools for 8 years, Professor Schwartz completed a PhD to understand and improve instruction through
+    the development of innovative technologies for learning and assessment.  His graduate training included extensive
+    work in computer and cognitive science.  Professor Schwartz's research spans the high variability of everyday
+    classrooms to the tightly controlled confines of fMRI (see <a href="http://aaalab.stanford.edu/">AAALab.Stanford.Edu</a>).  His
+    abiding question is how perception can facilitate understanding and learning.
+  video_id: 0tZGyq3BO-o
+  date: '2012-02-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-02-24
+  photo: true
+- speaker: Dan Weld
+  affiliation: University of Washington
+  title: Human Intelligence Needs Artificial Intelligence
+  abstract: "Crowdsourcing platforms, such as Amazon Mechanical Turk, have enabled the\r\nconstruction of scalable\
+    \ applications for tasks ranging from product\r\ncategorization and photo tagging to audio transcription and\
+    \ translation.\r\nThese vertical applications are typically realized with complex,\r\nself-managing workflows\
+    \ that guarantee quality results. But constructing\r\nsuch workflows is challenging, with a huge number of alternative\
+    \ decisions\r\nfor the designer to consider. <br/><br/>\r\nWe argue the thesis that \"Artificial intelligence\
+    \ methods can greatly\r\nsimplify the process of creating and managing complex crowdsourced\r\nworkflows.\"\
+    \ We present the design of CLOWDER, which uses machine learning\r\nto continually re-fine models of worker performance\
+    \ and task difficulty.\r\nUsing these models, CLOWDER uses decision-theoretic optimization to 1)\r\nchoose between\
+    \ alternative workflows, 2) optimize parameters for a workflow,\r\n3) create personalized interfaces for individual\
+    \ workers, and 4)\r\ndynamically control the workflow. Preliminary experience suggests that\r\nthese optimized\
+    \ workflows are significantly more economical (and return\r\nhigher quality output) than those generated by\
+    \ humans."
+  bio: "Daniel S. Weld is Thomas J. Cable / WRF Professor of Computer Science and\r\nEngineering at the University\
+    \ of Washington. After formative education at\r\nPhillips Academy, he received bachelor's degrees in both Computer\
+    \ Science\r\nand Biochemistry at Yale University in 1982. He landed a Ph.D. from the\r\nMIT Artificial Intelligence\
+    \ Lab in 1988, received a Presidential Young\r\nInvestigator's award in 1989, an Office of Naval Research Young\r\
+    \nInvestigator's award in 1990, was named AAAI Fellow in 1999 and deemed ACM\r\nFellow in 2005. Dan is an area\
+    \ editor for the Journal of the ACM, was a\r\nfounding editor for the Journal of AI Research, was guest editor\
+    \ for\r\nComputational Intelligence and Artificial Intelligence, and was Program\r\nChair for AAAI-96. Dan is\
+    \ an active entrepreneur with several patents and\r\ntechnology licenses. In May 1996, he co-founded Netbot\
+    \ Incorporated,\r\ncreator of Jango Shopping Search and later acquired by Excite. In October\r\n1998, Dan co-founded\
+    \ AdRelevance, a revolutionary monitoring service for\r\ninternet advertising which was acquired by Media Metrix.\
+    \ In June 1999, Dan\r\nco-founded data integration company Nimble Technology which was acquired\r\nby the Actuate\
+    \ Corporation. In January 2001, Dan joined the Madrona\r\nVenture Group as a Venture Partner and member of the\
+    \ Technical Advisory\r\nBoard."
+  video_id: FdBFYCOWjTk
+  date: '2012-03-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-03-02
+  photo: true
+- speaker: Judd Antin
+  affiliation: Yahoo
+  title: Motivation in the Age of Online Participation
+  abstract: "Why do people create, interact, and collaborate online? What\r\nare the deep motivations that drive\
+    \ so many to invest significant time\r\nand energy on Facebook, Flickr, StackExchange, Wikipedia, Twitter,\r\
+    \nYouTube, and countless other sites? As online participation has become\r\none of the internet's driving forces,\
+    \ questions about motivation and\r\nincentives have come to the forefront. Motivation, however, is hard to\r\
+    \ntalk about and harder to measure. This talk discusses some of the\r\nproblems with current models of motivation\
+    \ that are enshrined in\r\ntrends like \"gamification.\" It also examines some key problems with\r\nmeasuring\
+    \ motivation through surveys, and presents a recent study on\r\nsocial desirability effects in reports of motivation\
+    \ on Amazon's\r\nMechanical Turk. Finally, the talk will conclude with some thoughts on\r\nthe future of measuring\
+    \ motivation and developing effective incentive\r\nsystems for motivating online participation."
+  bio: "Judd Antin is a social psychologist and Post-Doctoral Research\r\nScientist in the Internet Experiences\
+    \ group at Yahoo! Research. Judd's\r\nareas of expertise include incentives and motivation for online\r\ncollaboration,\
+    \ online communities, collective action and social\r\ndilemmas, as well as trust, reliability, and credibility.\
+    \ His research\r\ninterests center on user-generated content, social media, the wisdom\r\nof crowds, distributed\
+    \ work, and all other forms of online\r\ncollaboration. Judd completed his Ph.D. in Information Management &\r\
+    \nSystems at the School of Information at UC Berkeley in 2010. In 2011\r\nJudd was named one of MIT Technology\
+    \ Review's top 35 innovators under\r\n35 (TR35)."
+  video_id: mfSP-HXjylc
+  date: '2012-03-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-03-09
+  photo: false
+- speaker: Adrien Treuille
+  affiliation: Carnegie Mellon University
+  title: Next-generation Citizen Science
+  abstract: 'Nanoscale engineering holds the key to developing next-generation therapies, but this painstaking process
+    depends on the difficult task of predicting molecular self-assembly. This talk describes two unprecedented "citizen
+    science" projects to rapidly advance bioengineering. Our on-line protein folding game, Foldit, challenges non-experts
+    to fold proteins, a puzzle akin to "3D Tetris." Our brand new nano-engineering game, EteRNA, pushes this concept
+    into the rich and confounding world of real experimentation and validation: every week, we synthesize top EteRNA
+    player designs and return this data as score back into the game. EteRNA thus enabling thousands of enthusiasts
+    to stringently test scientific hypotheses on a weekly basis. Both games now hosts a thriving communities of
+    citizen scientists who are outperforming existing state-of-the-art algorithmic methods.'
+  bio: Adrien Treuille, an assistant professor of computer science and robotics at Carnegie Mellon University who
+    specializes in real-time computer simulation techniques, is the recipient of an National Science Foundation
+    CAREER award, the Okawa Prize, and has been recognized by Technology Review magazine as one of the world's top
+    35 innovators under the age of 35. He also pursues research in the simulation and animation of very high-dimensional
+    nonlinear phenomena like animal morphology, human motion, and large fluid systems. While he seeks theoretical
+    advances, he is also deeply interested in the implications for science and engineering of these techniques,
+    from fluid dynamics to laying down a joint cognitive and biomechanical basis for animal motion.
+  video_id: Ia2qBqfZROE
+  date: '2012-03-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-03-16
+  photo: true
+- speaker: Teresa Amabile
+  affiliation: Harvard Business School
+  title: Inner Work Life, Performance, and Managerial Action
+  abstract: "How are knowledge worker' private thoughts and feelings influenced by the events\r\nof the work day,\
+    \ and are there consequences for performance? What is the role of\r\nmanagerial action, and are managers aware\
+    \ of these effects? In this talk, I will report some of the key findings in a longitudinal research program\
+    \ on the psychology of everyday work life. The research analyzes a database collected over several years, consisting\
+    \ primarily of nearly 12,000 daily electronic diary reports from 238 professionals working in 26 creative project\
+    \ teams in 7 companies. The diaries provide quantitative and qualitative data on participants' perceptions,\
+    \ affect, and motivation, as well as the events that they experienced during the work day. We assessed performance\
+    \ on several dimensions, including creativity. This talk will focus on three questions: How does affect influence\
+    \ creativity at work? Which types of everyday events most strongly influence affect at work? Are managers aware\
+    \ of these influences?"
+  bio: "<p>Teresa Amabile is the Edsel Bryant Ford Professor of Business Administration in the Entrepreneurial Management\
+    \ Unit at Harvard Business School, as well as a Director of Research. Her research investigates how life inside\
+    \ organizations can influence people and their performance. </p>\r\n\r\n<p>Teresa's current research program\
+    \ focuses on the psychology of everyday work life: how events in the work environment influence subjective experience\
+    \ (\"inner work life\") and performance (creativity, productivity, and commitment to the work). She is the author\
+    \ of The Progress Principle, Creativity in Context, and Growing Up Creative, as well as over 150 scholarly papers,\
+    \ chapters, case studies, and presentations. She has presented her theories, research results, and practical\
+    \ implications to various groups in business,government, and education, including Google, Pixar, Intel, TEDx\
+    \ Atlanta, Procter & Gamble, Novartis International AG, and Motorola. </p>\r\n\r\nTeresa holds a Ph.D. in psychology\
+    \ from Stanford University."
+  video_id: cYqDUhz2BIc
+  date: '2012-04-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-04-06
+  photo: true
+- speaker: Win Burleson
+  affiliation: Arizona State University
+  title: Motivational Environments and Personalized Cyberlearning
+  abstract: "Motivational Environment's research advances personalized Human-Computer\r\nInteraction that incorporates\
+    \ wearable and ambient sensors, responsive spaces,\r\nrobots and relational agents. Real-time multi-modal characters\
+    \ are beginning\r\nto sense and respond to learners' affective cues, they are beginning to become\r\nAffective\
+    \ Learning Companions. These in turn form a foundation for extending\r\navant-garde \"real-life games\" and\
+    \ blurring motivations in everyday digital-\r\nphysical-social environments; Game As Life - Life As Game is\
+    \ transforming\r\nlearning experiences in formal and informal settings. An example of this is the\r\nNASA sponsored\
+    \ Astronaut Robot Mission Simulator facilitating exploration and\r\ncreative problem solving by project-based\
+    \ teams and realizing novel tangible\r\nHuman-Robot Interactions. This suite of technologies and activities\
+    \ is forming a\r\ntransdisciplinary framework and context to advance design-based research that\r\nstudies and\
+    \ fosters motivation, learning, teamwork, design, and creativity."
+  bio: "Winslow Burleson, Assistant Professor of Human Computer Interaction at\r\nArizona State University, directs\
+    \ the <a href=http://hci.asu.edu>Motivational Environments research group</a>. Author of 80 scientific publications\
+    \ (including\r\nAIED 2009 and UMUAI: Journal of Personalization Research 2011 Best\r\nPapers) and 10 patents,\
+    \ his PhD is from the MIT Media Lab, MSE from\r\nStanford, and BA from Rice. He worked with MIT's Life Long\
+    \ Kindergarten,\r\nHarvard Business School's Entrepreneurial Management Unit, IBM\r\nResearch, NASA-SETI Institute,\
+    \ Space Telescope Science Institute, and\r\nUNICEF. NSF, NASA-JPL, Deutsche Telekom, iRobot, LEGO, Microsoft\
+    \ and\r\nMotorola support his research. He frequently serves on NASA, NAE, NAS,\r\nand NSF committees."
+  video_id: OyCoCPY0u2Y
+  date: '2012-04-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-04-13
+  photo: true
+- speaker: Chris Harrison
+  affiliation: Carnegie Mellon University
+  title: The Skintillating Possibilities of On-Body Computing
+  abstract: 'Despite their small size, mobile devices are able to perform tasks of creation, information and communication
+    with unprecedented ease. However, diminutive screens and buttons mar the user experience, and otherwise prevent
+    us from realizing the full potential of mobile computing. In this talk, I will first discuss strategies I have
+    pursued to expand and enrich mobile device interaction. I will then highlight an emergent shift in computing:
+    from mobile devices we carry to using the human body itself as an interactive platform, bringing computational
+    power ever closer to users. This evolution brings significant new challenges in sensing and interaction design.
+    Not only is the human form incredibly irregular and dynamic, but also comes in more than six billion different
+    models. However, along with these challenges also come exciting new opportunities for more powerful, intuitive
+    and intimate computing experiences. I will introduce two technical efforts that provide the foundation for my
+    on-body investigations: Skinput and OmniTouch. I conclude by considering what technological and design obstacles
+    remain in order to move on-body computing out of the lab and into the real world.'
+  bio: Chris Harrison is a Ph.D. candidate in the Human-Computer Interaction Institute at Carnegie Mellon University.
+    He completed his BA and MS in Computer Science at New York University in 2005. Harrison was listed as one of
+    the top 30 scientists under 30 by Forbes and is a recipient of a Microsoft Research Ph.D. Fellowship. Since
+    2009, he has been editor-in-chief of XRDS, ACM's flagship magazine for students. Harrison has worked at IBM
+    Research, AT&T Labs, Microsoft Research and Disney Research on a variety of topics, from social television to
+    on-body computing. He is broadly investigating novel sensing technologies and interaction techniques, with a
+    focus on how to "interact with small devices in big ways".
+  date: '2012-04-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-04-20
+  photo: true
+- speaker: Austin Henderson||Jeff Johnson
+  affiliation: Rivendel||UI Wizards
+  title: 'Conceptual Models: Core to good design'
+  abstract: "People make use of software applications in their activities, applying them as tools in carrying out\
+    \ tasks.  That this use should be good for people -- easy, effective, efficient, and enjoyable -- is a principal\
+    \ goal of design. In this book, we present the notion of Conceptual Models, and argue that Conceptual Models\
+    \ are core to achieving good design.  From years of helping companies create software applications, we have\
+    \ come to believe that building applications without Conceptual Models is just asking for designs that will\
+    \ be confusing and difficult to learn, remember, and use.\r\n\r\nWe show how Conceptual Models are the central\
+    \ link between the elements involved in application use:  people's tasks (task domains), the use of tools to\
+    \ perform the tasks, the conceptual structure of those tools, the presentation of the conceptual model (i.e.,\
+    \ the user interface), the language used to describe it, its implementation, and the learning that people must\
+    \ do to use the application. We further show that putting a Conceptual Model at the center of the design and\
+    \ development process can pay rich dividends: designs that are simpler and mesh better with users' tasks, avoidance\
+    \ of unnecessary features, easier documentation, faster development, improved customer uptake, and decreased\
+    \ need for training and customer support."
+  bio: "<p>Jeff Johnson is President and Principal Consultant at <a href = http:// www.uiwizards.com>UI Wizards,\
+    \ Inc.</a>, a product usability consulting firm that offers UI design, usability reviews, usability testing,\
+    \ and training. He also is co-founder of <a href=http://WiserUsability.com>Wiser Usability </a>, a consulting\
+    \ firm specializing in elder usability and accessibility. He has worked in the field of Human-Computer Interaction\
+    \ since 1978. After earning B.A. and Ph.D. degrees from Yale and Stanford Universities, he worked as a user-interface\
+    \ designer and implementer, engineer manager, usability tester, and researcher at Cromemco, Xerox, US West,\
+    \ Hewlett-Packard Labs, and Sun Microsystems. He has taught at Stanford University and Mills College, and in\
+    \ 2006 was an Erskine Teaching Fellow at the University of Canterbury in Christchurch New Zealand. He has published\
+    \ numerous articles and book chapters on a variety of topics in Human-Computer Interaction and the impact of\
+    \ technology on society. He frequently gives talks and tutorials at conferences and companies on usability and\
+    \ user-interface design. His previous books are: GUI Bloopers: Don'ts and Dos for Software Developers and Web\
+    \ Designers (2000), Web Bloopers: 60 Common Design Mistakes and How to Avoid Them (2003), GUI Bloopers 2.0:\
+    \ Common User Interface Design Don'ts and Dos (2007), and Designing with the Mind in Mind: Simple Guide to Understanding\
+    \ User Interface Design Rules (2010). </p><p>\r\nAustin Henderson's 45-year career in Human-Computer Interaction\
+    \ includes user interface research and architecture at MIT's Lincoln Laboratory, Bolt Beranek and Newman, Xerox\
+    \ Research (both PARC and EuroPARC), Apple Computer, and Pitney Bowes, as well as strategic industrial design\
+    \ with Fitch and his own Rivendel Consulting & Design. Austin has built both commercial and research applications\
+    \ in many domains including manufacturing, programming languages, air traffic control, electronic mail (Hermes),\
+    \ user interface design tools (Trillium), workspace management (Rooms, Buttons), distributed collaboration (MediaSpace),\
+    \ and user-evolvable systems (Tailorable - \"design continued in use,\" Pliant - \"designing for the unanticipated\"\
+    \ and \"scalable conversations\"). These applications, and their development with users, have grounded his analytical\
+    \ work, which has included the nature of computation-based socio-technical systems, the interaction of people\
+    \ with the technology in those systems, and the practices and tools of their development. The primary goal of\
+    \ his work has been to better meet user needs, both by improving system development to better anticipate those\
+    \ needs, and by broadening system capability to enable users themselves to better respond to unanticipated needs\
+    \ when they arise in a rich and changing world."
+  video_id: i_DWYYZD31w
+  date: '2012-04-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-04-27
+  photo: true
+- speaker: David Karger
+  affiliation: Massachusetts Institute of Technology
+  title: Creating User Interfaces that Entice People to Manage Better Information
+  abstract: "Much research in information management begins by asking how to manage\r\na given information corpus.\
+    \  But information management systems can\r\nonly be as good as the information they manage.  They struggle\
+    \ and\r\noften fail to correctly infer meaning from large blobs of text and the\r\nmysterious actions and demands\
+    \ of users.  And they are useless for\r\nmanaging information that is never captured.\r\n<p>\r\nInstead of accepting\
+    \ the existing information as an immutable\r\ncondition, I will argue that there are significant opportunities\
+    \ to\r\nhelp and motivate people to improve the quality and quantity of\r\ninformation their tools manage, and\
+    \ to exploit that better information\r\nto benefit its users.</p><p>\r\n\r\nThe greatest challenge in doing\
+    \ so is developing systems, and\r\nparticularly user interfaces, that overcome humans' perverse\r\nreluctance\
+    \ to invest small present-moment effort for large future\r\npayoffs.  Effective systems must minimize the effort\
+    \ needed to record\r\nhigh-quality information and maximize the perceived future benefits\r\nof that information\
+    \ investment.\r\n</p><p>\r\nI will support these ideas with examples covering structured data management and\r\
+    \npresentation, notetaking, collaborative filtering, and social media.</p>"
+  bio: "<p>David Karger (Ph.D. Stanford University, 1994) is a Professor of Computer Science and a member of the\
+    \ Computer Science and Artificial Intelligence Laboratory at the Massachusetts Institute of Technology. His\
+    \ work spans many areas of computer science including algorithms, information retrieval, databases, machine\
+    \ learning, natural language processing, distributed systems, coding and communication, networking, and human\
+    \ computer interaction.</p>\r\n\r\n<p>His work in Information Management includes document classification and\
+    \ clustering, probabilistic models for information retrieval and extraction, Semantic Web tools, Personal Information\
+    \ Management, the social web, and crowdsourcing. An ongoing interest has been developing tools that give individual\
+    \ users more power to define the way their own information is modeled, organized, visualized, and managed. He\
+    \ also co-led MIT's SIMILE project, a collaboration with MIT Libraries and the World Wide Web consorium developing\
+    \ Semantic-Web tools to improve the management and retrieval of information at the institutional level.</p>\r\
+    \n\r\n<p>He received the National Academy of Science's 2004 Award for Initiatives in research and was elected\
+    \ an ACM Fellow in 2009. He was program co-chair for the 2009 International Semantic Web Conference and regularly\
+    \ serves on the program committees for ISWC, WWW and CHI.</p>"
+  video_id: OIjqws-oHsY
+  date: '2012-05-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-05-04
+  photo: true
+- speaker: Sudheendra Hangal
+  affiliation: Stanford Computer Science
+  title: Putting Personal Digital Archives to Work
+  abstract: "<p>Millions of people are gathering long-term personal digital archives. We show how these archives\
+    \ may be used by consumers for their own benefit, by developing a system called Muse (Memories Using Email).\
+    \ Most directly, Muse helps people look back and reflect on the years or decades past, using their email archives.\
+    \ We have identified several types of cues that are effective in this task that are implemented in Muse. We\
+    \ also discovered that Muse is useful to support the work of archivists and researchers who often have access\
+    \ to the email archives of eminent individuals as part of libraries' special collections.</p>\r\n\r\n<p>Apart\
+    \ from reminiscence, I'll introduce the idea of \"experience-infused\" applications, which are applications\
+    \ that can benefit by being connected to the user's digital archive. I will demonstrate two important examples\
+    \ embedded in Muse. The first is web search,  where we create personalized search engines consisting of domains\
+    \ automatically collected from a user's social chatter. We show that these search engines can achieve surprisingly\
+    \ good performance, comparable to personalized Google search over the entire web. The second example is a digital\
+    \ archive-aware web browser that constantly scans terms on the current page, and inserts highlights and links\
+    \ to those that the user has encountered before. This browser is useful not only for personalizing busy web\
+    \ pages, but also in highlighting serendipitous connections. It makes realistic a powerful form of total recall.</p>\r\
+    \n\r\n<p>A key feature of all these applications is that all data is analyzed on the user's behalf, and remains\
+    \ under his or her control, thus alleviating privacy concerns with service providers aggregating and monetizing\
+    \ the personal data of consumers.<p>"
+  bio: Sudheendra Hangal is a Phd student at Stanford, working with the Mobisocial and HCI groups on social computing
+    and human-computer interaction.  He previously worked on creating new methods to make computer systems more
+    reliable.
+  video_id: BLpvgt_O2Z0
+  date: '2012-05-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-05-11
+  photo: true
+- speaker: Bjorn Hartmann
+  affiliation: UC Berkeley
+  title: 'Feedback, Monitoring, and Free Snacks: Management Techniques for Crowd Work'
+  abstract: "In this talk , I will present an overview of recent crowdsourcing\r\nwork in my research group. Specifically,\
+    \ I will present three approaches to\r\nimprove work quality and increase the complexity of work that can be\r\
+    \ncompleted on paid microtask platforms: 1) Our work on the Shepherd system\r\ndemonstrates how timely feedback\
+    \ and self-assessment can lead to better work\r\nand higher worker perseverance. 2) Our Turkomatic system recruits\
+    \ crowd\r\nworkers to aid requesters in planning and solving complex jobs. Requesters\r\ncan view the status\
+    \ of workflows in real time; intervene to change tasks and\r\nsolutions; and request new solutions to subtasks\
+    \ from the crowd. 3) Finally,\r\nI will introduce an alternative mechanism for crowdsourcing tasks that\r\n\
+    require specialized knowledge or skill from workers: communitysourcing - the\r\nuse of physical kiosks to elicit\
+    \ work from specific populations."
+  bio: "Björn Hartmann is an Assistant Professor at UC Berkeley in EECS,\r\nComputer Science division. He received\
+    \ a BA in Communication, BSE in Digital\r\nMedia Design, and MSE in Computer and Information Science from the\
+    \ University\r\nof Pennsylvania in 2002. He received his PhD in Computer Science from\r\nStanford University\
+    \ in 2009. His research in Human-Computer Interaction\r\nfocuses on the creation and evaluation of design tools,\
+    \ end-user programming\r\nenvironments, and crowdsourcing systems. He is a co-recipient of Best Paper\r\nawards\
+    \ at ACM CHI and UIST in 2006, 2007, 2008, 2010, and 2012."
+  video_id: Khx2jVwjcwo
+  date: '2012-05-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-05-18
+  photo: true
+- speaker: Anthony LaMarca
+  affiliation: Intel Research
+  title: The Growth of Sensing and Sensemaking and the Resulting Challenges and Opportunities for HCI
+  abstract: Computing devices are increasingly able to sense and infer high level context information about their
+    users and their surroundings. This is true for both personal mobile devices as well as embedded computing infrastructure.
+    This context information is a key enabler for new high-value applications and services across a variety of domains.
+    At the same time, it creates both challenges and opportunities to improve the way people interact with these
+    systems.  This talk will introduce the new multi-university Intel Science and Technology Center for Pervasive
+    Computing. The center's goal is to develop the next generation of pervasive computing systems that are trustworthy,
+    richly aware of their users and their activities, and continuously learning and adapting. This talk will describe
+    our research approach, early results, and the implications we expect this work will have on human computer interaction.
+  bio: Anthony LaMarca is a principal engineer in Intel Lab's Wireless Communication Lab.  In late 2011, Intel announced
+    the creation of a set of science and technology centers to help develop future technology in collaboration with
+    top university research departments. Anthony is a researcher in the center at the University of Washington focusing
+    on Pervasive Computing. Anthony's research interests include location and sensing technologies, pervasive computing,
+    and mobile computing. He worked for a decade in the Intel research lab in Seattle, spending five years as the
+    Associate Director of the lab. During that time Anthony led the Place Lab project which developed privacy-observant
+    indoor/outdoor location technology and demonstrated the viability of metro-scale coverage by an 802.11 location
+    system. Anthony has a BS in computer science from the University of California at Berkeley and an MS and PhD
+    in computer science from the University of Washington. He can be contacted at anthony.lamarca@intel.com.
+  video_id: GANEOAXax5Y
+  date: '2012-05-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-05-25
+  photo: true
+- speaker: Tovi Grossman
+  affiliation: Autodesk Research
+  title: Understanding and Improving the Learnability of Software Applications
+  abstract: "Despite advances made in the field of human-computer interaction,\r\nsoftware learnability continues\
+    \ to be a prevalent problem. The topic\r\nis particularly relevant and challenging to the designers of large\
+    \ and\r\ncomplex software systems, such as computer-aided design and 3D\r\nmodeling applications. While technology\
+    \ has evolved immensely over the\r\npast two decades, the techniques used to overcome software\r\nlearnability\
+    \ problems have failed to keep pace.\r\n\r\n\r\n\r\nOver the past three years, I have been working with my colleagues\
+    \ at\r\nAutodesk Research to explore how we can leverage emerging\r\ntechnological trends, such as enhanced\
+    \ computing capabilities and\r\nonline social networks, to offer new techniques for aiding software\r\nlearning.\
+    \ In this talk I will discuss the central guidelines we have\r\nfollowed during this exploration, and a set\
+    \ of innovative software\r\nlearning technologies that our research has led to. Examples include\r\nChronicle,\
+    \ which allows users to capture and explore entire document\r\nworkflow histories, and IP-QAT, which allows\
+    \ the user community to ask\r\nand answer questions within the context of the software application. I\r\nwill\
+    \ also discuss the transfer and implementation of our research\r\ntools within Autodesk's design and engineering\
+    \ products, which can be\r\nnotoriously difficult to learn."
+  bio: "Tovi Grossman is a Senior Principal Research Scientist at Autodesk\r\nResearch, located in downtown Toronto.\
+    \ Tovi's research is in HCI,\r\nfocused on understanding and improving software learnability in\r\ncomplex end-user\
+    \ applications. Tovi's other research passion is\r\ninteraction techniques, and in particular, for new technologies,\
+    \ such\r\nas multitouch, miniature projectors, and 3D displays. Tovi received a\r\nPh.D. in Human-Computer Interaction\
+    \ from the Department of Computer\r\nScience at the University of Toronto. He is the recipient of an NSERC\r\
+    \nCanadian Graduate Scholarship (2005), a Microsoft Research Fellowship\r\n(2007), and best paper nominations\
+    \ and awards at the UIST 2004, CHI\r\n2005, CHI 2009, CHI 2010, and CHI 2011 conferences."
+  video_id: DpIMzbj0Mq4
+  date: '2012-06-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-06-01
+  photo: true
+- speaker: Scott Snibbe
+  affiliation: Snibbe Interactive
+  title: Interactivity as a Medium
+  abstract: "For twenty years, Scott Snibbe has advocated for a new form of interactive media that moves beyond\
+    \ video games and utility to treat interactivity as a full medium in its own right. He argues that interactivity\
+    \ has the same potential for emotional impact and engagement as cinema and music. In this talk, Snibbe will\
+    \ present two of his companies' most powerful interactive experiences from last year, which point to the growing\
+    \ maturity of this medium: Björk's Biophilia App, the world's first App Album; and The James Cameron Avatar\
+    \ Experience, a fully immersive gestural interactive exhibition.\r\n\r\nHe will discuss these two ends of the\
+    \ interactive spectrum, and the space between: from intimate apps beneath our fingertips, to fully immersive,\
+    \ social exhibitions spanning thousands of square feet. He will situate this work among selections of twenty\
+    \ years of his and his companies' interactive exhibits, interactive art, and interactive music, as well as key\
+    \ examples from the last 30 years' history of interactivity. Snibbe will also discuss the educational, societal,\
+    \ and industry benefits of interactivity; and the joys, challenges, and research involved in the creation and\
+    \ distribution of these new forms of interactive media."
+  bio: "Scott Snibbe is a media artist, filmmaker, and entrepreneur. Whether on mobile devices or in public spaces,\
+    \ his work spurs people to participate socially, emotionally, and physically. His creations are strongly influenced\
+    \ by cinema: particularly animation and surrealist film; and often mix live and filmed performances with real-time\
+    \ interaction. Snibbe's artwork is in the permanent collections of the Whitney Museum of American Art (New York)\
+    \ and The Museum of Modern Art (New York); and has been shown in several hundred solo and group exhibitions\
+    \ worldwide, including a solo retrospective at the Institute of Contemporary Arts in London. His large-scale\
+    \ interactive projects have been incorporated into concert tours, Olympics, science museums, airports, and other\
+    \ major public spaces and events, and he has collaborated on interactive projects with musicians and filmmakers\
+    \ including Björk and James Cameron.\r\n<br/><br/>\r\nSnibbe has received grants and awards from the National\
+    \ Science Foundation, Renew Media, the Rockefeller Foundation, the Ford Foundation, Prix Ars Electronica, and\
+    \ the National Endowment for the Arts. He is the founder of three organizations: Snibbe Interactive, creating\
+    \ interactive exhibits and events; Scott Snibbe Studio, producing apps for mobile devices; and Sona Research,\
+    \ engaging in educational and cultural research.\r\n<br/><br/>\r\nSnibbe was born in 1969 in New York City.\
+    \ He holds Bachelor's degrees in Computer Science and Fine Art, and a Master's in Computer Science from Brown\
+    \ University. Snibbe studied experimental animation at the Rhode Island School of Design and his films have\
+    \ been widely shown internationally. He has taught media art and experimental film at Brown University, The\
+    \ San Francisco Art Institute, the California Institute of the Arts, the Rhode Island School of Design, and\
+    \ U.C. Berkeley. Snibbe began his career at Adobe Systems, where he helped to create the special effects software\
+    \ After Effects. Snibbe also worked at Interval Research, performing basic research in haptics, computer vision,\
+    \ and interactive cinema. As a researcher, Snibbe has published numerous articles and academic papers, and is\
+    \ an inventor on over twenty patents."
+  video_id: QKsJ5jlNnLg
+  speaker_url: http://snibbe.com
+  date: '2012-09-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-09-28
+  photo: true
+- speaker: Kate Starbird
+  affiliation: University of Washington
+  title: 'Crowds, Crisis and Convergence: Unpacking "Crowdsourcing" in the Context of Disaster'
+  abstract: The potential of connected crowds to solve complex problems (that neither individuals nor computers
+    can solve alone) has been the focus of considerable research in recent years across disciplines and certainly
+    within the HCI field. Though there are several perspectives for approaching crowd work, "crowdsourcing" has
+    become a popular, umbrella term for the phenomenon. In this talk, I'll work unpack the crowdsourcing term within
+    the context of disaster. In our hyper-connected world, large-scale disaster events are acting as catalysts for
+    mass "convergence" online, which functions both to generate massive volumes of information and to organize that
+    information. Pulling from multiple studies of crowd work during crisis events, I'll describe how the crowd attempts
+    to solve complex problems and address gaps in response efforts through digital volunteerism and other productive
+    crowd work. I'll then use these empirical findings to demonstrate the diversity of crowd work and to expose
+    what a focus on "crowdsourcing" obscures.
+  bio: Kate Starbird is an Assistant Professor at the Department of Human Centered Design and Engineering (HCDE)
+    at the University of Washington. Dr. Starbird's research, which is situated within the fields of HCI and CSCW,
+    examines interaction and collaboration as enabled, supported, and structured by social media and other online
+    tools. She investigates both large-scale and small group online interaction within the context of crises and
+    other mass disruption events, studying how digital volunteers and other members of the connected crowd work
+    to filter and shape the information space. Dr. Starbird received her BS in Computer Science from Stanford University
+    in 1997 and her PhD in Technology, Media and Society from the ATLAS Institute at the University of Colorado
+    in 2012.
+  video_id: jCKl2OL9-aE
+  speaker_url: http://www.cs.colorado.edu/~starbird
+  date: '2012-10-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-10-05
+  photo: true
+- speaker: Bill Griswold
+  affiliation: UC San Diego
+  title: CitiSense - Always-on Participatory Sensing for Air Quality
+  abstract: 'Recent revelations about the impact of air pollution on our health are troubling, yet air pollution
+    and the risks it poses to us are largely invisible.  Today, the infrastructure of our regulatory institutions
+    is inadequate for the cause: sensors are few and often far from where we live.  What about the air quality on
+    your jogging route or commute?  Can you be told when it matters most?  Recent advances in computing technology
+    put these capabilities within reach.  By pervasively monitoring our immediate environs, aggregating the data
+    for analysis, and reflecting the results back to us quickly, we can avoid toxic locales, appreciate the consequences
+    of our behavior, and together seek a mandate for change.  In this talk, I describe CitiSense, which leverages
+    the proliferation of mobile phones and the advent of cheap, small sensors to develop a new kind of "citizen
+    infrastructure".  We have built a robust end-to-end prototype system, exposing an abundance of challenges in
+    power management, software architecture, privacy, inference with "noisy" commodity sensors, and interaction
+    design.  The most critical challenge is providing an always-on experience when depending on the personal devices
+    of users.  I report on early research results, including those of our first user study, which reveal the incredible
+    potential for participatory sensing of air quality, but also open problems.'
+  bio: William Griswold is a Professor of Computer Science and Engineering at UC San Diego. He received his Ph.D.
+    in Computer Science from the University of Washington in 1991. He is a member of the ACM and the IEEE Computer
+    Society.  His research interests include ubiquitous computing and software engineering, and educational technology.
+    Griswold is a pioneer in the area of software refactoring. Later he built ActiveCampus, one of the early mobile
+    location-aware systems.  His current CitiSense project is investigating technologies for low-cost ubiquitous
+    real-time air-quality sensing. He was PC Chair of SIGSOFT FSE in 2002, PC co-Chair of ICSE in 2005, and is a
+    past-Chair of ACM SIGSOFT.
+  video_id: Ezw6SrV-bbs
+  date: '2012-10-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-10-19
+  photo: true
+- speaker: Panos Ipeirotis
+  affiliation: NYU Stern
+  title: 'Crowdsourcing: Achieving Data Quality with Impefect Humans'
+  abstract: 'Crowdsourcing is a great tool to collect data and support
+
+    machine learning -- it is the ultimate form of outsourcing. But
+
+    crowdsourcing introduces budget and quality challenges that must be
+
+    addressed to realize its benefits. In this talk, I will discuss the
+
+    use of crowdsourcing for building robust machine learning models
+
+    quickly and under budget constraints. I''ll operate under the realistic
+
+    assumption that we are processing imperfect labels that reflect random
+
+    and systematic error on the part of human workers. I will also
+
+    describe how our "beat the machine" system engages humans to improve a
+
+    machine learning system by discovering cases where the machine fails
+
+    and fails while confident on being correct. I''ll use classification
+
+    problems that arise in online advertising. Finally, I''ll discuss our
+
+    latest results showing that mice and Mechanical Turk workers are not
+
+    that different after all.'
+  bio: 'Panos Ipeirotis is an Associate Professor and George A. Kellner
+
+    Faculty Fellow at the Department of Information, Operations, and
+
+    Management Sciences at Leonard N. Stern School of Business of New York
+
+    University. He is also the Chief Scientist at Tagasauris, and in
+
+    2012-2013 serves as "academic-in-residence" at oDesk Research. His
+
+    recent research interests focus on crowdsourcing and on mining
+
+    user-generated content on the Internet. He has received multiple best paper
+
+    and is also a recipient of a CAREER award from the National Science Foundation.
+
+    In his spare time, he writes about crowdsourcing and various
+
+    other topics on his blog, "A Computer Scientist in a Business School,"
+
+    an activity that seems to generate more interest and recognition than
+
+    any of the above.'
+  video_id: yAFnvs-CtOM
+  date: '2012-10-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-10-26
+  photo: false
+- speaker: Balaji Prabhakar
+  affiliation: Stanford University
+  title: 'It pays to do the right thing:                   Incentive mechanisms for Societal Networks'
+  abstract: "Why do kamikaze pilots wear helmets?\r\nWhy does glue not stick to the inside of the bottle?\r\nWhy\
+    \ is lemonade made with artificial flavor but dishwashing liquid made with real lemons?\r\nHow can I get $100\
+    \ for a recylable worth $0.05?\r\nHow can I avoid traffic jams *and* get paid for it?\r\n\r\nWhile the first\
+    \ three questions are some of life's enduring mysteries, the last\r\ntwo will be answered in this talk.\r\n\
+    In many of the challenges faced by the modern world, from overcrowded road networks to overstretched healthcare\
+    \ systems, large benefits for society come about from small changes by very many individuals. We survey the\
+    \ problems and the cost they impose on society. We describe a series of pilot projects which aim to develop\
+    \ principles for inducing small changes in behavior in networks such as transportation, wellness and recycling.\
+    \ Pilots have been conducted with Infosys Technologies, Bangalore (commuting) and Accenture-USA (wellness),\
+    \ and two are ongoing: in Singapore (public transit congestion) and at Stanford (congestion and parking).\r\n\
+    In this talk, we will describe this work and present results from the pilots. Some salient themes are the use\
+    \ of low-cost sensing (RFID, smartphones) and networking technology for sensing individual behavior, and the\
+    \ use incentives and social norming to influence the behavior."
+  bio: "Balaji Prabhakar is a faculty member in the Departments of Electrical Engineering and Computer Science at\
+    \ Stanford University. His research interests are in computer networks; notably, in designing algorithms for\
+    \ the Internet and for Data Centers. Recently, he has been interested in Societal Networks: networks vital for\
+    \ society's functioning, such as transportation, electricity and recycling systems. He has been involved in\
+    \ developing and deploying incentive mechanisms to move commuters to off-peak times so that congestion, fuel\
+    \ and pollution costs are reduced.\r\nBalaji has been a Terman Fellow at Stanford University and a Fellow of\
+    \ the Alfred P. Sloan Foundation. He has received the CAREER award from the U.S. National Science Foundation,\
+    \ the Erlang Prize, the Rollo Davidson Prize, and delivered the Lunteren Lectures. He is a co-recipient of several\
+    \ best paper awards. He is on the Advisory Board of the Future Urban Mobility Initiative of the World Economic\
+    \ Forum."
+  video_id: IsYOBgUZ2A0
+  speaker_url: http://www.stanford.edu/~balaji/
+  date: '2012-11-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-11-02
+  photo: true
+- speaker: Eric Paulos
+  affiliation: UC Berkeley
+  title: 'Hybrid Assemblages, Environments, and Happenings:  Technologies and Strategies for an Emerging Participatory
+    Culture'
+  abstract: This talk will present and critique a body of work evolving across several years of research at the
+    intersection of computer science and participatory culture - namely Citizen Science.  This talk will re-examine
+    the emerging technologies and algorithmic approaches as well as the cultural practices surrounding sensor legibility,
+    scaffolding strategies, motivation, and human relationships to participatory computing systems. We deconstruct
+    our current perceptions of mobile technologies away from that of simply communication tools towards that of
+    super-computer-radio-stations-with-sensors. By rethinking mobile sensing technologies, interactive and social
+    experiences, and the architecture of such systems, we believe that important new computing platforms and practices
+    will emerge around community engagement, civic participation, and collective action. Computing enabled Citizen
+    Science is positioned to revolutionize new cooperative and collaborative approach to literacy, transparency,
+    and problem solving.  Through studies of several deployments across a range of landscapes - personal, infrastructural,
+    community based, etc. and exploring a variety of interactive experiences, this talk will highlight specific
+    strategies for engaging individuals and motivating them to participate in emerging Citizen Science efforts.  Our
+    work leverages the "cognitive surplus" of citizens across everyday landscapes and the opportunistic gaps for
+    small moments of "micro-volunteering".  Throughout this work is a reframing of Citizen Science beyond simply
+    a focus on data collection and towards an experience to promote curiosity, joy, wonderment, and "new ways of
+    seeing" our world. More importantly, we believe that successfully designed Citizen Science projects can effect
+    positive societal change and produce a more participatory and transparent democracy with improved understanding
+    of our personal, environmental, and urban ecology.
+  bio: Eric Paulos is the Director of the Living Environments Lab and an Assistant Professor in the Berkeley Center
+    for New Media (BCNM) with a faculty appointment within the Electrical Engineering Computer Science Department
+    at UC Berkeley. Previously, Eric held the Cooper-Siegel Associate Professor Chair in the School of Computer
+    Science at Carnegie Mellon University where he was faculty within the Human-Computer Interaction Institute with
+    courtesy faculty appointments in the Robotics Institute and in the Entertainment Technology Center. Prior to
+    CMU, Eric was Senior Research Scientist at Intel Research in Berkeley, California where he founded the Urban
+    Atmospheres research group. His areas of expertise span a deep body of research territory in urban computing,
+    sustainability, green design, environmental awareness, social telepresence, robotics, physical computing, interaction
+    design, persuasive technologies, and intimate media.  Eric received his PhD in Electrical Engineering and Computer
+    Science from UC Berkeley where he helped launch a new robotic industry by developing some of the first internet
+    tele-operated robots including Space Browsing helium filled blimps and Personal Roving Presence devices (PRoPs).
+    Eric is also the founder and director of the Experimental Interaction Unit and a frequent collaborator with
+    Mark Pauline of Survival Research Laboratories.
+  video_id: zhzmCWAnQGA
+  speaker_url: http://www.paulos.net/
+  date: '2012-11-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-11-09
+  photo: false
+- speaker: James Landay
+  affiliation: University of Washington
+  title: Balancing Design and Technology to Tackle Global Grand Challenges
+  abstract: "There are many urgent problems facing the planet: a degrading environment, a healthcare system\r\n\
+    in crisis, and educational systems that are failing to produce creative, innovative thinkers to solve\r\ntomorrow's\
+    \ problems. A balanced approach is required to solve these problems: a balance between\r\ndesign and technology,\
+    \ a balance between government policy and individual behavior change, and\r\na balance between Western and Eastern\
+    \ ways of thinking. Technology influences behavior, and I\r\nbelieve when balanced with revolutionary design,\
+    \ we can reduce a family's energy and water use by\r\n50%, double most people's daily physical activity, and\
+    \ educate any child anywhere in the world to a\r\nlevel of proficiency on par with the planet's best students.\
+    \ My research program tackles these grand\r\nchallenges by using a new model of interdisciplinary research that\
+    \ takes a long view and encourages\r\nrisk-taking and creativity. I will illustrate how we are addressing these\
+    \ grand challenges in our research\r\nby building systems that balance innovative user interfaces with novel\
+    \ activity inference technology.\r\nThese systems have helped individuals stay fit, led families to be more\
+    \ sustainable in their everyday\r\nlives, and supported learners in acquiring second languages. I will also\
+    \ introduce the World Lab, a cross-\r\ncultural institute that embodies my balanced approach to attack the world's\
+    \ biggest problems today,\r\nwhile preparing the technology and design leaders of tomorrow."
+  bio: "James Landay is the Short-Dooley Professor of Computer Science & Engineering at the University of\r\nWashington,\
+    \ specializing in human-computer interaction. He is the founder and co-director of the\r\nWorld Lab, a joint\
+    \ research and educational effort with Tsinghua University in Beijing. Prof. Landay is\r\nalso the co-founder\
+    \ of the dub group at the University of Washington. From 2003 through 2006 he\r\nwas also the Laboratory Director\
+    \ of Intel Labs Seattle, a university affiliated research lab exploring\r\nubiquitous computing. His current\
+    \ research interests include Technology to Support Behavior Change,\r\nDemonstrational Interfaces, Mobile &\
+    \ Ubiquitous Computing, and User Interface Design Tools. He spent\r\nhis 2009-2011 sabbatical at Microsoft Research\
+    \ Asia in Beijing, where he was also a Visiting Professor in\r\nthe Computer Science Department of Tsinghua\
+    \ University.\r\n\r\nLanday received his BS in EECS from UC Berkeley in 1990 and MS and PhD in Computer Science\
+    \ from\r\nCarnegie Mellon University in 1993 and 1996, respectively. His PhD dissertation was the first to\r\
+    \ndemonstrate the use of sketching in user interface design tools. He was also the chief scientist and\r\nco-founder\
+    \ of NetRaker. In 1997 he joined the faculty in EECS at UC Berkeley, leaving as an Associate\r\nProfessor in\
+    \ 2003. He was named to the ACM SIGCHI Academy in 2011. He currently serves on the NSF\r\nEngineering CISE Advisory\
+    \ Board. More information can be found at https://www.cs.washington.edu/\r\npeople/faculty/landay or by following\
+    \ landay on Twitter."
+  video_id: RDWWP389paU
+  speaker_url: http://homes.cs.washington.edu/~landay/
+  date: '2012-11-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-11-16
+  photo: true
+- speaker: Neema Moraveji
+  affiliation: Stanford University
+  title: Designing Calming Technology
+  abstract: Stress silently but steadily damages physical and psychological wellbeing, relationships, productivity,
+    and our ability to learn and remember. Stress is often thought to be exasperated by interactive technology but
+    the Calming Technology Lab challenges this assumption by designing and evaluating techniques for designing experiences
+    and interactions that either mitigate known stressors or induce calm. The output of the lab are both novel interactive
+    systems but also heuristics and frameworks for designers and researchers to reduce stressors in their work.
+    In this talk, I will discuss the emerging field of calming technology and dive deep into Breathwear, a means
+    of augmenting one's own ability to regulate respiratory patterns to reduce anxiety and increase a sense of presence
+    and calm.
+  bio: 'Neema Moraveji runs the Calming Technology Lab at Stanford University. His defended his Ph.D., "Augmented
+    Self-Regulation", in 2011. He teaches "d.compress: Designing Calm" at the dschool and his work has been covered
+    in the NY Times. Prior to Stanford he led the Asia Center for Interaction Design at Microsoft Research Asia
+    in Beijing, China.  Dr. Moraveji received his B.S. in Computer Science from the University of Maryland at College
+    Park''s HCI Lab and his M.S. from Carnegie Mellon University''s HCI Institute. @calmingtech, @moraveji'
+  video_id: ACAvGCWBmDo
+  speaker_url: http://www.moraveji.org
+  date: '2012-11-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-11-30
+  photo: true
+- speaker: Jofish Kaye
+  affiliation: Yahoo!
+  title: Comfortable, Communal and Creative Computing
+  abstract: 'The last two years have seen an explosion of growth in tablet computing. In this talk I discuss a qualitative
+    interview-based study of early tablet owners in the San Francisco Bay Area, in which we tried to understand
+    the role of tablet computing in their everyday lives. I use findings from this study to explore three key areas
+    for research in day-to-day computing practices: comfortable computing, recognizing and exploring the impact
+    of computing environment on usage and vice versa; communal computing, the role of computing technologies and
+    practices within the family; and new styles of creative computing, exploring the changing nature of creativity,
+    curation and consumption in a keyboard-less world.'
+  bio: Jofish Kaye is a Senior Research Scientist at Yahoo! Labs. His research explores the social, cultural, and
+    technological effects of technology on people, and how people's decisions and behaviors can change those technologies.
+    These studies have recently included studies of families' values and technology choices, visualizations of Twitter
+    and publications, and the use of NFC-enabled phones to help track clean water supplies in Haiti.  His previous
+    work has included ethnographic, cultural, critical and technological studies of grassroots creative leisure
+    practices such as hacking and tinkering, academics' archiving practices, couples in long distance relationships,
+    the role of women in computing, computerized smell output, and smart homes and kitchens.  He has a Ph.D in Information
+    Science from Cornell, a Masters degree in Media Arts & Sciences and a B.S. in Cognitive Science, both from MIT,
+    and is occasionally a Consulting Assistant Professor at Stanford.
+  video_id: 6D2D-1MxQWM
+  speaker_url: http://www.jofish.com
+  date: '2012-12-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2012-12-07
+  photo: false

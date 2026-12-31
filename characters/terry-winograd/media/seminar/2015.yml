@@ -1,0 +1,796 @@
+# The Stanford HCI seminar (CS547), 2015: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2015
+talks:
+- speaker: David Ayman Shamma
+  affiliation: Yahoo! Research
+  title: Media, Community, and the Social Photograph
+  abstract: 'A decade ago we saw the birth of Flickr, a media website for social photosharing. Since then, social
+    media websites have grown to encompass many types of photo, video, audio, and even hyper-link
+
+    sharing.  Many researchers have conducted work on these social-websites in general yet there still exists many
+    opportunities to explore how people engage with media online, specifically multimedia, in social contexts.  In
+    this talk, I will highlight some new challenges for researchers studying social photography and present a few
+    recent findings from my lab''s investigation of Flickr which include geographic annotation of photographs and
+    regions, community congregation online, and social engagement.'
+  bio: David Ayman Shamma (Yahoo! Research, USA) runs the HCI Research group at Yahoo Labs and is the Scientific
+    Liaison to Flickr. His personal research investigates synchronous environments and connected experiences both
+    online and in-the-world. Focusing on creative expression and sharing frameworks, he designs and prototypes systems
+    for multimedia mediated communication, as well as, develops targeted methods and metrics for understanding how
+    people communicate online in small environments and at web scale.
+  date: '2015-01-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-01-09
+  photo: true
+- speaker: Aaron Marcus
+  affiliation: AM+A
+  title: 'HCI/UX in Sci-Fi Movies and TV: The Last 100 Years of the Future'
+  abstract: HCI/UX in Sci-Fi Movies and Television summarizes, analyzes, and visualizes the past 100 years of human-computer
+    interaction  and user-experience design as incorporated into science-fiction cinema and videos, beginning with
+    the advent of movies in the early 1900s (Melies' "A Trip to the Moon," which was recently referenced in the
+    recent movie "Hugo"). For many decades movies have shown technology in advance of its commercialization (for
+    example, video phones and wall-sized television displays, hand-gesture systems, and virtual reality displays).
+    In some cases mistaken views about what is usable, useful, and appealing seem to be adopted, perhaps because
+    of their cinematic benefits. In any case, these media have served as informal "test-beds" for new technologies
+    of human-computer interaction and communication. They provide ample evidence for heuristic evaluations, ethnographic
+    enalysis, market analysis, critique of personas and use scenarios, and new approaches to conceptual and visual
+    design. The lecture will explore issues of what is "futuristic" and what is not, gender-role differences, optimism/pessimism,
+    and user-centered design characteristics in more than two dozen films and a half-dozen television shows. Examples
+    from China, India, and Japan will also be referenced.
+  bio: Mr. Aaron Marcus, President of Aaron Marcus and Associates, Inc. (AM+A), Berkeley, California, was graduated
+    with a BA degree in physics from Princeton University in1965 was graduated with a BFA and an MFA in graphic
+    design from the School of Art and Architecture at Yale University In 1968. In 1967, he became the world's first
+    graphic designer to work full-time with computer graphics at AT+T Bell Labs, Murray Hill, New Jersey. He became
+    an Assistant Professo at the School of Architecture in Urban Planning at Princeton University and in the Visual
+    Arts Program and taught at Princeton for approximately nine years, including becoming the first-ever Graphic
+    Designer of the University in its Publications Office  in 1976. Later, he also was on the faculty of the Bezalel
+    Academy of Art and Design, Jerusalem, Israel, and of the College of Environmental Design, University of California
+    at Berkeley during 1977-81. During 1978, he was appointed Research Fellow at the East-West Center, Honolulu,
+    Hawai'i, to research and design a non-verbal communication of energy interdependence.  In the early 1980s, he
+    was a Staff Scientist at Lawrence Berkeley Laboratory, founded AM+A, and began research as a Co-Principal Investigator
+    of a project to redesign the C programming language’s typography funded by the US Department of Defense's Advanced
+    Research Projects Agency (DARPA). In 1992, he received the National Computer Graphics Association's annual award
+    for contributions to industry. In 2007, he was named an AIGA Fellow. In 2008, he was elected to ACM's CHI Academy,
+    the only graphic designer ever elected. He serves as Editor-in-Chief Emeritus of User Experience and is an Editor
+    of Information Design Journal. Mr. Marcus is also a Visiting Professor of the Insittute of Design, Illinois
+    Institute of Technology, Chicago, Illinois, and a Master of the De Tao Academy, Shanghai, China.  Mr. Marcus
+    has written over 350 articles; published 15 books; and, lectured, tutored, and consulted internationally for
+    45 years. His computer graphics artwork, graphic design, and experimental visible language works have been exhibited
+    internationally, including in a two-person exhibit at the AIGA headquarters in New York City, the Princeton
+    Art Museum, the University of California at Berkeley, and the Bezalel Academy in Jerusalem. His work is in the
+    permanent collections of the Princeton Art Museum, the Victoria and Albert Museum in London, and the San Francisco
+    Museum of Modern Art.
+  date: '2015-01-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-01-16
+  photo: true
+- speaker: Tim Hwang
+  affiliation: Imgur
+  title: <CANCELLED>
+  date: '2015-01-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-01-23
+  photo: true
+- speaker: Katherine Isbister
+  affiliation: NYU Game Innovation Lab
+  title: Using Play to Innovate Sociable Wearable and Sensor-based Experiences
+  abstract: Isbister's research group uses an extended 'magic circle' of play within which to prototype and test
+    configurations of wearables and sensors that enhance physically present social experience. In this talk, she
+    will discuss their design and evaluation methodology using exemplar systems from the group's work, with recommendations
+    for others interested in creating technological experiences that augment in-person sociability.
+  bio: Katherine Isbister is an Associate Professor jointly appointed between New York University School of Engineering’s
+    Computer Science Department, and the NYU Game Center, located in the Tisch School of the Arts. Isbister is Director
+    of the NYU Game Innovation Lab (http://gil.poly.edu), where her team creates research games with support from
+    NSF, Microsoft, Bell Labs, and other funders. Projects have been featured in Wired, Scientific American, and
+    on NPR. Isbister is an early recipient of the MIT Technology Review Young Innovators award, and is a Humboldt
+    Experienced Research Fellow. She is currently on sabbatical as a fellow at Stanford's CASBS Center (casbs.org).
+  date: '2015-01-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-01-30
+  photo: true
+- speaker: Frank Bentley
+  affiliation: Yahoo Labs
+  title: Understanding Mobile Device Use
+  abstract: There are 6 billion active cell phones in the world, but what are people doing with them? This talk
+    will cover a series of studies exploring how phones are used in daily life.  How long are devices in use? Which
+    apps are used? How do people choose between an average of 10 different communications applications that are
+    installed on their phones? Who is in a typical phonebook and which of these contacts are called/messaged? And
+    how are devices used while watching television?  Quantitative data will be combined with extensive qualitative
+    data from field interviews to show a broad picture of how mobile devices fit into our lives.
+  bio: Frank Bentley is a Principal Research Associate in the HCI Research group at Yahoo Labs in San Francisco,
+    CA with over 17 years of experience in the mobile industry. Frank's work investigates ways in which mobile devices
+    can help strengthen strong-tie social relationships and how mobile content can inspire communication. He takes
+    projects from early conceptual studies through to prototyping, field evaluation, and product as a routine process.
+    Frank also created and co-teaches the MIT course 21w.789 (Communicating Using Mobile Technology) with Ed Barrett,
+    one of the first mobile application courses in the world, starting in 2006. The course launched as a MOOC on
+    edX in 2014 with over 36,000 students. His book, Building Mobile Experiences, is available from MIT Press.
+  date: '2015-02-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-02-06
+  photo: true
+- speaker: Joe Konstan
+  affiliation: University of Minnesota
+  title: 'Through the Experimentalist''s Lens:  Social Computing Research in Balance'
+  abstract: '"Big Data" is everywhere. And data from and about social computing systems keeps getting bigger.  The
+    wealth of available data leads to a natural temptation to seek knowledge in that data. This talk is both a warning
+    and an illustration that big data isn''t the be all and end all of research. Too often big data holds many answers,
+    only some of which are true. And too often big data leads researchers to easy questions and away from hard but
+    important ones.
+
+
+    The GroupLens Research Group at the University of Minnesota has spent the past 20 years trying to balance data-centered
+    research with experimental research.   While perhaps best known for our MovieLens system (which has registered
+    200,000 users over the past 18 years), our group has carried out extensive system-building and online lab and
+    field experiments across a variety of software system platforms, and through that work come to research conclusions
+    impossible to derive from usage data alone.  At the same time, we have produced datasets and software tools
+    used by thousands of researchers and students, and that form the basis for nearly 1000 research papers by us
+    and others.  Drawing on examples from our past and current work in recommender systems, peer-contribution, crowdsourcing,
+    and community knowledge building; I will lay out what we''ve learned about keeping big data analysis, laboratory
+    studies, and field experiments and studies in balance.'
+  bio: "Joseph A. Konstan is Distinguished McKnight University Professor, Distinguished University Teaching Professor\
+    \ and Associate Department Head of the Department of Computer Science and Engineering at the University of Minnesota.\
+    \ His research addresses a variety of human-computer interaction issues, including recommender systems, social\
+    \ computing, and applications of computing to public health. His work on the GroupLens Recommender System won\
+    \ the 2010 ACM Software Systems Award, and his publications include eight articles that have been cited more\
+    \ than 1000 times (Google Scholar Data).  \n\nProfessor Konstan has been recognized for his teaching through\
+    \ both University and College teaching awards. He has given popular webinars on recommender systems and on ethical\
+    \ issues in social computing research, and has taught dozens of short courses and tutorials on recommender systems,\
+    \ human-computer interaction, and related topics.  He is currently teaching the second edition of his MOOC:\
+    \  Introduction to Recommender Systems.   \n\nDr. Konstan received his Ph.D. from the University of California,\
+    \ Berkeley in 1993. He is a Fellow of the ACM, IEEE, and AAAS; an elected member of the CHI Academy; Past-President\
+    \ of ACM SIGCHI, the 4500-member Special Interest Group on Human-Computer Interaction; a three-term member of\
+    \ the ACM Council; and co-Chair of ACM's Publications Board.  He chaired he first ACM Conference on Recommender\
+    \ Systems in 2007, and also chaired ACM's UIST 2003 and CHI 2012 conferences.  He is papers co-chair for the\
+    \ CSCW 2016 conference."
+  date: '2015-02-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-02-13
+  photo: false
+- speaker: Yang Li
+  affiliation: Google Research
+  title: Enabling New Input Dimensions for Mobile Interaction
+  abstract: 'Mobile interaction suffers from two fundamental issues: the small form factor of mobile devices – the
+    device constraint – and the divided attention of users by real-world tasks – the user constraint. Meanwhile,
+    the rich sensing capabilities of mobile and wearable devices as well as their seamless integration into our
+    everyday activity create new opportunities for mobile interaction beyond the pointing and clicking of traditional
+    GUIs. In this talk, I first describe how we can significantly reduce user effort in mobile interaction, at scale,
+    by leveraging gestural input. I then describe how to empower developers to leverage these new input dimensions
+    in their applications, such as gestural and contextual input, through new tools and frameworks. Through these
+    systems, I will discuss how these input dimensions, though natural to the user, deeply challenge traditional
+    interactive computing, and how we can address this challenge by providing high-level tool support.'
+  bio: Yang Li is a Senior Research Scientist in Human Computer Interaction and Mobile Computing at Google, and
+    an affiliate faculty member in Computer Science & Engineering at the University of Washington. Yang’s research
+    focuses on novel tools and methods for creating mobile interaction behaviors, particularly regarding emerging
+    input modalities (such as gestures and cameras), cross-device interaction and predictive user interfaces. Yang
+    wrote Gesture Search, a popular Android app for random access of mobile content using gestures. Yang develops
+    software tool support and recognition methods by drawing insights from user behaviors, and leveraging techniques
+    such as machine learning, computer vision and crowdsourcing to make complex tasks simple and intuitive. Some
+    of this work has made a real world impact and benefited millions of end users and developers.
+  date: '2015-02-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-02-20
+  photo: false
+- speaker: Paul Resnick
+  affiliation: University of Michigan
+  title: Nudging People Toward Exposure to Politically Diverse News Sources
+  abstract: Like the weather, everyone complains about political polarization but no one seems to do anything about
+    it. I will describe two small successes in nudging people towards exposure to politically diverse news sources.
+    The first is a browser extension that showed users feedback about the aggregate political lean of the set of
+    news stories they read. Showing feedback led to a modest move toward balanced exposure. The second is a news
+    recommender that presents several articles related to a single story. Contrary to the theory that people will
+    avoid challenging viewpoints when such avoidance is easier, clustering the recommended articles by political
+    viewpoint increased the number of individuals who clicked on stories from at least one liberal and one conservative
+    source.
+  bio: 'Paul Resnick is the Michael D. Cohen Collegiate Professor of Information at the University of Michigan.
+    His research focuses on SocioTechnical Capital, productive social relations that are enabled by the ongoing
+    use of information and communication technology. In addition to the work he will talk about today, his current
+    projects explore social support and social accountability in the domain of physical activity promotion and crowdsourcing
+    rumor tracking on the Interent. Resnick was a pioneer in the field of recommender systems.  The GroupLens system
+    he helped develop was awarded the 2010 ACM Software Systems Award. His 2012 MIT Press book (co-authored with
+    Robert Kraut), was titled “Building Successful Online Communities: Evidence-based Social Design”.'
+  date: '2015-02-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-02-27
+  photo: true
+- speaker: Saleema Amershi
+  affiliation: Microsoft Research
+  title: Towards Usable Machine Learning
+  abstract: It is widely believed that machine learning based applications will broadly impact human productivity
+    and decision making. However, experts caution that the complexity of machine learning can also lead to unintended
+    consequences ranging from irrelevant content recommendations to damaging financial and political decisions made
+    on the bases of inaccurate predictions. While advances continue in improving the accuracy and efficiency of
+    machine learning algorithms, a complementary strategy is needed in improving the capabilities of the people
+    who are fundamentally involved in using and building these machine learning based systems. In this talk, I will
+    give examples of tools we have been developing at Microsoft Research to support the people involved in the machine
+    learning process. Specifically, I will present ModelTracker, a tool we designed to support performance analysis
+    and debugging, and Structured Labeling, a technique we designed to facilitate concept evolution during model
+    building. I’ll then discuss some of the open challenges and opportunities in working towards more usable machine
+    learning.
+  bio: Saleema Amershi is a Researcher in the Computer Human Interactive Learning (CHIL) group at Microsoft Research.
+    Her research lies at the intersection of human-computer interaction and machine learning. In particular, her
+    work involves designing and developing new tools to support both end-user and practitioner interaction with
+    interactive machine learning systems. Saleema received her Ph.D. in computer science from the University of
+    Washington’s Computer Science & Engineering Department in 2012.
+  date: '2015-03-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-03-06
+  photo: false
+- speaker: Wil Li
+  affiliation: Adobe Research
+  title: Design Tools for Fabrication
+  abstract: Recent advances in digital fabrication technologies have lowered one barrier to creating physical artifacts;
+    machines like 3D printers and CNC routers are more affordable than ever. However, in order for digital fabrication
+    to become more accessible to a broad range of people (designers, hobbyists, etc.), we need software tools that
+    help users create useful, working designs without requiring a large amount of expertise in mechanical engineering
+    or machining. The first part of my talk describes some work that contributes to this goal, focusing on the problem
+    of creating functional mechanical objects. The second part of the talk presents some opportunities for leveraging
+    ideas and techniques from fine art, crafting, and industrial design to build better fabrication tools.
+  bio: Wilmot (Wil) Li is a senior research scientist in the Creative Technologies Lab within Adobe Research. He
+    earned his Ph.D. in computer science at the University of Washington, where he was a member of the Graphics
+    and Imaging Laboratory (GRAIL) from 2000-2007. Wil has worked on a variety of topics at the intersection of
+    computer graphics and HCI, including interactive visualization techniques for complex 3D objects, 3D shape analysis,
+    adaptive document layout, high-level video editing tools, and design tools for fabrication. He was born and
+    raised in Toronto, Canada.
+  date: '2015-03-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-03-13
+  photo: false
+- speaker: Jeff Huang
+  affiliation: Brown University
+  title: Knowing You Better to do Helpful Things using User Behavioral Data
+  abstract: 'I will present work that leverages user behavioral data to build very personal applications. In the
+    first project, we collect low-level interaction data online: mouse movement and scrolling data is used to infer
+    which areas of a page has been examined in order to better find relevant search results on the Bing search engine.
+    Then we use a normal laptop webcam to track where a user is looking on a page, by understanding the relationship
+    between user interactions and eye gaze to automatically train an eye tracking model. The second project is work
+    in progress that uses smartphone sensors in the physical world for personal informatics applications. We combine
+    a computational and clinical approach to make semi-automated recommendations about how to improve a user''s
+    sleep using noise and movement data collected using smartphone sensors. Lastly, through the location monitoring
+    services on the smartphone, we recreate an interactive visual and audio experience of past travel by combining
+    historical weather data, street view photos, and environmental sounds.'
+  bio: Jeff Huang is an assistant professor in the computer science department at Brown University. His research
+    interests span the intersection between human-computer interaction and information retrieval, involving the
+    decoding of user behavioral data to drive novel applications. Jeff received his Ph.D. in Information Science
+    from the University of Washington.
+  date: '2015-04-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-04-03
+  photo: false
+- speaker: Tristan Harris
+  affiliation: Google
+  title: Distracted? Let’s Demand a New Kind of Design
+  abstract: In today's attention economy, design is often reduced to a competition for stimulating our brain stem,
+    instead of stimulating our deepest human needs and greater sense of fulfillment. But what if technology could
+    distract us less, and respect our time and attention more? What would that world look like - and how could it
+    be built? What if we could design to make our Darwinian instincts work for us instead of against us? In this
+    talk, Tristan will open a conversation about a new kind of design ethics, that puts meaningful choices and human
+    potential first.
+  bio: "Tristan Harris is a design thinker, philosopher and entrepreneur - most recently focused on Design Ethics.\
+    \ \n\nTristan is rated 16 in Inc Magazine's Top 30 Entrepreneurs Under 30, a former Mayfield Fellow in Stanford's\
+    \ Technology Venture Program in Entrepreneurship, and graduated with a B.S. in Computer Science from Stanford\
+    \ University.\n\nCurrently he's developing a new framework at Google to help product designers facilitate conscious\
+    \ choices. Before this, he was co-founder and CEO of Apture, an instant explanation engine that enabled millions\
+    \ of users to get on-the-fly explanations about any topic without leaving their place on the web. Google acquired\
+    \ Apture in 2011."
+  date: '2015-04-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-04-10
+  photo: false
+- speaker: Aaron Steinfeld
+  affiliation: Carnegie Mellon University
+  title: Crowdsourcing and Robots for Public Transit Users of All Abilities
+  abstract: "In recent years there has been a renewed focus on technologies that improve quality of life for older\
+    \ adults and people with disabilities. When combined with universal design, these technologies provide value\
+    \ to all users and lead to a larger societal impact. Crowdsourcing allows users to help each other and enhance\
+    \ technology functionality. This talk will demonstrate how to mix technology, crowdsourcing, and universal design\
+    \ to enhance quality of life. \n<br><br>\nPublic transit is critical to daily life and is usually accessible\
+    \ in the United States due to the Americans with Disabilities Act and other regulations. However, important\
+    \ information, services, and functionality are often missing due to limited staffing or available technology.\
+    \ I will describe research activity for (a) Tiramisu Transit, a publicly deployed crowdsource app designed to\
+    \ provide key real-time transit information for people with disabilities and (b) robot assistants that support\
+    \ blind travelers in public transit stations."
+  bio: Dr. Aaron Steinfeld is an Associate Research Professor in the Robotics Institute (RI) at Carnegie Mellon
+    University. He received his BSE, MSE, and Ph.D. degrees in Industrial and Operations Engineering from the University
+    of Michigan and completed a Post Doc at U.C. Berkeley. He is the Co-Director of the Rehabilitation Engineering
+    Research Center on Accessible Public Transportation (RERC-APT), Director of the DRRP on Inclusive Cloud and
+    Web Computing, and the area lead for transportation related projects in the Quality of Life Technology Center
+    (QoLT). His research focuses on operator assistance under constraints, i.e., how to enable timely and appropriate
+    interaction when technology use is restricted through design, tasks, the environment, time pressures, and/or
+    user abilities. His work includes intelligent transportation systems, crowdsourcing, human-robot interaction,
+    rehabilitation, and universal design.
+  date: '2015-04-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-04-17
+  photo: false
+- speaker: Ann Grimes
+  affiliation: Stanford University
+  title: CANCELLED
+  date: '2015-04-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-04-24
+  photo: true
+- speaker: Jeremy Birnholtz
+  affiliation: Northwestern University
+  title: Remember When Nobody Knew You Were a Dog? Anonymity, Identity and Location in Online Social Environments
+  abstract: Once upon a time, interacting anonymously online meant talking to strangers who could be anywhere in
+    the world and knew very little about you, and about whom you knew very little. Thanks to GPS, ubiquitous mobile
+    devices and an array of recent apps, however, we can now very easily connect anonymously with friends and strangers
+    who are physically nearby. And as anybody who has read reports of (or experienced) cyberbullying or used apps
+    like Grindr/Tinder/Scruff to meet, um, friends can tell you, local anonymity is very different. In this talk
+    I will be reporting on several recent studies of activity on Facebook and Grindr that explore how location-awareness
+    and interacting with local strangers affects the nature of our interactions and self-presentation. Results suggest
+    that people may feel more free to discuss sensitive topics or explore stigmatized identities when anonymous,
+    but that also being local increases their concerns about being recognized by others.
+  bio: Jeremy Birnholtz is an associate professor in the Departments of Communication Studies and Electrical Engineering
+    and Computer Science at Northwestern University. He is currently a visiting professor on the core data science
+    team at Facebook. His research aims to improve the usefulness and usability of communication and collaboration
+    tools, via a focus on understanding and exploiting mechanisms of human attention and identity management. Jeremy’s
+    work has been published in the ACM CHI, CSCW and Group Proceedings, as well as in Organization Science, HCI,
+    JASIST, JCMC, and Computers in Human Behavior. His research has been supported by the National Science Foundation,
+    Google, Facebook and the US Department of Agriculture.
+  date: '2015-05-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-05-01
+  photo: false
+- speaker: 'Industry Designers: Christian Robertson, Jason Tusman, Andrew Salituri & Brady Voss, Keenan Cummings'
+  affiliation: Google, Pandora, Facebook, Airbnb
+  title: 'Interaction for the Real World: To the Design of Effective Human Interfaces'
+  abstract: 'It''s all but impossible to ignore the role of good design in the current zeitgeist around the valley.
+    The "designer" tag has hit peak trendiness over the course of the last decade or so, and it''s managed to acquire
+    an air of mystery on its rise.
+
+    <br><br>
+
+    What do designers out there among the corporate ranks actually do? What drives them to make something new, and
+    how do they determine whether or not what they’ve made actually works? In this lecture, we’ve invited designers
+    from several Bay Area companies to speak about their encounters with HCI in their own work, as well as the considerations,
+    approaches, and lessons learned that drive the interaction behind the excellent products they create.
+
+    <br><br>
+
+    Our guests will each give a brief presentation before convening for a panel-style Q&A session.
+
+    <br><br>
+
+    <b>Robertson Abstract:</b> Since its debut last June, material design has been adopted by Google platforms and
+    products along with many third party apps and services. Christian Robertson of Google will talk about the design
+    process behind material design and how it is being implemented inside and outside of Google.
+
+    <br><br>
+
+    <b>Tusman Abstract:</b>Pandora''s design ethos: Do what''s best for the listener and all else will follow. Designing
+    Pandora’s effortless listening experience (for my mom)
+
+    <br>
+
+    Capturing our commitment to designing experiences that are effortless and endless. Rather than starting with
+    device or platform, which can introduce constraints in design thinking, we first determine what core functions,
+    controls and experience will facilitate the best Pandora experience. It’s about designing for the most effortless
+    listening experience possible.
+
+    <br><br>
+
+    <b>Salituri and Voss Abstract:</b> Facebook cares about making the world more open and connected—for our friends
+    and family, as well the people who live on the opposite side of the globe. Product Designers Brady Voss and
+    Andrew Salituri will provide perspectives from both consumer and enterprise products, illustrating how Facebook
+    works on a diverse range of interesting problems.
+
+    <br><br>
+
+    <b>Cummings Abstract: </b>Airbnb is a complex marketplace that relies on trust and intimacy to function. We
+    build for that intimate experience with a strong mix of vision, gut, data, and qualitative research. I’ll be
+    presenting on how we build for a mostly offline experience (the digital booking experience is only the door
+    into a more meaningful trip experience). And I will be sharing a peek at a longer term vision for Airbnb where
+    we don’t just provide accommodations and facilitate transaction, but instead play a meaningful role in the trip
+    experience.'
+  bio: '<b>Christian Robertson:</b> As a designer at Google, Christian Robertson has worked as the creative director
+    for Android and was a founding member of the material design project. Before joining Google, he worked on mobile
+    interfaces and operating systems for clients such as Adobe, Qualcomm, HP, Sun, Nokia, T-Mobile and Samsung.
+    Along with his work as an interface designer, Christian has designed typefaces for three mobile operating systems
+    including the Roboto type family. Christian has a BFA in Graphic Design from Brigham Young University where
+    he took exactly one computer science class, writing assembly for MIPS processors.
+
+    <br><br>
+
+    <b>Jason Tusman:</b> Jason Tusman is a design explorer, an interaction builder and a user experience professional
+    with over 10 years of experience in the industry of design, UX, graphics, animation, product planning and strategy.
+    Currently, Jason is a Senior Product Designer of User Experience / Interaction / Visual / Design at Pandora
+    Media Inc. Over the years, he has primarily focused on mobile UX / interaction design. He has also worked at
+    Shazam, TechCrunch, Katalyst Media, and David and Goliath Inc. You can find his work on design, photography,
+    and more at tusman.me.
+
+    <br><br>
+
+    <b>Andrew Salituri:</b> Andrew Salituri is a thinker, designer, and communicator. He holds a Master of Design
+    degree from the University of Washington, and is currently working for Facebook as a Product Designer. He has
+    a diverse design background, having served as both Art Director and Adjunct Faculty in his career. Most recently,
+    Andrew was a UX Designer at Microsoft before joining the design team at Facebook.
+
+    <br><br>
+
+    <b>Brady Voss:</b> As the Product Design Lead on the Videos team at Facebook, Brady Voss creates engaging experiences
+    for billions of people every day. He has designed many different products at Facebook, including: the recently
+    announced Hello app, Messenger, Login, the Like button, App Links, countless hack-a-thon ideas and many more.
+    With extensive experience in motion and design, Brady has always worked closely to video on products like TiVo,
+    Windows Phone and XBOX. His secret plan is to quietly take over the world.
+
+    <br><br>
+
+    <b>Keenan Cummings:</b> After years of working as a brand strategist and designer I decided to move into product
+    design. I cofounded a company called Wander in NYC that was later acquired by Yahoo. I now lead the Experience
+    Architecture design team at Airbnb. We build design systems to support the quality and consistency of product
+    work at Airbnb and we develop new platforms for our users. We recently launched our Tablet app and have several
+    new platform project coming this year.'
+  date: '2015-05-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-05-08
+  photo: true
+- speaker: Lauren McCarthy
+  affiliation: NYU ITP
+  title: You, me, and my computer
+  abstract: Can we use technology to help us be more human? To smile more, to touch and to listen to each other?
+    What if a computer could make decisions about our social relationships better than we could ourselves? Would
+    our interactions be improved by algorithmically determining what to do and say? What happens if we crowdsource
+    our dating lives and actually find love? This talk presents a series of attempts to understand through hacking,
+    art, and self-experimentation.
+  bio: Lauren McCarthy is an artist and programmer based in Brooklyn, NY. She is full-time faculty at NYU ITP, and
+    recently a resident at the CMU STUDIO for Creative Inquiry and Eyebeam. She holds an MFA from UCLA and a BS
+    Computer Science and BS Art and Design from MIT. Her work explores the structures and systems of social interactions,
+    identity, and self-representation, and the potential for technology to mediate, manipulate, and evolve these
+    interactions. She is fascinated by the slightly uncomfortable moments when patterns are shifted, expectations
+    are broken, and participants become aware of the system. Her artwork has been shown in a variety of contexts,
+    including the Ars Electronica Center, Conflux Festival, SIGGRAPH, LACMA, the Japan Media Arts Festival, Share
+    Festival, File Festival, the WIRED Store, and probably to you without you knowing it at some point while interacting
+    with her. She is also the creator of p5.js, a web interpretation of the Processing creative coding toolkit.
+  date: '2015-05-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-05-15
+  photo: false
+- speaker: Chinmay Kulkarni
+  affiliation: Stanford HCI Group
+  title: Structuring Peer Interactions for Learning at Scale
+  abstract: 'Learning with peers helps students reflect, generalize knowledge and apply it more successfully to
+    new problems. How can we scale successful peer learning from the controlled environment of the small classroom
+    to the wild, massive scale of online classes? In my talk, I will introduce computational systems that structure
+    peer learning at massive scale, and demonstrate their efficacy through the results of randomized controlled
+    experiments with more than 10,000 students.
+
+    <br><br>
+
+    I will show how insights from educational theory can be distilled into interfaces that scale the classroom practice
+    of peer review to online classes and enable accurate feedback on open-ended work like essays, programming, and
+    visual art. I will also show how, combined with the scale of an online class, carefully designed interfaces
+    can yield improvement-oriented feedback on open-ended work in just twenty minutes, enabling students to revise
+    and learn to mastery. Similarly, our Talkabout system assigns students to small geographically-diverse video
+    discussion groups in real-time, demonstrating how global diversity can promote reflection and a deeper understanding
+    of concepts.
+
+    <br><br>
+
+    In classes across disciplines including computer science, psychology, and design, more than 100,000 students
+    on Coursera and EdX have used these systems for peer assessment and discussion. These wide deployments point
+    to a future where systems recognize the large scale of users and their diversity as a computational resource
+    that enables novel applications in learning and creative work.'
+  bio: Chinmay Kulkarni is a PhD candidate in Stanford University’s Computer Science department. In his research,
+    he has created tools and techniques that have enabled students to learn better through interactions with peers,
+    both in online classes and at several universities. Chinmay served on the Program Committee of the new ACM conference
+    on Learning@Scale, and was recognized as a Siebel Scholar in 2014.
+  date: '2015-05-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-05-22
+  photo: false
+- speaker: Haakon Faste
+  affiliation: CCA
+  title: Posthuman-Centered Design
+  abstract: What is the future of Human-Computer Interaction as humans become increasingly non-human (robotic, virtual,
+    cyborg) beings? Does it even make sense to be designing for “humans” when the humans in question are no longer
+    human? And how do these changes affect those “human-centered” design methodologies—through which we establish
+    and satisfy “usefulness”—that have become increasingly central to HCI research? This talk introduces the topic
+    of “posthuman-centered design” as the field of research addressing these and similar questions. The design implications
+    as humans increasingly interact with virtual and robo/cyborg “posthumans” will both reframe and challenge many
+    of the underlying assumptions of contemporary HCI practice, especially with regard to its ethical positioning
+    and goals.
+  bio: Haakon Faste is Assistant Professor of Interaction Design at California College of the Arts in San Francisco.
+    From 2010-2013 he served on the faculty of the Human-Computer Interaction Institute at Carnegie Mellon University,
+    where his research centered on socially responsible innovation, design education, and computer assisted collaborative
+    creativity. Haakon holds a Ph.D. in Perceptual Robotics from the Sant'Anna School of Advanced Studies in Pisa,
+    Italy, and a BA in physics and studio art from Oberlin College. A former leader of IDEO's Software Experiences
+    design practice, he has led design strategy, implementation, technology innovation and IP strategy on creative
+    projects for some of the world's most innovative corporations including Toyota, Microsoft, Yahoo!, Intel and
+    Cisco Systems. He has also been active in technology design in the cultural arena, having led interactive media
+    projects with clients including Rolling Stone, the Whitney Museum of American Art and DavidBowie.com.
+  date: '2015-05-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-05-29
+  photo: true
+- speaker: Darius Kazemi
+  affiliation: Tiny Subversions
+  title: Context, or, How to trick your users into thinking you're a genius
+  abstract: When you ask someone to design software that seems smart and lifelike, it's likely that the person will
+    immediately think of complex algorithms or data sources they can draw on to accomplish the task. But software
+    designers can rely on cultural and contextual cues to offload this hard work onto the humans who end up using
+    our work. This talk will discuss some silly, simple tricks to generate content and interactions that humans
+    find genuinely engaging.
+  bio: Darius Kazemi is an internet artist under the moniker Tiny Subversions. His best known works are the Random
+    Shopper (a program that bought him random stuff from Amazon each month) and Content, Forever (a tool to generate
+    rambling thinkpieces of arbitrary length). He has a small army of Twitter and Tumblr bots that he builds because
+    they make him laugh. He founded NaNoGenMo, where participants spend a month writing algorithms to generate 50,000
+    word novels, and Bot Summit, a yearly gathering of people who make art bots. He cofounded Feel Train, a creative
+    technology cooperative.
+  date: '2015-09-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-09-25
+  photo: true
+- speaker: Gordon Wetzstein
+  affiliation: Stanford University
+  title: Emerging Trends and Applications of Light Field Displays
+  abstract: What if your mobile phone's display would correct your vision deficiency instead of your glasses? What
+    if we could address the vergence-accommodation mismatch in stereoscopic displays? Light field display technology
+    has the potential to address some of these issues. In this talk, we discuss the state of the art of light field
+    displays and a range of unconventional applications that are facilitated by this technology.
+  bio: Gordon Wetzstein is an Assistant Professor of <a href="http://ee.stanford.edu/" target="_blank">Electrical
+    Engineering</a> and, by courtesy, of <a href="http://cs.stanford.edu/" target="_blank">Computer Science</a>
+    at <a href="http://stanford.edu/" target="_blank">Stanford University</a>. He is the leader of the <a href="http://computationalimaging.org/"
+    target="_blank">Stanford Computational Imaging Group</a>, an interdisciplinary research group focused on advancing
+    imaging, microscopy, and display systems. At the intersection of computer graphics, machine vision, optics,
+    scientific computing, and perception, Prof. Wetzstein's research has a wide range of applications in next-generation
+    consumer electronics, scientific imaging, human-computer interaction, remote sensing, and many other areas.
+    Prior to joining Stanford in 2014, Prof. Wetzstein was a Research Scientist in the <a href="http://cameraculture.media.mit.edu"
+    target="_blank">Camera Culture Group</a> at the <a href="http://www.media.mit.edu/" target="_blank">MIT Media
+    Lab</a>. He received a Ph.D. in Computer Science from the <a href="http://www.cs.ubc.ca/labs/imager/imager.php"
+    target="_blank">University of British Columbia</a> in 2011 and graduated with Honors from the Bauhaus in Weimar,
+    Germany before that. His doctoral dissertation focuses on computational light modulation for image acquisition
+    and display and won the <a href="http://www.iro.umontreal.ca/~poulin/fournier/memorial.fund.html" target="_blank">Alain
+    Fournier Ph.D. Dissertation Annual Award</a>. He organized the IEEE <a href="http://computationalcamerasanddisplays.media.mit.edu/2012/"
+    target="_blank">2012</a> and <a href="http://computationalcamerasanddisplays.media.mit.edu/" target="_blank">2013
+    International Workshops on Computational Cameras and Displays</a>, founded <a href="http://displayblocks.org/"
+    target="_blank">displayblocks.org</a> as a forum for sharing computational display design instructions with
+    the DIY community, and presented a number of courses on <a href="http://web.media.mit.edu/~gordonw/courses/ComputationalDisplays/"
+    target="_blank">Computational Displays</a> and <a href="http://web.media.mit.edu/~gordonw/courses/ComputationalPlenopticImaging/"
+    target="_blank">Computational Photography</a> at ACM SIGGRAPH. Gordon won best paper awards at the International
+    Conference on Computational Photography (ICCP) in <a href="images/ICCP2011BestPaper.jpg" target="_blank">2011</a>
+    and <a href="http://web.media.mit.edu/~gordonw/images/ICCP2014BestPaper.jpg" target="_blank">2014</a> as well
+    as a Laval Virtual Award in 2005.
+  date: '2015-10-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-10-02
+  photo: true
+- speaker: Wendy Ju
+  affiliation: Stanford University
+  title: 'Transforming Design: Interaction with Robots and Cars'
+  abstract: Many people assume that the advent of autonomous robots and machines will obviate the need for interface
+    and interaction design. As these technologies become increasingly real, however, we are seeing that designing
+    machine behaviors and responses that are legible and sensible to people is in fact critical to their function.
+    So long as machines are working for people, with people or around people, they need to be designed in ways that
+    people understand for these machines to be safe, adoptable and useful. Ideally the design of these interactions
+    takes place before the machines are built, and indeed should substantially inform what sorts of machines should
+    be built. In this talk, we showcase the latest in interaction design work being pursued at the Center for Design
+    Research, particularly around techniques we use for prototyping future interactions with smart products, interactive
+    furniture, and autonomous cars.
+  bio: Wendy Ju is the Executive Director of Interaction Design Research at the Center for Design Research at Stanford
+    University, and Associate Professor of Interaction Design in the MFA Program in Design at California College
+    of the Arts in San Francisco. She received her PhD from Stanford and a Masters degree from the MIT Media Lab.
+    She is the author of The Design of Implicit Interactions, available from Morgan and Claypool.
+  date: '2015-10-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-10-09
+  photo: true
+- speaker: Gordon Kurtenbach
+  affiliation: Autodesk Research
+  title: Goal Directed Design and the Future of Making
+  abstract: "It is clear that 3D printing is changing the way we make things by allowing more people to make things,\
+    \ and allowing the creation of things that were previously impossible to make. Furthermore, what can be 3D printed\
+    \ is rapidly expanding — from new high performance materials based on material science breakthroughs to electronics\
+    \ and living biology. Essentially we are headed towards a future of \"programmable matter\" — where matter can\
+    \ be fully described, understood, and controlled digitally by computers. \n \nAs matter becomes a more fully\
+    \ computable entity, this raises the potential of \"Goal Directed Design\". Today traditional CAD tools are\
+    \ used to mainly document a design and analyze if it \"will work\". Designers input a design model and evaluate\
+    \ it to see if it will function as required. At Autodesk we are researching the reverse process — \"goal directed\
+    \ design\" where designers input the design requirements and the computer generates designs and searches them\
+    \ for designs that meet the requirements. The key to this approach is the computer's ability to optimize against\
+    \ a vast array design requirements and constraints, potentially finding superior designs beyond the capabilities\
+    \ of the human designer. Goal directed design in combination with \"programmable matter\" potentially allows\
+    \ new levels of design performance and complexity to be reached.\n \nIn this talk, I will describe the potential\
+    \ role of Goal Directed Design the future of making and how we are moving towards of future where computation\
+    \ will massively enhance design processes."
+  bio: Dr. Gordon Kurtenbach is the Head of Research at Autodesk where he oversees a large range of research including
+    human-computer interaction, graphics and simulation, environment and ergonomics, high performance computing,
+    and CAD for bio/nano-technology. Dr. Kurtenbach has published numerous research papers and holds over forty
+    patents in the field of human-computer interaction. His work on gesture based interfaces, specifically "marking
+    menus" has been highly influential in HCI research and practice. In 2005, he received that UIST Lasting Impact
+    Award for his early work on issues combining gestures and manipulation. Prior to Autodesk, Gordon was the head
+    of the interactive graphics research group at Alias which researched advanced technologies for products such
+    as Maya, AliasStudio, SketchBook and PortfolioWall. Prior to Alias, Gordon was a researcher at Xerox's Palo
+    Alto Research Center working on pen based user interfaces for wall-sized display systems. Before Xerox, Gordon
+    was a member of Apple Computer's Advanced Technology Group researching gesture-based input techniques for graphical
+    user interfaces.
+  date: '2015-10-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-10-16
+  photo: true
+- speaker: Krzysztof Gajos
+  affiliation: Harvard University
+  title: 'Lab in the Wild: Tools for Large-Scale Experimentation in HCI'
+  abstract: '<p>It is a cliché that the Internet has opened up new ways for HCI researchers to conduct human subjects
+    research. Yet remote, Internet-based experimentation is not yet part of the standard research toolkit because
+    of the concerns about data validity, feasibility of recruiting representative participant samples, and perceived
+    technical barriers. We are developing and validating tools and methods to enable large-scale empirical research
+    with human subjects. Our core goals are to enable a much faster theory-to-experiment cycle, to facilitate access
+    to larger and more diverse participant populations, and to enable larger scale experimentation (in terms of
+    numbers of conditions and experiments) than what is feasible with lab-based methods.</p>
+
+
+    <p>In one project, we developed a system for collecting lab-quality measurements of a person''s motor performance
+    by unobtrusively monitoring his or her natural usage of input devices in situ.  Our system uses a rare machine
+    learning technique (learning from positive and unlabelled examples) to automatically filter all of user''s mouse
+    pointer trajectories for those representing deliberate, targeted movements that can be used to compute standard
+    measures of motor performance. Our results show that, on four distinct metrics, the data collected in-situ and
+    filtered with our system closely matches the results obtained from the same participants in a formal experiment.</p>
+
+
+    <p>In another project, we developed LabintheWild.org — a platform for conducting behavioral experiments with
+    unpaid online volunteers. Volunteers from all over the world to participate in LabintheWild studies in exchange
+    for interesting personalized feedback. Over the past three years, LabintheWild has attracted over 2.7 million
+    distinct visitors from over 200 countries and resulted in approximately 1 million completed experimental sessions.
+    We have validated this platform by demonstrating that results obtained on LabintheWild match those obtained
+    in traditional laboratory settings.  LabintheWild has made it possible for us to conduct research that would
+    not have been feasible with traditional methods.  I will summarize the findings from several experiments conducted
+    on LabintheWild and I will synthesize the emerging set of best practices for designing studies that attract
+    intrinsically motivated participants and for ensuring validity of the data.</p>'
+  bio: '<p>Krzysztof Gajos is an associate professor of Computer Science at the Harvard Paulson School of Engineering
+    and Applied Sciences. Krzysztof is broadly interested in intelligent interactive systems, a research area that
+    bridges artificial intelligence and human-computer interaction. Recent projects pursued by his group contributed
+    to diverse areas such as personalized adaptive user interfaces, systems for supporting collective creativity,
+    organic crowdsourcing, large-scale experimentation in the wild, and learning technologies.</p>
+
+
+    <p>Prior to arriving at Harvard, Krzysztof was a postdoctoral researcher at Microsoft Research. He received
+    his Ph.D. from the University of Washington and his M.Eng. and B.Sc. degrees from MIT. In the Fall of 2005,
+    he was visiting faculty at the Ashesi University in Accra, Ghana, where he taught Introduction to Artificial
+    Intelligence. Krzysztof is a coeditor-in-chief of the ACM Transactions on Interactive Intelligent Systems. He
+    is a recipient of a Sloan Research Fellowship.</p>'
+  date: '2015-10-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-10-23
+  photo: true
+- speaker: Janet Vertesi
+  affiliation: Princeton University
+  title: 'Seeing Like a Rover: Visualization, embodiment, and teamwork on the Mars Exploration Rover mission'
+  abstract: 'How do scientists work with their robots millions of miles away to make scientific discoveries on a
+    planet they have never set foot on? Drawing on two years of ethnography with the Mars Exploration Rover mission
+    team, I show how science team members learn to "see like a Rover" while working with Spirit and Opportunity.  On
+    the one hand, this requires a particular visual fluency with the hundreds of thousands of images that return
+    from the Martian surface, and producing new representations with image processing software to inform each sequence
+    of robot interactions. On the other hand, this visual connection to the Rovers'' "eyes" on another planet produces
+    a deeper connection to the robots too: one that ascribes human characteristics to machines, teaches humans to
+    see, move and feel like their robots do, and develops an intimate and embodied understanding of the rovers''
+    experiences on Mars. A snapshot of life on board one of NASA''s most famous mission teams, this talk explores
+    the relationship between organizations and teamwork, science and operations, with implications for our understanding
+    of human-computer and human-robot interactions across the solar system.'
+  bio: 'Janet Vertesi is assistant professor of sociology at Princeton University, where she specializes in the
+    sociology of science, technology, and organizations. She has worked with NASA''s robotic space missions as an
+    ethnographer for nine years, including the Mars Exploration Rover mission, the Cassini mission to Saturn, and
+    an upcoming mission to Europa.  She is also an active member of the Human-Computer Interaction research community,
+    with publications at ACM CHI, Computer-Supported Cooperative Work, and Ubiquitous Computing, and prior collaborations
+    with Intel and Yahoo.  Vertesi holds a Ph.D. from Cornell University and M.Phil from University of Cambridge;
+    she is a Fellow of the Princeton Center for Information Technology Policy and an advisory board member of the
+    Center for Data & Society. She is the author of Seeing Like a Rover: How robots, teams and images craft knowledge
+    of Mars (Chicago, 2015).'
+  date: '2015-10-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-10-30
+  photo: false
+- speaker: Sean Follmer
+  affiliation: Stanford University
+  title: 'Designing Material Interfaces: Redefining Interaction through Programmable Materials and Tactile Displays'
+  abstract: '<p>Product design is experiencing a fundamental transition: computation is embedded throughout our
+    environment, from smart thermostats to fitness trackers, and these interactive devices are converging into ever
+    more complex gadgets with countless features. Nowhere is this more apparent than in the car, where users must
+    attend to driving while attempting to control an increasing number of features. However, designers lack the
+    tools to support all of these new features gracefully in a single interface. My research considers the importance
+    of form in Interaction Design, and questions the dominance of the screen and the pixel as a solution to this
+    problem of convergence.</p>
+
+
+    <p>In my talk, I will describe how my research in human-computer interaction envisions a world in which devices
+    physically adapt to fit the context of their use. I believe that shape-changing and deformable interfaces can
+    address the lack of physical affordances in today''s interactive products and devices. My work maps out a conceptual
+    space of Dynamic Affordances, describes new interactions with shape changing interfaces motivated by the careful
+    study of users today and expert designers working with physical materials, and begins to evaluate how these
+    new interfaces and devices can help users. In order to prototype these interactions I develop technologies for
+    programming material properties (stiffness, shape, color, etc.) and embedded shape sensing, taking inspiration
+    from fields like Soft Robotics, Material Science, and flexible electronics.</p>'
+  bio: '<p>Sean Follmer is an Assistant Professor of Mechanical Engineering at Stanford University in the ME Design
+    Group. His Research in Human Computer Interaction explores the design of novel tactile physical interfaces and
+    design tools for digital fabrication and smart devices.</p>
+
+
+    <p>Dr. Follmer received a PhD and a Masters from the MIT Media Lab in 2015 and 2011 (respectively) for his work
+    in human-computer interaction, and a BS in Engineering with a focus on Product Design from Stanford University.
+    He has received numerous awards for his research and design work such as Best Paper Awards and nominations from
+    premier conferences in human-computer interaction (ACM UIST and CHI conferences), Fast Company Innovation By
+    Design Award, Red Dot Design Award, and a Laval Virtual Award.</p>'
+  date: '2015-11-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-11-06
+  photo: true
+- speaker: Stelarc
+  affiliation: Curtin University Perth
+  title: 'Zombies, Humanoids, & Hybrids: The Creepy, The Uncanny & The Contestable'
+  abstract: "This is a time of Circulating Flesh, Fractal Flesh and Phantom Flesh. A time of \n\nextreme absence\
+    \ and alien experience. Of bodies performing in remote \n\nspaces with split physiologies and multiple agencies,\
+    \ where bodies are \n\nsimultaneously possessed and performing. Being neither one nor the other, \n\nbeing neither\
+    \ here nor there, but partly present and mostly absent. \n\nSubjectively, the body now experiences itself as\
+    \ a more extruded system, \n\nrather than an enclosed structure. Bodies are inadequate, empty, involuntary,\
+    \ \n\nand absent to their agency. We are living in an age of excess and \n\nindifference. Of prosthetic augmentation\
+    \ and extended operational systems. \n\nAn age of Organs Without Bodies, of organs awaiting bodies. Cadavers\
+    \ can \n\nbe preserved forever with plastination and comatose bodies can be sustained \n\nindefinitely on life-support\
+    \ systems, whilst cryogenically suspended bodies \n\nawait reanimation at some imagined future. The dead, the\
+    \ near-dead, the un-\n\ndead and the yet to be born now exist simultaneously. This is the time of the \n\nCadaver,\
+    \ the Comatose and the Chimera. Of Zombies, Cyborgs, Hybrids and \n\nHumanoids. The uncanny and the creepy proliferate.\
+    \ The self becomes \n\nsituated beyond the skin. It is partly through this extrusion that the body \n\nbecomes\
+    \ empty. But this radical emptiness is not through a lack but rather \n\nthrough excess. In this age of body\
+    \ hacking, gene mapping, prosthetic \n\naugmentation, organ swapping, face transplants, gender reassignments,\
+    \ AI \n\nand AL, what it means to be other and what generates aliveness and affect is \n\nexamined and interrogated."
+  bio: "Stelarc is a performance artist who explores alternate anatomical architectures. He has \n\nperformed with\
+    \ a THIRD HAND, a STOMACH SCULPTURE and EXOSKELETON, a 6-\n\nlegged robot. FRACTAL FLESH remotely actuates the\
+    \ body with electrical stimulation. PING \n\nBODY and PARASITE are internet muscle actuation systems. PROSTHETIC\
+    \ HEAD is an \n\nembodied conversational agent that speaks to the person who interrogates it. EAR ON ARM \n\n\
+    is a surgical and cell-grown construct that will be internet-enabled for people in other places.  \n\nPublications\
+    \ include STELARC: THE MONOGRAPH, Edited by Marqand Smith, Forward by \n\nWilliam Gibson (MIT Press). In 1996\
+    \ he was made an Honorary Professor of Art and Robotics \n\nat Carnegie Mellon University, Pittsburgh and in\
+    \ 2002 was awarded an Honorary Doctorate of \n\nLaws by Monash University, Melbourne. In 2010 was awarded the\
+    \ Ars Electronica Hybrid Arts \n\nPrize. In 2015 he received the Australia Council's Emerging and Experimental\
+    \ Arts Award. \n\nStelarc is currently a Distinguished Research Fellow and Director of the Alternate Anatomies\
+    \ \n\nLab, School of Design and Art at Curtin University. His artwork is represented by the Scott \n\nLivesey\
+    \ Galleries, Melbourne. URL - www.stelarc.org"
+  special_location: <a target="_blank" href="https://campus-map.stanford.edu/?id=07-090&lat=37.43254639&lng=-122.17172275&zoom=17&srch=oshman">Oshman
+    Room in McMurtry</a>
+  date: '2015-11-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-11-13
+  photo: true
+- speaker: Lorrie Cranor
+  affiliation: Carnegie Mellon University
+  title: 'Conducting Usable Privacy and Security Studies: It''s Complicated'
+  abstract: Have you ever wondered... Is there anything we can do to get people to pay attention to web browser
+    certificate warnings? Are people willing to pay for privacy? Why do people keep posting photos on Facebook that
+    get themselves into trouble? Are passphrases really easier for people to remember than passwords? User studies
+    are critical to answering these and other questions related to how users perceive and interact with security
+    and privacy software and features. However, conducting usable privacy and security studies is complicated. In
+    some studies, researchers recruit participants to perform tasks not directly related to security so that they
+    can observe how participants respond to security-related prompts or cues that occur while users are focused
+    on primary tasks. Researchers also try to put users in situations where they believe their security or privacy
+    is at risk, while at the same time making sure that participants will not actually suffer harm. When conducting
+    usable security studies there are a lot of methodological details to get right, and studies don't always go
+    quite as planned. In this talk I will offer a behind-the-scenes look at usable privacy and security study design
+    and present lessons learned from over a decade of user studies at the CyLab Usable Privacy and Security Lab
+    at Carnegie Mellon University. And in the process I'll try to provide some answers to the questions above.
+  bio: <a href="http://lorrie.cranor.org/">Lorrie Faith Cranor</a> is a Professor of <a href="http://www.scs.cmu.edu/">Computer
+    Science</a> and of <a href="http://www.epp.cmu.edu/">Engineering and Public Policy</a> at <a href="http://www.cmu.edu">Carnegie
+    Mellon University</a> where she is director of the <a href="http://cups.cs.cmu.edu/">CyLab Usable Privacy and
+    Security Laboratory (CUPS)</a> and co-director of the <a href="http://privacy.cs.cmu.edu/">MSIT-Privacy Engineering
+    masters program</a>. She is also a co-founder of <a href="http://wombatsecurity.com">Wombat Security Technologies,
+    Inc.</a> She has authored over 150 research papers on online privacy, usable security, and other topics. She
+    has played a key role in building the usable privacy and security research community, having co-edited the seminal
+    book <a href="http://www.oreilly.com/catalog/securityusability/ index.html"><i>Security and Usability</i></a>
+    (O'Reilly 2005) and founded the <a href="http://cups.cs.cmu.edu/soups/">Symposium On Usable Privacy and Security
+    (SOUPS</a>). She also chaired the <a href="http://www.w3.org/P3P/">Platform for Privacy Preferences Project
+    (P3P)</a> Specification Working Group at the <a href="http://www.w3.org/">W3C</a> and authored the book <a href="http://p3pbook.com/"><i>Web
+    Privacy with P3P</i></a> (O'Reilly 2002). She has served on a number of boards, including the <a href="http://www.eff.org">Electronic
+    Frontier Foundation</a> Board of Directors, and on the editorial boards of several journals. In 2003 she was
+    named one of the top 100 innovators 35 or younger by <i>Technology Review</i> magazine and in 2014 she was named
+    an ACM Fellow for her contributions to usable privacy and security research and education. She was previously
+    a researcher at AT&T-Labs Research and taught in the <a href="http://www.stern.nyu.edu/">Stern School of Business</a>
+    at <a href="http://www.nyu.edu/">New York University</a>. In 2012-13 she spent her sabbatical year as a fellow
+    in the <a href="http://studioforcreativeinquiry.org">Frank-Ratchye STUDIO for Creative Inquiry</a> at Carnegie
+    Mellon University where she worked on fiber arts projects that combined her interests in privacy and security,
+    <a href="quilts/">quilting</a>, computers, and technology. She practices yoga, plays soccer, and runs after
+    her three children.
+  date: '2015-11-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-11-20
+  photo: true
+- speaker: Arvind Narayanan
+  affiliation: Princeton University
+  title: 'Better security and privacy hinges on better design: two case studies'
+  abstract: 'Every advance in computing brings new ways for things to go painfully wrong &emdash; for people to
+    have their data exposed or their money stolen. For users to have a prayer of successfully navigating the security
+    and privacy challenges of cutting-edge technologies, innovation in user interfaces is essential.<br />
+
+    In this talk I''ll describe two areas where security and privacy researchers seem to be stymied by user-interface
+    design challenges. The first is the world of Bitcoin, where end-user security is currently abysmal because any
+    breach means that your money can be instantly and irreversibly stolen. Bitcoin is already a complex system;
+    can we improve security without destroying usability? The second is online tracking. The industry relentlessly
+    "innovates" with devious ways of monitoring and profiling our activities online, leaving researchers, privacy
+    advocates, and governments struggling with the task of explaining tracking technology to users and providing
+    usable and effective knobs for controlling it.<br />
+
+    I''ll draw some common themes out of these two case studies and offer thoughts on what sorts of security and
+    privacy problems would most benefit from expertise in human-computer interaction.'
+  bio: 'Arvind Narayanan (Ph.D. 2009) is an Assistant Professor of Computer Science at Princeton. He studies information
+    privacy and security and has a side-interest in technology policy. His research has shown that data anonymization
+    is broken in fundamental ways, for which he jointly received the 2008 Privacy Enhancing Technologies Award.
+    Narayanan leads the Princeton Web Transparency and Accountability project that aims to uncover how companies
+    are collecting and using our personal information. He also studies the security and stability of Bitcoin and
+    cryptocurrencies.
+
+    <br><br>
+
+    Narayanan is an affiliated faculty member at the Center for Information Technology Policy at Princeton and an
+    affiliate scholar at Stanford Law School''s Center for Internet and Society. You can follow him on Twitter at
+    <a href="https://twitter.com/random_walker">@random_walker</a>.'
+  date: '2015-12-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2015-12-04
+  photo: true

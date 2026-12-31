@@ -1,0 +1,688 @@
+# The Stanford HCI seminar (CS547), 1992: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 1992
+talks:
+- speaker: Pavel Curtis
+  affiliation: Xerox PARC
+  title: 'Mudding: Social Phenomena in Text-Based Virtual Realities'
+  abstract: "<P> </P>\r\n  <P>A MUD (Multi-User Dungeon or, sometimes, Multi-User Dimension)\r\n  is a network-\
+    \ accessible, multi-participant, user-extensible\r\n  virtual reality whose user interface is entirely textual.\
+    \ Participants\r\n  (usually called players) have the appearance of being situated\r\n  in an artificially-constructed\
+    \ place that also contains those\r\n  other players who are connected at the same time. Players can\r\n  communicate\
+    \ easily with each other in real time. This virtual\r\n  gathering place has many of the social attributes of\
+    \ other places,\r\n  and many of the usual social mechanisms operate there. Certain\r\n  attributes of this\
+    \ virtual place, however, tend to have significant\r\n  effects on social phenomena, leading to new mechanisms\
+    \ and modes\r\n  of behavior not usually seen `IRL' (in real life). In this talk,\r\n  I'll relate my experiences\
+    \ and observations from having created\r\n  and maintained a MUD for over a year.</P>"
+  bio: "<P>Biographical Sketch: Pavel Curtis has been a member of the\r\n  research community at the Xerox Palo\
+    \ Alto Research Center since\r\n  1983, during which time he has worked on aspects of the Smalltalk-80,\r\n\
+    \  Interlisp-D/Xerox Lisp, and Cedar programming environments and\r\n  on other projects mostly related to the\
+    \ design and implementation\r\n  of programming languages. His current activities include the\r\n  design, implementation,\
+    \ and maintenance of an extensible and\r\n  programmable multi-participant text-based virtual reality called\r\
+    \n  LambdaMOO and leadership of the SchemeXerox project, which aims\r\n  to produce an advanced programming\
+    \ environment based around a\r\n  new implementation of the Scheme programming language suitable\r\n  for use\
+    \ in large-scale software systems.</P>"
+  date: '1992-01-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-01-08
+  photo: true
+- speaker: Mike Lesk
+  affiliation: Bellcore
+  title: 'Better Things for Better Chemistry Through Multi-Media: The CORE Electronic Chemistry Library'
+  abstract: "<P> </P>\r\n  <P>We are developing an online file of 10 years of chemical journal\r\n  literature,\
+    \ with both full Ascii text, page images, and manual\r\n  indexing. This talk will describe the chemical journal\
+    \ data and\r\n  how it is scanned and processed to extract graphics from pages;\r\n  the kinds of interfaces\
+    \ we are testing; and the results of our\r\n  experiments comparing paper, image display, and Ascii-based display.\r\
+    \n  This project is a joint effort of the American Chemical Society,\r\n  Bellcore, Chemical Abstracts Service,\
+    \ Cornell University, and\r\n  OCLC (the Online Computer Library Center).</P>"
+  bio: "<P>Michael Lesk manages the Computer Science Research Department\r\n  at Bellcore. He received the PhD in\
+    \ Chemical Physics in 1969,\r\n  and is best known for writing such Unix utilities as tbl, lex,\r\n  and uucp.\
+    \ He has been chairman of two ACM SIGS and spent 1987\r\n  in London as Senior Visiting Fellow of the British\
+    \ Library.</P>"
+  date: '1992-01-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-01-15
+  photo: true
+- speaker: Mitch Kapor
+  affiliation: ON Technologies and Electronic Frontier Foundation
+  title: Inventing Software Design
+  abstract: "<P> </P>\r\n  <P>Software Design, as distinct from software engineering, computer\r\n  programming,\
+    \ engineering design, or any other computing profession,\r\n  is now emerging as a profession in its own right,\
+    \ concerned with\r\n  mediating between the subjective world of human needs and values\r\n  and the objective\
+    \ world of computing substrates. What are the\r\n  theoretical and practical concerns giving rise to this new\
+    \ field?\r\n  What justifies its stance as the newest member of the family\r\n  of design disciplines? What\
+    \ are the implications for the training\r\n  and education of software designers?</P>"
+  bio: "<P>Mitch Kapor founded Lotus Development Corporation and served\r\n  as its Chief Executive Officer, President,\
+    \ and Chairman. He is\r\n  the designer of Lotus 1-2-3, Agenda, and many other software\r\n  applications. Currently,\
+    \ he serves as Chairman of ON Technology,\r\n  Inc. of Cambridge, Massachusetts, a developer of local-area network\r\
+    \n  applications for collaborative computing. He is the co-founder\r\n  and President of the Electronic Frontier\
+    \ Foundation, an organization\r\n  which works to develop and implement public policies to promote\r\n  openness,\
+    \ diversity, and innovation in emerging electronic social\r\n  environments. He is Chairman of the Commercial\
+    \ Internet Exchange\r\n  (CIX), a not-for-profit association involved in the development\r\n  of arrangements\
+    \ and facilities which connect independent networking\r\n  carriers into a global information infrastructure\
+    \ and serves\r\n  on the Computer Science and Telecommunications Board of the National\r\n  Research Council.\
+    \ He is an Adjunct Research Fellow at Harvard's\r\n  Kennedy School of Government in the area of information\
+    \ technology\r\n  policy. He has also been active in the creation of the Association\r\n  for Software Design,\
+    \ a professional organization for software\r\n  designers.</P>"
+  date: '1992-01-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-01-22
+  photo: true
+- speaker: Bob Johansen
+  affiliation: Institute for the Future
+  title: Tools For Tomorrow's Teams
+  abstract: "<P> </P>\r\n  <P>Bob Johansen will present a few core ideas from the book he\r\n  is just finishing\
+    \ for Harvard Business School Press called \"Beyond\r\n  Business Teams: An Exploration of Teamwork, Technology,\
+    \ &\r\n  Tomorrow.\" He will begin with a brief overview of business\r\n  environment forces that are making\
+    \ business teams (small, cross-organizational,\r\n  time-focused, task-driven work groups) so popular for the\
+    \ 1990's.\r\n  After introducing this context, a set of scenarios for future\r\n  business teams making creative\
+    \ use of new electronic tools will\r\n  be presented and discussed. These scenarios will be the basis\r\n  for\
+    \ a discussion of issues in the design of computer/human interfaces\r\n  for support of collaborative work.</P>"
+  bio: "<P>Bob is Director of the New Technologies Program at Institute\r\n  for the Future (IFTF) in Menlo Park.\
+    \ He is a social scientist\r\n  by training, with a PhD from Northwestern University. For the\r\n  last twenty\
+    \ years, he has focused on making sense out of emerging\r\n  information technologies from a prospective user\
+    \ point of view.\r\n  His current research is supported by large vendors and user organizations.</P>"
+  date: '1992-01-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-01-29
+  photo: true
+- speaker: Abbe Don
+  affiliation: IN CONTEXT
+  title: 'Point of View in the Interface: Storytelling and Information Retrieval'
+  abstract: "<P> </P>\r\n  <P>Storytelling is one of the primary ways that people structure\r\n  information and\
+    \ convey it to others. It would be ideal for interactive\r\n  systems to support users in this kind of narrative\
+    \ activity and\r\n  scale well to large information domains. However, storytelling\r\n  in and of itself, may\
+    \ fall short of the latter task. Designers\r\n  working on new information retrieval techniques thrive on being\r\
+    \n  able to access data in large databases, but in the name of access\r\n  on a large scale they frequently\
+    \ create interfaces that are difficult\r\n  and boring to use. My work explores the relationship between\r\n\
+    \  these two seemingly unrelated fields and how they can support\r\n  users in a range of activities that includes\
+    \ producing and consuming\r\n  interactive media on a small and large scale. One side effect\r\n  of this combination\
+    \ is the heightened importance of point of\r\n  view. Point of view is explicitly represented in storytelling\r\
+    \n  through the use of characters and narrative voice. Point of view\r\n  is often implicit in information retrieval\
+    \ databases but plays\r\n  a significant role, most frequently manifesting itself in the\r\n  way a database\
+    \ is indexed or linked. Most current systems fail\r\n  to even acknowledge point of view, denying its existence\
+    \ in the\r\n  name of objectivity. This talk will explore these theoretical\r\n  issues and draw upon examples\
+    \ from WE MAKE MEMORIES, independently\r\n  produced by the speaker; THE GUIDES PROJECT, produced by Apple\r\
+    \n  Computer; and SINGING FEATHER, produced by the Mendocino County\r\n  Library.</P>"
+  bio: "<P>Abbe Don, owner of IN CONTEXT, divides her time as an interactive\r\n  multimedia artist and interface\
+    \ designer. Her interactive video\r\n  \"We Make Memories\" explores the relationship between\r\n  oral narrative\
+    \ and new media as it simulates the way her great-grandmother\r\n  told stories. She was also a member of the\
+    \ Guides design team\r\n  (1988-1991) at Apple Computer which investigated the use of anthropomorphic\r\n  characters\
+    \ in the interface who represent information retrieval\r\n  algorithms as they convey information from multiple\
+    \ points of\r\n  view. Abbe has recently completed \"Share With Me a Story,\"\r\n  a family history and personal\
+    \ storytelling tool. She also assisted\r\n  the Apple Vivarium program with a set of tools that enable students\r\
+    \n  and teachers to develop their own databases with a Guides-like\r\n  interface. Abbe has a master's degree\
+    \ from the Interactive Telecommunications\r\n  Program at New York University.</P>"
+  date: '1992-02-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-02-05
+  photo: true
+- speaker: Scott Minneman
+  affiliation: Xerox Palo Alto Research Center
+  title: 'The Social Construction of a Technical Reality: studies of group engineering design practice'
+  abstract: "<P> </P>\r\n  <P>In traditional design studies, researchers stand outside the\r\n  process to analyze\
+    \ or criticize. In contrast, this research represents\r\n  a method for changing the practice of group engineering\
+    \ design--a\r\n  way of intervening in design practice, of watching (and accounting\r\n  for) the effects of\
+    \ those changes, and of planning the next intervention.\r\n  The method encompasses the breadth of engineering\
+    \ design activity\r\n  and addresses how design work emerges from interactions among\r\n  individuals and groups\
+    \ as they establish, maintain, and develop\r\n  a shared understanding. Two related projects were undertaken\r\
+    \n  during the course of this research: a longitudinal study of an\r\n  industrial team working on a photocopier\
+    \ subsystem, and a series\r\n  of half-day, group design exercises focusing on the communications\r\n  arising\
+    \ in distributed design activity. Two results emerged from\r\n  detailed analysis of videotape project records--an\
+    \ activity framework\r\n  for considering the entire social process of designing, and a\r\n  set of practices\
+    \ that participants use to get that design work\r\n  done. The crucial practices observed were negotiating understandings,\r\
+    \n  conserving ambiguity, tailoring engineering communication for\r\n  recipients, and manipulating mundane\
+    \ representations. With these\r\n  practices, designers' activity can be seen as attending to and\r\n  creating\
+    \ a recognizable order in their ongoing social interaction.</P>"
+  bio: "<P>Scott Minneman is a researcher in the Work Practice and Technology\r\n  Area at Xerox Palo Alto Research\
+    \ Center. Since starting at PARC\r\n  as an intern in 1987, he has been involved in a series of explorations\r\
+    \n  with the Media Space--an video, audio, and computing environment\r\n  for supporting distributed design.\
+    \ His recent concentrations\r\n  in this area include the VideoWhiteboard, VideoDraw, and Commune\r\n  projects\
+    \ for shared drawing in distributed settings, and the\r\n  Where Were We project for real-time group access\
+    \ to recorded\r\n  video services. He is interested in interdisciplinary group engineering\r\n  design activity,\
+    \ and in the impact of video and computing technologies\r\n  on that activity. He received his PhD from Stanford\
+    \ in Mechanical\r\n  Engineering, working at the Center for Design Research.</P>"
+  date: '1992-02-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-02-12
+  photo: true
+- speaker: Aaron Marcus
+  affiliation: Aaron Marcus and Associates
+  title: Principles of Effective Visual Communication for Graphical User Interface Design
+  abstract: "<P> </P>\r\n  <P>Principles of information-oriented, systematic graphic design\r\n  can make graphical\
+    \ user interfaces more functional, legible,\r\n  readable, appealing, and memorable. A pioneer of computer graphics,\r\
+    \n  one of the first graphic designers to program and use graphic\r\n  editing systems and graphical user interfaces,\
+    \ will summarize\r\n  twenty years of experience as he explains three basic concepts:\r\n  organization, economy,\
+    \ and communication. He will also give specific\r\n  recommendations for improving metaphors, models, navigation,\r\
+    \n  look, and feel.</P>"
+  bio: "<P>Aaron Marcus is founder and Principal of Aaron Marcus and\r\n  Associates. For ten years his firm has\
+    \ been planning, researching,\r\n  designing, evaluating, and documenting user interfaces, electronic\r\n  documents,\
+    \ and knowledge visualization schema.</P>"
+  date: '1992-02-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-02-19
+  photo: true
+- speaker: Richard Stallman
+  affiliation: MIT and the League for Programming Freedom
+  title: 'Protecting the Freedom to Write Software: The new software monopolies, and what we can do about them'
+  abstract: "<P> </P>\r\n  <P>New monopolies threaten the freedom of programmers to continue\r\n  doing their work.\
+    \ Copyrighted interfaces prohibit supporting\r\n  the commands users know and expect. Patented algorithms and\
+    \ techniques\r\n  make each design decision carry the risk of a lawsuit. Richard\r\n  Stallman will talk about\
+    \ how these monopolies originated and\r\n  why they are bad for computer users and programmers. He will\r\n\
+    \  then suggest what you can do to help eliminate them. This will\r\n  be a two hour presentation, with the\
+    \ first hour devoted to interface\r\n  copyright issues and the second hour on software patents.</P>"
+  bio: "<P>Richard Stallman is one of the founders of the League for\r\n  Programming Freedom, a grassroots organization\
+    \ of programmers\r\n  and users fighting to bring back the freedom to write programs.\r\n  Specifically, the\
+    \ League aims to abolish two recently established\r\n  forms of monopoly which restrict programmers' freedom\
+    \ to do their\r\n  work: interface copyright and software patents. The 600 or so\r\n  League members include\
+    \ professors, students, entrepreneurs, and\r\n  users, but primarily professional programmers. In the field\
+    \ of\r\n  software, Richard Stallman is best known for developing the extensible\r\n  editor, Emacs, while working\
+    \ at the MIT Artifical Intelligence\r\n  lab between 1971 and 1984. Today he is working to develop the\r\n \
+    \ free UNIX-compatible software system known as GNU. Like many\r\n  other software developers, he fears that\
+    \ the new monopolies will\r\n  make his work impossible to continue. In 1990, Stallman received\r\n  a MacArthur\
+    \ Foundation fellowship; he also received the 1990\r\n  ACM Grace Hopper Award for his work on Emacs.</P>"
+  date: '1992-02-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-02-26
+  photo: true
+- speaker: Parvati Dev
+  affiliation: SUMMIT Stanford University School of Medicine
+  title: 'Using computers to teach medicine: Design and interface issues'
+  abstract: "<P> </P>\r\n  <P>Instructional software, or courseware, and its attendant technologies,\r\n  multimedia\
+    \ and hypermedia, raise numerous issues about design,\r\n  interface, audience, and utility. In SUMMIT's two\
+    \ years of existence,\r\n  we have explored numerous models for presenting educational material\r\n  - the lecture\
+    \ replacement, the question bank, the structured\r\n  review, the highly cross-referenced information bank,\
+    \ and the\r\n  simulated patient. We have also explored some of the factors\r\n  that lead to success. I will\
+    \ present the SUMMIT experience and\r\n  use examples of courseware that we have developed to explore\r\n  the\
+    \ issues encountered in design, navigation and interface development.</P>"
+  bio: "<P>Parvati Dev completed her doctoral degree on computer models\r\n  of the brain at Stanford in 1975. Since\
+    \ then she has worked at\r\n  M.I.T., Boston University, the Veterans Adminstration Medical\r\n  Center and\
+    \ Stanford on projects using the computer to study the\r\n  control of movement in animals and in patients with\
+    \ paralyzed\r\n  muscles. From 1982 to 1989 she was at a medical imaging company\r\n  where she led product\
+    \ development for three-dimensional imaging\r\n  of patients from computed tomography and magnetic resonance\
+    \ scans.\r\n  At SUMMIT, she directs a group that develops and encourages the\r\n  use of computers in medical\
+    \ education. Address: Parvati Dev,\r\n  Ph.D. Director, SUMMIT Stanford Univ. School of Medicine MSOB\r\n  -\
+    \ X329 Stanford, CA 94305-0152 (415) 723-8087 (415) 725-8668\r\n  fax dev@camis.stanford.edu</P>"
+  date: '1992-03-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-03-04
+  photo: true
+- speaker: James Laffey
+  affiliation: Apple
+  title: 'Organizational Memory as a Support for Learning and Performance: Prototypes and Issues'
+  abstract: "<P> </P>\r\n  <P>We have developed a prototype of an integrated support and\r\n  learning system to\
+    \ augment the way people build and gain access\r\n  to organizational memory. The system we are building is\
+    \ based\r\n  on the belief that much of the competencies needed to be an effective\r\n  knowledge worker are\
+    \ learned on the job. This learning is supported\r\n  by access to organizational memory while in the process\
+    \ of doing\r\n  one's job. An integrated support and learning system can facilitate\r\n  learning by helping\
+    \ knowledge workers build, store, dynamically\r\n  access, and interact with organizational memory. This talk\
+    \ describes\r\n  the development of a prototype system called \"NNAble\",\r\n  and discusses issues raised during\
+    \ our development and testing\r\n  of the system.</P>"
+  bio: "<P>Jim Laffey is a scientist/developer at Apple Computer who\r\n  imagines, designs and tests technology\
+    \ systems for improving\r\n  human performance. Jim has a Ph.D. from the University of Chicago\r\n  and has\
+    \ developed numerous interactive systems for learning.\r\n  Jim was the lead developer for Macintosh Fundamentals,\
+    \ a interactive\r\n  multi-media learning system, which has been used by over 20,000\r\n  sales and support\
+    \ staff to build expertise in using the Macintosh.</P>"
+  date: '1992-03-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-03-11
+  photo: true
+- speaker: Lee Felsenstein
+  affiliation: LAV-PC Inc.
+  title: Reconstructing the Agora - Pre-industrial Applications of Computer Communications
+  abstract: "<P> </P>\r\n  <P>In examining the changes to human society brought about by\r\n  industrialization,\
+    \ it becomes apparent that the village structure\r\n  has found no replacement in urban society. To the degree\
+    \ that\r\n  village-like situations can be recreated, urban societies gain\r\n  the quality of \"liveability\"\
+    . Village structures are\r\n  based upon the agora - a public place of assembly wherein public\r\n  information\
+    \ is exchanged, a sort of commons of information. Development\r\n  of village-like situations requires the creation\
+    \ of such agoras.\r\n  Computers make possible this commons of information in conjunction\r\n  with other media.\
+    \ By handling \"pointer\" information\r\n  with great efficiency, it becomes possible to use telephone,\r\n\
+    \  print and postal media to support a community of interest even\r\n  where that community is dispersed geographically.\
+    \ Starting in\r\n  1972 from a failed attempt to unify the filing systems of volunteer\r\n  information and\
+    \ referral agencies in the Bay Area, a walk-up\r\n  public-access bulletin board system was developed under\
+    \ the name\r\n  Community Memory. In addition to being the first system to describe\r\n  itself as an \"electronic\
+    \ bulletin board\", it created\r\n  the perceived need for personal computers and provided the organizational\r\
+    \n  model for the Homebrew Computer Club, generally recognized as\r\n  the seedbed for open architecture. In\
+    \ its current form Community\r\n  Memory presents a design for a centerless network within which\r\n  ordinary\
+    \ non-computer-literate people can explore multiple dimensions\r\n  of information exchange, using the model\
+    \ of the large group or\r\n  unruly audience. Having the qualities of virtuality, hypertext\r\n  links, and\
+    \ free-form indexing, it represents the next generation\r\n  of public-access system. This talk will examine\
+    \ the development\r\n  of personal computers from the standpoint of the perceived need\r\n  for the reconstruction\
+    \ of the agora. Future developments in personal\r\n  computers will be discussed from the same perspective.</P>"
+  bio: "<P>Lee Felsenstein was one of the original founders of the Homebrew\r\n  Computer Club, which was the cradle\
+    \ of the microcomputer industry.\r\n  He was one of the developers of the Community Memory project\r\n  in the\
+    \ 60s in Berkeley, a visionary attempt to bring networked\r\n  computer communication and conferencing to the\
+    \ public, and was\r\n  the designer of the first portable computer, the Osborne. He\r\n  is currently very involved\
+    \ with the developing computing world\r\n  in the (ex) Soviet Union and is still designing innovative computers.</P>"
+  date: '1992-04-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-04-01
+  photo: true
+- speaker: Chuck Bigelow
+  affiliation: Stanford
+  title: Fonts, Glyphs, Curves, Bits - Typefaces for Interfaces
+  abstract: "<P> </P>\r\n  <P>Lessons learned from a decade of designing digital types for\r\n  computer displays\
+    \ and graphical user interfaces. The technical\r\n  problems of producing readable screen fonts encourage a\
+    \ re-examination\r\n  of some of the fundamental conceptions and perceptions of writing\r\n  and reading. Examples\
+    \ will be drawn from Sun OpenLook, Macintosh\r\n  System 7, Microsoft Windows, and other graphical user interfaces.\r\
+    \n  The special user-interface problems of computer-based font design\r\n  tools will also be touched upon.</P>"
+  bio: "<P>Charles Bigelow and his studio partner Kris Holmes have designed\r\n  display system fonts for Sun OpenLook,\
+    \ Macintosh System 7, DEC\r\n  Windows, and other graphical user interfaces, as well as fonts\r\n  for a wide\
+    \ variety of printing technologies. He also is associate\r\n  professor of digital typography at Stanford.</P>"
+  date: '1992-04-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-04-08
+  photo: true
+- speaker: Andy Hertzfeld
+  affiliation: General Magic
+  title: User interface and artistic values
+  abstract: "<P> </P>\r\n  <P>Andy will demonstrate an advanced user interface prototype\r\n  for an all digital\
+    \ home entertainment system he developed in\r\n  1989 for Frox, a Silicon Valley start-up company. The object-oriented\r\
+    \n  system contain many interesting new ideas and approaches, especially\r\n  in the area of end-user customization\
+    \ and graphic scripting languages.\r\n  Andy will explain the rationale for many of his design decisions\r\n\
+    \  and the underlying values that are at the heart of the work.</P>"
+  bio: "<P>Andy graduated from Brown University in June 1975 with a B.S.\r\n  with honors in Computer Science. While\
+    \ attending graduate school\r\n  at U.C. Berkeley in January 1978, he purchased an Apple II computer,\r\n  which\
+    \ changed his life. He began developing software peripherals\r\n  for the Apple II, eventually starting working\
+    \ at Apple Computer\r\n  as a systems programmer in August 1979. He developed a number\r\n  of peripheral products\
+    \ for the Apple II, including the Silentype\r\n  printer, a low cost graphic printer as well as the first 80-column\r\
+    \n  card for the Apple II. In February 1981, he became one of the\r\n  principal members of the team responsible\
+    \ for the design of the\r\n  Macintosh, a revolutionary personal computer known for its innovative\r\n  design\
+    \ and radical ease of use. He designed and implemented about\r\n  one third of the Macintosh system software\
+    \ including the User\r\n  Interface ToolBox and desk accessories like the Control Panel\r\n  and Scrapbook.\
+    \ Andy left Apple in March 1984 and has developed\r\n  a number of major products on his own since then, including\
+    \ ThunderScan,\r\n  a low cost, high resolution scanner. He continued to develop\r\n  important system software\
+    \ for Apple, including Switcher, the\r\n  Mac's first multi-tasking environment, and QuickerDraw, a graphic\r\
+    \n  package which tripled the speed of key color graphics routines.\r\n  In 1986, he become a founding shareholder\
+    \ of Radius, Inc. where\r\n  he developed innovative software for the Radius Full Page Display,\r\n  which pioneered\
+    \ the concept of utilizing multiple screens in\r\n  a single coordinate space. He also wrote the system software\r\
+    \n  for the Radius Accelerator and other Radius products. In May\r\n  of 1990, Andy became a co-founder of General\
+    \ Magic, Inc., a start-up\r\n  company involved in developing a new category of consumer electronics\r\n  products\
+    \ called \"personal intelligent communicators\".\r\n  Andy desires to make computers and consumer products even\
+    \ more\r\n  accessible to ordinary people and hopes to develop more innovative,\r\n  fun products in the coming\
+    \ years.</P>"
+  date: '1992-04-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-04-15
+  photo: true
+- speaker: John Tang
+  affiliation: Sun Microsystems Laboratories Inc. (SMLI)
+  title: Developing Usable, Collaborative, Multimedia Technology
+  abstract: "<P> </P>\r\n  <P>In the Conferencing and Collaboration (COCO) group within\r\n  SMLI, we have developed\
+    \ a prototype desktop conferencing system\r\n  that provides audio, video, and shared drawing connections among\r\
+    \n  workstation desktops. In order to come to grips with some of\r\n  the many issues involved in introducing\
+    \ multimedia and collaborative\r\n  technology to the desktop, we have been involved in several studies\r\n\
+    \  of collaborative activity. We did a survey of the users of the\r\n  commercial video conferencing rooms used\
+    \ within Sun to assess\r\n  users' perceptions of what they needed to support remote collaboration.\r\n  We\
+    \ analyzed videotapes of an actual working team that was split\r\n  between East and West Coast sites to understand\
+    \ their actual\r\n  collaborative activity. We are currently in the process of using\r\n  our desktop conferencing\
+    \ prototype to study a distributed working\r\n  team under 3 conditions: using conventional collaboration tools,\r\
+    \n  using desktop conferencing, and using desktop conferencing without\r\n  video. In this talk, I'll be presenting\
+    \ the results of these\r\n  studies (although at the time of talk, I'll only be able to talk\r\n  about the\
+    \ first 2 conditions of the last study). I'll discuss\r\n  not only the findings of the studies, but some of\
+    \ the methodological\r\n  issues of using different approaches to collect and analyze data\r\n  on work practice.</P>"
+  bio: "<P>John Tang works on developing prototype user interfaces for\r\n  multimedia collaborative systems and\
+    \ studying collaborative activity\r\n  in order to guide the design of those prototypes. Prior to joining\r\n\
+    \  the recently formed SMLI research center at Sun, he worked at\r\n  Xerox PARC developing and studying several\
+    \ shared drawing prototype\r\n  tools. His doctoral research at Stanford University was on studying\r\n  group\
+    \ design activity.</P>"
+  date: '1992-04-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-04-22
+  photo: true
+- speaker: Marc Levoy
+  affiliation: Stanford Computer Science
+  title: Artistic Devices and Photorealism in Scientific Visualization
+  abstract: "<P> </P>\r\n  <P>The scientific and medical communities are deeply divided\r\n  over the merit of incorporating\
+    \ artistic devices and photorealism\r\n  into data visualizations. Techniques such as metallic shading,\r\n\
+    \  shadow-casting, surface and solid texturing, and selective defocusing\r\n  are common in hand-drawn illustrations,\
+    \ but their use in computer-mediated\r\n  data exploration is not widely accepted. I will argue that these\r\
+    \n  techniques, if properly used, improve spatial comprehension and\r\n  hence the utility of computer-generated\
+    \ visualizations. To illustrate\r\n  my argument, I will describe the application of volume rendering\r\n  -\
+    \ a technique for displaying sampled 3D data - to two problems:\r\n  1) interpretation of molecular electron\
+    \ density maps; and 2)\r\n  planning of radiotherapy for cancer patients.</P>"
+  bio: "<P>Marc Levoy is an assistant professor of Computer Science and\r\n  Electrical Engineering at Stanford\
+    \ University. He received a\r\n  B. Architecture in 1976 from Cornell University, an M.S. in 1978\r\n  from\
+    \ Cornell University, and a Ph.D. in Computer Science in 1989\r\n  from the University of North Carolina at\
+    \ Chapel Hill. He was\r\n  principal developer of the Hanna-Barbera Computer Animation System\r\n  and served\
+    \ as its director from 1980 through 1982. His research\r\n  interests include computer animation, realistic\
+    \ image synthesis,\r\n  algorithms for visualizing multidimensional sampled data, high-performance\r\n  graphics\
+    \ architectures, parallel algorithms, and exotic user\r\n  interface technologies.</P>"
+  date: '1992-04-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-04-29
+  photo: true
+- speaker: Paul Heckel
+  affiliation: Hyperracks Inc.
+  title: Debunking the Software Patent Myths
+  abstract: "<P> </P>\r\n  <P>The League for Programming Freedom calls Mr. Heckel's software\r\n  patent an \"absurd\
+    \ patent,\" and \"outrageous result.\"\r\n  In a February talk in this series, Mr. Stallman of the League\r\n\
+    \  said Mr. Heckel was \"extorting Apple Computer\" by suing\r\n  them for patent infringement on Hypercard.\
+    \ Mr. Heckel will set\r\n  the record straight on his patents and the results of his research\r\n  into the\
+    \ value and history of patents in general and especially\r\n  software patents. Learn that:</P>\r\n  <P>* Patents\
+    \ are a constitutional right.<BR>\r\n  * A PC software company is named for a 15th century patentholder.<BR>\r\
+    \n  * The current software patent mess is a result of IBM's using\r\n  its influence to weaken software as a\
+    \ competing technology. IBM\r\n  got its in house policy written into a supreme court decision.<BR>\r\n  * Patents\
+    \ are in the interest of the software developer, innovation,\r\n  and U.S. competitiveness.<BR>\r\n  * The nine\
+    \ patents the League cites on examination show software\r\n  patents promote innovation, new business formation\
+    \ and generally\r\n  prove the opposite of the League's allegations about software\r\n  patents.<BR>\r\n  </P>"
+  bio: "<P>Paul Heckel has been involved in leading edge software since\r\n  the early 1960's when he worked on\
+    \ developing systems software\r\n  for several early timesharing systems in the early 1970's he\r\n  worked\
+    \ at Xerox PARC. In 1982 he founded QuickView systems to\r\n  develop personal and notebook computer software.\
+    \ He is the author\r\n  of The Elements of Friendly Software Design (Sybex). This talk\r\n  is taken from \"\
+    Debunking the Software Patent Myth,\"\r\n  to be published in the Communications of the ACM 1992.</P>\r\n  <P>NOTE:\
+    \ The views expressed here (as well as those expressed\r\n  by Stallman) are those of the respective speakers\
+    \ and do not\r\n  necessarily reflect those of the seminar organizers or of Stanford\r\n  University.</P>"
+  date: '1992-05-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-05-13
+  photo: true
+- speaker: Scott Minneman||John Tang
+  affiliation: Xerox PARC||SMLI
+  title: 'Shared Drawing: sketching tools for distributed design'
+  abstract: "<P> </P>\r\n  <P>Over the past several years, shared drawing activity has emerged\r\n  as a focus of\
+    \ research at Xerox PARC. Case studies of group design\r\n  work, both in face-to-face and video mediated settings,\
+    \ initially\r\n  revealed a need for providing a shared drawing capability to\r\n  support distributed design\
+    \ work. Shared drawing activity has\r\n  proven to be a topic of considerable complexity and subtlety.\r\n \
+    \ The talk will focus on a range of shared drawing prototypes that\r\n  we have built and studied, and will\
+    \ show how the development\r\n  of these systems has been grounded in studies of how people accomplish\r\n \
+    \ the social work of designing. Several prototypes will be discussed,\r\n  ranging from Commune (a multi-user,\
+    \ computational sketching program),\r\n  to VideoWhiteboard (a large- scale, video-based multi-user drawing\r\
+    \n  tool). The various prototypes represent quite different approaches\r\n  to supporting shared drawing activity.\
+    \ This variety has aided\r\n  the development of both our understanding of the collaborative\r\n  activity and\
+    \ the shared drawing prototypes themselves.</P>"
+  bio: "<P>Scott Minneman is a researcher in the Work Practice and Technology\r\n  Area at Xerox Palo Alto Research\
+    \ Center. He is interested in\r\n  inter-disciplinary group engineering design activity, and in\r\n  the development\
+    \ of video and computing technologies to support\r\n  design activity. He received his PhD from Stanford in\
+    \ Mechanical\r\n  Engineering, working at the Center for Design Research.</P>\r\n  <P>John Tang currently works\
+    \ in the Conferencing and Collaboration\r\n  group at Sun Microsystems Laboratories, Inc. on the development\r\
+    \n  of desktop conferencing technology. His research interests include\r\n  studies of use of multimedia, collaborative\
+    \ technology. His Ph.D.\r\n  thesis (sponsored by Xerox PARC at CDR) studied the work activity\r\n  of design\
+    \ teams, and was applied to the development and study\r\n  of several prototype shared drawing tools at Xerox\
+    \ PARC.</P>"
+  date: '1992-05-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-05-20
+  photo: true
+- speaker: Marc Stiegler
+  affiliation: Autodesk
+  title: The Construction of an Information Marketplace
+  abstract: "<P> </P>\r\n  <P>Throughout history, new kinds of marketplaces have been created\r\n  to cater to the\
+    \ needs of sellers and buyers of specialized goods.\r\n  For fresh fruit, the farmer's market is very effective;\
+    \ for buying\r\n  and selling corporations, the stock exchange is similarly effective.\r\n  Today, at the dawn\
+    \ of the Information Age, however, there is\r\n  no comparably effective marketplace for the buying and selling\r\
+    \n  of information. This presentation quickly reviews the key elements\r\n  of a free market, analyzes the unique\
+    \ features of information\r\n  as a product that needs a distribution mechanism, and demonstrates\r\n  one implementation\
+    \ of Information Marketplaces currently under\r\n  development.</P>"
+  bio: "<P>Marc Stiegler is currently the General Manager for the Information\r\n  Systems Business Unit for Autodesk.\
+    \ Prior to joining Autodesk,\r\n  he spent 9 years managing the development of emergency-mission\r\n  command\
+    \ and control systems, including systems for fighting forest\r\n  fires, organizing tactical combat, and maintaining\
+    \ White House\r\n  communications during crises. Marc has also been a professional\r\n  author of both nonfiction\
+    \ and science fiction, including the\r\n  Hugh-nominated novella Valentina, the Prometheus Award-nominated\r\
+    \n  book David's Sling, and the book Programming Languages: Featuring\r\n  the IBM PC and Compatibles; this\
+    \ book was listed by Byte Magazine\r\n  as one of 20 key books about the IBM PC. He has an M.S. degree\r\n \
+    \ in Computer Science from Virginia Tech.</P>"
+  date: '1992-05-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-05-27
+  photo: true
+- speaker: Terry Winograd
+  affiliation: Stanford University and Interval Research
+  title: Introduction to the seminar on human-computer-interaction
+  abstract: "<P> </P>\r\n  <P>This fall we are continuing the weekly series of talks on\r\n  human-computer interaction\
+    \ design sponsored by the Project on\r\n  People, Computers, and Design. In this initial session I will\r\n\
+    \  describe the overall direction of the course and discuss some\r\n  of the issues that come up when we situate\
+    \ human-computer interaction\r\n  in the larger worlds of design and computing systems. I will\r\n  describe\
+    \ a workshop that was held this summer by the PCD project\r\n  (in conjunction with the Interval Research and\
+    \ the Association\r\n  for Software Design), which brought together a number of computer\r\n  scientists, designers,\
+    \ and social scientists to look at the potential\r\n  for a future discipline of software (interaction) design.</P>"
+  bio: "<P>Terry Winograd is Professor of Computer Science at Stanford,\r\n  and head of the Project on People,\
+    \ Computers, and Design. Following\r\n  his early research on natural language understanding he has worked\r\
+    \n  for a number of years on issues of human-computer interaction,\r\n  and is the co-author of two books related\
+    \ to the topic: Understanding\r\n  Computers and Cognition (with Fernando Flores) [Addison-Wesley,\r\n  1987]\
+    \ and Usability: Turning Technologies into Tools, (co-edited\r\n  with Paul Adler) [Oxford Univ. Press, 1992].\
+    \ He is also a board\r\n  member and past president of Computer Professionals for Social\r\n  Responsibility.</P>\r\
+    \n  <P>During the 1992-93 academic year he is on leave from Stanford\r\n  working with Interval Research, a\
+    \ new laboratory in Palo Alto\r\n  with a focus on designing future technologies that integrate\r\n  computers\
+    \ and communications with an emphasis on usability and\r\n  applicability to a broad community of users.</P>"
+  date: '1992-09-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-09-30
+  photo: true
+- speaker: Allan Shepherd||Audrey Ishizaki
+  affiliation: HP Labs||HP Labs
+  title: Strudel, a Customizable Electronic Conversation Toolkit
+  abstract: "<P> </P>\r\n  <P>Strudel, a customizable ``electronic conversation toolkit'',\r\n  supports group work\
+    \ by extending current electronic mail (email)\r\n  communications to support semi-structured active messages\
+    \ and\r\n  aysnchronous conversations. For use in defining custom applications,\r\n  Strudel provides an extensible\
+    \ conversation type library. A field\r\n  trial of the toolkit for an engineering change order application\r\
+    \n  is entering its second year. The trial's users prefer Strudel\r\n  for these semi-structured conversations\
+    \ over regular face-to-face\r\n  meetings, even though the users all work in the same area of\r\n  a site. Instrumentation\
+    \ has been added so that users can collect\r\n  data on how conversations for these tasks are performed.</P>\r\
+    \n  <P>The talk will briefly describe the design of Strudel, the\r\n  ongoing trial, and some of our tentative\
+    \ observations about why\r\n  users prefer Strudel over face to face meetings for their task.</P>"
+  bio: "<P>Allan Shepherd has worked in the database, expert systems\r\n  and human computer interaction fields\
+    \ at HP Labs for the past\r\n  8 years. Previous to that he worked in documentrary television\r\n  production.</P>\r\
+    \n  <P>Audrey Ishizaki has been working at HP for the past 10 years.\r\n  She has worked on operating systems,\
+    \ optimizing compilers, programming\r\n  environments and groupware tools.</P>"
+  date: '1992-10-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-10-07
+  photo: true
+- speaker: Marney Morris
+  affiliation: Animatrix
+  title: Practical Interactive Design
+  abstract: "<P> </P>\r\n  <P>Animatrix is an interactive design company. Since 1984 they\r\n  have created over\
+    \ 250 projects, all based on the theory that\r\n  computers should be self explanatory.</P>\r\n  <P>Although\
+    \ the visual treatment looks very different for each\r\n  client, Animatrix's work is unified by the following\
+    \ principle\r\n  - to always design for the end user. Their focus is on making\r\n  computers intuitive through\
+    \ the use of visual logic, human factors,\r\n  task analysis, and work flow.</P>\r\n  <P>Marney Morris, the\
+    \ president of Animatrix, will be presenting\r\n  work created for clients such as The Limited, Domino's Pizza,\r\
+    \n  Charles Schwab, TV Guide, Microsoft, Apple, and Adobe.</P>"
+  bio: "<P>Marney Morris grew up in Palo Alto. She earned a degree in\r\n  Science at the University of California,\
+    \ Davis, and a degree\r\n  in Fine Art at the University of California at Santa Cruz, but\r\n  credits a class\
+    \ with composer John Cage as the most influential\r\n  in her education.</P>"
+  date: '1992-10-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-10-14
+  photo: true
+- speaker: Robert Carr
+  affiliation: GO Corp.
+  title: Mobile pen-based computing
+  abstract: "<P> </P>\r\n  <P>Mobile pen computing represents a new market which is distinct\r\n  from the existing\
+    \ desktop computer market. Many of the users\r\n  and applications will also be different from the desktop environment.\r\
+    \n  By virtue of their form and lack of keyboard, mobile pen computers\r\n  can be used in new settings where\
+    \ desktop or portable computers\r\n  have, in the past, been inappropriate or impractical. They are\r\n  particularly\
+    \ suitable for face-to-face activities, such as meetings\r\n  and customer visits, where keyboards can be disruptive\
+    \ or socially\r\n  unacceptable.</P>\r\n  <P>Because of the way in which mobile pen computers will be used,\r\
+    \n  a general purpose operating system for pen computing must meet\r\n  two key requirements: It must provide\
+    \ unparalleled ease of use,\r\n  and it must provide support for mobile connectivity so that users\r\n  can\
+    \ move from one work site to another without restrictions.\r\n  In addition, it must provide a rich development\
+    \ environment suitable\r\n  for supporting a wide range of vertical and horizontal applications.</P>\r\n  <P>PenPoint\
+    \ is a general purpose operating system uniquely designed\r\n  for mobile pen computers. PenPoint delivers major\
+    \ new innovations\r\n  to users and developers of pen-based applications including the\r\n  Pen and Paper Interface;\
+    \ simple, practical applications; features\r\n  to support mobile connectivity and a flexible design. All of\r\
+    \n  these innovations are enabled by a rich, object-oriented design.</P>"
+  bio: "<P>Mr. Carr is Vice President of Software Development at GO,\r\n  a startup company headquartered in Foster\
+    \ City, California. Founded\r\n  in September, 1987, GO provides pen computing technology for\r\n  mobile professionals.\
+    \ The company's mission is to expand the\r\n  accessibility and utility of portable computers by establishing\r\
+    \n  the PenPoint operating system in the emerging pen computing market.</P>\r\n  <P>From 1986 to 1987, Carr\
+    \ was Chief Scientist at Ashton-Tate\r\n  Corporation, located in Torrance, California. He joined Ashton-Tate\r\
+    \n  in 1985 when it acquired Forefront Corporation. Carr was co-founder\r\n  of Forefront in 1983, and the designer\
+    \ and principal developer\r\n  of its award-winning product, Framework, an integrated software\r\n  package.\
+    \ He holds Bachelor of Science and Master of Science degrees\r\n  in computer engineering from Stanford University.</P>"
+  date: '1992-10-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-10-21
+  photo: true
+- speaker: Ehud Shapiro
+  affiliation: Weizmann Institute
+  title: 'Active Mail: An Architecture for Groupware'
+  abstract: "<P> </P>\r\n  <P>Most existing groupware products are either too passive or\r\n  very intrusive. They\
+    \ either passively wait for user action or\r\n  actively interfere with normal workstation activity by intruding\r\
+    \n  on the user's screen; they are one-sided push or pull mechanisms.</P>\r\n  <P>The Active Mail architecture\
+    \ obviates the dilemma with a protocol\r\n  that enables a groupware application to involve a new user in\r\n\
+    \  a way which is non-intrusive, tolerates delayed response, and\r\n  requires little effort on the user's part.</P>\r\
+    \n  <P>Active Mail uses ordinary electronic mail to establish direct\r\n  (not electronic-mail-based) interactive\
+    \ connections between users\r\n  and groupware applications. Active Mail piggybacks on ordinary\r\n  electronic\
+    \ mail, thus retaining all the features that have made\r\n  it so successful.</P>\r\n  <P>Groupware applications\
+    \ already realized within the Active\r\n  Mail framework include a text conversation tool, a collaborative\r\
+    \n  writing facility with a floor passing protocol and revision control\r\n  management, an interactive meeting\
+    \ scheduler, and some distributed\r\n  multi-participant interactive games.</P>\r\n  <P>In this talk we describe\
+    \ the Active Mail architecture, present\r\n  some of its applications, and discuss our preliminary experience\r\
+    \n  with it.</P>\r\n  <P>Joint work with Yaron Goldberg, Marilyn Safran, and Bill Silverman.</P>"
+  bio: "<P>Ehud Shapiro is an Associate Professor in the Department of\r\n  Applied Mathematics and Computer Science\
+    \ at the Weizmann Institute\r\n  of Science, where he leads a research project in concurrent logic\r\n  programming\
+    \ and its application to distributed computing and\r\n  computer-supported cooperative work.</P>\r\n  <P>Ehud\
+    \ Shapiro got his B.Sc. in Mathematics and Philosophy from\r\n  Tel-Aviv University in 1979 and his Ph.D. in\
+    \ Computer Science\r\n  from Yale University in 1982. He is the author of ``Algorithmic\r\n  Program Debugging\"\
+    \ (MIT Press, 1982), co-author, with Leon\r\n  Sterling, of ``The Art of Prolog\" (MIT Press, 1986), and\r\n\
+    \  editor of the MIT Press Series in Logic Programming.</P>"
+  date: '1992-10-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-10-28
+  photo: true
+- speaker: Cliff Nass
+  affiliation: Stanford Dept. of Communcation
+  title: 'Computers Are Social Actors: A New Paradigm and Some Surprising Results'
+  abstract: "<P> </P>\r\n  <P>In this talk, I'll present the results from a number of experimental\r\n  studies\
+    \ that demonstrate that individuals can be induced to use\r\n  a number of social rules in evaluating the performance\
+    \ of computers\r\n  and other technologies; that is, computer-sophisticated individuals\r\n  exhibit anthropomorphism.\
+    \ We were able to demonstrate via laboratory\r\n  experiments that when subjects evaluate computers, they use\
+    \ rules\r\n  such as \"praise of others is more valid than praise of self\"\r\n  and \"praise of others is friendlier\
+    \ than is praise of self,\r\n  while derogation of others is friendlier than is derogation of\r\n  self.\" We\
+    \ also demonstrate that people use the ideas of\r\n  role-specialization to interpret the behavior of technologies,\r\
+    \n  perceiving the content portrayed on televisions to be better\r\n  and more homogeneous on televisions that\
+    \ are used to portray\r\n  only one type of content than on televisions that portray multiple\r\n  types of\
+    \ content. Implications for interface design are discussed,\r\n  including the use of voice to create low-overhead\
+    \ agents and\r\n  the dangers of general-purpose software.</P>"
+  bio: "<P>Clifford Nass is presently an assistant professor at Stanford\r\n  University in the Department of Communication,\
+    \ with courtesy\r\n  appointments in Sociology and Values, Technology, Science, and\r\n  Society. He received\
+    \ his B.A. cum laude in Mathematics and his\r\n  Ph.D. in Sociology, both from Princeton University. Nass worked\r\
+    \n  for a number of years as a computer scientist at the IBM Research\r\n  Center and Intel corporation, designing\
+    \ graphics and database\r\n  algorithms. His primary areas of interest include social-psychological\r\n  models\
+    \ of the human computer interaction (\"Computer as Social\r\n  Actor\"), technology (particularly computer technology)\
+    \ and\r\n  society, and statistical methodology. His publications have appeared\r\n  in such journals as Communication\
+    \ Research, Human Communication\r\n  Research, Administrative Science Quarterly, and IBM Technical\r\n  Disclosure\
+    \ Bulletin.</P>"
+  date: '1992-11-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-11-04
+  photo: true
+- speaker: Chuck Clanton
+  affiliation: Aratar
+  title: Film Craft in User Interface Design
+  abstract: "<P> </P>\r\n  <P>Why study film for ideas about user interface design? Like\r\n  user interface designers,\
+    \ the filmmakers' challenge is to engage\r\n  us in a world of their making, while hiding the technical apparatus.\r\
+    \n  They are masters at using pictures and sounds to communicate,\r\n  entertain, and manipulate our feelings\
+    \ and sense of space and\r\n  time. Film craft is divided into story, production values, camera/composition,\r\
+    \n  and editing. Each has much to offer the user interface designer.\r\n  This talk presents a selection of\
+    \ techniques relevant to time,\r\n  off-screen space, and animation in user interfaces. Specific\r\n  techniques\
+    \ are illustrated by juxtaposing video clips from films\r\n  with clips from user interfaces. Bring your own\
+    \ popcorn.</P>"
+  bio: "<P>Dr. Clanton consults in the design of graphical user interfaces.\r\n  His research background includes\
+    \ perceptual and cognitive psychology\r\n  at Harvard, neurosciences at UCSF Medical School, and computers\r\
+    \n  and psychology at Stanford. He has exploited insights from film\r\n  and animation in his designs for a\
+    \ number of years.</P>"
+  date: '1992-11-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-11-11
+  photo: true
+- speaker: Raymonde Guindon
+  affiliation: Hewlett-Packard, Design Vision
+  title: Requirements and Design of DesignVision, An Object-Oriented Graphical Interface to a Software Design Environment.
+  abstract: "<P> </P>\r\n  <P>I will present work I have done while at MCC and Stanford\r\n  Knowledge System Laboratory.\
+    \ This talk exemplifies a methodology\r\n  intented to extract theoretically sound requirements for tools\r\n\
+    \  targeted at the early stages of software design.</P>\r\n  <P>The first part of the talk presents a set of\
+    \ studies of the\r\n  software design process I conducted at MCC. These studies show\r\n  that:</P>\r\n  <P>(1)\
+    \ The dynamics of early design is opportunistic. (2) Drawings\r\n  play a critical role in design conception,\
+    \ not just documentation.\r\n  (3) Designers suffer from various problem-solving difficulties,\r\n  such as\
+    \ difficulty in simulating and evaluating partial, informal\r\n  solutions and difficulty in keeping track of\
+    \ tasks to be completed.</P>\r\n  <P>The second part of the talk describes a set of requirements\r\n  for early\
+    \ design environments derived from these findings. DesignVision,\r\n  a prototype system built from these requirements\
+    \ while I was\r\n  at Stanford, will be described briefly. Key requirements of the\r\n  environment include\
+    \ respectively:</P>\r\n  <P>(1) The (simultaneous) display of any set of software modules\r\n  at arbitrary\
+    \ levels of abstraction and from any subsystem. The\r\n  unrestricted, smooth navigation between any of these\
+    \ modules.</P>\r\n  <P>(2) Multiple design notations ---pictorial and symbolic---\r\n  cross-referenced, editable,\
+    \ and maintained consistent across\r\n  all views. Integrated views of control flow, data flow, and functional\r\
+    \n  decomposition.</P>\r\n  <P>(3) Automatic completeness and consistency check, with visual\r\n  indication\
+    \ and listing of modules with constraint violations.\r\n  Visual display of execution paths in the solution.</P>\r\
+    \n  <P>The research and design methodology exemplified here shows\r\n  that one can effectively derive useful\
+    \ requirements from user\r\n  studies, even for tasks that are still poorly understood.</P>\r\n  <P>REFERENCES:</P>\r\
+    \n  <P>Guindon, R. (1992). Requirements and Design of DesignVision,\r\n  An Object-Oriented Graphical Interface\
+    \ to an Intelligent Software\r\n  Design Assistant. ACM CHI' 92 Conference Proceedings. Monterey,\r\n  CA, May\
+    \ 92.</P>\r\n  <P>Guindon, R. (1990). Designing the design process: Exploiting\r\n  opportunistic thoughts.\
+    \ Human-Computer Interaction, 5, 305-344.</P>\r\n  <P>Guindon, R. (1990). Knowledge exploited by experts during\r\
+    \n  software system design. International Journal of Man-Machine\r\n  Studies, 33, 279-304.</P>"
+  bio: "<P>Raymonde Guindon received a Ph.D. in cognitive psychology\r\n  from the University of Colorado at Boulder\
+    \ where she studied\r\n  discourse comprehension and complex problem solving. She then\r\n  worked at MCC for\
+    \ 5 years in the Human-Computer Interface and\r\n  Software Technology programs where she directed studies of\
+    \ natural\r\n  language interfaces, user-advising systems, and the software\r\n  design process. She then joined\
+    \ a research project at Stanford's\r\n  Knowledge Systems Laboratory where she was designing and implementing\r\
+    \n  visualization and user-interface tools to support the early stages\r\n  of software design. She has also\
+    \ completed a Master's degree\r\n  in computer science at Stanford. She has recently joined Hewlett-Packard\r\
+    \n  in a newly formed user-interface and usability group, where she\r\n  is technically leading UI design projects.</P>"
+  date: '1992-11-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-11-18
+  photo: true
+- speaker: Michael Naimark
+  affiliation: Interval Research
+  title: Presence at the Interface (or How Do You Know I'm Not a Movie and When Does it Matter?)
+  abstract: "<p>The driving premise of \"virtual reality\" is to make\r\n  the human-machine interface indistinguishable\
+    \ from unmediated\r\n  reality, to create a sense of place we sometimes call \"presence.\"\r\n  But two very\
+    \ different groups consider themselves experts in\r\n  this area: the computer community and the motion picture\
+    \ community.\r\n  Consider the difference between the virtual community of the\r\n  internet and the raw visual\
+    \ impact of an IMAX film. Both groups\r\n  have severely miscalibrated use of terms (such as \"realness\"\r\n\
+    \  and \"interactivity\").</p>\r\n  <p>This presentation will speculate on the implications as these\r\n  two\
+    \ groups learn to collaborate. Several examples of personal\r\n  research and art work will be shown, including\
+    \ interactive \"moviemaps\"\r\n  and immersive projection environments.</p>"
+  bio: "<p>Michael Naimark was instrumental in making the first interactive\r\n  videodiscs for M.I.T., Atari, Siggraph,\
+    \ the Paris Metro, the\r\n  National Geographic Society, Lucasfilm Learning, the Apple Multimedia\r\n  Lab,\
+    \ and the Zentrum fur Kunst und Medientechnologie (ZKM). His\r\n  specialty is field recording for interactive\
+    \ end-use. He has\r\n  \"moviemapped\" Aspen from the street, Paris from the\r\n  sidewalk, San Francisco from\
+    \ the air, and Karlsruhe, Germany,\r\n  from the rail.</p>\r\n  <p>Naimark's artwork has been exhibited internationally,\
+    \ including\r\n  at the San Francisco Museum of Modern Art and the Exploratorium,\r\n  the New York Avant Garde\
+    \ Festival and the Kennedy Center for\r\n  the Performing Arts, the American Center in Paris and the Triennale\r\
+    \n  di Milano, and the Tokyo Art New Visions and the Kanagawa International\r\n  Exhibition.</p>\r\n\r\n  <p>He\
+    \ has held faculty appointments at the San Francisco Art\r\n  Institute, San Francisco State University, California\
+    \ Institute\r\n  of the Arts, M.I.T., and the University of Michigan. He is also\r\n  on the Editorial Board\
+    \ for PRESENCE: Teleoperators and Virtual\r\n  Environments published by M.I.T. Press and has been a longtime\r\
+    \n  member of the Society for Visual Anthropology of the American\r\n  Anthropological Association.</p>\r\n\
+    \  <p>Michael received a B.S. in Cybernetic Systems from the University\r\n  of Michigan in 1974 and an M.S.\
+    \ in Visual Studies and Environmental\r\n  Art from M.I.T. in 1979.</p>"
+  date: '1992-11-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-11-25
+  photo: true
+- speaker: Marc Davis
+  affiliation: MIT Media Lab
+  title: 'Media Streams: Interfaces and Representations for Reusable Media'
+  abstract: "<P> </P>\r\n  <P>What do you do when you have a thousand video clips? How can\r\n  we design applications\
+    \ and architectures to support the repurposing\r\n  of video and audio information? What models of human-computer\r\
+    \n  interaction will help us in constructing environments for working\r\n  and playing with content-annotated\
+    \ media? To approach these and\r\n  other questions we will focus on three principal subject areas:\r\n  models\
+    \ of human-computer interaction and their effects on the\r\n  types of artifacts we design; enabling technologies\
+    \ for current\r\n  and future new media applications; and a detailed discussion\r\n  of a research prototype\
+    \ for annotating, retrieving, and repurposing\r\n  digital video. In discussing different models of human-computer\r\
+    \n  interaction, we will examine old and new concepts of communication\r\n  and their corresponding 'closed'\
+    \ and 'open' multimedia architectures.\r\n  In investigating open multimedia architectures, we have focused\r\
+    \n  on the design of 'reusable' media. Media Streams, the research\r\n  prototype we will discuss, takes a departure\
+    \ from traditional\r\n  'clip-based' representations of video content inherited from\r\n  single-use applications\
+    \ and utilizes a 'stream-based' representation\r\n  in order to support the repurposing of annotated temporal\
+    \ media.\r\n  In addressing the challenges of describing, visualizing, and\r\n  manipulating video information,\
+    \ we combine automatic and human-assisted\r\n  annotation of media content, use multiple views of video data\r\
+    \n  at different spatial and temporal granularities, wrestle with\r\n  issues of consensus and idiosyncrasy\
+    \ in shared representations,\r\n  and have developed a visual language of cascading, compound,\r\n  and animated\
+    \ icons for describing the complex structure of video\r\n  and audio.</P>"
+  bio: "<P>Marc Davis is currently a Ph.D. student in the Learning and\r\n  Common Sense Group at MIT's Media Laboratory.\
+    \ He and other researchers\r\n  at the Media Lab are building a system called \"Media Streams\"\r\n  for annotating,\
+    \ retrieving, manipulating, and repurposing digital\r\n  video. Davis' work is about providing powerful tools\
+    \ for a whole\r\n  generation of TV viewers (himself included) to enable them to\r\n  make video a personalized\
+    \ and interactive medium. Combining his\r\n  various backgrounds in humanities, arts, and media technology,\r\
+    \n  Davis co-founded (with Mike Travers) the \"Narrative Intelligence\"\r\n  reading group at the MIT Media\
+    \ Laboratory. He is participating\r\n  in the redesign of the BMW Museum's exhibits about the history\r\n  of\
+    \ mobility and transportation. He spent this past summer pursuing\r\n  his research at Mitsubishi Electric Research\
+    \ Labs in Cambridge,\r\n  MA and recently co-led two workshops on virtual reality design\r\n  (\"Virtual Exploratoria\
+    \ for New Learning\" and \"BMW\r\n  Musuem: New Models of Learning\") at Expedition '92: Launching\r\n  to New\
+    \ Worlds of Learning in Munich, Germany.</P>"
+  date: '1992-12-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-12-02
+  photo: true
+- speaker: Tom Moran
+  affiliation: Xerox Parc
+  title: LiveBoard Meeting Support and the Whiteboard User Interface Metaphor
+  abstract: "<P> </P>\r\n  <P>Our goal is to support the intellectual activity of small\r\n  working meetings, both\
+    \ localized and distributed, both to enhance\r\n  the activity and to capture it for communication and integration\r\
+    \n  into larger working contexts. One of the technological levers\r\n  we are exploring for this is the Xerox\
+    \ LiveBoard, which is a\r\n  \"computerized whiteboard for document conferencing,\"\r\n  and in particular a\
+    \ software application called Tivoli. Tivoli\r\n  allows users to treat the LiveBoard as a simple multi-page\
+    \ whiteboard\r\n  that they can scribble on with electronic pens. Pen-based interaction\r\n  in this context\
+    \ opens up new user interface techniques, such\r\n  as gesturing and wiping. Being electronic, simultaneous\
+    \ whiteboard\r\n  activity can be shared dynamically with connected Tivolis. The\r\n  LiveBoard and Tivoli are\
+    \ part of a vision of ubiquitous computing\r\n  in which computation \"disappears into the woodwork\"\r\n  and\
+    \ thus integrates into normal work activities and practices.\r\n  I'll show the LiveBoard and demonstrate Tivoli\
+    \ with a few video\r\n  clips. Finally, I'd like to reflect on the significance of the\r\n  whiteboard metaphor\
+    \ as a basis for rethinking the standard graphic\r\n  user interface paradigm and more generally as a part of\
+    \ an attempt\r\n  to deformalize human-computer interaction.</P>"
+  bio: "<P>Tom Moran is a Principal Scientist at the Xerox Palo Alto\r\n  Research Center. He is currently acting\
+    \ manager for the Collaborative\r\n  Systems Area. Before that he was the first director of the Xerox\r\n  EuroPARC\
+    \ lab in Cambridge, England, and before that manager of\r\n  the User-Systems Research Area at PARC. He is the\
+    \ author (with\r\n  Stu Card and Allen Newell) of the book \"The Psychology of\r\n  Human-Computer Interaction\"\
+    \ (1983) and is currently co-editing\r\n  (with Jack Carroll) a book on Design Rationale. He is the Editor\r\
+    \n  of the journal Human-Computer Interaction.</P>"
+  date: '1992-12-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=1992-12-09
+  photo: true

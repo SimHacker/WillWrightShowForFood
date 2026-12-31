@@ -1,0 +1,619 @@
+# The Stanford HCI seminar (CS547), 2025: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2025
+talks:
+- speaker: Qian Yang
+  affiliation: Cornell University
+  title: 'Designing Interactions and Anticipating Harm in the Era of Pre-Trained Language Models: An Interaction
+    Designer''s Perspective'
+  abstract: 'The widespread adoption of pre-trained Language Models (LMs) seems to have significantly simplified
+    the process of prototyping novel, natural language interactions. But is this truly the case? This talk argues
+    that it is not, and that the real challenge of prototyping in the age of LMs lies in evaluation. HCI''s prototyping
+    and evaluation methods have evolved over the last several decades primarily under the dominance of the graphical
+    user interface and, therefore, are not directly applicable to language interactions. Moreover, altering an LM
+    application''s utility can be as simple as adding a malicious prompt, and this raises new questions about how
+    to set guardrails around them to prevent misuse and other unintended consequences.
+
+
+
+    In this talk, Yang presents her lab''s research on designing GPT-powered writing assistants as case studies
+    and explores novel methods to evaluate the human impact of LM-powered systems. This research addresses the following
+    questions: When developing novel GPT-powered autocompletion systems, how can designers assess each design''s
+    risk of causing cognitive automation vis-a-vis its benefits to writer creativity? As these systems enter the
+    real world, how can designers not only anticipate potential unintended consequences but also establish guardrails
+    to prevent misuse and appropriation?'
+  bio: Qian Yang is a human-AI interaction designer, design researcher, and assistant professor of information science
+    at Cornell University. Her research focuses on innovating HCI design methods that enable interaction designers
+    and AI product innovators to incorporate human-centered thinking into cutting-edge AI techniques. Recently,
+    she has been exploring opportunities for AI-driven innovation and policy development. This work has won many
+    paper awards at ACM CHI and DIS conferences. Additionally, Yang is an AI-2050 early career fellow at Schmidt
+    Sciences, and an inaugural member of the WHO's Policy-to-Action Working Group, which advances AI's impact on
+    health across its member states through the combination of tech and policy design. For more about Qian Yang's
+    work, visit qianyang.co.
+  date: '2025-01-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-01-10
+  photo: true
+- speaker: Munmun de Choudhury
+  affiliation: Georgia Tech
+  title: 'Understanding Social Media''s Role in Mental Health: Causal Perspectives and Interdisciplinary Pathways'
+  abstract: 'Social media platforms can foster emotional expression, peer support, and connectedness, yet they can
+    also amplify challenges like anxiety, depression, and stress through negative interactions, exposure to misinformation,
+    or harassment. Much of the current understanding in this domain relies on cross-sectional analyses of public
+    social media data or self-reported information, which are limited in their ability to capture the nuances of
+    real-world experiences or in establishing causality. To address these gaps, I advocate for approaches that integrate
+    computational and social science methodologies. The talk will narrate a series of interlinked studies that harness
+    naturalistic, longitudinal social media data from both public and private channels gathered through multi-year,
+    multi-prong, multi-context human- and mental health stakeholder-centered engagements, and that pair causal inference
+    and natural language analytic techniques. I will discuss how this enriched approach points to a complex picture:
+    for instance, while disclosing life events on platforms like Facebook can enhance wellbeing, online harassment
+    in private digital spaces can significantly harm mental health. Situated in these findings, the talk will reflect
+    on the importance of interdisciplinary collaborations in advancing the study of social media’s impact on mental
+    health, ethical considerations in analyzing behavioral data, and practical implications for designing interventions
+    that can be nimble to today''s rapidly evolving online ecosystems. I will conclude by highlighting my involvements
+    in various policy-framing national and international initiatives as a step toward shaping a future where social
+    media platforms center on promoting well-being for one and all.'
+  bio: 'Munmun De Choudhury is an Associate Professor at the School of Interactive Computing and Co-Lead of Patient-Centered
+    Care Delivery at the Pediatric Technology Center in Georgia Institute of Technology. Dr. De Choudhury is known
+    for her contributions to the fields of computational social science, human-computer interaction, and digital
+    mental health. Through fostering interdisciplinary collaborations across academia, industry, and public health
+    sectors, Dr. De Choudhury and her collaborators have contributed to advancing the development of computational
+    techniques for early detection and intervention in mental health, as well as in unpacking how social media use
+    benefits or harms mental well-being.
+
+
+    De Choudhury''s contributions have been recognized through awards like the 2023 SIGCHI Societal Impact Award,
+    the 2023 ICWSM and the 2022 Web Science Trust Test-of-Time Awards, the 2021 ACM-W Rising Star Award, as well
+    as nearly two dozen paper awards. In 2024, she was inducted into the SIGCHI Academy. Beyond her academic work,
+    Dr. De Choudhury is a persistent contributor to policy-framing and advocacy initiatives, and is frequently sought
+    for expert advice to governments, and national and international media. Notably, Dr. De Choudhury was an invited
+    contributor to the Office of U.S. Surgeon General’s 2023 Advisory on The Healing Effects of Social Connection
+    and to the White House Office of Science and Technology Policy''s initiative to draft guidelines for researchers
+    working with online platform data. Currently, she is serving as a member of the Technical Advisory Group of
+    the Commission for Social Connection at the World Health Organization.'
+  date: '2025-01-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-01-17
+  photo: true
+- speaker: Pedja Klasnja
+  affiliation: University of Michigan
+  title: 'When and How Design Matters: Investigating How Design Decisions Impact the Effectiveness of Digital Health
+    Interventions'
+  abstract: Digital health interventions that are based on health-behavior theory are, on average, more effective
+    than interventions that are developed without a robust use of theory. But differences in effectiveness abound
+    even among theory-based interventions. There is growing evidence, both from qualitative research and clinical
+    trials, that how interventions are designed plays a major role in their effectiveness. Of course, that 'design
+    matters' is a commonplace in HCI, but exactly how and when design decisions impact a system's effectiveness
+    is often left unspecified. In this talk, I will review some of the recent research that my colleagues and I
+    have been doing to investigate how differences in design impact the effectiveness of digital health interventions.
+    By drawing on causal modeling and optimization study designs like micro-randomized trials and factorial experiments,
+    we can demonstrate differences in the effectiveness of different designs of an intervention component that implements
+    the same behavior-change technique, such as goal-setting or planning, and articulate specific, testable causal
+    hypotheses for why these differences occur. This type of research, I suggest, can provide guidance for when
+    design is likely to have a significant impact on how well an intervention can support a health behavior like
+    physical activity, and it can build evidence for how best to design digital interventions for different populations
+    and different contexts.
+  bio: Predrag 'Pedja' Klasnja is an Associate Professor in the School of Information at the University of Michigan.
+    He focuses on the design and optimization of novel mHealth technologies for health behavior change. He is particularly
+    interested in the design and evaluation of just-in-time adaptive interventions (JITAIs), interventions that
+    continuously adapt their functioning to provide optimal support to individuals as their needs and circumstances
+    change. In addition to his intervention development work, Dr. Klasnja develops optimization methods for implementation
+    science, with an emphasis on causal modeling of processes hypothesized to underlie the functioning of implementation
+    strategies.
+  date: '2025-01-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-01-24
+  photo: true
+- speaker: Haijun Xia
+  affiliation: UC San Diego
+  title: Generative, Malleable, and Personal User Interfaces
+  abstract: 'For far too long, we have been stuck with the legacy graphical user interface paradigm: information
+    is treated as static, lifeless data; computation is confined to predefined, rigid commands; and applications
+    are bloated and siloed. Recent AI breakthroughs now enable us to envision entirely new interface paradigms.
+    In my lab, we are exploring the following questions. What is the form of a new interface paradigm? How would
+    our information environment be transformed? What are some of the invariants of interaction that we can grasp
+    to gain clarity of potential effective paradigms? In this talk, I will share a specific paradigm we have been
+    exploring and our approach towards it.'
+  bio: Haijun Xia is an Assistant Professor of Cognitive Science and Design at the University of California, San
+    Diego, where he also leads the Foundation Interface Lab. His research focuses on developing dynamic, malleable,
+    and adaptive interfaces that seamlessly blend human cognition with intelligent computation, laying the foundation
+    for future information environments that foster productive and convivial information activities. He holds a
+    bachelor's degree in Computer Science from Tsinghua University, as well as a master and a Ph.D. in Computer
+    Science from the University of Toronto.
+  date: '2025-01-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-01-31
+  photo: true
+- speaker: Anhong Guo
+  affiliation: University of Michigan
+  title: Personal Assistive Technology
+  abstract: 'Accessibility research highlights the unique needs of people with disabilities and the importance of
+    designing for a long-tail of needs. However, in practice, assistive technologies are often designed for common
+    use cases to maximize their broad applicability, and as a result, they are one-size-fits-all and inflexible,
+    thus falling short of supporting the unique needs and preferences of end users. I imagine a future of Personal
+    Accessibility - just like how personal computers transformed the way people create and innovate, personal accessibility
+    aims to empower people with disabilities to leverage their domain expertise and creativity to create and customize
+    assistive technologies for themselves.
+
+
+    In this talk, I will present my lab''s research on designing, developing, and deploying context-aware systems
+    to enhance the accessibility of the real world and the digital world. One example is ProgramAlly, which leverages
+    multimodal end-user programming to empower blind people to DIY filters for visual information (e.g., find number
+    on bus, or find expiration date on package), chaining together AI capabilities as building blocks to address
+    long-tail accessibility needs. Another example is WorldScribe, which generates live visual descriptions that
+    are adaptive to users'' intent, movement, as well as visual and auditory contexts. I will discuss how personal
+    assistive technology could move us towards an accessible future that is both deeply personalized and broadly
+    universal, and ultimately benefits everyone.'
+  bio: 'Anhong Guo is an Assistant Professor in Computer Science & Engineering at the University of Michigan, also
+    affiliated with the School of Information. His research is at the intersection of HCI and AI, which leverages
+    the synergy between human and machine intelligence to create interactive systems for accessibility, collaboration,
+    and beyond. His research has received best paper, honorable mention, and artifact awards at CHI, UIST, ASSETS,
+    and MobileHCI, and the 10-year impact award at ISWC on wearable technologies for warehouse order picking. He
+    is a Google Research Scholar, a Forbes'' 30 Under 30 Scientist, an inaugural Snap Inc. Research Fellow, and
+    a Swartz Innovation Fellow for Entrepreneurship. Anhong holds a Ph.D. in Human-Computer Interaction from Carnegie
+    Mellon University, a Master''s in HCI from Georgia Tech, and a Bachelor''s in Electronic Information Engineering
+    from BUPT. Learn more about his work at: https://guoanhong.com'
+  date: '2025-02-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-02-07
+  photo: true
+- speaker: Mayank Goel
+  affiliation: Carnegie Mellon University
+  title: A Billion Medical Devices - Using far from perfect machine learning to help patients
+  abstract: As we live longer, we are also living with more diseases. The need to identify illness symptoms and
+    manage them has been increasing rapidly. Our personal devices have a role to play in helping us take care of
+    ourselves outside a doctor's clinic or hospital. Technology's role in healthcare is already quite ubiquitous
+    in the form of step counters and heart rate monitors. However, we can go far beyond these coarse measures. I
+    will provide an overview of our efforts at building real-time machine-learning systems that measure depression
+    symptoms, fatigue, sleep quality, and hyperactivity. While useful, these machine learning systems will probably
+    never be perfectly accurate. The sensed information will always be noisy. Moreover, the user won't know how
+    to interpret and use measured information. I will present our ideas on how to make the inferred information
+    actionable to the patients, caretakers, and doctors. I will also talk about the role of noisy machine learning
+    systems and how a user can counter the system's inherent error and uncertainty. Ultimately, we aim to build
+    systems that help us manage our health without requiring perfectly accurate inferences.
+  bio: Mayank Goel is an Associate Professor in S3D and HCII in the School of Computer Science at Carnegie Mellon
+    University. His research focuses on designing new sensing systems using sensors and devices already present
+    in the environment. He ultimately solves complex problems in various domains, including health sensing, technologies
+    for global development, and novel interactive systems. His inventions are part of consumer products built by
+    companies such as Apple, Google, and Meta. Some of his work is currently deployed in clinics worldwide and is
+    used by several thousand patients every month. Many of these technologies are presently going through regulatory
+    approvals.
+  date: '2025-02-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-02-14
+  photo: true
+- speaker: Zakir Durumeric
+  affiliation: Stanford University
+  title: Addressing Online Abuse with Techniques Borrowed from Cybersecurity
+  abstract: Online hate and harassment shape the day-to-day experiences of many Internet users. Attacks range from
+    anonymous peers breaking into a target's account to leak personal photos and creating non-consensual deepfake
+    sexual imagery to sexual harassment campaigns coordinated across tens of thousands of attackers. In a survey
+    by Pew in 2021, 40% of people worldwide report personally experiencing varying degrees of harassment and bullying
+    online. We argue that there exist parallels between the abusive attacks that users face online and traditional
+    cybersecurity attacks, as well as similarities in how we can build more effective defenses against them. In
+    this talk, I’ll describe these similarities and present several of our recent investigations into understanding
+    attacks online and building tools to protect against them. In the first case study, I'll overview our recent
+    work on the MrDeepFakes platform, the largest open platform for soliciting and viewing sexual deepfake material.
+    In the second, I'll present our work understanding harassment towards journalists online and the nuances of
+    building solutions that meet their practical needs.
+  bio: Zakir Durumeric is an Assistant Professor of Computer Science at Stanford University and Founder/Chief Scientist
+    of Censys. His research brings a large-scale, empirical approach to the study of Internet security, trust, and
+    safety. In particular, his work builds systems to measure complex networked ecosystems and uses the resulting
+    perspective to understand online behavior, uncover attacks and weaknesses, guide policy, and architect more
+    resilient defenses. He has been named a Sloan Research Fellow, National Academy of Sciences Kavli Fellow, and
+    to MIT Technology Review's 35 Innovators under 35. His work has received a USENIX Security "Test of Time" award,
+    two IRTF Applied Networking Research Prizes, and Best Paper distinctions from USENIX Security, CCS, CSCW, and
+    IMC. He holds a Ph.D. in Computer Science and Engineering from the University of Michigan.
+  date: '2025-02-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-02-21
+  photo: true
+- speaker: Oliver Haimson
+  affiliation: University of Michigan
+  title: Trans Technologies
+  abstract: In this talk, drawing from my new book Trans Technologies (MIT Press, 2025), I discuss how technology
+    creates new possibilities for transgender people, and how trans experiences, in turn, create new possibilities
+    for technology. Mainstream technologies often exclude or marginalize transgender users, but when trans creators
+    take technology design into their own hands, transformative possibilities emerge. Through in-depth interviews
+    with over 100 creators of trans technology--including apps, games, health resources, extended reality systems,
+    and supplies designed to address challenges trans people face--I uncover what trans technology means and explore
+    its possibilities, limitations, and future prospects. I examine the design processes that brought these technologies
+    to life, the role of community in their creation, and how they empower trans individuals to create their own
+    tools to navigate a world that often fails to meet trans needs. This work highlights the successes and limitations
+    of current trans technologies, identifies gaps still to be addressed, and investigates how privilege, race,
+    and access to resources shape which trans technologies are created, who benefits, and who may be left out. Finally,
+    I chart new directions for design and innovation to drive meaningful social change, inviting us to rethink the
+    relationship between technology and marginalized communities.
+  bio: Oliver Haimson is an Assistant Professor at University of Michigan School of Information and a recipient
+    of a National Science Foundation CAREER award. He conducts social computing research focused on envisioning
+    and designing trans technologies, social media content moderation and marginalized populations, and changing
+    identities online during life transitions. He is the author of the forthcoming book Trans Technologies(MIT Press
+    2025).
+  date: '2025-03-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-03-14
+  photo: true
+- speaker: Karrie Karahalios
+  affiliation: University of Illinois at Urbana-Champaign
+  title: '[REMOTE] AI Audits and Autonomy'
+  abstract: Sociotechnical systems enable large-scale connection and the dissemination of timely, engaging information.
+    However, these systems are shaped by complex, often invisible governance structures--comprising rules, roles,
+    and relationships--that significantly influence how they operate. Gaining even a basic understanding of these
+    governance structures is key to using them more effectively and deliberately. Yet, many of the millions who
+    depend on these systems are unaware of the governance mechanisms at play or their own degree of autonomy within
+    them. In this talk, I will present methods to uncover invisible governance structures, illustrate the illusion
+    of control, and emphasize the importance of amplifying silenced voices to reshape both governance and our relationship
+    with technology and one another.
+  bio: Dr. Karrie Karahalios is a University Scholar and Professor of Computer Science at the University of Illinois
+    where she directs the Social Spaces Group, co-directs of the Center for Just Infrastructures and co-leads the
+    Community Data Clinic. Dr. Karahalios' research focuses on AI and community-centered computing. She studies
+    and builds socio-technical systems in the domains of algorithm justice, algorithmically-mediated social media
+    feeds, content-moderation systems, accessibility, group dynamics, and smart infrastructures to name a few. She,
+    with her colleagues introduced the concept of Algorithm Audits, and in 2016, she was one of several plaintiffs
+    on a suit filed by the ACLU against the US Attorney General arguing that the Computer Fraud and Abuse Act (CFAA)
+    is unconstitutional because it criminalizes audit testing research on algorithms that perpetuate discrimination
+    based on race and gender, especially in housing and employment.
+  date: '2025-04-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-04-04
+  photo: true
+- speaker: Magdalena Wojcieszak
+  affiliation: UC Davis
+  title: 'Interest-based and Ideological Biases in Online Content Consumption: Problems and Solutions'
+  abstract: Populism, polarization, misinformation, and wavering support for democratic norms are pressing threats
+    to many democracies. Although the sources of these threats are multifaceted, social media platforms and their
+    recommendation algorithms are often seen as the culprit. Many observers and scholars worry that platform algorithms
+    create filter bubbles and lead to rabbit holes of radicalization. In this presentation, I briefly mention four
+    projects that address these questions by merging computer science tools and methodologies with large-scale human
+    subjects work. First, I present a sock puppet-based audit of ideological biases on YouTube, which allows us
+    to systematically and at scale isolate the influence of the algorithm in recommendations to congenial and radical
+    content (Haroon et al., 2023, PNAS). Second, I argue that although most scholars worry about ideological biases
+    in recommender systems, interest-based biases are as -- if not more -- democratically consequential. The problem
+    is less that people consume "bad" political content (radical, unverified, or otherwise problematic), but that
+    most do not consume any at all (Wojcieszak et al., 2023; IJPP). I present two computational interventions, a
+    field experiment on Twitter and an over-time experiment using a browser extension for YouTube, which aimed to
+    incentivize citizen exposure to quality and diverse news and political content.
+  bio: Magdalena Wojcieszak (Ph.D. U. of Pennsylvania) is a Professor of Communication at UC Davis, a Researcher
+    at the U of Warsaw, Poland (PI ERC Consolidator NEWSUSE), an Affiliate Faculty in Computational Social Science,
+    and a Member of the Graduate Group in Computer Science at UC Davis. Previously, she directed ERC Starting Grant
+    EXPO at the U. of Amsterdam (2018-2023). Prof. Wojcieszak examines how people select (political) information
+    online, the effects of digital media on extremity, polarization, and (mis)perceptions, and algorithmic interventions
+    to increase recommendations to and consumption of verified political contents. She has (co-)authored ~90 articles
+    (incl. Science, Nature, Science Advances, PNAS), is the Associate Editor of Political Communication, is part
+    of the U.S. 2020 Facebook & Instagram Election Study and the Misinformation Committee at the Social Science
+    One. She has received awards for her teaching and research (including being elected the Fellow of the International
+    Communication Association).
+  date: '2025-04-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-04-11
+  photo: true
+- speaker: Mark Ackerman
+  affiliation: University of Michigan
+  title: A tentative mea culpa - a look backwards to help the next generation of CSCW researchers
+  abstract: In this talk, I will survey two research efforts of mine that began with best intentions, but slipped
+    sideways into having problematic (if not downright negative) effects in the world. I will discuss my activities
+    in the Platform for Privacy Preferences Project (P3P) as part of a World Wide Web effort and my activities in
+    expertise sharing. I do this partially as a mea culpa, but also to show the considerable caution that researchers
+    must try to have. I will also consider the role of regulation and governance in the United States, as well as
+    the canonical argument that we cannot hamper technical innovation. I promise to end on a happier note by considering
+    how viewing computing as an socio-technical problem has been a significant intellectual step.
+  bio: Mark Ackerman is the George Herbert Mead Collegiate Professor of Human-Computer Interaction and a Professor
+    in the School of Information and in the Department of Electrical Engineering and Computer Science at the University
+    of Michigan, Ann Arbor. His major research area is Human-Computer Interaction (HCI), primarily Computer-Supported
+    Cooperative Work (CSCW). He has published widely in HCI and CSCW, investigating expertise sharing (including
+    misinformation), collaborative information access, online knowledge communities, medical settings, and pervasive
+    environments. Mark is a member of the CHI Academy (HCI Fellow) and an ACM Fellow. Previously, Mark was a faculty
+    member at the University of California, Irvine, and a research scientist at MIT's Laboratory for Computer Science
+    (now CSAIL). Before becoming an academic, Mark led the development of the first home banking system, had three
+    Billboard Top-10 games for the Atari 2600, and worked on the X Window System's first user-interface widget set.
+    Mark has degrees from the University of Chicago, Ohio State, and MIT.
+  date: '2025-04-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-04-18
+  photo: true
+- speaker: Thomas Mullaney
+  affiliation: Stanford University
+  title: 'Radical Machines: Chinese Computing and the Birth of 21st-Century HCI'
+  abstract: "In 1989, a Chinese engineer made an audacious prediction: within his lifetime, Chinese would surpass\
+    \ English as the fastest computational language in the world, where 'with leisurely keystrokes, users will be\
+    \ able to reach or greatly outpace the speed of human speech.' Outlandish as this prognostication was, it has\
+    \ largely come true, with the fastest Chinese inputters reaching mind-boggling speeds of 221.9 characters per\
+    \ minute-or 3.7 Chinese characters every second.\n\nHow is this possible? For a person living between the years\
+    \ 1850 and 1950 ---the period examined in Stanford professor Thomas S. Mullaney's award-winning book, The Chinese\
+    \ Typewriter ---the idea of producing Chinese by mechanical means at a rate of over two hundred characters per\
+    \ minute would have been virtually unimaginable. Within Chinese telegraphy, dating back to the 1870s, operators\
+    \ maxed out at perhaps a few dozen characters per minute. In the heyday of mechanical Chinese typewriting, from\
+    \ the 1920s to the 1970s, the fastest speeds on record were just shy of eighty characters per minute (with the\
+    \ majority of typists operating at far slower rates). In the dawn of the modern Information Age, that is, Chinese\
+    \ was consistently one of the slowest writing systems in the world. \n\nWhat changed? How did a script so long\
+    \ disparaged as cumbersome and helplessly complex suddenly rival ---exceed, even ---computational typing speeds\
+    \ clocked in other parts of the world? Drawing from his new book, The Chinese Computer: A Global History of\
+    \ the Information Age (MIT Press), Mullaney charts out the history of computing in China, a terrain that remains\
+    \ unmapped despite China's present-day status as a global IT powerhouse."
+  bio: 'Thomas S. Mullaney is Professor of Chinese History at Stanford University, a Guggenheim Fellow, and the
+    recipient of Stanford''s highest award for excellence in teaching, the Gores Award. He is the author of The
+    Chinese Computer: A Global History of the Information Age (MIT), co-author of Where Research Begins (University
+    of Chicago Press, with Christopher Rea), The Chinese Typewriter: A History (MIT, winner of the Fairbank Prize),
+    and Coming to Terms with the Nation: Ethnic Classification in Modern China (UC Press), among other works. His
+    writings have appeared in Fast Company, MIT Technology Review, Quartz, the South China Morning Post, TechCrunch,
+    the Journal of Asian Studies, Technology & Culture, Foreign Affairs, and Foreign Policy. His work has been featured
+    in RadioLab, The Atlantic, the BBC, and in invited lectures at Google, Microsoft, Adobe, and more. He earned
+    his BA and MA from the Johns Hopkins University, and his PhD from Columbia University.'
+  date: '2025-05-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-05-09
+  photo: false
+- speaker: Timothy Bickmore
+  affiliation: Northeastern University
+  title: '[REMOTE] Beyond Words: Affordances of Embodiment in Automated Health Counselors'
+  abstract: As AI chatbots become increasingly common in healthcare, questions remain about how their embodiment—as
+    animated agents or humanoid robots—may shape patient experience and health outcomes. This talk explores the
+    unique communicative affordances of embodiment in automated health counseling, drawing on insights from HCI,
+    cognitive science, and behavioral health. Embodiment enables capabilities beyond verbal interaction offering
+    nonverbal channels for behavioral reinforcement, social presence, and relational behavior. Through gesture,
+    gaze, posture, proxemics, and touch, embodied agents can convey empathy, reinforce behavioral cues, and support
+    user motivation in ways that text- or speech-only chatbots cannot. I present findings from empirical studies
+    exploring a range of nonverbal behaviors in automated health counselors deployed in hospital bedside kiosks,
+    smartphones, VR, and humanoid robots for health interventions spanning inpatient and outpatient care, chronic
+    disease management, and health behavior promotion. I will discuss design implications for creating more engaging,
+    persuasive, and human-like health technologies.
+  bio: Timothy Bickmore is a Professor in the Khoury College of Computer Sciences at Northeastern University in
+    Boston. The focus of his research is on the development and evaluation of embodied conversational agents, virtual
+    and robotic, that emulate face-to-face interactions between health providers and patients, with a particular
+    focus on the emotional and relational aspects of these interactions that serve to establish therapeutic alliance
+    relationships. His work has been supported by multiple NSF and NIH grants to develop and evaluate agents in
+    automated health education and long-term health behavior change interventions. Prior to Northeastern, Dr. Bickmore
+    served as an Assistant Professor of Medicine at the Boston University School of Medicine. He received his Ph.D.
+    from MIT, doing his dissertation work in the Media Lab studying interactions between people and embodied conversational
+    agents in task contexts, such as healthcare, in which nonverbal and social-emotional behavior can be used to
+    improve outcomes.
+  date: '2025-05-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-05-16
+  photo: true
+- speaker: Dominik Moritz
+  affiliation: Carnegie Mellon University and Apple
+  title: Build less, design more (interactive systems)
+  abstract: Data science and machine learning demand innovative visualization approaches to handle the ever-increasing
+    size and complexity of data. Yet, this specialization has led to isolated systems that have limited purposes.
+    These monolithic systems take time to build, are hard to maintain, and have limited research purpose long term.
+    In this talk, I argue that the HCI and visualization research community could foster a more vibrant ecosystem
+    of tools by designing specifications and APIs and building composable systems on top of these declarative interfaces.
+    Composable visualization frameworks can empower data scientists, machine learning engineers, or other end users
+    to quickly create ephemeral data interfaces for their current needs. Specifications are intellectually challenging,
+    yet encourage vibrant ecosystems and more reproducible research.
+  bio: Dominik Moritz is on the faculty at Carnegie Mellon University where he co-directs the Data Interaction Group
+    (https://dig.cmu.edu/) at the Human-Computer Interaction Institute. His group’s research develops interactive
+    systems that empower everyone to effectively analyze and communicate data. Dominik also manages the visualization
+    team in Apple’s machine learning organization. His systems (Vega-Lite, Falcon, Draco, Voyager, and others) have
+    won awards at academic venues (e.g. IEEE VIS and CHI), are widely used in industry, and by the Python and JavaScript
+    data science communities. Dominik got his PhD from the Paul G. Allen School at the University of Washington,
+    where he was advised by Jeff Heer and Bill Howe.
+  date: '2025-05-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-05-23
+  photo: true
+- speaker: Geoff Kaufman
+  affiliation: Carnegie Mellon University
+  title: '[REMOTE] The "Embedded Design" Approach to Creating Persuasive Technologies and Immersive Experiences'
+  abstract: In creating persuasive technologies - interactions and experiences that aim to effect beneficial attitude
+    or behavior change in users - designers face several key challenges, not least of which is the very human response
+    to resist explicit attempts to persuade them. Likewise, in creating immersive experiences, such as games and
+    multimedia experiences, centering on serious topics, there can be an inherent tension between the goals of engaging
+    users with a fun, enjoyable experience and providing exposure to relevant persuasive content. In the past decade,
+    my colleagues, students, and I have developed a methodology for designing persuasive technologies that confronts
+    these challenges head-on by providing strategies for integrating persuasive messaging and mechanisms in a more
+    subtle, nuanced fashion that strikes a balance between engagement and impact. In my talk, I will use a variety
+    of projects from the past ten years, diverse both in their form (e.g., transformational games, communication
+    tools, VR environments, etc.) and focus (e.g., stereotypes and prejudice, community-building, political polarization,
+    etc.) to illustrate the Embedded Design approach, its applicability to an array of HCI design domains, and its
+    utility for engaging users with experiences intended to change their lives for the better.
+  bio: 'Geoff Kaufman (he/him) is the Robert E. Kraut Associate Professor of Social Computing in the Human-Interaction
+    Institute at Carnegie Mellon University. His research focuses on designing theoretically driven persuasive technologies
+    - including games, storytelling platforms, and tools/interfaces for mediated interaction - with specific prosocial
+    transformative goals, and  producing validated, generalizable frameworks and models for the design of persuasive
+    interventions. His work leverages his training as a social psychologist and centers on three interlinked goals
+    that, at their heart, entail an applied psychology approach to the design of prosocial interventions in the
+    space of justice and equity, namely: (1) reducing unconscious bias and promoting greater interpersonal/intergroup
+    empathy; (2) mitigating the negative impact of bias experienced by members of marginalized groups; and (3) promoting
+    more constructive, civil interactions between members of online communities. His research has received Best
+    Paper Awards at HCI and game research conferences, including CHI, CSCW, DiGRA, and Meaningful Play, and has
+    been profiled in media venues such as Entertainment Weekly, Wired, The Guardian, Huffington Post, Scientific
+    American, and Reader’s Digest.'
+  date: '2025-05-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-05-30
+  photo: true
+- speaker: Bjoern Hartmann
+  affiliation: Berkeley
+  title: HCI Systems in the Age of AI Code Generation
+  abstract: What are the implications of recent advances in code generation for the design and implementation of
+    future interactive systems? My group has been investigating this question in a number of different application
+    areas, from games that modify their behavior at runtime to tools that help physical therapists prescribe mixed-reality
+    exercises and programming environments for end users and experts. Along the way, we learned lessons about better
+    and worse uses of AI code generation, and developed techniques for guarding against (or at least dealing with)
+    errors and hallucinations. This talk will catalog these lessons and point to an agenda for future HCI systems
+    research.
+  bio: Bjoern Hartmann is an Associate Professor in EECS at UC Berkeley where he holds the Paul and Judy Gray Alumni
+    Presidential Chair in Engineering Excellence. He is broadly interested in tools to support human ingenuity,
+    across a number of domains including design, programming and engineering. He is a member of the CHI Academy
+    and his research has received numerous Best Paper Awards at top Human-Computer Interaction conferences. He completed
+    his PhD in Computer Science at Stanford University in 2009, and received degrees in Digital Media Design, Communication,
+    and Computer and Information Science from the University of Pennsylvania in 2002.
+  date: '2025-09-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-09-26
+  photo: true
+- speaker: Xiaochang Li
+  affiliation: Stanford
+  title: 'Computer Ears and Learning Machines: Speech Recognition, Language Models, and the Human-Computer Imagination'
+  abstract: 'Beginning in 1971, a small team of researchers at IBM began to divert the fields of speech recognition,
+    language processing, and artificial intelligence away from the simulation of human language processes and towards
+    a controversial new mandate: "to find the natural way for the machine to do it." In contrast to the prevailing
+    paradigm of AI research in the period, which sought to design computers to replicate the underlying mechanisms
+    of human perception, reasoning, and expertise, IBM''s Continuous Speech Recognition group reformulated speech
+    and language processing as a radically computational problem of large-scale, data-intensive, statistical pattern
+    recognition. This talk discusses the history of automatic speech recognition as a problem situated between artificial
+    intelligence and human-computer interaction, one that became pivotal in the precipitous rise and present-day
+    dominance of data-driven machine learning as a privileged and pervasive mode of computational knowledge.'
+  bio: 'Xiaochang Li is an Assistant Professor in the Department of Communication and affiliate faculty in the programs
+    in STS and Modern Thought and Literature. Her research examines questions surrounding the relationship between
+    information technology and knowledge production and its role in the organization of social life. Her forthcoming
+    book, Divination Engines: Natural Language Processing, Artificial Intelligence, and the Making of Algorithmic
+    Culture (University of Chicago Press, 2026) explores the history of automatic speech recognition and natural
+    language processing and how the problem of mapping communication to computation shaped the rise of big data,
+    machine learning, and related forms of algorithmic practice.'
+  date: '2025-10-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-10-03
+  photo: true
+- speaker: Alexandra Olteanu
+  affiliation: Microsoft Research
+  title: Reframing Responsible AI through the Lenses of Rigor and Human Agency
+  abstract: In this talk, I will first argue that by making the case e.g., for better documentation, for valid measurements
+    and more principled evaluation practices, for appropriately interrogating underlying assumptions and claims,
+    and for understanding impacts and limitations of AI systems, <em>what responsible AI offers and asks for is
+    greater scientific rigor</em>. Second, by examining the design and behavior of increasingly anthropomorphic
+    AI systems—along their far-reaching implications—I also argue that <em>centering human agency as the foundational
+    principle for developing AI responsibly</em> better foregrounds critical issues related to e.g., control, consent,
+    oversight, recourse or redress. Doing so would also further underscore why other key responsible AI principles
+    remain crucial—e.g., we want privacy and fairness because we want to preserve human dignity and autonomy, we
+    want transparency not for sake of transparency but to help uphold human agency.
+  bio: Alexandra Olteanu is a principal researcher at Microsoft Research Montreal, where she is part of the Fairness,
+    Accountability, Transparency, and Ethics (FATE) team, and an associate industry member at Mila. Her work routinely
+    unpacks and challenges practices and assumptions made when designing, evaluating, deploying or talking about
+    AI systems. Currently, her work is primarily related to 1) rigor in AI (with a focus on conceptual clarity,
+    measurement, and evaluation), and 2) human agency (with a focus on anthropomorphic AI systems’ design and behavior).
+    Before joining Microsoft Research, Alexandra was a Social Good Fellow at IBM's T.J. Watson Research Center,
+    and she holds a PhD from École Polytechnique Fédérale de Lausanne (EPFL), Switzerland. Alexandra has co-organized
+    tutorials/workshops at and has served as PC/SPC/AC for most major web, social media, and responsible AI conferences.
+    She has served as the inaugural co-chair of the Fairness, Accountability, Transparency and Ethics on the Web
+    track @ The 2023 Web Conference, and as the 2024 Program co-chair for the ACM Conference on Fairness, Accountability,
+    and Transparency (for which she has also been the longest serving steering committee member).
+  date: '2025-10-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-10-10
+  photo: true
+- speaker: Lydia Chilton
+  affiliation: Columbia
+  title: Building Control and Trust in Human-AI Systems via Shared Representations
+  abstract: 'Despite the power of generative AI, massive investments have yet to yield proportional productivity
+    gains. The issue is not capability but coordination: humans struggle to control AI outputs and hesitate to delegate
+    meaningful autonomy to systems they do not fully trust.
+
+
+    This talk presents an approach to building control and trust through shared representations -- explicit structures
+    that capture the deep organization of a solution and are interpretable by both humans and AI. When people and
+    AI co-develop these structures, they can iterate toward a common goal with greater alignment, transparency,
+    and confidence. I will demonstrate how deep structure can be extracted from examples and used to scaffold human-AI
+    systems that make interaction both more controllable and more trustworthy.'
+  bio: Lydia Chilton is an Associate Professor in the Computer Science Department at Columbia University. Her research
+    focuses on human-centered AI -- developing principles for  combining the best of human and AI abilities to enhance
+    design, innovation, and problem-solving. Projects include AI code synthesis for interactive app creation, interactive
+    animation authoring, creating media for journalism, helping scientists communicate their work to the public,
+    assisting farmers in adapting to climate change, and simulating human behavior to inform social policy decisions.
+  date: '2025-10-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-10-17
+  photo: true
+- speaker: Tianyi Zhang
+  affiliation: Purdue
+  title: 'Going Beyond Linear Conversation: Enhancing AI-assisted Programming via Mutual Grounding'
+  abstract: Large language models (LLMs) have transformed the way people write code. Yet current interactions with
+    LLMs in programming largely remain linear, where programmers issue prompts, the LLM passively produces responses,
+    and programmers continue with follow-up prompts in a back-and-forth cycle. Inspired by the grounding theory
+    in communication where humans iteratively establish a mutual understanding via repetition, clarification, and
+    emphasis, we explore how similar principles can enrich human-LLM interaction. In this talk, I will present methods
+    that enable the LLM to explain its generated code and ask clarification question and also enable humans to emphasize
+    important instructions via attention steering. I will also demonstrate how these methods improve programming
+    productivity, foster trust, and enhance the overall programming experience across multiple settings.
+  bio: Tianyi Zhang is a Tenure-Track Assistant Professor of Computer Science at Purdue University. He leads the
+    Human-Centered Software Systems Lab, where his group develops intelligent systems that synergize human expertise
+    with machine intelligence, with a particular focus on improving programming productivity and the robustness
+    and safety of modern software. His work has been recognized with multiple NSF awards (including an NSF Career
+    Award), an Amazon Research Award, and a Best Paper Honorable Mention Award from CHI 2022. His recent work on
+    ChatGPT's capability to answer programming questions has been featured in multiple media outlets, e.g., ZDNet,
+    PC Magazine, The Register, CNBC, etc.
+  date: '2025-10-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-10-24
+  photo: true
+- speaker: Lining Yao
+  affiliation: Berkeley
+  title: What Is a (Future) Designer?
+  abstract: 'What is a designer today, and what will the designer of tomorrow become? In an era of ecological and
+    societal urgency and possibility—where the biotic meets the abiotic, the virtual merges with the physical, and
+    artificial collides with physical intelligence—design can no longer be confined to products or interfaces. Instead,
+    it is transforming into a boundary-crossing practice that orchestrates science, engineering, and art in harmony.
+    Lining argues that design, as a way of thinking and acting, uniquely holds this power to integrate knowledge,
+    methods, and creativity across disciplines.
+
+    Through the lens of morphing matter—bio-derived, reconfigurable, and sustainable materials capable of sensing,
+    actuation, and computation, and a central area of exploration in Lining Yao''s lab—this talk examines how design
+    can transcend traditional categories to shape emerging technologies and ecological futures.
+
+
+    Case studies in food, forests, robotics, and engineering materials highlight how designers must become environmentally
+    responsible, data-driven, and capable of co-designing with AI. They must hold “dual citizenship,” moving fluently
+    between the physical and digital worlds, and break boundaries—merging product, interface, architecture, landscape,
+    and even natural and artificial life. Rather than becoming obsolete, the designer of the future will be a catalyst
+    for transformation, asking radically different questions and paving unprecedented paths toward sustainable,
+    intelligent, and meaningful futures.'
+  bio: Lining Yao is an Assistant Professor of Mechanical Engineering at the University of California, Berkeley,
+    where she directs the Morphing Matter Lab (https://morphingmatter.org). She also holds courtesy appointments
+    with the Human-Computer Interaction Institute at Carnegie Mellon University. Dr. Yao's research explores how
+    active and morphing materials and structures can advance sustainable and responsive design for both planetary
+    and human well-being. Her work spans the discovery of novel morphing mechanisms, the development of computational
+    design and fabrication pipelines, and the creation of adaptive material systems that embed responsiveness into
+    everyday life. Her projects have been supported by major funding agencies including an NSF CAREER Award, the
+    Department of Defense MURI, and the NSF Growing Convergent Research (GCR) program, as well as several prestigious
+    fellowships and chair appointments. She has published in Nature, Science Advances, and leading ACM venues, and
+    her research has been featured in The New York Times, CNN, Wired, National Geographic, BBC, and other international
+    media. Dr. Yao received her Ph.D. from the MIT Media Lab in 2017. Before joining UC Berkeley, she was a tenure-track
+    faculty member at Carnegie Mellon's Human-Computer Interaction Institute. She is co-founder of the MorphingMatter4Girls
+    Initiative, a Wired UK Fellow, a board director of the 4D Printing Society, a core faculty of the Berkeley Institute
+    for Robot Design, and an appointed eco-design instructor with the United Nations Industrial Development Organization.
+  date: '2025-10-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-10-31
+  photo: true
+- speaker: Aditya Vashistha
+  affiliation: Cornell
+  title: Towards Globally Equitable AI
+  abstract: AI has the power to drive meaningful change, but its benefits have remained concentrated among privileged
+    communities in the West, which account for only a small fraction of the global population. Even conversations
+    about AI risks are rooted in Western contexts, despite AI's widespread use across the world. Consequently, current
+    AI technologies not only lack representation of diverse non-Western cultures and languages, but also perpetuate
+    harmful stereotypes about people in these cultures.  This talk will examine these challenges through case studies
+    of my work with people with disabilities, women, and emerging users of AI-based technologies in the Global South.
+    I will highlight both the promises and pitfalls of existing AI systems, illustrating how they often fail those
+    who are most marginalized. By centering these overlooked perspectives, I will discuss pathways for designing
+    AI technologies that are more inclusive, representative, and equitable on a global scale.
+  bio: Aditya Vashistha is an Assistant Professor of Computing and Information Science at Cornell University, where
+    he directs the Cornell Global AI Initiative, an interdisciplinary, university-wide effort to integrate global
+    perspectives into the design, development, evaluation, and governance of AI. His research builds and studies
+    AI technologies that advance equity and improve socioeconomic outcomes for marginalized communities. His work
+    has led to widely used systems impacting over 300,000 people in South Asia and Sub-Saharan Africa, earning multiple
+    best paper awards. His work has been recognized with prestigious accolades, including the Facebook Access Innovation
+    Prize, the UW College of Engineering Award, the Meta Fellowship, Google Faculty Award, Microsoft Faculty Award,
+    and the President’s and Provost’s Faculty Award for Excellence in Research, Teaching, and Service at Cornell.
+    He holds a Ph.D. in Computer Science from the University of Washington, where his dissertation received the
+    William Chan Memorial Dissertation Award and the WAGS/ProQuest Innovation in Technology Award.
+  date: '2025-11-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-11-07
+  photo: true
+- speaker: Cuong Nguyen
+  affiliation: Adobe Research
+  title: Building AI-Powered Tools for Editable Visual Effects
+  abstract: Generative AI (GenAI) has transformed visual effect design. Complex motion and depth cues effects that
+    are traditionally difficult to produce can now be created with just text prompts. However, most GenAI tools
+    focus on generating finished pixels, often leaving designers with static outputs that are difficult to modify
+    or repurpose.<br>AI-powered effect design tools should not just generate pixels, they should generate possibilities
+    and unlock iterative explorations. In this talk, I will share some recent research on empowering 2D graphics
+    designers to craft advanced motion and depth effects. I will show how AI-driven automation of key visual tasks
+    can streamline effect authoring workflows without sacrificing creative control.
+  bio: Cuong Nguyen is a Senior Research Scientist at Adobe Research in San Francisco, specializing in Human-Computer
+    Interaction with a focus on motion graphics, VR/AR, and video editing. His current research explores combining
+    HCI principles with frontier models to build useful, reliable, and intelligent creative assistants. His work
+    has been published in premier venues such as ACM CHI, UIST, and CSCW, with three papers receiving Best Paper
+    Honorable Mention awards. These research efforts have led to several successful technology transfers, bringing
+    VR and motion graphics features to Adobe Premiere Pro, After Effects, and Adobe Express.
+  date: '2025-11-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-11-14
+  photo: true
+- speaker: Max Kreminski
+  affiliation: UC Santa Clara, Mid Journey
+  title: Tracing and Shaping Paths in Design Space
+  abstract: It's notoriously difficulty to evaluate interfaces intended to support creative work – but as software
+    creative tools proliferate, the importance of understanding whether and how these tools support user creativity
+    continues to grow. In this talk, I discuss several related approaches to making sense of user interactions with
+    creativity support tools. I focus in particular on how AI-supported evaluation methods can help us illuminate
+    a design tool's expressive range; trace user trajectories through design space; and potentially even intervene
+    to shape these trajectories while the interaction is still unfolding.
+  bio: Max Kreminski is a human-computer interaction researcher focused on designing expressive and approachable
+    computational systems to support creative work and play. Their research has been featured in outlets such as
+    The New Yorker, New Scientist, and The Verge; published and exhibited at top HCI and AI conferences, including
+    CHI, UIST, and NeurIPS; and honored with a variety of awards, including the Best Paper award at the ACM Conference
+    on Creativity & Cognition. Max currently directs the Storytelling Lab at Midjourney and previously served as
+    an assistant professor at Santa Clara University.
+  date: '2025-12-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2025-12-05
+  photo: true

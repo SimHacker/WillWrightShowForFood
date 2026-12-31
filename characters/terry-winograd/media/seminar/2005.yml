@@ -1,0 +1,937 @@
+# The Stanford HCI seminar (CS547), 2005: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2005
+talks:
+- speaker: Meredith Ringel Morris
+  affiliation: Stanford CS Dept.
+  title: Tabletop Interfaces
+  abstract: "<p>Computationally-enhanced tables are an emerging technology that have the \r\n    potential to enhance\
+    \ face-to-face group activities. Designing interfaces and \r\n    interaction techniques for this novel class\
+    \ of devices is a challenging area \r\n    of HCI research.</p>\r\n  <p>Interactive tabletops offer benefits\
+    \ in many application areas -- in my talk, \r\n    I will present prototypes from several domains, including:</p>\r\
+    \n  <ul>\r\n    <li>TeamTag - a productivity application for bio-diversity researchers that \r\n      supports\
+    \ labeling and searching through digital photographs</li>\r\n    <li>La Mesa de Clasificacion - an educational\
+    \ application for foreign-language \r\n      learners</li>\r\n    <li>SoundTracker - an entertainment application\
+    \ supporting group music-browsing</li>\r\n  </ul>\r\n  <p>I will discuss the design challenges presented by\
+    \ tabletop interfaces, such \r\n    as orienting information on the horizontal surface, coordinating the actions\
+    \ \r\n    of multiple users, and balancing individual and group needs. I will then describe \r\n    the ways\
+    \ in which our prototype systems meet these challenges, as well as \r\n    presenting the results of studies\
+    \ evaluating the interaction solutions offered \r\n    by these applications.</p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b><a href=\"http://www.stanford.edu/%7Emerrie/\">Merrie Ringel Morris</a></b> \r\n    is a\
+    \ Ph.D. student in the Stanford HCI Group. She received an MS in computer \r\n    science from Stanford University\
+    \ and a BS in computer science from Brown University. \r\n    Merrie has also done research at AT&T Labs, Microsoft\
+    \ Research, and Mitsubishi \r\n    Electric Research Labs..</P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www.stanford.edu/%7Emerrie/
+  date: '2005-01-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-01-07
+  photo: true
+- speaker: Tessa Lau
+  affiliation: IBM T.J. Watson Research
+  title: 'Adaptive User Interfaces: Design Challenges for HCI'
+  abstract: "<p>When it comes to software, one size does not fit all. Different users employ \r\n    the same software\
+    \ for a variety of different tasks. Yet regardless of whether \r\n    a user does a task five times, or a thousand\
+    \ times, the software remains unchanged. \r\n    Why can't software learn from the people using it, and customize\
+    \ itself for \r\n    a better fit?</p>\r\n  <p>My work explores the use of artificial intelligence techniques\
+    \ to design \r\n    adaptive interfaces. These intelligent interfaces leverage knowledge about \r\n    users\
+    \ and their tasks to provide a better experience for users. Specifically, \r\n    my work focuses on the use\
+    \ of programming by demonstration to enable end users \r\n    to customize applications and automate repetitive\
+    \ tasks simply by demonstrating \r\n    what the system should do.</p>\r\n  <p>However, adaptive user interfaces\
+    \ raise a new set of design challenges for \r\n    HCI, especially concerning issues of trust and understandability.\
+    \ In this \r\n    talk, I discuss the challenges in designing intelligent interfaces, illustrated \r\n    with\
+    \ examples drawn from programming by demonstration systems.<br>\r\n  </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b><a href=\"http://tlau.org/\">Tessa Lau</a></b> is a Research Staff Member \r\n    at IBM's\
+    \ T.J. Watson Research Center, where she pursues research in intelligent \r\n    user interfaces: using artificial\
+    \ intelligence to improve human-computer interaction \r\n    by building tools that adapt and learn from human\
+    \ use. Before joining IBM, \r\n    Tessa completed a Ph.D. in computer science at the University of Washington\
+    \ \r\n    in 2001. In addition to her research, Tessa's interests include gadgets, games, \r\n    textiles,\
+    \ and supporting women in technology.</P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://tlau.org/
+  date: '2005-01-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-01-14
+  photo: true
+- speaker: Ian Smith
+  affiliation: Intel Research Seattle
+  title: Social Mobile Applications, Location Privacy, and the capital of Nevada
+  abstract: "<p>In this talk, I'll discuss a research trajectory that we have been pursuing \r\n    at Intel Research\
+    \ Seattle. This trajectory is \"social, mobile applications\" \r\n    or, perhaps more colloquially, \"applications\
+    \ that don't support a specific \r\n    work task and can be used just about anywhere.\" I'll talk through what\
+    \ \r\n    this area of research is, the context of the work at Intel Research Seattle \r\n    into large-scale\
+    \ location systems, and some experiments we have done, are \r\n    doing, and are planning to do. A significant\
+    \ portion of the talk will be dedicated \r\n    to the privacy issues that come up (or don't come up) as one\
+    \ deploys location-aware \r\n    applications to mobile platforms people use in their daily lives.<br>\r\n \
+    \ </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b><a href=\"http://www.intel.com/research/exploratory/i_smith.htm\">Ian Smith</a></b> \r\n\
+    \    is a senior researcher at the Intel Research Seattle lab in Seattle, Washington. \r\n    His work focuses\
+    \ on having a big bowl of ubicomp technology, social science, \r\n    and some software engineering. Stir vigorously\
+    \ and don't forget to drizzle \r\n    on some privacy. He previously stirred the pot at the Palo Alto Research\
+    \ Center \r\n    in Palo Alto, California. He was granted a Ph.D. and a chef's hat from the \r\n    Georgia\
+    \ Institute of Technology in 1998.</P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www.intel.com/research/exploratory/i_smith.htm
+  date: '2005-01-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-01-21
+  photo: true
+- speaker: Margaret Morris
+  affiliation: Intel Research Seattle
+  title: Embedded Health Assessment
+  abstract: "<p>Embedded assessment is a new approach to early disease detection intended \r\n    to overcome delays\
+    \ that result from clinical practices and individual avoidance. \r\n    In this approach, health assessment\
+    \ is embedded into the environments of daily \r\n    life, as well as into applications that help people prevent\
+    \ and compensate \r\n    for illness. This approach leverages the capabilities of pervasive computing \r\n \
+    \   for continuous and contextually sensitive data collection. I will discuss \r\n    embedded assessment in\
+    \ the context of Intel's Proactive Health. We are currently \r\n    studying ubiquitous computing platforms\
+    \ for assessing and supporting social \r\n    health in older adults. These systems include wireless sensor\
+    \ networks to \r\n    measure social interaction and dynamic visualizations of this data. The behavioral \r\n\
+    \    feedback displays, which are in the homes of elders and their caregivers for \r\n    a month phase of the\
+    \ study, are intended to motivate social interaction and \r\n    to help participants see the dynamic qualities\
+    \ of psychosocial health. Case \r\n    examples will be used to illustrate hypotheses and emerging findings.\
+    \ I will \r\n    conclude with some embedded assessment concepts developed in collaboration \r\n    with the\
+    \ MIT House_n..<br>\r\n  </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b><a href=\"http://www.intel.com/research/people/bios/morris_m.htm\">Margaret \r\n    Morris</a></b>\
+    \ is a Senior Researcher in the Proactive Health group at Intel. \r\n    Margie identifies health needs through\
+    \ ethnographic studies and works with \r\n    an interdisciplinary team to develop and evaluate technology prototypes.\
+    \ Margie \r\n    is a clinical psychologist with expertise in the study of health outcomes \r\n    and person-environment\
+    \ relationships. In her health research, she has evaluated \r\n    the benefit of numerous psychological and\
+    \ medical interventions on mental \r\n    and physical wellbeing. She has examined the way self-concepts change\
+    \ with \r\n    age and illness, and developed a novel assessment technique using network \r\n    modeling to\
+    \ depict the influence of illness on self-schemas. In her person-environment \r\n    research, Margie has studied\
+    \ the way that people respond to and shape the \r\n    environment, broadly defined to include ecology, architecture\
+    \ and technology. \r\n    Her dissertation examined the effect of sunlight on feelings of physical comfort \r\
+    \n    and social connectedness. She has also studied personality expression in professional \r\n    and personal\
+    \ environments and behavioral adaptation to workspaces. While working \r\n    in Sapient’s Experience Modeling\
+    \ group, her research focused on technology \r\n    adoption and consumer experience.</P>\r\n  <p></p>\r\n \
+    \ <P>"
+  speaker_url: http://www.intel.com/research/people/bios/morris_m.htm
+  date: '2005-01-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-01-28
+  photo: true
+- speaker: danah boyd
+  affiliation: UC Berkeley SIMS
+  title: 'Revenge of the Social Network: Lessons from Friendster'
+  abstract: "<P>Social networking is a fundamental feature of all social software. From blogrolls \r\n    to Buddylists,\
+    \ people have learned to negotiate implicit networks in everyday \r\n    digital interaction. Yet, in a re-popularization\
+    \ of a 1997 fad, social networking \r\n    has achieved popular and technological prominence in its explicit\
+    \ form. Dozens \r\n    of sites have emerged to address how social networks can help people connect \r\n   \
+    \ to have sex, find jobs, sell cars, and waste inordinate amounts of time.</P>\r\n  <P>Embedded in the culture\
+    \ of social networks is an increasing tension between \r\n    the creators and the users as each are unaware\
+    \ of the expectations and motivations \r\n    of the other. In what ways are these sites intended to model offline\
+    \ behavior? \r\n    How do the technological shifts create a shift in social behavior? Does current \r\n   \
+    \ social theory properly explain the emerging behaviors or must new theories \r\n    be developed that challenge\
+    \ the current?</P>\r\n  <P>Drawing from ethnographic research on Friendster and other social networking \r\n\
+    \    sites, this talk will address the tensions that have emerged between creators \r\n    and users as both\
+    \ work to understand the emerging social and technological \r\n    boundaries. Although technological solutions\
+    \ are often proposed to solve unexpected \r\n    social behavior, it is precisely this behavior that teaches\
+    \ us the most about \r\n    our social and technical frameworks.<br>\r\n  </P>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><a href=\"http://www.danah.org/\">danah boyd</a> is a Ph.D. student in Information \r\n   \
+    \ Management and Systems (SIMS) at the University of California, Berkeley. She \r\n    received an MS in sociable\
+    \ media from MIT Media Lab and a BA in computer science \r\n    from Brown University. She studies how people\
+    \ negotiate their presentation \r\n    of self in mediated social contexts to an unknown audience. Recently,\
+    \ her \r\n    work has focused on Friendster, blogging, mobile technologies and youth culture.</P>\r\n  <p></p>\r\
+    \n  <P>"
+  date: '2005-02-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-02-04
+  photo: true
+- speaker: Aaron Marcus
+  affiliation: Aaron Marcus and Associates
+  title: 12 Myths of Mobile User-Interface Design
+  abstract: "<P>Developers share many illusions and delusions about mobile-device user-interface \r\n    design.\
+    \ In the UI development world, there are many assumptions or myths floating \r\n    around about the future\
+    \ of mobile devices. Myths are useful in civilizations. \r\n    They summarize inherited wisdom and guide us\
+    \ to the future. Some become obsolete, \r\n    like the ones about the flat earth and the sun as the center\
+    \ of the universe. \r\n    Let's make sure our ideas about mobile device UI design remain fresh and useful.A\
+    \ \r\n    35-year veteran of user-interface design pops a few conceptual balloons and \r\n    puts a few new\
+    \ twists on others. </P>\r\n  <ul>\r\n    <li>Myth: Users want power and aesthetics. Features are everything.</li>\r\
+    \n    <li>Myth: What we really need is a Swiss army knife.</li>\r\n    <li>Myth: 3G is here!</li>\r\n    <li>Myth:\
+    \ Focus groups and other traditional market analysis tools are the \r\n      best way to determine user needs.</li>\r\
+    \n    <li>Myth: If it works in Silicon Valley, it will work anywhere.</li>\r\n    <li>Myth: The killer app will\
+    \ be games, --er, no, I mean, horoscopes, or--</li>\r\n    <li>Myth: Mobile devices will essentially be phones,\
+    \ organizers, or combinations, \r\n      with maybe music/video added on.</li>\r\n    <li>Myth: The industry\
+    \ is converging on a UI standard.</li>\r\n    <li>Myth: Highly usable systems are just around the corner.</li>\r\
+    \n    <li>Myth: One underlying operating system will dominate.</li>\r\n    <li>Myth: Mobile devices will be\
+    \ free-or nearly free.</li>\r\n    <li>Myth: Advanced data-oriented services are just around the corner.</li>\r\
+    \n  </ul>\r\n  <p>As mobile devices continue to proliferate, UI and software developers need \r\n    to work\
+    \ together to make the most useful, useful, and appealing products and \r\n    systems. Keeping in mind the\
+    \ difference between myths and misconceptions may \r\n    help developers to design UIs that show the right\
+    \ things, in the right way, \r\n    at the right time, to the right people. We'll all benefit.</p>\r\n  <p>This\
+    \ lecture is based on Mr. Marcus' article, \"12 myths of Mobile UI \r\n    Design,\" written for Software Develpment\
+    \ Magazine, May 2003. The images \r\n    and themes have been continuously updated as the industry develops\
+    \ , and Mr. \r\n    Marcus has presented versions of this lecture at CHI 2004, APCHI 2004, and \r\n    NORDICHI\
+    \ 2004.<br>\r\n  </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P>Aaron Marcus is the founder and President of Aaron Marcus and Associates, \r\n    Inc. (AM+A).\
+    \ A graduate in physics from Princeton University and in graphic \r\n    design from Yale University, in 1967\
+    \ he became the world's first graphic designer \r\n    to be involved fulltime in computer graphics. In the\
+    \ 1970s he programmed a \r\n    prototype desktop publishing page layout application for the Picturephone \r\
+    \n    (tm) at AT&T Bell Labs, programmed virtual reality spaces while a faculty \r\n    member at Princeton\
+    \ University, and directed an international team of visual \r\n    communicators as a Research Fellow at the\
+    \ East-West Center in Honolulu. In \r\n    the early 1980s he taught at the University of California/Berkeley,\
+    \ was a \r\n    Staff Scientist at Lawrence Berkeley Laboratory, founded AM+A.</P>\r\n  <P>Mr. Marcus has written\
+    \ over 150 articles; written/co-written five books, \r\n    including (with Ron Baecker) Human Factors and Typography\
+    \ for More Readable \r\n    Programs (1990), Graphic Design for Electronic Documents and User Interfaces \r\n\
+    \    (1992), and The Cross-GUI Handbook for Multiplatform User Interface Design \r\n    (1994) all published\
+    \ by Addison-Wesley; contributed chapters/case studies \r\n    to seven books of user-interface design, information\
+    \ appliances, and culture, \r\n    including three industry Handbooks; and serves on the editorial/advisory\
+    \ boards \r\n    of five industry publications, including Interactions and User Experience.</P>\r\n  <p></p>\r\
+    \n  <P>"
+  speaker_url: http://www.amanda.com/people/staff/staff_f.html
+  date: '2005-02-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-02-11
+  photo: true
+- speaker: Asaf Degani
+  affiliation: Nasa AMES Research
+  title: Taming HAL
+  abstract: "<p>Machines are an integral part of our lives, from alarm clocks that awaken \r\n    us in the morning\
+    \ to computers, information systems, and automated control \r\n    systems. Most of our interactions with these\
+    \ machines are problem-free, but \r\n    more often than we would like, they can be irritating and confusing.\
+    \ This \r\n    is frequently harmless, such as a VCR recording the wrong show, but when it \r\n    involves\
+    \ critical systems like medical devices, navigation systems, and autopilots--it \r\n    can be a matter of life\
+    \ or death. In this presentation, which is based on \r\n    my new book, <a href=\"../../Resources/taming-hal.pdf\"\
+    >Taming HAL</a>, I will \r\n    explain the kind of miscommunications that frequently occur between humans \r\
+    \n    and machines by delineating the differences between models of machine behavior \r\n    and models of (user)\
+    \ tasks and processes. I will present several examples, \r\n    from consumer electronic and medical devices\
+    \ to ship navigation and modern \r\n    autopilot design, in order to illustrate fundamental interface and interactions\
+    \ \r\n    problems that can plague systems. Using examples from 2001: A Space Odyssey, \r\n    I will show parallels\
+    \ between HAL's dangerous behavior and current automation \r\n    design.<br>\r\n    <br>\r\n  </p>\r\n  <p></p>\r\
+    \n  <p></p>\r\n  <p>"
+  bio: "</p>\r\n  <p>Asaf Degani is a research scientist at Code IC (NASA Ames Research Center). \r\n    Working\
+    \ at Ames since 1989, he has conducted observational and simulation \r\n    experiments on human factors aspects\
+    \ of cockpit design, procedure usage and \r\n    development, and automated decision aids. His current research\
+    \ work is on \r\n    development of interface design methodologies for controlling automated systems \r\n  \
+    \  (e.g., the next generation Mars rovers), and mathematical approaches for analysis \r\n    and design for\
+    \ emergency/abnormal procedures (used by pilots of commercial \r\n    aircraft). He holds a maritime master\
+    \ ticket, a private pilot license, and \r\n    a Ph.D. in Industrial and Systems Engineering from Georgia Tech.</p>\r\
+    \n  <p></p>\r\n  <p>"
+  speaker_url: http://human-factors.arc.nasa.gov/IHpersonnel/people/asaf_degani.html
+  date: '2005-02-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-02-18
+  photo: true
+- speaker: Ken Goldberg
+  affiliation: UC Berkeley
+  title: Networked Robots
+  abstract: "<p>This talk presents new results on robots collaboratively controlled by humans \r\n    via networks\
+    \ such as the Internet. The Tele-Actor is a system that combines \r\n    a human agent with distributed audience\
+    \ control for applications ranging from \r\n    distance learning to journalism to entertainment and gaming.\
+    \ I'll describe \r\n    our experience with a series of field tests, architectures, technologies, \r\n    and\
+    \ applications, including an unsupervised scoring algorithm that automatically \r\n    computes and rewards\
+    \ \"leadership\" behavior among players.</p>\r\n  <p>In the second half of the talk, I'll discussed networked\
+    \ robotic cameras. \r\n    Newly available robotic cameras offer pan, tilt, and extreme zoom capabilities \r\
+    \n    with built-in network servers at low cost. I'll describe a recent project \r\n    where we installed such\
+    \ a camera at Sproul Plaza at UC Berkeley to raise questions \r\n    about privacy in public spaces. Such camera\
+    \ motivate the Single Frame Selection \r\n    (SFS) problem, where n users share control of a single robotic\
+    \ camera.</p>\r\n  <p>I'll present several algorithms, O(n^2 m) for a set of m zoom \r\n    levels, and O((n\
+    \ + 1/\\epsilon^3) log^2 n) for an infinite set of zoom \r\n    levels. The algorithms can be distributed to\
+    \ run in O(n m) time at \r\n    each client and in O(n \\log n) time at the server.</p>\r\n  <p>Dez Song, Judith\
+    \ Donath, Sariel Har-Peled, Vladlen Koltun, and Frank van \r\n    der Stappen have contributed to this work.<br>\r\
+    \n  </p>\r\n  <p></p>\r\n  <p></p>\r\n  <p>"
+  bio: "</p>\r\n  <p><b><a href=\"http://www.ieor.berkeley.edu/%7Egoldberg\">Ken Goldberg</a></b> \r\n    is Professor\
+    \ of IEOR and EECS at UC Berkeley. His research addresses robot \r\n    manipulation, geometric algorithms for\
+    \ automation, and networked robots. More \r\n    information and online projects are linked from <a href=\"\
+    http://www.ieor.berkeley.edu/%7Egoldberg\">www.ieor.berkeley.edu/~goldberg</a>.</p>\r\n  <p></p>\r\n  <p>"
+  speaker_url: http://www.ieor.berkeley.edu/%7Egoldberg
+  date: '2005-02-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-02-25
+  photo: true
+- speaker: Gaile Gordon||John Woodfill
+  affiliation: Tyzx Inc.||Tyzx Inc.
+  title: Networks of Smart 3D sensors
+  abstract: "<p>Of all our human senses, we rely most on our sense of sight to interact with \r\n    the world.\
+    \ As we incorporate embedded processors into everyday products to \r\n    make them more intelligent, we can\
+    \ imbue them as well with this powerful capability. \r\n    To date, however, machine vision has only achieved\
+    \ success in manufacturing \r\n    facilities where lighting and scene variation are strictly controlled. Seeing\
+    \ \r\n    in the real world is harder.</p>\r\n  <p>The challenge to seeing is to view the world in real-time\
+    \ in three dimensions \r\n    and color. Technology developed by Tyzx performs the task on a single IC, \r\n\
+    \    the DeepSea, at rates that outstrip the fastest CPUs.</p>\r\n  <p>Embedding the DeepSea with commodity\
+    \ CMOS imagers and a general-purpose processor \r\n    creates a smart 3D sensor. Smart 3D sensors enable new\
+    \ applications from automotive \r\n    obstacle avoidance and occupant sensing to new interactive video games.\
+    \ Networks \r\n    of smart 3D sensors create a distributed, self-configuring, scalable sensor \r\n    capable\
+    \ of observing and integrating events over a large area. Such networks \r\n    can be used to track people in\
+    \ large, crowded, dynamic environments such as \r\n    airports.<br>\r\n  </p>\r\n  <p></p>\r\n  <p></p>\r\n\
+    \  <p>"
+  bio: "</p>\r\n  <p>Gaile Gordon is Vice President of Advanced Development and a founder of Tyzx. \r\n    Prior\
+    \ to Tyzx, she led research on visual person tracking at Interval Research \r\n    Corporation. This work at\
+    \ Interval, along with the development of ground breaking \r\n    high speed stereo vision hardware by co-founder\
+    \ John Woodfill, form the core \r\n    of current Tyzx 3D imaging technology. Previously Gaile was at TASC,\
+    \ Inc. \r\n    where she was the Principal Investigator of a DARPA research contract focused \r\n    on 3D face\
+    \ recognition. She holds a Bachelors and Masters Degree in Computer \r\n    Science and Engineering from MIT\
+    \ and a PhD from Harvard in Computer Vision. \r\n  </p>\r\n  <p>Dr. John Woodfill initiated and led Interval's\
+    \ research on computational \r\n    stereo vision. He is known for his research in frame-rate depth and motion\
+    \ \r\n    vision for systems that work in the real world. This focus has led to patented, \r\n    stereo vision\
+    \ hardware that is at the core of our 3D imaging technology. The \r\n    current realization of this hardware\
+    \ represents orders of magnitude more computational \r\n    ability and lower cost than competing stereo computation\
+    \ engines. His thesis \r\n    work resulted in interactive robotic systems that tracked people (and cats) \r\
+    \n    in unstructured environments based solely on estimates of optical flow. Dr. \r\n    Woodfill was previously\
+    \ a consultant at Xerox PARC and SRI, and a Visiting \r\n    Scientist at the IBM Science Center in Heidelberg,\
+    \ Germany. He was also a \r\n    member of the original team that developed the INGRES relational database \r\
+    \n    system at UC Berkeley. He holds a dual AB degree from UC Berkeley in Computer \r\n    Science and Philosophy,\
+    \ and an MS degree and PhD from Stanford in Computer \r\n    Vision. </p>\r\n  <p></p>\r\n  <p>"
+  speaker_url: http://www.tyzx.com/Team.shtml
+  date: '2005-03-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-03-04
+  photo: true
+- speaker: Milton Chen||Erica Chuang
+  affiliation: VSee Lab||VSee Lab
+  title: 'How to Change the World and be Home for Dinner: The art, science, and myths of videoconferencing'
+  abstract: "<p>Existing videoconferencing systems often distort conversational cues such \r\n    that the person,\
+    \ rather than the medium, is viewed with negative attributes. \r\n    For example, a delayed response due to\
+    \ video transmission may cause the person \r\n    to be viewed as slow. Lip movements not synchronized with\
+    \ speech due to video \r\n    compression may cause the person to be viewed as less credible. And difficulties\
+    \ \r\n    with eye contact due to camera placement may cause the person to be viewed \r\n    as unfriendly.\
+    \ The power of \"bad\" video to do \"harm\" is \r\n    one of the fundamental reasons that videoconferencing\
+    \ is still not ubiquitous \r\n    despite its introduction by AT&T in 1927.</p>\r\n  <p>In this talk, we will\
+    \ describe experiments conducted at Stanford University \r\n    on the characteristics of \"bad\" video and\
+    \ methods to overcome these \r\n    factors. We will introduce VSee, the videoconferencing software based on\
+    \ these \r\n    discoveries. Next, we will describe United Nation's deployment of VSee in \r\n    Indonesia\
+    \ for tsunami relief, Department of Defense's deployment of VSee in \r\n    Iraq and Afghanistan, and telework\
+    \ consortium's remote office experiments. \r\n    Lastly, we will challenge some common myths of videoconferencing.<br>\r\
+    \n  </p>\r\n  <p></p>\r\n  <p></p>\r\n  <p>"
+  bio: "</p>\r\n  <p><a href=\"http://graphics.stanford.edu/%7Emiltchen/\">Dr. Milton Chen</a> is \r\n    the Chief\
+    \ Technology Officer of <a href=\"http://www.vseelab.com\">VSee Lab</a>. \r\n    Milton's pioneering research\
+    \ at Stanford University has shown why videoconferencing \r\n    has failed to become ubiquitous despite billions\
+    \ in investments since 1927. \r\n    His unique insight in how to make video communication an everyday experience\
+    \ \r\n    has led to more than 30 invited talks to major research institutions around \r\n    the world. Milton\
+    \ received a bachelor's degree in Computer Science from UC \r\n    Berkeley and a PhD in Electrical Engineering\
+    \ from Stanford University.</p>\r\n  <p>Dr. Erika Chuang is a research scientist at VSee Lab. Her research interests\
+    \ \r\n    include video mediated communication, computer vision, computer graphics, \r\n    and machine learning,\
+    \ in particular the study of human facial expressions \r\n    and body language and their application in computer\
+    \ animation, humancomputer \r\n    interaction, and multimedia. Erika received her BS/MEng degrees in EECS from\
+    \ \r\n    MIT, and a PhD from Stanford University. Prior to joining VSee, she worked \r\n    on acquiring 3D\
+    \ facial models, for virtual conferencing at HP and for special \r\n    effects at Disney Animation Studio.<br>\r\
+    \n  </p>\r\n  <p>"
+  speaker_url: http://graphics.stanford.edu/%7Emiltchen/||http://www.vseelab.com
+  date: '2005-03-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-03-11
+  photo: true
+- speaker: Thad. Starner
+  affiliation: Georgia Tech
+  title: Interfaces for Augmenting Face-to-Face Conversation Using Wearable Computers
+  abstract: "<P>Speech is ubiquitous in the office environment; workers spend 35-80% of their \r\n    time in spoken\
+    \ conversation. Yet few computer interfaces are designed to assist \r\n    the user while engaged in the serendiptious\
+    \ face-to-face conversation that \r\n    often occurs in the office.</P>\r\n  <p>Our studies on mobile calendaring\
+    \ devices, such as PDAs and paper-based day \r\n    planners, show that they are often not used during face-to-face\
+    \ conversation. \r\n    Instead, users delay entering information until well after the conversation \r\n   \
+    \ has been completed. However, anecdotal and formal observation of expert wearable \r\n    computer users reveals\
+    \ that they do use their interfaces during conversation \r\n    and take copious notes. Is this distinction\
+    \ due to traits of the early adopters \r\n    themselves or is there a difference in which types of use these\
+    \ interfaces \r\n    enable? Can we use the experience of these early adopters to design interfaces \r\n   \
+    \ specifically for augmenting face-to-face conversation?</p>\r\n  <p>This talk will explore the current use\
+    \ of mobile devices and will describe \r\n    studies on two promising technologies: dual-purpose speech and\
+    \ the Twiddler \r\n    one-handed keyboard. In addition, I will discuss the ongoing development of \r\n    a\
+    \ one-way sign-to-English phrase translator which may someday augment conversation \r\n    between hearing and\
+    \ deaf individuals.<br>\r\n  </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b><a href=\"http://www.cc.gatech.edu/fac/Thad.Starner/\">Thad. Starner</a></b> \r\n    is\
+    \ an Assistant Professor in Georgia Tech's College of Computing. He is a \r\n    wearable computing pioneer,\
+    \ having worn a wearable as an everyday personal \r\n    assistant since 1993. Starner holds four degrees from\
+    \ MIT, including his PhD \r\n    from the MIT Media Laboratory in 1999. Thad has authored over 90 scientific\
+    \ \r\n    publications on mobile computing, intelligent agents, computer vision, and \r\n    augmented reality,\
+    \ and Thad's work focuses on computational assistants for \r\n    everyday-use wearable computers to segue to\
+    \ practical artificial intelligences. \r\n  </P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www.cc.gatech.edu/fac/Thad.Starner/
+  date: '2005-04-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-04-01
+  photo: true
+- speaker: Younghee Jung||Per Persson
+  affiliation: Nokia Corporation||Nokia Corporation
+  title: 'Mobile social computing: From research to product'
+  abstract: "<P>Telecommunication products and applications have great influences on the \r\n    ways people behave,\
+    \ perceive and construct their social identity and relationships. \r\n    On the other hand, users appropriate\
+    \ communication products over time to adopt \r\n    them into their everyday lives. The design of such products\
+    \ and applications \r\n    therefore entail much more than good usability at hand: It is about the social \r\
+    \n    system that is manifested through user interactions enabled by the products, \r\n    and how the community\
+    \ of the users experience the product over time. This \r\n    is particularly important in the domain of mobile\
+    \ social computing since it \r\n    is difficult to simulate social experiences in order to validate the concept\
+    \ \r\n    with users.</P>\r\n  <p>This talk will present the process of designing a mobile social proximity\
+    \ \r\n    application from the very early conception to productization. Various aspects \r\n    of the design\
+    \ process will be highlighted, especially with regard to the validation \r\n    methods of novel social application\
+    \ concepts, utilization of the user research \r\n    to guide the design, and real-world constraints in designing\
+    \ applications \r\n    for mobile phones.<br>\r\n  </p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P><b>Younghee Jung</b> is senior interaction designer in Nokia's User Experience \r\n    unit.\
+    \ In Nokia, Younghee specializes in developing future product concepts, \r\n    incubating the product concepts\
+    \ before they are 'adopted' in the productization \r\n    line, and creating evolutionary roadmaps of core applications\
+    \ of mobile phones. \r\n    Her past endeavours include the incubation research for <a href=\"http://www.nokia.com/lifeblog\"\
+    >Nokia \r\n    Lifeblog</a> and she is currently working on creating the vision for mobile \r\n    phonebook\
+    \ application. Her passion is to learn and understand various cultures \r\n    of humanity and make contribution\
+    \ to enrich them via design. She studied interaction \r\n    design at Carnegie Mellon University as a Fulbright\
+    \ scholar, and industrial \r\n    design at KAIST, South Korea. </P>\r\n  <p><b>Per Persson</b> has worked in\
+    \ IT research and industry since 1997, and \r\n    is currently product manager at Nokia Corporation, Finland.\
+    \ His fields of \r\n    interests span across social computing with emphasis on mobile applications, \r\n  \
+    \  ubiquitous computing, identity expression through technology, location-based \r\n    services, and interactive\
+    \ characters. At Nokia, Per has undertaken all phases \r\n    of the product development cycle: Pre-studies,\
+    \ concepting, specification, \r\n    prototyping, field tests of prototypes, product development and all the\
+    \ way \r\n    up to product launch. In doing so, he has worked with software application \r\n    as well product\
+    \ design. Previous employers include Nokia Research Center and \r\n    Swedish Institute of Computer Science.\
+    \ He holds a Ph.D. in communication studies. \r\n    His website: <a href=\"http://www.perpersson.net\">www.perpersson.net</a>.</p>\r\
+    \n  <p></p>\r\n  <P>"
+  speaker_url: '||http://www.perpersson.net'
+  date: '2005-04-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-04-08
+  photo: true
+- speaker: Victoria Bellotti
+  title: 'What a To-Do: Studies of Task Management Towards the Design of a Personal Task List Manager'
+  abstract: "<P>This presentation reports on work that was conducted for DARPA's Information \r\n    Processing\
+    \ Technology Office towards the development of a cognitive assistant \r\n    for busy multitaskers. It involved\
+    \ a short term study of to-do management, \r\n    looking at how people prepresent to-dos, and a more in-depth\
+    \ study of task \r\n    management in which we tracked seven very diverse professionals for a month \r\n   \
+    \ to see how they managed tasks over the longer term. I¹ll talk about our \r\n    ethnographic findings and\
+    \ our preliminary design work.</P>\r\n  <p>A major surprise was that all of our study participants, even those\
+    \ that \r\n    were not so successful in their career, were remarkably proficient at keeping \r\n    track of\
+    \ tasks. Everything that mattered got done in time. This was achieved \r\n    through painstaking use of a variety\
+    \ of resources that reflected the pressures \r\n    and constraints of the work that our participants did. Since\
+    \ many professionals \r\n    still complain about the challenge of task management, we infer that the main \r\
+    \n    problem they are experiencing is the effort that must go into being so proficient. \r\n    Since our ethnographic\
+    \ work ended we have been working on a prototype system \r\n    that is intended to reduce the effort that goes\
+    \ into task management and automates \r\n    some of the tedious and time-consuming aspects of this activity.\
+    \ I'll conclude \r\n    by briefly reviewing this design work and the resulting prototype.</p>\r\n  <p>This\
+    \ work was done with Danny Bobrow, Brinda Dalal, Nathan Good, and Jim \r\n    Thornton.</p>\r\n  <p></p>\r\n\
+    \  <P>"
+  bio: "</P>\r\n  <P>Victoria Bellotti is a Principal Scientist and Manager of the Socio-Technical \r\n    and Interaction\
+    \ Research area in the Computer Science Lab at PARC. She studies \r\n    current and prospective technology\
+    \ users to understand their work-practice, \r\n    their problems and their requirements for future technology.\
+    \ She also designs \r\n    novel systems, having a number pf pending patent applications, and she works \r\n\
+    \    on analyzing existing or proposed technology design for utility and usability \r\n    and on finding ways\
+    \ to improve it. She has conducted studies in a wide range \r\n    of domains from transportation to computer-mediated\
+    \ communication, also including \r\n    publishing (newspapers and web-based publications such as Wired and\
+    \ Salon), \r\n    reading both online and on paper, and document and personal information management.</P>\r\n\
+    \  <p></p>\r\n  <P>"
+  date: '2005-04-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-04-15
+  photo: true
+- speaker: Tom Moran
+  affiliation: IBM Almaden Research Center
+  title: Unified Activity as a Paradigm for Supporting Collaboration
+  abstract: "<P>We use the term \"Business Activity\" to encompass not only formally-specified \r\n    in business\
+    \ processes, but also the situational, semi-organized, on-the-ground \r\n    work that people do together. The\
+    \ former are \"run\" by workflow-driven \r\n    business applications and the latter are supported by standard\
+    \ collaboration \r\n    tools. Systems deal with tools and artifacts; activities are mostly tacit, \r\n    being\
+    \ only partially represented by ad hoc, localized, and specialized constructs. \r\n    We argue that the full\
+    \ range of business activity should be supported in business \r\n    platforms by an explicit construct we call\
+    \ \"Unified Activity,\" which \r\n    will enable a new degree of business integration, easier collaboration,\
+    \ capture \r\n    of business practice, and more effective business process evolution. The goal \r\n    of Unified\
+    \ Activity is to create a unified representation for Business Activities, \r\n    both informal and formal,\
+    \ that supports the aggregation of resources to support \r\n    the activities, interaction with formal business\
+    \ process workflows, and the \r\n    creation and evolution of activity patterns. This talk will discuss our\
+    \ efforts \r\n    to define Unified Activity as an integration focus for IBM software platforms, \r\n    principally\
+    \ Lotus Workplace. We will describe the representation and supporting \r\n    architecture, show the user experience\
+    \ in various client applications, and \r\n    discuss the research challenges for impacting business practices.</P>\r\
+    \n  <p></p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P> Tom Moran pioneered the establishment of the field of human-computer interaction \r\n    (HCI)\
+    \ within computer science. He was Principal Scientist and manager of the \r\n    User Interface and the Collaborative\
+    \ Systems Areas at Xerox PARC (1974-2001) \r\n    and was founding Director of Xerox EuroPARC in Cambridge,\
+    \ England (1986-90). \r\n  </P>\r\n  <P>He is now a Distinguished Engineer at IBM. He founded the influential\
+    \ journal \r\n    Human Computer Interaction in 1984 and continues as its Editor. He \r\n    is an ACM Fellow\
+    \ and recipient of ACM SIGCHI's Lifetime Achievement Award. \r\n    After graduating from CMU, Tom worked with\
+    \ Allen Newell and Stu Card at Xerox \r\n    PARC on the theoretical foundations of human-computer interaction,\
+    \ which culminated \r\n    in their seminal book, The Psychology of Human-Computer Interaction (1983). \r\n\
+    \    Their Model Human Processor, Keystroke-Level Model, and GOMS Model have influenced \r\n    a generation\
+    \ of HCI researchers. Tom worked with Xerox designers in the 1970s \r\n    to formulate the design methodology\
+    \ for the Xerox Star user interface, the \r\n    first \"desktop metaphor.\" His analytic research, in addition\
+    \ to \r\n    the psychology of HCI, includes the Command Language Grammar, task mapping \r\n    and user conceptual\
+    \ models, the workaday world paradigm for CSCW, design rationale, \r\n    and embodied user interfaces. His\
+    \ systems design work includes the NoteCards \r\n    idea-processing hypertext system, the user-tailorable Buttons\
+    \ system, the \r\n    RAVE media space, the Tivoli electronic whiteboard, multimedia meeting capture \r\n  \
+    \  and \"salvaging\" tools, whiteboard-embedded meeting tools, and camera-captured \r\n    walls. At IBM, he\
+    \ is leading a multi-lab research program on Unified Activity \r\n    Management with the Lotus division.</P>\r\
+    \n  <p></p>\r\n  <P>"
+  speaker_url: http://hci-journal.com/moran/
+  date: '2005-04-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-04-22
+  photo: true
+- speaker: Bill Tomlinson
+  affiliation: UC Irvine
+  title: Affective Interaction Paradigms for Animated Characters
+  abstract: "<P>This talk describes research into novel interaction paradigms that help people \r\n    engage with\
+    \ interactive animated characters. Engaging character-based interactions \r\n    can provide new platforms for\
+    \ education and entertainment. Several past and \r\n    current projects will be shown, including Alan Alda\
+    \ howling at the AlphaWolf \r\n    installation, and the Virtual Raft Project from the Interactivity program\
+    \ \r\n    at CHI 05.</P>\r\n  <p></p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P> <b><a href=\"http://www.ics.uci.edu/%7Ewmt/\">Bill Tomlinson</a></b> is an \r\n    Assistant\
+    \ Professor of Informatics and Drama at the University of California, \r\n    Irvine, where he teaches in the\
+    \ ACE (Arts Computation Engineering) graduate \r\n    program. He is a researcher and animator of autonomous\
+    \ computational characters, \r\n    and a designer of interaction paradigms that enable people to engage with\
+    \ \r\n    these characters. Previous interactive projects have been shown at SIGGRAPH, \r\n    Ars Electronica,\
+    \ the Game Developers Conference, the ZKM Future Cinema exhibition \r\n    and other venues, and have been reviewed\
+    \ by CNN, the Wall Street Journal, \r\n    Sculpture Magazine, Scientific American Frontiers, the LA Times,\
+    \ Wired.com \r\n    and the BBC. His 1996 animated film, Shaft of Light, screened at the Sundance \r\n    Film\
+    \ Festival and was distributed by the Anti-Defamation League in its Anti-Bias/Diversity \r\n    Catalog. He\
+    \ holds an A.B. in Biology from Harvard College, an M.F.A. in Experimental \r\n    Animation from CalArts, and\
+    \ S.M. and Ph.D. degrees from the MIT Media Lab.</P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www.ics.uci.edu/%7Ewmt/
+  date: '2005-04-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-04-29
+  photo: true
+- speaker: Ahmad Mansur
+  affiliation: Zeum
+  title: Interaction and Exhibit Design in Museums
+  abstract: "<P>How can interactive technologies and interface design mitigate the museum \r\n    experience beyond\
+    \ the \"bells and whistles\" that are often developed \r\n    for exhibits. With a generation of kids who already\
+    \ have access to multimedia \r\n    tools, how can the museum experience remain relevant to their needs? What\
+    \ \r\n    should interactive designers take into consideration? Ahmad Mansur, Director \r\n    of Programs at\
+    \ Zeum, will examine the elements, processes and intention behind \r\n    creating interactive multimedia exhibits\
+    \ for kids and their families in a \r\n    museum environment.<br>\r\n  </P>\r\n  <p></p>\r\n  <p></p>\r\n \
+    \ <P>"
+  bio: "</P>\r\n  <P> Ahmad Mansur is the Director of Programs at Zeum, an art and technology \r\n    museum for\
+    \ kids and families, located in San Francisco's Yerba Buena Gardens. \r\n    He is responsible for exhibits,\
+    \ technology, visitor services, youth initiatives \r\n    and education programs. Recently, Ahmad and Zeum created\
+    \ a strategic vision \r\n    for how it wants to engage its visitors as a hands-on, interactive art and \r\n\
+    \    technology museum. He is currently researching and examining the latest innovations \r\n    in interactive\
+    \ technologies that will best serve Zeum's mission. He is also \r\n    working with interactive media organizations\
+    \ in Europe and New York as partners \r\n    to develop a global interactive performing arts installation. </P>\r\
+    \n  <p>Ahmad's background is in learning and multimedia. He is formerly the Program \r\n    Director of NetDay,\
+    \ an education and technology firm. He has held positions \r\n    with global management consulting firms, including\
+    \ working as a program manager \r\n    for Renaissance Worldwide and as a management consultant for Andersen\
+    \ K-12 \r\n    education practice in the Netherlands where he worked with the Ministry of \r\n    Education\
+    \ on an experimental learning project. Ahmad is also a fellow with \r\n    the Community Technology Foundation\
+    \ of California where he plans to do his \r\n    project in innovative learning. Ahmad has a BS degree in Interdisciplinary\
+    \ \r\n    Studies and a master's degree in political economy. </p>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www.zeum.org/
+  date: '2005-05-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-05-06
+  photo: true
+- speaker: Elaine Chew
+  affiliation: USC Integrated Media Systems Center
+  title: Collaborative Performance Experiments in the Distributed Immersive Performance Project
+  abstract: "<P>The Distributed Immersive Performance (DIP) project explores musical collaboration \r\n    that\
+    \ is remote and synchronous, one of the most challenging applications of \r\n    networked media technology.\
+    \ This presentation reports on experiments on collaborative \r\n    performance in an environment constrained\
+    \ by network latency and reduced physical \r\n    presence, and metrics for measuring the psychophysical and\
+    \ perceptual effects \r\n    of performing under such conditions so as to determine the thresholds for \r\n\
+    \    usability and bottlenecks for improving remote human interaction. I shall \r\n    describe the evolution\
+    \ of the DIP project from our first informal two-way \r\n    audio-only musical duet, to the comprehensively\
+    \ documented and systematic \r\n    experiments of musical collaboration between the members of the Tosheff\
+    \ Piano \r\n    Duo (Vely Stoyanova and Ilia Tosheff), and present results from our experiments \r\n    on musician\
+    \ preferences and necessary conditions for effective collaboration \r\n    in remote interaction that may appear\
+    \ to be counter-intuitive. By understanding \r\n    users' needs and preferences in synchronous collaborative\
+    \ performance, we \r\n    progress towards the designing of better systems for enabling effective collaboration\
+    \ \r\n    over distance. </P>\r\n  <p>This is work done with Sandy Sawchuk, Roger Zimmermann, Christos Papadopoulos,\
+    \ \r\n    and Chris Kyriakakis. </p>\r\n  <p></p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P> <a href=\"http://www-rcf.usc.edu/%7Eechew\">Elaine Chew</a> is Assistant Professor \r\n  \
+    \  of Industrial and Systems Engineering and Research Area Director at the Integrated \r\n    Media Systems\
+    \ Center in the USC Viterbi School of Engineering. Her research \r\n    interests center on computer modeling\
+    \ of music cognition, analysis and performance, \r\n    for which she received a 2004 NSF Career award. She\
+    \ holds a PhD and an SM \r\n    degree from the Operations Research Center at MIT, a BAS and Mathematical \r\
+    \n    and Computational Sciences and Music Performance from Stanford University, \r\n    and FTCL and LTCL diplomas\
+    \ in piano performance from Trinity College, London. \r\n    She has served as Affiliated Artist of MIT's Music\
+    \ and Theater Arts (1998-2000), \r\n    and performs extensively as a pianist, including in the experimental\
+    \ concerts \r\n    Flying Sonics - a tale of immersive audio and diverse instruments (2002) with \r\n    colleagues\
+    \ Dennis Thurmond and Chris Kyriakakis, and Dark Blue Sky Dream (2003) \r\n    at the Oakland Planetarium with\
+    \ Julia Ogrydziak..</P>\r\n  <p></p>\r\n  <P>"
+  speaker_url: http://www-rcf.usc.edu/%7Eechew
+  date: '2005-05-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-05-13
+  photo: true
+- speaker: Ted Selker
+  affiliation: MIT Media Lab
+  title: 'Context-Aware Computing: A World That Knows What To Do For You'
+  abstract: "<P>The familiar and the useful come from objects we recognize. Their appearances \r\n    communicate\
+    \ their use and they show the change in their value though patina. \r\n    Designers and technologists are poised\
+    \ to create a world where computing objects \r\n    communicate with us in-situ; where we are. We use our looks,\
+    \ feelings, and \r\n    actions to give the computer the experience it needs to work with us. </P>\r\n  <p>\
+    \ </p>\r\n  <p>Keyboards and mice are useful for writing but will not dominate future computer \r\n    user\
+    \ interfaces. Computer interactions will be replaced in a large measure \r\n    by systems that know what we\
+    \ want and require less explicit communication. \r\n    Sensors are gaining fidelity and ubiquity to record\
+    \ presence and actions; \r\n    sensors will learn to know our intentions. </p>\r\n  <p> </p>\r\n  <p>As the\
+    \ sophistication of the objects continues to increase we will need to \r\n    explicitly draw upon cognitive\
+    \ science as a basis for understanding what people \r\n    are capable of doing. Physical objects will make\
+    \ more sense as we thoroughly \r\n    integrate understanding of human abilities into the design process. They\
+    \ will \r\n    make more sense ergonomically, psychologically and pedagogically</p>\r\n  <p> </p>\r\n  <p>This\
+    \ talk will present a framework for developing objects to be aware of \r\n    physical and user situations.\
+    \ We focus on the use of user models, task models \r\n    and system models within the system to allow them\
+    \ to adapt to context. We \r\n    describe a representation of interface choices and tools and their contextual\
+    \ \r\n    implications.</p>\r\n  <p></p>\r\n  <P>"
+  bio: "</P>\r\n  <P> <a href=\"http://www.media.mit.edu/people/bio_selker.html\">Dr. Ted Selker</a> \r\n    is\
+    \ an Associate Professor at the MIT Media, the Director of the Context Aware \r\n    Computing Lab and MIT director\
+    \ of The Voting Technology Project and Design \r\n    Intelligence. Ted's work strives to demonstrate that people's\
+    \ intentions can \r\n    be recognized and respected by the things we design. Context aware computing \r\n \
+    \   creates a world in which people's desires and intentions cause computers to \r\n    help them. The lab is\
+    \ recognized for its work in creating environments that \r\n    use sensors and artificial intelligence to create\
+    \ so-called \"virtual \r\n    sensors\"; adaptive models of users to create keyboardless computer scenarios.\
+    \ \r\n    Ted's Design Intelligence work has used technology rich platforms such as \r\n    kitchens to examine\
+    \ intention based design., It has also been applied to developing \r\n    and testing user experience technology\
+    \ and security architectures for recording \r\n    and voter intentions securely and accurately. </P>\r\n  <p>Prior\
+    \ to joining MIT faculty in November 1999, Ted was an IBM fellow and \r\n    directed the User Systems Ergonomics\
+    \ Research lab. He has served as a consulting \r\n    professor at Stanford University, taught at Hampshire,\
+    \ University of Massachusetts \r\n    at Amherst and Brown Universities and worked at Xerox PARC and Atari Research\
+    \ \r\n    Labs. Ted's research has contributed to products ranging from notebook computers \r\n    to operating\
+    \ systems. His work takes the form of prototype concept products \r\n    supported by cognitive science research.\
+    \ He is known for the design of the \r\n    TrackPoint in-keyboard pointing device found in many notebook computers,\
+    \ and \r\n    many other innovations at IBM. Ted's new domestic technologies have been featured \r\n    on Good\
+    \ morning America, food channel, ABC and Discovery channel and many \r\n    radio interviews and in print forums.\
+    \ He was co-recipient of computer science \r\n    policy leader award for Scientific American 50 in 2004 </p>\r\
+    \n  <p></p>\r\n  <P>"
+  speaker_url: http://www.media.mit.edu/people/bio_selker.html
+  date: '2005-05-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-05-20
+  photo: true
+- speaker: Paul Braund
+  affiliation: World Bank Institute
+  title: 'Pilot projects from around the world: The edge of the network society'
+  abstract: "<P>Paul Braund will show a number of ongoing Information Communication and Technology \r\n    projects\
+    \ from around the world that have developed in the context of the UN \r\n    Millennium Goals - Bridging the\
+    \ Digital Divide.</P>\r\n  <p>The road map towards the implementation of the United Nations Millennium \r\n\
+    \    Declaration began with a report by the UN General Secretary, Kofi Annan in \r\n    September 2001. It contained\
+    \ “an integrated and comprehensive overview \r\n    of the current situation.” It outlines potential strategies\
+    \ for action \r\n    that are designed to meet the goals and commitments made by the 147 heads \r\n    of State\
+    \ and Government, and 189 Member States in total, who adopted the Millennium \r\n    Declaration to move towards\
+    \ eradicating poverty and disease. The Information \r\n    and Communications Technologies Task Force, which\
+    \ also met in September 2001, \r\n    began to take steps to begin the bridging of the digital divide. This\
+    \ came \r\n    under Millennium Goal Number 8 - Target 18. </p>\r\n  <blockquote>\r\n    <p>Develop a global\
+    \ partnership for development. In cooperation with the \r\n      private sector, make available the benefits\
+    \ of new technologies, especially \r\n      information and communications</p>\r\n  </blockquote>\r\n  <p>Since\
+    \ 2000 Paul Braund, working in partnership with Anke Schwittay, a UC \r\n    Berkeley Socio-Cultural Anthropologist,\
+    \ has focused on collaborations with \r\n    individuals and organizations around the world that have aspired\
+    \ to bridge \r\n    the digital divide while disseminating information and educating on best practices \r\n\
+    \    through conferences, workshops and e-conferences. (It has been possible to \r\n    run these for up to\
+    \ two weeks and cover 80-90 countries).</p>\r\n  <p>Spending extended time the field we have learned first hand\
+    \ the rewards and \r\n    challenges facing governments, private sector, academia and NGO’s but \r\n    the\
+    \ challenges faced by the individual citizen and social groups being helped \r\n    by this wave of information\
+    \ and communication technology. Understanding the \r\n    appropriateness and sustainability of the programs\
+    \ being developed will be \r\n    the main focus and point of discussion.</p>\r\n  <p></p>\r\n  <p></p>\r\n\
+    \  <P>"
+  bio: "</P>\r\n  <P> Paul Braund is Co-Founder of RIOS Institute (Research, Innovation, Organization \r\n    and\
+    \ Society Institute) in Berkeley, California. Currently, he is completing \r\n    a book, World’s By Design.\
+    \ He has worked as an Architect and award winning \r\n    Industrial Designer and has developed numerous patents.\
+    \ He has spent 20 years \r\n    working in technology research and development in Silicon Valley consulting\
+    \ \r\n    with start-ups and MNC’s such as Intel, 3M, ATT and government agencies \r\n    such as the EPA and\
+    \ NASA. However, his favorite work is in education, for \r\n    which he was been awarded an Environmental Path\
+    \ Finder Award. He holds a BA \r\n    (Hons) 3D- Design UCE, MA/MPhil from the Royal College of Art, London.\
+    \ (Thesis: \r\n    Design in the Next Economy).</P>\r\n  <p>He has spent the past 5 years working on social\
+    \ development and in finding \r\n    appropriate technology transfers for developing countries, particularly\
+    \ in \r\n    communications technology. He has supported and represented the UN-World Bank \r\n    at conferences\
+    \ and various fact finding trips and workshops in developing \r\n    countries, while maintaining independent\
+    \ work with numerous NGO’s, small \r\n    community groups and academic institutions who are helping to bring\
+    \ more human \r\n    centered innovation to development. </p>\r\n  <p>His hope for the future is that the next\
+    \ generation will be able to have \r\n    the opportunities his education as a Designer involved in developing\
+    \ technology \r\n    gave him; working and interacting with societies and cultures around the world \r\n   \
+    \ in collaboration with many disciplines. To scale up UN programs, in collaboration \r\n    with the private\
+    \ sector that focus on cross collaboration and interdisciplinary \r\n    teams; solving Information and Communication\
+    \ Technology development issues, \r\n    as a means to sharing diversity and knowledge of cultures around the\
+    \ world \r\n    is one of the best hopes of peace and prosperity. This is the motivation and \r\n    promise\
+    \ behind the “Millennium Goals” 2015 agenda and why Goal 8 \r\n    is our key focus. </p>\r\n  <p></p>\r\n \
+    \ <P>"
+  date: '2005-05-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-05-27
+  photo: true
+- speaker: Patrick Baudisch
+  affiliation: Microsoft Research
+  title: Making Sense on Small Screens
+  abstract: "<P>Today’s ‘smart’ cell phones are designed to allow users to \r\n    perform a set of comparably simple\
+    \ tasks, such as reproducing driving directions \r\n    or recalling bookmarked websites. More demanding variants\
+    \ of the same activities, \r\n    such as route planning or the interactive exploration of the web, on the other\
+    \ \r\n    hand, <br>\r\n    have received only limited or no support. And why should they--it is more \r\n \
+    \   convenient for users to perform these activities on their PCs to then simply \r\n    upload the results\
+    \ to the device.<br>\r\n    <br>\r\n    This, of course, assumes that users have access to a PC. In most cases,\
+    \ however, \r\n    this assumption is wrong. There are 1.5 billion cell phones worldwide, but \r\n    only 400\
+    \ million PCs. The majority of phone users live in fact outside the \r\n    western orld. For many of them the\
+    \ phone is the first and only digital device \r\n    they own. In this talk I argue that these phones could\
+    \ be the opportunity \r\n    to get access to the functionality of a networked computer and to participate \r\
+    \n    in the digital <br>\r\n    life of the first world. I am addressing this scenario from a human-computer\
+    \ \r\n    interaction perspective. How can we display complex documents on displays \r\n    the size of a stamp?\
+    \ How can users interact with such documents? I am presenting \r\n    a selection of techniques: ‘halo’ helps\
+    \ users perform spatial reasoning \r\n    on large maps; ‘summary thumbnails’ and ‘collapse-to-zoom’ \r\n  \
+    \  allow users to make sense of web pages by compressing them to the size of \r\n    the phone screen.<br>\r\
+    \n    <br>\r\n    Slides: <a href=\"http://patrickbaudisch.com/publications/2005-Baudisch-SmallScreens.ppt\"\
+    >http://patrickbaudisch.com/publications/2005-Baudisch-SmallScreens.ppt</a><br>\r\n    More information: <a\
+    \ href=\"http://patrickbaudisch.com/projects\">http://patrickbaudisch.com/projects</a> \r\n    <br>\r\n    Bio:\
+    \ <a href=\"http://patrickbaudisch.com/biography\">http://patrickbaudisch.com/biography</a> \r\n  </P>"
+  bio: "<p><a href=\"http://patrickbaudisch.com\">Patrick Baudisch</a> is a research scientist \r\n    in the field\
+    \ of human-computer interaction at the Adaptive Systems and Interaction \r\n    Research Group at Microsoft\
+    \ Research, as well as an Affiliate Assistant Professor \r\n    in Computer Science at the University of Washington.\
+    \ His focus is on interaction \r\n    techniques that help users interact with very large displays and visualization\
+    \ \r\n    techniques that allow users to view large documents on small screen devices. \r\n    Patrick’s last\
+    \ presentation at the Human-Computer Interaction Seminar \r\n    was about focus plus context screens, work\
+    \ he did while at Xerox PARC. He \r\n    holds a PhD in Computer Science from Darmstadt University of Technology,\
+    \ Germany.</p>"
+  speaker_url: http://patrickbaudisch.com
+  date: '2005-09-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-09-30
+  photo: true
+- speaker: Luke Kowalski
+  affiliation: Corporate Ui Architect, Oracle Corp
+  title: Administrators Anonymous - UCD, TCO, LCM, and other interventions
+  abstract: "<p>The lack of focus on administrative interfaces often comes from management's \r\n    mandates to\
+    \ prioritize end user facing screens ahead of anything else. The \r\n    number of \"eyeballs\" is greater for\
+    \ the end user screens than admin \r\n    screens. It is also easier for all stakeholders, including interaction\
+    \ designers \r\n    to understand the domain of an e-mail application than it is to grasp things \r\n    like\
+    \ complex system monitoring, visualization of clickstream data, or the \r\n    tools needed to bridge interdependent\
+    \ systems. However in more complex software, \r\n    this initial emphasis on the end user turns out to be a\
+    \ short lived priority. \r\n    The more significant costs of running software are often associated with installation,\
+    \ \r\n    configuration, deployment, maintenance, and upgrade. Often, this is referred \r\n    to as LCM, or\
+    \ Lifecycle Change Management. Industry estimates state that the \r\n    budget for LCM can be 2-4 times as\
+    \ large as the initial license cost of enterprise \r\n    software. More information is needed about how administrators\
+    \ work to manage \r\n    these systems and what business and integration problems they are trying to \r\n  \
+    \  solve. UCD, or user centered design can help answer these questions.</p>\r\n  <p>The administrator is often\
+    \ a misunderstood user type. Experts have recently \r\n    started to shed light on this subject. As reported\
+    \ in this forum by Rob Barrett \r\n    of IBM Almaden, administrators cling to their shells, scripts, and other\
+    \ command \r\n    line utilities. We create GUI tools for them, but is that what they really \r\n    need to\
+    \ lower the Total Cost of Ownership (TCO) of software, or to be more \r\n    efficient when communicating with\
+    \ each other? What are the real frustrations \r\n    in a given admin's day and how can Human Computer Interaction\
+    \ practitioners \r\n    help them?</p>\r\n  <p>This talk will focus on better understanding administrators and\
+    \ what design \r\n    solutions and techniques work. I will present more information about the latest \r\n \
+    \   user classifications I found in mid-to large scale companies. Their user profiles \r\n    vary in terms\
+    \ of technical skill, breadth, and responsibility. I will also \r\n    talk about a study of only DBAs, where\
+    \ my team saw a large difference between \r\n    self reported and observed data concerning their real tasks.</p>\r\
+    \n  <p>Practical case studies of software ecosystems that these admins inhabit will \r\n    be showcased throughout\
+    \ this talk. While sometimes unexpected, the tools and \r\n    techniques that an HCI practitioner, or any software\
+    \ designer, can deploy \r\n    will decrease the frustration, complexity, and cost associated with enterprise\
+    \ \r\n    software deployment. The bridging of technical and organizational silos will \r\n    often be required,\
+    \ and designers will need to extend their role in order to \r\n    bring about any significant change and make\
+    \ life (and command line withdrawal) \r\n    easier for Administrators Anonymous.</p>"
+  bio: "<p>Luke Kowalski is the Corporate UI Architect at Oracle Corp. His role serves \r\n    to bridge the user\
+    \ interface design groups at Oracle and he works as an evangelist \r\n    for effective UI technology, on legal\
+    \ aspects of user interfaces, business \r\n    context, and cross-divisional information architecture integration.\
+    \ Prior \r\n    work includes begging for money at startups as director of UI and Web, a longish \r\n    stint\
+    \ at Netscape's Server User Interface Group, as well as other odd HCI \r\n    jobs to fill out the 15 years\
+    \ in practice. He holds several UI patents, a \r\n    CPE Certification, and two Masters Degrees, one from Pratt\
+    \ Institute, and \r\n    another from Columbia University. His PhD in Divinity cost him $5 from http://www.ulc.org/\
+    \ \r\n    and allows him to park in the minister spot in front of hospitals. He has \r\n    also published book\
+    \ chapters and articles and spoke at the Nielsen Norman \r\n    Group conference in Sydney in 2002.</p>"
+  date: '2005-10-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-10-07
+  photo: true
+- speaker: Jeffrey Heer
+  affiliation: UC Berkeley
+  title: 'Presiding Over Accidents: Techniques for Designing Directive Interfaces'
+  abstract: "<P>From intelligent tutoring systems to automobile anti-sleep systems to automated \r\n    photography\
+    \ and film-making, there is a rich and compelling design space of \r\n    systems which direct human actions.\
+    \ By combining signal processing and sensing \r\n    technologies with judicious interaction design, it is possible\
+    \ to craft convincing \r\n    and immersive multimodal applications in which an automated system proactively\
+    \ \r\n    guides and provides corrective feedback to human users attempting to accomplish \r\n    a shared goal.\
+    \ However, crafting the appropriately nuanced interaction design \r\n    is far from a trivial task. Even when\
+    \ assuming a shared goal and genuine participation \r\n    on the part of users, breakdowns in interaction remain\
+    \ inevitable.</P>\r\n  <p>As human-computer interaction begins to more closely resemble human-human \r\n   \
+    \ interaction, additional techniques for design are needed. In response to the \r\n    inevitable shortcomings\
+    \ of recognition technologies, researchers in HCI and \r\n    speech recognition have developed \"mediation\"\
+    \ techniques: interaction \r\n    techniques by which users can resolve system ambiguity and error. In this\
+    \ \r\n    talk, I discuss our efforts extending this body of work, focusing on the design \r\n    of systems\
+    \ which proactively direct and mediate human action. Informed by \r\n    a contextual inquiry of a variety of\
+    \ experts in human-human direction, including \r\n    film and theatre directors, sports trainers, and a 911\
+    \ emergency operator, \r\n    I will present a series of design strategies and a corresponding design space\
+    \ \r\n    for directive systems. I will also discuss on-going efforts for building authoring \r\n    tools and\
+    \ evaluation techniques for supporting the design of directive interfaces.</p>\r\n  <p>This work was done in\
+    \ collaboration with Ana Ramirez Chang, Prof. Marc Davis, \r\n    Nathan Good, Ka-Ping Yee, and Prof. Jennifer\
+    \ Mankoff.<br>\r\n  </p>"
+  bio: "<p><b><a href=\"http://jheer.org/\">Jeffrey Heer</a></b> is a 4th year Ph.D. student \r\n    in the Computer\
+    \ Science Division at U.C. Berkeley, working with the Group \r\n    for User Interface Research and Berkeley\
+    \ Institute of Design. Jeff is also \r\n    an alumnus of the Xerox Palo Alto Research Center and more recently\
+    \ of Tableau \r\n    Software, an information visualization company spun out of Stanford. Jeff's \r\n    research\
+    \ interests lie in Human-Computer Interaction, where he has worked \r\n    on theory, tools, and techniques\
+    \ for Information Visualization and on the \r\n    design and implementation of various Ubiquitous Computing\
+    \ systems.</p>"
+  speaker_url: http://jheer.org/
+  date: '2005-10-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-10-14
+  photo: true
+- speaker: Larry Gonick
+  affiliation: Overeducated Cartoonist
+  title: 'The Cartoon Universe of Larry Gonick: Words, Pictures, and Information'
+  abstract: "<p>The comics reader sees images. The comics creator sees a complex process \r\n    of abstraction.\
+    \ Word and image are both constrained by conventions peculiar \r\n    to the medium and considerations governing\
+    \ maximum legibility and comprehension--conventions, \r\n    incidentally, of interest to many other forms of\
+    \ graphic presentation. In \r\n    non-fiction comics, the process is infinitely hairier, involving as it does\
+    \ \r\n    the reduction of a body of knowledge to the tight and minimal confines of \r\n    comics narrative.\
+    \ Almost-doctor Gonick will explain how it works, with pictures.</p>"
+  bio: "<p>By training and, some would say, by inclination, <b>Larry Gonick</b> (<a href=\"http://www.larrygonick.com\"\
+    >http://www.larrygonick.com</a>) \r\n    is a mathematician. Nevertheless, he stubbornly dropped out of graduate\
+    \ school \r\n    at Harvard to pursue a full-time cartooning career. Gonick believed in the \r\n    potential\
+    \ of comics to instruct and enlighten, not merely to satirize, and \r\n    he's still a believer. For the past\
+    \ thirty years he's been doing non-fiction \r\n    cartooning non-stop.</p>\r\n  <p>His books include the award-winning\
+    \ Cartoon History of the Universe (Books \r\n    1, 2, and 3), The Cartoon History of the United States, and\
+    \ more than half \r\n    a dozen Cartoon Guides, which concentrate on science. For seven years, he \r\n    wrote\
+    \ and drew Science Classics, a two-page comic strip-cum-article for Discover \r\n    Magazine, and lately he's\
+    \ finally branched out into \"ordinary\" fictional \r\n    cartooning with Kokopelli and Company, a strip for\
+    \ Muse Magazine.</p>\r\n  <p>Kokopelli and friends hit the bookstores this March in Attack of the Smart \r\n\
+    \    Pies, which Gonick insists on calling an allegory on missile defense despite \r\n    its unmistakable resemblance\
+    \ to a children's novel. Publication was foolishly \r\n    timed to coincide with the appearance of his latest\
+    \ science book, The Cartoon \r\n    Guide to Chemistry (coauthored with Stanford chemist Craig Criddle).</p>\r\
+    \n  <p>He is currently hard at work on the Cartoon History of the Universe IV, from \r\n    Columbus to the\
+    \ Constitution.<br>\r\n  </p>"
+  speaker_url: http://www.larrygonick.com
+  date: '2005-10-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-10-21
+  photo: true
+- speaker: Mattias Rost||Johan Lundin
+  affiliation: Viktoria Institute||Goteborg IT University
+  title: Context Photography and Talking About Work
+  abstract: "<p>Context Photography is a novel digital photography application that runs \r\n    on standard camera\
+    \ phones. When a picture is taken, graphical effects are \r\n    rendered on top of the images depending on\
+    \ the context, such as sound and \r\n    movement.</p>\r\n  <p>Push!Music is a music-sharing application in\
+    \ which the music files can move \r\n    between different devices connected in an ad hoc WiFi network, either\
+    \ through \r\n    active recommendations or autnomously on their own accord. It runs on standard \r\n    PocketPC\
+    \ devices.</p>\r\n  <p>I will present these applications and talk a little about how they were implemented.</p>"
+  bio: "<h3>Talking About Work, Johan Lundin<br>\r\n  </h3>\r\n  <p>I will talk about my thesis Talking About Work\
+    \ as a conceptual innovation \r\n    for design IT to support learning.</p>\r\n  <p>Learning at work is dependent\
+    \ on engagement in practice, on repeated use \r\n    of the tools of the practice, but most importantly on the\
+    \ interaction with \r\n    other practitioners. Traditional ways of understanding learning in work, such \r\n\
+    \    as apprenticeship, through active collaboration, observation and supervision, \r\n    seem to fail to be\
+    \ applied as easily in today's workplace. In the empirical \r\n    material presented in this thesis (i.e. mobile\
+    \ and distributed work) workers \r\n    cannot depend on observation and hands on supervision to learn at work.</p>\r\
+    \n  <p>This research contributes to our current comprehension of collaborative learning \r\n    in mobile and\
+    \ distributed work, and to how IT can be constructed to support \r\n    learning. The results show how learning\
+    \ in mobile and distributed work, as \r\n    well as the evolution of mobile and distributed practices is dependent\
+    \ on \r\n    is dependent on talking about work. These conversations can be described in \r\n    terms of triggers,\
+    \ types and functions. Where triggers are subjects that are \r\n    established as motivations for engaging\
+    \ in conversations about how work is \r\n    conducted, types is a number of ways of talking about that is commonly\
+    \ applied \r\n    in practice, and finally how these talks connect to maintaining and sustaining \r\n    practice.</p>\r\
+    \n  <p>\"Talking about work\" is a collection of five papers, ranging from \r\n    experimental approaches to\
+    \ exploring collaborative learning activities in \r\n    work, on to implementations of IT support for learning\
+    \ among colleagues in \r\n    everyday work, and finally studies of how self-organized collaborative learning\
+    \ \r\n    takes place as part of everyday practice. From these studies it becomes obvious \r\n    that our prior\
+    \ conceptions of learning at work need to be revised, and that \r\n    concepts and models based on learning\
+    \ as a result of teaching at school provides \r\n    little help when trying to design for collaborative learning\
+    \ at work. Rather \r\n    talking about work, is the conceptual innovation that can provide new directions \r\
+    \n    for the design of IT-support for learning as well as the organization of new \r\n    learning activities.<br>\r\
+    \n  </p>"
+  speaker_url: http://www.viktoria.se/%7Erost/||http://www.ituniv.se/%7Ejolun/
+  date: '2005-10-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-10-28
+  photo: true
+- speaker: Prof. Alex (Sandy) Pentland
+  affiliation: MIT Media Lab
+  title: Social Interface
+  abstract: "<p>Social psychologists have demonstrated that humans are able to accurately \r\n    judge the attitudes\
+    \ and intentions of other people from a few dozen seconds \r\n    of tone of voice, body language, and gesture.\
+    \ Moreover, people are largely \r\n    unconcious of the signaling that supports these judgements, and the mechanism\
+    \ \r\n    has received little attention from psychologists. I have developed a theory \r\n    of this social\
+    \ signaling, and shown that computers can use these signals to \r\n    accurately estimate people's interest,\
+    \ attraction, depression, and stress, \r\n    and to predict outcomes in dating, salary negotiations, business\
+    \ networking, \r\n    poker, etc. Interfaces can make use of these signals to help with personal \r\n    health,\
+    \ social networking, wealth generation, and general quality of life.</p>\r\n  <p>For more detail, see the paper\
+    \ <a href=\"http://hci.stanford.edu/docs/Socially_Aware_IEEE.pdf\">Socially \r\n    Aware Computation and Communication</a>\
+    \ IEEE Computer, March 2005</p>\r\n  <p></p>"
+  bio: "Prof. <b><a href=\"http://web.media.mit.edu/%7Esandy/\">Alex (Sandy) Pentland</a></b> \r\n  is a pioneer\
+    \ in wearable computers, health systems, smart environments, and \r\n  technology for developing countries.\
+    \ He is a co-founder of the <a href=\"http://computer.org/tab/tclist/tcwear.htm\">Wearable \r\n  Computing</a>\
+    \ research community, the <a href=\"http://ieee-nns.org/amd/\">Autonomous \r\n  Mental Development</a> research\
+    \ community, the <a href=\"http://www.futurehealth.rochester.edu/\">Center \r\n  for Future Health</a>, the\
+    \ international <a href=\"http://dn.media.mit.edu/\">Digital \r\n  Nations Consortium</a>, and was the founding\
+    \ director of the <a href=\"http://www.medialabasia.org/\">Media \r\n  Lab Asia</a>. He was formerly the Academic\
+    \ Head of the MIT Media Laboratory, \r\n  and is the Toshiba Professor of Media Arts and Sciences. He was chosen\
+    \ by Newsweek \r\n  as one of the 100 Americans most likely to shape the next century. He currently \r\n  directs\
+    \ the <a href=\"http://hd.media.mit.edu/\">Human Dynamics</a> research group \r\n  at the MIT Media Lab. For\
+    \ additional detail see the <a href=\"http://www.media.mit.edu/research/ResearchPubWeb.pl?ID=31\">individual\
+    \ \r\n  project web pages</a>"
+  speaker_url: http://web.media.mit.edu/%7Esandy/
+  date: '2005-11-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-11-04
+  photo: true
+- speaker: Genevieve Bell
+  affiliation: Intel
+  title: 'The Digital and the Divine: a Critical Exploration of the Intersections of Spiritual Practice and New
+    Technologies'
+  abstract: "<p>The Australian Bible Society has recently produced a copy of the bible in \r\n    text message style\
+    \ and format -- it is designed to be loaded on a computer \r\n    and blue-toothed to a compatible cell phone\
+    \ and then broadcast to one's bible \r\n    study or Christian youth group. At first blush, this seems like\
+    \ an odd artefact, \r\n    the first line to a joke. But in the \"West\", there is a long and \r\n    complicated\
+    \ relationship between technology and religion. After all, Johannes \r\n    Gutenberg's printing press produced\
+    \ the Bible in the 1450s. It was the first \r\n    book to be thusly mass-produced. Today, the largest online\
+    \ genealogical service \r\n    is run by a Christian institution, the Catholic church has its own text message\
+    \ \r\n    service, religiously inspired blogs and chat rooms flourish in the United \r\n    States and elsewhere\
+    \ around the world. Elsewhere, technology manufacturers \r\n    are catering to the ways in which computational\
+    \ devices might support religious \r\n    practices, producing religion-specific technologies and experiences.\
+    \ </p>\r\n  <p>Indeed given the ways in which religious practices are intimately woven into \r\n    the fabric\
+    \ of daily life in many parts of the world, it should not be so far \r\n    fetched to imagine that new information\
+    \ and communication technologies (ICTs) \r\n    might support a range of non-secular activities.<br>\r\n   \
+    \ Indeed, recent surveys of internet habits, corporate marketing strategies, \r\n    and new product developments,\
+    \ all point to the fact that there is a growing \r\n    (perhaps already grown) segment of the population that\
+    \ uses technology to \r\n    support religious practices. Yet, for the most part, however, religious or \r\n\
+    \    spiritual uses of ICTs seem to exist in the realm of technological oddities, \r\n    fodder for offbeat\
+    \ columns and stand-up comics. Indeed, the critical literature \r\n    is surprisingly sparse on this subject.\
+    \ </p>\r\n  <p>In this talk, I want to revisit some of these instances of techno-fied spirituality, \r\n   \
+    \ with an ethnographic sensibility. I want to survey some of the existing practices \r\n    and devices, both\
+    \ in the mobile and internet spaces -- I am interested in \r\n    both institutional and individual strategies\
+    \ around these various computational \r\n    platforms and devices. I am particularly interested in thinking\
+    \ about the \r\n    ways in which religious uses of technology suggest a very different path(s) \r\n    for\
+    \ technology envisioning and development.<br>\r\n  </p>\r\n  <p></p>"
+  bio: "<a href=\"http://www.intel.com/technology/techresearch/people/bios/bell_g.htm\">Genevieve \r\n  Bell</a>\
+    \ is a Senior Researcher within Intel Corporation's Intel Research. Since \r\n  joining Intel in 1998, Bell\
+    \ has conducted ethnographic research in a variety \r\n  of consumer spaces, including malls, retail districts,\
+    \ and museums, as well \r\n  as within a range of different American households. Bell has also conducted \r\n\
+    \  significant research beyond the US, including a five-country, strategically \r\n  situated, ethnographic\
+    \ study of European domestic spaces and a 2 year research \r\n  project focused on gaining a better understanding\
+    \ of the daily life of Asia's \r\n  urban middle classes, with an emphasis on the role of new information and\
+    \ communication \r\n  technologies. Prior to joining Intel, Bell taught anthropology and Native American \r\n\
+    \  Studies at Stanford University. Bell received her BA/MA in anthropology from \r\n  Bryn Mawr College in Pennsylvania.\
+    \ She earned a PhD in cultural anthropology \r\n  from Stanford University in 1998."
+  speaker_url: http://www.intel.com/technology/techresearch/people/bios/bell_g.htm
+  date: '2005-11-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-11-11
+  photo: true
+- speaker: Blake Ross||Asa Dotzler
+  affiliation: Mozilla Foundation||Mozilla Foundation
+  title: Creating Simple Software in a Geek-driven Culture
+  abstract: "<p>Two years ago, the Mozilla Foundation resembled most other open-source organizations: \r\n    it\
+    \ was slow, technology-oriented, and allergic to consumers. Today, the Mozilla \r\n    Corporation develops,\
+    \ distributes and promotes the first open-source product \r\n    ever to penetrate the mainstream: Firefox was\
+    \ downloaded over 100 million \r\n    times in less than one year. We will look at how Mozilla transformed its\
+    \ development \r\n    practices, economic models—basically its entire culture—to change \r\n    from a technology-focused\
+    \ to a people-focused organization in such a short \r\n    time.</p>\r\n  <p></p>"
+  bio: "<p><a href=\"http://www.blakeross.com/\"><b>Blake Ross</b></a> cofounded Firefox \r\n    during high school\
+    \ and started the <a href=\"http://SpreadFirefox.com\">SpreadFirefox.com</a> \r\n    marketing initiative shortly\
+    \ thereafter to promote Firefox to the mainstream. \r\n    He was featured on the cover of Wired magazine in\
+    \ early 2005 and has spoken \r\n    about computing simplicity in dozens of venues worldwide. Blake is currently\
+    \ \r\n    on leave from Stanford, where he is an undergraduate. </p>\r\n  <p><a href=\"http://weblogs.mozillazine.org/asa/\"\
+    ><b>Asa Dotzler</b></a> is the \r\n    community coordinator for several Mozilla projects. He is the founder\
+    \ and \r\n    coordinator of Mozilla’s Quality Assurance (QA) and Testing Program, \r\n    which has grown from\
+    \ just a few contributors when Asa joined the project to \r\n    tens of thousands of volunteers today. As the\
+    \ Quality Assurance lead, Asa \r\n    works with Mozilla’s volunteer QA and testing community to ensure excellence\
+    \ \r\n    and to certify applications for release. Asa is also co-founder and community \r\n    coordinator\
+    \ for the Spread Firefox project.</p>\r\n  <p>Asa has been an active member of the Mozilla community since 1999.\
+    \ After \r\n    volunteering for more than a year, Asa joined the Mozilla organization and \r\n    has played\
+    \ a key role in delivering products including the release of Mozilla \r\n    1.0 and the release of the award-winning\
+    \ Mozilla Firefox Web browser and Mozilla \r\n    Thunderbird e-mail client now used by more than 60 million\
+    \ people combined \r\n    worldwide. <br>\r\n  </p>"
+  speaker_url: http://www.blakeross.com/||http://weblogs.mozillazine.org/asa/
+  date: '2005-11-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-11-18
+  photo: true
+- speaker: Jim Hollan
+  affiliation: Department of Cognitive Science, UCSD
+  title: Opportunities and Challenges for HCI Design and Research
+  abstract: "<p>The miniaturization and increasing power of commodity computing devices makes \r\n    possible wide-scale\
+    \ applications of computation. This presents enormous new \r\n    challenges for design. Not only is the monolithic\
+    \ \"computer\" being \r\n    unbundled into fragmentary, appliance-like components, but experience in constructing\
+    \ \r\n    the first generation of applications reveals that we continue to have much \r\n    to learn about\
+    \ designing systems such that they mesh with and improve real-world \r\n    activities.</p>\r\n  <p>As with\
+    \ many challenges there is also opportunity. The same forces leading \r\n    to ubiquitous computing are also\
+    \ changing the nature and richness of data \r\n    we can collect about human activities. In the history of\
+    \ science, the appearance \r\n    of new technologies for collecting or analyzing data frequently has spawned\
+    \ \r\n    rapid scientific advancement. The human genome project, for example, would \r\n    have been unfathomably\
+    \ complex without automatic DNA sequencing technology. \r\n    In the present case, a new generation of inexpensive\
+    \ digital video recording \r\n    devices is revolutionizing data collection for studying human activity, extending\
+    \ \r\n    it to situations that have not typically been accessible and enabling examination \r\n    of the fine\
+    \ detail of action captured in meaningful settings.</p>\r\n  <p>Drawing from current work with my students and\
+    \ collaborators on multiscale \r\n    information visualization, personal information environments, negotiated\
+    \ sharing \r\n    of personal information, embodied interaction and gesture, ethnography of \r\n    freeway\
+    \ driving, paper-augmented digital documents, and vision-based tools \r\n    to aid analysis of video data,\
+    \ as well as recent work of others, I characterize \r\n    what I see as the major opportunities and challenges\
+    \ for HCI research.</p>"
+  bio: "<p><a href=\"http://hci.ucsd.edu/hollan/\">Jim Hollan</a> is Professor of Cognitive \r\n    Science and\
+    \ Adjunct Professor of Computer Science at the University of California, \r\n    San Diego. In collaboration\
+    \ with Ed Hutchins, he directs the Distributed Cognition \r\n    and Human-Computer Interaction Laboratory.\
+    \ His early work at UCSD with Don \r\n    Norman and others helped highlight the importance of User-Centered\
+    \ System \r\n    Design (note the UCSD acronym). He left UCSD to direct the MCC Human Interface \r\n    Laboratory\
+    \ and subsequently established the Computer Graphics and Interactive \r\n    Media Research Group at Bellcore.\
+    \ In 1993, he moved to the University of New \r\n    Mexico as Chair of the Computer Science Department. Coming\
+    \ full circle he \r\n    returned to UCSD in 1997 to create the DCOG-HCI lab and also get back to surfing. \r\
+    \n    In addition to its well established research reputation, in other communities \r\n    UCSD is known as\
+    \ the top surf school.</p>"
+  speaker_url: http://hci.ucsd.edu/hollan/
+  date: '2005-12-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-12-02
+  photo: true
+- speaker: Adam Cheyer
+  affiliation: SRI
+  title: 'CALO: A Cognitive Assistant that Learns and Organizes'
+  abstract: "<p>CALO is one of DARPA's most ambitious efforts to develop a persistent assistant \r\n    that lives\
+    \ with, learns from, and supports users in managing the complexities \r\n    of their daily work lives. A multi-year\
+    \ project that unites some 200+ researchers \r\n    from 25 academic and commercial organizations, the goal\
+    \ is to produce a single \r\n    system where learning happens \"in vivo\", inside an ever-evolving \r\n   \
+    \ agent that can observe, comprehend, reason, anticipate, act, and communicate.</p>\r\n  <p>This talk will provide\
+    \ an overview of CALO: the what, the how, the why. We'll \r\n    cover CALO's six major functional areas (organize\
+    \ information, prepare information \r\n    artifacts, mediate communications, schedule and optimize time, manage\
+    \ tasks, \r\n    aquire and allocate resources) and the kinds of learning that takes place \r\n    during these\
+    \ functions. We'll also discuss what it's like to interact with \r\n    CALO and some of the design choices\
+    \ made in building the system.</p>"
+  bio: "<p><b><a href=\"http://www.adam.cheyer.com/about.html\">Adam Cheyer</a></b> is \r\n    Program Director\
+    \ of the Cognitive Computing Group in SRI's AI Center. Previously, \r\n    Adam served as VP of Engineering\
+    \ at Verticalnet (VERT) and at Dejima (acquired \r\n    by Sybase). </p>"
+  speaker_url: http://www.adam.cheyer.com/about.html
+  date: '2005-12-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2005-12-09
+  photo: true

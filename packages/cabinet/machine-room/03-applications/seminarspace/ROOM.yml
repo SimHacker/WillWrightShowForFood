@@ -1,0 +1,13 @@
+# SeminarSpace: Stanford's HCI seminar as a CraftSpace, a room of the Machine Room's catalog. The
+# talks are in catalogs/seminarspace/SEMINARSPACE.yml, made by
+# characters/terry-winograd/media/seminarspace.py from the seminar's site, Terry Winograd's tapes
+# and the Stanford Digital Repository; the pack by packages/craftspace/scripts/media-pack.mjs.
+
+type: room
+id: seminarspace
+name: "SeminarSpace: Stanford's HCI seminar, People, Computers, and Design, 1990 to now"
+description: "Every talk of Stanford's HCI seminar, CS547, People, Computers, and Design, that Terry Winograd started and hosted, from November 1990 to this year, on a plane you pan and zoom: Andy Hertzfeld on Magic Cap, Rob Haitani on the Palm Pilot, Randy Farmer and Doug Crockford on Habitat, Will Wright on microworlds in 1996 and on Spore in 2009, danah boyd on Friendster, Fred Turner on the Whole Earth Catalog, and a thousand more. Magnets pull the talks by decade, year, topic, speaker and organization, and by whether they are on YouTube, scanned by Stanford, or still on tape. Click a talk for its page: its abstract, the speaker's bio, and its video, where there is one. Like CatSpace, with seminars, ideas and people instead of cats."
+intro: "Pick Magnets for a topic, a decade or an organization, or type a search magnet (agents, virtual reality, Interval, simulation); click a talk for its page and its video."
+guide: packages/cabinet/guides/craftspace.md
+picture: /packs/craftspace/seminarspace/media/1996-04-26-will-wright.jpg
+tags: { by: [terry-winograd, don-hopkins], system: browser, year: 2026, topic: [craftspace, web-app, collections, magnets, hci, stanford, seminars, video-archive] }

@@ -1,0 +1,727 @@
+# The Stanford HCI seminar (CS547), 2022: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2022
+talks:
+- speaker: Amy Pavel
+  affiliation: University of Texas, Austin
+  title: Making Videos Accessible
+  abstract: "Video is becoming a primary medium for communication across education, work, social media, and entertainment.\
+    \ While videos are engaging and informative, they lack the familiar and useful affordances of text for browsing,\
+    \ skimming, and consuming information. This severely limits who can interact with video content and how they\
+    \ can interact with it, and means that much of the information in videos is not accessible to everyone.\r\n\r\
+    \nBut, how can we make videos accessible for all users?\r\n\r\nIn this talk, I'll share my work creating interactive\
+    \ Human-AI systems to improve the non-visual accessibility of videos during three key stages: (1) the planning\
+    \ and capture stage, (2) the post-production stage, and (3) the search and consumption stage. First, I'll discuss\
+    \ core challenges of finding information in videos from interviews of people with domain expertise and/or visual\
+    \ impairments. Then, I will present new systems that leverage AI, and the results of technical and user evaluations\
+    \ that demonstrate system efficacy. I will conclude by discussing how hybrid HCI-AI work will make digital communication\
+    \ more effective and accessible in the future, and how new interactions can help us to realize the full potential\
+    \ of recent AI/ML advances."
+  bio: Amy Pavel is an Assistant Professor in the Department of Computer Science at UT Austin. Prior to joining
+    UT, Pavel was a Postdoctoral Fellow at Carnegie Mellon University in the Human-Computer Interaction Institute
+    (HCII) and a Research Scientist at Apple. She obtained her Ph.D. from UC Berkeley. Her research in Human-Computer
+    Interaction focuses on designing, building and evaluating new interactive systems driven by Artificial Intelligence.
+    Her research goal is to make technology-mediated communication more effective and accessible.
+  special_location: Remote
+  date: '2022-01-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-01-07
+  photo: true
+- speaker: Zoya Bylinskii
+  affiliation: Adobe Research
+  title: Why does where people look matter? Applications of visual attention modeling
+  abstract: Knowing where people look has attracted the attention of many interdisciplinary scientists, with applications
+    in computer vision, visualization, user interface and graphic design. Individual eye fixation patterns can hold
+    clues to the intention and state of mind of the user; while pooling the eye movements of a group of individuals
+    can reveal patterns in images and videos to help prioritize visual content for image processing and graphic
+    design applications. I will motivate some of the automatic applications possible when computational models of
+    visual attention are available. These include image and video cropping, as well as graphic design retargeting
+    and reflow. At the heart of these applications and models are datasets of human visual attention patterns, many
+    collected without explicit eye tracking, instead using a variety of crowdsourcing techniques. This talk will
+    feature the data collection interfaces, models, and applications of human eye movements to natural images, graphic
+    designs, visualizations, and written text.
+  bio: Zoya Bylinskii is a Research Scientist in the Creative Intelligence Lab at Adobe Research as of 2018, and
+    an affiliate at the Massachusetts Institute of Technology. Previously, Zoya was affiliated with the Harvard
+    Institute of Applied Computational Science, where she advised masters theses (2019-2020). Zoya received her
+    Computer Science Ph.D. and M.Sc. from MIT in 2018 and 2015, writing theses on multi-modal document understanding
+    and image memorability, respectively. Prior was an Hon. B.Sc. in Computer Science and Statistics, with a focus
+    on Artificial Intelligence, from the University of Toronto in 2012. Zoya has always been attracted to interdisciplinary
+    topics at the cross-section of human perception & cognition, artificial intelligence, and human-computer interaction,
+    including image memorability, visual attention, and most recently, readability.
+  special_location: Remote
+  date: '2022-01-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-01-14
+  photo: true
+- speaker: Sarah Chasins
+  affiliation: University of California, Berkeley
+  title: Programming Tools for the Future of Data Science
+  abstract: "In the future, anyone will be able to write programs that are currently the exclusive domain of advanced\
+    \ programmers.  For now, there's still a big gap between the programming skills of occasional programmers -\
+    \ social scientists, journalists, data scientists - and the skills required to write the programs they want.\
+    \  However, the need is pressing; while there are about 20 million programmers in the world, there are now at\
+    \ least twice as many end users writing code to work with data.  In this talk, I'll describe Helena, an ecosystem\
+    \ of programming languages and programming tools that I have used to study how we can support social scientists’\
+    \ programming needs.  Non-programmers use Helena to collect datasets from the web and, more broadly, to develop\
+    \ custom web automation programs.  It brings together the following key innovations:  (i) The Helena programming\
+    \ environment uses Programming by Demonstration (PBD); it takes a single-shot learning approach, synthesizing\
+    \ scripts based on recording a single user demonstration.  (ii) Helena's adaptive replayer makes scripts robust\
+    \ to webpage redesigns and obfuscation, which enables longitudinal experiments.  (iii) With novel language constructs,\
+    \ non-coders can conduct programming tasks usually limited to expert programmers - e.g., failure recovery, parallelization.\r\
+    \n\r\nBuilding Helena demanded novel insights into the web automation domain, but it also required a new design\
+    \ approach, a tightly coupled union of techniques from Programming Languages (PL) and Human-Computer Interaction\
+    \ (HCI).  I'll connect this work to a discussion about how my lab is bringing together techniques from PL and\
+    \ HCI and why the PL-HCI combination is so powerful for democratizing computation."
+  bio: Sarah E. Chasins is an Assistant Professor in the EECS department at UC Berkeley.  Her lab invents usable
+    programming tools to democratize computation, especially to empower social scientists, journalists, and other
+    non-traditional programmers. Her research focuses on programming languages (PL) and program synthesis, with
+    an emphasis on (i) work at the intersection of PL and human-computer interaction, and (ii) work at the intersection
+    of PL and social good.  Sarah received her PhD from UC Berkeley.
+  special_location: In Person
+  date: '2022-01-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-01-21
+  photo: true
+- speaker: Leilani Battle
+  affiliation: University of Washington
+  title: Behavior-Driven Optimization for Interactive Data Exploration
+  abstract: "Analysts need the ability to intuitively explore their data before deciding how to clean it, model\
+    \ it, and present it to key decision makers. With the abundance of massive datasets in industry and science,\
+    \ analysts also need exploration systems that can process data quickly and efficiently, otherwise these systems\
+    \ will fail to keep pace with a user's analytic flow. Addressing these challenges requires a deeper understanding\
+    \ of not only how system behavior influences user performance, but also how user behavior influences system\
+    \ performance.\r\n\r\nIn this talk, I will first discuss how system performance impacts the way people visually\
+    \ explore large datasets, in particular how system latency encourages user exploration bias. Then I will discuss\
+    \ how we can counteract these effects using behavior-driven optimizations, such as by learning user exploration\
+    \ patterns automatically, and exploiting these patterns to pre-fetch data ahead of users as they explore to\
+    \ reduce system latency. Then I will discuss how I synthesize evaluation methodology from HCI, visualization,\
+    \ and data management into executable benchmarks for testing database management systems under real-time interactive\
+    \ analysis scenarios. Finally, I will discuss my ongoing research to further characterize, optimize, and evaluate\
+    \ interactive data exploration systems to promote more reliable, rigorous, and engaging analyses."
+  bio: Leilani Battle is an Assistant Professor in the Paul G. Allen School of Computer Science and Engineering
+    at the University of Washington. She was previously an Assistant Professor at the University of Maryland, College
+    Park. Her research spans the areas of data management, HCI, and data visualization. Her research interests focus
+    on developing interactive data-intensive systems that can aid analysts in performing complex data exploration
+    and analysis. Prof. Battle was named one of the 35 Innovators Under 35 by the MIT Technology Review in 2020.
+    She is also an NSF Graduate Research Fellowship Recipient (2012), and her research is currently supported by
+    an Adobe Research Award, a VMWare Early Career Faculty Grant, an NSF CISE CRII Award (2019-2021), and an ORAU
+    Ralph E. Powe Junior Faculty Enhancement Award (2019-2020). In 2017, she completed a postdoc in the UW Interactive
+    Data Lab. She holds an MS (2013) and PhD (2017) in Computer Science from MIT, where she was a member of the
+    MIT Database Group, and a BS in Computer Engineering from UW (2011), where she was a member of the UW database
+    group.
+  special_location: Remote
+  date: '2022-01-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-01-28
+  photo: true
+- speaker: Eric Paulos
+  affiliation: University of California, Berkeley
+  title: 'Plastic Dynamism: Delightful Decomposition, Destruction, Decay, Deformation, and Digestive Designs'
+  abstract: "This talk will present and critique a new body of evolving collaborative work at the intersection of\
+    \ art, computer science, material science, and design research. I will present an argument for hybrid materials,\
+    \ methods, and artifacts as strategic tools for insight and innovation within computing culture.  The narrative\
+    \ will interrogate a series of early research moving toward two primary themes -- Unmaking and Hybrid Dynamism.\r\
+    \n\r\nThe access and growing ubiquity of digital fabrication has ushered in a celebration of creativity and\
+    \ \"making.\" However, the focus is often on the resulting static artifact or the creative process and tools\
+    \ to design it. In this talk, I describe a post-making process that extends past these final static objects\
+    \ -- not just in their making but in their \"unmaking.\" By drawing from artistic movements such as Auto-Destructive\
+    \ Art, intentionally inverting well-established engineering principles of structurally sound designs, and safely\
+    \ misusing unstable materials, this talk will demonstrate an important extension to making -- unmaking. Unmaking\
+    \ allows designs to change over time, is an ally to sustainability and re-usability, and captures themes of\
+    \ \"aura,\" emotionality, and personalization.  I will also describe an exploration into Hybrid Dynamism --\
+    \ the design of novel interactive electronic systems that leverage novel materials that are both dynamic and\
+    \ entirely decomposable."
+  bio: Eric Paulos is the founder and director of the Hybrid Ecologies Lab, a Professor in Electrical Engineering
+    Computer Science Department at UC Berkeley, Director of the Master of Design (MDes) program, Associate Director
+    of the Jacobs Institute for Design Innovation, Director of the CITRIS Invention Lab, a Co-Director of the Swarm
+    Lab, and faculty within the Berkeley Center for New Media (BCNM). Previously, Eric held the Cooper-Siegel Associate
+    Professor Chair in the School of Computer Science at Carnegie Mellon University where he was faculty within
+    the Human-Computer Interaction Institute with courtesy faculty appointments in the Robotics Institute and in
+    the Entertainment Technology Center. Prior to CMU, Eric was Senior Research Scientist at Intel Research in Berkeley,
+    California where he founded the Urban Atmospheres research group. His research interests include cosmetic computing,
+    critical making, citizen science, urban computing, telerobotics, and new media. Eric received his PhD in Electrical
+    Engineering and Computer Science from UC Berkeley but his real apprenticeship was earned through three decades
+    of explosive, excruciatingly loud, and quasi-legal activities with a band of misfits at Survival Research Laboratories.
+  special_location: In Person
+  date: '2022-02-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-02-11
+  photo: true
+- speaker: Fanny Chevalier
+  affiliation: University of Toronto
+  title: The Power of Visual Representations
+  abstract: 'When designing visual content in user interfaces, it is crucial to recognize that the choice of the
+    representations used to display information and concepts plays a critical role in how we perceive, interpret,
+    learn and reason about these information and concepts. Humans are visual creatures: we spend most of our day
+    deriving meaning from what we see. The rich stimuli that we process within fractions of a second using vision
+    becomes information which serves many purposes in everyday life, from mundane activities such as identifying
+    whether an object is one we can lean onto when we need a pause, to complex intellectual tasks such as making
+    sense of a large amounts of multivariate data. In this talk, I will present my reflections on why choosing appropriate
+    visual representations in user interfaces is such an important design decision to guide and empower people,
+    and how easy it is to underuse or misuse their power. Drawing on projects in visualization and creative authoring
+    from my research group, I will discuss the many roles that visual representations -- from navigation widgets
+    to data views -- can play on how we interact and reason with computing systems, and the impact on users'' creative
+    and analytical tasks.'
+  bio: Fanny Chevalier is an Assistant Professor in Computer Science and Statistics at the University of Toronto.
+    She received her PhD from the Université de Bordeaux. Her research interests lie in Human-Computer Interaction
+    and Information Visualization in the broad sense. She is interested in addressing the challenges involved in
+    the design, implementation, and evaluation of novel interactive tools supporting visual analytics and creative
+    activities, with primary focus on interactive visualization for the visual exploration of rich and complex data,
+    visualization education, computing tools supporting the flow of creativity, the design and perception of animated
+    transitions, and sketch-based interfaces. Her research has been in Human-Computer Interaction (ACM CHI, ACM
+    UIST) and Visualization (IEEE Infovis, IEEE VAST, IEEE TVCG) venues, several of which received nominations and
+    awards for best paper. Her work at the intersection of visualization and creativity has led to technologies
+    that have led to commercial products, such as Autodesk Sketchbook Motion, selected as Apple's 2016 iPad App
+    of the Year. She is regularly serving in both the organizing and technical program committees, with most recent
+    roles including ACM CHI 2022 Awards Chair, ACM UIST 2020 and ACM ISS 2020 program chair.
+  special_location: Remote
+  date: '2022-02-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-02-18
+  photo: true
+- speaker: Yotam Gingold
+  affiliation: George Mason University
+  title: 'I❤️LA: Compilable Markdown for Linear Algebra'
+  abstract: "Linear algebra has become the lingua franca of many fields of scientific and high-performance computing.\
+    \ Matrices and vectors allow researchers to succinctly communicate mathematical expressions involving arbitrary\
+    \ amounts of data. Mathematical notation using these constructs evolved over time to be readable and precise.\
+    \ Yet writing linear algebra with a computer is challenging: mathematicians must choose between writing in languages\
+    \ that produce well-formatted but semantically-underdefined representations such as LaTeX; or languages with\
+    \ well-defined semantics but notation unlike conventional math, such as C++/Eigen. In both cases, the underlying\
+    \ linear algebra is obfuscated by the requirements of esoteric language syntax (as in LaTeX) or awkward APIs\
+    \ due to language semantics (as in C++). The gap between representations results in communication challenges,\
+    \ including underspecified and irreproducible research results, difficulty teaching math concepts underlying\
+    \ complex numerical code, as well as repeated, redundant, and error-prone translations from communicated linear\
+    \ algebra to executable computer programs.\r\n\r\nIn this talk, I will describe I❤️LA, a language with syntax\
+    \ designed to closely mimic conventionally-written linear algebra, while still ensuring an unambiguous, compilable\
+    \ interpretation. Inspired by Markdown, a language for writing naturally-structured plain text files that translate\
+    \ into valid HTML, I❤️LA allows users to write linear algebra in text form and compile the same source into\
+    \ LaTeX for scientific communication, C++/Eigen, Python/NumPy/SciPy, and MATLAB, with easy extension to further\
+    \ math programming environments. I will outline the principles of I❤️LA's design and highlight design decisions\
+    \ that balance between readability and precise semantics. I will demonstrate through case studies the ability\
+    \ for I❤️LA to bridge the semantic gap between conventionally-written linear algebra and unambiguous interpretation\
+    \ in math programming environments.\r\n\r\nTry it: iheartla.github.io"
+  bio: Yotam Gingold is an Associate Professor in the Department of Computer Science at George Mason University
+    (GMU). He directs the Creativity and Graphics Lab (CraGL), whose mission is to solve challenging visual, geometry,
+    and design problems and pursue foundational research into human creativity. His research spans computer graphics,
+    computer vision, and perceptual psychology. His work is published regularly in ACM Transactions on Graphics
+    (TOG) and presented at SIGGRAPH. His research has been incorporated into Adobe Creative Cloud as Illustrator's
+    Puppet Warp tool. He serves on the program committees of ACM SIGGRAPH (North America and Asia), Eurographics,
+    and many other international venues. His work has been funded by the National Science Foundation (including
+    a CAREER award), Google, and Adobe. He received his Ph.D. from New York University (2009), where it was awarded
+    the Janet Fabri prize for most outstanding dissertation. In 2017, he was awarded GMU's Teaching Excellence Award.
+  special_location: In Person
+  date: '2022-02-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-02-25
+  photo: true
+- speaker: Tamara Munzner
+  affiliation: University of British Columbia
+  title: Developing Design Spaces for Visualization
+  abstract: Design spaces impose a systematic structure on the set of possibilities, intended to capture the key
+    variables at play in the context of a particular design problem. These categorizations, often delineated by
+    cross-cutting axes or dimensions, support the combinatorial enumeration of and reasoning about design choices.
+    I will present several design spaces that focus on visualization concerns. All of them have a common starting
+    point, namely the qualitative approach of thematic analysis, but they diverge with respect to what type of source
+    material was open-coded. In a literature study, we used the source material of analysis reports extracted from
+    previously written papers on application-driven visualization work, called design studies in the visualization
+    literature, to create a framework of high-level abstract analysis goals. In a technical observation study, we
+    used the source material of software artifacts to create descriptive taxonomies of the data wrangling actions
+    and processes of journalists, followed by reflective synthesis to create a design space for multi-table data
+    wrangling. From a systematic survey of the figures in published papers from the genomic epidemiology literature,
+    we derived a typology of how visualizations were created from a series of basic chart types, and how those charts
+    were combined and enhanced. I will discuss the assessment of design spaces according to many criteria, including
+    descriptive power, generative power, resonance, and parsimony.
+  bio: "Tamara Munzner is a Professor of Computer Science at the University of British Columbia. She holds a PhD\
+    \ from Stanford,  has been active in the visualization field for over 30 years, and has published over 80 papers.\
+    \ Her longstanding engagement with the IEEE VGTC community includes service as InfoVis and EuroVis Papers Co-Chair,\
+    \ and chair of the VIS Restructuring Committee, the VIS Executive Committee, and the InfoVis Steering Committee.\
+    \ She published the book \"Visualization Analysis and Design\" in 2014 as the first in the AK Peters Visualization\
+    \ Series (CRC Press), and continues as series editor. She received the IEEE VGTC Visualization Technical Achievement\
+    \ Award in 2015.\r\nPrior to UBC, she worked as a research scientist at the Compaq Systems Research Center in\
+    \ California and as technical staff at The Geometry Center at the University of Minnesota. She and her group\
+    \ have released over 25 software packages as open source. She has consulted for or collaborated with many companies\
+    \ including Agilent, AT&T Labs, Google, Microsoft, Mobify, Silicon Graphics, Tableau, Uber, and early-stage\
+    \ startups. She serves on the advisory boards for the Data Visualization Society and Data Literacy LLC. She\
+    \ has worked on problem-driven visualization in many domains including genomics, computational linguistics,\
+    \ web log analysis, and journalism. Her technique-driven visualization interests include graph drawing and dimensionality\
+    \ reduction. Her evaluation interests include controlled experiments in a laboratory setting and qualitative\
+    \ studies in the field."
+  special_location: Remote
+  date: '2022-03-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-03-04
+  photo: true
+- speaker: Rubaiat Habib
+  affiliation: Adobe Research
+  title: Dynamic Representations
+  abstract: "Interactive and dynamic graphics is a powerful medium that makes it easy to communicate complex ideas\
+    \ beyond verbal language. However, only few of us have the skills to express ourselves through this medium.\
+    \ What would it take to democratize the power of dynamic visual media?\r\n\r\nIn this talk, I'm going to talk\
+    \ about our efforts to make dynamic (animated & interactive) visual media easy, accessible, improvisational,\
+    \ and powerful. I will also talk about lessons learned in my 10 years of industry research experience and future\
+    \ directions."
+  bio: 'Rubaiat Habib is a Sr. Research Scientist at Adobe Research. His research interest lies at the intersection
+    of Computer Graphics and HCI for creative thinking, design, and communication. His research in dynamic drawings
+    and animations turned into products (eg, Autodesk Sketchbook Motion, Adobe Fresco) that reach a global audience.
+    Rubaiat received several awards for his work including Apple App of the year 2016, three ACM CHI Best Paper
+    Nominations, ACM CHI and ACM UIST Peoples choice best talk awards, and ACM CHI Golden Mouse awards for best
+    research videos. For his PhD at the National University of Singapore, Rubaiat also received a Microsoft Research
+    Asia PhD fellowship. Prior to Adobe, he worked at Autodesk Research and Microsoft Research. Website: rubaiathabib.me'
+  special_location: Remote
+  date: '2022-03-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-03-11
+  photo: true
+- speaker: Teresa Torres
+  affiliation: Product Talk
+  title: The What & Why of Continuous Discovery
+  abstract: Many product teams are starting to adopt discovery best practices (e.g. interviewing customers, usability
+    testing, experimenting). However, many of us are still stuck in a project world. We do research to kick off
+    a project, we usability test right before we hand off to engineers, and our primary means for experimenting
+    is a/b testing. These methods are better than nothing, but the best product teams are shifting from a project
+    mindset to a continuous mindset. In this talk, we'll explore the key differences between project- based discovery
+    and continuous discovery and give your team a clear benchmark to aspire to.
+  bio: Teresa Torres is an internationally acclaimed author, speaker, and coach. She teaches a structured and sustainable
+    approach to continuous discovery that helps product teams infuse their daily product decisions with customer
+    input. She's coached hundreds of teams at companies of all sizes, from early-stage start-ups to global enterprises,
+    in a variety of industries. She has taught over 8,500 product people discovery skills through the Product Talk
+    Academy. She's the author of the book Continuous Discovery Habits and blogs at ProductTalk.org.
+  video_id: https://www.youtube.com/embed/0E1fC9nECiQ
+  special_location: Remote
+  date: '2022-04-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-04-01
+  photo: false
+- speaker: Katherine Isbister
+  affiliation: University of California, Santa Cruz
+  title: Building from Play to Shape Better Future(s) for Social Technology
+  abstract: Scholars like Sherry Turkle and industry advocates like Tristan Harris have been sounding alarms about
+    the degradation of social connection and community that can result from technologies increasingly interwoven
+    into our daily interactions. In this talk, Isbister will share a vision of building 'Suprahuman' technology
+    that enhances the quality of connection between people, taking inspiration from the design of play and playful
+    experiences. Using prototyped examples from her team's research, ranging from VR to wearables to streaming biosignals,
+    she will sketch out alternate possibility spaces for where we might put our efforts as technologists intent
+    on supporting and even enhancing human social experience.
+  bio: Katherine Isbister is Professor of Computational Media at University of California Santa Cruz's Engineering
+    School, where she directs the Social Emotional Technology Lab https://setlab.ucsc.edu/. Her research team creates
+    interactive experiences at the intersection of HCI and Games/Play to heighten social and emotional connections
+    and wellbeing, with over 100 peer-reviewed publications. Their research-through-design practice often includes
+    elements of games and play. Industry support includes Intel, Google, Mozilla, and others, with federal support
+    from NSF and NIH. Isbister was part of the Future of Work group at Stanford's CASBS Center, and before that,
+    jointly appointed at NYU's Game Center and in Computer Science in the School of Engineering. Isbister is a recipient
+    of MIT Technology Review's Young Innovator Award, and is an ACM Distinguished Scientist. http://www.katherineinterface.com/
+  video_id: https://www.youtube.com/embed/5PbmnEExc9I
+  special_location: In Person
+  date: '2022-04-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-04-08
+  photo: false
+- speaker: Corina Sas
+  affiliation: Lancaster University
+  title: Ethical design for digital wellbeing and mental health
+  abstract: 'This talk outlines part of my work on technologies for wellbeing and mental health, with an emphasis
+    on their ethical underpinnings. It outlines award winning research described in TOCHI and JMIR journals, CHI
+    and DIS publications targeting emotion and memory processes for digital wellbeing, depression, stress, and dementia.
+    The talk covers several prototypes developed and evaluated with my research group involving smart material interfaces,
+    wearable biofeedback interfaces, 3D food printing, and large displays, as well as novel tools supporting their
+    design. The talk articulates the value of this body of work for novel design implications for wellbeing and
+    mental health technologies and their ethics. Most of the research described in the talk has been supported by
+    the AffecTech: Personal technologies for affective health, an EC-funded Innovative Training Network.'
+  bio: Corina Sas is Professor in Human-Computer Interaction and Digital Health, Lead of Pervasive Systems Group
+    with the School of Computing and Communications, and Assistant Dean for Research Enhancement with the Faculty
+    of Science and Technology at Lancaster University, UK. Her research is in the area of technologies for wellbeing
+    and health. She published over 200 papers, and her work received extensive media coverage, several awards for
+    research excellence and leadership, as well as 5 Best Paper and Honourable Mention Awards. She has been investigator
+    on grants totalling over £15.1 million and is part of the Editorial Boards of the ACM Transactions in Human-Computer
+    Interaction, and Taylor & Francis Human Computer Interaction journals. This academic year she is in sabbatical
+    leave visiting University of California at Santa Cruz, University of California at Irvine, and Stanford University.
+  video_id: https://www.youtube.com/embed/Y1btL2cMFnU
+  special_location: In Person
+  date: '2022-04-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-04-15
+  photo: true
+- speaker: Ovetta Sampson
+  affiliation: Capital One
+  title: Design in an Automated Future
+  abstract: Design leaders and their teams often struggle with integrating Design and Data Science for better artificial
+    intelligence product development. In this talk, Ovetta Sampson, VP Head of Design for Machine Learning and Responsible
+    Artificial Intelligence at Capital One, demystifies the Machine Learning and AI development process. She will
+    also show how Design easily and optimally integrates with this process to yield more human AI product development
+    as well as addresses or prevents non-optimal outcomes like bias, inequity and harmful human-machine interactions.
+    Learn how AI is designed and how Design can influence and impact its outcomes from its inception to its deployment.
+  bio: As VP Head of Design Machine Learning and Responsible Artificial Intelligence, Ovetta leads and supports
+    the Enterprise Machine Learning and AI Design Team, the Responsible Artificial Intelligence Program and the
+    Machine Learning Governance Design team at Capital One. Supporting Capital One's mission to change banking for
+    good, she's responsible for helping to integrate human-centered design, strategies and processes into the machine
+    learning platform and models that power Capital One's associate and consumer experiences.
+  video_id: https://www.youtube.com/embed/S0_YBBO0nwM
+  special_location: Remote
+  date: '2022-04-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-04-22
+  photo: true
+- speaker: Rilla Khaled
+  affiliation: Concordia University
+  title: Speculation and Resonation
+  abstract: "Within LARP circles, the concept known as \"bleed\" is about carryover of experience between play and\
+    \ normal life. It is often considered a problem: play that resonates with us too much.\r\n\r\nSimultaneously,\
+    \ serious and learning game designers run into a related but different problem: limited carryover between play\
+    \ and normal life. Differently put, this is play that resonates with us too little.\r\n\r\nIn this talk, I will\
+    \ argue for why game and playful designers should embrace bleed and resonation as a design tool, and leverage\
+    \ it consciously and conscientiously: i.e. play that resonates appropriately.\r\n\r\nI will bring it all to\
+    \ life via two large ongoing projects, both of which implicate persuasion in different ways: Speculative Play,\
+    \ which occupies the middle space between speculative/critical design and interactive playful media, and the\
+    \ Skins game-making workshops, which take place in the context of the Initiative for Indigenous Futures project.\r\
+    \n\r\nThese projects concern us imagining different worlds, and ultimately, us being able to imagine this world\
+    \ differently."
+  bio: Dr. Rilla Khaled is an Associate Professor in the Department of Design and Computation Arts at Concordia
+    University in Montréal, Canada, where she teaches interaction design, serious game design, programming, and
+    more. She is former director and board member of the Technoculture, Art and Games (TAG) Research Centre, Canada's
+    most well-established games research lab, in the Milieux Institute for Arts, Culture, and Technology. Dr. Khaled's
+    research is focused on the use of interactive technologies to improve the human condition, a career-long passion
+    that has led to diverse outcomes, including designing award-winning serious games, creating speculative prototypes
+    of near-future technologies, developing a framework for game design specifically aimed at reflective outcomes,
+    establishing approaches for capturing and reasoning about game design knowledge, and working with Indigenous
+    communities to use contemporary technologies to imagine new, inclusive futures.
+  video_id: https://www.youtube.com/embed/RzKjksGoBvs
+  special_location: Remote
+  date: '2022-04-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-04-29
+  photo: true
+- speaker: Reginé Gilbert
+  affiliation: New York University
+  title: Accessible XR
+  abstract: This talk will introduce accessibility in extended reality/metaverse, current gaps with inclusive design
+    in XR, and how these unsolved challenges can lead to exciting innovation. As a result, we have the opportunity
+    to create spaces and experiences for our present and future selves.
+  bio: "Reginé Gilbert is a user experience designer, educator, and international public speaker with over ten years\
+    \ of experience working in technology. She believes in making the world a more accessible place that starts\
+    \ and ends with the user.\r\n\r\n\r\nReginé's research areas are digital accessibility, inclusive design, and\
+    \ immersive experiences. In 2019, Reginé's first book, Inclusive Design for a Digital World: Designing with\
+    \ Accessibility in Mind, was released through Apress publishing."
+  video_id: https://www.youtube.com/embed/DGVEeNRAxYo
+  special_location: In Person
+  date: '2022-05-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-05-06
+  photo: true
+- speaker: Griffin Dietz
+  affiliation: Stanford University
+  title: Cognitively Appropriate Computing Education for Young Learners
+  abstract: "In recent years, we have seen a growing push for computing education for all children, yet computational\
+    \ thinking, programming, and AI education reaches only a fraction of young learners, in part because relevant\
+    \ educational tools often require expensive hardware or do not align with the cognitive skills and abilities\
+    \ (e.g., literacy) of young users. To fill these gaps we must both understand the developmental capacities of\
+    \ children to reason about and engage with computing concepts and design educational platforms that support\
+    \ age-appropriate learning. In this talk, I describe my research that 1) studies the ways that children intuitively\
+    \ think about everyday technology and their abilities to reason in a computational way, 2) understands the non-pedagogical\
+    \ needs of learners aiming to engage with this material, and 3) applies this knowledge to the design and development\
+    \ of accessible, approachable, and engaging systems for computing education.\r\n\r\nI will describe three projects.\
+    \ The first is a voice-driven application to introduce key computing concepts to children, and a multimodal\
+    \ extension to that system that scaffolds computational practices as well. Collectively, these systems demonstrate\
+    \ the capacity for voice-based interfaces to deliver just-in-time pedagogy to independent at-home learners,\
+    \ leading to greater system understanding and higher quality code. This project, however, opens questions about\
+    \ how children conceive of the voice-driven interfaces they increasingly interact with. In the second project,\
+    \ I describe an experimental behavioral study that demonstrates how children age 3-8 might extend their cognitive\
+    \ capacities to reason about humans in order to reason about virtual assistants. This research demonstrates\
+    \ a need for education around AI and machine learning in K-12 education, so in the third project, I describe\
+    \ a system for middle school reinforcement learning education in a virtual robotics context. This system develops\
+    \ student understanding of reinforcement learning, shows high levels of engagement, and inspires young users\
+    \ to want to learn more about machine learning."
+  bio: Griffin Dietz is a PhD Candidate in the Computer Science Department at Stanford University where she is co-advised
+    by Prof. James Landay (Computer Science) and Prof. Hyowon Gweon (Psychology). Her research focuses on both understanding
+    how children think about intelligent agents and on developing such agents to support early childhood computing
+    education. Griffin's work has been supported by a National Science Foundation Graduate Research Fellowship,
+    the Brown Institute for Media Innovation, and the Hasso Plattner Design Thinking Research Program. Prior to
+    her PhD, Griffin graduated from Stanford in 2017 with a BS in Computer Science with honors and distinction.
+  video_id: https://www.youtube.com/embed/jII_3QZoc54
+  special_location: In Person
+  date: '2022-05-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-05-13
+  photo: true
+- speaker: Heather Kelley
+  affiliation: Carnegie Mellon University
+  title: 'Exuberant Systems: Game Design Against Climate Catastrophe'
+  abstract: 'After twenty-five years of creating candid and lighthearted play around such diverse themes as museum
+    architecture, disability justice, and female orgasm, Heather Kelley''s attention and efforts have recently turned
+    to the fundamental challenge of our lifetimes: climate change. In this talk, Kelley reviews some of her previous
+    work incorporating a variety of uniquely expressive techniques, and then proposes how we as interactive designers
+    can engage with this most pressing issue, the  vulnerability of our ecosystem. For indeed, what work is more
+    meaningful than supporting an exuberant future worth living in?'
+  bio: Heather Kelley (@PerfectPlum) is an award-winning game designer, media artist, and curator. She is a founder
+    of the experimental game collective Kokoromi, with whom she produced and curated the renowned GAMMA events from
+    2006 to 2010, promoting experimental games as creative expression in a social context. In 2016 Kokoromi released
+    the retrofuturistic VR puzzle game SUPERHYPERCUBE. Ms. Kelley was named by Fast Company magazine as one of 2011's
+    thirty most influential women in technology. In 2012, she co-curated Joue le jeu, a groundbreaking 5000 m2 exhibition
+    of video games and commissioned play installations in Paris, France. Ms. Kelley's extensive career in game development
+    has included design and production of touchscreen vibrator controllers, AAA next-gen console games, interactive
+    smart toys, mobile and handheld games, research games, installation games, and web communities for girls. In
+    2015 she became Assistant Teaching Professor in the Entertainment Technology Center at Carnegie Mellon University.
+  video_id: https://www.youtube.com/embed/EYfR7zobI8U
+  special_location: In Person
+  date: '2022-05-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-05-20
+  photo: true
+- speaker: Parastoo Abtahi
+  affiliation: Stanford University
+  title: From Haptic Illusions to Beyond Real Interactions in Virtual Reality
+  abstract: Advances in audiovisual rendering have led to the commercialization of virtual reality (VR) hardware;
+    however, haptic technology has not kept up with these advances. While haptic devices aim to bridge this gap
+    by simulating the sensation of touch, there are many hardware limitations that make realistic touch interactions
+    in VR challenging. In my research, I explore how by understanding human perception, we can design VR interactions
+    that not only overcome the current limitations of VR hardware, but also extend our abilities beyond what is
+    possible in the real world. In this talk, I will present my work on redirection illusions that leverage the
+    limits of human perception to improve the perceived performance of encountered-type haptic devices, such as
+    improving the position accuracy of drones, the speed of tabletop robots, and the resolution of shape displays
+    when used for haptics in VR. I will then present a framework I have developed through the lens of sensorimotor
+    control theory to argue for the exploration and evaluation of VR interactions that go beyond mimicking reality.
+  bio: Parastoo Abtahi is a final year computer science PhD candidate and a Gerald J. Lieberman fellow at Stanford
+    University, where she is co-advised by Prof. James Landay and Prof. Sean Follmer. Her research area is human-computer
+    interaction (HCI) and she works broadly on virtual reality interactions and spatial computing. Her research
+    has been published at top HCI venues, such as the ACM Conference on Human Factors in Computing Systems (CHI)
+    and the ACM User Interface Software and Technology Symposium (UIST), and has received two honorable mention
+    paper awards. Her work has been supported by the Stanford Institute for Human-Centered Artificial Intelligence,
+    the Hasso Plattner Design Thinking Research Program, and the VMware fellowship. Prior to Stanford, Parastoo
+    received her bachelor's degree in Electrical and Computer Engineering from the University of Toronto as part
+    of the Engineering Science program.
+  video_id: https://www.youtube.com/embed/3zgFXJX8GIw
+  special_location: In Person
+  date: '2022-05-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-05-27
+  photo: true
+- speaker: Sarita Schoenebeck
+  affiliation: University of Michigan
+  title: Designing Equitable Online Experiences
+  abstract: 'Technology reflects, and often exacerbates, structural inequities in society. Combatting these inequities
+    requires understanding not only how a person interacts with an interface, but how that interaction fits into
+    a broader ecosystem. This talk will describe two areas my group is working in. The first examines dark patterns
+    and profiling via empirical studies in three domains: consumer behavior in online purchasing, algorithmic affinity
+    profiling in targeted advertising, and AI-powered tools for accessibility. I will reflect on who might be harmed
+    by misleading or deceptive design and who should be responsible for addressing it. The second focuses on online
+    harassment and social media governance. I will present results from multiple user studies of perceptions of
+    harm associated with online harassment, especially from groups who are typically overlooked in governance decisions.'
+  bio: Sarita Schoenebeck is an Associate Professor in the School of Information at the University of Michigan.
+    In Fall 2022 she is also an Adjunct at the UM Law School. Her research examines social and technical approaches
+    to creating more safe and equitable experiences online. She is the recipient of the NSF CAREER award, Best Paper
+    and Honorable Mention awards at CHI and CSCW, and ACM CSCW and UMSI Service awards. Her research has been covered
+    in The New York Times, The Washington Post, NPR, and elsewhere. She is a Fellow at the Center for Democracy
+    and Technology, the Yale Information Society Project, and the Yale Justice Collaboratory. Sarita received her
+    PhD in Human-Centered Computing from Georgia Tech
+  speaker_url: http://yardi.people.si.umich.edu/
+  date: '2022-09-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-09-30
+  photo: true
+- speaker: Dakuo Wang
+  affiliation: MIT-IBM Watson AI Lab
+  title: Designing Human-Centered AI Systems for Human-AI Collaboration
+  abstract: Human-Centered AI (HCAI) refers to the research effort that aims to design and implement AI techniques
+    to support various human tasks, while taking human needs into consideration and preserving human control. Prior
+    work has focused on proposing human-AI interaction design guidelines and explainable AI (XAI) methods, but,
+    why do some human-centered AI systems work, and some still not in the real world? In this talk, I show how we
+    can learn from the research about human-human collaborations to guide the design and development of AI systems
+    for a human-AI collaboration paradigm. This series of works serves as a cornerstone towards the ultimate future
+    of Human-AI Collaboration, where AI and humans can take complementary and indispensable roles, and together
+    to achieve a better experience and outcome and experience.
+  bio: Dakuo Wang is a Research Staff Member at IBM Research, Principal Investigator at MIT-IBM Watson AI Lab, and
+    Adjunct Professor at Northeastern University. His research lies at the intersection of human-computer interaction
+    (HCI), artificial intelligence (AI), and computer-supported team collaboration (CSCW), with a focus on the exploration,
+    development, and evaluation of human-centered AI (HCAI) systems. The overarching research goal is to democratize
+    AI for every person and every organization, so that they can easily access AI and collaborate with AI to accomplish
+    real-world tasks better - the "human-AI collaboration" paradigm. Before joining IBM Research, Dakuo got his
+    Ph.D. from the University of California Irvine ("how people write together now" co-advised by Judith Olson and
+    Gary Olson). He has worked as a designer, researcher, and engineer in the U.S., China, and France. He has served
+    in various organizing committees, program committees, and editorial boards for conferences and journals, and
+    ACM has recognized him as an ACM Distinguished Speaker.
+  date: '2022-10-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-10-07
+  photo: true
+- speaker: Sandy Pentland
+  affiliation: MIT Media Lab
+  title: Toward Better Human-AI Group Decisions
+  abstract: There is an immense literature about human group decision making and computer tools to help, but much
+    of it is limited or even contradictory.    In contrast, there are powerful mathematical results concerning combining
+    evidence to achieve optimal, minimum regret decision making.  The minimum-regret mathematical framework can
+    be extended to closely approximate human group decision making, and so may provide a good framework for better
+    human-AI group decision making.
+  bio: Professor Alex 'Sandy' Pentland directs MIT Connection Science, an MIT-wide initiative, and previously helped
+    create and direct the MIT Media Lab and the Media Lab Asia in India. A member of the U.S. National Academy of
+    Engineering, advisor to the UN Secretary Generals' office and the OECD, and serial entrepreneur, with an h-index
+    of 147.  He has received numerous awards and prizes such as the McKinsey Award from Harvard Business Review,
+    the 40th Anniversary of the Internet from DARPA, and the Brandeis Award for work in privacy.
+  speaker_url: https://www.media.mit.edu/people/sandy/overview/
+  date: '2022-10-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-10-14
+  photo: true
+- speaker: Megan Finn And Katie Shilton
+  affiliation: University of Washington/University of Maryland, College Park
+  title: 'Ethics Governance-in-the-Making: Bridging Ethics Work and Governance in the Menlo Report'
+  abstract: 'The 2012 Menlo Report was an effort in which a group of computer scientists, US government funders,
+    and lawyers produced ethics guidelines for research in information and communications technology. Using Menlo
+    as a case study, we find that ethics governance-in-the-making is composed of processes that combine controversies
+    of ethics and justice in the co-production of technoscience and society, the everyday ethics work of actors
+    engaged in scientific and technical practice, and ethics as a form of governance in scientific and technical
+    communities. Interviews with authors and analysis of the Menlo Report documents reveal a story of marshalling
+    human and financial resources from a particular subfield within ICT research - network measurement and network
+    security research - to close controversies worrying both researchers and funders. To create the Menlo Report,
+    authors and funders relied on bricolage work with existing, available resources, significantly shaping both
+    the report''s contents and impacts. Report authors were motivated by both forward- and backward-looking goals:
+    enabling new data sharing as well as addressing the status of a research record thrown into ethical question
+    by controversial studies. Authors also grappled with uncertainty about when ethical frameworks were appropriate
+    and made the decision to classify much network data as human subjects data. Finally, the Menlo Report authors
+    attempted to enroll multiple networks in governance through appeals to local research communities as well as
+    taking steps towards federal rulemaking. This analysis of the Menlo Report suggests analytical lenses for study
+    of current and future ethics governance in computer science. The Menlo Report serves as a case study in how
+    to study ethics governance-in-the-making: with attention to resources, adaptation and bricolage, and with a
+    focus on both the uncertainties the process tries to repair, as well as the new uncertainties the process uncovers,
+    which will become the site of future ethics work.'
+  bio: "Megan Finn is an Associate Professor at the Information School at University of Washington where she teaches\
+    \ about information policy and ethics. For this academic year Finn is a Visiting Scholar in the Department of\
+    \ Communication at the School of Humanities and Sciences at Stanford University. She is the author of Documenting\
+    \ Aftermath: Information Infrastructures in the Wake of Disasters and a co-author of a new report from the National\
+    \ Academies called \"Fostering Responsible Computing Research: Foundations and Practices.\"\r\n\r\nKatie Shilton\
+    \ is an associate professor in the College of Information Studies at the University of Maryland, College Park.\
+    \ Her research focuses on technology and data ethics. She is the PI of the PERVADE project, a multi-campus collaboration\
+    \ focused on big data research ethics. Other projects include improving online content moderation with human-in-the-loop\
+    \ machine learning techniques; analyzing values in audiology technologies and treatment models; and designing\
+    \ experiential data ethics education. She is the founding co-director of the University of Maryland's undergraduate\
+    \ major in social data science."
+  date: '2022-10-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-10-21
+  photo: true
+- speaker: Arvind Karunakaran
+  affiliation: Stanford University
+  title: 'Scrutiny as Spectacle: Social Media Scrutiny of Frontline Professionals and its Implications for Accountability'
+  abstract: Professional accountability is considered important to the sustenance of a profession. Prior research
+    has examined the role that scrutiny by constituents, such as supervisors, regulators, auditors, advocacy groups,
+    and certification bodies, plays in improving professional accountability. With the advent of social media, a
+    diverse and dispersed public can now scrutinize the actions of professionals, especially those at the frontline.
+    In this research, I examine how social media scrutiny from the public impacts the professional accountability
+    of frontline professionals and its implications for both technology design and organizational policies. Based
+    on longitudinal field work in multiple settings (emergency management, healthcare), I elaborate on how and under
+    what conditions social media scrutiny of frontline professionals (e.g., 911 call-takers, triage nurses) can
+    obscure rather than improve professional accountability. I describe the processes that produce these paradoxical
+    outcomes and conclude by discussing the consequences—both intended and unintended—of enacting scrutiny as a
+    form of spectacle.
+  bio: Arvind Karunakaran is an Assistant Professor of Management Science & Engineering at Stanford University.
+    His research examines authority and accountability at work in the context of technological change. Drawing on
+    organizational theory and the sociology of work & professions, his current research focuses on the mechanisms
+    and processes for holding professional groups accountable for their actions, especially during periods of change.
+    He received his Ph.D. from MIT Sloan School of Management, and his research is published in Administrative Science
+    Quarterly, Organization Science, Research Policy, and Journal of the Association for Information Science and
+    Technology.
+  date: '2022-10-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-10-28
+  photo: true
+- speaker: Haiyi Zhu
+  affiliation: CMU HCII
+  title: 'Bridging AI and HCI: Incorporating Human Values into the Development of AI Technologies'
+  abstract: The increasing accuracy and falling costs of AI have stimulated the increased use of AI technologies
+    in mainstream user-facing applications and services. However, there is a disconnect between mathematically rigorous
+    AI approaches and the human stakeholders' needs, motivations, and values, as well as organizational and institutional
+    realities, contexts, and constraints; this disconnect is likely to undermine practical initiatives and may sometimes
+    lead to negative societal impacts. In this presentation, I will discuss my research on incorporating human stakeholders'  desires
+    and values, as well as organizational and social contexts, into the creation process of AI technologies. I will
+    describe a series of projects to illustrate my approach. I hope this presentation will contribute to the rich
+    ongoing conversation concerning bridging HCI and AI and using HCI methods to address AI challenges.
+  bio: I am the Daniel P. Siewiorek Associate Professor of Human-Computer Interaction at Carnegie Mellon University.
+    I received a B.S in Computer Science from Tsinghua University and an M.S. and a Ph.D. in Human-Computer Interaction
+    from Carnegie Mellon University. I have received multiple NSF awards (CRII, Cyber Human System, EAGER on AI
+    and Society, Fairness in AI, and Smart and Connected Communities), several paper awards in venues such as CHI,
+    CSCW, and Human Factors, and an Allen Newell Award for Research Excellence.
+  date: '2022-11-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-11-04
+  photo: true
+- speaker: Niklas Elmqvist
+  affiliation: University of Maryland, College Park
+  title: 'Anytime Anywhere All At Once: Data Analytics in the Metaverse'
+  abstract: 'Mobile computing, virtual and augmented reality, and the internet of things (IoT) have transformed
+    the way we interact with computers. Artificial intelligence and machine learning have unprecedented potential
+    for amplifying human abilities. But how have these technologies impacted data analysis, and how will they cause
+    data analysis to change in the future? In this talk, I will review my group''s sustained efforts of going beyond
+    the mouse and the keyboard into the "metaverse" of analytics: large-scale, distributed, ubiquitous, immersive,
+    and increasingly mobile forms of data analytics augmented and amplified by AI/ML models. I will also present
+    my vision for the fundamental theories, applications, design studies, technologies, and frameworks we will need
+    to fulfill the vast potential of this exciting new area in the future.'
+  bio: Niklas Elmqvist (he/him/his) is a full professor in the iSchool (College of Information Studies) at University
+    of Maryland, College Park. He received his Ph.D. in computer science in 2006 from Chalmers University in Gothenburg,
+    Sweden. Prior to joining University of Maryland, he was an assistant professor of electrical and computer engineering
+    at Purdue University in West Lafayette, IN. From 2016 to 2021, he served as the director of the Human-Computer
+    Interaction Laboratory (HCIL) at University of Maryland, one of the oldest and most well-known HCI research
+    labs in the United States. His research area is information visualization, human-computer interaction, and visual
+    analytics. He is the recipient of an NSF CAREER award as well as best paper awards from the IEEE Information
+    Visualization conference, the ACM CHI conference, the International Journal of Virtual Reality, and the ASME
+    IDETC/CIE conference. He was papers co-chair for IEEE InfoVis 2016, 2017, and 2020, as well as a subcommittee
+    chair for ACM CHI 2020 and 2021. He is also a past associate editor of IEEE Transactions on Visualization &
+    Computer Graphics, as well as a current associate editor for the International Journal of Human-Computer Studies
+    and the Information Visualization journal. In addition, he serves as series editor of the Springer Nature Synthesis
+    Lectures on Visualization. His research has been funded by both federal agencies such as NSF, NIH, and DHS as
+    well as by companies such as Google, NVIDIA, and Microsoft. He is the recipient of the Purdue Student Government
+    Graduate Mentoring Award (2014), the Ruth and Joel Spira Outstanding Teacher Award (2012), and the Purdue ECE
+    Chicago Alumni New Faculty award (2010). He was elevated to the rank of Distinguished Scientist of the ACM in
+    2018.
+  date: '2022-11-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-11-11
+  photo: false
+- speaker: Christina Harrington
+  affiliation: Carnegie Mellon University
+  title: Examining Cultural Identity as a Component of Equitable Health Technologies
+  abstract: Speech and conversational technologies such as voice assistants can be more accessible ways of interacting
+    with information online. However, previous research has shown that racial disparities exist within current speech
+    technologies. Previous research highlights the impact that race plays on these interactions, but little existing
+    work has looked at how race and age may play a role in experiences with speech technologies. When investigating
+    the intersection between age and race, researchers have found that Black older adults perceive voice technologies
+    to be inequitable and designed for others. My research looks at how we can consider aspects of cultural identity
+    in how people conceptualize intelligent technologies for health and wellness such as voice technologies. Through
+    a community-based participatory research approach and co-design methods, I explore questions like "How might
+    we make voice technologies more equitable?" and "How do we consider constructs of identity in the research we
+    conduct on health technologies for older adults?". I'll discuss these questions as well as equitable considerations
+    for community-based research with historically marginalized groups in HCI and design.
+  bio: Dr. Christina N. Harrington (she/her) is a designer and qualitative researcher who works at the intersection
+    of interaction design and health and racial equity. She combines her background in electrical engineering and
+    industrial design to focus on the areas of universal, accessible, and inclusive design. Specifically, she looks
+    at how to use design in the development of products to support historically excluded groups such as Black communities,
+    older adults, and individuals with differing abilities in maintaining their health, wellness, and autonomy in
+    defining their future. Christina is passionate about using design to center communities that have historically
+    been at the margins of mainstream design. She looks to methods such as design justice and community collectivism
+    to broaden and amplify participation in design by addressing the barriers that corporate approaches to design
+    have placed on our ability to see design as a universal language of communication and knowledge. Dr. Harrington
+    is currently an assistant professor in the HCI Institute at Carnegie Mellon University where she is also the
+    Director of the Equity and Health Innovations Design Research Lab.
+  date: '2022-11-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-11-18
+  photo: false
+- speaker: J. Nathan Matias
+  affiliation: Cornell University
+  title: Can we govern algorithms with science?
+  abstract: "The governance of adaptive algorithms is one of society’s most pressing scientific challenges. In public\
+    \ discourse, these algorithms decide what we are allowed to say and rank the information we see. Because they\
+    \ adapt to human behaviors that they also influence, their actions have been hard to predict— representing a\
+    \ risk to society and a challenge for anyone who would govern their behavior.\r\n\r\nWhat kinds of knowledge\
+    \ can help us observe and govern these feedback loops between human and machine behavior? And how might this\
+    \ governance challenge require us to rethink how we design the software systems that support this research?\
+    \ This talk will summarize the dilemma of predicting, preventing, and intervening effectively on human-algorithm\
+    \ behavior, and how we might develop the knowledge needed to do so."
+  bio: "Dr. J. Nathan Matias (@natematias) organizes citizen behavioral science for a safer, fairer, more understanding\
+    \ internet. A Guatemalan-American, Nathan is an assistant professor in the Cornell University Department of\
+    \ Communication and field member in Information Science.\r\n\r\nNathan is a 2022-23 Lenore Annenberg and Wallis\
+    \ Annenberg Fellow in Communication and Siegel Research Fellow at the Center for Advanced Study in the Behavioral\
+    \ Sciences, Stanford University. In the summer of 2022-23, he is also an visiting associate research scholar\
+    \ at the Knight First Amendment Institute at Columbia University."
+  date: '2022-12-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-12-02
+  photo: true
+- speaker: Juho Kim
+  affiliation: KAIST
+  title: Interaction-Centric AI
+  abstract: "Remarkable model performance makes news headlines and compelling demos, but these advances rarely translate\
+    \ to a lasting impact on real-world users. A common anti-pattern is overlooking the dynamic, complex, and unexpected\
+    \ ways humans interact with AI, which in turn limits the adoption and usage of AI in practical contexts. To\
+    \ address this, I argue that human-AI interaction should be considered a first-class object in designing AI\
+    \ applications.\r\n\r\n\r\nIn this talk, I present a few novel interactive systems that use AI to support complex\
+    \ real-life tasks. I discuss tensions and solutions in designing human-AI interaction, and critically reflect\
+    \ on my own research to share hard-earned design lessons. Factors such as accuracy disparity between user groups,\
+    \ user motivation, social dynamics, and sustainable engagement often play a crucial role in determining the\
+    \ user experience of AI, even more so than model accuracy. My call to action is that we need to establish robust\
+    \ building blocks for \"Interaction-Centric AI\" - a systematic approach to designing and engineering human-AI\
+    \ interaction that complements and overcomes the limitations of model- and data-centric views."
+  bio: Juho Kim [juhokim.com] is an Associate Professor in the School of Computing at KAIST, affiliate faculty in
+    the Kim Jaechul Graduate School of AI at KAIST, and a director of KIXLAB (the KAIST Interaction Lab) [kixlab.org].
+    His research in human-computer interaction and human-AI interaction focuses on building interactive and intelligent
+    systems that support interaction at scale, with the goal of improving the ways people learn, collaborate, discuss,
+    make decisions, and take action online.  He earned his Ph.D. from MIT in 2015, M.S. from Stanford University
+    in 2010, and B.S. from Seoul National University in 2008. In 2015-2016, he was a Visiting Assistant Professor
+    and a Brown Fellow at Stanford University. He is a recipient of KAIST's Songam Distinguished Research Award,
+    Grand Prize in Creative Teaching, and Excellence in Teaching Award, as well as 14 paper awards from ACM CHI,
+    ACM CSCW, ACM Learning at Scale, ACM IUI, ACM DIS, and AAAI HCOMP. He is currently spending his sabbatical year
+    at Ringle Inc., a startup building an online language tutoring platform, to transfer his research on automatically
+    analyzing and diagnosing learners' English proficiency into a real product.
+  date: '2022-12-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2022-12-09
+  photo: true

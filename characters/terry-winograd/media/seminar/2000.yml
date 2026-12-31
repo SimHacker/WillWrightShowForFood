@@ -1,0 +1,822 @@
+# The Stanford HCI seminar (CS547), 2000: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2000
+talks:
+- speaker: Malcolm Slaney
+  affiliation: Interval Research Corporation
+  title: People Centric Processing or Better CHI with Signal Computation
+  abstract: "<P>One of the most difficult problems in computer science is\r\n  recognizing and synthesizing the\
+    \ full range of human behavior.\r\n  It is important to allow humans to deal with computers on human\r\n  terms.\
+    \ I will describe several techniques that my colleagues\r\n  and I have developed that use signal computation\
+    \ to improve human-computer\r\n  interaction. I will talk about algorithms that sense human behavior\r\n  (BabyEars),\
+    \ entertain our senses (audio morphing and Magic Mirror),\r\n  synthesize realistic humans (Video Rewrite) and\
+    \ improve human\r\n  perception (Mach1 and auditory scene analysis). We call this\r\n  style of computation\
+    \ people-centric processing.</P>"
+  bio: "<P>Malcolm Slaney is a signal processor at <A HREF=\"http://www.interval.com/\">Interval\r\n  Research</A>,\
+    \ where he looks for new ways to use lots of CPU\r\n  cycles. He received his PhD in Electrical Engineering\
+    \ from Purdue\r\n  University for his work on diffraction tomography algorithms.\r\n  Since then he has worked\
+    \ on modeling the auditory system, automatic\r\n  speech recognition, architectures for image processing, computational\r\
+    \n  environments for signal processing, and lots of wonderful ways\r\n  to create, modify, characterize, abuse\
+    \ and display audio and\r\n  video signals. He also organizes the Stanford <A HREF=\"http://www-ccrma.stanford.edu/CCRMA/Events/Events.html#hearing\"\
+    >CCRMA\r\n  Hearing Seminar</A>..</P>"
+  speaker_url: http://www.ai.sri.com/
+  date: '2000-01-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-01-07
+  photo: true
+- speaker: Debby Hindus
+  affiliation: Interval Research Corporation
+  title: The Importance of Homes in Technology Research
+  abstract: "<P>In this talk, I will argus for the importance of home-related\r\n  research on technology. Several\
+    \ important differences between\r\n  researching homes and researching workplaces are described, and\r\n  several\
+    \ issues in conducting home-related research are discussed\r\n  in the context of specific research efforts.\
+    \ Ways to advance\r\n  home-related research as a discipline are presented, including\r\n  an existing course\
+    \ on technology design with a home focus.</P>"
+  bio: "<P>Debby Hindus has been a Member of the Research Staff at <A\r\n  HREF=\"http://www.interval.com/\">Interval\
+    \ Research Corporation</A>\r\n  in Palo Alto, CA, since 1992. Her current research interests\r\n  include broadband\
+    \ applications in the home and wireless techologies.\r\n  Ms. Hindus has co-authored several studies of novel\
+    \ communications\r\n  technology for workplaces and homes. In 1999, Ms. Hindus taught\r\n  a new Stanford course\
+    \ on <A HREF=\"http://www-pcd.stanford.edu/cs377/cs377-hindus.html\">The\r\n  Design of Domestic and Consumer\
+    \ Technologies</A>.. Earlier research\r\n  addressed a new kind of computer-mediated communication, the\r\n\
+    \  audio space, and the design of user interactions within an audio\r\n  space. Ms. Hindus holds an MS degree\
+    \ from the MIT Media Lab and\r\n  a BSCS degree from the University of Michigan. While in the Media\r\n  Lab’s\
+    \ Speech Research group, her work focused on innovative\r\n  speech applications for interacting with computers.</P>"
+  speaker_url: http://www.ai.sri.com/
+  date: '2000-01-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-01-14
+  photo: true
+- speaker: Warren Sack
+  affiliation: MIT Media Lab
+  title: 'Conversation Map: An Interface for Very Large-Scale Conversations'
+  abstract: "<P>Conversation Map is a newsgroup browser that is designed to\r\n  make it easier for participants\
+    \ to understand and reflect on\r\n  very large-scale conversations like large, electronic-mail lists\r\n  or\
+    \ busy, Usenet newsgroups.</P>\r\n  <P>In principle the Conversation Map system can be used just\r\n  like a\
+    \ usual electronic news or mail program (e.g., Eudora, RN,\r\n  or Netscape Messenger). The main difference\
+    \ is that the Conversation\r\n  Map system analyzes the content and the relationships between\r\n  messages\
+    \ and then uses the results of the analysis to create\r\n  a graphical interface. With the graphical interface,\
+    \ a participant\r\n  can see the social and semantic relationships that have emerged\r\n  over the course of\
+    \ the discussion. The Conversation Map system\r\n  computes and then graphs out who is \"talking\" to whom,\r\
+    \n  what they are \"talking\" about, and the central terms\r\n  and possible metaphors of the conversation.</P>"
+  bio: "<P><A HREF=\"http://www.media.mit.edu/~wsack/toc.html\"><!--SELECTION-->Warren\r\n  Sack</A> is a Ph.D.\
+    \ student and research\r\n  assistant at the <A HREF=\"http://www.media.mit.edu/\">MIT Media\r\n  Laboratory</A>\
+    \ in the <A HREF=\"http://mu.www.media.mit.edu/\">Machine\r\n  Understanding Group </A>and a collaborator at\
+    \ the<A HREF=\"http://cavs.mit.edu/\">\r\n  MIT Center for Advanced Visual Studies </A>in the <A HREF=\"http://web.mit.edu/idg/\"\
+    >Interrogative\r\n  Design Group<!--/SELECTION--></A></P>"
+  speaker_url: http://www.media.mit.edu/~wsack/toc.html
+  date: '2000-01-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-01-21
+  photo: true
+- speaker: Tony Temple
+  affiliation: IBM UK
+  title: Advanced Interface Design for Ease of Use
+  abstract: "<P>Computers are just too complex for the average user, and many\r\n  experts suffer too.  This has\
+    \ got to change, firstly through\r\n  design that satisfies the intended audience.  Users have to be\r\n  intimately\
+    \ involved at the beginning of every project, such that\r\n  their expectations are at least satisfied and hopefully\
+    \ exceeded.\r\n   At the same time we need to embrace some of the new technologies\r\n  that will dramatically\
+    \ change the user experience.   Our goal\r\n  must be to make the computer transparent, so that users can perform\r\
+    \n  their tasks in a natural and effective manner.</P>"
+  bio: "<P>MR A C C Temple (Tony) is an IBM Fellow and Vice President,\r\n  <A HREF=\"http://www-3.ibm.com/ibm/easy/eou_ext.nsf/Publish/558\"\
+    >Ease\r\n  of Use</A>, IBM Corporation. He helped to launch IBM's international\r\n  Time Sharing service in\
+    \ Europe and was instrumental in the development\r\n  of Application System (AS), one of IBM's most successful\
+    \ application\r\n  offerings, both as a service and subsequently as a Program Product.\r\n  This success with\
+    \ AS led to the establishment of the IBM Software\r\n  Development Laboratory, in Warwick, UK, where he served\
+    \ as Director.\r\n   Soon after he also took responsibility for IBM's Dublin Laboratory.</P>\r\n  <P>During\
+    \ the late 1980's, Tony led the design of IBM's future\r\n  end user systems, including the definition of User\
+    \ Interface\r\n  Standards.  Tony is the recipient of many IBM awards for innovation\r\n  and technical achievement.\
+    \  He became a member of the IBM Academy\r\n  of Technology in 1989 and was appointed an IBM Fellow in 1993.</P>"
+  date: '2000-01-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-01-28
+  photo: true
+- speaker: Brenda Laurel
+  title: 'Gender and Technology: A Case Study'
+  abstract: "<P>This presentation will review research conducted by Interval\r\n  Research in collaboration with\
+    \ Cheskin Research that led to the\r\n  formation of Purple Moon, a company devoted to interactive media\r\n\
+    \  for preteen girls.  Purple Moon was formed in 1996, with initial\r\n  product launch in the fall of 1997.</P>\r\
+    \n  <P>The company was acquired by Mattel in 1999.  During its life,\r\n  ongoing research played a major role\
+    \ in the formation of new\r\n  product concepts and designs.  This talk will discuss research\r\n  methods and\
+    \ key findings, how research was translated into design\r\n  and marketing decisions, and the other cultural\
+    \ forces that influenced\r\n  the company's products and its fate.</P>"
+  bio: "<P><A HREF=\"http://www.tauzero.com/Brenda_Laurel\"><B>Brenda Laurel</B></A>\r\n  is a designer, researcher\
+    \ and writer. Her work focuses on interactive\r\n  narrative, human-computer interaction, and cultural aspects\
+    \ of\r\n  technology. Her career in human-computer interaction spans\r\n  over twenty years. She holds an M.F.A.\
+    \ and Ph.D. in theatre from\r\n  the Ohio State University. Her doctoral dissertation was the\r\n  first to\
+    \ propose a comprehensive architecture for computer-based\r\n  interactive fantasy and fiction. Brenda was one\
+    \ of the founding\r\n  Members of the research staff at <A HREF=\"http://www.interval.com/\">Interval\r\n  Research\
+    \ Corporation</A> in Palo Alto, California, where she\r\n  coordinated research activities exploring gender\
+    \ and technology,\r\n  and where she co-produced and directed the <A HREF=\"http://www.tauzero.com/Brenda_Laurel/Placeholder/Placeholder.html\"\
+    >Placeholder</A>\r\n  Virtual Reality project. She was also one of the founders and\r\n  VP/Design of a spinoff\
+    \ company from <A HREF=\"http://www.interval.com/\">Interval</A>\r\n  - <A HREF=\"http://www.purple-moon.com/\"\
+    >Purple Moon</A> - formed\r\n  to market products based on this research. <A HREF=\"http://www.purple-moon.com/\"\
+    >Purple\r\n  Moon</A> was acquired by Mattel in 1999. In 1990 she co-founded\r\n  Telepresence Research, Inc.\
+    \ to develop virtual reality and remote\r\n  presence technology and applications. She has worked as a software\r\
+    \n  designer, producer, and researcher for companies including Atari,\r\n  Activision, and Apple. Brenda has\
+    \ published extensively on topics\r\n  including interactive fiction, computer games, autonomous agents,\r\n\
+    \  virtual reality, and political and artistic issues in interactive\r\n  media. She is editor of the book,\
+    \ The Art of Human-Computer\r\n  Interface Design [Addison-Wesley 1990] and author of Computers\r\n  as Theatre\
+    \ [Addison-Wesley 1991; 2nd edition 1993], and a\r\n  collection of essays entitled <A HREF=\"http://www.tauzero.com/Brenda_Laurel/Severed_Heads/Title_Page.html\"\
+    >Severed\r\n  Heads</A>. </P>"
+  speaker_url: http://www.tauzero.com/Brenda_Laurel
+  date: '2000-02-04'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-02-04
+  photo: true
+- speaker: Greg Wolff
+  affiliation: Ricoh Silicon Valley
+  title: In Support of Multimedia Conversations
+  abstract: "<P>This presentation describes a set of research prototypes designed\r\n  to improve the effectiveness\
+    \ of computer mediated communication.\r\n  Most electronic communication today lacks the richness of face-to-face\r\
+    \n  interaction. Email users quickly learn about the misunderstandings\r\n  that can occur with humorous or\
+    \ sarcastic messages (notwithstanding\r\n  the familiar \"smiley-face\" emoticon :-) and even experienced\r\n\
+    \  correspondents have difficulty conveying the proper urgency or\r\n  IMPORTANCE of a message. In addition\
+    \ to the emotional content,\r\n  face-to-face communication also provides a shared context that\r\n  allows\
+    \ participants to easily reference topics of discussion.\r\n  Speakers naturally point to images or pick out\
+    \ particular lines\r\n  from a spreadsheet they may be talking about. Such actions have\r\n  no counterparts\
+    \ in existing electronic messaging systems.</P>\r\n  <P>Our prototypes address the deficiencies of electronic\
+    \ communication\r\n  through a number of novel human-computer interaction techniques\r\n  that use naturally\
+    \ recorded speech to convey emotional cues and\r\n  provide a context for referring to photos, documents, and\
+    \ other\r\n  multimedia objects. The portable \"StoryTrack\" device,\r\n  acts as a kind of digital photo album\
+    \ that explicitly supports\r\n  the creation of stories or narratives illustrated by the digital\r\n  photos.\
+    \ Another prototype runs in a more standard application\r\n  environment and uses a \"point & talk\" interaction\r\
+    \n  model for easily composing and viewing multimedia messages. Preliminary\r\n  usage results will be presented\
+    \ that demonstrate the effectiveness\r\n  of these designs for particular types of conversations.</P>"
+  bio: "<P><A HREF=\"http://www.rsv.ricoh.com/~wolff/index.html\">Greg\r\n  Wolff</A> leads the information appliances\
+    \ research group at\r\n  <A HREF=\"http://www.rsv.ricoh.com/\">Ricoh Silicon Valley</A>.\r\n  After receiving\
+    \ degrees in Cognitive Science from MIT (BS) and\r\n  Carnegie Mellon (MS), Greg developed one of the first\
+    \ WYSIWYG\r\n  hypertext markup language authoring tools in 1989 while at IBM's\r\n  Human Factors lab. At Ricoh,\
+    \ he has made contributions to the\r\n  field of machine learning and automatic speech reading. Current\r\n\
+    \  interests include an <A HREF=\"http://www.RiSource.org/PIA\">open\r\n  source project </A>that will enable\
+    \ non-programmers to develop\r\n  Web applications and methods for <A HREF=\"http://www.rsv.ricoh.com/~wolff/Homer/index.html\"\
+    >enriching\r\n  computer mediated communication.</A></P>"
+  speaker_url: http://www.rsv.ricoh.com/~wolff/index.html
+  date: '2000-02-11'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-02-11
+  photo: true
+- speaker: Richard Mogford
+  affiliation: NASA Ames Research Center
+  title: Human Factors in Advanced Air Transportation Technologies
+  abstract: "<P>The US National Airspace System (NAS) is composed of a huge\r\n  network of surveillance, communication,\
+    \ and data processing equipment\r\n  that enables the management all commercial air traffic.  Operated\r\n \
+    \ by the Federal Aviation Administration (FAA), the NAS ensures\r\n  safe and efficient airline flight operations.\
+    \  A workforce of\r\n  over 14,000 air traffic controllers located in air traffic control\r\n  towers, Terminal\
+    \ Radar Control facilities, and Air Route Traffic\r\n  Control Centers monitors aircraft movements and provides\
+    \ clearances\r\n  to pilots.  The management and display of information for air\r\n  traffic controllers and\
+    \ maintainers raises many human factors\r\n  issues that are the subject of research by the FAA, NASA, academia,\r\
+    \n  and industry. </P>\r\n  <P>The NAS is currently being modernized to provide controllers\r\n  with new equipment,\
+    \ including large-format color radar displays.\r\n   Work is also underway to develop decision support automation\r\
+    \n  tools to assist controllers with their work.  The FAA has been\r\n  conducting intensive human factors work\
+    \ on these new systems\r\n  as they near deployment.  NASA and other research establishments\r\n  have been\
+    \ exploring new concepts and automation tools that will\r\n  improve the efficiency and safety of the NAS. </P>\r\
+    \n  <P>This seminar will provide an overview of the NAS and how the\r\n  FAA and NASA address critical human\
+    \ factors issues that affect\r\n  system safety and performance.  Examples of important projects\r\n  will be\
+    \ provided as well as a discussion of specific human factors\r\n  techniques and tools. </P>"
+  bio: "<P>Richard H. Mogford received his BA in psychology from York\r\n  University in 1974 and his MA in psychology\
+    \ from Sonoma State\r\n  University in 1978.  Dr. Mogford obtained his Ph.D. in experimental\r\n  psychology\
+    \ and human factors from Carleton University in 1990.\r\n   He worked for Transport Canada on the Canadian Automated\
+    \ Air\r\n  Traffic System and was employed until 1999 at the FAA William\r\n  J. Hughes Technical Center in\
+    \ Atlantic City, NJ.  There he was\r\n  involved in a variety of air traffic control human factors projects.\r\
+    \n   He is currently working as the Manager of Human Factors for\r\n  the Advanced Air Transportation Technology\
+    \ Project at the <A\r\n  HREF=\"http://www.arc.nasa.gov/\">NASA Ames Research Center</A>.\r\n  Dr. Mogford's\
+    \ research interests focus on human-machine interaction\r\n  in air traffic control and flight deck systems.\
+    \ </P>"
+  speaker_url: http://www.arc.nasa.gov/
+  date: '2000-02-18'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-02-18
+  photo: true
+- speaker: John Morkes
+  affiliation: Trilogy Software
+  title: 'Effects of Humor in Task-Oriented Human-Computer Interaction and Computer-Mediated Communication: A Direct
+    Test of SRCT Theory'
+  abstract: "<P>The use of humor is becoming more prevalent in people's interactions\r\n  with computers.  (Recent\
+    \ examples are Microsoft's Office Assistant\r\n  and the application \"<A HREF=\"http://www.elol.com/\">electronic\r\
+    \n  Laugh Out Loud</A>,\").  However, little published research\r\n  exists on whether humor is a positive or\
+    \ a negative in task-oriented\r\n  human-computer interaction (HCI).  The prevailing notion is that\r\n  humor\
+    \ distracts users, wastes their time, and may cause them\r\n  to take their work less seriously.  Four experiments\
+    \ examined\r\n  the effects of successful and unsuccessful humor in task situations\r\n  involving HCI and computer-mediated\
+    \ communication (CMC).  The\r\n  studies used the same between-subjects design and essentially\r\n  the same\
+    \ experimental method. Data from the studies were compared\r\n  in a direct test of the Social Responses to\
+    \ Communication Technologies\r\n  (SRCT) claim that people respond to humans and computers in identical\r\n\
+    \  ways.</P>\r\n  <P>Experiments 1 and 2 each had a 2-condition (successful humor\r\n  or control) between-subjects\
+    \ design.  In the first experiment,\r\n  participants worked on a task, ostensibly with another person\r\n \
+    \ in a different room, via a networked computer (CMC).  All participants\r\n  received preprogrammed comments,\
+    \ differing only in whether they\r\n  contained humor.  Humor participants rated the \"other person\"\r\n  as\
+    \ more likable and reported greater cooperation with and similarity\r\n  to the \"other person.\"  They also\
+    \ made more jokes and\r\n  responded more sociably.  Task time and the amount of effort\r\n  participants put\
+    \ into the task were unaffected by humor.  In\r\n  the second experiment, participants were told they were interacting\r\
+    \n  with a computer in another room (HCI).  The results from Experiment\r\n  2 were generally consistent with\
+    \ those from Experiment 1.  However,\r\n  HCI participants were less sociable, demonstrated less mirth,\r\n\
+    \  felt less similar to their interaction partner, and spent less\r\n  time on the task.  The results suggest\
+    \ both that humor may enhance\r\n  likability of an interface?without distracting users?and that\r\n  SRCT theory\
+    \ should be revised.</P>\r\n  <P>Experiments 3 and 4 replicated and extended the first two\r\n  experiments,\
+    \ with additional measures and conditions that used\r\n  jokes seen as unfunny.  For each of these experiments,\
+    \ a 3-condition\r\n  (successful humor, unsuccessful humor or control) between-subjects\r\n  design was used.\
+    \  Results from the CMC study, Experiment 3, were\r\n  mostly consistent with those from Experiment 1, and they\
+    \ showed\r\n  few differences between measures for the unsuccessful-humor and\r\n  control groups.  New measures\
+    \ showed no effects for negative\r\n  affect or recall memory, but the unsuccessful-humor group responded\r\n\
+    \  more unsociably than the others.  The Experiment 4 results were\r\n  generally consistent with those from\
+    \ Experiment 3 and SRCT theory.\r\n   But comparisons of the data from the HCI and CMC experiments\r\n  showed\
+    \ that compared to HCI participants, CMC participants felt\r\n  more similar to their interaction partner, were\
+    \ more sociable,\r\n  demonstrated more mirth and more negative affect, and liked their\r\n  partner less, again\
+    \ suggesting a revision to the SRCT model.</P>\r\n  <P>The talk will include a discussion of the study's implications\r\
+    \n  for interaction design and SRCT theory, examples of humor in\r\n  user interfaces, and guidelines for the\
+    \ use of humor in HCI.\r\n  This talk is based on a paper (by John Morkes, Hadyn K. Kernal\r\n  and Clifford\
+    \ Nass) accepted for publication in the journal Human-Computer\r\n  Interaction.</P>"
+  bio: "<P>John Morkes is the director of the Human-Computer Interaction\r\n  Group at <A HREF=\"http://www.trilogy.com/\"\
+    >Trilogy Software</A>,\r\n  a provider of business-to-consumer and business-to-business e-commerce\r\n  software.\
+    \  He has a Ph.D. in Communication Theory and Research\r\n  from Stanford.</P>"
+  date: '2000-02-25'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-02-25
+  photo: true
+- speaker: Karon Maclean
+  affiliation: Interval Research
+  title: Designing with Haptic Feedback
+  abstract: "<P>Our haptic sense supplies our perception of body contact and\r\n  motions, including texture and\
+    \ forces. Over the last ten years,\r\n  \"haptic feedback\" has come to refer to many classes\r\n  of robotic\
+    \ interactive devices which display to a user forces\r\n  and textures computed from a virtual environment model,\
+    \ and transmit\r\n  the user's physical actions back to the virtual environment via\r\n  position and force\
+    \ signals. </P>\r\n  <P>Research has focussed principally on machine design and haptic\r\n  psychophysics, solving\
+    \ important problems of display and perception.\r\n   With the maturation of these areas,  haptic feedback is\
+    \ becoming\r\n  a viable design element for human-computer interfaces; yet we\r\n  have little collective knowledge\
+    \ about how to employ it as such.</P>\r\n  <P>In this talk, I will</P>\r\n  <UL>\r\n    <LI>Share insights gleaned\
+    \ from several years of using haptic\r\n    feedback in an application design environment, and discuss when\r\
+    \n    and how it can be used to best effect in interactive applications.\r\n    <LI>Describe the unique attributes\
+    \ of the touch sense in physiological\r\n    and psychological terms, and the nature of information and control\r\
+    \n    that touching provides.\r\n    <LI>Review where active touching helps, by setting forth the\r\n    forms\
+    \ it may take and important parameters that describe it;\r\n    and evaluate the specific benefits it offers\
+    \ to contemporary\r\n    interface problems. \r\n    <LI>Propose a simple interaction model that emphasizes\
+    \ holistic\r\n    design principles, and highlights issues that arise in the process\r\n    of creating specific\
+    \ haptic interfaces.\r\n  </UL>"
+  bio: "<P>Karon MacLean directed a application-oriented haptic research\r\n  and design team for several years\
+    \ at <A HREF=\"http://www.interval.com/\">Interval\r\n  Research Corp</A>. She is currently self-employed as\
+    \ a Physical\r\n  UI consultant in Palo Alto. She has a Ph.D. in Mechanical Engineering\r\n  from MIT.</P>"
+  date: '2000-03-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-03-03
+  photo: true
+- speaker: Eric Paulos
+  affiliation: UC Berkeley, Computer Science
+  title: 'Social Tele-embodiment: Understanding Presence'
+  abstract: "<p>Current computer mediated communication tools such email,\r\n  chat, and videoconferencing have\
+    \ increased our social tele-connectivity.\r\n  They allow us to exchange text, images, sound, and video with\r\
+    \n  anyone whose interests we share, professionally or socially,\r\n  regardless of geographic location. But\
+    \ for many applications\r\n  something important is still missing. Existing tools fail to\r\n  provide us with\
+    \ an adequate interface into the real world in\r\n  which we live, work, and play. This talk will describe one\
+    \ such\r\n  approach towards solving this problem with simple, inexpensive,\r\n  internet-controlled, untethered\
+    \ tele-robots or PRoPs (Personal\r\n  Roving Presences). PRoPs strive to provide the sensation of tele-embodiment\r\
+    \n  in a remote real space. The physical tele-robot provides several\r\n  verbal and non-verbal communication\
+    \ cues including: audio, video,\r\n  mobility, directed gaze, proxemics, and simple gesturing. PRoPs\r\n  also\
+    \ enable their users to perform a wide gamut of human activities\r\n  in the remote space, such as wander around,\
+    \ explore, converse\r\n  with people, and hang out.</p>\r\n  <p>For more information please visit <a href=\"\
+    http://www.prop.org/\">www.prop.org</a>.</p>"
+  bio: "<p><a href=\"http://www.cs.berkeley.edu/%7Epaulos/\">Eric Paulos</a>\r\n\r\n  is a PhD graduate student\
+    \ in Computer Science at UC Berkeley.\r\n  His research interests revolve around mediated human communication\r\
+    \n  and interaction, particularly internet based personal telepresence.\r\n  His focus is on the physical, aural,\
+    \ visual, and gestural interactions\r\n  between humans and machines and various permutations of those\r\n \
+    \ interactions. He has developed numerous internet based tele-operated\r\n  robots since 1995 when he implemented\
+    \ Mechanical Gaze. Subsequently\r\n  he designed several small human-sized Space Browsing helium filled\r\n\
+    \  tele-operated blimps, the first tele-operated laboratory, and\r\n  ground based <a href=\"http://www.prop.org/\"\
+    >Personal Roving Presence\r\n  (PRoP)</a> devices that attempt to provide remote tele-embodiment\r\n  -- the\
+    \ ability of a user to explore, communicate, and interact\r\n  freely within a remote space. He expects to complete\
+    \ his PhD\r\n  this Fall.</p>"
+  speaker_url: http://www.cs.berkeley.edu/~paulos/
+  date: '2000-03-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-03-10
+  photo: true
+- speaker: Marney Morris
+  affiliation: Animatrix
+  title: Engagement
+  abstract: "<P>The heart of effective interactive design is engagement. To\r\n  capture the users attention and\
+    \ maintain their interest, it is\r\n  important to understand who they are and to anticipate what they\r\n \
+    \ will appreciate. Marney will be showing examples of engagement\r\n  that have proved effective over the years,\
+    \ and will talk about\r\n  a process for developing engaging projects.</P>"
+  bio: "<P><A HREF=\"http://www.top25.org/00_bios/mm.shtml\">Marney Morris</A>\r\n  is the founder of <A HREF=\"\
+    http://www.animatrix.com/\">Animatrix</A>,\r\n  an interactive design firm based in San Francisco. Since 1984,\r\
+    \n  Animatrix has shipped over 300 projects for clients like AT&T,\r\n  Clinique, The Limited, Kodak, Domino's\
+    \ Pizza, Hewlett Packard,\r\n  Microsoft, Chase Manhattan Bank and the Walt Disney Company.\r\n  Animatrix created\
+    \ the classic 'Guided Tour for the Macintosh'\r\n  for Apple Computer. In Animatrix also began publishing SprocketWorks(TM),\r\
+    \n  a new way of interactive learning</P>"
+  speaker_url: http://www.top25.org/00_bios/mm.shtml
+  date: '2000-03-31'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-03-31
+  photo: true
+- speaker: Bob Carpenter
+  affiliation: SpeechWorks International
+  title: Spoken User Interfaces
+  abstract: "<P>My talk provides a practical, step-by-step overview of the\r\n  issues surrounding spoken user interfaces.\
+    \  Concentrating on\r\n  telephony call center applications with natural spoken language\r\n  interfaces, I\
+    \ will cover the entire application lifecycle: design\r\n  and prototyping, coding, back-end and platform integration,\
+    \ deployment,\r\n  tuning and testing.</P>\r\n  <P>I will detail the process we use at SpeechWorks, beginning\r\
+    \n  with customer-centered user-interface design and prototyping,\r\n  which leads to a detailed specification.\
+    \  I will then discuss\r\n  the issues involved in coding the specification on a development\r\n  environment,\
+    \ of which we use several telephony specific platforms\r\n  and plain old C++ code.  I will then focus on how\
+    \ interfaces\r\n  are ramped up during deployment, during which time tuning and\r\n  testing is fairly intense.</P>\r\
+    \n  <P>I will conclude with an overview of some of the future directions\r\n  in spoken user interfaces, focusing\
+    \ flexibility and naturalness.<BR>\r\n  I will cosnider the design of a dialogue system to accomodate\r\n  various\
+    \ kind of user profiles, from naive first-time users to\r\n  sophisticated repeat visitors.  Another issue I\
+    \ will bring up\r\n  is whether we should be building systems that are as human-like\r\n  as possible, or whether\
+    \ we should be considering alternative\r\n  design strategies.  I will also briefly discuss plans underway\r\
+    \n  through the W3C, the VoiceXML alliance, and proprietary solutions\r\n  already available that deliver a\
+    \ WWW-like interface through a\r\n  speech-only interface. </P>\r\n  <P>Throughout, I will support the discussion\
+    \ with case studies,\r\n  try to show you how we actually do things at SpeechWorks, and\r\n  I will provide\
+    \ demos of some of our deployed systems. If you'd\r\n  like to try one of systems on your own time before or\
+    \ after the\r\n  talk, I would suggest:</P>\r\n  <UL>\r\n    <LI>   United Airline Flight Info:  1.800.241.6522<BR>\r\
+    \n           a.  choose option 1 from initial menu to get our<BR>\r\n               spoken flight info;  it's\
+    \ all United offers now<BR>\r\n           b.  try to get info on a flight;  you might try to<BR>\r\n       \
+    \        get one arriving into San Francisco from New York's<BR>\r\n               John F Kennedy (JFK) airport\
+    \ at around 3 PM.  Try<BR>\r\n               to see what happens if you mumble, or say the wrong<BR>\r\n   \
+    \            time or airport.\r\n  </UL>\r\n  <P>   Several of our Voice Portal Applications (Bell South in\r\
+    \n  Atlanta,  Audiopoint in D.C., Foodline in New York, and stock\r\n  quotes in Singapore) are described, with\
+    \  their live phone numbers,\r\n  at:<BR>\r\n             <A HREF=\"http://http/www.speechworks.com/news/release_detail.cfm?id=A29E4B4C-FF48-11D3-95870050041E4B20\"\
+    >http://www.speechworks.com/news/release_detail.cfm?id=A29E4B4C-FF48-11D3-95870050041E4B20</A></P>"
+  bio: "<P><A HREF=\"http://www.colloquial.com/carp\">Bob Carpenter</A>\r\n  is currently employed as a member of\
+    \ the dialogue team at <A\r\n  HREF=\"http://www.speechworks.com/\">SpeechWorks International</A>,\r\n  the\
+    \ leading provider of conversational speech recognition solutions\r\n  for e-business.  His two previous jobs\
+    \ were as a member of technical\r\n  staff in the Multimedia Communications Lab at Lucent's Bell Labs\r\n  and\
+    \ as an associate professor of computational linguistics at\r\n  Carnegie Mellon University.  He did his Ph.D.\
+    \ in Cognitive Science\r\n  at the University of Edinburgh, but wrote his thesis during a\r\n  year in the sunny\
+    \ environs of Stanford's Center for the Study\r\n  of Language and Information.  He enjoys logic, statistics,\
+    \ cognitive\r\n  psychology, compiler design, high bandwidth, widescreen monitors,\r\n  and lots of RAM, all\
+    \ of which he applies to his passion: natural\r\n  language semantics.</P>"
+  speaker_url: http://www.colloquial.com/carp
+  date: '2000-04-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-04-07
+  photo: true
+- speaker: Vaughan Pratt
+  affiliation: Stanford Computer Science Dept.
+  title: 'HWI: Human-Wearable Interaction'
+  abstract: "<P>Human interaction with desktop computers has come far and\r\n  still has far to go.  Interacting\
+    \ with today's tiny wearable\r\n  computers is qualitatively harder.  This talk describes the 4\r\n  cu.in.\
+    \ Matchbox PC and examines the challenges and options for\r\n  convenient and efficient user interaction with\
+    \ so small a computer.\r\n  </P>"
+  bio: "<P><A HREF=\"http://boole.stanford.edu/pratt.html\"><B>Vaughan\r\n  Pratt</B></A> teaches computer science\
+    \ at Stanford University.\r\n  His Ph.D. thesis at Stanford University under D. Knuth was on\r\n  Shellsort\
+    \ and Sorting Networks.  He taught at MIT from 1972 to\r\n  1980, working in natural language, algorithms, complexity\
+    \ theory,\r\n  and logics of programs. In 1980 he joined Stanford's Sun workstation\r\n  project, subsequently\
+    \ managing it until the formation of Sun\r\n  Microsystems in 1982, for whom he designed several software packages\r\
+    \n  as well as the Sun logo.  His current interests are <A HREF=\"http://wearables.stanford.edu/\">wearable\r\
+    \n  computing</A>, <A HREF=\"http://speech.stanford.edu/\">speech processing</A>,\r\n  <A HREF=\"http://boole.stanford.edu/\"\
+    >concurrency theory</A>,\r\n  and <A HREF=\"http://chu.stanford.edu/\">Chu spaces</A>. </P>"
+  speaker_url: http://boole.stanford.edu/pratt.html
+  date: '2000-04-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-04-14
+  photo: true
+- speaker: Dan Robbins
+  affiliation: Microsoft Research.
+  title: 'The Task Gallery: A 3D Window Manager'
+  abstract: "<P>Over the last several years our research group has been working\r\n  on ways of letting users easily\
+    \ view, access, and manage large\r\n  amounts of information.<BR>\r\n  Dan will present the current state of\
+    \ the group's research as\r\n  embodied by the Task Gallery, a 3D window manager. This interface\r\n  attempts\
+    \ to take advantage of user's natural spatial abilities.\r\n  Dan will focus on the design process, trade-offs\
+    \ made, then discuss\r\n  the ongoing evaluation stage.</P>"
+  bio: "<P><A HREF=\"http://research.microsoft.com/~dcr\">Daniel C. Robbins</A>\r\n  is a 3D User Interface Designer\
+    \ working at <A HREF=\"http://www.research.microsoft.com/\">Microsoft\r\n  Research</A>. His current projects\
+    \ include visual presentation\r\n  of large information spaces and scenarios for intelligent environments.\r\
+    \n  Prior to that, Dan helped develop the pioneering 3D UI work from\r\n  the Brown University Computer Graphics\
+    \ Group. Dan's degree is\r\n  in fine art. In his copious free time Dan enjoys hiking, throwing\r\n  dinner\
+    \ parties, and making sculpture from aerospace castoffs</P>"
+  speaker_url: http://boole.stanford.edu/pratt.html
+  date: '2000-04-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-04-21
+  photo: true
+- speaker: Jeff Johnson
+  affiliation: UI Wizards Inc.
+  title: The Making of 'GUI Bloopers'
+  abstract: "<P>Jeff Johnson, user-interface consultant and author of the\r\n  new book <A HREF=\"http://www.gui-bloopers.com/\"\
+    >GUI Bloopers:\r\n  DON'Ts and DOs for Software Developers and Web Designers</A>\r\n  (Morgan-Kaufmann), describes\
+    \ why he began collecting GUI design\r\n  bloopers several years ago, why he decided to publish them in\r\n\
+    \  a book, how the bloopers are organized and presented, and how\r\n  the book was usability tested. His talk\
+    \ is illustrated with many\r\n  examples of bloopers.</P>"
+  bio: "<P><A HREF=\"http://www.uiwizards.com/UIWizPeople.html\">Jeff Johnson</A>\r\n  is President and Principal\
+    \ Consultant at <A HREF=\"http://www.uiwizards.com%20/\">UI\r\n  Wizards, Inc</A>., a product usability consulting\
+    \ firm (www.uiwizards.com).\r\n  He has worked in the field of Human-Computer Interaction since\r\n  1978. After\
+    \ earning B.A. and Ph.D. degrees from Yale and Stanford\r\n  Universities, he worked as a user-interface designer\
+    \ and implementer,\r\n  engineer manager, usability tester, and researcher at Cromemco,\r\n  Xerox, US West,\
+    \ Hewlett-Packard Labs, Sun/FirstPerson (the predecessor\r\n  of JavaSoft), and SunSoft. He has published numerous\
+    \ articles\r\n  and book chapters on a variety of topics in Human-Computer Interaction\r\n  and the impact of\
+    \ technology on society.</P>"
+  date: '2000-04-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-04-28
+  photo: true
+- speaker: Ed Chi
+  affiliation: Xerox PARC.
+  title: 'The Scent of a Site: A System for Analyzing and Predicting Information Scent, Usage, and Usability of
+    a Web Site'
+  abstract: "<P>Designers and researchers of users' interactions with the\r\n  World Wide Web need tools that permit\
+    \ the rapid exploration of\r\n  hypotheses about complex interactions of user goals, user behaviors,\r\n  and\
+    \ Web site designs. We present an architecture and system for\r\n  the analysis and prediction of user behavior\
+    \ and Web site usability.\r\n  The system integrates research on human information foraging\r\n  theory, a reference\
+    \ model of information visualization and Web\r\n  data-mining techniques. The system also incorporates new methods\r\
+    \n  of Web site visualization (Dome Tree, Usage Based Layouts), two\r\n  new algorithms from a new predictive\
+    \ modeling technique for Web\r\n  site use (WUFIS and IUNIS), and new Web usability metrics. The\r\n  research\
+    \ was done with Peter Pirolli and James Pitkow.</P>"
+  bio: "<P><A HREF=\"http://www.cs.umn.edu/~echi/\">Ed H. Chi</A> is a\r\n  research scientist at <A HREF=\"http://www.parc.xerox.com/parc-go.html\"\
+    >Xerox\r\n  Palo Alto Research Center</A>'s <A HREF=\"http://www.parc.xerox.com/istl/projects/uir\">User\r\n\
+    \  Interface Research</A> Group. He has been working on Information\r\n  Visualization and User Interfaces since\
+    \ 1993. His area of research\r\n  and expertise is software systems for computer-human interaction\r\n  and\
+    \ 2D or 3D user interfaces. His most current project is the\r\n  study of information ecology---understanding\
+    \ how users navigate\r\n  and understand information environments, including the Web. His\r\n  Ph.D. project\
+    \ was \"Spreadsheet for Visualization\" --\r\n  a data exploratory tool using a 'spreadsheet metaphor' that\
+    \ allows\r\n  each cell to hold an entire data set with a full-fledged visualization.\r\n  In the past, he has\
+    \ also worked on computational molecular biology,\r\n  and recommendation systems. Ed received his Ph.D.<BR>\r\
+    \n  1996-1999, M.S. 1994-1996, and B. Comp Sci. 1992-199</P>"
+  speaker_url: http://www.cs.umn.edu/~echi/
+  date: '2000-05-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-05-05
+  photo: true
+- speaker: Diane Schiano
+  title: New Findings on Facial Affect
+  abstract: "<P>Facial expression of emotion (or \"facial affect\")\r\n  is rapidly becoming an area of intense\
+    \ interest in the computer\r\n  science and interaction design communities.  Ironically, this\r\n  interest\
+    \ comes at a time when the classic findings on perception\r\n  of human facial affect are being challenged in\
+    \ the psychological\r\n  research literature, largely on methodological grounds.  This\r\n  talk will present\
+    \ some new data on the recognition of human facial\r\n  expressions, using experimental methods and analyses\
+    \ designed\r\n  to systematically address the criticisms and help resolve this\r\n  controversy.</P>\r\n  <P>Further\
+    \ research applying this data is then described, most\r\n  notably a user study on perception of affect in a\
+    \ prototype robot\r\n  face.  We see this work as a demonstration of how basic and more\r\n  applied research\
+    \ can prove mutually informative in this emerging\r\n  field.</P>"
+  bio: "<P>Diane Schiano is an independent consultant on user experience\r\n  and online community.  She received\
+    \ her doctorate in experimental\r\n  psychology (perception) from Princeton, and did a post-doc (in\r\n  spatial\
+    \ cognition) at Stanford.  She was an NRC Research Fellow\r\n  in aerospace human factors at NASA/Ames Research\
+    \ Center, studying\r\n  helicopter pilot navigation strategies.</P>\r\n  <P>She worked in interface design at\
+    \ Sun Microsystems before\r\n  joining Interval Research Corporation in early 1993.  She remained\r\n  at Interval\
+    \ until recently, leading a research project which\r\n  performed psychological research to inform interface\
+    \ design.\r\n   She has published in a wide variety of areas, including: Visual-spatial\r\n  orientation & navigation,\
+    \ information visualization, browsing\r\n  & search, facial affect & affective interfaces, and online\r\n  communication\
+    \ & community.</P>"
+  date: '2000-05-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-05-12
+  photo: true
+- speaker: Byron Reeves
+  affiliation: Stanford Dept. of Communication.
+  title: Arousal Responses to Interactive Media
+  abstract: "<P>Interactive media create new opportunities to affect psychological\r\n  arousal in users.  Arousal\
+    \ responses are important determinants\r\n  of attention to media, memory for information, and evaluation\r\n\
+    \  of media experiences.  This presentation will review the basic\r\n  research about arousal responses to old\
+    \ and new media, and present\r\n  results of new experiments that show how different media content\r\n  and\
+    \ forms of interaction can affect physiological arousal.</P>"
+  bio: "<P><A HREF=\"http://www.stanford.edu/~reeves/\">Byron Reeves</A>\r\n  is the Paul C. Edwards Professor of\
+    \ Communication and Director\r\n  of the Institute for Communication Research at Stanford University,\r\n  with\
+    \ an appointment in Symbolic Systems.  His research is about\r\n  the psychological processing of media in the\
+    \ areas of attention,\r\n  emotions, learning, and physiological responses.  He is co-author\r\n  (with Clifford\
+    \ Nass) of The Media Equation: How People Treat\r\n  Computers, Television, and New Media Like Real People and\
+    \ Places\r\n  (New York: Cambridge University Press).  His research has been\r\n  the basis for a range of products,\
+    \ including software agents,\r\n  telephone systems, entertainment systems, and test instrumentation.\r\n  His\
+    \ academic background is in graphic design and music (B.F.A.,\r\n  Southern Methodist University), and communication\
+    \ and psychology\r\n  (Ph.D., Michigan State University).</P>"
+  date: '2000-05-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-05-19
+  photo: true
+- speaker: Myron Flickner
+  affiliation: IBM Almaden Research Center.
+  title: 'Frontiers in Attentive Environments: An overview of IBM Almaden Research Center''s BlueEyes project'
+  abstract: "<P>IBM's BlueEyes research project is chartered to explore and\r\n  define attentive environments -\
+    \ environments that are user and\r\n  context aware. As computers become invisible, pervasive, and\r\n  location/context\
+    \ aware, a user interface paradigm shift from\r\n  explicit user control to implicit user control will occur.\
+    \  As\r\n  evidence of this shift,  live (A/V gods willing) demonstrations\r\n  of  MAGIC pointing,  our SUITOR\
+    \ ( Simple User Interest Tracker)\r\n  system, the Emotion mouse, and Pong our attentive robot will\r\n  be\
+    \ shown .</P>"
+  bio: "<P>Myron Flickner is the manager of the <A HREF=\"http://www.almaden.ibm.com/cs/blueeyes\">attentive\r\n\
+    \  environment project</A> at the <A HREF=\"http://www.almaden.ibm.com/cs/\">IBM\r\n  Almaden Research Center</A>.\
+    \  Myron joined IBM research San Jose\r\n  in 1982, working on automated inspection of thin film disk heads.\r\
+    \n  During 1987-1988 he researched image processing languages at\r\n  IBM's Thomas J. Watson Research Center.\
+    \ He returned to the Machine\r\n  Vision Group at the IBM Almaden Research Center, working on content\r\n  base\
+    \ image retrieval and multimedia information systems. His\r\n  current research interests include attentive\
+    \ environments - environments\r\n  that are user and context aware, enhancing human computer interaction\r\n\
+    \  using cameras, image and shape representation, and content based\r\n  image/video retrieval. Myron  Flickner\
+    \ received a B.S.(1980)\r\n  and a M.S.(1982) in Electrical Engineering from Kansas State\r\n  University.</P>"
+  speaker_url: http://www.almaden.ibm.com/cs/
+  date: '2000-05-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-05-26
+  photo: true
+- speaker: Amy Jo Kim
+  affiliation: NAIMA.
+  title: 'Growing a Web Community: Three Immutable Laws, Nine Timeless Design Strategies'
+  abstract: "<P>The Internet is fundamentally changing the way that we communicate.\r\n  Technologies like email,\
+    \ message boards, chat rooms, and web\r\n  conferencing helping friends and families stay in touch, enabling\r\
+    \n  far-flung colleagues to work together effectively, and connecting\r\n  businesses more intimately with their\
+    \ customers. These communications\r\n  tools are rapidly becoming cheaper and more accessible -- which\r\n \
+    \ presents a tremendous opportunity for anyone who wants to use\r\n  the Web to create or strengthen the relationships\
+    \ among a group\r\n  of like-minded people.</P>\r\n  <P>In order to grow a successful Web community, it's not\
+    \ enough\r\n  to simply pull together some communications tools and features;\r\n  you need to know what type\
+    \ of community you want to develop,\r\n  why you're doing it, and who you're building it for. You'll also\r\n\
+    \  need to deal with constant evolution in the design, technology,\r\n  and management of your site, and find\
+    \ ways to leverage and channel\r\n  the energy and ideas of your members.</P>\r\n  <P>In this talk, <A HREF=\"\
+    http://www.naima.com/bio.html\">Amy\r\n  Jo Kim</A> will outline the key principles for growing a successful\r\
+    \n  and sustainable Web community, and will bring these ideas to\r\n  life using examples from today's most\
+    \ innovative and influential\r\n  Web communities. This material is based on her recently-published\r\n  book,\
+    \ <A HREF=\"http://www.naima.com/community\">Community Building\r\n  on the Web</A>.</P>"
+  bio: "<P><A HREF=\"http://www.naima.com/bio.html\">Amy Jo Kim</A> has\r\n  been designing innovative online social\
+    \ environments for over\r\n  a decade. Trained as a research scientist and software engineer,\r\n  Kim's career\
+    \ in Behavioral Neuroscience was permanently derailed\r\n  by a fascination with building systems that people\
+    \ use. She's\r\n  now a leading specialist in Web community design, with a deep\r\n  and diverse background\
+    \ in client-server engineering, multimedia\r\n  interface design, and online gaming environments.</P>\r\n  <P>Kim\
+    \ is the Founder and Creative Director of <A HREF=\"http://www.naima.com/\">NAIMA</A>,\r\n  a design studio\
+    \ specializing in cutting-edge Web communities.\r\n  NAIMA's <A HREF=\"http://www.naima.com/clients.html\">client\
+    \ list</A>\r\n  includes Adobe, eBay, Electronic Arts, iVillage, MTV, Nickelodeon,\r\n  Paramount, Sony, Talk\
+    \ City, and Yahoo. Kim has taught online\r\n  community design at Stanford University, and has spoken and written\r\
+    \n  extensively about Web communities, including feature articles\r\n  for WIRED and Web Techniques. She lives\
+    \ near Half Moon Bay, California\r\n  with her husband and son, and has recently completed her first\r\n  book,\
+    \ <A HREF=\"http://www.naima.com/community\">Community Building\r\n  on the Web.</A></P>"
+  speaker_url: http://www.naima.com/
+  date: '2000-09-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-09-29
+  photo: true
+- speaker: Steve Shafer
+  affiliation: Microsoft Research.
+  title: 'EasyLiving: An Architecture for Building Intelligent Environments'
+  abstract: "<P>Pervasive computing is not only about \"wireless access\r\n  to the Internet\" -- it is also about\
+    \ bringing computing\r\n  into everyday life through its embodiment in \"intelligent\r\n  environments\"</P>\r\
+    \n  <P><A HREF=\"http://www.research.microsoft.com/easyliving/\">EasyLiving</A>\r\n  is a new research project\
+    \ at MSR aimed at developing a new prototype\r\n  architecture and technologies for building intelligent environments.\r\
+    \n   It includes the extensibility of \"home automation\"\r\n  and the novel UI style of \"intelligent rooms\"\
+    , but\r\n  goes beyond these by incorporating explicit models of geometry,\r\n  UI devices, and the location\
+    \ of things and people in the world.</P>\r\n  <P>In this way, the payoff of EasyLiving can be much greater\r\
+    \n  than previous automated environment architectures.  Our initial\r\n  demos show the ability to track people\
+    \ moving around a room,\r\n  play simple games and control media players, and integrate diverse\r\n  devices\
+    \ into a seamless system.  Current work is aimed at more\r\n  useful applications based on the same technologies\
+    \ for sensing\r\n  and modeling.</P>\r\n  <P>Even at this early stage, some profound questions about the\r\n\
+    \  user interface and socialization of intelligent environments\r\n  are beginning to surface.</P>"
+  bio: "<P>Dr. Steven A. N. Shafer is a Senior Researcher at <A HREF=\"http://www.research.microsoft.com/\">Microsoft\r\
+    \n  Corporation</A>, studying applications of computer vision for\r\n  human-computer interaction.  He received\
+    \ his BA from the University\r\n  of Florida in 1976, and his Ph.D. from Carnegie Mellon in 1983.\r\n   He was\
+    \ then a faculty member at Carnegie Mellon until 1995,\r\n  where he founded the Calibrated Imaging Laboratory.\
+    \  His work\r\n  there focused primarily on modeling color, highlights, lens and\r\n  camera calibration, and\
+    \ texture; he also worked on perceptual\r\n  planning for robot driving in the NAVLAB robot truck project.\r\
+    \n   Dr. Shafer was a founder and later Chair of the Robotics Doctoral\r\n  Program at Carnegie Mellon, and\
+    \ participated in establishing\r\n  the Human-Computer Interaction Institute.</P>\r\n  <P>Dr. Shafer joined\
+    \ Microsoft in 1995, where he started the\r\n  EasyLiving project to develop an architecture for building intelligent\r\
+    \n  environments.  He  is past Chair of the IEEE PAMI TC, the primary\r\n  scientific society for computer vision.\
+    \ </P>"
+  speaker_url: http://www.research.microsoft.com/
+  date: '2000-10-06'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-10-06
+  photo: true
+- speaker: Jan Borchers
+  affiliation: Universities of Darmstadt and Ulm
+  title: 'Interaction Design for New Media: A Pattern Approach'
+  abstract: "<p>The plethora of emerging new media technologies, from the\r\n  World-Wide Web to immersive virtual\
+    \ realities, to e-books and\r\n  ubiquitous, invisible information appliances, requires HCI experts\r\n  more\
+    \ than ever to work together with software engineers and users\r\n  in an interdisciplinary team in order to\
+    \ create appropriate new\r\n  interaction designs. A major problem in these teams is communication.</p>\r\n\
+    \  <p>This talk proposes a new, unified framework that uses \"pattern\r\n  languages\", a concept adopted from\
+    \ architecture, to model\r\n  experience in the human-computer interaction, software engineering,\r\n  and application\
+    \ domain of interactive software projects. This\r\n  creates a \"lingua franca\" for everybody involved in\r\
+    \n  the design process.</p>\r\n  <p>The talk will include a demonstration of some of the interactive\r\n  exhibits,\
+    \ such as \"Personal Orchestra\", \"Virtual\r\n  Vienna\", or \"WorldBeat\", that were designed by\r\n  the\
+    \ author using this approach.</p>\r\n  <p>For more information about this approach, see the recent DIS\r\n \
+    \ 2000 paper, \"<a href=\"http://www.tk.uni-linz.ac.at/%7Ejan/publications/\">A\r\n  Pattern Approach to Interaction\
+    \ Design</a>\", available at\r\n  <http://www.tk.uni-linz.ac.at/~jan/publications/></p>"
+  bio: "<P>Dr. <A HREF=\"http://www.tk.uni-linz.ac.at/~jan/\">Jan Borchers</A>\r\n  works as computer science researcher\
+    \ and lecturer in Human-Computer\r\n  Interaction for New Media at the Universities of Darmstadt and\r\n  Ulm\
+    \ in Germany. He holds a Ph.D. with first-class honors from\r\n  Darmstadt University of Technology for his\
+    \ work on a pattern-based\r\n  approach to interaction design.</P>\r\n  <P>He has designed and lead the development\
+    \ of interactive systems\r\n  since 1995, including \"Personal Orchestra\" which lets\r\n  users conduct the\
+    \ Vienna Philharmonic, the \"Virtual Vienna\"\r\n  3-D city tour (both for a large museum in Vienna), and the\
+    \ award-winning\r\n  interactive music exhibit, \"WorldBeat\" (presented,\r\n  for example, at CHI'97).</P>\r\
+    \n  <P>He received his M.Sc. in Computer Science with first-class\r\n  honors from the University of Karlsruhe\
+    \ in Germany in 1995, after\r\n  studying in Karlsruhe and at Imperial College, University of\r\n  London, with\
+    \ emphasis on human-computer interaction, computer\r\n  graphics, connectionism, and educational theory.</P>\r\
+    \n  <P>He has authored papers for journals such as IEEE Multimedia,\r\n  Computers & Graphics, and the SIGCHI\
+    \ Bulletin, and presented\r\n  his work at CHI, DIS, IEEE ICMCS, HCI International, WWW, and\r\n  other conferences.\
+    \ He participated in workshops about issues\r\n  such as wearable computing, electronic books, and HCI patterns,\r\
+    \n  and co-organized HCI patterns workshops at INTERACT'99 and CHI'00.\r\n  His book, A Pattern Approach to\
+    \ Interaction Design, is\r\n  the first to deal with HCI patterns in detail, to appear with\r\n  John Wiley\
+    \ & Sons in 2000.</P>\r\n  <P>Jan Borchers is a member of ACM and its special interest group\r\n  in computer-human\
+    \ interaction (SIGCHI), and the German Computer\r\n  Science Society (GI) and its software ergonomics group.\
+    \ He can\r\n  be reached at <jan@informatik.tu-darmstadt.de>; see <http://www.tk.uni-linz.ac.at/~jan/>\r\n \
+    \ for more information.<BR>\r\n  </P>"
+  date: '2000-10-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-10-10
+  photo: true
+- speaker: Jenny Preece
+  affiliation: University of Maryland Baltimore County.
+  title: 'Online Communities: Designing Usability, Supporting Sociability'
+  abstract: "<P>Like twentieth-century architects and town planners, online\r\n    community developers shape digital\
+    \ landscapes, but successful\r\n    online communities also need a purpose, people and policies.</P>\r\n  <P>In\
+    \ millions of online communities people meet to debate baseball\r\n  scores, compare child-birth experiences,\
+    \ get information about\r\n  stocks, and ask for consumer advice. People create communities\r\n  by their presence\
+    \ or absence, their behavior and personalities,\r\n  and so do moderators and others with special roles. Developers\r\
+    \n  can't control what people do but they can influence them by defining\r\n  purposes and policies. Designing\
+    \ software that is consistent,\r\n  predictable, easy to learn and supports how people want to interact\r\n\
+    \  has an impact too. Supporting social interaction (i.e., sociability)\r\n  and human-computer interaction\
+    \ (i.e., usability) can produce\r\n  thriving online communities instead of electronic ghost towns.\r\n  </P>\r\
+    \n  <P>Many developers design software, thinking they are designing\r\n  communities. Meanwhile, keen-eyed,\
+    \ reflective sociologists describe\r\n  the emergence of communities. But communities are neither designed\r\
+    \n  nor do they just emerge. Like physical communities they evolve\r\n  and change over time.<BR>\r\n   <BR>\r\
+    \n  In this talk I discuss how developers can create sociability\r\n  and usability for different kinds of communities.\
+    \ Compelling\r\n  examples from research on empathy, hostility and lurking illustrate\r\n  key points. I also\
+    \ suggest how online communities may enhance\r\n  or destroy growth of social capital in our society.</P>"
+  bio: "<P><A HREF=\"http://www.ifsm.umbc.edu/~preece/\">Jenny Preece</A>\r\n  researches and teaches human-computer\
+    \ interaction and online\r\n  communities. Current projects include characterizing lurking\r\n  behavior, supporting\
+    \ online moderators, and identifying models\r\n  of community. she is also experienced in distance education\
+    \ having\r\n  worked at the British Open University for fifteen years. She\r\n  is a co-author of a leading\
+    \ HCI text and of a new text, Interaction\r\n  Design, that will be available in fall 2001. </P>\r\n  <P>Jenny\
+    \ Preece's new book, <A HREF=\"http://www.ifsm.umbc.edu/onlinecommunities\">Online\r\n  Communities: Designing\
+    \ Usability, Supporting Sociability</A>,\r\n  is published by John Wiley & Sons, Fall 2000  </P>"
+  speaker_url: http://www.ifsm.umbc.edu/~preece/
+  date: '2000-10-13'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-10-13
+  photo: true
+- speaker: Ben Shneiderman
+  affiliation: University of Maryland College Park.
+  title: 'Leonardo''s Laptop: Human Needs and the New Computing'
+  abstract: "<P>The old computing was about what computers could do; the new\r\n  computing is about what users\
+    \ can do.  Attention is shifting\r\n  from making computers intelligent to making users creative. \r\n  Human-computer\
+    \ interaction research and usability engineering\r\n  are emerging in scientific and technology communities,\
+    \ but they\r\n  have been criticized as being merely evaluative rather than generative.\r\n   I will take Leonardo\
+    \ da Vinci as an inspirational muse because\r\n  he combined scientific exploration with practical application\r\
+    \n  and esthetic sensitivities.</P>\r\n  <P>The first lesson is to think more deeply about the full range\r\n\
+    \  of users' needs.  This talk lays out five circles of human relationships\r\n  and four stages of social activities.\
+    \  These form a basis for\r\n  user interface innovation that covers mobility, ubiquity, and\r\n  community.\
+    \  Information resources will sprout from InfoDoors\r\n  and WebBushes.  Buddy lists and million-person communities\
+    \ will\r\n  be accessible through palmtop and fingertip devices.</P>\r\n  <P>The second lesson of the new computing\
+    \ is universal usability.<BR>\r\n  Leonardo's sympathy for the underprivileged would make him a\r\n  crusader\
+    \ for crossing the digital divide.  Successful systems\r\n  will be customized for diverse users, tailorable\
+    \ to a wide range\r\n  of hardware, software, and networks, and designed to bridge the\r\n  gap between what\
+    \ users know and what they need to know.</P>\r\n  <P>The third lesson, which will occupy researchers for the\
+    \ next\r\n  century, is the need for creativity support tools. Clever programmers\r\n  are already developing\
+    \ advanced strategies that help users to\r\n  design buildings, manage knowledge, compose music, and conduct\r\
+    \n  scientific research.  But the best is yet to come.</P>"
+  bio: "<P><A HREF=\"http://www.cs.umd.edu/~ben\">Ben Shneiderman</A> is\r\n  a Professor in the Department of Computer\
+    \ Science, Founding Director\r\n  (1983-2000) of the <A HREF=\"http://www.cs.umd.edu/hcil/\">Human-Computer\r\
+    \n  Interaction Laboratory</A>, and Member of the Institutes for\r\n  Advanced Computer Studies & for Systems\
+    \ Research, all at\r\n  the University of Maryland at College Park.  He was elected as\r\n  a Fellow of the\
+    \ Association for Computing (ACM) in 1997.</P>\r\n  <P>Ben is the author of \"Software Psychology: Human Factors\r\
+    \n  in Computer and Information Systems\" (1980) and \"<A\r\n  HREF=\"http://www.awl.com/DTUI/\">Designing the\
+    \ User Interface</A>:\r\n  Strategies for Effective Human-Computer Interaction\" (3rd\r\n  ed. 1998).  He pioneered\
+    \ the highlighted textual link in 1983,\r\n  and it became part of Hyperties, a precursor to the web.  His\r\
+    \n  move into information visualization spawned the successful company\r\n  <A HREF=\"http://www.spotfire.com/\"\
+    >Spotfire</A>, where he is\r\n  a board member.  He is an advisor for <A HREF=\"http://www.smartmoney.com/\"\
+    >smartmoney.com</A>\r\n  where his treemap visualization is used for stock market data.\r\n   With S. Card and\
+    \ J. Mackinlay, he co-authored \"<A HREF=\"http://www.amazon.com/exec/obidos/ASIN/1558605339/\">Readings\r\n\
+    \  in Information Visualization</A>: Using Vision to Think\"\r\n  (1999).</P>"
+  speaker_url: http://www.cs.umd.edu/~ben
+  date: '2000-10-20'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-10-20
+  photo: true
+- speaker: Jennifer Healey
+  affiliation: MIT Media Lab
+  title: 'Sensible Computers: Technologies that Enable Computers to Understand Human Emotion'
+  abstract: "There is a movement in computer science toward developing\r\n  systems that learn what their users\
+    \ want and that try to model\r\n  their user's interests and respond in a more adaptive way.  Currently,\r\n\
+    \  methods of modeling user preferences and frustrations involve\r\n  active non-social interactions, such as\
+    \ clicking on menus and\r\n  creating preference lists; however, the natural way people communicate\r\n  and\
+    \ respond to satisfaction or dissatisfaction is through affective\r\n  expression.  \r\n  To appear socially\
+    \ intelligent, computers will have to develop\r\n  a model of their user's emotional state and respond to that\
+    \ state\r\n  appropriately.  This affective intelligence becomes more important\r\n  as computers become more\
+    \ ubiquitous.  A natural, social interaction\r\n  with a spreadsheet or programming task might seem superfluous,\r\
+    \n  but computers will soon be everywhere, in our homes, assisting\r\n  with cooking, heating, and room ambiance,\
+    \ in our cars, controlling\r\n  communication, navigation and music selection and even in our\r\n  clothing,\
+    \ extending our senses, jogging our memories in appropriate\r\n  contexts and perhaps broadcasting messages\
+    \ expressing our personality.\r\n   \r\n  This talk will present novel systems for detecting emotional\r\n \
+    \ state through physiological signals using wearable computers\r\n  and embedded systems with bio-sensors and\
+    \ cameras.  These systems\r\n  were used in three experiments to detect emotion in an office\r\n  environment,\
+    \ an ambulatory environment and while driving a car.\r\n  Recognition results by the computer are comparable\
+    \ to those found\r\n  by a humans in similar experiments."
+  bio: "<A HREF=\"http://www.media.mit.edu/~fenn\">Jennifer Healey</A>\r\n  is a recent PhD graduate from MIT's\
+    \ Electrical Engineering and\r\n  Computer Science department and conducted her thesis research\r\n  at the\
+    \ MIT <A HREF=\"http://www.media.mit.edu/\">Media Lab</A>\r\n  where she was Pr. Rosalind Picard's first graduate\
+    \ student in\r\n  the new field of Affective Computing.  This summer she completed\r\n  a post-doctoral position\
+    \ on a ubiquitous AI project at IBM's\r\n  Zurich Research Laboratory.  Her prior work includes a BS (1993)\r\
+    \n  and MS (1995) from MIT in Electrical Engineering and Optics.\r\n   She has been actively involved in the\
+    \ Media Lab's Wearables\r\n  project and is interested in the applying bio-metric technologies\r\n  for promoting\
+    \ health awareness and managing diseases related\r\n  to chronic pain and stress.  Her publications can be accessed\r\
+    \n  through her media lab homepage at http://www.media.mit.edu/~fenn"
+  speaker_url: http://www.cs.umd.edu/~ben
+  date: '2000-10-27'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-10-27
+  photo: true
+- speaker: Ted Selker
+  affiliation: MIT Media Lab
+  title: 'Sensible Computers: Technologies that Enable Computers to Understand Human Emotion'
+  abstract: "<P>The familiar and useful come from things we recognize. Many\r\n  of our favorite things appearances\
+    \ communicates their use; they\r\n  show the change in their value though patina. As technologists\r\n  we are\
+    \ now poised to imagine a world where computing objects\r\n  communicate with us in-situ; where we are. We use\
+    \ our looks,\r\n  feelings, and actions to give the computer the experience it\r\n  needs to work with us.</P>\r\
+    \n  <P>Keyboards and mice will not continue to dominate computer\r\n  user interfaces. Keyboard input will be\
+    \ replaced in large measure\r\n  by systems that know what we want and require less explicit communication.\r\
+    \n  Sensors are gaining fidelity and ubiquity to record presence\r\n  and actions; sensors will notice when\
+    \ we enter a space, sit down,\r\n  lie down pump iron, etc. Pervasive infrastructure is recording\r\n  it.</P>\r\
+    \n  <P>This talk will cover projects from the Context Aware Computing\r\n  Group At MIT Media Lab</P>"
+  bio: "<P>Dr. Ted Selker is on the faculty of the MIT Media Lab, directing\r\n  the <A HREF=\"http://www.media.mit.edu/context/\"\
+    >Context Aware\r\n  Computing Group</A>. Previously he was an IBM Fellow and manager\r\n  of User System Ergonomics\
+    \ Research at IBM's Almaden Research\r\n  Center. He works on cognitive, graphical an physical interface.\r\n\
+    \  Ted has taught courses at Stanford, and previously worked at\r\n  Xerox PARC and Atari Sunnyvale Reseach\
+    \ Laboratory. Ted is known\r\n  for the design of the \"TrackPoint III\" in keyboard\r\n  pointing device with\
+    \ performance advantages derived from a special\r\n  behavioral/motor match algorithm, creating \"COACH\",\r\
+    \n  an adaptive agent that improves user performance shipping this\r\n  Fall in OS2, and the design of the 755CV\
+    \ notebook computer that\r\n  doubles as an LCD projector.</P>"
+  date: '2000-11-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-11-03
+  photo: true
+- speaker: Kai Li
+  affiliation: Princeton University
+  title: Building and Using A Scalable Display Wall
+  abstract: "<P>While most computer technology has been moving on the curve\r\n  of Moore's law, the display resolution\
+    \ has been improving only\r\n  at the rate of about 5% per year during the past two decades.\r\n   The <A HREF=\"\
+    http://www.cs.princeton.edu/omnimedia/\">Princeton\r\n  Scalable Display Wall</A> project explores how to build\
+    \ and use\r\n  a large-format high-resolution, display with multiple commodity\r\n  components. Our goal is\
+    \ to construct a collaborative space that\r\n  fully utilizes a large-format display, immersive sound, and natural\r\
+    \n  user interfaces.  This talk gives an overview of the project\r\n  and describes the research challenges\
+    \ in building the display\r\n  wall, and our experiences in using the display wall.</P>"
+  bio: "<P><A HREF=\"http://www.cs.princeton.edu/~li/\">Kai Li</A> is a\r\n  professor at the Computer Science Department\
+    \ of Princeton University.\r\n  His research interests include operating systems, computer architecture,\r\n\
+    \  distributed systems, and scalable display systems.  He has led\r\n  several research projects at Princeton\
+    \ including the Shared Virtual\r\n  Memory project which is a follow-on project to his initial creation\r\n\
+    \  of the concept of software distributed shared memory in his Ph.D.\r\n  thesis, the Scalable I/O project which\
+    \ is a multi-institutional\r\n  effort to attack I/O bottleneck problems for supercomputers,\r\n  the Scalable\
+    \ High-performance Really Inexpensive MultiProcessor\r\n  (SHRIMP) project which investigates how to build high-performance\r\
+    \n  servers, and the Scalable Display Wall project which explores\r\n  how to build and use a high-resolution,\
+    \ large-scale collaborative\r\n  environment where users can communicate across space and time.\r\n   He joined\
+    \ Princeton after receiving his Ph.D. degree from Yale\r\n  University In 1986. Prior to that, he received his\
+    \ B.S. degree\r\n  from Jilin University in China and M.S. degree from University\r\n  of Science and Technology\
+    \ of China, Academy of Sciences of China,\r\n  respectively.  He was elected to become an ACM fellow in 1998.</P>"
+  speaker_url: http://www.cs.princeton.edu/~li/
+  date: '2000-11-10'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-11-10
+  photo: true
+- speaker: Terry Winograd||François Guimbretière||Brad Johanson
+  affiliation: Stanford Computer Science||Stanford Computer Science||Stanford Computer Science
+  title: Experiments in Interaction with Wall Displays
+  abstract: "<P>As display technologies continue to mature, we are approaching\r\n  the day when large wall-mounted\
+    \ displays will be a common part\r\n  of business, educational, and home environments. Today most uses\r\n \
+    \ of wall-displays are indirect. An audience views the large screen,\r\n  while a presenter interacts with a\
+    \ workstation, laptop, or small\r\n  device to control what appears. Early explorers of ubiquitous\r\n  computing\
+    \ developed interactive wall displays, such as the <A\r\n  HREF=\"http://www.acm.org/pubs/citations/proceedings/chi/142750/p599-elrod/\"\
+    >Xerox\r\n  Liveboard</A>, They learned that to provide good interaction\r\n  with these displays it was necessary\
+    \ to go beyond a simple translation\r\n  of the standard keyboard/pointer interaction with workstations,\r\n\
+    \  and the physical mark-based interaction of non-computerized whiteboards\r\n  or chalkboards.</P>\r\n  <P>In\
+    \ our Interactive Workspace, we are exploring new methods\r\n  for multi-person interaction using multiple large\
+    \ wall-based\r\n  displays. This talk describes some preliminary experiences as\r\n  we begin to develop the\
+    \ interaction architecture. We will describe\r\n  and show video clips of four of these explorations:</P>\r\n\
+    \  <UL>\r\n    <LI>FlowMenu: Combining command, text, and parameter entry with\r\n    an integrated context\
+    \ menu.\r\n    <LI>Geometer's Workbench: An active blackboard for geometrical\r\n    exploration (with Sha Xinwei)\r\
+    \n    <LI>BareHands: Implement-free interaction with a wall-mounted\r\n    display (with Merrie Ringel)\r\n\
+    \    <LI>PointRight: A system for pointer/keyboard redirection among\r\n    multiple displays and machines (with\
+    \ Brad Johanson, Greg Hutchins)\r\n  </UL>"
+  bio: "<P><A HREF=\"http://hci.stanford.edu/winograd\">Terry Winograd</A>\r\n  is Professor of computer science\
+    \ at Stanford University, where\r\n  he directs the <A HREF=\"http://hci.stanford.edu/\">program in\r\n  Human-Computer\
+    \ Interaction</A>. His current research interests\r\n  include participation in the <A HREF=\"http://diglib.stanford.edu/\"\
+    >Digital\r\n  Library Project</A> and the <A HREF=\"http://graphics.stanford.edu/projects/iwork\">Interactive\r\
+    \n  Workspace Project</A>. He has written or edited several books\r\n  related to human-computer interaction,\
+    \ including <A HREF=\"http://www.amazon.com/exec/obidos/ASIN/0201112973/dominantsystems/106-9802046-6606044\"\
+    >Understanding\r\n  Computers and Cognition</A> (with Fernando Flores), <A HREF=\"http://www.amazon.com/exec/obidos/ASIN/0195075102/qid%3D974339564/106-9802046-6606044\"\
+    >Usability:\r\n  Turning Technologies into Tools</A> (with Paul Adler) and <A\r\n  HREF=\"http://hci.stanford.edu/bds\"\
+    >Bringing Design to Software</A>.</P>\r\n  <P><A HREF=\"http://graphics.stanford.edu/~francois/\">François\r\
+    \n  Guimbretière</A> is a PhD student in Computer Science\r\n  at Stanford, who has been a primary developer\
+    \ of the Interactive\r\n  Mural, including the physical, computational, and interactional\r\n  aspects.</P>"
+  speaker_url: http://hci.stanford.edu/winograd||http://graphics.stanford.edu/~francois/
+  date: '2000-11-17'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-11-17
+  photo: true
+- speaker: Clifford Nass
+  affiliation: Department of Communication, Stanford University
+  title: 'Voice Activated: Interface Design and the Psychology of Enjoyment, Trust, and Sales'
+  abstract: "<P>Humans are built to understand and interpret speech -- even\r\n  one day after birth, brains respond\
+    \ differently to speech than\r\n  to other types of sounds.</P>\r\n  <P>In this talk, I'll review a series of\
+    \ recent results, inspired\r\n  by the evolutionary psychology of speech, to understand how people\r\n  respond\
+    \ to and how to design voice user interfaces (VUI).  Among\r\n  the questions to be answered are: do synthesized\
+    \ voices have\r\n  gender and emotion, and how does this influence trust?  When\r\n  should voice interfaces\
+    \ say \"I\"?  When should recorded\r\n  and synthesized voices be mixed?  Is voice casting important?</P>"
+  bio: "<P>Clifford Nass is a professor of communication at Stanford\r\n  University, with courtesy appointments\
+    \ in Science, Technology,\r\n  and Society, Sociology, and Symbolic Systems.  He is co-director\r\n  of the\
+    \ Interface Lab at the Center for the Study of Language\r\n  and Information at Stanford University. Nass is\
+    \ the author of\r\n  the in-progress \"Voice Activated: Interface Design and the\r\n  Psychology of Enjoyment,\
+    \ Trust, and Sales,\" \"The Media\r\n  Equation: How People Treat Computers, Television, and New Media\r\n \
+    \ Like Real People and Places\" (with Byron Reeves; Cambridge\r\n  University Press) and over 50 articles on\
+    \ human-technology interaction\r\n  and statistical methodology. He has consulted on the design of\r\n  over\
+    \ 100 media products, for companies such as Microsoft, Hewlett-Packard,\r\n  General Magic, Finali, British\
+    \ Cable and Wireless, and OMRON.</P>"
+  speaker_url: http://www.ai.sri.com/
+  date: '2000-12-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-12-01
+  photo: true
+- speaker: Sidney Fels
+  affiliation: University of British Columbia
+  title: Building Novel Interfaces
+  abstract: "<P>For an interface to be successful it should address the physical,\r\n  emotional and cognitive aspects\
+    \ of the user. In effect, the interface\r\n  should feel \"good\" to use. People and objects form\r\n  relationships\
+    \ based upon the interface available. There are four\r\n  types of relationships which can form between people\
+    \ and objects.\r\n  The relationships that form depend upon whether a person embodies\r\n  an object, i.e.,\
+    \ feels the object is an extension of himself\r\n  or whether the object embodies the person, i.e., the person\
+    \ submits\r\n  to the manipulations of the object. In the former situation,\r\n  the process of embodiment can\
+    \ be seen as the formation of intimacy\r\n  between a person and the device. In the latter case, the process\r\
+    \n  of embodiment often has to do with the desire for belonging or\r\n  the dissociation of oneself from an\
+    \ object that you are controlling.\r\n  Each of these relationships have their own aesthetic appeal.</P>\r\n\
+    \  <P>In this talk, I will introduce some of the work I have been\r\n  doing with building novel human-machine\
+    \ interfaces that explore\r\n  some of the issues of intimacy and embodiment of the interface.\r\n  Some of\
+    \ the projects I plan to discuss are: Glove-TalkII, the\r\n  Iamascope, Video Cubism, Sound Sculpting, and the\
+    \ Forklift Ballet.\r\n  If we have time, I'll show video of some other interesting interfaces.\r\n  Glove-TalkII\
+    \ is an adaptive gesture-to-speech device which works\r\n  like a musical instrument for speech. The Iamascope\
+    \ is an interactive\r\n  artwork that places the participant into a large video-based,\r\n  musical kaleidoscope.\
+    \ Video cubism is an interactive volumetric\r\n  visualisation of video data. Sound sculpting is a sound design\r\
+    \n  interface that uses virtual physical objects to manipulate the\r\n  quality of sound. The Forklift Ballet\
+    \ is a dance piece using\r\n  forklifts to demonstrate the relationship between skill, aesthetics\r\n  and expression.\
+    \ Each of these projects has implications for developing\r\n  a theory on human-machine interaction.</P>"
+  bio: "<P><A HREF=\"http://www.ece.ubc.ca/~ssfels/\">Sidney Fels</A> received\r\n  his Ph. D. and M.Sc. in Computer\
+    \ Science at the University of\r\n  Toronto in 1994 and 1990 respectively. He received his B.A.Sc.\r\n  in Electrical\
+    \ Engineering at the University of Waterloo in 1988.\r\n  He was a visiting researcher at ATR Media Integration\
+    \ & Communications\r\n  Research Laboratories in Kyoto, Japan from 1996 to 1997. He also\r\n  worked at Virtual\
+    \ Technologies Inc. in Palo Alto, CA developing\r\n  the GesturePlus™ system and the CyberServer™ in 1995.\r\
+    \n  His research interests are in human-computer interaction, neural\r\n  networks, intelligent agents and interactive\
+    \ arts. Some of his\r\n  research projects include Glove-TalkII, Glove-Talk, Iamascope,\r\n  InvenTcl, Sound\
+    \ Sculpting and the context-aware mobile assistant\r\n  project (CMAP).</P>"
+  speaker_url: http://www.ece.ubc.ca/~ssfels/
+  date: '2000-12-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2000-12-08
+  photo: true

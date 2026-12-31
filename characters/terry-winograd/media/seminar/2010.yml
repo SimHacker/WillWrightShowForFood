@@ -1,0 +1,741 @@
+# The Stanford HCI seminar (CS547), 2010: from https://hci.stanford.edu/seminar/, by seminar-fetch.py. Regenerate, don't hand-edit.
+year: 2010
+talks:
+- speaker: Kim Goodwin
+  affiliation: Cooper Design
+  title: 'Designing a Unified Experience: Bringing Interaction, Visual, and Industrial Design Together'
+  abstract: 'Interaction design, visual design, and industrial design are distinct disciplines for good reason:
+    Each excels in different ways. Interaction designers must be good at imagining structure and flow, which requires
+    strong analytical skills and a high degree of rigor, especially for complex systems. Visual designers and industrial
+    designers are masters of visual and physical usability but are also masters of emotion: They know how to evoke
+    caution, attract attention, and instill desire for a product at first glance. Users have just one experience
+    of a product, though. All three aspects of the design must work in concert, or the product will fail to satisfy.
+    Integration of the three disciplines is a central theme of Kim''s recent book, <a href="http://www.wiley.com/WileyCDA/WileyTitle/productCd-0470229101.html"><em>Designing
+    for the Digital Age</em></a>.'
+  bio: <p>Kim Goodwin is the author of <em><a href="http://www.wiley.com/WileyCDA/WileyTitle/productCd-0470229101.html">Designing
+    for the Digital Age</a></em>, a comprehensive book on designing digital products and services. In the course
+    of her career, Kim has been an in-house and freelance designer, in-house creative director, and VP Design at
+    Cooper, leading a practice of interaction, visual, and industrial designers. Kim has led projects involving
+    a tremendous range of design problems, including Web sites, complex analytical and enterprise applications,
+    phones, medical devices, services, and even organizations. Her clients and employers have included everything
+    from one-man startups to the world's largest companies, as well as universities and government agencies. This
+    range of experience and a passion for teaching have led to Kim's popularity as an author and as a speaker at
+    conferences and companies around the world.</p>
+  video_id: NKtsHzUFwMM
+  speaker_url: http://www.cooper.com/management_team/
+  date: '2010-01-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-01-08
+  photo: true
+- speaker: Steven Dow
+  affiliation: Stanford HCI Group
+  title: How Prototyping Practices Affect Design Results
+  abstract: "<p>Design shapes the world we inhabit, both digital and physical. Yet surprisingly often, the design\
+    \ process fails to uncover the real needs and desires of people. How can designers and developers more effectively\
+    \ prototype? My research reflects on five years of building immersive story experiences and examines the creation\
+    \ process through lab experimentation. </p>\n  <p>I will describe research on iteration and comparison, two\
+    \ key principles for discovering contextual design variables and their interrelationships. We found that, even\
+    \ under tight time constraints when the common intuition is to stop iterating and start refining, iterative\
+    \ prototyping helps designers learn. Our results also indicate that creating and receiving feedback on multiple\
+    \ prototypes in parallel --- as opposed to serially --- leads to more divergent ideation, more explicit comparison,\
+    \ less investment in a single concept, and better overall design performance. </p>"
+  bio: <p><a href="http://www.stanford.edu/~spdow/"><strong>Steven Dow</strong></a> is a Postdoctoral Scholar in
+    the HCI Group at Stanford University where he researches human-computer interaction, creative problem-solving,
+    prototyping practices, and computing for education and entertainment. He is a co-recipient of a Hasso Plattner
+    Design Thinking Research Grant 2009-10. He received an MS and PhD in Human-Centered Computing from the Georgia
+    Institute of Technology and a BS in Industrial Engineering from University of Iowa.</p>
+  video_id: yqq1rja_BOg
+  speaker_url: http://www.stanford.edu/~spdow/
+  date: '2010-01-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-01-15
+  photo: true
+- speaker: Vik Singh
+  affiliation: Sutter Hill Ventures
+  title: 'Following #Twitter'
+  abstract: Twitter's everywhere! In Google search results, Dell's customer support site, and mainstream breaking
+    news - most notably featured in the coverage of the Iranian elections. As these 140-character tweets continue
+    to take the world by storm, many web companies are looking for ways to leverage the real-time, social wisdom
+    of Twitter for improving their applications. This talk will cover interesting usage statistics discovered from
+    analyzing recent crawls of Twitter, discuss methods for processing tweets efficiently, as well as describe working
+    experiments like the new Delicious homepage which stitches related tweets to recent bookmarks to advance the
+    search and discovery of fresh content.
+  bio: <p>Vik Singh is an EIR at Sutter Hill Ventures. Previously, Vik helped create and architect Yahoo! BOSS,
+    an open search platform that now runs over 1B queries a month. He developed supporting examples like TweetNews
+    (which Wired called "the best mashup we've ever seen") and the new Delicious homepage. Vik also worked at Google
+    and Microsoft, both in research and product, helping ship Custom Search and XPSP2 Wireless. At MSR, he worked
+    with Jim Gray, co-authoring a paper about the SkyServer. Vik has filed 9 patents in the areas of search, systems
+    infrastructure, and content optimization. MIT's Technology Review listed him as one of the Top 35 under 35 Innovators
+    of 2009 for his contributions to open search. He and his work have also been mentioned in news sources like
+    CNET, Slashdot, TechCrunch, Washington Post, and the WSJ. Vik graduated from UC Berkeley in computer science
+    in 2007. In high school, Vik competed in policy debate; he won the California state championship and was selected
+    as a Kentucky Fellow, which ranked him among the top 12 debaters in the country.</p>
+  video_id: cJML4XCQfXc
+  speaker_url: http://www.technologyreview.com/tr35/Profile.aspx?TRID=822
+  date: '2010-01-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-01-22
+  photo: true
+- speaker: Adrian Freed
+  affiliation: UC Berkeley Center for New Music and Audio Technologies (CNMAT)
+  title: The Anti-ergonomy of Instruments of Interaction
+  abstract: "<p>This talk will be evenly split between a review of my past user interface work and\n    an introduction\
+    \ to the foundation of newer ongoing work on cultural resonance of instruments of interaction. I will share\
+    \ elements from my previous work on musical user interfaces that are relevant to broader human interaction problems.\
+    \ Enthusiasts of multitouch may be surprised to learn of its rich history  which I trace back to the late nineteenth\
+    \ century (for electronic implementations) and earlier in acoustic musical instruments.  </p>\n  <p>Working\
+    \ on  a comprehensive theory of  cultural resonance of interaction technologies I have discovered an disturbingly\
+    \ large number of important interfaces that\n    are deliberately anti-ergonomic. I will illustrate this with\
+    \ a critical look at some  popular musical instruments and asocial media devices such as the walkman, iPod,\
+    \ and iPhone. </p>"
+  bio: <p> <a href="http://cnmat.berkeley.edu/people/adrian_freed"><strong>Adrian Freed</strong></a> is Research
+    Director of UC Berkeley's Center for New Music and Audio Technologies (CNMAT) and he leads the Guitar and chordophone
+    Innovation Group (GIG) there. He has pioneered many new applications of mathematics, electronics and computer
+    science to audio, music and media production tools including the earliest Graphical User Interfaces for digital
+    sound editing, mixing and processing. His recent work is centered around sharing new techniques for rapid prototyping
+    interactive devices employing electrotextiles and other emerging materials.</p>
+  video_id: jbHm3DnwamM
+  speaker_url: http://cnmat.berkeley.edu/people/adrian_freed
+  date: '2010-01-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-01-29
+  photo: true
+- speaker: Mike Cohen||Maryam Kamvar Garrett
+  affiliation: Google||Google
+  title: Speaking versus Typing
+  abstract: "<p> Representing Earth, actual places at actual moments, presents unique opportunities and challenges.\
+    \ Unlike fantasy places, Earth has a \"ground truth\" frame of reference, indexed by latitude, longitude, altitude,\
+    \ and time. Hence all potential Earth models can cross correlate into a singular unimaginably giant Earth model,\
+    \ containing as much detail as is chosen to add. The big players know it and the field is lively. Advances and\
+    \ new features spring up weekly - based on novel camera rigs, automated image morphing, crowd-sourced 3D modeling,\
+    \ live webcams and other sensors, and immersive displays. So have critical concerns - around access, control,\
+    \ privacy, and authenticity. The artist and activist communities know this as well.</p>\n  <p>My presentation\
+    \ is based on a visiting faculty seminar in Fall 2009 at NYU's Interactive Telecommunication Program, which\
+    \ attempted to make both pedagogical and practical sense out of this fast-moving and uncharted domain.\n   \
+    \ <a href=\"http://itp.nyu.edu/RepresentingEarth/\">http://itp.nyu.edu/RepresentingEarth/</a> </p>"
+  bio: "<p> \r\n<a href=\"http://www.naimark.net/\"><strong>Michael Naimark</strong></a> has been exploring \"place\
+    \ representation\" as an artist and researcher for over 30 years. He has made custom camera systems to record\
+    \ from the street, sidewalk, air, rail, and trail; a stereo-panoramic system to record UNESCO World Heritage\
+    \ sites; and living room tableaux spray-painted white for unique relief projection experiences. Michael's projects\
+    \ exhibit internationally and in 2002 he received the World Technology Award for the Arts. In 2007-8, Michael\
+    \ lead a USC team that received a Google research award for integrating photos into 3D Earth models.</p>\r\n\
+    \  <p>Michael Naimark is a Research Associate Professor in the Interactive Media Division of the USC School\
+    \ of Cinematic Arts. He has served on the Visiting Committee of the MIT Media Lab, the Board of Directors of\
+    \ ZERO1 San Jose, the Scientific Council of the Boltzmann Institute for Media Arts Research in Linz, and has\
+    \ been a member of the Society for Visual Anthropology since 1984.</p>"
+  video_id: 8dwPH_BuCks
+  date: '2010-02-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-02-05
+  photo: true
+- speaker: Leighton Read
+  affiliation: Seriosity Inc. and Alloy Ventures
+  title: 'Total Engagement: How multiplayer games will change the future of work'
+  abstract: "<p> Have you ever watched someone deeply engaged in a video game and performing a highly complex but\
+    \ completely artificial task with incredible competence? Could that focus and attention be bottled and used\
+    \ for something serious? We're convinced it can.  In the world of collaboration taking place in the online role-playing\
+    \ games, every day (and night) tens of thousands of teams of 5 to 100's of people from multiple time zones,\
+    \ countries and cultures, each with different and highly complementary skills self-assemble around extremely\
+    \ challenging goals. This sounds a lot like the new world of global business collaboration. The psychological\
+    \ principles and affordances found in MMOs have much to teach us about teamwork, leadership, innovation, urgency,\
+    \ and incentives.\n</p>\n  <p>\nTo be clear, we are not talking about just using games for training and simulation,\
+    \ although these are wonderful applications.  We expect a range of uses that range from borrowing a few of the\
+    \ key psychological ingredients from great games like World of Warcraft that will make the workplace more interesting\
+    \ all the way to the full Monty: re-engineering entire jobs so that workers become their avatars, building transparent\
+    \ and persistent reputations for tackling graded challenges with teammates inside a virtual online world as\
+    \ part of a compelling narrative. If this sounds fantastic, it is worth noting that tens of millions of MMO\
+    \ players are already carrying out tasks inside their games that look exactly like the kinds of information\
+    \ work that companies have to pay people to do!\n</p>\n  <p>\nBecause business today is dependent on voluntary\
+    \ creativity and collaboration of workers using their tacit knowledge, ignoring game inspired design principles\
+    \ is a huge missed opportunity. Games offer powerful tools for creating alignment, performance and engagement.\
+    \ And like any powerful technology, they can be dangerous if the implications for stakeholders aren't thoughtfully\
+    \ considered. </p>"
+  bio: "<p>J. Leighton Read is a successful entrepreneur, CEO, and high-tech investor. Some of the companies he\
+    \ has founded or co-founded include Affymax NV acquired by Glaxo; Aviron, the biotechnology company acquired\
+    \ by MedImmune that developed FluMist(tm); and Avidia, acquired by Amgen. He is a general partner in four funds\
+    \ at Alloy Ventures in Palo Alto, California. He has a long-standing interest in the psychological principles\
+    \ that underlie successful electronic games and is Chairman of Seriosity, Inc. (<a href=\"http://www.seriosity.com\"\
+    >www.seriosity.com</a>).   Along with Prof. Byron Reeves, he is co-author of a new book from Harvard Business\
+    \ Press:  <a href=\"http://www.totalengagement.org\">Total Engagement: Using Games and Virtual Worlds to Change\
+    \ the Way People Work and Businesses Compete. \n </a></p>"
+  video_id: E286x3HASK0
+  date: '2010-02-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-02-12
+  photo: true
+- speaker: Rajat Paharia
+  affiliation: Bunchball
+  title: Driving User Behavior with Game Dynamics and Behavioral Economics
+  abstract: "<p>Status, achievement, reward, competition, self-expression: by addressing these fundamental human\
+    \ needs and desires, designers can make experiences both compelling and satisfying. Game designers, in particular,\
+    \ have known for years how to incent and motivate players by addressing these needs through the use of mechanics\
+    \ like points, levels, leaderboards, virtual goods, challenges, and real-time feedback. We'll cover the migration\
+    \ of these mechanics out of the gaming world and into the world at large, including destination sites, devices,\
+    \ productivity applications, and corporate intranets. And then we'll cover how they can be used in conjunction\
+    \ with the principles of behavioral economics - the biases and shortcuts that human beings have in their decision-making\
+    \ processes, that cause them to make irrational, but predictable decisions. Concepts that will be covered include\
+    \ loss aversion, the decoy effect, anchoring, commitment & consistency, scarcity, reciprocity, social proof\
+    \ and more.</p>\n  <p>See the <a href=\"../../Resources/rajat_paharia_stanford_hci_seminar_feb_2010.pdf\"><strong>SLIDES\
+    \ FOR THE TALK</strong></a></p>"
+  bio: <p>Rajat Paharia is the founder and Chief Product Officer of Bunchball. Rajat's skill set combines a unique
+    understanding of technology and design that stems from a four year career at design firm IDEO where he was co-director
+    of the Software Experiences Practice. While there he worked with clients including AT&T Wireless, Avaya, Microsoft,
+    McDonald's, HP and Philips. Prior to IDEO, Rajat worked at Philips Consumer Electronics, IBM Research and ViewStar.
+    He has a Masters degree in Computer Science from Stanford University, with a focus on Human Computer Interaction,
+    and an undergraduate degree from the University of California Berkeley. </p>
+  video_id: MCfUFpZUk6s
+  speaker_url: http://www.bunchball.com/
+  date: '2010-02-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-02-19
+  photo: true
+- speaker: Peggy Weil
+  affiliation: California College of the Arts
+  title: Interactive Art and Social Meaning
+  abstract: "<p>This talk will address the role of new media artists, designers and technologists as architects\
+    \ and planners of a new type of civic and narrative space. As the physical and virtual worlds intersect, it\
+    \ is our responsibility as new media practitioners to recognize our roles as world designers, acknowledging\
+    \ that the virtual is no longer imaginary. The virtual environment (2D and 3D gamespace as well as virtual worlds)\
+    \ serves as an immersive data space, offering unprecedented prospects for visualization as well as narration\
+    \ of complex processes, systems and events.  The talk will survey several of the speaker's immersive media projects\
+    \ aiming to question our cognitive, perceptual and physical framework, reveal assumptions and engage us in dialogue.</p>\n\
+    \  <p>Links:</p>\n  <ul>\n    <li>The Blurring Test\n      <a href=\"http://www.mrmind.com\">www.mrmind.com</a>\
+    \ </li>\n    <li>The Redistricting Game\n      <a href=\"http://www.redistrictinggame.com\">www.redistrictinggame.com</a>\
+    \ </li>\n    <li>Gone Gitmo\n      <a href=\"http://gonegitmo.blogspot.com\">gonegitmo.blogspot.com</a> \n \
+    \     <ul>\n        <li>SLURL  <a href=\"http://slurl.com/secondlife/IML/182/211/123\">http://slurl.com/secondlife/IML/182/211/123</a>\
+    \ </li>\n      </ul>\n    </li>\n    <li>Wall Jumpers\n      <a href=\"http://walljumpersproject.blogspot.com\"\
+    >walljumpersproject.blogspot.com</a> </li>\n    <li>IPSRESS PROJECT\n      <a href=\"http://www.youtube.com/watch?v=_z8pSTMfGSo\"\
+    >http://www.youtube.com/watch?v=_z8pSTMfGSo</a>      <a href=\"http://www.elpais.com/articulo/Pantallas/Presos/Guantanamo/virtual/elpepirtv/20090714elpepirtv_3/Tes\"\
+    >http://www.elpais.com/articulo/Pantallas/Presos/Guantanamo/virtual/elpepirtv/20090714elpepirtv_3/Tes</a> </li>\n\
+    \    <li>my site:\n      <a href=\"http://www.lnkall.com\">www.lnkall.com</a></li>\n  </ul>"
+  bio: <p><a href="http://design.cca.edu/graduate/faculty/show/pweil"><strong>Peggy Weil</strong></a> is a digital
+    media artist and designer focusing on interactive and immersive design.  As a member of the Architecture Machine
+    Group (now the M.I.T. Media Lab) from 1980-1982, she worked on pioneering interactive projects in design and
+    telepresence, going on to create titles for The Voyager Company, Broderbund, Electronic Arts, Von Holtzbrinck
+    and Ravensberger Interactive.   Weil was awarded the MILIA D'OR in Cannes in 1998 for the CD-ROM series Moving
+    Puzzle.  She designed the original Roden Crater website in 1996 and was creative producer/designer for USC's
+    Institute for Creative Technology E.L.E.C.T. project, a role-playing game to increase cultural awareness in
+    Army Officers and The Redistricting Game, a USC Annenberg Center sponsored project to increase voter awareness
+    about redistricting.  Projects include The Blurring Test, a reverse Turing Test running for over a decade; Gone
+    Gitmo, a virtual installation of Guantánamo Prison; Wall Jumpers, a global visualization of political separation
+    barriers and the IPSRESS Project, an experiment in Immersive Journalism. Her work has been exhibited at LABoral
+    in Gijon Spain, presented internationally, including Games For Change Conference in New York, The Center for
+    Human Rights at UC Berkeley, MIPDOC and MIPTV in Cannes, Simposio Feedforward at LABoral, Spain and PICNIC09
+    Amsterdam. </p>
+  video_id: hWRevX-kVe8
+  speaker_url: http://design.cca.edu/graduate/faculty/show/pweil
+  date: '2010-02-26'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-02-26
+  photo: true
+- speaker: Michael Naimark
+  affiliation: USC School of Cinematic Arts
+  title: Representing Earth
+  abstract: "<p> Representing Earth, actual places at actual moments, presents unique opportunities and challenges.\
+    \ Unlike fantasy places, Earth has a \"ground truth\" frame of reference, indexed by latitude, longitude, altitude,\
+    \ and time. Hence all potential Earth models can cross correlate into a singular unimaginably giant Earth model,\
+    \ containing as much detail as is chosen to add. The big players know it and the field is lively. Advances and\
+    \ new features spring up weekly - based on novel camera rigs, automated image morphing, crowd-sourced 3D modeling,\
+    \ live webcams and other sensors, and immersive displays. So have critical concerns - around access, control,\
+    \ privacy, and authenticity. The artist and activist communities know this as well.</p>\r\n  <p>My presentation\
+    \ is based on a visiting faculty seminar in Fall 2009 at NYU's Interactive Telecommunication Program, which\
+    \ attempted to make both pedagogical and practical sense out of this fast-moving and uncharted domain.\r\n \
+    \   <a href=\"http://itp.nyu.edu/RepresentingEarth/\">http://itp.nyu.edu/RepresentingEarth/</a>"
+  bio: "<a href=\"http://www.naimark.net/\"><strong>Michael Naimark</strong></a> has been exploring \"place representation\"\
+    \ as an artist and researcher for over 30 years. He has made custom camera systems to record from the street,\
+    \ sidewalk, air, rail, and trail; a stereo-panoramic system to record UNESCO World Heritage sites; and living\
+    \ room tableaux spray-painted white for unique relief projection experiences. Michael's projects exhibit internationally\
+    \ and in 2002 he received the World Technology Award for the Arts. In 2007-8, Michael lead a USC team that received\
+    \ a Google research award for integrating photos into 3D Earth models.</p>\r\n\r\n  <p>Michael Naimark is a\
+    \ Research Associate Professor in the Interactive Media Division of the USC School of Cinematic Arts. He has\
+    \ served on the Visiting Committee of the MIT Media Lab, the Board of Directors of ZERO1 San Jose, the Scientific\
+    \ Council of the Boltzmann Institute for Media Arts Research in Linz, and has been a member of the Society for\
+    \ Visual Anthropology since 1984.</p>"
+  video_id: 833sRN84Ggo
+  speaker_url: http://www.naimark.net/
+  date: '2010-03-05'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-03-05
+  photo: true
+- speaker: Timothy Bickmore
+  affiliation: Northeastern University
+  title: Anthropomorphic Interfaces for the Underserved
+  abstract: <p> One quarter of adults in the US lack basic literacy skills, one third have inadequate health literacy,
+    and an even larger fraction lacks computer literacy. Rather than "dumbing us down", confusing us, dashing expectations,
+    or raising anxiety levels, properly designed conversational character-based interfaces can actually simplify
+    an interaction, making the interface not only usable, but engaging for many underserved populations, even in
+    critical application domains such as medicine and health care. In this talk I'll describe my experiences over
+    the last decade building these interfaces for health education and longitudinal health behavior change interventions
+    in which users have had thousands of counseling sessions with animated health advisors at home, in the hospital
+    and in outpatient clinics. </p>
+  bio: <p> <a href="http://www.ccs.neu.edu/home/bickmore/"><strong>Timothy Bickmore</strong></a> is an Assistant
+    Professor in the College of Computer and Information Science at Northeastern University. The focus of his research
+    is on the development and evaluation of computer agents that emulate face-to-face interactions between health
+    providers and patients for use in health education and health behavior change interventions, with a particular
+    focus on the emotional and relational aspects of these interactions. Prior to Northeastern, he spent two years
+    as an Assistant Professor of Medicine at the Boston University School of Medicine. Timothy received his Ph.D.
+    in Media Arts & Sciences from MIT.</p>
+  video_id: 8Zsibe50YVo
+  speaker_url: http://www.ccs.neu.edu/home/bickmore/
+  date: '2010-03-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-03-12
+  photo: true
+- speaker: Aaron Marcus
+  affiliation: Aaron Marcus and Associates
+  title: 'The Green Machine: Combining Information Design with Persuasion Design to Promote Eco-Action'
+  abstract: <p>Aaron Marcus and Associates, Inc., designed and tested a prototype mobile phone application and its
+    user interface that persuades people to save home energy usage. The project combines information design and
+    persuasion design (based in part on the work of B. J.Fogg, Stanford University). The original version was presented
+    first in Paris at the international information design conference "Designing Date for Decisions" and two articles
+    have subsequently been published about the project. Mr. Marcus will summarize the project process, results,
+    and next steps.</p>
+  bio: <p> Aaron Marcus is the founder and President of Aaron Marcus and Associates, Inc. (AM+A). A graduate in
+    physics from Princeton University, and in graphic design from Yale University, in 1967, he became the world's
+    first graphic designer to be involved fulltime in computer graphics. In the 1970’s, Aaron programmed a prototype
+    desktop publishing page layout application for the Picturephone (tm) at AT&T Bell Labs; programmed  virtual
+    reality spaces, while a faculty member at Princeton University; and directed an international team of visual
+    communicators, as a Research Fellow at the East-West Center, in Honolulu. In the early 1980’s, he was a Staff
+    Scientist at Lawrence Berkeley Laboratory in Berkeley, founded AM+A, and began research as a Co-Principal Investigator
+    of a project funded by the US Department of Defense's Advanced Research Projects Agency (DARPA). In 1992, Marcus
+    received the National Computer Graphics Association's annual award for contributions to industry.  He was the
+    keynote speaker for ACM/SIGGRAPH-80, and the organizer and chair of the opening plenary panel for ACM/SIGCHI-99.
+    Marcus has written over 100 articles and written/co-written five books. For the last eight years, Aaron has
+    turned his attention to the Web and wireless, mobile devices; helping the industry to learn about good user-interface
+    and information-visualization design, providing guidelines for globalization/localization, and focusing on challenges
+    of  "baby faces" (small displays for consumer information appliances) of ubiquitous devices, and cross-cultural
+    communication.</p>
+  video_id: VSCCXnUnbuY
+  date: '2010-04-02'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-04-02
+  photo: true
+- speaker: Larry Leifer
+  affiliation: Stanford's Center for Design Research
+  title: 'Dancing with Ambiguity: design thinking in theory and practice'
+  abstract: "<p>Over the past thirty years, a powerful methodology for innovation has emerged.  It integrates human,\
+    \ business and technical factors in problem forming, solving and design:  \"Design-Thinking.\"  This human-centric\
+    \ methodology integrates expertise from design, social sciences, business and engineering.  It is best implemented\
+    \ by high performance project teams applying diverse points-of-view simultaneously.  It creates a vibrant interaction\
+    \ environment that promotes iterative learning cycles driven by rapid conceptual prototyping.  The methodology\
+    \ has proven successful in the creation of innovative products, systems, and services.\n  <br><br>\nDesign-thinking\
+    \ works.  Industry is subscribing to boot camps and executive education workshops.  Teams of industry, government\
+    \ and education experts are tackling complex problems and finding powerful solutions.  The time is right to\
+    \ apply rigorous academic research to understand how, when and why design thinking works and fails.  It is time\
+    \ to create next generation design thinking behaviors and supporting tools.\n<br><br>\nThrough courting ambiguity,\
+    \ we can let invention happen even if we cannot make it happen.  We can nurture a corpus of behaviors that increase\
+    \ the probability of finding a path to innovation in the face of uncertainty.  Emphasis is placed on the questions\
+    \ we ask versus the decisions made.  A suite of application examples and research finding will be used to illustrate\
+    \ the concepts in principal and in action.  \n</p>"
+  bio: "<p>\r\n  Larry Leifer is a Professor of Mechanical Engineering Design and founding Director of the Center\
+    \ for Design Research (CDR) at Stanford University.  A member of the faculty since 1976, he teaches the industry\
+    \ sponsored master's course ME310, \"Global Project-Based Engineering Design, Innovation, and Development;\"\
+    \ a thesis seminar, \"Design Theory and Methodology Forum;\" and a freshman seminar \"Designing the Human Experience.\"\
+    \  Research themes include: 1) creating collaborative engineering design environments for distributed product\
+    \ innovation teams; 2) instrumentation of that environment for design knowledge capture, indexing, reuse, and\
+    \ performance assessment; and 3), design-for-sustainable-wellbeing. His top development priority in the moment\
+    \ is the Hasso Plattner Design-Thinking-Research Program and associated \"Electronic Colloquium on Design Thinking\
+    \ Research,\" a peer commentary journal.\r\n  </p>"
+  speaker_url: http://www-cdr.stanford.edu/~leifer/
+  date: '2010-04-09'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-04-09
+  photo: true
+- speaker: Harold G. Nelson
+  affiliation: School of Design, Carnegie Mellon University
+  title: 'Designing stuff: lame gods in the service of prosthetic gods'
+  abstract: "<p>\n  \n  From the beginning of human history the ability to design was a competence that distinguished\
+    \ us as human beings. As humans we did not discover fire–we designed it. Nor did we invent the wheel–it too\
+    \ was designed. The real world is a composite of past designs, which we continue to re-create on a daily basis.\
+    \ The ability to design is a traditional, powerful and significant human competence. Yet, designing as an activity,\
+    \ designers as agents of change, and designs as markers of evolution, are not part of an ongoing public discourse\
+    \ to the extent that science and art are.\n<br><br>\nMatters of concern in today’s world are not merely subsets\
+    \ of matters of fact. Design is not an applied science or an applied art. It is its own tradition of inquiry\
+    \ and action. Description and explanation do not prescribe action–designing does. Prediction and control do\
+    \ not justify action–designing does. Many of the issues that seem most pressing to the general public–ranging\
+    \ from innovation to sustainability–can be best joined by design. It is important that we understand the nature\
+    \ of designing (agency), designers (lame gods), and designs (prosthetic gods). It is important to do this quickly\
+    \ before design thinking becomes just another passing \"management by best seller\" fad.\n\n</p>"
+  bio: "<p>\r\n  \r\nDr. Harold Nelson is the 2009-2010 Nierenberg Distinguished Professor of Design in the School\
+    \ of Design at Carnegie Mellon University. In addition he is a Senior Lecturer in the Graduate School of Business\
+    \ and Public Policy at the Naval Postgraduate School. Recently he served as an affiliated Associate Professor\
+    \ in Mechanical Engineering at the University of Washington and worked in research for the NSF funded center\
+    \ for Learning in Informal and Formal Environments at the University of Washington, Stanford University and\
+    \ SRI. For over twelve years Dr. Nelson was the head of the Graduate Programs in Whole Systems Design (WSD)\
+    \ at Antioch University.\r\n<br><br>\r\nAs a consultant, Dr. Nelson has worked with a variety of organizations,\
+    \ including: non-profits and corporations, state and federal agencies, international governments, and the United\
+    \ Nations, and continues to work as an educator, consultant, and researcher in the field of organizational systems\
+    \ design where he brings both design thinking and systems science to his focus on leadership in innovation and\
+    \ sustainability in design. \r\n<br><br>\r\nHe is a past-president and a trustee of the International Society\
+    \ for Systems Science. He is the co-founding Director and President of the Advanced Design Institute, a not-for-profit\
+    \ educational organization. A licensed architect in California, Dr. Nelson worked for several years as an assistant\
+    \ regional architect for Region Five of the U.S. Forest Service. Prior to that he worked in private practice.\r\
+    \n<br><br>\r\nIn 2004, \"The Design Way: Intentional Change in an Unpredictable World; Foundations and Fundamentals\
+    \ of Design Competence\", a book co-authored with Dr. Erik Stolterman, received the Outstanding Book of the\
+    \ Year award from the Division of Instructional Development of the Association for Educational Communications\
+    \ and Technology. \r\n<br><br>\r\nDr. Nelson received his Ph.D. in Social Systems Design from the University\
+    \ of California at Berkeley. He also received his Master of Architecture degree from U.C. Berkeley, and a Bachelor\
+    \ of Architecture from Montana State University.  Dr. Nelson studied architecture at the Technical University\
+    \ in Helsinki, Finland where in addition he studied ceramic design at the Athenaeum Fine Arts Academy. \r\n\r\
+    \n  </p>"
+  video_id: ePfZeLCwc6U
+  speaker_url: http://www.haroldnelson.com/
+  date: '2010-04-16'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-04-16
+  photo: true
+- speaker: Ed Catmull
+  affiliation: Walt Disney and Pixar Animation Studios
+  title: Recognizing and Addressing Blocks to Creativity
+  abstract: <p>If you assume a group of smart and well-intentioned people, you will still find hidden barriers and
+    fears that significantly interfere with the creative process. </p>
+  bio: "<p>\n  Dr. Ed Catmull is President and co-founder of Pixar Animation Studios and President of Walt Disney\
+    \ Animation Studios. Dr. Catmull has been honored with five Academy Awards, including the Gordon E. Sawyer Award\
+    \ for his lifetime of technical contributions and leadership in the field of computer graphics for the motion\
+    \ picture industry, the Academy Award of Merit, two Scientific and Engineering Awards and a Technical Achievement\
+    \ Award.  Dr. Catmull also received the ACM SIGGRAPH Steven A. Coons Award for his lifetime contributions in\
+    \ the computer graphics field, and the animation industry’s Ub Iwerks Award for technical advancements in the\
+    \ art or industry of animation, and in 2008 the Randy Pausch Prize from Carnegie Mellon University’s Entertainment\
+    \ Technology Center. He is a member of The Academy of Motion Picture Arts and Sciences, the National Academy\
+    \ of Engineering, and the Visual Effects Society.  Dr. Catmull earned B.S. degrees in physics and computer science\
+    \ and a Ph.D. in computer science from the University of Utah.  In 2005, the University of Utah presented him\
+    \ with an Honorary Doctoral Degree in Engineering. Previously, Dr. Catmull was vice president of the Computer\
+    \ Division of Lucasfilm Ltd., where he managed development in the areas of computer graphics, video editing,\
+    \ video games and digital audio.\n  </p>"
+  date: '2010-04-23'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-04-23
+  photo: true
+- speaker: Mitch Resnick
+  affiliation: Media Lab at MIT
+  title: 'Lifelong Kindergarten: Design, Play, Share, Learn'
+  abstract: '<p>Kindergartens are becoming more like the rest of school. We need exactly the opposite: the rest
+    of school -- indeed, the rest of life -- needs to become more like kindergarten. In this presentation, I''ll
+    discuss and demonstrate how new technologies can help extend kindergarten-style learning to people of all ages,
+    enabling everyone to learn through designing, playing, and sharing. I will focus especially on our experiences
+    with <a href="http://scratch.mit.edu/">Scratch</a>, an online community in which people program and share interactive
+    stories, games, animations, and simulations -- -- and, in the process, learn to think creatively, reason systematically,
+    and work collaboratively. Our ultimate goal is a world full of playfully creative people who are constantly
+    designing new opportunities for themselves and their communities.</p>'
+  bio: <p>Mitchel Resnick, Professor of Learning Research at the MIT Media Lab, develops new technologies and activities
+    to engage people (especially children) in creative learning experiences. His research group helped develop the
+    "programmable bricks" underlying the LEGO Mindstorms robotics kits, the Scratch programming environment and
+    online community, and the Computer Clubhouse network of after-school learning centers for youth from low-income
+    communities. Resnick earned a BS in physics from Princeton, and an MS and PhD in computer science from MIT.
+    He worked for five years as a science and technology journalist for Business Week magazine, and he has consulted
+    around the world on innovative uses of new technologies in education.</p>
+  video_id: z7rlLml5ReQ
+  speaker_url: http://web.media.mit.edu/~mres/
+  date: '2010-04-30'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-04-30
+  photo: true
+- speaker: David Kirsh
+  affiliation: Professor of Cognitive Science, UC San Diego
+  title: How We Think with Bodies and Things
+  abstract: "<p>\n  My challenge is to explain how we think with our bodies and the things\naround us, how it can\
+    \ be literally true that there are times when dancers\nuse their bodies as things to think with, or that students\
+    \ of physics can\nhandle a cup of tea and, in that handling, co-opt the cup to help think\nabout surface tension,\
+    \ suspensions, or gravity.  The most effective\ninteractive design enables people to couple so closely and seamlessly\
+    \ with\nthings that they behave as one.  I will use data from an extensive\nethnographic study of a world-class\
+    \ choreographer at work, and also report\non a few simple experiments to show that indeed there is such a thing\
+    \ as\nenactive thought.\n  \n  </p>"
+  bio: "<p>\r\n  I received my BA from the University of Toronto in philosophy and economics, my D.Phil from Oxford\
+    \ University on foundations of cognitive science, and I spent five years at the MIT Artificial Intelligence\
+    \ Lab as a research scientist. I am a Professor of Cognitive Science at the University of California at San\
+    \ Diego. Although my official areas of specialization are artificial intelligence, situated cognition, philosophy\
+    \ of mind and science, and foundations of cognitive science, I have been working for some years now on cognitive\
+    \ engineering and how to better design highly interactive environments.\r\n  </p>"
+  video_id: Vhcubb00g6c
+  speaker_url: http://www.cogsci.ucsd.edu/~kirsh/index.html
+  date: '2010-05-07'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-05-07
+  photo: true
+- speaker: S. Joy Mountford
+  affiliation: Osher Fellow at Exploratorium
+  title: Data in our Creative Lives
+  abstract: <p>The lines between art, design, and information are dissolving as we experience new places and objects.
+    Consider, for example, the organic flow of air traffic over North America at daybreak, the bursts of search
+    query memes spreading around the globe, and the pointillist surge of mobile phone usage on New Year's Eve. Using
+    the new techniques of generative data visualization, a new generation of artist/designers/engineer/scientists
+    are creating gorgeous, dynamic experiences driven by massive sets of data about our own lives. Their work comes
+    to life in architectural spaces, on walls of wood and metal and light and shimmering glass clouds suspended
+    overhead. Of course it must be touched to be appreciated and engaged with, simple gestures launch a thousand
+    images and possibilities. Many of these projects have received international recognition. They are primarily
+    3D applications that can run in real time, but really can only be appreciated by watching them, as movies. These
+    data movies aim to make information easier to understand while being enjoyable to watch. Surprising insights
+    surface through looking at our 'data life' in new ways, and may compel us to design in different, even better
+    ways.</p>
+  bio: <p>S. Joy Mountford has been designing and managing interface design efforts for over 25 years. Currently
+    she is an Osher Fellow at the Exploratorium, where she is working on data visualisations for the new Exploratorium
+    Pier building. Her experience encompasses a range of innovative and pioneering interface developments on various
+    user systems, including airplanes, PCs, toys, consumer electronics and the Internet. At Yahoo! she was recently
+    V.P. of User Experience and Design and was invited to start an Innovation Team in San Francisco. Her responsibilities
+    included managing UED for Front Doors, where Y! front page is the most visited page on the Internet, and the
+    popular Yahoo Mail, Messenger, Photos, Groups and 360. At Interval Research Corporation she led a series of
+    musical development projects both in hardware and software for musicians and non-musicians to jam. She was the
+    creator and manager of the highly-acclaimed Human Interface Group at Apple Computer for nearly eight years.
+    Joy has worked at MCC, an A.I. computer consortium, and she designed advanced user interfaces for military avionics
+    systems at Honeywell. She started and is still managing the highly leveraged University Design Expo with multiple
+    sponsors, which has now been running for over 20 years. Its legacy members hold influential positions across
+    many design industries.</p>
+  speaker_url: http://www.designinginteractions.com/interviews/JoyMountford
+  date: '2010-05-14'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-05-14
+  photo: true
+- speaker: Jodi Forlizzi
+  affiliation: HCI Institute and School of Design, Carnegie Mellon University
+  title: Interdisciplinary Design for Services, Systems, and Beyond
+  abstract: "<p>\n  Design in its most simple definition is human influence on artifacts, environments, services,\
+    \ and systems in the world. Design is important for product function and aesthetics, but also for the social,\
+    \ emotional, and cultural impact that designed things have in the world. In this talk, I will share two big\
+    \ insights that I have learned about bringing design to HCI research and development. I will use examples from\
+    \ my work and the work of my lab to show the benefit of these insights, and the power of design and design research\
+    \ as its own intellectual discipline within the context of other disciplines.\n  </p>"
+  bio: "<p>\n  Jodi Forlizzi is an Associate Professor of Design and Human-Computer Interaction and the A. Nico\
+    \ Habermann Chair of Computer Science at Carnegie Mellon University, in Pittsburgh, PA. She is an interaction\
+    \ designer contributing to design theory and practice. Her theoretical research examines theories of experience,\
+    \ emotion, and social product use as they relate to interaction design. Other research and practice centers\
+    \ on notification systems ranging from peripheral displays to embodied robots, with a special focus on the social\
+    \ behavior evoked by these systems.\n  </p>"
+  video_id: D_QTSwk_0Aw
+  speaker_url: http://goodgestreet.com/
+  date: '2010-05-21'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-05-21
+  photo: true
+- speaker: Joel Brandt
+  affiliation: HCI Group, Stanford University
+  title: 'Redesigning the Programming Experience: Understanding and Supporting Developers in the Age of the Web'
+  abstract: '<p>
+
+    The Web is fundamentally changing programming. Democratization of access and distribution is expanding the space
+    of who writes code. At the same time, the Web is increasing the amount of information available to programmers,
+    transforming the way they write code. But our development tools haven''t yet embraced these changes. How do
+    we leverage the latent opportunity of the Web in the next generation of programming tools?
+
+    <br><br>
+
+    The first part of this talk will explore the roles that online resources play in creating software. Web resources
+    are a ubiquitous and essential part of programming: in one of our studies, programmers spent 19% of their time
+    consuming relevant online information. Motivated by this, we created Blueprint, a task-specific search engine
+    integrated into the Adobe Flex Builder development environment. A laboratory study and large-scale deployment
+    of Blueprint found that it enables participants to write significantly better code and find example code significantly
+    faster than with a standard Web browser and search engine, and may cause a fundamental shift in how and when
+    programmers search the Web.
+
+    <br><br>
+
+    The second part of this talk will examine an emerging class of "opportunistic" programmers. Our empirical work
+    suggests a need for tools that help with the understanding and integration of examples, make execution more
+    visible, and encourage exploration in code by reducing the risk of edits.
+
+    </p>'
+  bio: "<p>\n Joel Brandt is a PhD Candidate in the Stanford Human-Computer Interaction Group, anticipating graduation\
+    \ in Summer 2010. Through a mixture of empirical work and systems building, he studies the task of programming.\
+    \ His thesis work explores the role that information resources play during software development. Tools built\
+    \ as part of this research are now used by thousands of programmers on a daily basis. He received a BS with\
+    \ majors in Computer Science and Mathematics and an MS in Computer Science from Washington University in St.\
+    \ Louis. Joel is currently advised by Professor Scott Klemmer.\n  </p>"
+  video_id: sH5ZlaUl8QU
+  speaker_url: http://hci.stanford.edu/jbrandt/
+  date: '2010-05-28'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-05-28
+  photo: true
+- speaker: David Nguyen
+  affiliation: Accenture
+  title: Changing Delivery Models of a Consulting Firm through Collaboration Technology
+  abstract: '''The model of delivering consulting work today is travel intensive. It affects the quality of the
+    work we can deliver to our clients, it affects the cost of delivery, and it affects the work/life balance of
+    our consultants. Our goal is to switch to a new way of delivering consultant work that helps improve all three
+    dimensions. However, consulting work is rich in diversity and complexity presenting significant challenges.
+    In this talk, I present ways in which we have analyzed the work of consultants using several different data
+    gathering techniques. We outline some of the challenges faced by travel intensive consultant delivery work.
+    And finish by laying the groundwork on future technology approaches.'
+  bio: David Nguyen is a research scientist at Accenture Technology Labs where he leads research around Human-Computer
+    Interactions and Collaboration. At Accenture, his goal is to apply collaboration technologies to improve the
+    way consulting teams deliver work. For his thesis work, he came to invent the MultiView, the first video conferencing
+    system to support correct eye contact in many-to-many meetings by using 3-dimensional display techniques. Dave
+    now holds his B.S. in Computer Engineering from Northwestern University and a Ph.D. in Electrical Engineering
+    and Computer Science from UC Berkeley
+  speaker_url: http://www.accenture.com/Global/Services/Accenture_Technology_Labs/R_and_I/DaveNguyen.htm
+  date: '2010-09-24'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-09-24
+  photo: true
+- speaker: Robert Sutton
+  affiliation: Stanford Management Science and Engineering
+  title: Good Boss, Bad Boss
+  abstract: This talk is about how bosses can master essentials like striking the right balance between being too
+    assertive and not assertive enough, leavening their confidence with just enough humility, bringing in the right
+    stars and reforming (or expelling) bad apples, linking talk to action, shielding their people from unnecessary
+    intrusions and idiots of every stripe, doing dirty work like disciplining and firing employees in timely and
+    humane ways, and keeping their inner jerk from rearing its ugly head.
+  bio: 'Robert Sutton studies innovation, leaders and bosses, evidence-based management, the links between knowledge
+    and organizational action, and workplace civility. Sutton was named as one of 10 "B-School All-Stars" by BusinessWeek
+    in 2007, which they described as "professors who are influencing contemporary business thinking far beyond academia."
+    His books include the New York Times and BusinessWeek bestseller The No Asshole Rule: Building a Civilized Workplace
+    and Surviving One That Isn''t. His latest book is Good Boss, Bad Boss: How to Be the Best... and Survive the
+    Worst. Sutton is an IDEO Fellow and a board member at the Institute for the Future. His blog is Work Matters'
+  video_id: p3g1uxiWwVk
+  speaker_url: http://soe.stanford.edu/research/layoutMSnE.php?sunetid=bobsut
+  date: '2010-10-01'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-10-01
+  photo: true
+- speaker: Jeff Johnson
+  affiliation: UI Wizards
+  title: 'Designing with the mind in mind: The Psychological Basis for UI Design Rules'
+  abstract: 'UI design rules are not simple recipes to be applied mindlessly. Applying them effectively requires
+    determining their applicability (and precedence) in specific situations. It also requires balancing the trade-offs
+    that inevitably arise in situations when design rules appear to contradict each other. By understanding the
+    underlying psychology for the design rules, designers and evaluators enhance their ability to interpret and
+    apply them. Explaining that psychology is the focus of this talk. It is based on Johnson''s new book: Designing
+    With the Mind in Mind.'
+  bio: Jeff Johnson is Principal Consultant at UI Wizards, Inc., a product usability consultancy (uiwizards.com).
+    After earning B.A. and Ph.D. degrees from Yale and Stanford Universities, he worked as a UI designer and implementer,
+    engineer manager, usability tester, and researcher at Cromemco, Xerox, US West, Hewlett-Packard Labs, and Sun
+    Microsystems. He has taught at Stanford University, Mills College, and the University of Canterbury. He has
+    authored articles and chapters on a variety of topics in Human-Computer Interaction, as well as the books GUI
+    Bloopers, Web Bloopers, GUI Bloopers 2.0, and Designing with the Mind in Mind
+  video_id: 3Gw2bnwQRno
+  speaker_url: http://www.uiwizards.com/aboutUs.html
+  date: '2010-10-08'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-10-08
+  photo: true
+- speaker: Gregory Abowd
+  affiliation: Georgia Institute of Technology
+  title: 'Computing and Autism: A role for technology and technologists'
+  abstract: Within the past two decades, autism has gone from being a hidden condition to a rather prominent phenomenon.
+    Almost everyone knows someone impacted by autism, and I am no exception. I have two boys on the autism spectrum,
+    and this experience has driven me to consider how information technology research can play a role in understanding
+    and supporting the many challenges individuals and our society faces. In this talk, I will give an overview
+    of my research in this area. This is not simply a feel good story of one researcher doing work to benefit himself
+    and others. It is a story of how to connect life's real challenges to the work computing researchers do without
+    having to sacrifice a career, or the career of others. I will present a human-centered research agenda with
+    deep ties into areas of computer science, an agenda I hope will cause others to rethink how to motivate their
+    own work.
+  bio: Gregory Abowd is a Distinguished Professor in the School of Interactive Computing and the W. George Professor
+    and Director of the Health Systems Institute at the Georgia Institute of Technology. His research since 1994
+    has been in the area of ubiquitous computing, and he has attempted to create living laboratories of this third
+    generation of computing in offices, classrooms, and homes. Some of his major project efforts are Classroom 2000
+    and the Aware Home Research Initiative. Over the past decade, he has focused on problems relating to home and
+    health, with a particular emphasis on technology and autism. He is an ACM Fellow and member of the CHI Academy.
+    In 2007, he received the ACM SIGCHI Social Impact Award and in 2009, he received the ACM Eugene Lawler Humanitarian
+    Award
+  video_id: 8rAJjE59dmM
+  speaker_url: http://www.cc.gatech.edu/~abowd/
+  date: '2010-10-15'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-10-15
+  photo: true
+- speaker: Monica Lam
+  affiliation: Stanford Computer Science
+  title: Open Mobile and Social Computing
+  abstract: "<p> Being with us all the time, mobile devices will revolutionize our social life.  We believe fundamentally\
+    \ that we should be able to interact\r\nwith each other, without having to join the same proprietary social\
+    \ network.  Our research approach is to create system platforms that \r\n1) attract users by enabling innovative\
+    \ and attractive interaction paradigms and (2) attract developers by hiding the complexity in creating privacy-preserving\
+    \ \r\napplications.</p>\r\n\r\n<p>This talk introduces three recent research results in this project.   We will\
+    \ describe Junction, an infrastructure for ``partyware'' that enables people at a party to exchange information\
+    \ and collaborate easily and privately.  To simplify the specification of access control, we have developed\
+    \ an algorithm that automatically infers important groups from one social activities such as email communications\
+    \ and tagged photos.  Lastly, we will present Mr. Privacy, an attempt to create an open and federated social\
+    \ networking infrastructure by leveraging email. </p>\r\n\r\n<p>We are in the process of creating a MobiSocial\
+    \ Laboratory whose goal is to bring together corporations interested in promoting open social computing.  </p>"
+  bio: "<p>\r\n  <a href=\"http://suif.stanford.edu/%7Elam/\">Monica Lam</a> is a Professor in the Computer Science\
+    \ Department at Stanford University.  She is currently working on the Programmable Open Mobile Internet (POMI)\
+    \ 2020 project.   Her past research projects include parallel architectures, compiler optimizations for locality\
+    \ and parallelism, program analysis to improve security and reliability, and virtualization-based desktop management.\
+    \   She helped found Tensilica, a company that specializes in configurable processor cores, in 1998.  She co-founded\
+    \ Moka5 in 2005 with her students to commercialize their research on desktop virtualization.  She is a co-author\
+    \ of the second edition of the dragon book, Compilers: Principles, Techniques, and Tools, published in 2006.\
+    \  She received a B.Sc. from University of British Columbia in 1980 and a Ph.D. in Computer Science from Carnegie\
+    \ Mellon University in 1987.  She is a Fellow of the ACM. </p>"
+  video_id: 8NY3yqU4h3M
+  speaker_url: http://suif.stanford.edu/~lam/
+  date: '2010-10-22'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-10-22
+  photo: true
+- speaker: Tico Ballagas
+  affiliation: Nokia Research
+  title: 'Story Time for The 21st Century: Supporting Distant Family Communication'
+  abstract: Family Story Play is an interactive book-reading system designed for two-to-four-year-olds that couples
+    videoconferencing with paper books and interactive content to support grandparents reading together with their
+    grandchildren over the Internet. The Story Play system is designed to improve the amount and quality of interaction
+    between children and distant grandparents by shifting interactions from conversation to shared activities. Ethnographic
+    methods provide a rich understanding of current family practices. Findings from this research help the authors
+    articulate the design rationale behind Story Play and express opportunities in a broader design space for family
+    communication.
+  bio: 'Tico Ballagas is a Senior Research Scientist and Designer in the IDEA team at Nokia Research Center, Palo
+    Alto. His research is focused on applying human-centered iterative design processes to ubiquitous computing.
+    He is interested in rapid prototyping tools, evaluation methods, and most importantly building novel ubiquitous
+    computing applications and services that address real human needs. Tico has been working in the mobile industry
+    since 1997, originally as a member of the development team of Motorola''s PageWriter 2000 -- the world''s first
+    two-way pager -- which has been ranked #13 on PC World''s "The 50 Greatest Gadgets of the past 50 Years". He
+    earned his Doctorate in computer science at RWTH Aachen University in Germany with a focus on designing, prototyping,
+    and evaluating ubiquitous computing applications and interaction techniques. During his PhD he deployed REXplorer,
+    a pervasive game for tourists in Regensburg, Germany. He completed his B.S. with highest honors in electrical
+    engineering from Georgia Tech, and M.S. from Stanford University'
+  video_id: OyLQWaQ1b9o
+  speaker_url: http://research.nokia.com/people/tico_ballagas
+  date: '2010-10-29'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-10-29
+  photo: true
+- speaker: Paulo Blikstein
+  affiliation: Stanford School of Education, Transformative Technologies Lab
+  title: 'One Fabrication Lab per Child: The Ultimate Construction Kit'
+  abstract: <p>The educational system is one of the few in which the customer is not the end user. The customers
+    of education, or the people who pay for it -- parents, employers, politicians -- have voice and influence in
+    what happens in schools, but students themselves (the users) are rarely heard. The result is that students'
+    motivation has not been at the center stage of educational design. Daily, they go through an endless sequence
+    of classes, curricula, and lifeless content, most of which is promptly forgotten. However, the need to teach
+    the so called 21st century skills (innovation, collaboration, critical thinking, creativity) has brought the
+    issue of student-centered design back to the public sphere. In my research group, inspired by the work of Seymour
+    Papert and Paulo Freire, we focus on student-driven, technology-rich, culturally-aware, project-based learning
+    as solution for this issue, in which students learn "just-in-time" instead of "just-in-case." We are building
+    technological tools, activities, assessments, and materials to make that vision possible. For example, we have
+    been exploring personal fabrication as an educational tool. I created a "Learning Fabrication Laboratory" at
+    Stanford in which we bring students from low-SES high schools to build projects, using advanced tools such as
+    laser cutters and 3D printers. This experience is being expanded with the recently-funded "School FabLab Project"--a
+    full-blown rapid prototyping lab that we are building inside high schools. These labs are equipped with 3D printers,
+    laser cutters, robotics, sensors, and electronics. In this talk, I will describe the design and preliminary
+    results of this project as an avenue to address the issue of student motivation, identity, and self-efficacy
+    in Science and Mathematics learning. I will also describe and demo several low-cost "Lego-like" toolkits that
+    we have created for learning about electronics, physics, and mathematics. </p>
+  bio: "<p>\r\n  \t\r\n<a href=\"http://www.blikstein.com/paulo/\">Paulo Blikstein</a>'s research focuses on the\
+    \ design of expressive technologies for learning, especially for underprivileged populations, as well as computational\
+    \ cognitive modeling and complexity science.\r\n  </p>"
+  video_id: 3xIiPQmtA0w
+  speaker_url: http://www.blikstein.com/paulo/
+  date: '2010-11-12'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-11-12
+  photo: true
+- speaker: Leila Takayama
+  affiliation: Willow Garage
+  title: Interacting with and through personal robots
+  abstract: "<p>As robotic technologies become increasingly pervasive in homes, workplaces, and other everyday environments,\
+    \ \r\n  there is an increasingly pressing need to understand how people make sense of personal robots, interact\
+    \ with them, \r\n  and use them. While there is a wealth of lessons to be drawn from human-computer interaction\
+    \ to inform the design of personal robots, \r\n  human-robot interaction also presents new research directions\
+    \ and design challenges that have yet to be explored in areas such as embodiment and agency.</p>\r\n\r\n<p>Drawing\
+    \ from the philosophies of ubiquitous computing, I will frame two major design challenges in human-robot interaction:\
+    \ \r\n(1) making personal robots invisible-in-use and (2) engaging people in interactions with agentic personal\
+    \ robots. Fleshing out these challenges, \r\nI will present the results of several empirical studies that we\
+    \ have been conducting out in the field and back in the laboratory with a range of personal robots, \r\nincluding\
+    \ <a href=\"http://www.willowgarage.com/pages/texai/overview\"> remote presence systems</a>, entertainment robots,\
+    \ \r\nand <a href=\"http://www.willowgarage.com/pages/pr2/overview\">human-size mobile manipulation platforms.</a>"
+  bio: "<p>\r\n<a href=\"http://www.leilatakayama.org\"> Leila Takayama</a>\r\n is a research scientist at <a href=\"\
+    http://www.willowgarage.com\">Willow Garage</a>, where she studies human-robot interaction. \r\n Her interests\
+    \ lie in the intersections of ubiquitous computing, embodied cognition, and personal robotics. Her work focuses\
+    \ upon the behavioral, \r\n cognitive, and social implications of technologies that influence one's own sense\
+    \ of agency by becoming invisible-in-use. It also \r\n focuses upon how people make sense of and interact with\
+    \ agentic objects.</p>\r\n\r\n <p>Prior to joining Willow Garage, Leila completed her PhD at Stanford University\
+    \ in the Department of Communication. \r\n She also holds a PhD minor in Psychology from Stanford, an MA in\
+    \ Communication from Stanford, and BAs in Cognitive Science \r\n and Psychology from the University of California,\
+    \ Berkeley. During her graduate studies, she also worked a research assistant at \r\n Palo Alto Research Center\
+    \ (PARC). Her PhD thesis, titled <cite>Throwing Voices: Investigating the Psychological Effects of the Spatial\
+    \ Location of Projects Voices</cite>, \r\n won the Nathan Maccoby dissertation award in 2008.\r\n\r\n  </p>"
+  video_id: UrNqnAh7ybU
+  speaker_url: http://www.leilatakayama.org/
+  date: '2010-11-19'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-11-19
+  photo: true
+- speaker: Aaron Koblin
+  affiliation: Google Creative Lab
+  title: Data+Art
+  abstract: "<p>\r\n  \tAaron will discuss his work, specifically looking at data visualization and collaborative\
+    \ web-based art projects.\r\n  </p>"
+  bio: "Aaron Koblin is an artist specializing in data visualization. His work takes social and infrastructural\
+    \ data and uses it to depict cultural trends and emergent patterns. Aaron's work has been shown at international\
+    \ festivals including Ars Electronica, SIGGRAPH, OFFF, the Japan Media Arts Festival, and TED. He received the\
+    \ National Science foundation's first place award for science visualization and is part of the permanent collection\
+    \ of the Museum of Modern Art (MoMA) in New York. Currently, Aaron is Technology Lead of Google's Creative Lab\
+    \ where he helped to launch Chrome Experiments, a website showcasing JavaScript work by designers from around\
+    \ the world.\r\nMFA Design|Media Arts UCLA"
+  video_id: 7UCn18vLOYQ
+  speaker_url: http://www.aaronkoblin.com/
+  date: '2010-12-03'
+  page: https://hci.stanford.edu/seminar/speaker.php?date=2010-12-03
+  photo: true
