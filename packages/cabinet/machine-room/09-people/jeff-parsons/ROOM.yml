@@ -1,0 +1,6 @@
+# Jeff Parsons: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Jeff Parsons"
+query: { tags: { by: jeff-parsons } }
+description: "PCjs, his IBM PC emulator in JavaScript, which runs the Machine Room's IBM PC AT."

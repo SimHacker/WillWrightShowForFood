@@ -8,4 +8,4 @@ also: [applications]
 description: "ACM's 1988 hypertext edition of the July 1988 Communications of the ACM hypertext issue, in HyperTIES on an IBM PC AT, in PCjs: the issue's articles as linked HyperTIES articles, links highlighted in the text itself."
 picture: /pictures/ibm-pc-hypertext-on-hypertext.jpg
 guide: packages/cabinet/guides/hyperties-pc.md
-tags: { by: [ben-shneiderman, jeff-parsons], machine: ibm-pc, system: pc-dos, year: 1988, topic: [hypertext, hyperties, cacm] }
+tags: { by: [ben-shneiderman, jeff-parsons], publisher: acm, machine: ibm-pc, system: pc-dos, year: 1988, topic: [hypertext, hyperties, cacm] }

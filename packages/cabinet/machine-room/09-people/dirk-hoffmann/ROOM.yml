@@ -1,0 +1,6 @@
+# Dirk W. Hoffmann and mithrendal: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Dirk W. Hoffmann and mithrendal"
+query: { tags: { by: [dirk-hoffmann, mithrendal] } }
+description: "VirtualC64, Dirk W. Hoffmann's cycle-exact Commodore 64 emulator, and vc64web, mithrendal's port of it to the browser, which run the Machine Room's C64."

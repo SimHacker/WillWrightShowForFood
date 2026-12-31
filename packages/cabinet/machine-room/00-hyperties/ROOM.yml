@@ -1,0 +1,7 @@
+# HyperTIES: a hub of the Machine Room's catalog, every HyperTIES that runs here.
+
+type: hub
+name: HyperTIES
+query: { tags: { topic: hyperties } }
+guide: packages/cabinet/guides/hyperties-pc.md
+description: "HyperTIES, the hypertext system of Ben Shneiderman's Human-Computer Interaction Lab at the University of Maryland, begun in 1983, whose links are highlighted words in the text itself, selected where you read them. On the IBM PC: Hypertext on Hypertext (ACM, 1988), the July 1988 Communications of the ACM's special section on hypertext as a hypertext, in its HyperTIES edition; and Cognetics' sneak preview of HyperTIES 3.0 (1990). The guide tells how to read them, and the story of the blue link."

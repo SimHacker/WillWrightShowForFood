@@ -4,6 +4,7 @@ type: room
 id: ibm-pc-simcity-dos
 name: "IBM PC SimCity for DOS 1.07 (Maxis, 1989-1990)"
 short: "SimCity for DOS (1990)"
+picture: /pictures/ibm-pc-simcity-dos.jpg
 also: [games]
 description: "Will Wright's SimCity as Maxis shipped it for the IBM PC, Tandy and compatibles, version 1.07, in EGA color on an IBM PC AT, with the mouse, in PCjs. Its scenarios are on the disk: Bern, Boston, Detroit, Dullsville, Hamburg, Rio de Janeiro, San Francisco and Tokyo."
-tags: { by: [will-wright, jeff-parsons], machine: ibm-pc, system: pc-dos, year: 1990, topic: [simcity, maxis, simulation] }
+tags: { game: simcity, by: [will-wright, jeff-parsons], publisher: maxis, machine: ibm-pc, system: pc-dos, year: 1990, topic: [simulation, city-building, copy-protection, screen-angel] }

@@ -40,3 +40,11 @@ ibm-pc-hypertext-on-hypertext.jpg:
 c64-simcity.jpg:
   what: SimCity's title screen on the Commodore 64, "Maxis Software presents SimCity, copyright 1989, by Will Wright"
   from: the Machine Room's Commodore 64 (vc64web, VirtualC64 by Dirk W. Hoffmann, ported by mithrendal) loading the simcity-c64 disk, captured in the page; the picture is Maxis's own
+
+ibm-pc-simcity-dos.jpg:
+  what: SimCity for DOS 1.07's title screen in EGA, "Start New City, Load a City, Select Scenario"
+  from: the Machine Room's IBM PC (PCjs, by Jeff Parsons) booting the simcity-dos disk, captured in the page; the picture is Maxis's own
+
+ibm-pc-dev-kit.jpg:
+  what: the Machine Room's PC development kit at the DOS prompt, its welcome listing Turbo Pascal, MASM, CodeView, QuickBASIC, LOGO, Norton Utilities, DESQview and SideKick, and VER answering PC DOS 3.30
+  from: the Machine Room's IBM PC (PCjs, by Jeff Parsons) booting the dev-kit disk, captured in the page

@@ -1,0 +1,6 @@
+# Ben Shneiderman: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Ben Shneiderman"
+query: { tags: { by: ben-shneiderman } }
+description: "Founder of the University of Maryland's Human-Computer Interaction Lab, whose HyperTIES was the hypertext system of the 1980s with links in the text itself."

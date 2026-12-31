@@ -4,6 +4,7 @@ type: room
 id: ibm-pc-dev-kit
 name: "IBM PC Development Kit: Turbo Pascal, MASM, CodeView, QuickBASIC, LOGO, Norton, DESQview"
 short: "PC development kit (1983-1988)"
+picture: /pictures/ibm-pc-dev-kit.jpg
 also: [languages]
 description: "An IBM PC AT with PC DOS 3.30 and the tools people built PC software with, from PCjs's library of period disks: Borland's Turbo Pascal 3.02A, Microsoft's Macro Assembler 2.04 and CodeView, QuickBASIC 2.01, IBM LOGO 1.00, Norton Utilities 4.50, Quarterdeck's DESQview 1.02 and Borland's SideKick. Each is on the PATH; type its name at the prompt."
 tags: { by: [jeff-parsons, anders-hejlsberg, peter-norton], machine: ibm-pc, system: pc-dos, year: 1988, topic: [pascal, assembly, basic, logo, programming, desqview] }

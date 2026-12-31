@@ -1,0 +1,6 @@
+# Maxis: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Maxis"
+query: { tags: { publisher: maxis } }
+description: "Will Wright and Jeff Braun's company, founded in 1987 to publish SimCity, and the versions of it Maxis shipped."
