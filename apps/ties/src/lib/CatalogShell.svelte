@@ -384,6 +384,18 @@
 	{@html `<script>if (/[?&]solo(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('solo')</script>`}
 </svelte:head>
 
+{#snippet support()}
+	<!-- Always in the top left corner, catalog open or closed: where to read the posts, follow, or support. -->
+	<a
+		class="support"
+		href="https://www.patreon.com/DonHopkins"
+		target="_blank"
+		rel="noopener"
+		title="Support the Machine Room on Patreon, or just read the posts there for free. Everything is free, whether you support it, follow along, or neither: this is where to find out more, and to tell me what you'd like me to do next."
+		>🙏 Support ❤️</a
+	>
+{/snippet}
+
 {#snippet link(/** @type {CatalogNode} */ node)}
 	{#if !node.entry && view === 'facet'}
 		<span>{node.title}</span>
@@ -566,6 +578,7 @@
 				<!-- First, where the › that opened the catalog was: a second click in the same place closes it. -->
 				<button class="toggle" onclick={() => (sidebar = false)} aria-expanded="true" aria-label="Hide the catalog" title="Hide the catalog">‹</button>
 				<span class="brand">Machine Room:</span>
+				{@render support()}
 			</div>
 			<input type="search" placeholder="Search titles, tags, notes" bind:value={text} />
 			<div class="views" role="group" aria-label="View">
@@ -640,6 +653,7 @@
 					>
 				{/if}
 				<h1>{@render started(entry)}{title}{@render startSaid(entry)}</h1>
+				{#if !sidebar}{@render support()}{/if}
 			</div>
 			{#if !solo && (entry?.description ?? folder?.folder?.description)}
 				<p class="about">{entry?.description ?? folder?.folder?.description}</p>
@@ -846,9 +860,38 @@
 	.brand {
 		font-weight: 600;
 		font-size: 1.15rem;
+		white-space: nowrap;
 	}
 	a.brand {
 		color: inherit;
+	}
+	/* Right-justified at the end of the top line: the catalog's bar, or the title when it is closed. */
+	a.support {
+		margin-left: auto;
+		align-self: center;
+		white-space: nowrap;
+		font-size: 0.85rem;
+		font-weight: 600;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		border: 1px solid #9fd89f;
+		color: #9fd89f;
+	}
+	.bar {
+		padding-right: 0.5rem;
+		gap: 0.3rem;
+	}
+	.bar .brand {
+		font-size: 1.05rem;
+	}
+	.bar a.support {
+		font-size: 0.75rem;
+		padding: 0.1rem 0.4rem;
+	}
+	a.support:hover,
+	a.support:focus-visible {
+		background: #9fd89f;
+		color: #111;
 	}
 	a {
 		color: #9fd89f;
