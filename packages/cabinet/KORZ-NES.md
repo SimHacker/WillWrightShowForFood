@@ -29,6 +29,32 @@ set. Nothing in the CPU or its compiler changed for the NES, as nothing did for 
   (a 4K graphics bank and a palette for each tile), the scanline interrupt, PRG RAM with its write
   protect, and the multiplier.
 
+## Snapshots and demos
+
+[demo.ts](src/korz/nes/demo.ts). A snapshot is the whole machine between instructions: the CPU,
+RAM, the PPU, the console's nametable RAM, the mapper and its RAM, the APU's registers and the
+controllers, as JSON with its byte arrays in base64. A demo is a snapshot, every change of the two
+controllers after it by frame, and the bytes a screen angel wrote into RAM, by frame. The Korz NES
+is deterministic, and the page changes the buttons only between frames, so a demo plays back
+exactly; a test records SimCity into Practice and replays it on a second NES to the same RAM and
+picture.
+
+## SimCity's screen angel
+
+[apps/ties/src/lib/nes-simcity-angel.js](../../apps/ties/src/lib/nes-simcity-angel.js), with the
+addresses from the cartridge's disassembly, checked on the running prototype:
+
+- **Names typed for you.** On the name screens ($059C is 2; $06DE says which name), a text field
+  takes what you type, dictate or paste. For each character the angel puts the hand on the grid's
+  key by writing its column and row ($06D2, $06D3) and taps A, about six letters a second.
+  Clicking a key on the screen presses it the same way.
+- **Click to press.** The hand is sprite 0 on every screen, so a click anywhere else steers it there
+  with the pad and presses A: menus, setup screens, the tools and the map.
+- **Pies for each state.** The right button's pie is the one for what the game is doing ($0583: 0
+  the title, 1 setting up, 2 the city): SimCity's tools in the city; names for the city, and eight
+  kinds of favorite words, on the name screens. A name or word chosen is typed and entered. The
+  pies can say what is chosen.
+
 ## Not yet
 
 - **Sound.** The APU's two pulse channels, triangle, noise and DMC, and the MMC5's own channels.

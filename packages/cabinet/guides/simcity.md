@@ -8,6 +8,8 @@ Hopkins made at DUX Software, to Micropolis, the open source simulator, in the b
   (Maxis, 1989), on VirtualC64.
 - [SimCity for DOS 1.07](https://hyperties.org/machine/machines/ibm-pc/simcity-dos/) (Maxis,
   1990), on PCjs's IBM PC AT.
+- [SimCity for the NES](https://hyperties.org/machine/machines/nes/simcity-nes/) (Nintendo,
+  unreleased prototype, 1990), on the Korz NES.
 - [SimCity, HyperLook Edition, on HyperLook Funtime](https://hyperties.org/machine/systems/news-workstation/simcity-funtime/)
   (DUX Software, 1992), on NeWS on a SPARCstation, open to HyperLook's stack editor, and
   [playing Detroit 1972](https://hyperties.org/machine/systems/news-workstation/simcity-funtime/detroit/).
@@ -35,6 +37,18 @@ joystick in port 2, with Space as its fire button, and the C64's cursor keys. On
 the joystick moves the white box over the map, and a tap of fire zooms into the map screen there;
 held, fire acts again and comes back out. The cursor keys choose among the icons along the bottom,
 and Return zooms in as well. On the map screen the joystick scrolls the city.
+
+## The NES, the one Nintendo never released
+
+Nintendo made a SimCity for the NES alongside its Super NES version, redesigned with Will Wright and
+Shigeru Miyamoto, showed it once at the Winter CES in January 1991, and never released it. The Video
+Game History Foundation recovered the prototype of 20 December 1990, and it runs on the Machine
+Room's own NES, the Korz NES
+([NES SimCity](https://hyperties.org/machine/machines/nes/simcity-nes/)).
+
+Its screen angel types the city's name and your favorite word for you, from a text field or a pie
+of names and words, presses any button you click, and gives the city screen a pie menu of tools.
+CaH4e3's commented disassembly of the game comes with it.
 
 ## The IBM PC, and the Red Sheet
 

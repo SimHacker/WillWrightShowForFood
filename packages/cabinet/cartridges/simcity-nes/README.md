@@ -56,6 +56,15 @@ B, Return is Start and Right Shift is Select. A gamepad works as well. Start on 
 opens the menu; Practice walks through the game with Dr. Wright's messages, and A goes on to the
 next. On the map the pad moves the hand, and, as Practice says, B with the pad shows the whole map.
 
+## The screen angel
+
+The page helps where the NES's controller is slow. On the name screens a text field takes your
+typing or dictation, and the angel types it on the game's grid, putting the hand straight on each
+key; you can also click the keys. A click on any button or place on the screen moves the hand
+there and presses A. The right button gives a pie menu for the screen you are on: SimCity's tools
+in the city, and names and favorite words to type on the name screens. Snapshots and demos record
+and replay play exactly.
+
 ## Credits
 
 - **The game:** Nintendo's developers in Japan, after Will Wright's SimCity (Maxis, 1989), with

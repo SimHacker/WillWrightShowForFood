@@ -217,8 +217,26 @@ export const TOOLS = {
 
 /** Names worth typing on the name screens: the SimCity cities, and some of their own. */
 export const NAMES = {
-	cities: ['DULLSVILLE', 'SAN FRAN', 'HAMBURG', 'BERN', 'TOKYO', 'DETROIT', 'BOSTON', 'RIO'],
+	/** The scenarios' cities, and some famous ones. The game takes ten letters. */
+	cities: ['DULLSVILLE', 'SAN FRAN', 'HAMBURG', 'BERN', 'TOKYO', 'DETROIT', 'BOSTON', 'RIO', 'BERKELEY', 'OAKLAND', 'AMSTERDAM', 'KYOTO'],
+	/** The city files that come with Micropolis, by their names. */
+	library: ['KOBE', 'YOKOHAMA', 'KOWLOON', 'KAMAKURA', 'SENRI', 'HAIGHT', 'DEADWOOD', 'FINNIGAN', 'JOFFBURG', 'BLUEBIRD', 'HAPPY ISLE', 'WETCITY'],
 	/** First names: Will Wright, Jeff Braun of Maxis, Shigeru Miyamoto, Soyo Oka, Fred Haslam of Maxis; and Don, Cassidy and Parker. */
 	people: ['WILL', 'JEFF', 'SHIGERU', 'SOYO', 'FRED', 'DON', 'CASSIDY', 'PARKER'],
-	own: ['SIMCITY', 'MICROPOLIS', 'KYOTO']
+	own: ['SIMCITY', 'MICROPOLIS']
 };
+
+/**
+ * Favorite words, eight kinds of eight, for the second name screen: the word names your sister
+ * city. Only what the game's grid has: letters, digits, space and : , . - , ten at most.
+ */
+export const WORDS = [
+	{ label: 'Cheats', about: 'Words that did something, in one Sim game or another', words: ['FUND', 'ROSEBUD', 'MOTHERLODE', 'KLAPAUCIUS', 'KACHING', 'PORNTIPS', 'I AM GOD', 'XYZZY'] },
+	{ label: 'Sim games', about: 'The rest of the family', words: ['SIMEARTH', 'SIMANT', 'SIMLIFE', 'SIMTOWER', 'SIMFARM', 'SIMCOPTER', 'THE SIMS', 'SPORE'] },
+	{ label: 'Maxis', about: 'Llamas, splines and Simlish', words: ['LLAMA', 'RETICULATE', 'SPLINES', 'SIMOLEONS', 'SUL SUL', 'DAG DAG', 'PLUMBOB', 'SIMLISH'] },
+	{ label: 'Disasters', about: 'What the city has coming', words: ['GODZILLA', 'TORNADO', 'FLOOD', 'MELTDOWN', 'EARTHQUAKE', 'FIRE', 'UFO', 'MONSTER'] },
+	{ label: 'Hacker words', about: 'From the old machines and their games', words: ['FOOBAR', 'KLUDGE', 'CRUFT', 'GRONK', 'FROTZ', 'PLUGH', 'ZORK', 'QUUX'] },
+	{ label: 'Food', about: 'A city has to eat', words: ['PIZZA', 'PIE', 'TACO', 'SUSHI', 'BAGEL', 'NOODLES', 'DUMPLING', 'CUPCAKE'] },
+	{ label: 'Critters', about: 'Bleps and sploots', words: ['BLEP', 'SPLOOT', 'KITTEN', 'WOMBAT', 'NARWHAL', 'PLATYPUS', 'CAPYBARA', 'AXOLOTL'] },
+	{ label: 'Machines', about: 'From the Machine Room', words: ['NEWS', 'HYPERLOOK', 'HYPERTIES', 'PDP-10', 'APPLE II', 'C64', 'NES', 'SPARC'] }
+];
