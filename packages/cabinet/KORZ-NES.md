@@ -85,6 +85,26 @@ scroll (`_cur_map_wnd_pos`), which corner of a building the hand marks, and the 
   with B and the pad, as its Practice says. A drag that reaches the edge scrolls the same way, a tile
   at a time, then goes on building.
 
+### The game's windows, in windows of their own
+
+SimCity's map overview, its graphs and its evaluation are windows you open on the NES, one at a
+time, over the city. The angel can show them beside the screen instead, kept up to date, in two
+ways:
+
+- **From RAM, drawn anew.** The 10- and 100-year graphs (`_graphs`), the overview maps (land
+  value, crime, pollution, population density and growth, police and fire coverage) and the
+  76 × 76 city map are arrays in the game's RAM. The angel reads them and draws them itself, at
+  full resolution, live, without opening anything.
+- **From a fork, captured.** For a window easier to capture than to compute, the angel snapshots
+  the machine, runs a second Korz NES from it out of sight, opens the window there, takes the
+  frame, and drops the copy. The game being played is not touched and never shows the window. The
+  NES is deterministic, so the copy shows what the window would have shown.
+
+That is Morgan Dixon and James Fogarty's Prefab
+([characters/morgan-dixon](../../characters/morgan-dixon/), [characters/james-fogarty](../../characters/james-fogarty/)),
+pixel-based reverse engineering of an interface to change it from outside, with the advantage that
+the screen angel can read the program's memory as well as its pixels.
+
 ## Not yet
 
 - **Sound.** The APU's two pulse channels, triangle, noise and DMC, and the MMC5's own channels.
