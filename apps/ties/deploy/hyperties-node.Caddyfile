@@ -27,7 +27,9 @@ hyperties.org {
 	# the page: Document-Isolation-Policy (Chrome 137+, desktop) makes the machine pages
 	# cross-origin isolated with no requirements on their iframes, so YouTube embeds still work.
 	# Browsers without it ignore the header and the page asks the worker, as always.
-	@machine path /machine /machine/*
+	# vc64web, the C64, is a frame of the machine page that the page types into, so it carries the
+	# same policy: a frame isolated differently is cross-origin to the page, though from this site.
+	@machine path /machine /machine/* /vc64web/*
 	header @machine Document-Isolation-Policy "isolate-and-credentialless"
 
 	# Shared memory opted into per page, for browsers without Document-Isolation-Policy:
