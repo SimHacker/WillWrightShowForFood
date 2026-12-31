@@ -6,9 +6,11 @@ not what Korz means" to "you'll regret that data structure".
 
 The same TypeScript runs in Node and in the browser, and each machine runs in a page you can
 open: [PDP-7 UNIX](https://hyperties.org/machine/systems/pdp-7-unix/), and
-an [Apple \]\[+](https://hyperties.org/machine/machines/apple-ii/) on the same kit. There is no native build to
-fetch, and the only WebAssembly module is microM8, kept on the Apple page as the oracle to
-measure against. A slot is a JavaScript
+an [Apple \]\[+](https://hyperties.org/machine/machines/apple-ii/) on the same kit, and now a Commodore 64 on
+the same 6502. There is no native build to fetch. The WebAssembly modules are the oracles kept
+beside them to measure against: microM8 on the Apple page, and vc64web, Dirk W. Hoffmann's
+VirtualC64 ported by mithrendal, on the
+[C64's](https://hyperties.org/machine/machines/commodore-64/simcity-c64/). A slot is a JavaScript
 function. V8 compiles the generated JavaScript, and V8's own lineage runs back through Self, which
 is why this note is addressed where it is. Because the emulator is JavaScript in the page, a
 person can read it, change one slot, and watch the PDP-7 change.
@@ -76,6 +78,7 @@ All of this is in TypeScript in this package, and runs in Node and the browser:
 - [`src/korz/forth-device.ts`](src/korz/forth-device.ts): Mitch's Forth inner interpreter, 30 primitives and FIND as a device on the same image.
 - [`src/korz/m6502.ts`](src/korz/m6502.ts) and [`src/korz/compile65.ts`](src/korz/compile65.ts): the 6502 on the same host, and its compiler.
 - [`src/korz/apple2/`](src/korz/apple2/README.md): the Apple ][+ motherboard, language card, Disk II and scanner under it.
+- [`src/korz/c64/`](src/korz/c64/README.md): the Commodore 64 board, its CIAs and VIC-II, and a virtual 1541 on the KERNAL's serial routines ([KORZ-C64.md](KORZ-C64.md)).
 - [`src/korz/inspect.ts`](src/korz/inspect.ts): every sea, selector, slot, generated dispatcher and compiled block as one tree, for the page's KORZ browser.
 
 The design document is [KORZ-DISPATCH.md](KORZ-DISPATCH.md). A tour of the source, port by port,
@@ -258,6 +261,24 @@ boot and Applesoft, which are full of `JSR`, `RTS` and indirect jumps that end a
 leads. The PDP-7 compiler is ahead of its switch; the 6502 compiler is not yet, on a program that
 calls ([KORZ-DISPATCH.md](KORZ-DISPATCH.md#the-apple-)). Little Computer People, at max speed
 and one picture per game second, measured 88 MHz in Chrome while it loaded.
+
+**The Commodore 64.** The third machine on the 6502, and the first test of whether the chip
+file really is the chip and not the Apple. It was: the C64 needed nothing new in `Korz6502` or
+`compile65.ts`. The 6510 is the 6502 with an I/O port at `$00` and `$01`, and the port is two bytes
+on the board, banking the ROMs. The VIC-II steals cycles from the CPU through RDY, and the 6502
+already had it as `ready`: every read waits on it, in the switch and in the code the compiler
+writes, and a write never does, which is what an NMOS 6502 does. The C64's chips are a new board,
+a `Bus`, in files the Apple never loads, and the Apple's numbers above don't move.
+
+Loading from disk was the slow part, a minute at real speed on vc64web, because the KERNAL moves
+about 400 bytes a second over the serial bus. A virtual drive answers the KERNAL's own serial
+routines, TALK, LISTEN, ACPTR and the rest, and LOAD whole, from the disk image. A trap is an
+address the run loop checks between steps; the routines are reached by `JSR` or `JMP`, which end a
+compiled block, so the compiler needed nothing for them either. They are TypeScript today, and are
+slots over the program counter's coordinate in waiting. With them, SimCity's original 1989 disk
+loads its eight files and builds its map to the edit screen in 28 emulated seconds, which the
+compiler runs in 0.84 seconds on an M4 Max, 34 times real speed. vc64web, its loader running at
+full speed, takes about five.
 
 **The second machine, and what V8 keys on.** In one Node process, a second `KorzPdp7` ran 71–80 ns
 a step against the first one's 55, with the same code, program and tables. V8 doesn't specialize on
@@ -483,7 +504,9 @@ lockstep, benchmarks old against new, removes the watchers, and commits the hook
    like, Morphic- or Kansas-style, where you grab a slot and the PDP-7 changes under you?
 7. **Where does this break?** x86 decode, the Apple's floating bus, cycle-exact video, DMA that
    interleaves with the CPU mid-instruction. Which of these would you expect to defeat
-   most-specific-slot dispatch, and which only look like they do?
+   most-specific-slot dispatch, and which only look like they do? The C64 answered one: DMA that
+   stalls the CPU mid-instruction, the VIC-II's bad lines, goes through RDY, a pin the CPU file
+   already had, and touched no slot. Its cycle-exact video is the next test.
 8. **Identity versus behavior, on a host JIT.** For Alan and Dan in particular. The second-machine
    slowdown came from behavior with identity: each machine's slots were its own closures, so the
    host JIT treated identical code as different code. Smalltalk's answer, methods in the class and

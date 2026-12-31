@@ -472,6 +472,7 @@ that limit ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#claude-as-the-red-team-propo
 |---|---|---|
 | PDP-7 | UNIX v0 boot; ULTIMATE-HAND, where Forth's NEXT leaves its block once per word | `Pdp7` and the resolver |
 | Apple ][ | Applesoft; SWEET16 | the interpreter level; microM8 at the ends of stretches |
+| Commodore 64 | SimCity's load and map building; BASIC V2 | the interpreter level; vc64web at the ends of stretches |
 | KA10 | ITS and TOPS-10 boots | the lockstep compare |
 | SPARCstation | SunOS and OpenWindows boot | MAME's SS1 ([SPARCSTATION.md](SPARCSTATION.md)) |
 | Noticias | hot PostScript procedures | Noticias without the overlay |

@@ -135,7 +135,10 @@ the docs and on its page.
 
 ## The plan
 
-Each stage ends with a test that passes and something on the page.
+Each stage ends with a test that passes and something on the page. Stages 1 and 2 are built
+([src/korz/c64/](src/korz/c64/README.md)): the KERNAL boots to READY on both Korz rungs, and
+SimCity's original disk loads through the virtual drive and reaches its edit screen in 0.84
+seconds on an M4 Max, 34 times real speed. The page comes in stage 7.
 
 ### First, SimCity
 
@@ -148,7 +151,8 @@ Each stage ends with a test that passes and something on the page.
 ### Then, every program
 
 3. **The VIC-II, cycle-exact.** Bad lines, sprites, collisions, raster interrupts, all modes. The
-   VICE VIC-II test programs pass, and SimCity's screens match vc64web's frame for frame.
+   VICE VIC-II test programs pass, and SimCity's screens match vc64web's frame for frame. The
+   pixels can go to the GPU (below).
 4. **The CIAs and the 6510, whole.** Both CIAs exactly, TOD, undocumented opcodes, the Lorenz
    test suite (Wolfgang Lorenz's 6502 and CIA tests) passing.
 5. **The SID.** A reSID-style model in an AudioWorklet, both chips. SimCity's sound and
@@ -159,6 +163,20 @@ Each stage ends with a test that passes and something on the page.
 7. **The Machine Room.** The C64 page switches between vc64web and Korz. Snapshots, save files,
    journals, the screen angel's hooks, disk writes kept in the browser, and the Time Capsule's
    city files in and out of the drive.
+
+## The picture on the GPU
+
+The VIC-II suits a GPU unusually well. What it draws on a line is fixed by a few things: its
+registers, the 16K bank it reads, color RAM, and the bytes its bad lines fetched. None of it
+depends on the pixels next to it. So the CPU side keeps the VIC-II's timing, the bad lines, the
+stolen cycles, the raster interrupt and the registers as they change, and logs each change by
+raster line and cycle. Once a frame, the page sends the GPU the bank, color RAM and that log, and
+one WebGPU pass draws every pixel of the frame: border, text, bitmap and sprites, with priorities.
+
+Mid-line changes, the border tricks and FLI, are cycle stamps in the log, so the shader sees them
+where they happened. Sprite collisions are the one thing the CPU reads back during the frame, so
+those stay on the CPU side, or come from the previous frame's pass where a program allows it. On a
+browser without WebGPU, the same log draws in JavaScript, as stage 1 draws today.
 
 ## Size
 
