@@ -1,0 +1,38 @@
+# Denise Caruso: invitation portrayal. NOT Denise Caruso.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: denise-caruso
+name: "Denise Caruso"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "📰"
+status: living
+real_being: true
+field: "Technology journalist and analyst: columnist for InfoWorld, the San Francisco Examiner and The New York Times, founding editor of Digital Media: A Seybold Report, founder of the Hybrid Vigor Institute, author of Intervention, on the risks of genetic engineering"
+home: characters/denise-caruso/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Don's friend from the Bay Area's technology circles of the 1980s and 1990s. From her Wikipedia article, her pages at Carnegie Mellon's STUDIO for Creative Inquiry and the Hybrid Vigor Institute, and the updates on her own fundraiser."
+  subject_rights: correction_edit_or_deletion_anytime
+
+bio:
+  summary: "Denise Caruso wrote about the personal computer, digital media and the Internet as they happened: an InfoWorld columnist in 1984, West Coast editor of Electronics in 1985, then the San Francisco Examiner's Sunday technology columnist, the founding editor of Seybold's Digital Media newsletter, and the author of the Digital Commerce column in The New York Times. WIRED called her the Walter Winchell of Silicon Valley. In 2000 she founded the Hybrid Vigor Institute, and since 2003 she has worked on the risks of biotechnology, the subject of her book Intervention. She is a board member emeritus of the Electronic Frontier Foundation."
+
+sources:
+  wikipedia: https://en.wikipedia.org/wiki/Denise_Caruso
+  web:
+    - http://www.caruso.com/
+    - http://hybridvigor.org/
+    - https://studioforcreativeinquiry.org/people/denise-caruso
+    - https://www.gofundme.com/f/help-denise-move-out-of-her-van-at-last
+
+see_also:
+  - { path: README.md, why: "Who Denise is, her archives, and her fundraiser" }
+  - { path: ../howard-penner/, why: "Friends from the same Bay Area circles" }
+  - { path: ../gwern/, why: "A writer's whole body of work as one site, which is what she plans for her archives" }

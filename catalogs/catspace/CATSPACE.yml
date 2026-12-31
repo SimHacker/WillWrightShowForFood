@@ -117,6 +117,19 @@ facets:
 # KEYWORDS.yml's words). cat is a best guess where the picture doesn't say: Don corrects them.
 # dup_of: a near repeat of another picture, left out of the pack.
 items:
+  - id: berlin-zoo-lion-sign
+    file: berlin-zoo-lion-sign.jpg
+    title: 'A red sign at the Berlin Zoo warns that the lion has opinions about the bars'
+    kind: photo
+    place: [zoo]
+    mood: [dramatic, silly]
+    tags: [other-cat, funny, sign]
+    keywords: [lion, big-cat, berlin-zoo, zoo, sign, warning, german, vorsicht, translation]
+    caption: 'Not one of ours, and not in the picture: a sign I photographed at the Berlin Zoo, outside the
+      lion''s enclosure. "VORSICHT! Löwe spritzt Urin durchs Gitter." In English: "Caution! The lion sprays urine
+      through the bars." Stand back and admire him from a respectful distance. None of our cats has ever needed a sign
+      like that, and we would like to keep it that way.'
+
   - id: white-cat-salad-glare
     file: 2025-03-05T10-12-09.007_00_image.jpg
     title: A white cat glares over a salad, unconvinced
