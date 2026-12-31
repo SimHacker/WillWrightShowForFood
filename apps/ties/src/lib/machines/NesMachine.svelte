@@ -22,7 +22,9 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { NameAngel, Steer, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
+	import { NameAngel, Steer, TOOLS, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
 
 	/** @typedef {{ id: string, title: string, year: number, about: string }} Cart */
@@ -366,6 +368,38 @@
 		}
 		focusScreen();
 	}
+	/**
+	 * SimCity's tools as a pie menu on the right button: a choice steers the hand to its icon in the
+	 * tool panel and presses A, as you would. The zones and the city's services are pies of their own.
+	 */
+	/** @type {{ x: number, y: number, pie: any, pressed: boolean } | null} */
+	let pieAt = $state(null);
+	const toolItem = (/** @type {keyof typeof TOOLS} */ k) => {
+		const t = TOOLS[k];
+		return { label: t.label, about: t.about, action: () => steer.go(t.x, t.y) };
+	};
+	const toolsPie = pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'SimCity tools' }, [
+		toolItem('roads'),
+		toolItem('power'),
+		{ label: 'Zones', about: 'Residential, commercial, industrial, and parks', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Zones' }, [toolItem('residential'), toolItem('commercial'), toolItem('park'), toolItem('industrial')]) },
+		toolItem('plant'),
+		toolItem('bulldoze'),
+		toolItem('seaport'),
+		{ label: 'Services', about: 'Police, fire and the stadium', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Services' }, [toolItem('police'), toolItem('fire'), toolItem('stadium'), undefined]) },
+		toolItem('transit')
+	]);
+	/** @param {MouseEvent} e */
+	function screenMenu(e) {
+		if (cart.id !== 'simcity-nes' || asking || player) return;
+		e.preventDefault();
+		pieAt = { x: e.clientX, y: e.clientY, pie: toolsPie, pressed: e.buttons !== 0 };
+	}
+	/** @param {string} _id @param {any} item */
+	function pieChose(_id, item) {
+		pieAt = null;
+		if (typeof item?.action === 'function') item.action();
+		focusScreen();
+	}
 	/** What the game has been sent, to compare the field with. */
 	let sent = '';
 	/**
@@ -564,6 +598,7 @@
 		<ul class="note howto">
 			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
 			<li><strong>Click to press:</strong> click a button or a place on the screen, and the angel moves the hand there and presses A: menus, the tools, the map. On the name screens, type or dictate into the field that comes up, or click the game's keys.</li>
+			<li><strong>The tools pie:</strong> on the city screen, press the right button for a pie menu of SimCity's tools, with the zones and the city's services in pies of their own; a choice picks that tool in the panel for you.</li>
 			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
 			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its city, is kept in this browser. "Reset this machine" on the base pie forgets it. <button type="button" onclick={exportSave}>Download the save</button> <label class="file">Load a save <input type="file" accept=".sav,application/octet-stream" onchange={importSave} /></label> as a .sav file, the form other NES emulators keep it in.</li>
 		</ul>
@@ -692,9 +727,12 @@
 <div class="screen">
 	{#key generation}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<canvas bind:this={canvas} width={WIDTH} height={HEIGHT} tabindex="0" aria-label="The NES's screen: click it, then the arrows, X, Z, Return and Right Shift are the controller" class:armed onpointerdown={screenPointer}></canvas>
+		<canvas bind:this={canvas} width={WIDTH} height={HEIGHT} tabindex="0" aria-label="The NES's screen: click it, then the arrows, X, Z, Return and Right Shift are the controller" class:armed onpointerdown={(e) => e.button === 0 && screenPointer(e)} oncontextmenu={screenMenu}></canvas>
 	{/key}
 </div>
+{#if pieAt}
+	<PieMenu pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed} onchoose={pieChose} oncancel={() => ((pieAt = null), focusScreen())} />
+{/if}
 <MachineToolbar {bar} label="The NES's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>

@@ -187,3 +187,25 @@ export class Steer {
 		return 0;
 	}
 }
+
+/**
+ * The tool panel on the city screen: fourteen icons in two columns, each 16 pixels square, as the
+ * game shows them (their names are the game's own, from the line under the funds when chosen).
+ */
+const col = (c) => 24 + c * 16;
+const row = (r) => 72 + r * 16;
+export const TOOLS = {
+	bulldoze: { label: 'Bulldoze', about: 'Bull Doze Area, $1', x: col(0), y: row(0) },
+	roads: { label: 'Roads', about: 'Build Roads, $10', x: col(1), y: row(0) },
+	power: { label: 'Power line', about: 'Build Power Line, $5', x: col(0), y: row(1) },
+	transit: { label: 'Mass transit', about: 'Build Mass Transit, $20', x: col(1), y: row(1) },
+	park: { label: 'Park', about: 'Build Park, $10', x: col(0), y: row(2) },
+	residential: { label: 'Residential', about: 'Zone Residential, $100', x: col(1), y: row(2) },
+	commercial: { label: 'Commercial', about: 'Zone Commercial, $100', x: col(0), y: row(3) },
+	industrial: { label: 'Industrial', about: 'Zone Industrial, $100', x: col(1), y: row(3) },
+	police: { label: 'Police', about: 'Build Police Dept, $500', x: col(0), y: row(4) },
+	fire: { label: 'Fire', about: 'Build Fire Dept, $500', x: col(1), y: row(4) },
+	stadium: { label: 'Stadium', about: 'Build Stadium, $3000', x: col(0), y: row(5) },
+	plant: { label: 'Power plant', about: 'Build Power Plant, $3000', x: col(1), y: row(5) },
+	seaport: { label: 'Seaport', about: 'Build SeaPort, $5000', x: col(0), y: row(6) }
+};
