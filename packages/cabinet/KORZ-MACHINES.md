@@ -450,6 +450,27 @@ ever had one shape. Our layers collect that profile and specialize code from it.
 feed a Wasm backend, which has fast tiered compilation but little speculation. It is only worth
 doing if profiling shows the CPU loop, not the devices, is the limit.
 
+## Tangent runs: asking the program what would happen
+
+A Korz machine is deterministic and its whole state copies in place, so a page can keep a second
+machine beside the live one and use it as a tangent universe. It copies the live state in, runs a
+question there, reads the answer, and the tangent is forgotten; the live machine never sees it. A
+system call into a universe that collapses when it returns.
+
+The questions are whatever a person or a screen angel wants to know before acting:
+
+- **What would this do?** Build a road in the tangent and see what it cost, which tiles changed,
+  or that it was refused. Where no rule has been translated, the program's own code is the oracle.
+- **What would that window show?** Open it in the tangent and take the frame, so the window can
+  sit beside the screen without ever opening in the game being played
+  ([KORZ-NES.md](KORZ-NES.md), after Dixon and Fogarty's Prefab).
+- **What comes next?** Run a few seconds ahead: where a menu leads, whether a disaster is coming.
+- **Is a translation right?** Check translated game logic against the game's own answer, case by
+  case, as many cases as there is time for.
+
+The cost is a copy of the state, about 70K for the NES and 64K for the Apple, and the tangent
+machine's compiled code stays warm between questions. Nothing about it is specific to one machine.
+
 ## When the guest has a JIT too (Don, 29 December 2026) [designed]
 
 A Korz compiler for the SPARC would do badly on Self. Self compiles its own methods into SPARC code
