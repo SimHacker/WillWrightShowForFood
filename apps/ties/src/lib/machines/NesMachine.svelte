@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { GAME_STATE, IN_CITY, NAMES, WORDS, NameAngel, Steer, TOOLS, cityHandShown, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
+	import { CONTROLS, GAME_STATE, IN_CITY, NAMES, WINDOW_HAND_X, WINDOW_HAND_Y, WINDOW_OPEN, WORDS, MAP_TOP, NameAngel, Steer, TOOLS, cityHandShown, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
@@ -337,6 +337,36 @@
 	/** SimCity's screen angel: a text field for the game's letter grid (nes-simcity-angel.js). */
 	const angel = new NameAngel();
 	const steer = new Steer();
+	/** Clicks waiting their turn, for a macro of several (a strip icon, then its menu's item), and the frames to wait between. @type {[number, number][]} */
+	let clicks = [];
+	let clickWait = 0;
+	/** Click a place, as a person would: the hand jumps there in the city, steers elsewhere, then A. @param {number} x @param {number} y */
+	function clickAt(x, y) {
+		const board = nes;
+		if (!board) return;
+		const poke = (/** @type {number} */ a, /** @type {number} */ v) => ((board.ram[a] = v), recorder?.poke(board, a, v));
+		// A window open over the city: a click on the strip closes it (B), as clicking its tab
+		// again should; anywhere else the window's own cursor goes straight there and A presses.
+		if (board.ram[GAME_STATE] === IN_CITY && board.ram[WINDOW_OPEN]) {
+			if (y < MAP_TOP) steer.press(0x02);
+			else {
+				poke(WINDOW_HAND_X, Math.max(0, Math.min(255, Math.round(x - 2))));
+				poke(WINDOW_HAND_Y, Math.max(0, Math.min(239, Math.round(y - 1))));
+				steer.press(0x01);
+			}
+			return;
+		}
+		if (instantHand && board.ram[GAME_STATE] === IN_CITY && cityHandShown(board.ram, board.ppu.oam)) steer.jump(x, y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
+		else steer.go(x, y);
+	}
+	/** Where the pie was opened, in the NES's pixels: the hand goes back there once a pie's choice is done. @type {[number, number] | null} */
+	let returnTo = null;
+	/** @param {[number, number][]} list */
+	function clickAll(list) {
+		clicks = list.slice(1);
+		clickWait = 0;
+		if (list[0]) clickAt(...list[0]);
+	}
 	let asking = $state(false);
 	let askingWhich = $state(0);
 	let typed = $state('');
@@ -371,9 +401,8 @@
 			const r = canvas.getBoundingClientRect();
 			const x = ((e.clientX - r.left) / r.width) * WIDTH;
 			const y = ((e.clientY - r.top) / r.height) * HEIGHT;
-			const board = nes;
-			if (instantHand && board.ram[GAME_STATE] === IN_CITY && cityHandShown(board.ram, board.ppu.oam)) steer.jump(x, y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
-			else steer.go(x, y);
+			clicks = [];
+			clickAt(x, y);
 		}
 		focusScreen();
 	}
@@ -395,15 +424,24 @@
 			}
 		};
 	};
-	const toolsPie = pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'SimCity tools' }, [
+	/** A control's menu item: the strip's icon clicked, then the item in the menu it opens. */
+	const controlItem = (/** @type {(typeof CONTROLS)[number]} */ c, /** @type {[string, number, number]} */ [label, x, y]) => ({ label, about: `${c.label}: ${label}`, action: () => clickAll([[c.x, c.y], [x, y]]) });
+	const controlPie = (/** @type {(typeof CONTROLS)[number]} */ c) =>
+		c.items.length
+			? { label: c.label, about: `The ${c.label.toLowerCase()} menu`, submenu: pie({ count: c.items.length > 4 ? 6 : 4, center: { radius: 14 }, labels: { radius: 70 }, label: c.label }, c.items.map((it) => controlItem(c, /** @type {[string, number, number]} */ (it)))) }
+			: { label: c.label, about: 'His advice for the city now', action: () => clickAll([[c.x, c.y]]) };
+	const disasters = /** @type {(typeof CONTROLS)[number]} */ (CONTROLS.find((c) => c.label === 'Disasters'));
+	const toolsPie = pie({ count: 10, center: { radius: 14 }, labels: { radius: 80 }, label: 'SimCity' }, [
 		toolItem('roads'),
 		toolItem('power'),
 		{ label: 'Zones', about: 'Residential, commercial, industrial, and parks', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Zones' }, [toolItem('residential'), toolItem('commercial'), toolItem('park'), toolItem('industrial')]) },
 		toolItem('plant'),
+		{ label: 'Disasters', about: 'Fire, flood, air crash, tornado, earthquake, the monster', submenu: pie({ count: 6, center: { radius: 14 }, labels: { radius: 70 }, label: 'Disasters' }, disasters.items.map((it) => controlItem(disasters, /** @type {[string, number, number]} */ (it)))) },
 		toolItem('bulldoze'),
 		toolItem('seaport'),
 		{ label: 'Services', about: 'Police, fire and the stadium', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Services' }, [toolItem('police'), toolItem('fire'), toolItem('stadium'), undefined]) },
-		toolItem('transit')
+		toolItem('transit'),
+		{ label: 'Controls', about: 'The strip over the tools: speed, options, disasters, windows, the game, and Dr. Wright', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 76 }, label: 'Controls' }, [...CONTROLS.map(controlPie), undefined, undefined]) }
 	]);
 	/** A name, typed for you on the name screen: the grid cleared, then the name, and the field showing it. @param {string} n */
 	const nameItem = (n) => ({
@@ -437,6 +475,10 @@
 		const made = asking ? (askingWhich === 1 ? wordsPie : namesPie) : nes.ram[GAME_STATE] === IN_CITY ? toolsPie : null;
 		if (!made) return;
 		e.preventDefault();
+		if (canvas && made === toolsPie) {
+			const r = canvas.getBoundingClientRect();
+			pieOpenedAt = [((e.clientX - r.left) / r.width) * WIDTH, ((e.clientY - r.top) / r.height) * HEIGHT];
+		}
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, pressed: e.buttons !== 0 };
 	}
 	/** In the city, the hand jumps to a click instead of being steered there. Kept in this browser. */
@@ -453,9 +495,13 @@
 		speechSynthesis.cancel();
 		speechSynthesis.speak(new SpeechSynthesisUtterance(text));
 	}
+	/** @type {[number, number] | null} */
+	let pieOpenedAt = null;
 	/** @param {string} _id @param {any} item */
 	function pieChose(_id, item) {
 		pieAt = null;
+		returnTo = pieOpenedAt;
+		pieOpenedAt = null;
 		if (typeof item?.action === 'function') {
 			say(item.label?.replace(/[A-Z]{3,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase()) ?? '');
 			item.action();
@@ -500,6 +546,19 @@
 		const ram = board.ram;
 		let held = cart.id === 'simcity-nes' ? angel.frame(ram, (a, v) => ((ram[a & 0x7ff] = v), recorder?.poke(board, a, v))) : -1;
 		if (held < 0 && steer.busy) held = steer.frame(board.ppu.oam);
+		// The next click of a macro, once the last one is done and its window has had time to open.
+		if (held < 0 && !steer.busy && clicks.length && ++clickWait > 20) {
+			clickWait = 0;
+			const next = /** @type {[number, number]} */ (clicks.shift());
+			clickAt(...next);
+		}
+		// The pie's choice done, and no window left open: the hand back where the pie was opened.
+		if (held < 0 && !steer.busy && !clicks.length && returnTo && ++clickWait > 12) {
+			const [rx, ry] = returnTo;
+			returnTo = null;
+			clickWait = 0;
+			if (board.ram[GAME_STATE] === IN_CITY && !board.ram[WINDOW_OPEN] && cityHandShown(board.ram, board.ppu.oam)) steer.jump(rx, ry, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)), { press: false });
+		}
 		// The pad, or a key, takes the hand back from the angel.
 		if ((keyBits | padBits) && steer.busy) (steer.target = null), (held = -1);
 		board.pads[0] = held >= 0 ? held : keyBits | padBits;

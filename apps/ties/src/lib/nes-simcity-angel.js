@@ -12,6 +12,9 @@
  *   $059C  the setup screen showing: 2 is a name being typed
  *   $06DE  which name: 0 the city's, 1 the favorite word
  *   $06D2  $06D3  the hand's column (0–11) and row (0–3) on the grid
+ *   $0102  a window open over the city (the strip's menus, the budget, a message)
+ *   $00A1  $00A2  that window's cursor, its hand drawn from it (sprite 4, the strip's hand
+ *                 staying on the tab as sprites 0 to 3)
  *   $00BA  $00BB  in the city, the hand's x and y + 1 on the screen, and $004F, $0050 where it is drawn
  *
  * The hand's place on the screen ($06CC, $06CE) the game works out from those every frame.
@@ -33,11 +36,18 @@ export const CITY_HAND_DRAWN_Y = 0x50;
  * @param {Uint8Array} ram @param {Uint8Array} oam
  */
 export function cityHandShown(ram, oam) {
+	if (ram[WINDOW_OPEN]) return false;
 	return Math.abs((oam[3] ?? 0) - (ram[CITY_HAND_DRAWN_X] ?? 0)) <= 6 && Math.abs((oam[0] ?? 0) - (ram[CITY_HAND_DRAWN_Y] ?? 0)) <= 6;
 }
 
 /** The city's map starts this far from the screen's left edge; the tool panel is to its left. */
 export const MAP_LEFT = 56;
+/** A window open over the city (the strip's menus, the budget, a message): its hand moves with the pad only. */
+export const WINDOW_OPEN = 0x102;
+/** That window's own cursor, which its hand (sprite 4) is drawn from, a pixel lower. */
+export const WINDOW_HAND_X = 0xa1;
+export const WINDOW_HAND_Y = 0xa2;
+export const MAP_TOP = 56;
 export const NAME_SCREEN = 2;
 export const WHICH_NAME = 0x6de;
 export const HAND_COLUMN = 0x6d2;
@@ -169,12 +179,13 @@ export class Steer {
 	 * drawn it there. For where the game keeps the hand's place as a place (the city).
 	 * @param {number} x @param {number} y @param {(addr: number, value: number) => void} poke
 	 */
-	jump(x, y, poke) {
+	jump(x, y, poke, { press = true } = {}) {
 		this.go(x, y);
+		this.noPress = !press;
 		const t = /** @type {{ x: number, y: number }} */ (this.target);
 		// On the map the game works out the tile under the hand only when the pad moves it: the
 		// hand goes one tile short, and one tap right puts it there, the tile with it.
-		this.nudge = t.x >= MAP_LEFT;
+		this.nudge = t.x >= MAP_LEFT && t.y >= MAP_TOP;
 		const hx = Math.max(0, Math.min(255, Math.round(t.x) - (this.nudge ? 8 : 0)));
 		const hy = Math.max(0, Math.min(238, Math.round(t.y)));
 		poke(CITY_HAND_X, hx);
@@ -188,12 +199,35 @@ export class Steer {
 		this.armedPress = true;
 	}
 	armedPress = false;
+	/** A jump that only places the hand, with no A after it. */
+	noPress = false;
+	/** The last tap is being tried again, held longer. */
+	longTap = false;
 	/** The tap right that follows a jump onto the map, and A after it. */
 	nudge = false;
 	afterNudge = false;
 
+	/**
+	 * Press buttons once, after `wait` frames: A on a window's item, B to close it.
+	 * @param {number} bits @param {number} [wait]
+	 */
+	press(bits, wait = 2) {
+		this.go(0, 0);
+		this.pressing = 1;
+		this.dir = bits;
+		this.gap = wait;
+		this.hold = 0;
+		this.armedPress = true;
+		this.nudge = false;
+		this.check = false;
+	}
+	/** Whether a jump's arrival is to be checked (not for a window's cursor, which is not sprite 0). */
+	check = true;
+
 	/** @param {number} x @param {number} y */
 	go(x, y) {
+		this.check = true;
+		this.noPress = false;
 		this.armedPress = false;
 		this.nudge = this.afterNudge = false;
 		// The hand's sprite is placed by its top left, near its fingertip.
@@ -222,7 +256,7 @@ export class Steer {
 			// press only once it arrives, so a click never presses whatever the hand was pointing at.
 			const t = this.target;
 			const off = this.nudge ? 8 : 0;
-			if (t && (Math.abs((oam[3] ?? 0) - (t.x - off)) > 12 || Math.abs((oam[0] ?? 0) + 1 - t.y) > 12)) {
+			if (this.check && t && (Math.abs((oam[3] ?? 0) - (t.x - off)) > 12 || Math.abs((oam[0] ?? 0) + 1 - t.y) > 12)) {
 				const target = { x: t.x + 2, y: t.y + 2 };
 				this.go(target.x, target.y);
 				return 0;
@@ -238,6 +272,7 @@ export class Steer {
 				return 0;
 			}
 			this.armedPress = false;
+			if (this.noPress) return (this.target = null), 0;
 			this.hold = 3;
 			this.gap = 3;
 			return 0;
@@ -246,6 +281,7 @@ export class Steer {
 		if (this.gap > 0) return this.gap--, 0;
 		if (this.afterNudge) {
 			this.afterNudge = false;
+			if (this.noPress) return (this.target = null), 0;
 			this.pressing = 1;
 			this.dir = 0x01;
 			this.hold = 3;
@@ -263,6 +299,15 @@ export class Steer {
 		// The last tap: did it move the hand along its axis at all, and did it carry it past the
 		// target? A hand that jumps between buttons (a yes or no) can't land on the click, so past
 		// it the axis is done, on whichever side was nearer: one tap back if the side before was.
+		// A tap too short to register (a window reads the pad more slowly) is tried again, held longer,
+		// before the direction is given up.
+		if (this.dir & 0xf0 && hx === this.last.x && hy === this.last.y && !this.longTap) {
+			this.longTap = true;
+			this.hold = 6;
+			this.gap = 4;
+			return 0;
+		}
+		this.longTap = false;
 		if (this.dir & 0xc0) {
 			const was = t.x - this.last.x;
 			if (hx === this.last.x) this.stuck.x = true;
@@ -346,3 +391,17 @@ export const WORDS = [
 	{ label: 'Critters', about: 'Bleps and sploots', words: ['BLEP', 'SPLOOT', 'KITTEN', 'WOMBAT', 'NARWHAL', 'PLATYPUS', 'CAPYBARA', 'AXOLOTL'] },
 	{ label: 'People', about: 'First names: SimCity’s makers, and more', words: ['WILL', 'JEFF', 'SHIGERU', 'SOYO', 'FRED', 'DON', 'CASSIDY', 'PARKER'] }
 ];
+
+/**
+ * The strip of controls over the tool panel, and the menu each opens, with where its items are, as
+ * the game draws them: a choice is two clicks, the strip's icon and then the item.
+ */
+const STRIP_Y = 46;
+export const CONTROLS = [
+	{ label: 'Speed', x: 20, items: [['Fast', 44, 98], ['Medium', 92, 98], ['Slow', 44, 140], ['Pause', 92, 140]] },
+	{ label: 'Options', x: 36, items: [['Auto-bulldozer', 60, 98], ['Auto-budget', 107, 98], ['Auto-goto', 60, 142], ['Music', 107, 142]] },
+	{ label: 'Disasters', x: 52, items: [['Fire', 75, 98], ['Flood', 108, 98], ['Air crash', 140, 98], ['Tornado', 75, 140], ['Earthquake', 108, 140], ['Monster', 140, 140]] },
+	{ label: 'Windows', x: 68, items: [['Maps', 92, 98], ['Evaluation', 124, 98], ['Graphs', 156, 98], ['Budget', 92, 140], ['Overview', 124, 140], ['History', 156, 140]] },
+	{ label: 'Game', x: 84, items: [['Save city', 115, 97], ['Load city', 156, 97], ['Go to menu', 115, 142], ['Quit', 156, 142]] },
+	{ label: 'Dr. Wright', x: 100, items: [] }
+].map((c) => ({ ...c, y: STRIP_Y }));
