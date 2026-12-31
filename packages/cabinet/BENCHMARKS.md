@@ -160,8 +160,7 @@ beside. Times a real Apple ][+:
 | Applesoft `10 GOTO 10` | 144× | 89× | 107× | 1.8× |
 
 Every rung but the interpreter is faster than in the table above, by 1.5 to 2 times, with the
-same Node. The commits between them changed the board and the scanner, not the 6502, and the run
-was on a quiet machine; the table above stands as it was measured. The order of the rungs is the
+same Node. Why is not known yet; the table above stands as it was measured. The order of the rungs is the
 same: the compiler leads only on the loop that stays in one block.
 
 ### A fast wait
