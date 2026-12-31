@@ -1,3 +1,0 @@
-# Zork's map as a CraftSpace: Zork, with Zork Map out and drawn as a space.
-
-runs: { program: zork, snapshot: snaps/zork.zip, snapshotAt: ddt, mapSpace: true }

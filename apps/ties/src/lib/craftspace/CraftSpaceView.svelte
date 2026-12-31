@@ -125,7 +125,8 @@
 	}
 	/** The game's avatar on a map: made with the space, and moved when the game moves. */
 	function placeGame() {
-		if (!map || !presences) return;
+		// A map with no game (no `here` given at all) has no game avatar.
+		if (!map || !presences || !('here' in map)) return;
 		game = presences.get('game') ?? presences.add({ id: 'game', name: map.hereName ?? 'you, in the game', color: '#ffd84a' });
 		if (map.here && bodyOf(map.here)) {
 			presences.land(game, map.here);

@@ -4,7 +4,8 @@
 	// entry can name a pack instead (runs.collection, a /packs/craftspace/<id>/ directory with
 	// things.json and arrangement.json, made by packages/craftspace/scripts/spacecraft-export.mjs):
 	// then the space starts from the pack's arrangement. A thing opens in a new tab, so the space
-	// stays as it is. The page's URL can set the view: ?show=, &magnet=, &center=, &facet=
+	// stays as it is. Or it names a source built in (runs.source): zork-map is Zork's rooms and exits
+	// from its source, drawn as a map (packages/craftspace/MAPS.md), with no game running. The page's URL can set the view: ?show=, &magnet=, &center=, &facet=
 	// (craftspace/view-url.js).
 	import { catalogCollection } from '@wwsff/craftspace';
 	import { catalog, CATALOG_BASE } from '$lib/catalog.js';
@@ -14,14 +15,17 @@
 
 	let { entry } = $props();
 	const pack = /** @type {string | undefined} */ (entry?.runs?.collection);
-	const facet = /** @type {string} */ (entry?.runs?.facet ?? (pack ? '' : 'system'));
+	const source = /** @type {string | undefined} */ (entry?.runs?.source);
+	const facet = /** @type {string} */ (entry?.runs?.facet ?? (pack || source ? '' : 'system'));
 	/** The facets "Magnets for" offers: the entry's own list (runs.facets), else the view's defaults. */
 	const facets = /** @type {string[] | undefined} */ (entry?.runs?.facets);
 
 	/** A pack's things, its arrangement if it has one, and its thumbnail atlas if it has one
 	 * (packages/craftspace/scripts/atlas.mjs), its sheets' urls made whole. */
-	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any }>} */
-	const loaded = pack
+	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any, map?: any }>} */
+	const loaded = source === 'zork-map'
+		? Promise.all([import('$lib/zork-space.js'), import('$lib/zork-map.svelte.js')]).then(([{ zorkSpace }, { ZorkMapState }]) => ({ ...zorkSpace(new ZorkMapState()), atlas: null, map: { compass: true } }))
+		: pack
 		? Promise.all([
 				fetch(`${pack}things.json`).then((r) => r.json()),
 				fetch(`${pack}arrangement.json`).then((r) => (r.ok ? r.json() : null)),
@@ -46,8 +50,9 @@
 <div class="craftspace-machine">
 	{#await loaded}
 		<p class="hint">Loading the collection…</p>
-	{:then { things, initial, atlas }}
+	{:then { things, initial, atlas, map }}
 		<CraftSpaceView
+			{map}
 			favorites={entry?.runs?.favorites ?? []}
 			{things}
 			{initial}

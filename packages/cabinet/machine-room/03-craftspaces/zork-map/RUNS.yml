@@ -1,0 +1,3 @@
+# Zork's map as a CraftSpace: Zork's rooms and exits, drawn as a map, with no game running.
+
+runs: { machine: craftspace, source: zork-map, facets: [region, bits] }
