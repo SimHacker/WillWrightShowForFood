@@ -25,6 +25,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { machineDocument } from '$lib/pcjs-machine.js';
+	import { numberOf, readSimCityQuestion, typeInto } from '$lib/pcjs-angel.js';
 
 	/** @type {{ entry?: { id?: string, runs?: { machine?: string, disk?: string } } }} */
 	let { entry } = $props();
@@ -80,7 +81,6 @@
 	let redSheet = $state(null);
 	/** For each number 1 to 12, its quarters drawn black: top left, top right, bottom left, bottom right. @type {number[][]} */
 	let redGlyphs = $state([]);
-	let redFind = $state('');
 	$effect(() => {
 		if (current !== 'simcity-dos' || redSheet) return;
 		fetch('/pcjs/simcity-red-sheet.json')
@@ -88,13 +88,79 @@
 			.then((d) => ((redSheet = d.cities), (redGlyphs = d.glyphs?.black ?? [])))
 			.catch(() => {});
 	});
-	const redShown = $derived.by(() => {
-		const all = redSheet ?? [];
-		const q = redFind.trim().toLowerCase();
-		if (!q) return all;
-		const nums = q.split(/[\s,.]+/).map(Number);
-		if (nums.length === 3 && nums.every((n) => Number.isInteger(n) && n > 0)) return all.filter((c) => c.page === nums[0] && c.row === nums[1] && c.col === nums[2]);
-		return all.filter((c) => c.city.toLowerCase().includes(q) || String(c.population).includes(q.replace(/,/g, '')));
+
+	/**
+	 * SimCity's screen angel (pcjs-angel.js): it watches the screen for the copy protection question,
+	 * reads its page, row and column, finds the city on the Red Sheet and types the answer, showing
+	 * and saying what it does, as LCP's angel puts in the next floppy. On unless turned off here.
+	 */
+	const ANGEL = 'pcjs-angel';
+	const ANGEL_SPEAK = 'pcjs-angel-speech';
+	let angelOn = $state(globalThis.localStorage?.getItem(ANGEL) !== 'off');
+	let angelSpeaks = $state(globalThis.localStorage?.getItem(ANGEL_SPEAK) !== 'off');
+	let angelSays = $state('');
+	/** The city the angel last answered for, so it answers each question once. @type {{ page: number, row: number, col: number, city: string, population: number } | null} */
+	let answered = $state(null);
+	/** @param {boolean} on */
+	function setAngel(on) {
+		angelOn = on;
+		globalThis.localStorage?.setItem(ANGEL, on ? 'on' : 'off');
+		if (!on) angelSays = '';
+	}
+	/** @param {boolean} on */
+	function setAngelSpeaks(on) {
+		angelSpeaks = on;
+		globalThis.localStorage?.setItem(ANGEL_SPEAK, on ? 'on' : 'off');
+		if (!on) globalThis.speechSynthesis?.cancel();
+	}
+	/** @param {string} text */
+	function angelSay(text) {
+		angelSays = text;
+		if (!angelSpeaks || !globalThis.speechSynthesis) return;
+		speechSynthesis.cancel();
+		speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+	}
+	$effect(() => {
+		if (current !== 'simcity-dos' || !angelOn || !redSheet || !frame) return;
+		const win = /** @type {Window} */ (frame.contentWindow);
+		const sheet = redSheet;
+		const glyphs = redGlyphs;
+		let busy = false;
+		let away = 0;
+		let asked = '';
+		const look = async () => {
+			if (busy) return;
+			const canvas = win?.document?.querySelector('canvas');
+			if (!canvas) return;
+			const q = readSimCityQuestion(canvas);
+			if (!q) {
+				// Gone for a few looks: the next question is a new one.
+				if (asked && ++away > 2) asked = '';
+				return;
+			}
+			away = 0;
+			const [page, row, col] = q.marks.map((m) => numberOf(m, glyphs));
+			const key = `${q.asks}:${page}.${row}.${col}`;
+			if (key === asked) return;
+			asked = key;
+			const city = sheet.find((c) => c.page === page && c.row === row && c.col === col);
+			if (!city) {
+				angelSay("SimCity is asking its Red Sheet question, but I can't read its page, row and column. The Red Sheet is below, to answer it yourself.");
+				return;
+			}
+			busy = true;
+			answered = city;
+			const answer = q.asks === 'name' ? city.city : String(city.population);
+			angelSay(`SimCity asks for the ${q.asks === 'name' ? 'name' : 'population'} of the city on page ${page}, row ${row}, column ${col} of its Red Sheet: ${q.asks === 'name' ? city.city : `${city.city}, ${city.population.toLocaleString()}`}. Typing it in.`);
+			try {
+				await new Promise((r) => setTimeout(r, 1200));
+				await typeInto(win, answer + '\r');
+			} finally {
+				busy = false;
+			}
+		};
+		const timer = setInterval(look, 1000);
+		return () => clearInterval(timer);
 	});
 
 	/** The mouse: PCjs's serial mouse, moved by the browser's own motion while the pointer is locked. */
@@ -248,13 +314,15 @@
 		</p>
 		<p class="note">The question draws the page, row and column as little squares with black quarters. Each stands for a number:</p>
 		<p class="glyphs">{#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}<span>{@render glyph(n)} {n}</span>{/each}</p>
-		<input type="search" placeholder="Find a city, or page row column (2 5 11)" bind:value={redFind} aria-label="Find a city on the Red Sheet" />
+		<p class="note">The screen angel answers it for you: it watches the screen, reads the squares, finds the city below and types the answer, saying what it does.</p>
+		<label class="check"><input type="checkbox" checked={angelOn} onchange={(e) => setAngel(e.currentTarget.checked)} /> The screen angel answers SimCity's question</label>
+		<label class="check"><input type="checkbox" checked={angelSpeaks} disabled={!angelOn} onchange={(e) => setAngelSpeaks(e.currentTarget.checked)} /> It says what it does aloud</label>
 		{#if redSheet}
 			<table class="redsheet">
 				<thead><tr><th>Page</th><th>Row</th><th>Column</th><th>City</th><th>Population</th></tr></thead>
 				<tbody>
-					{#each redShown as c (`${c.page}.${c.row}.${c.col}`)}
-						<tr><td>{@render glyph(c.page)} {c.page}</td><td>{@render glyph(c.row)} {c.row}</td><td>{@render glyph(c.col)} {c.col}</td><td>{c.city}</td><td class="n">{c.population.toLocaleString()}</td></tr>
+					{#each redSheet as c (`${c.page}.${c.row}.${c.col}`)}
+						<tr class={{ answered: answered === c }}><td>{@render glyph(c.page)} {c.page}</td><td>{@render glyph(c.row)} {c.row}</td><td>{@render glyph(c.col)} {c.col}</td><td>{c.city}</td><td class="n">{c.population.toLocaleString()}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -328,6 +396,9 @@
 <p class="by">
 	<a href="https://www.pcjs.org/">PCjs</a> by Jeff Parsons · IBM PC AT, VGA · {disk.title} ({disk.year})
 </p>
+{#if current === 'simcity-dos' && angelOn}
+	<p class="angel" aria-live="polite">😇 {angelSays || "SimCity's screen angel is watching for its Red Sheet question, to answer it for you."}</p>
+{/if}
 <div class="screen">
 	{#key program}
 		{#if program}<iframe bind:this={frame} srcdoc={program} title="PCjs: IBM PC AT" allow="autoplay; fullscreen" onload={focusScreen}></iframe>{/if}
@@ -405,6 +476,14 @@
 	.redsheet td {
 		padding: 0.05rem 0.6rem 0.05rem 0;
 		text-align: left;
+	}
+	.redsheet tr.answered {
+		background: color-mix(in srgb, currentColor 15%, transparent);
+		font-weight: bold;
+	}
+	.angel {
+		margin: 0 0 0.4rem;
+		font-size: 0.9rem;
 	}
 	.redsheet td.n {
 		text-align: right;

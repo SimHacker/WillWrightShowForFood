@@ -84,9 +84,13 @@ changed:
   switch (off for SimCity) that suspends the frame's audio; the real fix is emulating the speaker
   as a waveform of its bit's flips, which would suit PCjs as a pull request.
 - **SimCity asks a copy protection question** from its Red Sheet: the NAME or population of the city
-  at a page, row and column, drawn as pictures. A wrong answer brings disasters. SimCity's page has
-  the Red Sheet's 352 cities and populations, searchable by name or by page, row and column; next,
-  a screen angel that reads the question and offers the answer.
+  at a page, row and column, drawn as three little squares with black quarters. A wrong answer
+  brings disasters. SimCity's screen angel (src/lib/pcjs-angel.js) answers it by itself, as LCP's
+  angel puts in the next floppy. Once a second it reads PCjs's canvas, which PCjs draws in 2D.
+  It finds the white box with the red border, reads each square's quarters as a number, and looks
+  the city up in the Red Sheet's 352 cities. Then it types the name or population into the PC with
+  key events on PCjs's textarea, showing and saying what it does. The Red Sheet panel lists every
+  city, with the one it answered marked.
 - **DOS text needs CR and LF;** a file written with LF alone staircases down the screen.
 - **PCjs's compiled build renames its fields,** so reading its disk from the page means finding the
   sectors by their shape: an array of cylinders of heads of `{ c, h, s, l, d }`.

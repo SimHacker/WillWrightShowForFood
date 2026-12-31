@@ -1099,11 +1099,11 @@ The Machine Room has SimCity as Don shipped it on HyperLook for NeWS (1992), as 
 (1993), and as Micropolis, its open source descendant, native to the browser. The definitive
 collection adds the versions Maxis shipped, each on the machine it was made for, as it played.
 
-- **The IBM PC, DOS (1989).** The PC runs it now: PCjs's IBM PC AT, with its EGA or CGA modes and
-  the mouse. Next is the disk, built from the program's files like the HyperTIES disks
-  ([apps/ties/PCJS.md](../../apps/ties/PCJS.md)); where its files come from is Don's to say.
-  The Terrain Editor and the Graphics Sets (Ancient Cities, Future Cities with its Moon Colony)
-  go with it.
+- **The IBM PC, DOS (1989).** SimCity 1.07 for DOS runs now on PCjs's IBM PC AT, with EGA and
+  the mouse, on a disk built from its files and installed by its own installer
+  ([apps/ties/PCJS.md](../../apps/ties/PCJS.md)). Its screen angel answers the Red Sheet
+  question by itself. The Terrain Editor and the Graphics Sets (Ancient Cities, Future Cities
+  with its Moon Colony) go with it.
 - **The Macintosh (1989).** SimCity first came out for the Macintosh, in black and white, and the
   Amiga, in 1989. The Mac version needs a 68000 Macintosh emulator, on the list for the Machine Room in its own right: Mini vMac and the
   browser builds of Mac emulators show it can be done.
@@ -1121,6 +1121,22 @@ Machine Room, with the one you are in disabled ("you're playing in it!"). Choosi
 SimCity save the city to a file, starts the other version, and loads the file there: the versions
 share Maxis's city file format, and Micropolis reads it too, so one city can be played on DOS, the
 Mac, HyperLook, SimCityNet and Micropolis in turn.
+
+### The SimCity Time Capsule
+
+The demo of all this is one city's save file, the Time Capsule. It goes forward in time from the
+1989 DOS and Mac versions to SimCityNet, HyperLook and Micropolis. On each it is played and edited
+a while, then saved and carried on, reborn on every machine. It can go back in time too: a city
+built in Micropolis today loads into the 1989 versions.
+
+It is Will Wright's idea of moving data between programs, with a twist: here the programs are one
+program, ported across thirty years of machines. It makes the case for putting the data first: the
+city file is what lasts, and the programs come and go around it.
+
+The Machine Room's own code is one more place the file comes alive. The Micropolis bridge in Soul
+City, and the Micropolis command line and server tools, read, write and understand the same city
+files in TypeScript. So the Time Capsule can be opened, mapped, graphed and edited outside any
+version of the game, then loaded back into any of them.
 
 Each version gets the Machine Room's own treatment: its manual and box beside it, a screen angel
 that knows its screens, pie menus for its tools, snapshots of famous cities, and credit to Will
