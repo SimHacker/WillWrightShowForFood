@@ -81,25 +81,62 @@ for (const item of spec.items ?? []) {
 		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
 		text: [item.caption, item.story, [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
 		...(item.year || item.date ? { date: String(item.date ?? item.year) } : {}),
-		...(item.opens ? { opens: item.opens } : fullDir && name ? { opens: `/packs/craftspace/${id}/pages/${item.id}.html` } : {}),
+		...(item.opens ? { opens: item.opens } : fullDir ? { opens: `/packs/craftspace/${id}/pages/${item.id}.html` } : {}),
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
 		// /embed/ form, or a video file's URL).
 		...(item.video ? { video: item.video } : {}),
 	});
-	if (!check && src && existsSync(src)) {
-		mkdirSync(join(out, "media"), { recursive: true });
-		copyFileSync(src, join(out, "media", name));
-		if (fullDir && existsSync(join(fullDir, item.file))) {
-			mkdirSync(join(out, "full"), { recursive: true });
-			copyFileSync(join(fullDir, item.file), join(out, "full", name));
+	if (!check) {
+		if (src && existsSync(src)) {
+			mkdirSync(join(out, "media"), { recursive: true });
+			copyFileSync(src, join(out, "media", name));
+		}
+		if (fullDir) {
+			// Every thing has a page, a picture or not: its player, caption, facets and credits.
+			const full = name && existsSync(join(fullDir, item.file));
+			if (full) {
+				mkdirSync(join(out, "full"), { recursive: true });
+				copyFileSync(join(fullDir, item.file), join(out, "full", name));
+			}
 			mkdirSync(join(out, "pages"), { recursive: true });
-			writeFileSync(join(out, "pages", `${item.id}.html`), page(item, facets, name));
+			writeFileSync(join(out, "pages", `${item.id}.html`), page(item, facets, full ? name : ""));
 		}
 	}
 }
 /** Text made safe for HTML. @param {unknown} t */
 function esc(t) {
 	return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/**
+ * What a thing's page shows at the top. A thing can be any kind of media, and says what it has:
+ *   embed       a player's page to put in an iframe (YouTube's /embed/ form, Stanford's embed)
+ *   media_url   the file itself: a video (mp4, webm), audio (mp3, m4a, ogg) or a picture
+ * and otherwise its picture, full size. @param {any} item @param {string} name
+ */
+function player(item, name) {
+	if (item.embed)
+		return `<div class="player"><iframe src="${esc(item.embed)}" title="${esc(item.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+	const url = item.media_url;
+	if (url && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url))
+		return `<video controls preload="metadata" src="${esc(url)}"${name ? ` poster="../full/${esc(name)}"` : ""}></video>`;
+	if (url && /\.(mp3|m4a|ogg|oga|wav|flac)(\?|$)/i.test(url))
+		return `${name ? `<img src="../full/${esc(name)}" alt="${esc(item.title)}">` : ""}<audio controls preload="metadata" src="${esc(url)}"></audio>`;
+	return name ? `<a href="../full/${esc(name)}" target="_blank" rel="noopener" title="The picture full size"><img src="../full/${esc(name)}" alt="${esc(item.title)}"></a>` : "";
+}
+
+/** Where it came from, whose it is, and the links out. @param {any} item @param {string} name */
+function credits(item, name) {
+	const links = [
+		...(item.source ? [[item.source, item.source_label ?? "Source"]] : []),
+		...(item.links ?? []).map((/** @type {any} */ l) => (typeof l === "string" ? [l, l] : [l.url, l.label ?? l.url])),
+		...(name && !item.embed && !item.media_url ? [[`../full/${name}`, "Full size"]] : []),
+	];
+	return [
+		item.credit ? `<p class="full">${esc(item.credit)}</p>` : "",
+		item.rights ? `<p class="full">${esc(item.rights)}</p>` : "",
+		links.length ? `<p class="full">${links.map(([u, t]) => `<a class="full" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>` : "",
+	].join("\n");
 }
 
 /**
@@ -128,12 +165,16 @@ p { margin: 14px 0; max-width: 60em; }
 a.magnet { display: inline-block; margin: 2px 3px; padding: 1px 9px; border: 1.5px solid #ff4fd8; border-radius: 999px; color: #ffb3ee; text-decoration: none; font-size: 0.9em; }
 a.magnet:hover { background: #ff4fd8; color: #111; }
 .full { color: #9ab; font-size: 0.85em; }
+.player { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; }
+video, audio { display: block; width: 100%; margin: 6px 0; border-radius: 4px; }
 </style></head><body>
 <h1>${esc(item.title)}</h1>
-<a href="../full/${esc(name)}" target="_blank" rel="noopener" title="The picture full size"><img src="../full/${esc(name)}" alt="${esc(item.title)}"></a>
+${player(item, name)}
 <p>${esc(item.caption)}</p>
+${(item.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join("\n")}
 <div class="facets">${rows.join("\n")}</div>
-<p class="full"><a class="full" href="../full/${esc(name)}" target="_blank" rel="noopener">Full size</a></p>
+${credits(item, name)}
 <script>
 // In a window on the space's page, a magnet link puts the magnet in the space beside this thing.
 const framed = window.parent !== window;

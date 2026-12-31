@@ -41,6 +41,8 @@
 # - Photos only for now; videos later.
 
 id: catspace
+# An instance of MOOLLM's craftspace skill: its item schema and pipeline (github.com/SimHacker/moollm/tree/main/skills/craftspace).
+inherits: [craftspace]
 room: /machine/cats/catspace/   # where a magnet link in a picture's page leads
 title: "CatSpace: Emacs, Pip, Napoleon and Nelson, four Maine Coons"
 

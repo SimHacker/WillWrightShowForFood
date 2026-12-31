@@ -7,29 +7,34 @@ recordings (Special Collections SC1217). Written by Don Hopkins, to start a conv
 
 [CatSpace](https://hyperties.org/machine/cats/catspace/) is about 600 photos of my cats on a plane
 you pan and zoom, with searches that act like magnets and pull the pictures they match. This is the
-same thing with seminars, ideas and people instead of cats: every CS547 talk, from Terry's first
-"Introduction to the Seminar on Human-Computer Interaction" in 1992 to the last tapes in the
-finding aid, laid out so you can see the whole history of the seminar at once.
+same thing with seminars, ideas and people instead of cats: every talk of the seminar, from November 1990 to this year, and every
+CS547 tape in the finding aid, laid out so you can see the whole history of the seminar at once.
 
 Put a magnet on a year and you see who came that year. A magnet on "agents" or "virtual reality" or
-"web" pulls the talks on it across thirteen years. A magnet on a speaker gathers everything they
+"web" pulls the talks on it across thirty-six years. A magnet on a speaker gathers everything they
 gave; one on an organization (Xerox PARC, Interval, Apple, Microsoft Research) shows what came out
 of it. Two magnets at once, and the talks that belong to both settle between them.
 
 ## What's built
 
-The collection's list is generated from the catalog that's already here,
-[cs547-archive.yml](cs547-archive.yml), by [cs547-craftspace.py](cs547-craftspace.py): all 339
-talks, each with its speaker, title, date, organization, its box and format, and its SearchWorks
-scan or YouTube copy where one is known. Each talk gets:
+The collection's list, [SeminarSpace](../../../catalogs/seminarspace/SEMINARSPACE.yml), is made by
+[seminarspace.py](seminarspace.py) from three sources: the seminar's own site, every talk from 1990 to
+now with its abstract, bio, video and the speaker's photo ([seminar-fetch.py](seminar-fetch.py), cached
+in [seminar/](seminar/)); the tapes in [cs547-archive.yml](cs547-archive.yml), 339 talks with their
+box and format; and the Stanford Digital Repository's records of the scanned tapes, with their
+players and thumbnails. How a talk goes further, transcript to review to simulations you play
+along with: [SEMINAR-PUBLISHING.md](SEMINAR-PUBLISHING.md). Each talk gets:
 
 - magnets by **year**, **decade**, **speaker**, **organization** and **topic**, and whether it is
   **online** (scanned, on YouTube) or still only on tape;
-- a **title card** (speaker, title, date, place, colored by year), since the talks have no pictures
-  of their own yet;
-- a page with its details and its links, and a link to the speaker's page here when there is one.
+- a picture: the speaker's photo from the seminar's site, or the scan's thumbnail, or else a
+  **title card** (speaker, title, date, place, colored by year);
+- a page with its abstract and bio, its video playing where there is one (the seminar's YouTube
+  recording, or Stanford's player for a scanned tape), its tape, its credits and links, and a link
+  to the speaker's page here when there is one.
 
-Topics are a first pass from the titles, by keyword. They need a person who knows the talks.
+Topics are a first pass from the titles and abstracts, by keyword. They need a person who knows the
+talks.
 
 ## What it could become, with your help
 
