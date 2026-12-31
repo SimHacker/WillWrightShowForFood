@@ -140,6 +140,9 @@ export class Steer {
 	pressing = 0;
 	stuck = { x: false, y: false };
 	last = { x: 0, y: 0 };
+	/** Where the hand was before the last tap, how far from the target it was then, and whether the next tap is the one going back. */
+	before = { x: 0, y: 0 };
+	back = 0;
 	/** The direction tapped last, as pad bits. */
 	dir = 0;
 
@@ -151,6 +154,7 @@ export class Steer {
 		this.hold = this.gap = this.pressing = 0;
 		this.stuck = { x: false, y: false };
 		this.dir = 0;
+		this.back = 0;
 	}
 
 	get busy() {
@@ -169,12 +173,29 @@ export class Steer {
 		}
 		const hx = oam[3] ?? 0;
 		const hy = (oam[0] ?? 0) + 1;
-		// The last tap: did it move the hand along its axis at all?
-		if (this.dir & 0xc0 && hx === this.last.x) this.stuck.x = true;
-		if (this.dir & 0x30 && hy === this.last.y) this.stuck.y = true;
-		this.last = { x: hx, y: hy };
 		const dx = t.x - hx;
 		const dy = t.y - hy;
+		// The last tap: did it move the hand along its axis at all, and did it carry it past the
+		// target? A hand that jumps between buttons (a yes or no) can't land on the click, so past
+		// it the axis is done, on whichever side was nearer: one tap back if the side before was.
+		if (this.dir & 0xc0) {
+			const was = t.x - this.last.x;
+			if (hx === this.last.x) this.stuck.x = true;
+			else if (Math.sign(dx) !== Math.sign(was) && dx !== 0) {
+				this.stuck.x = true;
+				if (Math.abs(was) < Math.abs(dx) && !this.back) return (this.back = 1), (this.dir = this.dir ^ 0xc0), (this.hold = 2), (this.gap = 3), (this.last = { x: hx, y: hy }), 0;
+			}
+		}
+		if (this.dir & 0x30) {
+			const was = t.y - this.last.y;
+			if (hy === this.last.y) this.stuck.y = true;
+			else if (Math.sign(dy) !== Math.sign(was) && dy !== 0) {
+				this.stuck.y = true;
+				if (Math.abs(was) < Math.abs(dy) && !this.back) return (this.back = 1), (this.dir = this.dir ^ 0x30), (this.hold = 2), (this.gap = 3), (this.last = { x: hx, y: hy }), 0;
+			}
+		}
+		this.back = 0;
+		this.last = { x: hx, y: hy };
 		const needX = !this.stuck.x && Math.abs(dx) > 5;
 		const needY = !this.stuck.y && Math.abs(dy) > 5;
 		if ((!needX && !needY) || ++this.step > 60) {
