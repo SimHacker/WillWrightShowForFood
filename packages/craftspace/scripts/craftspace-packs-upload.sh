@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Put the CraftSpace packs (scripts/spacecraft-export.mjs) on the VM's data disk, where every
 # hyperties release links to them: the page loads each collection from /packs/craftspace/ID/.
-# The whole directory goes over as one tar file (a collection is many small covers), is unpacked
-# beside the old copy, and only then put in its place. Each pack's thumbnail atlas (atlas.mjs) is
-# made again first, so it always matches the pack's pictures.
+# rsync sends only what changed (a new arrangement is one file, not every cover again), and with
+# --delay-updates puts the changed files in place together at the end, so the page never sees a
+# pack half new. Each pack's thumbnail atlas (atlas.mjs) is made again first, so it always matches
+# the pack's pictures. rsync reaches the VM through gcloud (scripts/gcloud-rsh.sh).
 #
 #   bash packages/craftspace/scripts/craftspace-packs-upload.sh
 set -euo pipefail
@@ -18,13 +19,9 @@ trap 'rm -rf "$TMP"' EXIT
 # shellcheck source=../../../scripts/gcloud-account.sh
 source "$HERE/../../../scripts/gcloud-account.sh"
 for p in "$W"/*/; do if [ -f "$p/things.json" ]; then node "$HERE/atlas.mjs" "${p%/}" | tail -1; fi; done
-tar -C "$W" -czf "$TMP/craftspace-packs.tgz" .
-echo "$(du -h "$TMP/craftspace-packs.tgz" | cut -f1) to send"
-gcloud compute scp "$TMP/craftspace-packs.tgz" "$INSTANCE:/tmp/craftspace-packs.tgz" --zone="$ZONE" --project="$PROJECT"
-gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="set -e
-	sudo rm -rf $DEST.new && sudo mkdir -p $DEST.new
-	sudo tar -C $DEST.new -xzf /tmp/craftspace-packs.tgz
-	sudo chmod -R a+rX $DEST.new
-	sudo rm -rf $DEST.old; if [ -d $DEST ]; then sudo mv $DEST $DEST.old; fi
-	sudo mv $DEST.new $DEST && sudo rm -rf $DEST.old /tmp/craftspace-packs.tgz
-	sudo du -sh $DEST"
+export GCP_PROJECT="$PROJECT" GCP_ZONE="$ZONE"
+gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="sudo mkdir -p $DEST"
+rsync -a --delete --delay-updates --compress --no-owner --no-group --chmod=D755,F644 --stats \
+	--rsync-path="sudo rsync" -e "$HERE/../../../scripts/gcloud-rsh.sh" \
+	"$W/" "$INSTANCE:$DEST/" | grep -E '^(Number of regular files transferred|Total transferred file size|Total bytes sent)'
+gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="sudo du -sh $DEST"

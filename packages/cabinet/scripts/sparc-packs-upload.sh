@@ -2,9 +2,12 @@
 # Put the SPARCstation packs on the VM's data disk, where every hyperties release links to them
 # (packages/cabinet/sparcstation/README.md). The page fetches these paths under /packs/sparc/.
 # Run from a laptop that has the work directory; run again after a rebuild. A file whose sha1
-# is already on the server is left alone. The rest go over gzipped, are unpacked beside the old
-# copy, checked against their sha1, and only then renamed over it. A .sha1 sidecar is written
-# next to each file, locally and on the server, and the page keys its cache on it.
+# is already on the server is left alone. The rest go over by rsync, which sends only the blocks
+# that changed (a few files added to a 2 GB disk cost a few MB, not the disk), builds each beside
+# the old copy, and with --delay-updates puts them all in place together at the end. Each is then
+# checked against its sha1. A .sha1 sidecar is written next to each file, locally and on the
+# server, and the page keys its cache on it. rsync reaches the VM through gcloud
+# (scripts/gcloud-rsh.sh).
 #
 #   bash packages/cabinet/scripts/sparc-packs-upload.sh [FILE...]
 #
@@ -64,7 +67,11 @@ fi
 
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }
 
-remote "sudo mkdir -p $DEST && mkdir -p /tmp/sparc-packs"
+remote "sudo mkdir -p $DEST"
+# The sha1 the server has for each file, in one call.
+list="$(printf "'%s' " "${FILES[@]}")"
+have="$(remote "cd $DEST; for f in $list; do printf '%s %s\n' \"\$f\" \"\$(sudo cat \"\$f.sha1\" 2>/dev/null || true)\"; done")"
+SEND=()
 for rel in "${FILES[@]}"; do
 	src="$W/$rel"
 	if [[ ! -f "$src" ]]; then
@@ -73,23 +80,21 @@ for rel in "${FILES[@]}"; do
 	fi
 	sum="$(shasum "$src" | cut -d' ' -f1)"
 	printf '%s\n' "$sum" >"$src.sha1"
-	have="$(remote "sudo cat '$DEST/$rel.sha1' 2>/dev/null || true" | tr -d '[:space:]')"
-	if [[ "$have" == "$sum" ]]; then
+	if grep -qxF "$rel $sum" <<<"$have"; then
 		echo "$rel: already $sum"
 		continue
 	fi
 	echo "$rel: $sum"
-	key="${rel//\//__}"
-	gzip -c "$src" >"$TMP/$key.gz"
-	gcloud compute scp "$TMP/$key.gz" "$INSTANCE:/tmp/sparc-packs/$key.gz" --zone="$ZONE" --project="$PROJECT"
-	remote "set -e
-		sudo mkdir -p '$(dirname "$DEST/$rel")'
-		gunzip -c /tmp/sparc-packs/$key.gz | sudo tee '$DEST/$rel.new' >/dev/null
-		test \"\$(sudo sha1sum '$DEST/$rel.new' | cut -d' ' -f1)\" = $sum
-		sudo chmod 644 '$DEST/$rel.new' && sudo mv '$DEST/$rel.new' '$DEST/$rel'
-		printf '%s\n' '$sum' | sudo tee '$DEST/$rel.sha1' >/dev/null
-		sudo chmod 644 '$DEST/$rel.sha1'
-		rm /tmp/sparc-packs/$key.gz"
-	rm "$TMP/$key.gz"
+	SEND+=("$rel")
 done
+if [[ ${#SEND[@]} -gt 0 ]]; then
+	printf '%s\n' "${SEND[@]}" | sed 'p;s/$/.sha1/' >"$TMP/send"
+	export GCP_PROJECT="$PROJECT" GCP_ZONE="$ZONE"
+	rsync -a --files-from="$TMP/send" --delay-updates --compress --no-owner --no-group --chmod=D755,F644 --stats \
+		--rsync-path="sudo rsync" -e "$HERE/../../../scripts/gcloud-rsh.sh" \
+		"$W/" "$INSTANCE:$DEST/" | grep -E '^(Number of regular files transferred|Total file size|Total bytes sent)'
+	# Each file on the server is what its sidecar says.
+	sums="$(for rel in "${SEND[@]}"; do printf '%s  %s\n' "$(cat "$W/$rel.sha1")" "$rel"; done)"
+	remote "cd $DEST && printf '%s\n' '$sums' | sudo sha1sum -c --quiet" || { echo "a file on the server does not match its sha1" >&2; exit 1; }
+fi
 remote "sudo find $DEST -type f -printf '%s %p\n' | sort -k2"
