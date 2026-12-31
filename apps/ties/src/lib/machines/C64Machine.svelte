@@ -28,7 +28,9 @@
 
 	/**
 	 * A disk this C64 loads: /packs/c64/disks/<id>.d64 (packages/cabinet/scripts/c64-disks.sh).
-	 * @typedef {{ id: string, title: string, year: number, about: string, load?: string }} Disk
+	 * `ready` says, from the C64's memory, when the program is up: until then the C64 runs at full
+	 * speed, so a load that took a minute at the 1541's pace takes seconds.
+	 * @typedef {{ id: string, title: string, year: number, about: string, load?: string, ready?: (peek: (addr: number) => number) => boolean }} Disk
 	 */
 	/** @type {Disk[]} */
 	const DISKS = [
@@ -36,7 +38,9 @@
 			id: 'simcity-c64',
 			title: 'SimCity for the Commodore 64',
 			year: 1989,
-			about: "Will Wright's SimCity as Maxis shipped it for the C64, disk SIMCITY1.1, with its eight scenarios. The cursor keys choose a tool; a joystick in port 2 moves the map."
+			about: "Will Wright's SimCity as Maxis shipped it for the C64, disk SIMCITY1.1, with its eight scenarios. The cursor keys choose a tool; a joystick in port 2 moves the map.",
+			// The border ($D020) is red while SimCity loads and builds its map, black on its edit screen.
+			ready: (peek) => (peek(0xd020) & 15) === 0
 		}
 	];
 
@@ -89,11 +93,24 @@
 			// A few seconds after the ROMs, the drive has the disk and BASIC says READY.
 			if (++ready < 4) return;
 			done = true;
-			status = `Typing ${load.trim().toUpperCase()}, as you would on a C64. The disk loads in a minute or so, at the 1541's own speed.`;
+			status = `Typing ${load.trim().toUpperCase()}, as you would on a C64, and running it at full speed until ${disk.title.replace(/ for the .*/, '')} is ready.`;
+			// VirtualC64's warp modes: 0 while the drive works, 1 never, 2 always.
+			win.wasm_configure?.('OPT_C64_WARP_MODE', disk.ready ? 2 : 0);
 			win.wasm_auto_type(load);
-			setTimeout(() => (status = ''), 60000);
+			const started = Date.now();
+			const watch = setInterval(() => {
+				const up = disk.ready?.((a) => win.wasm_peek(a)) ?? true;
+				if (!up && Date.now() - started < 120000) return;
+				clearInterval(watch);
+				win.wasm_configure?.('OPT_C64_WARP_MODE', 0);
+				status = up ? `Ready, in ${Math.round((Date.now() - started) / 1000)} seconds. From here the C64 runs at its own speed, and at full speed only while the drive works.` : '';
+				setTimeout(() => (status = ''), 8000);
+			}, 250);
+			stops.push(() => clearInterval(watch));
 		}, 1000);
-		return () => clearInterval(timer);
+		/** @type {(() => void)[]} */
+		const stops = [];
+		return () => (clearInterval(timer), stops.forEach((f) => f()));
 	});
 
 	/** @param {string} id */
@@ -151,7 +168,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="note">Each goes in drive 8 of a fresh C64, a 1541 with Commodore's own drive ROM, and loads as it did: slowly, track by track. Click the screen first, and the keys go to the C64.</p>
+		<p class="note">Each goes in drive 8 of a fresh C64, a 1541 with Commodore's own drive ROM, and loads as it did, track by track, but at full speed until the program is ready. Click the screen first, and the keys go to the C64.</p>
 		<label class="check"><input type="checkbox" checked={joystick} onchange={(e) => setJoystick(e.currentTarget.checked)} /> The arrow keys and space are a joystick in port 2</label>
 		<p class="note">SimCity chooses its tools with the C64's cursor keys and moves its map with the joystick. Changing this loads the disk again.</p>
 	</Outline>
@@ -210,7 +227,8 @@
 <p class="by">
 	<a href="https://dirkwhoffmann.github.io/virtualc64/">VirtualC64</a> by Dirk W. Hoffmann, <a href="https://vc64web.github.io/">vc64web</a> by mithrendal · Commodore 64, 1541 · {disk.title} ({disk.year})
 </p>
-{#if status}<p class="status" aria-live="polite">{status}</p>{/if}
+<!-- Always there, one line high, so the screen doesn't move when the status comes and goes. -->
+<p class="status" aria-live="polite">{status}</p>
 <div class="screen">
 	{#key program}
 		{#if program}<iframe bind:this={frame} src={program} title="vc64web: Commodore 64" allow="autoplay; fullscreen; gamepad" onload={focusScreen}></iframe>{/if}
@@ -233,6 +251,12 @@
 	.status {
 		margin: 0.2rem 0 0.4rem;
 		font-size: 0.85rem;
+	}
+	.status {
+		min-height: 1.3em;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.screen {
 		aspect-ratio: 4 / 3;
