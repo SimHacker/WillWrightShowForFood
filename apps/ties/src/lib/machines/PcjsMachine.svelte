@@ -78,12 +78,14 @@
 	/** SimCity's Red Sheet, for its copy protection question: loaded when its disk is the one running. */
 	/** @type {{ page: number, row: number, col: number, city: string, population: number }[] | null} */
 	let redSheet = $state(null);
+	/** For each number 1 to 12, its quarters drawn black: top left, top right, bottom left, bottom right. @type {number[][]} */
+	let redGlyphs = $state([]);
 	let redFind = $state('');
 	$effect(() => {
 		if (current !== 'simcity-dos' || redSheet) return;
 		fetch('/pcjs/simcity-red-sheet.json')
 			.then((r) => r.json())
-			.then((d) => (redSheet = d.cities))
+			.then((d) => ((redSheet = d.cities), (redGlyphs = d.glyphs?.black ?? [])))
 			.catch(() => {});
 	});
 	const redShown = $derived.by(() => {
@@ -235,18 +237,24 @@
 		</p>
 	</Outline>
 {/snippet}
+{#snippet glyph(/** @type {number} */ n)}
+	{@const q = redGlyphs[n - 1] ?? [0, 0, 0, 0]}
+	<svg class="glyph" viewBox="0 0 2 2" width="18" height="18" role="img" aria-label="{n}"><rect width="2" height="2" fill="#fff" stroke="#888" stroke-width="0.16" />{#each [[0, 0], [1, 0], [0, 1], [1, 1]] as [x, y], i (i)}{#if q[i]}<rect {x} {y} width="1" height="1" fill="#000" />{/if}{/each}</svg>
+{/snippet}
 {#snippet redSheetNode()}
 	<Outline id="{id}-redsheet" opened move={outline.move} title="SimCity's Red Sheet" hint="The answers to its copy protection question: every city, by page, row and column">
 		<p class="note">
 			Now and then SimCity asks for the NAME or the population of the city at a page, row and column of its Red Sheet, the dark red card in the box, printed so it couldn't be photocopied. A wrong answer brings disasters, earthquakes first. Find the city here, and type its name (its first four letters will do) or its population.
 		</p>
+		<p class="note">The question draws the page, row and column as little squares with black quarters. Each stands for a number:</p>
+		<p class="glyphs">{#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}<span>{@render glyph(n)} {n}</span>{/each}</p>
 		<input type="search" placeholder="Find a city, or page row column (2 5 11)" bind:value={redFind} aria-label="Find a city on the Red Sheet" />
 		{#if redSheet}
 			<table class="redsheet">
 				<thead><tr><th>Page</th><th>Row</th><th>Column</th><th>City</th><th>Population</th></tr></thead>
 				<tbody>
 					{#each redShown as c (`${c.page}.${c.row}.${c.col}`)}
-						<tr><td>{c.page}</td><td>{c.row}</td><td>{c.col}</td><td>{c.city}</td><td class="n">{c.population.toLocaleString()}</td></tr>
+						<tr><td>{@render glyph(c.page)} {c.page}</td><td>{@render glyph(c.row)} {c.row}</td><td>{@render glyph(c.col)} {c.col}</td><td>{c.city}</td><td class="n">{c.population.toLocaleString()}</td></tr>
 					{/each}
 				</tbody>
 			</table>
@@ -378,6 +386,15 @@
 	.about {
 		margin-left: 0.4rem;
 		opacity: 0.85;
+	}
+	.glyphs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.9rem;
+		margin: 0.3rem 0;
+	}
+	.glyph {
+		vertical-align: middle;
 	}
 	.redsheet {
 		border-collapse: collapse;
