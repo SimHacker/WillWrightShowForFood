@@ -45,11 +45,12 @@
 	let status = $state('Loading the cartridge.');
 
 	/**
-	 * Speed and the picture: how many NES frames to run for each frame of the display, and how
-	 * often to draw one. Running fast and drawing every few frames gives the CPU the time, and you
-	 * still see what is happening. `max` runs as fast as the page allows.
+	 * Speed and the picture: how fast the NES runs against the clock, 1× being a real NES's 60
+	 * frames a second whatever the display's rate, and how often to draw a frame. Slower than 1×
+	 * makes a fast cursor easier to steer; faster, with fewer frames drawn, lets the city grow
+	 * while you watch. `max` runs as fast as the page allows.
 	 */
-	const SPEEDS = [1, 2, 4, 'max'];
+	const SPEEDS = [0.5, 0.75, 1, 2, 4, 'max'];
 	const DRAWS = [1, 2, 4, 8];
 	const PREF = 'nes-speed';
 	const kept = (() => {
@@ -159,7 +160,7 @@
 					}
 					if (now - timeAt > 1000) {
 						const mhz = (board.cycles - cyclesAt) / ((now - timeAt) * 1000);
-						status = `${(mhz / 1.789773).toFixed(1)}× a real NES · ${speed === 'max' ? 'max' : `${speed}×`}, drawing every ${drawEvery === 1 ? 'frame' : `${drawEvery} frames`} · arrows, X = A, Z = B, Return = Start, Right Shift = Select`;
+						status = `${(mhz / 1.789773).toFixed(2)}× a real NES · ${speed === 'max' ? 'max' : `${speed}×`}, drawing every ${drawEvery === 1 ? 'frame' : `${drawEvery} frames`} · arrows, X = A, Z = B, Return = Start, Right Shift = Select`;
 						cyclesAt = board.cycles;
 						timeAt = now;
 					}
@@ -223,6 +224,31 @@
 		if (letGo.size || keyBits) board.pads[0] = keyBits;
 	}
 
+	/** The battery RAM as a .sav file, the form other NES emulators keep it in. */
+	function exportSave() {
+		const ram = /** @type {any} */ (nes?.mapper)?.prgRam;
+		if (!ram) return;
+		const a = document.createElement('a');
+		a.href = URL.createObjectURL(new Blob([ram], { type: 'application/octet-stream' }));
+		a.download = `${cart.id}.sav`;
+		a.click();
+		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+	}
+	/** A .sav file into the battery RAM, then the cartridge again, so the game reads it as it starts. @param {Event} e */
+	async function importSave(e) {
+		const file = /** @type {HTMLInputElement} */ (e.currentTarget).files?.[0];
+		if (!file) return;
+		const bytes = new Uint8Array(await file.arrayBuffer());
+		const ram = new Uint8Array(0x10000);
+		ram.set(bytes.subarray(0, ram.length));
+		saveSram(ram, cart.id);
+		// Cleaning up the running NES saves its RAM; it is written over by the file's after.
+		const id = cart.id;
+		boot();
+		setTimeout(() => saveSram(ram, id), 0);
+		/** @type {HTMLInputElement} */ (e.currentTarget).value = '';
+	}
+
 	/** @param {string} c */
 	function open(c) {
 		current = c;
@@ -282,7 +308,6 @@
 			window.removeEventListener('pointerdown', point, true);
 		};
 	});
-	const nextSpeed = () => (speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]);
 	const focusScreen = () => ((armed = true), canvas?.focus());
 </script>
 
@@ -290,22 +315,34 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet speedButton(/** @type {boolean} */ compact)}
-	<button type="button" title="How fast the NES runs: 1×, 2×, 4× or as fast as it can. Click for the next" onclick={(e) => (nextSpeed(), e.currentTarget.blur(), focusScreen())}>⏩{compact ? '' : ` ${speed === 'max' ? 'Max' : `${speed}×`}`}</button>
+	<label class="speed" title="How fast the NES runs: 1× is a real NES. Slower makes the cursor easier to steer; faster lets the city grow">⏩{compact ? '' : ' Speed'}
+		<select
+			value={String(speed)}
+			onchange={(e) => {
+				const v = e.currentTarget.value;
+				speed = v === 'max' ? 'max' : Number(v);
+				e.currentTarget.blur();
+				focusScreen();
+			}}
+		>
+			{#each SPEEDS as s (s)}<option value={String(s)}>{s === 'max' ? 'Max' : s === 0.5 ? '½×' : s === 0.75 ? '¾×' : `${s}×`}</option>{/each}
+		</select>
+	</label>
 {/snippet}
 {#snippet howtoNode()}
 	<Outline id="{id}-howto" opened move={outline.move} title="How to play" hint="The keys, the gamepad, speed and the picture">
 		<ul class="note howto">
 			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
 			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
-			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its cities, is kept in this browser. "Reset this machine" on the base pie forgets it.</li>
+			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its city, is kept in this browser. "Reset this machine" on the base pie forgets it. <button type="button" onclick={exportSave}>Download the save</button> <label class="file">Load a save <input type="file" accept=".sav,application/octet-stream" onchange={importSave} /></label> as a .sav file, the form other NES emulators keep it in.</li>
 		</ul>
 		<p class="note">
 			Speed
-			{#each SPEEDS as s (s)}<label class="pick"><input type="radio" name="nes-speed" checked={speed === s} onchange={() => ((speed = s), focusScreen())} /> {s === 'max' ? 'max' : `${s}×`}</label>{/each}
+			{#each SPEEDS as s (s)}<label class="pick"><input type="radio" name="nes-speed" checked={speed === s} onchange={() => ((speed = s), focusScreen())} /> {s === 'max' ? 'max' : s === 0.5 ? '½×' : s === 0.75 ? '¾×' : `${s}×`}</label>{/each}
 			· draw every
 			{#each DRAWS as d (d)}<label class="pick"><input type="radio" name="nes-draw" checked={drawEvery === d} onchange={() => ((drawEvery = d), focusScreen())} /> {d === 1 ? 'frame' : d}</label>{/each}
 		</p>
-		<p class="note">Running fast and drawing every few frames leaves the CPU the time, and you still see the city grow: the same knob as Micropolis's simulation passes per picture.</p>
+		<p class="note">1× is a real NES, 60 frames a second, whatever your display's rate. If the hand moves too fast to steer, ½× or ¾× slows the whole game. Faster, drawing every few frames, leaves the CPU the time and you still see the city grow: the same knob as Micropolis's simulation passes per picture.</p>
 	</Outline>
 {/snippet}
 {#snippet cartsNode()}
@@ -449,6 +486,9 @@
 	}
 	.howto li {
 		margin: 0.2rem 0;
+	}
+	.file input {
+		width: 12rem;
 	}
 	.pick {
 		margin-left: 0.4rem;
