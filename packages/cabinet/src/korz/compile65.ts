@@ -176,7 +176,7 @@ export type Block65 = {
 };
 
 /** A block with its function, kept by entry address. */
-type Built = { readonly fn: Gen; readonly info: Block65 };
+type Built = { readonly fn: Gen; readonly info: Block65; readonly bank: number };
 
 /** Blocks kept before all are dropped and built again as they are run. */
 const MOST = 8192;
@@ -193,6 +193,10 @@ export class Compiler65 {
 	/** The last few drops, newest last. */
 	readonly dropped: Dropped65[] = [];
 	private blocks: (Built | undefined)[] = new Array<Built | undefined>(0x10000).fill(undefined);
+	/** Blocks for the other banks an address has held, by bank × 0x10000 + address. */
+	private readonly banked = new Map<number, Built>();
+	/** Blocks fetched back from another bank instead of being built again. */
+	reused = 0;
 	private held = 0;
 
 	/** How often each address has been come to and not compiled. */
@@ -208,6 +212,7 @@ export class Compiler65 {
 
 	flush(): void {
 		this.blocks.fill(undefined);
+		this.banked.clear();
 		this.held = 0;
 	}
 
@@ -220,6 +225,17 @@ export class Compiler65 {
 	step(until = Infinity): number {
 		const pc = this.cpu.pc & 0xffff;
 		let block = this.blocks[pc];
+		const bankAt = this.cpu.bus.bankAt;
+		if (bankAt) {
+			// The block here was compiled from another bank: set it aside, and bring back this bank's.
+			const bank = bankAt.call(this.cpu.bus, pc);
+			if (block && block.bank !== bank) {
+				this.banked.set(block.bank * 0x10000 + pc, block);
+				block = this.banked.get(bank * 0x10000 + pc);
+				if (block) this.reused += 1;
+				this.blocks[pc] = block;
+			}
+		}
 		if (!block && (this.seen[pc]! < this.after || (this.cpu.bus.single && pc >> 8 === this.cpu.bus.single))) {
 			if (this.seen[pc]! < this.after) this.seen[pc]! += 1;
 			this.cpu.one();
@@ -289,8 +305,9 @@ export class Compiler65 {
 		const hex = entry.toString(16).padStart(4, "0");
 		const source = `"use strict";let seen=${bus.epoch ?? 0};return function(m,perform,interrupt,until){let n=0;${check}const entry=m.pc;for(let spins=0;spins<${STAY};spins++){\n${parts.join("\n")}\nif(m.pc!==entry||m.cycles>=until)return n;}\nreturn n;\n};\n//# sourceURL=korz65/blk-${hex}.js`;
 		const fn = (new Function(source) as () => Gen)();
+		const bank = bus.bankAt ? bus.bankAt(entry) : 0;
 		const info: Block65 = { entry, size: parts.length, source, ops, runs: 0, retired: 0, builtAt: this.cpu.cycles };
 		this.built += 1;
-		return { fn, info };
+		return { fn, info, bank };
 	}
 }

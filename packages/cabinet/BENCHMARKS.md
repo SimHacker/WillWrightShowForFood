@@ -228,22 +228,49 @@ NES, 60 frames a second. Node 20.19, Apple M4 Max, 31 December 2026.
 
 | Run | Times real |
 |---|---:|
-| The city, every frame drawn | 14 to 15× |
-| The same, nothing drawn (a tangent run's numbers only) | 16.7× |
-| Five tangent questions of ten seconds each, the side machine kept warm | 19 to 22× |
+| The city, every frame drawn | 15.7 to 16.1× |
+| The same, nothing drawn (a tangent run's numbers only) | 17.7× |
+| Five tangent questions of ten seconds each, the side machine kept warm | 23.6× |
 
 Drawing nothing leaves the city byte for byte the same in SimCity, which a test checks. A CPU
 profile of the city: the compiler's dispatch between blocks 28 %, the PPU's drawing 17 %, the
-board's reads 9 % and the MMC5's 7 %, compiling 3.5 %. Of 2,794 blocks built in a run, 443 were
-dropped: SimCity calls across banks, and a bank switch changes the code at an address, so its
-block is checked and rebuilt.
+board's reads 9 % and the MMC5's 7 %, compiling 3.5 %.
 
-Keeping the compiler's promise (the bus marks compiled addresses and counts the writes that change
-them, moving the count on a bank switch only when the bank changes) and copying only what changed
-into a tangent machine are both in place, and made no measurable difference here: the code is in
-the cartridge's ROM, which a restore never touches. They matter on a machine whose code is in RAM.
-What would: blocks kept for each bank, so a far call doesn't rebuild what it left, and fewer, longer
-blocks.
+### Blocks kept for each bank
+
+SimCity calls across the MMC5's banks, and a bank switch changes the code at an address. Before the
+compiler knew about banks, a run built 2,794 blocks and dropped 443 of them: each far call found
+the other bank's block at its address, failed its check, and built it again. The bus now says which
+bank is at an address (`Bus.bankAt`), and each block remembers the bank it was compiled from. The
+compiler's table of 65,536 entries holds the block for the bank there now; when the bank differs,
+that block is set aside in a map keyed by bank × 65,536 + address, and the right one comes back
+from it. The lookup in the common case is the one array read it always was, plus a call to
+`bankAt`.
+
+| The same run | Built | Dropped | Brought back from another bank |
+|---|---:|---:|---:|
+| One table for every bank | 2,794 | 443 | — |
+| Blocks kept for each bank | 2,454 | 0 | 668 |
+
+That is the city about a tenth faster above, and the tangent questions gain the most, 19 to 22× before
+and 23.6× now, since their side machine switches banks as often and has less time to warm up.
+
+### Pulling state from the live machine
+
+A tangent run brings its side machine up to date before each question. Saving a snapshot of the
+live machine and loading it copies out the whole state first, the MMC5's 64K of RAM with it. Pulling
+reads straight from the live machine (`Nes.pull`, `NesMachine.pull`, which `Tangent` uses when a
+machine has it). Both write only the RAM that differs and keep the compiled code unless what it came
+from changed, so the side machine's code stays warm either way: in 200 takes two frames apart, the
+code's count moved between 0 and 12 times, and no block was dropped.
+
+| Bringing the side machine up to date | Each take |
+|---|---:|
+| Save the live machine, load the snapshot | 40 to 43 µs |
+| Pull from the live machine | 16 to 20 µs |
+
+Against a question of even five frames, 3 to 6 ms, either is small. Pulling matters for many short
+questions, such as a preview that asks one frame ahead for each of a dozen choices.
 
 ## SPARCstation 1
 

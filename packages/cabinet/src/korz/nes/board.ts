@@ -62,6 +62,13 @@ export class Nes implements Bus {
 	 */
 	readonly compiled = new Uint8Array(0x10000);
 	epoch = 0;
+	/**
+	 * Which bank is at an address (Bus.bankAt): the compiler keeps a block for each bank, so the
+	 * game's far calls between ROM banks reuse their code instead of building it again.
+	 */
+	bankAt(addr: number): number {
+		return this.mapper.bankAt ? this.mapper.bankAt(addr) : 0;
+	}
 	/** The PPU and the APU's registers and the mapper's: no code runs there. */
 	readonly unpromised = [0x2000, 0x6000] as const;
 
@@ -170,34 +177,72 @@ export class Nes implements Bus {
 		};
 	}
 
+	/**
+	 * Another machine's state taken in place, read straight from it: nothing is copied out first, and
+	 * as in `restore`, only RAM that differs is written and the compiled code is spared unless a byte
+	 * it came from changed or the banks did. A tangent machine kept beside a live one calls this
+	 * before each question. Restoring a snapshot never touches code; pulling from another machine
+	 * could, and this is the gentle way to do it.
+	 */
+	pull(cpu: M6502, from: Nes, fromCpu: M6502): void {
+		cpu.restore(fromCpu.state());
+		this.cycles = from.cycles;
+		const touched = this.takeRam(from.ram);
+		this.ciram.ram.set(from.ciram.ram);
+		this.ppu.pull(from.ppu);
+		this.takeMapper(touched, from.mapper, () => (this.mapper.pull ? this.mapper.pull(from.mapper) : this.mapper.restore(from.mapper.state())));
+		this.apu.set(from.apu);
+		this.pads[0] = from.pads[0]!;
+		this.pads[1] = from.pads[1]!;
+		this.shift[0] = from.shift[0]!;
+		this.shift[1] = from.shift[1]!;
+		this.strobe = from.strobe;
+		this.frameIrq = from.frameIrq;
+		this.frameCycles = from.frameCycles;
+	}
+
+	/** RAM copied where it differs; true if a byte that compiled code came from changed. */
+	private takeRam(from: Uint8Array): boolean {
+		let touched = false;
+		const ram = this.ram;
+		const c = this.compiled;
+		for (let i = 0; i < 0x800; i++) {
+			const v = from[i]!;
+			if (ram[i] === v) continue;
+			ram[i] = v;
+			if (c[i] || c[i | 0x800] || c[i | 0x1000] || c[i | 0x1800]) touched = true;
+		}
+		return touched;
+	}
+
+	/**
+	 * The mapper's state put in by `put`, and the epoch moved if the code may have changed: the banks
+	 * did, or code was compiled from the cartridge's RAM at $6000 and that RAM changed.
+	 */
+	private takeMapper(touched: boolean, from: Mapper | null, put: () => void): void {
+		const banks = this.mapper.bankKey?.();
+		const prgRam = (this.mapper as { prgRam?: Uint8Array }).prgRam;
+		const c = this.compiled;
+		let codeInRam = false;
+		if (!touched && prgRam) for (let a = 0x6000; a < 0x8000 && !codeInRam; a++) if (c[a]) codeInRam = true;
+		const otherRam = from ? (from as { prgRam?: Uint8Array }).prgRam : undefined;
+		const ramBefore = codeInRam && prgRam && !otherRam ? prgRam.slice() : null;
+		if (codeInRam && prgRam && otherRam) for (let i = 0; i < prgRam.length && !touched; i++) if (prgRam[i] !== otherRam[i]) touched = true;
+		put();
+		if (banks === undefined || banks !== this.mapper.bankKey?.()) touched = true;
+		else if (ramBefore && prgRam) for (let i = 0; i < prgRam.length && !touched; i++) if (prgRam[i] !== ramBefore[i]) touched = true;
+		if (touched) this.epoch++;
+	}
+
 	restore(cpu: M6502, s: NesSnapshot): void {
 		cpu.restore(s.cpu);
 		this.cycles = s.cycles;
 		// Only what changed is copied, and the compiled code is spared unless a byte it came from
 		// changed or the banks did: a tangent machine brought up to date keeps its code warm.
-		let touched = false;
-		const ram = this.ram;
-		const c = this.compiled;
-		for (let i = 0; i < 0x800; i++) {
-			const v = s.ram[i]!;
-			if (ram[i] === v) continue;
-			ram[i] = v;
-			if (c[i] || c[i | 0x800] || c[i | 0x1000] || c[i | 0x1800]) touched = true;
-		}
+		const touched = this.takeRam(s.ram);
 		this.ciram.ram.set(s.ciram);
 		this.ppu.restore(s.ppu);
-		const banks = this.mapper.bankKey?.();
-		const prgRam = (this.mapper as { prgRam?: Uint8Array }).prgRam;
-		const ramBefore = prgRam && !touched ? prgRam.slice(0, 0x10000) : null;
-		this.mapper.restore(s.mapper);
-		if (banks === undefined || banks !== this.mapper.bankKey?.()) touched = true;
-		else if (ramBefore && prgRam) {
-			// Code run from the cartridge's RAM, at $6000: a change there counts if any of it was compiled.
-			let codeInRam = false;
-			for (let a = 0x6000; a < 0x8000 && !codeInRam; a++) if (c[a]) codeInRam = true;
-			if (codeInRam) for (let i = 0; i < prgRam.length && !touched; i++) if (prgRam[i] !== ramBefore[i]) touched = true;
-		}
-		if (touched) this.epoch++;
+		this.takeMapper(touched, null, () => this.mapper.restore(s.mapper));
 		this.apu.set(s.apu);
 		s.pads.forEach((v, i) => (this.pads[i] = v));
 		s.shift.forEach((v, i) => (this.shift[i] = v));

@@ -11,6 +11,11 @@ export interface Restorable<S> {
 	save(): S;
 	/** That state put back, in place. */
 	load(state: S): void;
+	/**
+	 * Another machine's state taken in place, read straight from it, if the machine can: no copy is
+	 * made first, and the code compiled on this one is kept unless what it came from changed.
+	 */
+	pull?(from: this): void;
 }
 
 export class Tangent<M extends Restorable<S>, S> {
@@ -19,18 +24,23 @@ export class Tangent<M extends Restorable<S>, S> {
 
 	constructor(readonly side: M) {}
 
+	/** The live machine's state brought over: pulled straight across if the machine can, else saved and loaded. */
+	private take(live: M): void {
+		if (this.side.pull) this.side.pull(live);
+		else this.side.load(live.save());
+	}
+
 	/** Ask the program a question in a universe that collapses when it returns. */
-	ask<R>(live: Restorable<S>, question: (side: M) => R): R {
-		this.side.load(live.save());
+	ask<R>(live: M, question: (side: M) => R): R {
+		this.take(live);
 		this.asked++;
 		return question(this.side);
 	}
 
 	/** Several questions from the same moment, each from the live state as it was when asked. */
-	askAll<R>(live: Restorable<S>, questions: ((side: M) => R)[]): R[] {
-		const at = live.save();
+	askAll<R>(live: M, questions: ((side: M) => R)[]): R[] {
 		return questions.map((q) => {
-			this.side.load(at);
+			this.take(live);
 			this.asked++;
 			return q(this.side);
 		});

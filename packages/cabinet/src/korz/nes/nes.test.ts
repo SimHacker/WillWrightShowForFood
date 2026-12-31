@@ -159,3 +159,32 @@ test("a tangent run captures SimCity's Graphs window without touching the live g
 	assert.ok(differ > 10000, `the Graphs window is in the tangent's picture (${differ} pixels differ)`);
 	assert.equal(tangent.asked, 1);
 });
+
+test("pulling state from another machine ends where loading its snapshot does, and keeps compiled code", { skip: !existsSync(SIMCITY) && "no simcity-nes.nes (nes-carts.sh)" }, () => {
+	const file = new Uint8Array(readFileSync(SIMCITY));
+	const live = boot(file);
+	live.frames(300);
+	for (const [bits, n] of [[8, 6], [0, 60], [8, 6], [0, 120], ...Array.from({ length: 8 }, () => [[1, 6], [0, 30]]).flat(), [0, 200]] as [number, number][]) {
+		live.nes.pads[0] = bits;
+		live.frames(n);
+	}
+	const liveMachine = new NesMachine(live.nes, live.cpu, "simcity-nes");
+	const a = boot(file);
+	const b = boot(file);
+	const pulled = new NesMachine(a.nes, a.cpu, "simcity-nes");
+	const loaded = new NesMachine(b.nes, b.cpu, "simcity-nes");
+	let epochs = 0;
+	for (let i = 0; i < 4; i++) {
+		live.frames(20);
+		const before = a.nes.epoch;
+		pulled.pull(liveMachine);
+		if (i > 0) epochs += a.nes.epoch - before;
+		loaded.load(liveMachine.save());
+		pulled.frames(60);
+		loaded.frames(60);
+		assert.deepEqual(a.nes.ram, b.nes.ram);
+		assert.deepEqual(a.nes.ppu.pixels, b.nes.ppu.pixels);
+		assert.deepEqual((a.nes.mapper as unknown as { prgRam: Uint8Array }).prgRam, (b.nes.mapper as unknown as { prgRam: Uint8Array }).prgRam);
+	}
+	assert.ok(epochs <= 3, `the epoch moved ${epochs} times in 3 pulls`);
+});

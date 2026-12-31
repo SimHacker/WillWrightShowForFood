@@ -53,11 +53,15 @@ export interface Mapper {
 	spriteSize?(tall: boolean): void;
 	/** What decides which ROM the CPU sees where, as a string, so a restore can tell whether the banks changed. */
 	bankKey?(): string;
+	/** Which bank is at a CPU address, as a small number (ROM's 8K bank, or 0x80 + a RAM bank); 0 where nothing banks. */
+	bankAt?(addr: number): number;
 	/** How many writes so far changed the CPU's banks; the board compares it around each write. */
 	readonly bankChanges?: number;
 	/** Its registers and RAM, for a snapshot: plain numbers and byte arrays. */
 	state(): Record<string, unknown>;
 	restore(s: Record<string, unknown>): void;
+	/** Another mapper's state (of the same kind) taken in place, read straight from it, for a tangent run. */
+	pull?(from: Mapper): void;
 }
 
 /** CIRAM, the console's own 2K of nametable RAM, mirrored as the cartridge wires it. */
@@ -112,5 +116,10 @@ export class Nrom implements Mapper {
 	restore(s: Record<string, unknown>): void {
 		this.prgRam.set(s.prgRam as Uint8Array);
 		if (s.chr) this.cart.chr.set(s.chr as Uint8Array);
+	}
+	pull(from: Mapper): void {
+		const other = from as Nrom;
+		this.prgRam.set(other.prgRam);
+		if (this.cart.chrRam) this.cart.chr.set(other.cart.chr);
 	}
 }

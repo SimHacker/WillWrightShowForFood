@@ -83,6 +83,13 @@ export class Mmc5 implements Mapper {
 		return { rom, at: base + within };
 	}
 
+	/** Which 8K bank is at an address: ROM banks as they are, RAM banks with 0x80 added; 0 below $6000. */
+	bankAt(addr: number): number {
+		if (addr < 0x6000) return 0;
+		const { rom, at } = this.prgAt(addr);
+		return rom ? (at % this.cart.prg.length) >> 13 : 0x80 | ((at & 0xffff) >> 13);
+	}
+
 	cpuRead(addr: number): number {
 		if (addr >= 0x6000) {
 			const { rom, at } = this.prgAt(addr);
@@ -219,6 +226,13 @@ export class Mmc5 implements Mapper {
 			counter: this.counter, mulA: this.mulA, mulB: this.mulB, tall: this.tall, exram: this.exram.slice(), prgRam: this.prgRam.slice(),
 			chr: this.cart.chrRam ? this.cart.chr.slice() : null,
 		};
+	}
+
+	/** Another MMC5's state taken in place: its fields have the names a snapshot's do, so it is read as one. */
+	pull(from: Mapper): void {
+		const other = from as Mmc5;
+		this.restore(other as unknown as Record<string, unknown>);
+		if (this.cart.chrRam) this.cart.chr.set(other.cart.chr);
 	}
 
 	restore(s: Record<string, unknown>): void {

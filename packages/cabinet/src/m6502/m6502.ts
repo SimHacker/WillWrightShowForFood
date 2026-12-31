@@ -44,6 +44,12 @@ export interface Bus {
 	 */
 	readonly compiled?: Uint8Array;
 	epoch?: number;
+	/**
+	 * Which bank of memory is at an address, as a small number, for a bus that banks (a cartridge's
+	 * mapper): the compiler keeps a block for each bank an address holds, so a far call doesn't
+	 * rebuild the code it left. 0 where nothing banks.
+	 */
+	bankAt?(addr: number): number;
 	/** The addresses outside the promise, where reads have effects: [from, to). The Apple's $C000–$CFFF if not given. */
 	readonly unpromised?: readonly [number, number];
 	/** A page the compiler leaves alone, `$C7` for `$C700`–`$C7FF`: after each instruction there, `step` returns. 0 for none. */

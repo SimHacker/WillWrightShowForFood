@@ -141,10 +141,20 @@ evaluation, and keeps them current beside the screen.
 The NES bus keeps the compiler's promise: it marks each address an opcode was compiled from and
 moves its count on a write there, or when a mapper write really changes the banks. A restore copies
 only the bytes that changed and moves the count only if one was compiled from, or the banks
-differ, so a tangent machine brought up to date keeps its compiled code. On the NES that changes
-little, since its code is in ROM ([BENCHMARKS.md](BENCHMARKS.md#nes)); on a machine with code in RAM
-it is the difference. A tangent that wants only numbers can also turn the picture off
-(`ppu.draw = false`), about 10 % faster for SimCity, the city the same.
+differ, so a tangent machine brought up to date keeps its compiled code.
+
+Restoring a snapshot never touches code, since the code is in the cartridge's ROM. Bringing a
+machine up to date from another live one could, so the side machine pulls instead
+(`NesMachine.pull`): it reads the other machine's RAM, PPU and mapper straight across, with nothing
+copied out first, writes only what differs, and moves the count only if compiled code came from a
+byte that changed, or the banks did. `Tangent` pulls when a machine can and loads a snapshot when
+it can't.
+
+The compiler keeps a block for each bank an address holds (`Bus.bankAt`, which the MMC5 answers
+with the 8K bank at an address). SimCity's far calls between banks used to drop and rebuild the
+code they left; now they bring it back. A tangent that wants only numbers can also turn the picture
+off (`ppu.draw = false`), about 10 % faster for SimCity, the city the same. The numbers are in
+[BENCHMARKS.md](BENCHMARKS.md#nes).
 
 ## Not yet
 

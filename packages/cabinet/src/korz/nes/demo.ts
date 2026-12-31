@@ -114,6 +114,10 @@ export class NesMachine {
 	load(s: NesSnapshot): void {
 		this.nes.restore(this.cpu, s);
 	}
+	/** Another machine's state taken in place, read straight from it (Nes.pull), for a tangent run. */
+	pull(from: NesMachine): void {
+		this.nes.pull(this.cpu, from.nes, from.cpu);
+	}
 	/** Run whole frames, with the controller as `pads` says for each (by default, nothing held). */
 	frames(n: number, pads: (frame: number) => number = () => 0): void {
 		for (let i = 0; i < n; i++) {

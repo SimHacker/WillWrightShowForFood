@@ -330,6 +330,11 @@ export class Ppu {
 		this.mapper.spriteSize?.((this.ctrl & 0x20) !== 0);
 	}
 
+	/** Another PPU's state taken in place, read straight from it, with nothing copied out first. */
+	pull(from: Ppu): void {
+		this.restore(from as unknown as PpuState);
+	}
+
 	/** One OAM DMA: 256 bytes from the CPU's page. */
 	dma(bytes: Uint8Array): void {
 		for (let i = 0; i < 256; i++) this.oam[(this.oamAddr + i) & 0xff] = bytes[i]!;
