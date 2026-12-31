@@ -12,6 +12,7 @@
  *   $059C  the setup screen showing: 2 is a name being typed
  *   $06DE  which name: 0 the city's, 1 the favorite word
  *   $06D2  $06D3  the hand's column (0–11) and row (0–3) on the grid
+ *   $00BA  $00BB  in the city, the hand's x and y + 1 on the screen, and $004F, $0050 where it is drawn
  *
  * The hand's place on the screen ($06CC, $06CE) the game works out from those every frame.
  */
@@ -20,6 +21,11 @@
 export const GAME_STATE = 0x583;
 export const IN_CITY = 2;
 export const SETUP_SCREEN = 0x59c;
+/** In the city, the hand's place: where it is ($BA, $BB is y + 1) and where it is drawn ($4F, $50). */
+export const CITY_HAND_X = 0xba;
+export const CITY_HAND_Y = 0xbb;
+export const CITY_HAND_DRAWN_X = 0x4f;
+export const CITY_HAND_DRAWN_Y = 0x50;
 export const NAME_SCREEN = 2;
 export const WHICH_NAME = 0x6de;
 export const HAND_COLUMN = 0x6d2;
@@ -146,8 +152,31 @@ export class Steer {
 	/** The direction tapped last, as pad bits. */
 	dir = 0;
 
+	/**
+	 * Straight there: the hand's place written into RAM, then A, two frames later, once the game has
+	 * drawn it there. For where the game keeps the hand's place as a place (the city).
+	 * @param {number} x @param {number} y @param {(addr: number, value: number) => void} poke
+	 */
+	jump(x, y, poke) {
+		this.go(x, y);
+		const t = /** @type {{ x: number, y: number }} */ (this.target);
+		const hx = Math.max(0, Math.min(255, Math.round(t.x)));
+		const hy = Math.max(0, Math.min(238, Math.round(t.y)));
+		poke(CITY_HAND_X, hx);
+		poke(CITY_HAND_Y, hy + 1);
+		poke(CITY_HAND_DRAWN_X, hx);
+		poke(CITY_HAND_DRAWN_Y, hy);
+		this.pressing = 1;
+		this.dir = 0x01;
+		this.gap = 2;
+		this.hold = 0;
+		this.armedPress = true;
+	}
+	armedPress = false;
+
 	/** @param {number} x @param {number} y */
 	go(x, y) {
+		this.armedPress = false;
 		// The hand's sprite is placed by its top left, near its fingertip.
 		this.target = { x: x - 2, y: y - 2 };
 		this.step = 0;
@@ -165,6 +194,14 @@ export class Steer {
 	frame(oam) {
 		const t = this.target;
 		if (!t) return -1;
+		if (this.armedPress) {
+			// After the jump: wait for the game to draw the hand there, then press A.
+			if (this.gap > 0) return this.gap--, 0;
+			this.armedPress = false;
+			this.hold = 3;
+			this.gap = 3;
+			return 0;
+		}
 		if (this.hold > 0) return this.hold--, this.dir;
 		if (this.gap > 0) return this.gap--, 0;
 		if (this.pressing) {
@@ -259,5 +296,5 @@ export const WORDS = [
 	{ label: 'Hacker words', about: 'From the old machines and their games', words: ['FOOBAR', 'KLUDGE', 'CRUFT', 'GRONK', 'FROTZ', 'PLUGH', 'ZORK', 'QUUX'] },
 	{ label: 'Food', about: 'A city has to eat', words: ['PIZZA', 'PIE', 'TACO', 'SUSHI', 'BAGEL', 'NOODLES', 'DUMPLING', 'CUPCAKE'] },
 	{ label: 'Critters', about: 'Bleps and sploots', words: ['BLEP', 'SPLOOT', 'KITTEN', 'WOMBAT', 'NARWHAL', 'PLATYPUS', 'CAPYBARA', 'AXOLOTL'] },
-	{ label: 'Machines', about: 'From the Machine Room', words: ['NEWS', 'HYPERLOOK', 'HYPERTIES', 'PDP-10', 'APPLE II', 'C64', 'NES', 'SPARC'] }
+	{ label: 'People', about: 'First names: SimCity’s makers, and more', words: ['WILL', 'JEFF', 'SHIGERU', 'SOYO', 'FRED', 'DON', 'CASSIDY', 'PARKER'] }
 ];

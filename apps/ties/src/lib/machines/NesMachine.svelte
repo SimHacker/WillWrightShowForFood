@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { GAME_STATE, IN_CITY, NAMES, WORDS, NameAngel, Steer, TOOLS, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
+	import { GAME_STATE, IN_CITY, NAMES, WORDS, NameAngel, Steer, TOOLS, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
@@ -340,6 +340,10 @@
 	let asking = $state(false);
 	let askingWhich = $state(0);
 	let typed = $state('');
+	/** A text field on the name screens, for dictation; typing on the screen needs none. Kept in this browser. */
+	const DICTATE = 'nes-name-field';
+	let dictation = $state(globalThis.localStorage?.getItem(DICTATE) === 'on');
+	$effect(() => globalThis.localStorage?.setItem(DICTATE, dictation ? 'on' : 'off'));
 	/** @type {HTMLInputElement | null} */
 	let nameField = $state(null);
 	/**
@@ -361,10 +365,15 @@
 				return;
 			}
 		}
-		// Anywhere else in SimCity: a button there, pressed, the hand steered to it.
-		if (cart.id === 'simcity-nes' && canvas && !player) {
+		// Anywhere else in SimCity: a button there, pressed. In the city the hand jumps there, if
+		// the instant hand is on; elsewhere, or with it off, it is steered there with the pad.
+		if (cart.id === 'simcity-nes' && canvas && !player && nes) {
 			const r = canvas.getBoundingClientRect();
-			steer.go(((e.clientX - r.left) / r.width) * WIDTH, ((e.clientY - r.top) / r.height) * HEIGHT);
+			const x = ((e.clientX - r.left) / r.width) * WIDTH;
+			const y = ((e.clientY - r.top) / r.height) * HEIGHT;
+			const board = nes;
+			if (instantHand && board.ram[GAME_STATE] === IN_CITY) steer.jump(x, y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
+			else steer.go(x, y);
 		}
 		focusScreen();
 	}
@@ -376,7 +385,15 @@
 	let pieAt = $state(null);
 	const toolItem = (/** @type {keyof typeof TOOLS} */ k) => {
 		const t = TOOLS[k];
-		return { label: t.label, about: t.about, action: () => steer.go(t.x, t.y) };
+		return {
+			label: t.label,
+			about: t.about,
+			action: () => {
+				const board = nes;
+				if (instantHand && board) steer.jump(t.x, t.y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
+				else steer.go(t.x, t.y);
+			}
+		};
 	};
 	const toolsPie = pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'SimCity tools' }, [
 		toolItem('roads'),
@@ -399,9 +416,9 @@
 			typed = sent = n;
 		}
 	});
-	const namesPie = pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'Names' }, [
+	/** The city's name: city names only. The favorite word has its own pie. */
+	const namesPie = pie({ count: 4, center: { radius: 14 }, labels: { radius: 72 }, label: 'City names' }, [
 		...NAMES.own.map(nameItem),
-		{ label: 'People', about: 'First names of the people who made SimCity, and more', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'People' }, NAMES.people.map(nameItem)) },
 		{ label: 'Cities', about: 'The scenarios’ cities and some famous ones', submenu: pie({ count: 12, center: { radius: 14 }, labels: { radius: 92 }, label: 'Cities' }, NAMES.cities.map(nameItem)) },
 		{ label: 'City library', about: 'The cities that come with Micropolis', submenu: pie({ count: 12, center: { radius: 14 }, labels: { radius: 92 }, label: 'City library' }, NAMES.library.map(nameItem)) }
 	]);
@@ -422,6 +439,10 @@
 		e.preventDefault();
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, pressed: e.buttons !== 0 };
 	}
+	/** In the city, the hand jumps to a click instead of being steered there. Kept in this browser. */
+	const INSTANT = 'nes-instant-hand';
+	let instantHand = $state(globalThis.localStorage?.getItem(INSTANT) !== 'off');
+	$effect(() => globalThis.localStorage?.setItem(INSTANT, instantHand ? 'on' : 'off'));
 	/** The pies say what was chosen, unless turned off. */
 	const TALK = 'nes-pie-talk';
 	let talk = $state(globalThis.localStorage?.getItem(TALK) !== 'off');
@@ -491,7 +512,7 @@
 			asking = now;
 			askingWhich = which;
 			typed = sent = '';
-			if (now) tick().then(() => nameField?.focus());
+			if (now) tick().then(() => (dictation ? nameField?.focus() : focusScreen()));
 		}
 	}
 	let keyBits = 0;
@@ -501,6 +522,16 @@
 	const letGo = new Map();
 	/** @param {KeyboardEvent} e @param {boolean} down */
 	function key(e, down) {
+		// On a name screen, what you type goes to the game's grid: letters and digits, Return its
+		// END, Backspace its arrow. The arrows and the controller's keys still move the hand.
+		if (asking && !e.metaKey && !e.ctrlKey && !e.altKey) {
+			const k = e.key === 'Enter' ? '\n' : e.key === 'Backspace' ? '\b' : e.key.length === 1 ? e.key : '';
+			if (k && keyFor(k)) {
+				e.preventDefault();
+				if (down) angel.type(k);
+				return;
+			}
+		}
 		if (e.code === 'Escape' && down && player) {
 			e.preventDefault();
 			stopDemo(true);
@@ -638,7 +669,8 @@
 	<Outline id="{id}-howto" opened move={outline.move} title="How to play" hint="The keys, the gamepad, speed and the picture">
 		<ul class="note howto">
 			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
-			<li><strong>Click to press:</strong> click a button or a place on the screen, and the angel moves the hand there and presses A: menus, the tools, the map. On the name screens, type or dictate into the field that comes up, or click the game's keys.</li>
+			<li><strong>Names:</strong> on the name screens, just type: the angel puts the hand on each letter of the game's keyboard and presses A, Return is END and Backspace its arrow. There X and Z are letters; everywhere else they are A and B. You can also click the game's keys, or right-click for a pie of names. <label class="pick"><input type="checkbox" bind:checked={dictation} /> A text field to dictate into</label></li>
+			<li><strong>Click to press:</strong> click a button or a place on the screen, and the angel moves the hand there and presses A: menus, the tools, the map. <label class="pick"><input type="checkbox" bind:checked={instantHand} /> In the city the hand jumps there at once</label>; off, you watch it steered.</li>
 			<li><strong>Pies:</strong> the right button gives the pie for what the game is doing. In the city, SimCity's tools, with the zones and the city's services in pies of their own: a choice picks that tool in the panel for you. On the city's name screen, names to type and enter: SimCity's people, its scenarios' cities and famous ones, and the Micropolis city library. On the favorite word's, eight kinds of words: cheats, the Sim games, Maxis in-jokes, disasters, hacker words, food, critters and machines. <label class="pick"><input type="checkbox" bind:checked={talk} /> The pies say what you choose</label></li>
 			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
 			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its city, is kept in this browser. "Reset this machine" on the base pie forgets it. <button type="button" onclick={exportSave}>Download the save</button> <label class="file">Load a save <input type="file" accept=".sav,application/octet-stream" onchange={importSave} /></label> as a .sav file, the form other NES emulators keep it in.</li>
@@ -759,7 +791,7 @@
 	The Korz NES · Nintendo Entertainment System, MMC5 · {cart.title} ({cart.year}), recovered by the <a href="https://gamehistory.org/simcity/">Video Game History Foundation</a>
 </p>
 <p class="status" aria-live="polite">{status}</p>
-{#if asking}
+{#if asking && dictation}
 	<p class="ask">
 		<label>{promptFor(askingWhich)}: <input bind:this={nameField} bind:value={typed} maxlength="10" autocomplete="off" spellcheck="false" onkeydown={nameKey} oninput={nameInput} /></label>
 		<span class="hint">Type or dictate it, or click the game's keys: the angel puts the hand on each and presses A. Return is END.</span>
