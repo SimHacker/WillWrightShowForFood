@@ -129,6 +129,12 @@ difference matters:
   edit them by hand. The file system becomes a detailed, editable cache of the concepts you got
   from latent space, and the home of the ones only you have. A file is explicit, versioned and
   checkable; a name is fuzzy and can be wrong, so what has to be right goes in files.
+- **A skill can be a parent.** Put a skill's name or path in a parent list and the file or folder
+  becomes an instance of that skill: the skill is its prototype, and it says only what's its own.
+  A folder that inherits from `research-notebook` is a research notebook. That is prototypes, as
+  in Self, and it can also act like classes and instances, as in class-based object-oriented
+  programming, without being limited to them: any instance can add to what it inherited, or
+  override it, and can itself be the parent of the next.
 - **A file is a thing in a room.** A YAML file for an object says what it is and what it
   advertises; the room lists its objects.
 - **A room names its skills.** `skills: [summarize, no-ai-slop]` in an archive's `ROOM.yml` tells
