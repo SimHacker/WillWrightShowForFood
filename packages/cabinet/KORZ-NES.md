@@ -95,10 +95,14 @@ ways:
   value, crime, pollution, population density and growth, police and fire coverage) and the
   76 × 76 city map are arrays in the game's RAM. The angel reads them and draws them itself, at
   full resolution, live, without opening anything.
-- **From a fork, captured.** For a window easier to capture than to compute, the angel snapshots
-  the machine, runs a second Korz NES from it out of sight, opens the window there, takes the
-  frame, and drops the copy. The game being played is not touched and never shows the window. The
-  NES is deterministic, so the copy shows what the window would have shown.
+- **From a capture machine.** For a window easier to capture than to compute, the page keeps a
+  second Korz NES out of sight for as long as it is open. To take a window it copies the live
+  machine's state into it, in place, as restoring a snapshot does (about 70K of RAM and
+  registers), opens the window there with the controller, takes the frame, and loads the live
+  state again for the next one, so several windows show the same moment. The capture machine's
+  6502 keeps its compiled code from one capture to the next, and the game being played is never
+  touched and never shows the window. The NES is deterministic, so what the capture machine shows
+  is what the window would have shown.
 
 That is Morgan Dixon and James Fogarty's Prefab
 ([characters/morgan-dixon](../../characters/morgan-dixon/), [characters/james-fogarty](../../characters/james-fogarty/)),
