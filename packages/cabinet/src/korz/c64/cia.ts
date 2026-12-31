@@ -11,7 +11,7 @@
  * the Lorenz tests in stage 4.
  */
 
-/** What the CIA reads on a port's input pins: the bits its DDR leaves as inputs. */
+/** What pulls a port's pins low from outside (0 bits), given what the CIA itself drives: a wired AND with its own outputs. */
 export type PortIn = (port: 0 | 1, driven: number) => number;
 
 export type CiaState = {
@@ -132,8 +132,10 @@ export class Cia {
 	/** A register, without side effects: what a read would return. */
 	peek(reg: number): number {
 		switch (reg & 15) {
-			case 0: return (this.pra & this.ddra) | (this.portIn(0, this.pra | ~this.ddra) & ~this.ddra & 0xff);
-			case 1: return (this.prb & this.ddrb) | (this.portIn(1, this.prb | ~this.ddrb) & ~this.ddrb & 0xff);
+			// A pin reads low when the CIA drives it low or something outside pulls it low: the
+			// joystick on CIA 1's port A pulls down even the lines the keyboard scan drives high.
+			case 0: return (this.pra | ~this.ddra) & this.portIn(0, this.pra | ~this.ddra) & 0xff;
+			case 1: return (this.prb | ~this.ddrb) & this.portIn(1, this.prb | ~this.ddrb) & 0xff;
 			case 2: return this.ddra;
 			case 3: return this.ddrb;
 			case 4: return this.ta & 0xff;

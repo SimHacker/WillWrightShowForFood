@@ -55,24 +55,45 @@
 	let status = $state('');
 
 	/**
-	 * The joystick: off, the arrow keys are the C64's own cursor keys, which SimCity uses to choose a
-	 * tool; on, the arrow keys and space are a joystick in port 2, which moves its map. Kept in this
-	 * browser; changing it loads the disk again.
+	 * The arrow keys: the joystick in port 2 (with Space its fire button), which moves SimCity's map
+	 * box and its cursor, or the C64's own cursor keys, which choose a tool. Tab switches between
+	 * them, as does the toolbar's button, at once: vc64web reads its `port2` on every key, so no
+	 * reload. Kept in this browser.
 	 */
 	const JOYSTICK = 'c64-joystick';
-	let joystick = $state(globalThis.localStorage?.getItem(JOYSTICK) === 'on');
+	let joystick = $state(globalThis.localStorage?.getItem(JOYSTICK) !== 'off');
+	const arrowsSay = () => (joystick ? 'Arrows and Space: the joystick in port 2. Tab: the arrows choose a tool.' : 'Arrows: the C64 cursor keys, choosing a tool. Tab: the arrows are the joystick.');
 	/** @param {boolean} on */
 	function setJoystick(on) {
 		joystick = on;
 		globalThis.localStorage?.setItem(JOYSTICK, on ? 'on' : 'off');
-		boot();
+		const win = /** @type {any} */ (frame?.contentWindow);
+		if (win) win.port2 = on ? 'keys' : 'none';
+		status = arrowsSay();
+	}
+	/** In the frame: Tab switches what the arrows do, and stays in the C64 instead of moving the focus. */
+	function wireFrame() {
+		const win = /** @type {any} */ (frame?.contentWindow);
+		if (!win) return;
+		win.port2 = joystick ? 'keys' : 'none';
+		win.addEventListener(
+			'keydown',
+			(/** @type {KeyboardEvent} */ e) => {
+				if (e.key !== 'Tab' || e.repeat) return;
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				setJoystick(!joystick);
+			},
+			true
+		);
+		win.focus();
 	}
 
 	/** A new address each time a disk loads, so each loads into a fresh C64. */
 	let program = $state('');
 	let generation = 0;
 	function boot() {
-		const settings = { url: `/packs/c64/disks/${disk.id}.d64`, roms_zip_url: '/vc64web/roms/commodore.zip', navbar: false, dialog_on_disk: false, dialog_on_missing_roms: false, ...(joystick ? { port2: true } : {}) };
+		const settings = { url: `/packs/c64/disks/${disk.id}.d64`, roms_zip_url: '/vc64web/roms/commodore.zip', navbar: false, dialog_on_disk: false, dialog_on_missing_roms: false };
 		program = `/vc64web/index.html?boot=${++generation}#${encodeURIComponent(JSON.stringify(settings))}`;
 		status = `Turning on the C64 and putting ${disk.title} in drive 8.`;
 	}
@@ -103,8 +124,7 @@
 				if (!up && Date.now() - started < 120000) return;
 				clearInterval(watch);
 				win.wasm_configure?.('OPT_C64_WARP_MODE', 0);
-				status = up ? `Ready, in ${Math.round((Date.now() - started) / 1000)} seconds. From here the C64 runs at its own speed, and at full speed only while the drive works.` : '';
-				setTimeout(() => (status = ''), 8000);
+				status = up ? `Ready, in ${Math.round((Date.now() - started) / 1000)} seconds. ${arrowsSay()}` : arrowsSay();
 			}, 250);
 			stops.push(() => clearInterval(watch));
 		}, 1000);
@@ -130,7 +150,7 @@
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-disks`, name: 'Disks', title: 'Disks this C64 loads', hint: 'Every disk here, one click each, in this page', group: 'program', essential: true },
-			{ id: `${id}-simcity`, name: 'SimCity on the C64', title: 'SimCity on the Commodore 64', hint: 'What the C64 version is, how to play it, and who made it', group: 'program' },
+			{ id: `${id}-simcity`, name: 'SimCity on the C64', title: 'SimCity on the Commodore 64', hint: 'How to play it, what the C64 version is, and who made it', group: 'program', essential: true },
 			{ id: `${id}-vc64`, name: 'VirtualC64 and vc64web', title: 'Dirk W. Hoffmann, mithrendal and VirtualC64', hint: 'Who made the emulator this C64 runs on', group: 'program' },
 			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 			{ id: `${id}-pies`, title: 'Pie menus', hint: 'How pie menus work, menus to try', group: 'guides' },
@@ -155,7 +175,7 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet joystickButton(/** @type {boolean} */ compact)}
-	<button type="button" aria-pressed={joystick} title={joystick ? 'The arrow keys and space are a joystick in port 2. Click to have them be the C64 keyboard again (loads the disk again)' : "The arrow keys are the C64's cursor keys. Click to have them and space be a joystick in port 2 (loads the disk again)"} onclick={() => setJoystick(!joystick)}>🕹{compact ? '' : joystick ? ' Joystick' : ' Keys'}</button>
+	<button type="button" aria-pressed={joystick} title={joystick ? 'The arrow keys and Space are the joystick in port 2. Click, or press Tab on the screen, to have the arrows choose a tool' : "The arrow keys are the C64's cursor keys, choosing a tool. Click, or press Tab on the screen, to have them be the joystick"} onclick={(e) => (setJoystick(!joystick), e.currentTarget.blur(), focusScreen())}>🕹{compact ? '' : joystick ? ' Joystick' : ' Keys'}</button>
 {/snippet}
 {#snippet disksNode()}
 	<Outline id="{id}-disks" opened move={outline.move} title="Disks this C64 loads" hint="Every disk here, one click each, in this page">
@@ -169,18 +189,23 @@
 			{/each}
 		</ul>
 		<p class="note">Each goes in drive 8 of a fresh C64, a 1541 with Commodore's own drive ROM, and loads as it did, track by track, but at full speed until the program is ready. Click the screen first, and the keys go to the C64.</p>
-		<label class="check"><input type="checkbox" checked={joystick} onchange={(e) => setJoystick(e.currentTarget.checked)} /> The arrow keys and space are a joystick in port 2</label>
-		<p class="note">SimCity chooses its tools with the C64's cursor keys and moves its map with the joystick. Changing this loads the disk again.</p>
+		<label class="check"><input type="checkbox" checked={joystick} onchange={(e) => (setJoystick(e.currentTarget.checked), focusScreen())} /> The arrow keys and Space are the joystick in port 2 (Tab on the screen switches)</label>
 	</Outline>
 {/snippet}
 {#snippet simcityNode()}
-	<Outline id="{id}-simcity" move={outline.move} title="SimCity on the Commodore 64" hint="What the C64 version is, how to play it, and who made it">
+	<Outline id="{id}-simcity" opened move={outline.move} title="SimCity on the Commodore 64" hint="What the C64 version is, how to play it, and who made it">
 		<p class="note">
 			Will Wright began SimCity on the Commodore 64, as Micropolis, out of the terrain editor he wrote for his first game, Raid on Bungeling Bay (1984). Maxis shipped the Macintosh and Amiga versions first, in 1989, and the C64 version later that year. It is a smaller SimCity: no police or fire stations, no stadiums, no meltdowns and no evaluation screen.
 		</p>
 		<p class="note">
 			This disk is SIMCITY1.1, as the Internet Archive's C64 software library keeps it, with the scenarios Bern, Boston, Detroit, Dullsville, Hamburg, Rio de Janeiro, San Francisco and Tokyo. Its city files are the same cities the other versions load, in the C64's own format: one more stop for the Time Capsule (packages/cabinet/ROADMAP.md, §19).
 		</p>
+		<p class="note"><strong>How to play.</strong> Click the screen first, so the keys go to the C64. Tab switches what the arrow keys do; the line above the screen says which it is now.</p>
+		<ul class="note howto">
+			<li><strong>The edit screen</strong> shows the whole map with a white box. With the arrows as the joystick, move the box to where you want to build, and tap Space, the fire button, to zoom into the map screen there. Tap it, don't hold it: held, it acts again on the map screen and takes you back out.</li>
+			<li><strong>The icons</strong> along the bottom of the edit screen: press Tab so the arrows are the C64's cursor keys, and right and left choose one; its name shows above the bar. Return on the edit screen zooms in too, and stays.</li>
+			<li><strong>The map screen</strong> shows a part of the city up close, your funds and the building tools. With the arrows as the joystick, they scroll the map.</li>
+		</ul>
 		<p class="note">
 			<a href="https://archive.org/details/d64_Sim_City_1989_Maxis">The disk at the Internet Archive</a> ·
 			<a href="https://www.c64-wiki.com/wiki/Sim_City">C64-Wiki: Sim City</a> ·
@@ -231,7 +256,7 @@
 <p class="status" aria-live="polite">{status}</p>
 <div class="screen">
 	{#key program}
-		{#if program}<iframe bind:this={frame} src={program} title="vc64web: Commodore 64" allow="autoplay; fullscreen; gamepad" onload={focusScreen}></iframe>{/if}
+		{#if program}<iframe bind:this={frame} src={program} title="vc64web: Commodore 64" allow="autoplay; fullscreen; gamepad" onload={wireFrame}></iframe>{/if}
 	{/key}
 </div>
 <MachineToolbar {bar} label="The Commodore 64's toolbar">
@@ -298,6 +323,13 @@
 	.check {
 		display: block;
 		margin: 0.3rem 0 0;
+	}
+	.howto {
+		margin: 0.3rem 0 0;
+		padding-left: 1.2rem;
+	}
+	.howto li {
+		margin: 0.2rem 0;
 	}
 	.note {
 		margin: 0.4rem 0 0;

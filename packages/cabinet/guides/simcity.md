@@ -28,8 +28,13 @@ that year.
 The C64 version is the smallest SimCity: no police or fire stations, no stadiums, no meltdowns.
 The Machine Room's disk is the original, SIMCITY1.1, with all eight scenarios. It loads from a
 1541 drive on Dirk W. Hoffmann's VirtualC64, in mithrendal's browser port, at full speed until
-SimCity is up: about five seconds. The cursor keys choose a tool; a joystick in port 2 moves the
-map.
+SimCity is up: about five seconds.
+
+To play it, click the screen so the keys go to the C64. Tab switches the arrow keys between the
+joystick in port 2, with Space as its fire button, and the C64's cursor keys. On the edit screen
+the joystick moves the white box over the map, and a tap of fire zooms into the map screen there;
+held, fire acts again and comes back out. The cursor keys choose among the icons along the bottom,
+and Return zooms in as well. On the map screen the joystick scrolls the city.
 
 ## The IBM PC, and the Red Sheet
 
