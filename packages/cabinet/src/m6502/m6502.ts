@@ -44,6 +44,8 @@ export interface Bus {
 	 */
 	readonly compiled?: Uint8Array;
 	epoch?: number;
+	/** The addresses outside the promise, where reads have effects: [from, to). The Apple's $C000–$CFFF if not given. */
+	readonly unpromised?: readonly [number, number];
 	/** A page the compiler leaves alone, `$C7` for `$C700`–`$C7FF`: after each instruction there, `step` returns. 0 for none. */
 	single?: number;
 }

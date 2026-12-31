@@ -221,6 +221,30 @@ second and a half. The same steps against hyperties.org in headless Chrome staye
 title screen with the clock running at full speed, and why is not known yet; the C64 page in a
 browser loads it.
 
+## NES
+
+The Korz NES ([KORZ-NES.md](KORZ-NES.md)) running SimCity's city, on the compiler. Times a real
+NES, 60 frames a second. Node 20.19, Apple M4 Max, 31 December 2026.
+
+| Run | Times real |
+|---|---:|
+| The city, every frame drawn | 14 to 15× |
+| The same, nothing drawn (a tangent run's numbers only) | 16.7× |
+| Five tangent questions of ten seconds each, the side machine kept warm | 19 to 22× |
+
+Drawing nothing leaves the city byte for byte the same in SimCity, which a test checks. A CPU
+profile of the city: the compiler's dispatch between blocks 28 %, the PPU's drawing 17 %, the
+board's reads 9 % and the MMC5's 7 %, compiling 3.5 %. Of 2,794 blocks built in a run, 443 were
+dropped: SimCity calls across banks, and a bank switch changes the code at an address, so its
+block is checked and rebuilt.
+
+Keeping the compiler's promise (the bus marks compiled addresses and counts the writes that change
+them, moving the count on a bank switch only when the bank changes) and copying only what changed
+into a tangent machine are both in place, and made no measurable difference here: the code is in
+the cartridge's ROM, which a restore never touches. They matter on a machine whose code is in RAM.
+What would: blocks kept for each bank, so a far call doesn't rebuild what it left, and fewer, longer
+blocks.
+
 ## SPARCstation 1
 
 The saved OpenWindows desktop, `snaps/sunos413-openwin.zip`, with the cgthree, the Type 5 keyboard

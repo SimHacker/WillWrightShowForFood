@@ -113,7 +113,10 @@ export class Mmc5 implements Mapper {
 			return;
 		}
 		switch (addr) {
-			case 0x5100: this.prgMode = v & 3; return;
+			case 0x5100:
+				if ((v & 3) !== this.prgMode) this.bankChanges++;
+				this.prgMode = v & 3;
+				return;
 			case 0x5101: this.chrMode = v & 3; return;
 			case 0x5102: this.ramProtect1 = v & 3; return;
 			case 0x5103: this.ramProtect2 = v & 3; return;
@@ -127,7 +130,10 @@ export class Mmc5 implements Mapper {
 			case 0x5205: this.mulA = v; return;
 			case 0x5206: this.mulB = v; return;
 		}
-		if (addr >= 0x5113 && addr <= 0x5117) this.prgBanks[addr - 0x5113] = v;
+		if (addr >= 0x5113 && addr <= 0x5117) {
+			if (this.prgBanks[addr - 0x5113] !== v) this.bankChanges++;
+			this.prgBanks[addr - 0x5113] = v;
+		}
 		else if (addr >= 0x5120 && addr <= 0x5127) (this.chrA[addr - 0x5120] = v | (this.chrHigh << 8)), (this.lastB = false);
 		else if (addr >= 0x5128 && addr <= 0x512b) (this.chrB[addr - 0x5128] = v | (this.chrHigh << 8)), (this.lastB = true);
 	}
@@ -196,6 +202,13 @@ export class Mmc5 implements Mapper {
 		const chr = this.cart.chr;
 		const byte = chr[(bank * 0x1000 + tile * 16 + plane * 8 + fine) % chr.length]!;
 		return { byte, palette: ex >> 6 };
+	}
+
+	/** Counts the writes that changed which ROM or RAM the CPU sees: the board moves its epoch only on these. */
+	bankChanges = 0;
+
+	bankKey(): string {
+		return `${this.prgMode}:${this.prgBanks.join(",")}`;
 	}
 
 	state(): Record<string, unknown> {

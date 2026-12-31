@@ -53,6 +53,13 @@ export class Ppu {
 	/** For the line being drawn: the background's palette index per pixel (0 means transparent). */
 	private readonly bgLine = new Uint8Array(WIDTH);
 	onFrame: (() => void) | null = null;
+	/**
+	 * Draw the picture? `true` draws every line. A tangent run that wants only the game's numbers
+	 * sets `null`, which draws lines only until sprite 0's hit, in case the game waits on it, or
+	 * `false`, which draws nothing, for a game that doesn't (SimCity: a test checks the city comes
+	 * out the same). Either way the scroll, the timing and the mapper's line count still run.
+	 */
+	draw: boolean | null = true;
 
 	constructor(public mapper: Mapper) {
 		NES_PALETTE.forEach((c, i) => (this.colors[i] = 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff)));
@@ -80,7 +87,8 @@ export class Ppu {
 		if (line < 240) {
 			if (this.rendering) {
 				this.mapper.scanline?.(line);
-				this.drawLine(line);
+				if (this.draw || (this.draw === null && !(this.status & 0x40))) this.drawLine(line);
+				else this.incrementY();
 			} else {
 				this.rgba.fill(this.colors[this.palette[0]! & 0x3f]!, line * WIDTH, (line + 1) * WIDTH);
 				this.mapper.frameEnd?.();

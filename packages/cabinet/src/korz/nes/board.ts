@@ -55,6 +55,15 @@ export class Nes implements Bus {
 	private frameIrq = false;
 	private frameCycles = 0;
 	private cpu: M6502 | null = null;
+	/**
+	 * The compiler's promise (Bus.compiled, Bus.epoch): each address an opcode was compiled from is
+	 * marked, and the count moves on a write to a marked address or to the mapper's registers, which
+	 * bank the ROM. Until it moves, a compiled block need not look at its opcodes again.
+	 */
+	readonly compiled = new Uint8Array(0x10000);
+	epoch = 0;
+	/** The PPU and the APU's registers and the mapper's: no code runs there. */
+	readonly unpromised = [0x2000, 0x6000] as const;
 
 	constructor(file: Uint8Array) {
 		this.cart = parseINes(file);
@@ -114,6 +123,7 @@ export class Nes implements Bus {
 	write(addr: number, value: number): void {
 		this.tick();
 		const v = value & 0xff;
+		if (this.compiled[addr]) this.epoch++;
 		if (addr < 0x2000) {
 			this.ram[addr & 0x7ff] = v;
 			return;
@@ -141,7 +151,10 @@ export class Nes implements Bus {
 			if (addr === 0x4017 && v & 0x40) this.frameIrq = false;
 			return;
 		}
+		// A mapper write moves the epoch only when it changed the banks the CPU sees.
+		const changes = this.mapper.bankChanges;
 		this.mapper.cpuWrite(addr, v);
+		if (changes !== this.mapper.bankChanges) this.epoch++;
 	}
 
 	/**
@@ -160,10 +173,31 @@ export class Nes implements Bus {
 	restore(cpu: M6502, s: NesSnapshot): void {
 		cpu.restore(s.cpu);
 		this.cycles = s.cycles;
-		this.ram.set(s.ram);
+		// Only what changed is copied, and the compiled code is spared unless a byte it came from
+		// changed or the banks did: a tangent machine brought up to date keeps its code warm.
+		let touched = false;
+		const ram = this.ram;
+		const c = this.compiled;
+		for (let i = 0; i < 0x800; i++) {
+			const v = s.ram[i]!;
+			if (ram[i] === v) continue;
+			ram[i] = v;
+			if (c[i] || c[i | 0x800] || c[i | 0x1000] || c[i | 0x1800]) touched = true;
+		}
 		this.ciram.ram.set(s.ciram);
 		this.ppu.restore(s.ppu);
+		const banks = this.mapper.bankKey?.();
+		const prgRam = (this.mapper as { prgRam?: Uint8Array }).prgRam;
+		const ramBefore = prgRam && !touched ? prgRam.slice(0, 0x10000) : null;
 		this.mapper.restore(s.mapper);
+		if (banks === undefined || banks !== this.mapper.bankKey?.()) touched = true;
+		else if (ramBefore && prgRam) {
+			// Code run from the cartridge's RAM, at $6000: a change there counts if any of it was compiled.
+			let codeInRam = false;
+			for (let a = 0x6000; a < 0x8000 && !codeInRam; a++) if (c[a]) codeInRam = true;
+			if (codeInRam) for (let i = 0; i < prgRam.length && !touched; i++) if (prgRam[i] !== ramBefore[i]) touched = true;
+		}
+		if (touched) this.epoch++;
 		this.apu.set(s.apu);
 		s.pads.forEach((v, i) => (this.pads[i] = v));
 		s.shift.forEach((v, i) => (this.shift[i] = v));

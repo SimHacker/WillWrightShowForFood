@@ -51,6 +51,10 @@ export interface Mapper {
 	bgTile?(cell: number, tile: number, fine: number, plane: 0 | 1): { byte: number; palette: number } | null;
 	/** The size of 8×16 sprites matters to the MMC5's CHR banks. */
 	spriteSize?(tall: boolean): void;
+	/** What decides which ROM the CPU sees where, as a string, so a restore can tell whether the banks changed. */
+	bankKey?(): string;
+	/** How many writes so far changed the CPU's banks; the board compares it around each write. */
+	readonly bankChanges?: number;
 	/** Its registers and RAM, for a snapshot: plain numbers and byte arrays. */
 	state(): Record<string, unknown>;
 	restore(s: Record<string, unknown>): void;

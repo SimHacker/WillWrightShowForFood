@@ -136,6 +136,16 @@ does not slow; a faster 6502 makes the look further ahead. While the player is i
 machinery cycles gently through all of the game's views, the overview maps, the graphs and the
 evaluation, and keeps them current beside the screen.
 
+### Keeping the tangent's code warm
+
+The NES bus keeps the compiler's promise: it marks each address an opcode was compiled from and
+moves its count on a write there, or when a mapper write really changes the banks. A restore copies
+only the bytes that changed and moves the count only if one was compiled from, or the banks
+differ, so a tangent machine brought up to date keeps its compiled code. On the NES that changes
+little, since its code is in ROM ([BENCHMARKS.md](BENCHMARKS.md#nes)); on a machine with code in RAM
+it is the difference. A tangent that wants only numbers can also turn the picture off
+(`ppu.draw = false`), about 10 % faster for SimCity, the city the same.
+
 ## Not yet
 
 - **Sound.** The APU's two pulse channels, triangle, noise and DMC, and the MMC5's own channels.

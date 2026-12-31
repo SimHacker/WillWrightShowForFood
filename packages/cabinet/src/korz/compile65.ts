@@ -265,7 +265,8 @@ export class Compiler65 {
 		const ops: BlockOp65[] = [];
 		let at = entry & 0xffff;
 		const bus = this.cpu.bus;
-		const counted = (a: number): boolean => bus.compiled !== undefined && (a < 0xc000 || a >= 0xd000);
+		const [outFrom, outTo] = bus.unpromised ?? [0xc000, 0xd000];
+		const counted = (a: number): boolean => bus.compiled !== undefined && (a < outFrom || a >= outTo);
 		const promised = counted(at);
 		const table = this.cpu.flavor === "wdc65c02" ? OPS65C02 : OPS65;
 		for (let i = 0; i < MAX_INSNS; i++) {
