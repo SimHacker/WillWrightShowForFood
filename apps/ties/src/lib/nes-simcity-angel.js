@@ -26,6 +26,16 @@ export const CITY_HAND_X = 0xba;
 export const CITY_HAND_Y = 0xbb;
 export const CITY_HAND_DRAWN_X = 0x4f;
 export const CITY_HAND_DRAWN_Y = 0x50;
+/**
+ * Is the hand on the screen the city's own? In the city with nothing open over it, sprite 0 is
+ * drawn where $4F and $50 say, within a few pixels (on the map it sits 3 left and 4 up); a window with a hand of its own (the budget, a message) puts
+ * sprite 0 somewhere else, and then the city's hand is not to be poked.
+ * @param {Uint8Array} ram @param {Uint8Array} oam
+ */
+export function cityHandShown(ram, oam) {
+	return Math.abs((oam[3] ?? 0) - (ram[CITY_HAND_DRAWN_X] ?? 0)) <= 6 && Math.abs((oam[0] ?? 0) - (ram[CITY_HAND_DRAWN_Y] ?? 0)) <= 6;
+}
+
 /** The city's map starts this far from the screen's left edge; the tool panel is to its left. */
 export const MAP_LEFT = 56;
 export const NAME_SCREEN = 2;

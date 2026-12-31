@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { GAME_STATE, IN_CITY, NAMES, WORDS, NameAngel, Steer, TOOLS, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
+	import { GAME_STATE, IN_CITY, NAMES, WORDS, NameAngel, Steer, TOOLS, cityHandShown, keyAt, keyFor, promptFor } from '$lib/nes-simcity-angel.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
@@ -372,7 +372,7 @@
 			const x = ((e.clientX - r.left) / r.width) * WIDTH;
 			const y = ((e.clientY - r.top) / r.height) * HEIGHT;
 			const board = nes;
-			if (instantHand && board.ram[GAME_STATE] === IN_CITY) steer.jump(x, y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
+			if (instantHand && board.ram[GAME_STATE] === IN_CITY && cityHandShown(board.ram, board.ppu.oam)) steer.jump(x, y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
 			else steer.go(x, y);
 		}
 		focusScreen();
@@ -390,7 +390,7 @@
 			about: t.about,
 			action: () => {
 				const board = nes;
-				if (instantHand && board) steer.jump(t.x, t.y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
+				if (instantHand && board && cityHandShown(board.ram, board.ppu.oam)) steer.jump(t.x, t.y, (a, v) => ((board.ram[a] = v), recorder?.poke(board, a, v)));
 				else steer.go(t.x, t.y);
 			}
 		};
