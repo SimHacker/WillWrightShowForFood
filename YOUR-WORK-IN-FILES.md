@@ -113,6 +113,12 @@ in the room tell it what they're for.
 
 ## How it fits together
 
+All of what follows is about the model's attention: focusing it, guiding it, bringing the right
+information into its context when it's needed, as much as summarizing and forgetting
+strategically when it isn't ([summarize](https://github.com/SimHacker/moollm/tree/main/skills/summarize),
+[honest-forget](https://github.com/SimHacker/moollm/tree/main/skills/honest-forget)). Directories,
+names, parents, skills and advertisements are the ways to say what belongs in its attention, and when.
+
 Think of the file system as a tree of Self objects. There are two kinds of parent, and the
 difference matters.
 
