@@ -6,6 +6,7 @@ import test from "node:test";
 import { assemble65, image65 } from "../../asm/ca65.js";
 import { Korz6502 } from "../m6502.js";
 import { Nes } from "./board.js";
+import { Player, Recorder, demoFromJson, demoToJson } from "./demo.js";
 
 /** A small NROM cartridge, assembled here: one solid tile on a black screen, and a frame count in its NMI. */
 function testCart(): Uint8Array {
@@ -100,4 +101,27 @@ test("NES SimCity's prototype boots on the MMC5 to a picture", { skip: !existsSy
 	let lit = 0;
 	for (let y = 0; y < 240; y += 4) for (let x = 0; x < 256; x += 4) if (px(nes, x, y) !== px(nes, 0, 0)) lit++;
 	assert.ok(lit > 100, `a picture: ${lit} sampled pixels differ from the backdrop`);
+});
+
+test("NES SimCity: a demo recorded from a snapshot replays to the same picture and RAM", { skip: !existsSync(SIMCITY) && "no simcity-nes.nes (nes-carts.sh)" }, () => {
+	const file = new Uint8Array(readFileSync(SIMCITY));
+	const { nes, cpu, frames } = boot(file);
+	frames(300);
+	const rec = new Recorder(nes, cpu, "simcity-nes");
+	// Play: Start through the menu into Practice, A through its messages, changes only between frames.
+	const hold = (bits: number, n: number) => {
+		nes.pads[0] = bits;
+		for (let i = 0; i < n; i++) (rec.frame(nes), frames(1));
+	};
+	for (const [bits, n] of [[8, 6], [0, 40], [8, 6], [0, 120], [1, 6], [0, 60], [1, 6], [0, 60], [0x80, 20], [0, 30]] as const) hold(bits, n);
+	rec.frame(nes);
+	const demo = demoFromJson(demoToJson(rec.demo(nes, "into Practice")));
+	const picture = nes.ppu.pixels.slice();
+	const ram = nes.ram.slice();
+	// A second NES plays the demo from its snapshot.
+	const two = boot(file);
+	const player = new Player(two.nes, two.cpu, demo);
+	while (player.frame(two.nes)) two.frames(1);
+	assert.deepEqual(two.nes.ram, ram);
+	assert.deepEqual(two.nes.ppu.pixels, picture);
 });

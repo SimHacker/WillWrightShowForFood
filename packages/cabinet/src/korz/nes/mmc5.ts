@@ -198,6 +198,44 @@ export class Mmc5 implements Mapper {
 		return { byte, palette: ex >> 6 };
 	}
 
+	state(): Record<string, unknown> {
+		return {
+			prgMode: this.prgMode, chrMode: this.chrMode, ramProtect1: this.ramProtect1, ramProtect2: this.ramProtect2, exramMode: this.exramMode,
+			ntMap: this.ntMap, fillTile: this.fillTile, fillAttr: this.fillAttr, prgBanks: [...this.prgBanks], chrA: [...this.chrA], chrB: [...this.chrB],
+			lastB: this.lastB, chrHigh: this.chrHigh, irqLine: this.irqLine, irqEnabled: this.irqEnabled, irqPending: this.irqPending, inFrame: this.inFrame,
+			counter: this.counter, mulA: this.mulA, mulB: this.mulB, tall: this.tall, exram: this.exram.slice(), prgRam: this.prgRam.slice(),
+			chr: this.cart.chrRam ? this.cart.chr.slice() : null,
+		};
+	}
+
+	restore(s: Record<string, unknown>): void {
+		const n = (k: string) => s[k] as number;
+		this.prgMode = n("prgMode");
+		this.chrMode = n("chrMode");
+		this.ramProtect1 = n("ramProtect1");
+		this.ramProtect2 = n("ramProtect2");
+		this.exramMode = n("exramMode");
+		this.ntMap = n("ntMap");
+		this.fillTile = n("fillTile");
+		this.fillAttr = n("fillAttr");
+		(s.prgBanks as number[]).forEach((v, i) => (this.prgBanks[i] = v));
+		this.chrA.set(s.chrA as number[]);
+		this.chrB.set(s.chrB as number[]);
+		this.lastB = s.lastB as boolean;
+		this.chrHigh = n("chrHigh");
+		this.irqLine = n("irqLine");
+		this.irqEnabled = s.irqEnabled as boolean;
+		this.irqPending = s.irqPending as boolean;
+		this.inFrame = s.inFrame as boolean;
+		this.counter = n("counter");
+		this.mulA = n("mulA");
+		this.mulB = n("mulB");
+		this.tall = s.tall as boolean;
+		this.exram.set(s.exram as Uint8Array);
+		this.prgRam.set(s.prgRam as Uint8Array);
+		if (s.chr) this.cart.chr.set(s.chr as Uint8Array);
+	}
+
 	scanline(line: number): void {
 		if (!this.inFrame) {
 			this.inFrame = true;

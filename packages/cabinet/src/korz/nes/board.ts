@@ -1,7 +1,7 @@
-import type { Bus, M6502 } from "../../m6502/m6502.js";
+import type { Bus, M6502, M6502State } from "../../m6502/m6502.js";
 import { Ciram, Nrom, parseINes, type INes, type Mapper } from "./cart.js";
 import { Mmc5 } from "./mmc5.js";
-import { Ppu } from "./ppu.js";
+import { Ppu, type PpuState } from "./ppu.js";
 
 /**
  * The Nintendo Entertainment System's board, NTSC, for the Korz 6502 in its `nes` flavor (the
@@ -16,6 +16,24 @@ import { Ppu } from "./ppu.js";
  * The 2A03's sound (the APU) keeps its registers and its frame-counter interrupt here; its
  * channels come later. OAM DMA stops the CPU for 513 cycles, which the board runs as it copies.
  */
+
+export type NesSnapshot = {
+	machine: "nes";
+	version: 1;
+	cart: string;
+	cycles: number;
+	cpu: M6502State;
+	ram: Uint8Array;
+	ciram: Uint8Array;
+	ppu: PpuState;
+	mapper: Record<string, unknown>;
+	apu: Uint8Array;
+	pads: number[];
+	shift: number[];
+	strobe: boolean;
+	frameIrq: boolean;
+	frameCycles: number;
+};
 
 /** The controller's buttons, in the order the console shifts them out. */
 export const BUTTONS = ["A", "B", "Select", "Start", "Up", "Down", "Left", "Right"] as const;
@@ -124,6 +142,34 @@ export class Nes implements Bus {
 			return;
 		}
 		this.mapper.cpuWrite(addr, v);
+	}
+
+	/**
+	 * The whole machine between instructions, for a snapshot: the CPU, RAM, the PPU, the
+	 * console's nametable RAM, the mapper and its RAM, the APU's registers and the controllers.
+	 * The ROMs are the cartridge's and are not in it; `cart` says which.
+	 */
+	snapshot(cpu: M6502, cart: string): NesSnapshot {
+		return {
+			machine: "nes", version: 1, cart, cycles: this.cycles, cpu: cpu.state(), ram: this.ram.slice(), ciram: this.ciram.ram.slice(),
+			ppu: this.ppu.state(), mapper: this.mapper.state(), apu: this.apu.slice(), pads: [...this.pads], shift: [...this.shift],
+			strobe: this.strobe, frameIrq: this.frameIrq, frameCycles: this.frameCycles,
+		};
+	}
+
+	restore(cpu: M6502, s: NesSnapshot): void {
+		cpu.restore(s.cpu);
+		this.cycles = s.cycles;
+		this.ram.set(s.ram);
+		this.ciram.ram.set(s.ciram);
+		this.ppu.restore(s.ppu);
+		this.mapper.restore(s.mapper);
+		this.apu.set(s.apu);
+		s.pads.forEach((v, i) => (this.pads[i] = v));
+		s.shift.forEach((v, i) => (this.shift[i] = v));
+		this.strobe = s.strobe;
+		this.frameIrq = s.frameIrq;
+		this.frameCycles = s.frameCycles;
 	}
 
 	press(button: Button, pad = 0): void {

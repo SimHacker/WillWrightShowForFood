@@ -21,6 +21,8 @@ export const NES_PALETTE = [
 	0xfffeff, 0xc0dfff, 0xd3d2ff, 0xe8c8ff, 0xfbc2ff, 0xfec4ea, 0xfeccc5, 0xf7d8a5, 0xe4e594, 0xcfef96, 0xbdf4ab, 0xb3f3cc, 0xb5ebf2, 0xb8b8b8, 0x000000, 0x000000,
 ];
 
+export type PpuState = { ctrl: number; mask: number; status: number; oamAddr: number; v: number; t: number; x: number; w: boolean; line: number; dot: number; frame: number; buffer: number; bus: number; oam: number[]; palette: number[] };
+
 export const DOTS = 341;
 export const LINES = 262;
 export const WIDTH = 256;
@@ -303,6 +305,21 @@ export class Ppu {
 			v = (v & ~0x03e0) | (y << 5);
 		}
 		this.v = v;
+	}
+
+	/** Everything the picture depends on, for a snapshot. */
+	state(): PpuState {
+		const { ctrl, mask, status, oamAddr, v, t, x, w, line, dot, frame } = this;
+		return { ctrl, mask, status, oamAddr, v, t, x, w, line, dot, frame, buffer: this.buffer, bus: this.bus, oam: [...this.oam], palette: [...this.palette] };
+	}
+
+	restore(s: PpuState): void {
+		Object.assign(this, { ctrl: s.ctrl, mask: s.mask, status: s.status, oamAddr: s.oamAddr, v: s.v, t: s.t, x: s.x, w: s.w, line: s.line, dot: s.dot, frame: s.frame });
+		this.buffer = s.buffer;
+		this.bus = s.bus;
+		this.oam.set(s.oam);
+		this.palette.set(s.palette);
+		this.mapper.spriteSize?.((this.ctrl & 0x20) !== 0);
 	}
 
 	/** One OAM DMA: 256 bytes from the CPU's page. */

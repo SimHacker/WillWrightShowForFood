@@ -21,7 +21,7 @@
 	import { Shelf } from '$lib/shelf.svelte.js';
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
-	import { Korz6502, Nes, WIDTH, HEIGHT } from '@wwsff/cabinet/korz/nes';
+	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
 
 	/** @typedef {{ id: string, title: string, year: number, about: string }} Cart */
 	/** @type {Cart[]} */
@@ -89,6 +89,131 @@
 
 	/** @type {Nes | null} */
 	let nes = null;
+	/** @type {Korz6502 | null} */
+	let cpu = null;
+
+	/**
+	 * Snapshots and demos, kept in this browser. A demo is a snapshot and the controllers' changes
+	 * after it, by frame: the Korz NES is deterministic, so it plays back exactly what was played.
+	 * While one plays, the game you were playing waits in a snapshot, and comes back when it ends.
+	 */
+	const SNAPS = (/** @type {string} */ c) => `nes-snaps-${c}`;
+	const DEMOS = (/** @type {string} */ c) => `nes-demos-${c}`;
+	/** @type {{ name: string, at: string, json: string }[]} */
+	let snaps = $state([]);
+	/** @type {{ name: string, at: string, frames: number, json: string }[]} */
+	let demos = $state([]);
+	/** @type {import('@wwsff/cabinet/korz/nes').Recorder | null} */
+	let recorder = $state(null);
+	/** @type {import('@wwsff/cabinet/korz/nes').Player | null} */
+	let player = $state(null);
+	/** The game as it was before a demo started playing. @type {any} */
+	let beforeDemo = null;
+	let notice = $state('');
+	const readList = (/** @type {string} */ k) => {
+		try {
+			return JSON.parse(globalThis.localStorage?.getItem(k) ?? '[]');
+		} catch {
+			return [];
+		}
+	};
+	$effect(() => {
+		snaps = readList(SNAPS(cart.id));
+		demos = readList(DEMOS(cart.id));
+	});
+	/** @param {string} k @param {any[]} list */
+	function keep(k, list) {
+		try {
+			globalThis.localStorage?.setItem(k, JSON.stringify(list));
+			return true;
+		} catch {
+			notice = 'This browser has no room for another: delete one, or download it and load it later.';
+			return false;
+		}
+	}
+	const stamp = () => new Date().toLocaleString();
+	function takeSnapshot() {
+		if (!nes || !cpu) return;
+		const next = [{ name: `Snapshot ${snaps.length + 1}`, at: stamp(), json: snapshotToJson(nes.snapshot(cpu, cart.id)) }, ...snaps];
+		if (keep(SNAPS(cart.id), next)) (snaps = next), (notice = 'Snapshot taken.');
+	}
+	/** @param {string} json */
+	function restoreSnapshot(json) {
+		if (!nes || !cpu) return;
+		stopDemo(false);
+		nes.restore(cpu, snapshotFromJson(json));
+		notice = 'Snapshot restored.';
+		focusScreen();
+	}
+	/** @param {number} i */
+	function deleteSnapshot(i) {
+		const next = snaps.filter((_, j) => j !== i);
+		if (keep(SNAPS(cart.id), next)) snaps = next;
+	}
+	function record() {
+		if (!nes || !cpu) return;
+		stopDemo(false);
+		recorder = new Recorder(nes, cpu, cart.id);
+		notice = 'Recording: play, then Stop.';
+		focusScreen();
+	}
+	function stopRecording() {
+		if (!nes || !recorder) return;
+		const d = recorder.demo(nes, `Demo ${demos.length + 1}`);
+		recorder = null;
+		const next = [{ name: d.title, at: stamp(), frames: d.frames, json: demoToJson(d) }, ...demos];
+		if (keep(DEMOS(cart.id), next)) (demos = next), (notice = `Recorded ${Math.round(d.frames / 60)} seconds.`);
+	}
+	/** @param {string} json */
+	function playDemo(json) {
+		if (!nes || !cpu) return;
+		recorder = null;
+		if (!player) beforeDemo = nes.snapshot(cpu, cart.id);
+		player = new Player(nes, cpu, demoFromJson(json));
+		notice = 'Playing the demo. Escape stops it and brings your game back.';
+		focusScreen();
+	}
+	/** @param {boolean} back Put back the game that was being played. */
+	function stopDemo(back = true) {
+		if (!player) return;
+		player = null;
+		if (back && beforeDemo && nes && cpu) nes.restore(cpu, beforeDemo);
+		beforeDemo = null;
+		if (back) notice = 'The demo is over; your game is back.';
+	}
+	/** @param {number} i */
+	function deleteDemo(i) {
+		const next = demos.filter((_, j) => j !== i);
+		if (keep(DEMOS(cart.id), next)) demos = next;
+	}
+	/** @param {string} text @param {string} name */
+	function download(text, name) {
+		const a = document.createElement('a');
+		a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+		a.download = name;
+		a.click();
+		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+	}
+	/** A snapshot or a demo file, into the lists. @param {Event} e */
+	async function loadFile(e) {
+		const input = /** @type {HTMLInputElement} */ (e.currentTarget);
+		const file = input.files?.[0];
+		input.value = '';
+		if (!file) return;
+		const text = await file.text();
+		try {
+			const o = JSON.parse(text);
+			if (o.inputs && o.start) {
+				const next = [{ name: o.title ?? file.name, at: stamp(), frames: o.frames ?? 0, json: text }, ...demos];
+				if (keep(DEMOS(cart.id), next)) (demos = next), (notice = `Loaded the demo ${file.name}.`);
+			} else if (o.machine === 'nes' && o.cpu) {
+				const next = [{ name: file.name.replace(/\.json$/, ''), at: stamp(), json: text }, ...snaps];
+				if (keep(SNAPS(cart.id), next)) (snaps = next), (notice = `Loaded the snapshot ${file.name}.`);
+			} else notice = `${file.name} is not an NES snapshot or demo.`;
+		} catch {
+			notice = `${file.name} is not an NES snapshot or demo.`;
+		}
+	}
 	let generation = $state(0);
 	function boot() {
 		generation++;
@@ -118,13 +243,14 @@
 				const board = new Nes(new Uint8Array(buf));
 				const sram = /** @type {any} */ (board.mapper).prgRam;
 				if (sram) loadSram(sram, id);
-				const cpu = new Korz6502(board, { korz: 'compile', flavor: 'nes' });
-				board.attach(cpu);
-				cpu.reset();
+				const cpu0 = new Korz6502(board, { korz: 'compile', flavor: 'nes' });
+				board.attach(cpu0);
+				cpu0.reset();
 				nes = board;
+				cpu = cpu0;
 				// For a screen angel or the console: the running NES.
 				/** @type {any} */ (globalThis).korzNes = board;
-				if (sram) saver = setInterval(() => saveSram(sram, id), 5000);
+				if (sram) saver = setInterval(() => !player && saveSram(sram, id), 5000);
 				let last = performance.now();
 				let owed = 0;
 				let shown = 0;
@@ -142,8 +268,9 @@
 					const budget = now + 12;
 					if (speed === 'max') {
 						while (performance.now() < budget) {
+							beforeFrame(board);
 							const f = board.ppu.frame;
-							while (board.ppu.frame === f) cpu.step();
+							while (board.ppu.frame === f) cpu0.step();
 							holdTaps(board);
 							if (++shown % drawEvery === 0) draw();
 						}
@@ -151,8 +278,9 @@
 						owed += (dt / 1000) * 60.0988 * speed;
 						while (owed >= 1 && performance.now() < budget) {
 							owed--;
+							beforeFrame(board);
 							const f = board.ppu.frame;
-							while (board.ppu.frame === f) cpu.step();
+							while (board.ppu.frame === f) cpu0.step();
 							holdTaps(board);
 							if (++shown % drawEvery === 0) draw();
 						}
@@ -160,7 +288,7 @@
 					}
 					if (now - timeAt > 1000) {
 						const mhz = (board.cycles - cyclesAt) / ((now - timeAt) * 1000);
-						status = `${(mhz / 1.789773).toFixed(2)}× a real NES · ${speed === 'max' ? 'max' : `${speed}×`}, drawing every ${drawEvery === 1 ? 'frame' : `${drawEvery} frames`} · arrows, X = A, Z = B, Return = Start, Right Shift = Select`;
+						status = `${player ? '▶ demo · ' : recorder ? '⏺ recording · ' : ''}${(mhz / 1.789773).toFixed(2)}× a real NES · ${speed === 'max' ? 'max' : `${speed}×`}, drawing every ${drawEvery === 1 ? 'frame' : `${drawEvery} frames`} · arrows, X = A, Z = B, Return = Start, Right Shift = Select`;
 						cyclesAt = board.cycles;
 						timeAt = now;
 					}
@@ -174,25 +302,46 @@
 			stopped = true;
 			cancelAnimationFrame(raf);
 			if (saver) clearInterval(saver);
+			if (player && beforeDemo && nes && cpu) nes.restore(cpu, beforeDemo);
+			player = null;
+			recorder = null;
 			const sram = /** @type {any} */ (nes?.mapper)?.prgRam;
 			if (sram) saveSram(sram, id);
 			nes = null;
+			cpu = null;
 		};
 	});
 
 	/** A gamepad, in the standard mapping: the right face button is A, the bottom one B. @param {Nes} board */
 	function pad(board) {
 		const gp = globalThis.navigator?.getGamepads?.()?.find((p) => p);
-		if (!gp) return;
+		if (!gp) {
+			padBits = 0;
+			return;
+		}
 		const b = (/** @type {number} */ i) => !!gp.buttons[i]?.pressed;
 		const ax = gp.axes[0] ?? 0;
 		const ay = gp.axes[1] ?? 0;
 		const held = { A: b(1), B: b(0) || b(2), Select: b(8), Start: b(9), Up: b(12) || ay < -0.5, Down: b(13) || ay > 0.5, Left: b(14) || ax < -0.5, Right: b(15) || ax > 0.5 };
 		let bits = 0;
 		['A', 'B', 'Select', 'Start', 'Up', 'Down', 'Left', 'Right'].forEach((n, i) => /** @type {any} */ (held)[n] && (bits |= 1 << i));
-		board.pads[1] = bits;
-		// The gamepad is the first controller too, with the keyboard's buttons added in.
-		board.pads[0] = bits | keyBits;
+		padBits = bits;
+		void board;
+	}
+	let padBits = 0;
+	/**
+	 * Between frames: the controllers as the demo has them, or as the keyboard and gamepad hold them
+	 * now, noted by the recorder. Buttons change only here, which keeps a recording exact.
+	 * @param {Nes} board
+	 */
+	function beforeFrame(board) {
+		if (player) {
+			if (!player.frame(board)) stopDemo(true);
+			return;
+		}
+		board.pads[0] = keyBits | padBits;
+		board.pads[1] = padBits;
+		recorder?.frame(board);
 	}
 	let keyBits = 0;
 	/** When each button went down, by frame, so a quick tap is held long enough for the game to read it. */
@@ -201,6 +350,11 @@
 	const letGo = new Map();
 	/** @param {KeyboardEvent} e @param {boolean} down */
 	function key(e, down) {
+		if (e.code === 'Escape' && down && player) {
+			e.preventDefault();
+			stopDemo(true);
+			return;
+		}
 		const button = KEYS[e.code];
 		if (!button || !nes) return;
 		e.preventDefault();
@@ -212,7 +366,6 @@
 			letGo.delete(bit);
 		} else if (frame - (downAt.get(bit) ?? -9) < 2) letGo.set(bit, (downAt.get(bit) ?? frame) + 2);
 		else keyBits &= ~bit;
-		nes.pads[0] = keyBits;
 	}
 	/** Once a frame: let go of the buttons whose two frames are up. @param {Nes} board */
 	function holdTaps(board) {
@@ -221,7 +374,7 @@
 				keyBits &= ~bit;
 				letGo.delete(bit);
 			}
-		if (letGo.size || keyBits) board.pads[0] = keyBits;
+		void board;
 	}
 
 	/** The battery RAM as a .sav file, the form other NES emulators keep it in. */
@@ -259,11 +412,12 @@
 	const shelf = new Shelf(`shelf:${id}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-howto`, `${id}-carts`, `${id}-game`, `${id}-disassembly`, `${id}-korz`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-howto`, `${id}-demos`, `${id}-carts`, `${id}-game`, `${id}-disassembly`, `${id}-korz`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-howto`, name: 'How to play', title: 'How to play', hint: 'The keys, the gamepad, speed and the picture', group: 'program', essential: true },
+			{ id: `${id}-demos`, name: 'Snapshots and demos', title: 'Snapshots and demos', hint: 'Save the machine as it is, and record play to show it off', group: 'program', essential: true },
 			{ id: `${id}-carts`, name: 'Cartridges', title: 'Cartridges this NES plays', hint: 'Every cartridge here, one click each', group: 'program' },
 			{ id: `${id}-game`, name: 'NES SimCity', title: 'SimCity for the NES', hint: 'The game Nintendo never released, and how it was found', group: 'program', essential: true },
 			{ id: `${id}-disassembly`, name: 'The disassembly', title: "CaH4e3's disassembly", hint: 'The game as commented 6502 source, in the cartridge', group: 'program' },
@@ -277,10 +431,10 @@
 		shelf.plan = plan?.on ? /** @type {import('$lib/shelf.svelte.js').ShelfPlan} */ (plan.params) : {};
 	});
 	$effect(() => {
-		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`]), bar.offer('speed', 'Speed and the picture', speedButton, 'control', [`${id}-howto`])];
+		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`]), bar.offer('speed', 'Speed and the picture', speedButton, 'control', [`${id}-howto`]), bar.offer('snapshot', 'Take a snapshot', snapButton, 'control', [`${id}-demos`]), bar.offer('record', 'Record a demo', recordButton, 'control', [`${id}-demos`])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { [`${id}-howto`]: howtoNode, [`${id}-carts`]: cartsNode, [`${id}-game`]: gameNode, [`${id}-disassembly`]: disassemblyNode, [`${id}-korz`]: korzNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	const NODES = { [`${id}-howto`]: howtoNode, [`${id}-demos`]: demosNode, [`${id}-carts`]: cartsNode, [`${id}-game`]: gameNode, [`${id}-disassembly`]: disassemblyNode, [`${id}-korz`]: korzNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js): the settings, and the saved cities.
@@ -344,6 +498,46 @@
 		</p>
 		<p class="note">1× is a real NES, 60 frames a second, whatever your display's rate. If the hand moves too fast to steer, ½× or ¾× slows the whole game. Faster, drawing every few frames, leaves the CPU the time and you still see the city grow: the same knob as Micropolis's simulation passes per picture.</p>
 	</Outline>
+{/snippet}
+{#snippet demosNode()}
+	<Outline id="{id}-demos" opened move={outline.move} title="Snapshots and demos" hint="Save the machine as it is, and record play to show it off">
+		<p class="note">
+			<button type="button" onclick={takeSnapshot}>📸 Take a snapshot</button>
+			{#if recorder}<button type="button" onclick={stopRecording}>⏹ Stop recording</button>{:else}<button type="button" onclick={record}>⏺ Record a demo</button>{/if}
+			{#if player}<button type="button" onclick={() => stopDemo(true)}>⏹ Stop the demo</button>{/if}
+			<label class="file">Load a file <input type="file" accept=".json,application/json" onchange={loadFile} /></label>
+		</p>
+		{#if notice}<p class="note" aria-live="polite">{notice}</p>{/if}
+		<p class="note">A snapshot is the whole NES at that moment, the saved city included. A demo is a snapshot and every button pressed after it; the Korz NES plays it back exactly, and when it ends your own game comes back as it was. Both are kept in this browser, and download as files to share.</p>
+		{#if demos.length}
+			<ul class="saved">
+				{#each demos as d, i (d.at + d.name)}
+					<li>
+						<button type="button" onclick={() => playDemo(d.json)}>▶ {d.name}</button> <span class="year">{Math.round(d.frames / 60)} s · {d.at}</span>
+						<button type="button" class="small" onclick={() => download(d.json, `${cart.id}-${d.name.replace(/\W+/g, '-').toLowerCase()}.demo.json`)}>Download</button>
+						<button type="button" class="small" onclick={() => deleteDemo(i)}>Delete</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if snaps.length}
+			<ul class="saved">
+				{#each snaps as sn, i (sn.at + sn.name)}
+					<li>
+						<button type="button" onclick={() => restoreSnapshot(sn.json)}>↺ {sn.name}</button> <span class="year">{sn.at}</span>
+						<button type="button" class="small" onclick={() => download(sn.json, `${cart.id}-${sn.name.replace(/\W+/g, '-').toLowerCase()}.snapshot.json`)}>Download</button>
+						<button type="button" class="small" onclick={() => deleteSnapshot(i)}>Delete</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</Outline>
+{/snippet}
+{#snippet recordButton(/** @type {boolean} */ compact)}
+	{#if recorder}<button type="button" title="Stop recording, and keep the demo" onclick={(e) => (stopRecording(), e.currentTarget.blur(), focusScreen())}>⏹{compact ? '' : ' Stop'}</button>{:else}<button type="button" title="Record a demo: a snapshot now, then every button you press" onclick={(e) => (record(), e.currentTarget.blur())}>⏺{compact ? '' : ' Record'}</button>{/if}
+{/snippet}
+{#snippet snapButton(/** @type {boolean} */ compact)}
+	<button type="button" title="Take a snapshot: the whole NES as it is now, kept in this browser" onclick={(e) => (takeSnapshot(), e.currentTarget.blur(), focusScreen())}>📸{compact ? '' : ' Snapshot'}</button>
 {/snippet}
 {#snippet cartsNode()}
 	<Outline id="{id}-carts" move={outline.move} title="Cartridges this NES plays" hint="Every cartridge here, one click each">
@@ -489,6 +683,17 @@
 	}
 	.file input {
 		width: 12rem;
+	}
+	.saved {
+		margin: 0.3rem 0 0;
+		padding-left: 0;
+		list-style: none;
+	}
+	.saved li {
+		margin: 0.15rem 0;
+	}
+	.small {
+		font-size: 0.75rem;
 	}
 	.pick {
 		margin-left: 0.4rem;

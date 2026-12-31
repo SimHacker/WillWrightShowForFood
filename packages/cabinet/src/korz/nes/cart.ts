@@ -51,6 +51,9 @@ export interface Mapper {
 	bgTile?(cell: number, tile: number, fine: number, plane: 0 | 1): { byte: number; palette: number } | null;
 	/** The size of 8×16 sprites matters to the MMC5's CHR banks. */
 	spriteSize?(tall: boolean): void;
+	/** Its registers and RAM, for a snapshot: plain numbers and byte arrays. */
+	state(): Record<string, unknown>;
+	restore(s: Record<string, unknown>): void;
 }
 
 /** CIRAM, the console's own 2K of nametable RAM, mirrored as the cartridge wires it. */
@@ -98,5 +101,12 @@ export class Nrom implements Mapper {
 	}
 	ntWrite(addr: number, value: number): void {
 		this.ciram.write(addr, value);
+	}
+	state(): Record<string, unknown> {
+		return { prgRam: this.prgRam.slice(), chr: this.cart.chrRam ? this.cart.chr.slice() : null };
+	}
+	restore(s: Record<string, unknown>): void {
+		this.prgRam.set(s.prgRam as Uint8Array);
+		if (s.chr) this.cart.chr.set(s.chr as Uint8Array);
 	}
 }
