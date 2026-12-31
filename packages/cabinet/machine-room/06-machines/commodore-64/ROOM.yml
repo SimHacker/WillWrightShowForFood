@@ -1,0 +1,10 @@
+# Commodore 64: a hub of the Machine Room's catalog.
+
+type: hub
+name: Commodore 64
+query: { tags: { machine: commodore-64 } }
+description: "A Commodore 64 with a 1541 disk drive, on VirtualC64, Dirk W. Hoffmann's cycle-exact C64 emulator, as vc64web, mithrendal's port of it to the browser, with Commodore's own ROMs. Disks load from drive 8 as they did. First on it: SimCity, where Will Wright began it."
+# vc64web (https://vc64web.github.io/, GPL v3), run by apps/ties/src/lib/machines/C64Machine.svelte
+# (apps/ties/C64.md); its disks are fetched by packages/cabinet/scripts/c64-disks.sh.
+defaults:
+  picture: /pictures/c64-simcity.jpg # SimCity's C64 title screen, until an entry has a picture of its own

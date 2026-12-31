@@ -36,3 +36,7 @@ ibm-pc-hyperties-3-0.jpg:
 ibm-pc-hypertext-on-hypertext.jpg:
   what: the title screen of ACM's Hypertext on Hypertext (1988), prepared by the University of Maryland's HCIL, HyperTIES by Cognetics, on the IBM PC AT
   from: the Machine Room's IBM PC (PCjs, by Jeff Parsons) booting the hypertext-on-hypertext disk, captured in the page; the screen is ACM's and Cognetics'
+
+c64-simcity.jpg:
+  what: SimCity's title screen on the Commodore 64, "Maxis Software presents SimCity, copyright 1989, by Will Wright"
+  from: the Machine Room's Commodore 64 (vc64web, VirtualC64 by Dirk W. Hoffmann, ported by mithrendal) loading the simcity-c64 disk, captured in the page; the picture is Maxis's own

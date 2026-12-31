@@ -36,6 +36,7 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	sketchpad: { left: ['live-data'], right: [] },
 	// The IBM PC (PcjsMachine.svelte): the speaker, since some programs screech in PCjs.
 	pcjs: { left: ['speaker'], right: [] },
+	c64: { left: ['joystick'], right: [] },
 	micropolis: { left: ['places'], right: [] },
 	'micropolis-mounted': { left: ['places'], right: [] },
 	snap: { left: ['places'], right: [] },

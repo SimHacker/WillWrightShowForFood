@@ -28,7 +28,9 @@ export const MACHINES = {
 	craftspace: { name: 'craftspace', title: 'CraftSpace', fresh: false, adapter: () => import('./machines/CraftSpaceMachine.svelte') },
 	squeak: { name: 'squeak', title: 'SqueakJS', fresh: true, reboot: true, adapter: () => import('./machines/SqueakMachine.svelte') },
 	// PCjs, Jeff Parsons's IBM PC emulator: an IBM PC AT booting a hard disk built from a folder (apps/ties/PCJS.md).
-	pcjs: { name: 'pcjs', title: 'IBM PC', fresh: true, reboot: true, adapter: () => import('./machines/PcjsMachine.svelte') }
+	pcjs: { name: 'pcjs', title: 'IBM PC', fresh: true, reboot: true, adapter: () => import('./machines/PcjsMachine.svelte') },
+	// VirtualC64 as vc64web, Dirk W. Hoffmann's and mithrendal's Commodore 64 emulator: a C64 loading a disk from drive 8 (apps/ties/C64.md).
+	c64: { name: 'c64', title: 'Commodore 64', fresh: true, reboot: true, adapter: () => import('./machines/C64Machine.svelte') }
 };
 
 /** @param {string | undefined} name */

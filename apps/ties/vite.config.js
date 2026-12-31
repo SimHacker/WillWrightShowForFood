@@ -22,6 +22,8 @@ function itsPacks() {
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		// The IBM PC's disks for PCjs (packages/cabinet/scripts/pc-disks.sh builds them; pc-packs-upload.sh sends them).
+		// The Commodore 64's disks for vc64web (packages/cabinet/scripts/c64-disks.sh fetches them; c64-packs-upload.sh sends them).
+		{ at: '/packs/c64/', dir: process.env.C64_WORK ?? join(homedir(), 'GroundUp/git/c64-packs'), names: /^disks\/[a-z0-9-]+\.d64$/ },
 		{ at: '/packs/pc/', dir: process.env.PC_WORK ?? join(homedir(), 'GroundUp/git/pc-packs'), names: /^((disks|floppies)\/[a-z0-9-]+|private\/[a-z0-9]{16,64}\/disk)\.json$/ },
 		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
 		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|full|pages|atlas)\/[\w.-]+\.(svg|png|jpe?g|webp|html))$/ },

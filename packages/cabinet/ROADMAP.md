@@ -1110,11 +1110,10 @@ collection adds the versions Maxis shipped, each on the machine it was made for,
 - **The Amiga and the Atari ST.** Both had SimCity, and both have custom chips for graphics and
   sound that make them harder to emulate well than the PC. They come after the Mac.
 
-- **The Commodore 64 (1989).** SimCity for the C64 came out in 1989, published by Infogrames in
-  Europe; its manual and Dave Lowe's music for it are on the Internet Archive, and its disk is in
-  the C64 archives. The Machine Room has the C64's disk format and BASIC already (for Little
-  Computer People's C64 disks) and a 6502 core; a C64 needs its VIC-II, SID and CIAs, and the
-  quick start is an existing JavaScript C64 emulator wrapped, as PCjs is.
+- **The Commodore 64 (1989).** SimCity for the C64 runs now, disk SIMCITY1.1 with its eight
+  scenarios, loading from a 1541 drive on VirtualC64, Dirk W. Hoffmann's emulator, as vc64web,
+  mithrendal's browser port ([apps/ties/C64.md](../../apps/ties/C64.md)). Next are its screen angel
+  and its city files.
 
 **Moving a city between versions.** Each version's screen angel has a menu of every SimCity in the
 Machine Room, with the one you are in disabled ("you're playing in it!"). Choosing another has

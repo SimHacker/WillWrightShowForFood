@@ -1,0 +1,9 @@
+# SimCity on the Commodore 64: a room of the Machine Room's catalog.
+
+type: room
+id: c64-simcity
+name: "Commodore 64 SimCity (Maxis, 1989)"
+short: "SimCity for the C64 (1989)"
+also: [games]
+description: "Will Wright's SimCity as Maxis shipped it for the Commodore 64 in 1989, disk SIMCITY1.1, loading from a 1541 drive on VirtualC64. The smallest SimCity, on the machine it began on: no police or fire stations, no stadiums, no meltdowns. Its scenarios are on the disk: Bern, Boston, Detroit, Dullsville, Hamburg, Rio de Janeiro, San Francisco and Tokyo."
+tags: { by: [will-wright, dirk-hoffmann], machine: commodore-64, year: 1989, topic: [simcity, maxis, simulation] }
