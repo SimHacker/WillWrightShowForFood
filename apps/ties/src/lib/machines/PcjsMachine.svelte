@@ -32,10 +32,27 @@
 	/**
 	 * The hard disks this machine boots, each built by pc-disks.sh from a folder of the HyperTIES
 	 * corpus (github.com/SimHacker/Hyperties) and served from /packs/pc/disks/ID.json.
-	 * @typedef {{ id: string, title: string, year: number, about: string, by: string }} Disk
+	 * `driveType` is the disk's geometry in the AT's drive table (1 unless it says).
+	 * `floppy` names a diskette in /packs/pc/floppies/ for drive B:.
+	 * @typedef {{ id: string, title: string, year: number, about: string, by: string, driveType?: number, floppy?: string }} Disk
 	 * @type {Disk[]}
 	 */
 	const DISKS = [
+		{
+			id: 'simcity-dos',
+			title: 'SimCity for DOS 1.07',
+			year: 1990,
+			about: "Maxis's SimCity for the IBM PC, Tandy and compatibles, version 1.07, in EGA color, with the mouse: Will Wright's city simulator as PC owners first played it. From the Internet Archive's copy of the original disk.",
+			by: 'Will Wright and Maxis'
+		},
+		{
+			id: 'dev-kit',
+			title: 'The PC development kit',
+			year: 1988,
+			about: 'Turbo Pascal 3.02A, Microsoft MASM 2.04 and CodeView, QuickBASIC 2.01, IBM LOGO, Norton Utilities 4.50, DESQview 1.02 and SideKick, from PCjs\'s library of period disks, on a 20 MB disk. Each is on the PATH: type its name at C:\\>.',
+			by: 'Borland, Microsoft, IBM, Peter Norton, Quarterdeck; disks from PCjs',
+			driveType: 13
+		},
 		{
 			id: 'hypertext-on-hypertext',
 			title: 'Hypertext on Hypertext',
@@ -61,11 +78,41 @@
 
 	/** @type {HTMLIFrameElement | null} */
 	let frame = $state(null);
+	/**
+	 * A private disk, as the SPARCstation's are: `private=<code>` in the address, or a code kept in
+	 * this browser from the Disks panel, mounts /packs/pc/private/<code>/disk.json as D:. The code is
+	 * its only secret: the server lists no directories. Its disks are AT drive type 3 (30 MB).
+	 */
+	const PRIVATE_CODE = /^[a-z0-9]{16,64}$/;
+	const PRIVATE_KEY = 'pcjs-private-disk';
+	const privateCode = () => {
+		const asked = new URLSearchParams(location.search).get('private') ?? new URLSearchParams(location.hash.slice(1)).get('private');
+		let kept = '';
+		try {
+			kept = globalThis.localStorage?.getItem(PRIVATE_KEY) ?? '';
+		} catch {}
+		const code = (asked ?? kept).trim().toLowerCase();
+		return PRIVATE_CODE.test(code) ? code : '';
+	};
+	let privateField = $state('');
+	const privateHad = !!untrack(privateCode);
+	/** Keep a private disk code in this browser, or forget it, and boot again. */
+	function usePrivate() {
+		const code = privateField.trim().toLowerCase();
+		if (code && !PRIVATE_CODE.test(code)) return;
+		try {
+			if (code) localStorage.setItem(PRIVATE_KEY, code);
+			else localStorage.removeItem(PRIVATE_KEY);
+		} catch {}
+		privateField = '';
+		boot();
+	}
+
 	/** A new document each time a disk boots, so each boots a fresh machine. */
 	let program = $state('');
 	let generation = 0;
 	function boot() {
-		program = machineDocument({ disk: `/packs/pc/disks/${disk.id}.json`, name: disk.title, lock }) + `<!-- ${++generation} -->`;
+		program = machineDocument({ disk: `/packs/pc/disks/${disk.id}.json`, name: disk.title, driveType: disk.driveType, floppy: disk.floppy && `/packs/pc/floppies/${disk.floppy}.json`, disk2: privateCode() && `/packs/pc/private/${privateCode()}/disk.json`, lock }) + `<!-- ${++generation} -->`;
 	}
 	$effect(() => {
 		void current;
@@ -134,6 +181,10 @@
 			{/each}
 		</ul>
 		<p class="note">Each boots IBM PC DOS 3.30 from its own hard disk, built from the program's files as they were found. Click the screen first, and the keys go to the PC.</p>
+		<p class="private-disk">
+			<input type="password" autocomplete="off" spellcheck="false" placeholder={privateHad ? 'a code is kept in this browser' : 'private disk code'} bind:value={privateField} aria-label="Private disk code" />
+			<button type="button" onclick={usePrivate} title="With a code, the private disk it names is D: from now on in this browser; empty, forget it">{privateField ? 'Use this private disk' : privateHad ? 'Forget the private disk' : 'Use a private disk'}</button>
+		</p>
 	</Outline>
 {/snippet}
 {#snippet guideNode()}

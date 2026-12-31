@@ -292,6 +292,40 @@ they want to be.
     gwern.net's popups show a link's target and Ted Nelson's transclusion shows the source with
     its connection drawn.
 
+## From gwern.net's popups: what our windows still lack
+
+gwern.net's popups, grown by Said Achmiz and Gwern Branwen from Lukas Mathis's 2010 popup footnotes
+(public domain), are the best windows-from-links on the web. Ours have overlapping and full-frame modes, moving by the tab,
+sizing by the corner, and front-to-back order. These are theirs and not yet ours, for the pass on
+window management, the outliner, other windows and tabs, full screen and pointer lock:
+
+- **Previews on hover.** A link previews after a short delay (theirs is 750 ms) and fades out when
+  the pointer leaves, unless it is pinned; a click still opens it for good.
+- **Nested previews.** A link inside a preview previews in turn, as a stack, and the stack folds
+  away as the pointer leaves it, ancestors last.
+- **Pin.** A preview becomes a window that stays.
+- **Collapse.** A double click on the title bar rolls a window up to its title bar, and back.
+- **Minimize.** To a row along the bottom of the page; with Alt, every window at once.
+- **Zoom to a place.** A window fills the left or right half, the top or bottom half, a corner, or
+  the whole page, from its title bar's zoom menu or a key, and goes back.
+- **Resize from any edge or corner,** with the cursor showing which.
+- **Keys on every title-bar button,** shown in its tooltip.
+- **Loading and failed states,** drawn in the window, and a wait cursor on the link while it loads.
+- **Scroll to the anchor** a link names, inside the window.
+- **Popins on phones:** the preview opens in place, under the link, where there is no hover.
+- **Section and footnote previews:** a link to a part of a page shows that part, transcluded, not
+  the whole page.
+- **Annotations:** a link to another site previews a summary kept for it, with the source's
+  title, authors and date, and a local archived copy when the original is gone.
+- **Link icons** that say what a link leads to (a PDF, Wikipedia, a video) before it is followed.
+- **Image focus:** a click on a picture shows it large over the page, with the next and previous.
+- **Sidenotes** in the margin on wide screens, footnotes on narrow ones.
+- **Reader mode:** the page without its furniture, for reading.
+
+https://gwern.net/design
+
+https://github.com/gwern/gwern.net/blob/master/js/popups.js
+
 ## To watch
 
 - The places are known only once drawn. A node could declare its children's titles without

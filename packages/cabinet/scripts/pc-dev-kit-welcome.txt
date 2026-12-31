@@ -1,0 +1,14 @@
+ THE MACHINE ROOM'S PC DEVELOPMENT KIT           IBM PC AT, PC DOS 3.30, PCjs
+ ----------------------------------------------------------------------------
+  TURBO      Turbo Pascal 3.02A, Borland (Anders Hejlsberg), 1986    C:\TP3
+  MASM       Macro Assembler 2.04, Microsoft                          C:\MASM
+  CV         CodeView debugger, from Microsoft C 5.10                 C:\CV
+  QB         QuickBASIC 2.01, Microsoft                               C:\QB
+  LOGO       IBM LOGO 1.00, IBM and LCSI, 1983                        C:\LOGO
+  NU         Norton Utilities 4.50 Advanced, Peter Norton, 1988       C:\NU
+  DV         DESQview 1.02, Quarterdeck: several programs at once     C:\DV
+  SK         SideKick 1.56, Borland: pop-up notepad, calculator...    C:\SK
+
+  Every one is on the PATH: type its name at C:\> to start it.
+  The PC is PCjs, by Jeff Parsons (pcjs.org); the programs come from his
+  library of period disks.

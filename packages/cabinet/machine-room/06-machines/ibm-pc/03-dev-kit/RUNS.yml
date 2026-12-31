@@ -1,0 +1,3 @@
+# The IBM PC development kit: what the Machine Room boots.
+
+runs: { machine: pcjs, disk: dev-kit }

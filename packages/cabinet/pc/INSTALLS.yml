@@ -1,0 +1,47 @@
+# Programs that must be installed by their own installer before they run (apps/ties/PCJS.md,
+# "Disks rebuilt from their sources"): where each comes from, and the keys that answer its
+# installer, so scripts/pc-install.mjs can run it again in the Machine Room's PC and keep what it
+# writes. pc-disks.sh then builds the program's disk with those files in place.
+#
+# A recipe:
+#   source:     where the program's files come from, with the sha1 of what was fetched
+#   floppy:     the original disk, as a PCjs diskette, put in drive B: (the installer copies from it)
+#   files:      the folder its files are copied to on C: first, if the installer runs from there
+#   run:        the command that starts the installer
+#   keys:       what is typed, one key or word at a time; a word is typed letter by letter
+#   writes:     the files the installer makes, to keep
+#
+# Key names are the browser's (Enter, ArrowRight, Escape); each is pressed after the screen settles.
+
+simcity-dos:
+  what: "SimCity for DOS 1.07, Maxis (1989-1990)"
+  source:
+    url: https://archive.org/download/sim-city-dos/SimCity%20for%20IBM%2C%20Tandy%2C%20Compatibles.zip
+    item: https://archive.org/details/sim-city-dos
+    sha1: 3e9d9712d42f9bc3072558fbb28d37075d144025
+    floppy_sha1: d2b26ed8f7456930d8a05ed4354b3746f9a68215 # SimCity DOS.IMA, 720K
+  floppy: simcity-1989
+  files: SIMCITY
+  run: INSTALL
+  keys:
+    # Install from drive: [*] A: [ ] B:  -> B:, and yes
+    - ArrowRight
+    - Enter
+    - y
+    # Install to drive: C:
+    - Enter
+    # Destination directory: C:\SIMCITY, and yes
+    - Enter
+    - y
+    # Display: VGA/EGA 640x350, 16 colors (the first choice), and yes
+    - Enter
+    - y
+    # Joystick: none, and yes
+    - Enter
+    - y
+    # Sound: IBM, and yes
+    - Enter
+    - y
+    # Is this all correct: yes. It copies from B: and writes SIMCITY.CFG.
+    - y
+  writes: [SIMCITY.CFG]

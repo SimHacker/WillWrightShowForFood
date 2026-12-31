@@ -44,6 +44,63 @@ The same credits are in `static/pcjs/README.md`, in the page's "Jeff Parsons and
 - **The keyboard.** PCjs reads keys from a clear textarea laid over the screen; a click on the
   screen gives it the keys.
 
+## Disks rebuilt from their sources
+
+Every disk is made by a script, never by hand, so any of them can be built again, checked, or
+changed:
+
+- **`packages/cabinet/scripts/pc-disks.sh`** builds the public disks. Each says where its files come
+  from: the HyperTIES corpus, PCjs's diskette library (diskettes.pcjs.org and miscdisks.pcjs.org),
+  or the Internet Archive, by URL. What it fetches is cached in `$PC_WORK` (`~/GroundUp/git/pc-packs`):
+  `diskettes/` and `sources/`. `pc-packs-upload.sh` sends `disks/`, `floppies/` and `private/`.
+- **`packages/cabinet/pc/INSTALLS.yml`** records, for a program that must run its own installer,
+  its source with a sha1, its original floppy, and every key that answers the installer.
+  **`scripts/pc-install.mjs`** replays it in the PC and keeps what the installer wrote, which
+  `pc-disks.sh` then puts on the program's disk. SimCity's is the first.
+- **Private disks** are built from scripts in the private DonHopkins repo, with the code that names
+  them; they mount as D: by that code (`?private=`), and nothing about them is in a public repo.
+
+## Quirks we hit, and what the tools should do about them
+
+- **pc.js and DiskImage skip a folder with a ZIP of the same name beside it** (DiskLib's
+  `checkArchive`: it takes the folder for the ZIP unpacked). `SIMBU\` beside `SIMBU.ZIP` vanished
+  from the disk without a word. The build moves such ZIPs into a `ZIPS\` folder.
+- **Some ZIPs are encrypted,** with the password in a TXT beside them. The build reads it from there
+  at build time rather than copying it anywhere.
+- **pc.js builds a 10 MB disk unless asked** (`--target`), and the size picks the AT's drive type
+  from its table: 10 MB is type 1 (306 by 4), 20 MB type 13 (306 by 8), 30 MB type 3 (615 by 6). The
+  page has to be told the same type, so each disk entry says it.
+- **PC DOS 3.30's partitions stop at 32 MB.** A bigger disk needs MS-DOS 5.00 or later.
+- **The AT boots from A: first.** A floppy left in A: stops the boot ("This diskette does not
+  contain a copy of DOS"), so an installer's floppy goes in B:, made a 3.5-inch drive for a 720K disk.
+- **Turbo Pascal 3 reads TURBO.MSG from the directory it was started in,** not its own; a TURBO.BAT
+  in the root changes there first.
+- **SimCity's INSTALL only installs from A: or B:** and writes a 5-byte SIMCITY.CFG; without it
+  SimCity says "SimCity must be installed".
+- **Microsoft's mouse drivers of 1984 and 1985 don't find PCjs's serial mouse;** MOUSE.COM 6.24 does.
+- **DOS text needs CR and LF;** a file written with LF alone staircases down the screen.
+- **PCjs's compiled build renames its fields,** so reading its disk from the page means finding the
+  sectors by their shape: an array of cylinders of heads of `{ c, h, s, l, d }`.
+- **The dev server reads the catalog when it starts;** a new room needs a restart to appear.
+- **Chrome has dropped XSLT,** which PCjs's own pages use; the page writes the machine's HTML itself.
+
+## Our own disk tools
+
+All of that argues for tools of our own, in TypeScript, that run in node and in the browser and
+work on disk images directly, so putting a program on a disk is copying its files:
+
+- **Read and write FAT12 and FAT16,** on floppies and partitioned hard disks, in PCjs's JSON images
+  and raw .img files: list a directory, read a file, write a file, make a directory, delete.
+- **No surprises:** every file or folder it leaves out, it says, and why; ZIPs and folders of the
+  same name both kept; DOS line endings where a text file needs them; 8.3 names made and reported.
+- **Unpack archives** (ZIP, with its password; ARC; self-extracting EXEs where they can be) as part
+  of a copy.
+- **Diff two disks** by files, to see what an installer or a session changed: the same tool makes
+  the snapshot overlays and reports what a snapshot holds.
+- **In the browser,** the same code reads the running PC's disk, so a page can list what is on C:,
+  let you drag a file in or out, and save a disk of your own.
+- **The recipes stay** for installers that compute something, like SimCity's configuration.
+
 ## Which HyperTIES browsers use what
 
 - **The 3.0 sneak preview** (1990), the first disk: the keyboard only, arrows and Enter.

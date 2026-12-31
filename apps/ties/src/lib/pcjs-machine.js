@@ -52,11 +52,15 @@ function component(kind, id, settings, more = {}) {
 
 /**
  * The machine's HTML, for a hard disk image at `disk` (a PCjs v2 disk image, built by
- * packages/cabinet/scripts/pc-disks.sh). `lock` asks for the pointer when the screen is clicked,
- * so the mouse moves by the browser's own motion (PCjs's autoLock).
- * @param {{ disk: string, name: string, lock?: boolean }} o
+ * packages/cabinet/scripts/pc-disks.sh). `driveType` is its geometry in the AT's drive table: 1 is
+ * 306 cylinders by 4 heads (10 MB), 13 is 306 by 8 (20 MB). `lock` asks for the pointer when the
+ * screen is clicked, so the mouse moves by the browser's own motion (PCjs's autoLock). `floppy`, a
+ * PCjs diskette image, goes in drive B:, for a program that installs from its floppy; not A:, which
+ * the AT boots from first. B: is a 3.5-inch drive, so it reads 720K and 1.44M disks. `disk2`, a
+ * second hard disk, is D: (a private disk, mounted by its code), of AT drive type `driveType2`.
+ * @param {{ disk: string, name: string, driveType?: number, lock?: boolean, floppy?: string, disk2?: string, driveType2?: number }} o
  */
-export function machineHTML({ disk, name, lock = true }) {
+export function machineHTML({ disk, name, driveType = 1, lock = true, floppy, disk2, driveType2 = 3 }) {
 	const rom = (/** @type {string} */ id, /** @type {Record<string, unknown>} */ s) => component('rom', id, s);
 	const parts = [
 		component('computer', 'at-vga', { autoPower: true, busWidth: 24, resume: '0', state: '' }),
@@ -69,11 +73,11 @@ export function machineHTML({ disk, name, lock = true }) {
 			{ model: 'vga', mode: null, screenWidth: 1280, screenHeight: 960, screenColor: 'black', touchScreen: 'mouse', autoLock: lock, charCols: 80, charRows: 25, refreshRate: 60 },
 			{ screen: true, inside: rom('romVGA', { addr: 0xc0000, size: 0x6000, alias: null, file: '/pcjs/roms/IBM-VGA.json5', notify: 'videoVGA[0x378d,0x3f8d,0x4eba]' }) }
 		),
-		component('fdc', 'fdcNEC', { autoMount: '', diskettes: '', drives: '', server: '', sortBy: '' }),
-		component('hdc', 'hdcAT', { drives: `[{name:"${name.replace(/"/g, '')}",type:1,path:"${disk}"}]`, type: 'AT', discs: '' }),
+		component('fdc', 'fdcNEC', { autoMount: floppy ? `{B:{name:"B",path:"${floppy}"}}` : '', diskettes: '', drives: '', server: '', sortBy: '' }),
+		component('hdc', 'hdcAT', { drives: `[{name:"${name.replace(/"/g, '')}",type:${driveType},path:"${disk}"}${disk2 ? `,{name:"D",type:${driveType2},path:"${disk2}"}` : ''}]`, type: 'AT', discs: '' }),
 		component('cpu', 'cpu286', { model: '80286', cycles: 8000000, multiplier: 1, autoStart: null }),
 		component('keyboard', 'keyboard', { model: 'us84' }),
-		component('chipset', 'chipset', { model: '5170', sound: true, floppies: [1440, 1200] }),
+		component('chipset', 'chipset', { model: '5170', sound: true, floppies: [1440, 1440] }),
 		component('serial', 'com1', { adapter: 1 }),
 		component('mouse', 'mouse', { adapter: 0, binding: '', type: '', scaleMouse: 0.5, serial: 'com1' })
 	];
@@ -82,7 +86,7 @@ export function machineHTML({ disk, name, lock = true }) {
 
 /**
  * The frame's whole document: the machine, PCx86, and a style that fits the screen to the frame.
- * @param {{ disk: string, name: string, lock?: boolean }} o
+ * @param {{ disk: string, name: string, driveType?: number, lock?: boolean, floppy?: string, disk2?: string, driveType2?: number }} o
  */
 export function machineDocument(o) {
 	return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>PCjs: ${attr(o.name)}</title>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put the IBM PC disks (pc-disks.sh) on the VM's data disk, where
+# Put the IBM PC disks (pc-disks.sh), floppies and private disks on the VM's data disk, where
 # every hyperties release links to them: the PCjs machine loads each disk from /packs/pc/disks/ID.json. The
 # whole directory goes over as one tar file, is
 # unpacked beside the old copy, and only then put in its place.
@@ -16,7 +16,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 # shellcheck source=../../../scripts/gcloud-account.sh
 source "$HERE/../../../scripts/gcloud-account.sh"
-tar -C "$W" -czf "$TMP/pc-packs.tgz" .
+tar -C "$W" --exclude=./sources --exclude=./diskettes -czf "$TMP/pc-packs.tgz" .
 echo "$(du -h "$TMP/pc-packs.tgz" | cut -f1) to send"
 gcloud compute scp "$TMP/pc-packs.tgz" "$INSTANCE:/tmp/pc-packs.tgz" --zone="$ZONE" --project="$PROJECT"
 gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="set -e

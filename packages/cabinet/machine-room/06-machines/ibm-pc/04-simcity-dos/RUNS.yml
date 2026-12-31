@@ -1,0 +1,3 @@
+# SimCity for DOS on the IBM PC: what the Machine Room boots.
+
+runs: { machine: pcjs, disk: simcity-dos }
