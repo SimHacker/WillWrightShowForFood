@@ -111,6 +111,16 @@ home() {
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
 		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
 	done
+	# bh: a bong drawn in bh.txt that the package fills from the hash below it, smokes with
+	# bubbles and empties, passed around UniPress Emacs sites as MockLisp (bh.ml) and ported to
+	# GNU Emacs Lisp (bh.el); from PieMenus/Emacs/site-archive. UniPress in ~/emacs, GNU in ~/gnuemacs.
+	for d in emacs gnuemacs; do
+		$U mkdir "$SYS" /home/don/$d 2>/dev/null || true
+		$U chown "$SYS" 100:10 /home/don/$d
+	done
+	for f in emacs/bh.ml emacs/bh.txt gnuemacs/bh.el gnuemacs/bh.txt; do
+		$U put "$SYS" "$G/PieMenus/Emacs/site-archive/${f#*/}" "/home/don/$f" --uid 100 --gid 10 --mode 644
+	done
 	$U put "$SYS" "$HERE/rootmenu.ps" /usr/local/news/rootmenu.ps --gid 10 --mode 444
 	# The Open Window Manager with TNT 3.0.2 tab windows, which .xinitrc starts instead of olwm:
 	# PieMenus/Misc/owm.ps 1.15 (91/10/11), fixed and extended here.
