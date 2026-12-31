@@ -544,3 +544,34 @@ test("a magnet for a value with spaces can be quoted, as in a Show expression", 
 	assert.equal(m!.facet, "collection");
 	assert.equal(m!.search, "Pie Menus");
 });
+
+test("presences: an avatar lands where it came down, an open card included, and hopOnto lands on the middle", async () => {
+	const { Space } = await import("./space.js");
+	const { Presences } = await import("./presence.js");
+	const s = new Space([thing({ id: "a" }), thing({ id: "b" })]);
+	const ps = new Presences(s);
+	const me = ps.add({ id: "me" });
+	const b = s.bodies[1]!;
+	b.x = 0, b.y = 0, b.extraH = 100;
+	// Coming down on the card, below the picture, it stays there rather than jumping up to the middle.
+	ps.land(me, "b", { x: 3, y: b.size / 2 + 40 });
+	assert.equal(me.on, "b");
+	assert.equal(me.x, 3);
+	assert.equal(me.y, b.size / 2 + 40);
+	// Past the card's end, it is held at the edge.
+	ps.land(me, "b", { x: 0, y: 10_000 });
+	assert.ok(me.y <= b.size * 0.4 + 100);
+	// Without a place, the middle.
+	ps.land(me, "b");
+	assert.equal(me.x, 0);
+	assert.equal(me.y, 0);
+	// hopOnto flies to the middle and lands there.
+	const a = s.bodies[0]!;
+	a.x = 300, a.y = 0;
+	ps.land(me, "a");
+	ps.hopOnto(me, b);
+	for (let i = 0; i < 400 && me.on !== "b"; i++) ps.step();
+	assert.equal(me.on, "b");
+	assert.equal(me.x, 0);
+	assert.equal(me.y, 0);
+});

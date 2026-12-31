@@ -114,10 +114,19 @@ export class Presences {
 		return b ? { x: b.x + a.x, y: b.y + a.y } : { x: a.x, y: a.y };
 	}
 
-	/** Put an avatar on a thing, at its middle. */
-	land(a: Avatar, thingId: string): void {
+	/**
+	 * Put an avatar on a thing: at its middle, or with `at`, where it came down on it (inside it), so
+	 * a landing doesn't jump the avatar across the thing to its middle.
+	 */
+	land(a: Avatar, thingId: string, at?: Vec): void {
+		const b = at && this.space.bodies.find((o) => o.thing.id === thingId);
+		const half = b ? b.size * 0.4 : 0;
+		// Its card, when one is open, is part of the thing: an avatar can come down on it.
+		const below = b ? half + b.extraH : 0;
 		a.on = thingId;
-		a.x = a.y = a.vx = a.vy = 0;
+		a.x = b && at ? Math.max(-half, Math.min(half, at.x - b.x)) : 0;
+		a.y = b && at ? Math.max(-half, Math.min(below, at.y - b.y)) : 0;
+		a.vx = a.vy = 0;
 		a.hovering = false;
 		a.left = null;
 		a.target = null;
@@ -221,7 +230,7 @@ export class Presences {
 				if (from && (Math.abs(a.x - from.x) > from.size / 2 || Math.abs(a.y - from.y) > from.size / 2)) a.left = null;
 				if (Math.hypot(a.vx, a.vy) < this.o.landSpeed) {
 					const under = this.space.bodyAt({ x: a.x, y: a.y }) ?? this.nearest({ x: a.x, y: a.y }, this.space.o.baseSize * 1.5);
-					if (under && under.thing.id !== a.left) this.land(a, under.thing.id);
+					if (under && under.thing.id !== a.left) this.land(a, under.thing.id, { x: a.x, y: a.y });
 				}
 			} else if (pushed) {
 				// Hovering, a push sends it on.

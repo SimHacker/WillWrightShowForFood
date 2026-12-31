@@ -107,7 +107,8 @@ function landHere(presences, me, b, wake, about) {
 		get disabled() {
 			return me?.on === b.thing.id;
 		},
-		action: () => (presences.hopTo(me, b), wake())
+		// Straight onto its picture's middle, card open or not, not a flight that comes down wherever it stops.
+		action: () => (presences.hopOnto(me, b), wake())
 	};
 }
 

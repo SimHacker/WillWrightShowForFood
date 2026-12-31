@@ -115,7 +115,7 @@
 	function goTo(tid) {
 		const b = bodyOf(tid);
 		if (!b || !presences || !me) return;
-		presences.hopTo(me, b);
+		presences.hopOnto(me, b);
 		follow = true;
 		wake();
 	}
