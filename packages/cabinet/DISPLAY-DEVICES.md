@@ -65,6 +65,18 @@ Because a display is a codec over memory, these need no new machinery:
 - **The video chain itself**: the circuitry between memory and NTSC, drawn in 3D and driven by the
   same memory, as Don proposed to Paleotronic in 2018 ([CAUSE-AND-EFFECT.md](CAUSE-AND-EFFECT.md)).
 
+## Smart cartridges: the NES PPU and its mappers
+
+The NES's PPU draws tiles and sprites from pattern tables and nametables, and the cartridge's
+mapper chip decides what the PPU fetches. With the MMC5 the cartridge changes the picture itself:
+an attribute for each tile, fill-mode nametables, a vertical split, and a scanline interrupt
+counted by watching the PPU's fetches. ARCHITECTURE-AND-LINEAGE.md places these on Myer and
+Sutherland's wheel of reincarnation
+([The NES cartridge around the wheel](ARCHITECTURE-AND-LINEAGE.md#the-nes-cartridge-around-the-wheel)).
+
+As a display device it is memory in, tiles and sprites out, so the same PPU could be a card on
+another machine: an Apple ][ slot, or an IOT device on the PDP-7.
+
 ## Order of work
 
 1. A tile display device for the Apple text page, with `FLASH` as a tile function.

@@ -144,6 +144,42 @@ different boundary. Cabinet is another answer: run a complete, inspectable
 machine model close to the user, but keep its CPU and devices specialized and
 composable.
 
+### The NES cartridge around the wheel
+
+The NES shows the whole turn in one console's cartridges, which makes it a good teaching
+example. Its 6502, the Ricoh 2A03, stays the same; what grows is the chip in the cartridge.
+
+- **Twelve o'clock, a dumb peripheral.** An NROM cartridge has no logic at all: ROM chips wired
+  straight to the console's buses. The 6502 does everything.
+- **Two or three o'clock, simple offloading.** UxROM, CNROM and the MMC1 add latches and a shift
+  register to swap banks of ROM and set the nametable mirroring, so the 6502 copies less.
+- **Four or five o'clock, its own timing.** The MMC3 adds a scanline counter and an interrupt. It
+  counts lines by watching the PPU's address line A12, so the 6502 no longer polls for the
+  sprite 0 hit or counts cycles to split the screen.
+- **About half past seven, a swollen accelerator.** The MMC5 adds an 8 × 8 multiplier, 1K of RAM
+  with four uses, three more sound channels, an attribute for every tile, and a vertical split it
+  draws by itself. It snoops both the CPU's and the PPU's buses and overrides what they fetch.
+- **Ten o'clock, a second processor.** On the Super NES the cartridge chip finally runs its own
+  programs: the SA-1 is a second 65C816, faster than the console's, and the Super FX a RISC
+  graphics processor.
+- **Twelve again.** Later consoles fold the custom chips back into one design, and the turn
+  starts over.
+
+The MMC5 stops short of ten o'clock because it fetches no instructions. Its multiplier and its
+state machines for scanlines and the split are fixed functions, and the 6502 has to feed it
+every register write.
+
+How hard each is to emulate is a fair measure of where it sits on the dial. NROM is a fixed
+memory map. An MMC1 is a bank pointer that changes now and then. The MMC3 needs the PPU's A12
+edges. The MMC5 needs the CPU, the PPU and the sound tied together closely, which is close to
+emulating a two-chip computer, not a cartridge.
+
+In the cabinet that coupling is a device watching another device's bus
+([src/korz/nes/mmc5.ts](src/korz/nes/mmc5.ts) counts the lines the PPU draws), the same shape as
+the Type 340 beside the PDP-7. And because a PPU and its mapper are a display device with a small
+register interface, they could plug in elsewhere: as a tile-and-sprite card in an Apple ][ slot,
+or as an IOT display on the PDP-7, an imaginary period device beside the real 340.
+
 ## JavaScript as the substrate
 
 Gary Bernhardt's [*The Birth & Death of JavaScript*](https://www.destroyallsoftware.com/talks/the-birth-and-death-of-javascript)
