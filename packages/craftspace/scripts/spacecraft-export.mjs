@@ -22,7 +22,8 @@ const OUT = join(process.env.CRAFTSPACE_WORK ?? join(process.env.HOME, "GroundUp
 const BASE = `/packs/craftspace/${ID}/`;
 
 // Magnets for the demo's first arrangement: searches that gather the books into neighborhoods.
-const MAGNETS = ["mars martians", "time travel", "robots", "aliens life on other planets", "dune", "comics", "space voyages", "dictatorship", "short stories magazine"];
+// Each pulls 5 to 21 of the 154 books, and the 29 that are only "science fiction" stay in the middle.
+const MAGNETS = ["time travel", "space voyages", "aliens life on other planets", "mars martians", "comics", "dystopias", "artificial intelligence", "short stories magazine", "asimov", "dune"];
 
 const collection = readSpaceCraft(SRC, (id) => `${BASE}covers/${id}.jpg`);
 mkdirSync(join(OUT, "covers"), { recursive: true });
@@ -32,7 +33,7 @@ for (const t of collection.things) {
 }
 // The books' own pictures are tall, so give them a little more room.
 const space = new Space(collection.things, { baseSize: 64 });
-const r = 64 * 2 * Math.sqrt(collection.things.length) * 1.1;
+const r = space.ringRadius() * 1.15;
 MAGNETS.forEach((q, i) => {
 	const a = (i / MAGNETS.length) * 2 * Math.PI - Math.PI / 2;
 	space.addMagnet(q, { x: Math.cos(a) * r, y: Math.sin(a) * r }, { scoreMin: 0.5 });

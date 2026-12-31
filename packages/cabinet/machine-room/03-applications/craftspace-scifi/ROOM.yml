@@ -3,7 +3,7 @@
 type: room
 id: craftspace-scifi
 name: "CraftSpace: science fiction from the Internet Archive"
-description: "The 154 science fiction books, magazines and comics that SpaceCraft's Unity demo showed, from the Internet Archive, in CraftSpace: covers arranged around magnets for Mars, time travel, robots, aliens, Dune, comics, space voyages, dictatorship and short stories. Drag the magnets and the books follow; add a search magnet of your own; click a cover to open the book on the Internet Archive."
+description: "The 154 science fiction books, magazines and comics that SpaceCraft's Unity demo showed, from the Internet Archive, in CraftSpace: covers arranged around magnets for time travel, space voyages, aliens, Mars, comics, dystopias, artificial intelligence, short stories, Asimov and Dune. Drag the magnets and the books follow; add a search magnet of your own; click a cover to open the book on the Internet Archive."
 intro: "Drag a pink magnet and its books follow it; click a cover to open the book at archive.org."
 guide: packages/cabinet/guides/craftspace.md
 picture: /pictures/shots/craftspace-scifi.png
