@@ -1,0 +1,36 @@
+# Sylvia Paull: invitation portrayal. NOT Sylvia Paull.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: sylvia-paull
+name: "Sylvia Paull"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🌐"
+status: living
+real_being: true
+field: "Silicon Valley connector: founder of Gracenet, the network of women in high technology named after Grace Hopper; marketer whose computer-show parties of the late 1980s everyone remembers; host of salons in Berkeley"
+home: characters/sylvia-paull/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: false
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Don's and Howard Penner's friend for decades, from the Bay Area's technology circles. From Don, and from public profiles; details to be corrected and filled in by Sylvia."
+  subject_rights: correction_edit_or_deletion_anytime
+
+bio:
+  summary: "Sylvia Paull founded Gracenet, a free online network of thousands of women working in high technology, named after Grace Hopper. As a marketer for a software startup in the late 1980s she threw some of the hottest parties at the computer-industry conventions, and she went on to connect the industry's engineers, entrepreneurs, media people and activists, at salons in Berkeley that drew a hundred people or more."
+
+sources:
+  wikipedia: null
+  web:
+    - https://www.fastcompany.com/59471/who-sylvia
+    - https://egov.eletsonline.com/2005/03/gracenet-the-new-girls-network/
+
+see_also:
+  - { path: README.md, why: "Who Sylvia is, and Gracenet" }
+  - { path: ../denise-caruso/, why: "Women in technology and its press; the same circles" }
+  - { path: ../howard-penner/, why: "Friends for decades" }

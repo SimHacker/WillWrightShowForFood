@@ -27,12 +27,18 @@ bio:
 sources:
   wikipedia: https://en.wikipedia.org/wiki/Denise_Caruso
   web:
-    - http://www.caruso.com/
+    - https://www.digitalriptide.org/?p=1162
+    - https://www.utne.com/science-and-technology/utne-reader-visionary-denise-caruso-digital-liberty/
+    - https://www.salon.com/writer/denise_caruso
     - http://hybridvigor.org/
     - https://studioforcreativeinquiry.org/people/denise-caruso
     - https://www.gofundme.com/f/help-denise-move-out-of-her-van-at-last
 
 see_also:
   - { path: README.md, why: "Who Denise is, her archives, and her fundraiser" }
+  - { path: invitation.md, why: "Draft invitation: curate and narrate the CS547 tapes" }
+  - { path: ideas.md, why: "Stories and topics: before and after the bubble, Interval, journalism, the web" }
+  - { path: ../sylvia-paull/, why: "Women in technology; the same circles" }
+  - { path: ../terry-winograd/, why: "She taught in his Stanford HCI program; his CS547 tapes" }
   - { path: ../howard-penner/, why: "Friends from the same Bay Area circles" }
   - { path: ../gwern/, why: "A writer's whole body of work as one site, which is what she plans for her archives" }
