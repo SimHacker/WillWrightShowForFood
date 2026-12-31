@@ -17,10 +17,12 @@ export function snapshotFromJson(text: string): NesSnapshot {
 }
 
 /** A demo: where it starts, and each change of the two controllers, at the frame it happened. */
-export type NesDemo = { machine: "nes"; version: 1; cart: string; title: string; start: NesSnapshot; inputs: [frame: number, pad0: number, pad1: number][]; frames: number };
+export type NesDemo = { machine: "nes"; version: 1; cart: string; title: string; start: NesSnapshot; inputs: [frame: number, pad0: number, pad1: number][]; frames: number; pokes?: [frame: number, addr: number, value: number][] };
 
 export class Recorder {
 	readonly inputs: [number, number, number][] = [];
+	/** Bytes a screen angel wrote into RAM, by frame, so a replay writes them too. */
+	readonly pokes: [number, number, number][] = [];
 	private last = [-1, -1];
 	readonly start: NesSnapshot;
 	readonly startFrame: number;
@@ -35,13 +37,18 @@ export class Recorder {
 		this.last = [a, b];
 		this.inputs.push([nes.ppu.frame - this.startFrame, a, b]);
 	}
+	/** A byte written into RAM between frames, as a screen angel does. */
+	poke(nes: Nes, addr: number, value: number): void {
+		this.pokes.push([nes.ppu.frame - this.startFrame, addr, value]);
+	}
 	demo(nes: Nes, title: string): NesDemo {
-		return { machine: "nes", version: 1, cart: this.start.cart, title, start: this.start, inputs: this.inputs.slice(), frames: nes.ppu.frame - this.startFrame };
+		return { machine: "nes", version: 1, cart: this.start.cart, title, start: this.start, inputs: this.inputs.slice(), pokes: this.pokes.slice(), frames: nes.ppu.frame - this.startFrame };
 	}
 }
 
 export class Player {
 	private next = 0;
+	private nextPoke = 0;
 	private readonly startFrame: number;
 	constructor(
 		nes: Nes,
@@ -59,6 +66,11 @@ export class Player {
 			const [, a, b] = inputs[this.next++]!;
 			nes.pads[0] = a;
 			nes.pads[1] = b;
+		}
+		const pokes = this.demo.pokes ?? [];
+		while (this.nextPoke < pokes.length && pokes[this.nextPoke]![0] <= at) {
+			const [, addr, value] = pokes[this.nextPoke++]!;
+			nes.ram[addr & 0x7ff] = value;
 		}
 		return at < this.demo.frames;
 	}

@@ -21,6 +21,8 @@
 	import { Shelf } from '$lib/shelf.svelte.js';
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { tick } from 'svelte';
+	import { NameAngel, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
 
 	/** @typedef {{ id: string, title: string, year: number, about: string }} Cart */
@@ -329,6 +331,60 @@
 		void board;
 	}
 	let padBits = 0;
+
+	/** SimCity's screen angel: a text field for the game's letter grid (nes-simcity-angel.js). */
+	const angel = new NameAngel();
+	let asking = $state(false);
+	let askingWhich = $state(0);
+	let typed = $state('');
+	/** @type {HTMLInputElement | null} */
+	let nameField = $state(null);
+	/**
+	 * A click on the screen: on a name screen, the key under it, pressed at once (the hand warped
+	 * there); anywhere else, the keys go to the NES. @param {PointerEvent} e
+	 */
+	function screenPointer(e) {
+		if (asking && canvas) {
+			const r = canvas.getBoundingClientRect();
+			const k = keyAt(((e.clientX - r.left) / r.width) * WIDTH, ((e.clientY - r.top) / r.height) * HEIGHT);
+			if (k) {
+				e.preventDefault();
+				angel.press(k);
+				if (k === 'END') typed = sent = '';
+				else if (k === 'BACK') (typed = typed.slice(0, -1)), (sent = typed.toUpperCase());
+				else if (k === 'CLEAR') typed = sent = '';
+				else if (typed.length < 10) (typed += k), (sent = typed.toUpperCase());
+				nameField?.focus();
+				return;
+			}
+		}
+		focusScreen();
+	}
+	/** What the game has been sent, to compare the field with. */
+	let sent = '';
+	/**
+	 * The field changed, by typing, dictation or a paste: the game gets backspaces for what is
+	 * gone and the new characters, so its name follows the field.
+	 */
+	function nameInput() {
+		const now = typed.toUpperCase();
+		let same = 0;
+		while (same < now.length && same < sent.length && now[same] === sent[same]) same++;
+		for (let i = sent.length; i > same; i--) angel.type('\b');
+		angel.type(now.slice(same));
+		sent = now;
+	}
+	/** @param {KeyboardEvent} e */
+	function nameKey(e) {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			angel.type('\n');
+			typed = sent = '';
+		} else if (e.key === 'Escape') {
+			e.preventDefault();
+			focusScreen();
+		}
+	}
 	/**
 	 * Between frames: the controllers as the demo has them, or as the keyboard and gamepad hold them
 	 * now, noted by the recorder. Buttons change only here, which keeps a recording exact.
@@ -339,9 +395,20 @@
 			if (!player.frame(board)) stopDemo(true);
 			return;
 		}
-		board.pads[0] = keyBits | padBits;
+		const ram = board.ram;
+		const held = cart.id === 'simcity-nes' ? angel.frame(ram, (a, v) => ((ram[a & 0x7ff] = v), recorder?.poke(board, a, v))) : -1;
+		board.pads[0] = held >= 0 ? held : keyBits | padBits;
 		board.pads[1] = padBits;
 		recorder?.frame(board);
+		// The game asking for a name, or a different one: the field, empty, and the focus in it.
+		const now = cart.id === 'simcity-nes' && angel.asking(ram);
+		const which = angel.which(ram);
+		if (now !== asking || (now && which !== askingWhich)) {
+			asking = now;
+			askingWhich = which;
+			typed = sent = '';
+			if (now) tick().then(() => nameField?.focus());
+		}
 	}
 	let keyBits = 0;
 	/** When each button went down, by frame, so a quick tap is held long enough for the game to read it. */
@@ -606,10 +673,16 @@
 	The Korz NES · Nintendo Entertainment System, MMC5 · {cart.title} ({cart.year}), recovered by the <a href="https://gamehistory.org/simcity/">Video Game History Foundation</a>
 </p>
 <p class="status" aria-live="polite">{status}</p>
+{#if asking}
+	<p class="ask">
+		<label>{promptFor(askingWhich)}: <input bind:this={nameField} bind:value={typed} maxlength="10" autocomplete="off" spellcheck="false" onkeydown={nameKey} oninput={nameInput} /></label>
+		<span class="hint">Type or dictate it, or click the game's keys: the angel puts the hand on each and presses A. Return is END.</span>
+	</p>
+{/if}
 <div class="screen">
 	{#key generation}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<canvas bind:this={canvas} width={WIDTH} height={HEIGHT} tabindex="0" aria-label="The NES's screen: click it, then the arrows, X, Z, Return and Right Shift are the controller" class:armed onpointerdown={focusScreen}></canvas>
+		<canvas bind:this={canvas} width={WIDTH} height={HEIGHT} tabindex="0" aria-label="The NES's screen: click it, then the arrows, X, Z, Return and Right Shift are the controller" class:armed onpointerdown={screenPointer}></canvas>
 	{/key}
 </div>
 <MachineToolbar {bar} label="The NES's toolbar">
@@ -635,6 +708,20 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+	.ask {
+		margin: 0 0 0.4rem;
+		font-size: 0.9rem;
+	}
+	.ask input {
+		font: inherit;
+		width: 12rem;
+		text-transform: uppercase;
+	}
+	.hint {
+		opacity: 0.7;
+		margin-left: 0.5rem;
+		font-size: 0.8rem;
 	}
 	.screen {
 		aspect-ratio: 256 / 240;
