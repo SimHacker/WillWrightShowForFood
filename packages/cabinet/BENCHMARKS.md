@@ -10,6 +10,7 @@ The real machines, for scale:
 |---|---|
 | PDP-7 | about 0.3 million instructions a second; a 1.75 µs memory cycle |
 | Apple ][+ | 1.020 MHz |
+| Commodore 64, PAL | 0.985 MHz |
 
 ## Running them
 
@@ -19,6 +20,7 @@ The real machines, for scale:
 | `node scripts/korz-bench.mjs hand` | the PDP-7 on `ULTIMATE-HAND` in Forth |
 | `node scripts/korz-bench.mjs turing` | the PDP-7 with the Turing engine running free |
 | `node scripts/apple-bench.mjs` | the Apple ][ on every Korz rung ([apple-bench.mjs](scripts/apple-bench.mjs)) |
+| `node scripts/c64-bench.mjs` | the Commodore 64 on every Korz rung ([c64-bench.mjs](scripts/c64-bench.mjs)) |
 | `node scripts/microm8-bench.mjs` | microM8's WebAssembly build ([microm8-bench.mjs](scripts/microm8-bench.mjs)) |
 | `node scripts/sparc-bench.mjs` | the SPARCstation 1 on the saved OpenWindows desktop ([sparc-bench.mjs](scripts/sparc-bench.mjs)) |
 | `node scripts/sparc-busy-bench.mjs` | the SPARCstation 1 starting OpenWindows, in Node ([sparc-busy.mjs](scripts/sparc-busy.mjs)) |
@@ -146,6 +148,22 @@ the scheduler and the garbage collector share its one thread with the CPU loop. 
 to the Korz interpreter is written up in
 [GO-AND-TYPESCRIPT.md](microm8/GO-AND-TYPESCRIPT.md#the-wasm-build-compared-with-the-korz-engines).
 
+### The same rungs, 31 December 2026
+
+`apple-bench.mjs` again, on the same M4 Max and Node 20.19, for the C64 table below to stand
+beside. Times a real Apple ][+:
+
+| Workload | switch | compiler | resolver | interpreter |
+|---|---:|---:|---:|---:|
+| `DEX` / `JMP` in RAM | 259× | 296× | 188× | 1.6× |
+| DOS 3.3 boot to `]` | 120× | 26× | 93× | 1.8× |
+| Applesoft `10 GOTO 10` | 144× | 89× | 107× | 1.8× |
+
+Every rung but the interpreter is faster than in the table above, by 1.5 to 2 times, with the
+same Node. The commits between them changed the board and the scanner, not the 6502, and the run
+was on a quiet machine; the table above stands as it was measured. The order of the rungs is the
+same: the compiler leads only on the loop that stays in one block.
+
 ### A fast wait
 
 When Little Computer People moves in, the page runs the Apple at max and paints one picture a
@@ -153,6 +171,56 @@ game second ([src/korz/apple2/README.md](src/korz/apple2/README.md#a-fast-wait))
 status line shows the speed it is getting. On 21 November 2026, in Chrome on the same M4 Max, it
 read 88.04 MHz while the guestbook side loaded and 30.49 MHz in the house. Those are readings of a
 live page, not a benchmark.
+
+## Commodore 64
+
+The Korz C64 ([KORZ-C64.md](KORZ-C64.md)) on the same 6502 and the same rungs as the Apple. Times
+a real PAL C64. Node 20.19, Apple M4 Max, 31 December 2026, the quicker of two rounds in a fresh
+process per rung ([c64-bench.mjs](scripts/c64-bench.mjs)).
+
+| Workload | switch | compiler | resolver | interpreter |
+|---|---:|---:|---:|---:|
+| `DEX` / `JMP` in RAM, CIAs and VIC-II running | 44× | 51× | 39× | 1.5× |
+| KERNAL reset to `READY.` | 55× | 29× | 47× | 2.1× |
+| BASIC V2 `10 GOTO 10` | 39× | 37× | 36× | 1.8× |
+| SimCity, `LOAD"*",8,1` to its edit screen | 63× | 36× | 59× | 2.2× |
+
+SimCity's line is 27.9 million emulated cycles, 28 C64 seconds, nearly all of it the game
+building its map. The switch runs it in 0.40 seconds, the compiler in 0.70. Its eight files come
+through the virtual drive, so loading them costs nothing.
+
+### Beside the Apple
+
+Per cycle the C64 runs at a third to a sixth of the Apple's speed on the same rung. The 6502 is
+the same; the difference is the board. Every C64 cycle calls into two CIAs and the VIC-II, where
+the Apple's board computes one scanner address. Stage 3's VIC-II, which runs ahead to its next
+event instead of being called every cycle (KORZ-C64.md, "What the 6502 already has"), is where
+that cost comes back.
+
+The rungs fall in the Apple's order. The switch leads everywhere but the tight loop: the KERNAL,
+BASIC and SimCity are full of `JSR`, `RTS` and interrupts, which end a compiled block.
+
+### Beside vc64web
+
+vc64web, VirtualC64 in WebAssembly, at full speed (WARP_ALWAYS) in headless Chrome on the same
+M4 Max, its cycle counter over ten seconds of wall time:
+
+| Workload | vc64web at full speed | Korz switch | Korz compiler |
+|---|---:|---:|---:|
+| BASIC V2 `10 GOTO 10` | 31× | 39× | 37× |
+| SimCity, `LOAD"*",8,1` to its edit screen | 5 to 7 s | 0.40 s | 0.70 s |
+
+The two aren't the same machine, and the table says so. vc64web draws by the cycle, models the
+SID and runs a real 1541, whose CPU and serial bus it emulates bit by bit; the Korz C64 draws by
+the line, and its drive is the virtual one. So for SimCity vc64web runs 78 to 125 million
+emulated cycles, most of them the 1541 sending eight files over the serial bus, where the Korz
+C64 runs 27.9 million. On BASIC, where the drive is idle, the two are close: the Korz switch in
+Node is a little ahead of the Wasm build in Chrome.
+
+The SimCity figure for vc64web is from the dev server earlier the same day, polled every
+second and a half. The same steps against hyperties.org in headless Chrome stayed on SimCity's
+title screen with the clock running at full speed, and why is not known yet; the C64 page in a
+browser loads it.
 
 ## SPARCstation 1
 

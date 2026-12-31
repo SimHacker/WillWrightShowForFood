@@ -1115,6 +1115,25 @@ collection adds the versions Maxis shipped, each on the machine it was made for,
   mithrendal's browser port ([apps/ties/C64.md](../../apps/ties/C64.md)). Next are its screen angel
   and its city files.
 
+- **The NES and the Super NES (1991).** Nintendo made SimCity for the Super NES, released in
+  1991 with Dr. Wright, and for the NES, never released. The Video Game History Foundation
+  recovered the NES prototype ("Recovering Nintendo's Lost SimCity for the NES",
+  https://gamehistory.org/simcity/), and the Internet Archive keeps its files (item
+  simcity-nes). The NES's CPU is a 6502 without decimal mode, which the Korz 6502 already has as
+  its `nes` flavor; the board needs the PPU, the APU and the cartridge's mapper, as the C64's
+  board did ([KORZ-C64.md](KORZ-C64.md)). The Super NES's CPU is the 65C816, the 6502's 16-bit
+  descendant: a new chip file on the Korz host.
+
+**Live coding the 6502 SimCities.** The NES prototype comes with CaH4e3's complete, commented
+disassembly, in the Video Game History Foundation's archive. The cabinet already has a 6502
+assembler for ca65's syntax (src/asm/ca65.ts) and a recoverer that turns machine code back into
+source that assembles to the same bytes, and checks that it does (src/asm/recover65.ts). With a
+6502 machine running under Korz, the loop is: change the source, reassemble into the running
+machine's memory, and the compiler drops the blocks whose bytes changed, on the next step. NES
+SimCity starts from CaH4e3's names and comments; C64 SimCity starts from recover65's source of
+its own disk. Either is then a game to read, change and play at once, with the screen angel
+reading the same names.
+
 **Moving a city between versions.** Each version's screen angel has a menu of every SimCity in the
 Machine Room, with the one you are in disabled ("you're playing in it!"). Choosing another has
 SimCity save the city to a file, starts the other version, and loads the file there: the versions
