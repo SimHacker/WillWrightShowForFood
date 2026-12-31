@@ -207,6 +207,16 @@ export class Steer {
 			// After the jump: wait for the game to draw the hand there, a tap right onto the map's
 			// tile if it is one, then A.
 			if (this.gap > 0) return this.gap--, 0;
+			// Did the hand go there? A window over the city (the budget, a message) has a hand of
+			// its own that the poke doesn't move: then steer it there with the pad instead, and
+			// press only once it arrives, so a click never presses whatever the hand was pointing at.
+			const t = this.target;
+			const off = this.nudge ? 8 : 0;
+			if (t && (Math.abs((oam[3] ?? 0) - (t.x - off)) > 12 || Math.abs((oam[0] ?? 0) + 1 - t.y) > 12)) {
+				const target = { x: t.x + 2, y: t.y + 2 };
+				this.go(target.x, target.y);
+				return 0;
+			}
 			if (this.nudge) {
 				this.nudge = false;
 				this.hold = 2;
