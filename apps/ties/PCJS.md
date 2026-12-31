@@ -89,8 +89,10 @@ changed:
   angel puts in the next floppy. Once a second it reads PCjs's canvas, which PCjs draws in 2D.
   It finds the white box with the red border, reads each square's quarters as a number, and looks
   the city up in the Red Sheet's 352 cities. Then it types the name or population into the PC with
-  key events on PCjs's textarea, showing and saying what it does. The Red Sheet panel lists every
-  city, with the one it answered marked.
+  key events on PCjs's textarea, showing and saying what it does. When SimCity says
+  "Congratulations, you passed." it presses Continue (Enter does it). The Red Sheet panel lists
+  every city, with the one it answered marked. Colors on PCjs's canvas are VGA's, 0 to 252: the
+  land is brown (168, 84, 0), as red as it is green, so red is told from brown by red over green.
 - **DOS text needs CR and LF;** a file written with LF alone staircases down the screen.
 - **PCjs's compiled build renames its fields,** so reading its disk from the page means finding the
   sectors by their shape: an array of cylinders of heads of `{ c, h, s, l, d }`.

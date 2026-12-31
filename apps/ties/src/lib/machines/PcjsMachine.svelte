@@ -25,7 +25,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { machineDocument } from '$lib/pcjs-machine.js';
-	import { numberOf, readSimCityQuestion, typeInto } from '$lib/pcjs-angel.js';
+	import { numberOf, readSimCityPassed, readSimCityQuestion, typeInto } from '$lib/pcjs-angel.js';
 
 	/** @type {{ entry?: { id?: string, runs?: { machine?: string, disk?: string } } }} */
 	let { entry } = $props();
@@ -155,6 +155,15 @@
 			try {
 				await new Promise((r) => setTimeout(r, 1200));
 				await typeInto(win, answer + '\r');
+				// SimCity says "Congratulations, you passed." over a Continue button: the angel presses it.
+				for (let t = 0; t < 20; t++) {
+					await new Promise((r) => setTimeout(r, 500));
+					if (!readSimCityPassed(canvas)) continue;
+					angelSay(`It passed: ${city.city} it was. Pressing Continue.`);
+					await new Promise((r) => setTimeout(r, 800));
+					await typeInto(win, '\r');
+					break;
+				}
 			} finally {
 				busy = false;
 			}

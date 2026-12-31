@@ -37,8 +37,11 @@ export async function typeInto(win, text) {
 	}
 }
 
-/** @param {Uint8ClampedArray} d @param {number} i */
-const isRed = (d, i) => d[i] > 140 && d[i + 1] < 100 && d[i + 2] < 100;
+/**
+ * Red or light red, and not SimCity's brown land (168, 84, 0), which is as red as it is green.
+ * @param {Uint8ClampedArray} d @param {number} i
+ */
+const isRed = (d, i) => d[i] > 140 && d[i] - d[i + 1] > 110 && d[i] - d[i + 2] > 110;
 /** @param {Uint8ClampedArray} d @param {number} i */
 const isWhite = (d, i) => d[i] > 200 && d[i + 1] > 200 && d[i + 2] > 200;
 /** @param {Uint8ClampedArray} d @param {number} i */
@@ -143,3 +146,69 @@ function checkBox(d, px, left, right, top, H) {
  * @param {number[]} mark @param {number[][]} glyphs @returns {number} 1 to 12, or 0 if unknown
  */
 export const numberOf = (mark, glyphs) => glyphs.findIndex((g) => g.every((v, i) => v === mark[i])) + 1;
+
+/** @param {Uint8ClampedArray} d @param {number} i */
+const isBlue = (d, i) => d[i] < 60 && d[i + 1] < 60 && d[i + 2] > 180;
+/** The light blue of SimCity's buttons. @param {Uint8ClampedArray} d @param {number} i */
+const isButton = (d, i) => d[i] < 110 && d[i + 1] > 140 && d[i + 1] < 190 && d[i + 2] > 220;
+
+/**
+ * SimCity's answer to a right answer, if it is on the screen: a white box with a blue border,
+ * "Congratulations, you passed." in red, and a light blue Continue button below it.
+ * @param {HTMLCanvasElement} canvas PCjs's screen
+ * @returns {{ x: number, y: number } | null} the button's middle, as a fraction of the screen
+ */
+export function readSimCityPassed(canvas) {
+	const g = canvas.getContext('2d', { willReadFrequently: true });
+	if (!g) return null;
+	const W = canvas.width;
+	const H = canvas.height;
+	const d = g.getImageData(0, 0, W, H).data;
+	const px = (/** @type {number} */ x, /** @type {number} */ y) => (y * W + x) * 4;
+	for (let y = 0; y < H - 40; y += 2) {
+		let run = 0;
+		for (let x = 0; x < W; x++) {
+			if (isBlue(d, px(x, y))) {
+				run++;
+				continue;
+			}
+			if (run > W * 0.25 && run < W * 0.55) {
+				const left = x - run;
+				const right = x - 1;
+				const found = passedBox(d, px, left, right, y, H);
+				if (found) return { x: found.x / W, y: found.y / H };
+			}
+			run = 0;
+		}
+	}
+	return null;
+}
+
+/**
+ * Inside a blue-topped box: mostly white, red text, then a light blue button.
+ * @param {Uint8ClampedArray} d @param {(x: number, y: number) => number} px
+ * @param {number} left @param {number} right @param {number} top @param {number} H
+ */
+function passedBox(d, px, left, right, top, H) {
+	const inside = top + Math.round((right - left) * 0.06);
+	let white = 0;
+	for (let x = left + 20; x < right - 20; x += 4) if (isWhite(d, px(x, inside))) white++;
+	if (white < ((right - left - 40) / 4) * 0.6) return null;
+	const bottom = Math.min(H - 1, top + Math.round((right - left) * 0.6));
+	let red = 0;
+	let n = 0;
+	let bx = 0;
+	let by = 0;
+	for (let y = inside; y < bottom; y += 2)
+		for (let x = left + 8; x < right - 8; x += 2) {
+			const i = px(x, y);
+			if (isRed(d, i)) red++;
+			else if (isButton(d, i)) {
+				n++;
+				bx += x;
+				by += y;
+			}
+		}
+	if (red < 200 || n < 100) return null;
+	return { x: bx / n, y: by / n };
+}
