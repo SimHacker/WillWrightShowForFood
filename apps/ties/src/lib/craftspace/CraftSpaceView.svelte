@@ -355,7 +355,7 @@
 			space.setVisible(shownBy);
 			count = space.shown().length;
 			placeMagnets();
-		} else if (arr?.version === 1) {
+		} else if (arr?.version === 1 && !outgrown(arr)) {
 			space.restore(arr);
 			readWorld();
 		} else space.magnetsFor(chosen);
@@ -367,6 +367,18 @@
 		kept.set(id, { space, cam, facet: chosen, presences });
 		fit();
 		wake();
+	}
+
+	/**
+	 * A saved arrangement the collection has outgrown: things were added since, and its magnets are
+	 * only the ones a facet made, which a new machine or topic would have one more of. Then the
+	 * facet's magnets are made again, so what's new gets its magnet. Magnets someone placed by hand
+	 * are kept. @param {any} arr
+	 */
+	function outgrown(arr) {
+		const added = things.some((t) => !arr.bodies?.[t.id]);
+		const facetMade = (arr.magnets ?? []).every((/** @type {any} */ m) => m.facet && m.id === `${m.facet}:${m.search}`);
+		return added && facetMade;
 	}
 
 	/** Show what `visible` accepts, magnets for what shows, and ease the camera over to it. */

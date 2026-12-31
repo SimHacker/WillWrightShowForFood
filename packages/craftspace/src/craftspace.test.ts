@@ -575,3 +575,24 @@ test("presences: an avatar lands where it came down, an open card included, and 
 	assert.equal(me.x, 0);
 	assert.equal(me.y, 0);
 });
+
+test("things a magnet pulls get out of the crowd no magnet pulls, at the center, even starting inside it", async () => {
+	const { Space } = await import("./space.js");
+	// Things no machine magnet pulls, which the center holds in a crowd, with the pulled ones
+	// among them: every one should end nearer its own magnet than any other.
+	const machines = ["sparc", "pdp10", "pdp7", "apple2", "ibm-pc", "c64", "nes"];
+	const things = Array.from({ length: 120 }, (_, i) => thing({ id: `t${i}`, facets: i % 4 ? { machine: [machines[i % 7]!] } : { topic: ["crowd"] } }));
+	const s = new Space(things);
+	s.magnetsFor("machine");
+	s.settle(3000);
+	const lost = s.bodies.filter((b) => {
+		const own = s.magnets.find((m) => m.search === b.thing.facets.machine?.[0]);
+		if (!own) return false;
+		const d = Math.hypot(b.x - own.position.x, b.y - own.position.y);
+		return s.magnets.some((m) => m !== own && Math.hypot(b.x - m.position.x, b.y - m.position.y) < d);
+	});
+	// Crowded clusters can still nudge a few past the line halfway to a neighbor; caught in the
+	// center's crowd, most of them were (65 of 90 before they could pass through it).
+	const pulled = s.bodies.filter((b) => b.thing.facets.machine).length;
+	assert.ok(lost.length <= pulled / 8, `${lost.length} of ${pulled} pulled things are nearer another magnet than their own`);
+});

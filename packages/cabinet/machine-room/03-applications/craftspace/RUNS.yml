@@ -6,6 +6,10 @@
 runs:
   machine: craftspace
   favorites:
+    - { label: PDP-7, search: pdp7, facet: machine }
+    - { label: PDP-10, search: pdp10, facet: machine }
+    - { label: "Apple ][", search: apple2, facet: machine }
+    - { label: SPARCstation, search: sparc, facet: machine }
     - { label: IBM PC, search: ibm-pc, facet: machine }
     - { label: Commodore 64, search: commodore-64, facet: machine }
     - { label: NES, search: nes, facet: machine }

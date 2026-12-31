@@ -113,6 +113,8 @@
 		});
 
 	/** The whole catalog as CraftSpace things, once. */
+	/** The map's Favorites magnets (every machine among them): the same as the CraftSpace app's, its RUNS.yml. */
+	const mapFavorites = /** @type {import('./craftspace/pies.js').Favorite[]} */ (catalog.entries.find((e) => e.runs?.machine === 'craftspace' && e.runs?.favorites)?.runs?.favorites ?? []);
 	const catalogThings = catalogCollection(catalog, {
 		base: CATALOG_BASE,
 		guideUrl: (g) => guidePage(g) || githubUrl(g),
@@ -726,6 +728,7 @@
 					height="62vh"
 					onopen={(t) => t.opens && window.open(keep(t.opens), '_blank', 'noopener')}
 					onplace={(url) => goto(keep(url))}
+					favorites={mapFavorites}
 					thingItemsLabel="Catalog"
 					thingItems={(t) => {
 						const parent = t.opens?.replace(/[^/]+\/$/, '');

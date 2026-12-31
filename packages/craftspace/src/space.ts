@@ -435,6 +435,9 @@ export class Space {
 				if (b.hidden) continue;
 				// Two marbles in troughs part as marbles do (#marbles), round, not as boxes.
 				if (a.orbiting && b.orbiting) continue;
+				// A thing a magnet pulls and one no magnet pulls don't push each other: the one on its
+				// way out of the crowd at the center goes through it.
+				if (!a.group !== !b.group) continue;
 				const A = this.box(a);
 				const B = this.box(b);
 				const dx = B.cx - A.cx;
@@ -555,8 +558,8 @@ export class Space {
 	 * No two things overlap: any two that do move apart along the axis where they overlap least,
 	 * each half the way, or all of it when the other can't move (pinned, stuck, or held). A few
 	 * passes settle chains of them. A thrown thing flies over the others until it slows below
-	 * `flying`, and things pulled to different magnets pass through each other, so nothing jams
-	 * on its way across a crowd; the soft push keeps them apart at rest. The soft push in `step` keeps things moving apart smoothly;
+	 * `flying`, and things pulled to different magnets, or by none, pass through each other, so
+	 * nothing jams on its way across a crowd; the soft push keeps them apart at rest. The soft push in `step` keeps things moving apart smoothly;
 	 * this makes sure the pictures never cover each other.
 	 */
 	#unoverlap(passes = 3): Uint8Array {
@@ -610,9 +613,11 @@ export class Space {
 				for (let j = i + 1; j < n; j++) {
 					const b = this.bodies[j]!;
 					if (b.flying || b.hidden || b.orbiting) continue;
-					// Things on their way to different magnets pass through each other, and so do
-					// things on their way home (the spring home is on), until they get there.
-					if (a.group !== b.group && a.group && b.group) continue;
+					// Things on their way to different magnets pass through each other, and a thing on
+					// its way to a magnet passes through the crowd no magnet pulls, which the center
+					// holds: started inside it, it would otherwise stay there. So do things on their
+					// way home (the spring home is on), until they get there.
+					if (a.group !== b.group && (a.group || b.group)) continue;
 					if (this.world.home && (Math.hypot(a.x - a.home.x, a.y - a.home.y) > a.size || Math.hypot(b.x - b.home.x, b.y - b.home.y) > b.size)) continue;
 					const A = this.box(a);
 					const B = this.box(b);
