@@ -8,6 +8,7 @@
  * What it reads and writes, from the game's RAM, as recovered from the program
  * (packages/cabinet/cartridges/simcity-nes/disassembly) and checked on the running prototype:
  *
+ *   $0583  what the game is doing: 0 the title, 1 setting up, 2 the city
  *   $059C  the setup screen showing: 2 is a name being typed
  *   $06DE  which name: 0 the city's, 1 the favorite word
  *   $06D2  $06D3  the hand's column (0–11) and row (0–3) on the grid
@@ -15,6 +16,9 @@
  * The hand's place on the screen ($06CC, $06CE) the game works out from those every frame.
  */
 
+/** What the game is doing: 0 the title and its menu, 1 setting up a city, 2 the city itself. */
+export const GAME_STATE = 0x583;
+export const IN_CITY = 2;
 export const SETUP_SCREEN = 0x59c;
 export const NAME_SCREEN = 2;
 export const WHICH_NAME = 0x6de;
@@ -112,9 +116,10 @@ export class NameAngel {
 		const [c, r] = /** @type {[number, number]} */ (AT.get(k));
 		poke(HAND_COLUMN, c);
 		poke(HAND_ROW, r);
-		// A frame with the hand there, three with A down, three let go: the game reads a press once.
+		// A frame with the hand there, three with A down, five let go: about six letters a second,
+		// quick enough to keep up with typing and slow enough to watch it peck them out.
 		this.private_hold = 3;
-		this.private_gap = 3;
+		this.private_gap = 5;
 		return 0;
 	}
 }
@@ -208,4 +213,12 @@ export const TOOLS = {
 	stadium: { label: 'Stadium', about: 'Build Stadium, $3000', x: col(0), y: row(5) },
 	plant: { label: 'Power plant', about: 'Build Power Plant, $3000', x: col(1), y: row(5) },
 	seaport: { label: 'Seaport', about: 'Build SeaPort, $5000', x: col(0), y: row(6) }
+};
+
+/** Names worth typing on the name screens: the SimCity cities, and some of their own. */
+export const NAMES = {
+	cities: ['DULLSVILLE', 'SAN FRAN', 'HAMBURG', 'BERN', 'TOKYO', 'DETROIT', 'BOSTON', 'RIO'],
+	/** First names: Will Wright, Jeff Braun of Maxis, Shigeru Miyamoto, Soyo Oka, Fred Haslam of Maxis; and Don, Cassidy and Parker. */
+	people: ['WILL', 'JEFF', 'SHIGERU', 'SOYO', 'FRED', 'DON', 'CASSIDY', 'PARKER'],
+	own: ['SIMCITY', 'MICROPOLIS', 'KYOTO']
 };

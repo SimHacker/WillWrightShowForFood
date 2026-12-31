@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { NameAngel, Steer, TOOLS, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
+	import { GAME_STATE, IN_CITY, NAMES, NameAngel, Steer, TOOLS, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pie } from '@hyperties/pie';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
@@ -388,17 +388,52 @@
 		{ label: 'Services', about: 'Police, fire and the stadium', submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Services' }, [toolItem('police'), toolItem('fire'), toolItem('stadium'), undefined]) },
 		toolItem('transit')
 	]);
-	/** @param {MouseEvent} e */
+	/** A name, typed for you on the name screen: the grid cleared, then the name, and the field showing it. @param {string} n */
+	const nameItem = (n) => ({
+		label: n,
+		about: `Type ${n} and enter it`,
+		action: () => {
+			// Cleared, typed and entered: END ends the screen, as Return in the field does.
+			angel.press('CLEAR');
+			angel.type(n + '\n');
+			typed = sent = n;
+		}
+	});
+	const namesPie = pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'Names' }, [
+		...NAMES.own.map(nameItem),
+		{ label: 'People', about: 'First names of the people who made SimCity, and more', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'People' }, NAMES.people.map(nameItem)) },
+		{ label: 'SimCity cities', about: 'The scenarios’ cities', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 72 }, label: 'SimCity cities' }, NAMES.cities.map(nameItem)) }
+	]);
+	/**
+	 * The right button: the pie for what the game is doing now, the tools in the city, names on a
+	 * name screen, and the browser's own menu where SimCity has nothing to offer.
+	 * @param {MouseEvent} e
+	 */
 	function screenMenu(e) {
-		if (cart.id !== 'simcity-nes' || asking || player) return;
+		if (cart.id !== 'simcity-nes' || player || !nes) return;
+		const made = asking ? namesPie : nes.ram[GAME_STATE] === IN_CITY ? toolsPie : null;
+		if (!made) return;
 		e.preventDefault();
-		pieAt = { x: e.clientX, y: e.clientY, pie: toolsPie, pressed: e.buttons !== 0 };
+		pieAt = { x: e.clientX, y: e.clientY, pie: made, pressed: e.buttons !== 0 };
+	}
+	/** The pies say what was chosen, unless turned off. */
+	const TALK = 'nes-pie-talk';
+	let talk = $state(globalThis.localStorage?.getItem(TALK) !== 'off');
+	$effect(() => globalThis.localStorage?.setItem(TALK, talk ? 'on' : 'off'));
+	/** @param {string} text */
+	function say(text) {
+		if (!talk || !globalThis.speechSynthesis) return;
+		speechSynthesis.cancel();
+		speechSynthesis.speak(new SpeechSynthesisUtterance(text));
 	}
 	/** @param {string} _id @param {any} item */
 	function pieChose(_id, item) {
 		pieAt = null;
-		if (typeof item?.action === 'function') item.action();
-		focusScreen();
+		if (typeof item?.action === 'function') {
+			say(item.label?.replace(/[A-Z]{3,}/g, (w) => w.charAt(0) + w.slice(1).toLowerCase()) ?? '');
+			item.action();
+		}
+		if (!asking) focusScreen();
 	}
 	/** What the game has been sent, to compare the field with. */
 	let sent = '';
@@ -598,7 +633,7 @@
 		<ul class="note howto">
 			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
 			<li><strong>Click to press:</strong> click a button or a place on the screen, and the angel moves the hand there and presses A: menus, the tools, the map. On the name screens, type or dictate into the field that comes up, or click the game's keys.</li>
-			<li><strong>The tools pie:</strong> on the city screen, press the right button for a pie menu of SimCity's tools, with the zones and the city's services in pies of their own; a choice picks that tool in the panel for you.</li>
+			<li><strong>Pies:</strong> the right button gives the pie for what the game is doing. In the city, SimCity's tools, with the zones and the city's services in pies of their own: a choice picks that tool in the panel for you. On a name screen, names to type: SimCity's own cities and more. <label class="pick"><input type="checkbox" bind:checked={talk} /> The pies say what you choose</label></li>
 			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
 			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its city, is kept in this browser. "Reset this machine" on the base pie forgets it. <button type="button" onclick={exportSave}>Download the save</button> <label class="file">Load a save <input type="file" accept=".sav,application/octet-stream" onchange={importSave} /></label> as a .sav file, the form other NES emulators keep it in.</li>
 		</ul>
