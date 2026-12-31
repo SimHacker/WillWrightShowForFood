@@ -118,3 +118,72 @@ export class NameAngel {
 		return 0;
 	}
 }
+
+/**
+ * Clicking a button on the screen presses it. SimCity's hand is sprite 0 on every screen, the
+ * title menu, the setup screens and the game, so the angel steers it there with the pad, a tap at
+ * a time, watching where it goes, and presses A when it arrives. A direction that doesn't move it
+ * (a menu that only goes up and down) is given up on, so it ends on the nearest option there is.
+ */
+export class Steer {
+	/** Where the hand is going, in screen pixels, or null. @type {{ x: number, y: number } | null} */
+	target = null;
+	step = 0;
+	hold = 0;
+	gap = 0;
+	/** @type {number} */
+	pressing = 0;
+	stuck = { x: false, y: false };
+	last = { x: 0, y: 0 };
+	/** The direction tapped last, as pad bits. */
+	dir = 0;
+
+	/** @param {number} x @param {number} y */
+	go(x, y) {
+		// The hand's sprite is placed by its top left, near its fingertip.
+		this.target = { x: x - 2, y: y - 2 };
+		this.step = 0;
+		this.hold = this.gap = this.pressing = 0;
+		this.stuck = { x: false, y: false };
+		this.dir = 0;
+	}
+
+	get busy() {
+		return this.target !== null;
+	}
+
+	/** Between frames: the buttons to hold, or -1 when not steering. @param {Uint8Array} oam */
+	frame(oam) {
+		const t = this.target;
+		if (!t) return -1;
+		if (this.hold > 0) return this.hold--, this.dir;
+		if (this.gap > 0) return this.gap--, 0;
+		if (this.pressing) {
+			this.target = null;
+			return 0;
+		}
+		const hx = oam[3] ?? 0;
+		const hy = (oam[0] ?? 0) + 1;
+		// The last tap: did it move the hand along its axis at all?
+		if (this.dir & 0xc0 && hx === this.last.x) this.stuck.x = true;
+		if (this.dir & 0x30 && hy === this.last.y) this.stuck.y = true;
+		this.last = { x: hx, y: hy };
+		const dx = t.x - hx;
+		const dy = t.y - hy;
+		const needX = !this.stuck.x && Math.abs(dx) > 5;
+		const needY = !this.stuck.y && Math.abs(dy) > 5;
+		if ((!needX && !needY) || ++this.step > 60) {
+			// There, or as near as it goes: A.
+			this.pressing = 1;
+			this.dir = 0x01;
+			this.hold = 3;
+			this.gap = 3;
+			return 0;
+		}
+		// Right 0x80, Left 0x40, Down 0x20, Up 0x10 in the order the pad shifts them out.
+		this.dir = needY && (!needX || Math.abs(dy) >= Math.abs(dx)) ? (dy > 0 ? 0x20 : 0x10) : dx > 0 ? 0x80 : 0x40;
+		this.hold = 2;
+		this.gap = 3;
+		return 0;
+	}
+}

@@ -22,7 +22,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { tick } from 'svelte';
-	import { NameAngel, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
+	import { NameAngel, Steer, keyAt, promptFor } from '$lib/nes-simcity-angel.js';
 	import { Korz6502, Nes, WIDTH, HEIGHT, Player, Recorder, demoFromJson, demoToJson, snapshotFromJson, snapshotToJson } from '@wwsff/cabinet/korz/nes';
 
 	/** @typedef {{ id: string, title: string, year: number, about: string }} Cart */
@@ -334,6 +334,7 @@
 
 	/** SimCity's screen angel: a text field for the game's letter grid (nes-simcity-angel.js). */
 	const angel = new NameAngel();
+	const steer = new Steer();
 	let asking = $state(false);
 	let askingWhich = $state(0);
 	let typed = $state('');
@@ -357,6 +358,11 @@
 				nameField?.focus();
 				return;
 			}
+		}
+		// Anywhere else in SimCity: a button there, pressed, the hand steered to it.
+		if (cart.id === 'simcity-nes' && canvas && !player) {
+			const r = canvas.getBoundingClientRect();
+			steer.go(((e.clientX - r.left) / r.width) * WIDTH, ((e.clientY - r.top) / r.height) * HEIGHT);
 		}
 		focusScreen();
 	}
@@ -396,7 +402,10 @@
 			return;
 		}
 		const ram = board.ram;
-		const held = cart.id === 'simcity-nes' ? angel.frame(ram, (a, v) => ((ram[a & 0x7ff] = v), recorder?.poke(board, a, v))) : -1;
+		let held = cart.id === 'simcity-nes' ? angel.frame(ram, (a, v) => ((ram[a & 0x7ff] = v), recorder?.poke(board, a, v))) : -1;
+		if (held < 0 && steer.busy) held = steer.frame(board.ppu.oam);
+		// The pad, or a key, takes the hand back from the angel.
+		if ((keyBits | padBits) && steer.busy) (steer.target = null), (held = -1);
 		board.pads[0] = held >= 0 ? held : keyBits | padBits;
 		board.pads[1] = padBits;
 		recorder?.frame(board);
@@ -554,6 +563,7 @@
 	<Outline id="{id}-howto" opened move={outline.move} title="How to play" hint="The keys, the gamepad, speed and the picture">
 		<ul class="note howto">
 			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
+			<li><strong>Click to press:</strong> click a button or a place on the screen, and the angel moves the hand there and presses A: menus, the tools, the map. On the name screens, type or dictate into the field that comes up, or click the game's keys.</li>
 			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
 			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its city, is kept in this browser. "Reset this machine" on the base pie forgets it. <button type="button" onclick={exportSave}>Download the save</button> <label class="file">Load a save <input type="file" accept=".sav,application/octet-stream" onchange={importSave} /></label> as a .sav file, the form other NES emulators keep it in.</li>
 		</ul>
