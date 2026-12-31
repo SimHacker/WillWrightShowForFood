@@ -475,6 +475,17 @@ The questions are whatever a person or a screen angel wants to know before actin
 The cost is a copy of the state, about 70K for the NES and 64K for the Apple, and the tangent
 machine's compiled code stays warm between questions. Nothing about it is specific to one machine.
 
+### Rewind and branches
+
+The same two pieces, a snapshot and the inputs after it frame by frame, give a player rewind and
+branches in any game on any of these machines. A ring of snapshots, one every second or so, and
+the inputs between them make every past frame reachable exactly: the nearest snapshot, then the
+inputs replayed. Played on from a rewound frame, the old future is kept as another branch, so play
+becomes a tree of timelines, each a snapshot and an input log, which is what a demo already is
+([src/korz/nes/demo.ts](src/korz/nes/demo.ts)). The tools work on branches too: a preview's grading
+compares any two of them, not only an edit and no edit, and a screen angel can show two branches'
+cities side by side.
+
 ## When the guest has a JIT too (Don, 29 December 2026) [designed]
 
 A Korz compiler for the SPARC would do badly on Self. Self compiles its own methods into SPARC code
