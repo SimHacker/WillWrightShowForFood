@@ -74,6 +74,37 @@ author reads; each is named so a builder can find it.
 - **The rest.** The datasette, the cartridge port (Action Replay, freezers, game cartridges), the
   1351 mouse, the REU, and the user port.
 
+## What the 6502 already has
+
+The C64's chips steal cycles from the CPU through one pin, RDY. The VIC-II drops BA three cycles
+before a bad line or a sprite fetch. The 6510 finishes any writes it is in the middle of, since
+an NMOS 6502 ignores RDY on a write, and stops on its next read until the VIC-II lets go.
+
+The Korz 6502 has that pin already, as `ready`, in both rungs. In the switch
+([m6502.ts](src/m6502/m6502.ts)) every read is `do { cycles++; bus.read(a) } while (!ready)`, and
+a write never waits. The compiler ([compile65.ts](src/korz/compile65.ts)) writes the same loop
+into every read it inlines. The 6502 needs no change to be a 6510 that a VIC-II can stall.
+
+What the C64 adds is on its board, not in the CPU:
+
+- **The bus clocks the VIC-II.** Each cycle's read or write first brings the VIC-II up to that
+  cycle, and the VIC-II sets `ready` for it. While it holds the bus, the CPU's repeated read
+  touches nothing: on a real C64 the CPU is off the bus then, so a CIA's register that clears on
+  read is not read twice.
+- **The 6510's port** at $00 and $01 is two bytes on the board, banking the PLA.
+- **The VIC-II catches up lazily.** It need not run every cycle as code: it can run to the cycle
+  an access lands on, or to the next bad line, sprite fetch or raster interrupt, whichever comes
+  first. That keeps the per-cycle cost low when the screen is not changing.
+- **The 1541 is a second Korz 6502**, on its own bus. The two meet only at the serial port, so
+  each runs ahead until the other touches it.
+
+In Korz terms, who is on the bus is a coordinate, and the VIC-II's turn is a slot over the cycle,
+not a special case inside the CPU ([KORZ-MACHINES.md](KORZ-MACHINES.md)).
+
+The Apple ][ loses nothing. Its board never clears `ready`, the loop's one test was there when
+[BENCHMARKS.md](BENCHMARKS.md) measured it, and the C64's board, VIC-II, CIAs and drive are new
+files the Apple never loads.
+
 ## The emulators, and what each teaches
 
 Browser-runnable or not, these are the ones to read before building. Each has made choices the
