@@ -9,5 +9,5 @@ was: [games/simcity-x11-two]
 description: "SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), rebuilt from source in 2026, with two players, one on each of the workstation's two color screens, both at the scenario chooser. One X server, OpenWindows 3 with olwm, runs on both cgthrees (openwin -dev /dev/cgthree0 -dev /dev/cgthree1); SimCity started on unix:0.0, and its SimCity menu's Add Player put the second player on unix:0.1. The two screens are one desktop, side by side: the cursor goes off the right edge of one onto the other."
 guide: packages/cabinet/guides/multi-player-simcity.md
 tags: { game: simcity, by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
-picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?10767578
+picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?7912da9f
 inherits: [machines/sparcstation]

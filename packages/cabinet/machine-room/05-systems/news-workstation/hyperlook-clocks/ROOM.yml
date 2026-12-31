@@ -9,5 +9,5 @@ description: "The HyperLook Clocks demo (Don Hopkins, 1992): a clock component w
 intro: "Click the screen first. Point at a clock and press Props (Command-I on a Mac, Alt-Enter elsewhere) for the ClockEditor; Meta-E over a window puts it in edit mode."
 guide: packages/cabinet/guides/sparc-hyperlook.md
 tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/hyperlook-clocks.png?a22d6223
+picture: /packs/sparc/snaps/news-workstation/hyperlook-clocks.png?f9b6b83f
 inherits: [machines/sparcstation]

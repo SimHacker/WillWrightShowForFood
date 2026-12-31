@@ -10,5 +10,5 @@ description: "SimCity, HyperLook Edition (DUX Software, 1992) on HyperLook Funti
 intro: "Click the screen first, which also turns the sound on. The right button over the map pops up the editor's pie menu of tools; Meta-E over a window puts it in edit mode."
 guide: packages/cabinet/guides/sparc-hyperlook.md
 tags: { game: simcity, by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?5a904857
+picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?5c347051
 inherits: [machines/sparcstation]
