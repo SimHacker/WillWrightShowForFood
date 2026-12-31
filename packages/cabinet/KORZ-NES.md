@@ -127,6 +127,9 @@ traffic, funds. With the game paused, the player moves the slider and sees the s
 effects before choosing; the same works for the budget's funding levels, or a zone about to be laid
 out.
 
+Each of these views is a canvas, so each can be streamed: as part of a layout the player arranges,
+or as a small camera of its own a remote viewer chooses ([apps/ties/GO-LIVE.md](../../apps/ties/GO-LIVE.md#panels-as-cameras)).
+
 A game year is a few thousand frames. At the Korz NES's 16 times real speed in Node, a pair of
 branches a year ahead takes seconds, in a Web Worker beside the page so the game being played
 does not slow; a faster 6502 makes the look further ahead. While the player is idle, the same

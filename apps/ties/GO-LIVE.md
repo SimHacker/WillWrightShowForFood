@@ -125,3 +125,17 @@ https://github.com/bluenviron/mediamtx
 A "Go live" button publishing to MediaMTX by WHIP:
 
 https://dev.to/masonwritescode/ship-a-go-live-button-browser-whip-publishing-with-mediamtx-no-sdks-4kfp
+
+## Panels as cameras
+
+On the Korz machines the screen angel keeps a program's own views current beside the screen: for
+NES SimCity the overview maps, the graphs and the evaluation, drawn from RAM or taken from a capture
+machine (packages/cabinet/KORZ-NES.md). Each of those is a canvas, so each is a camera:
+
+- **One stream of a layout.** The person opens the panels they want as windows and arranges them;
+  the page composites the arrangement into one canvas, and that is the stream's picture, with the
+  mic mixed in as above.
+- **Many small cameras.** Each panel can go out as a video track of its own, over WebRTC or as its
+  own ffmpeg input on the VM, so a remote viewer picks which panels to watch and arranges them on
+  their side.
+
