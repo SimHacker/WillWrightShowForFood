@@ -8,6 +8,7 @@
 	// (frame.contentWindow.SqueakJS.vm): the library loads another world in the same frame, the
 	// shelf takes the object memory as Squeak's own snapshot primitive does, and the internals
 	// panel reads the object memory, the collector and the interpreter as they run.
+	import HeightBar from '$lib/HeightBar.svelte';
 	import { onMount, setContext, untrack } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
@@ -284,6 +285,11 @@
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your snapshots' }));
 	const GUIDE = 'packages/cabinet/guides/squeak.md';
+	/** The app's height, dragged with the bar under it, kept in this browser; null for its own. */
+	let appHeight = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem('app-height-squeak')) || null));
+	/** @type {HTMLElement | undefined} */
+	let heightEl = $state();
+	const keepHeight = () => (appHeight ? localStorage.setItem('app-height-squeak', String(appHeight)) : localStorage.removeItem('app-height-squeak'));
 </script>
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
@@ -388,11 +394,12 @@
 	<a href="https://github.com/codefrau/SqueakJS">SqueakJS</a> by Vanessa Freudenberg{#if world} · {world.title} ({world.year}){/if}
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
-<div class="screen">
+<div class="screen" bind:this={heightEl} style:height={appHeight ? `${appHeight}px` : null}>
 	{#key program}
 		{#if program}<iframe bind:this={frame} srcdoc={program} title="SqueakJS" allow="autoplay; fullscreen" onload={loaded}></iframe>{/if}
 	{/key}
 </div>
+<HeightBar title="SqueakJS" of={() => heightEl} bind:height={appHeight} least={240} onset={keepHeight} />
 <MachineToolbar {bar} label="SqueakJS's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>

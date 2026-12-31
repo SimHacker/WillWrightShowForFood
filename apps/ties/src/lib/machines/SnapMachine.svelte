@@ -10,6 +10,7 @@
 	// guides/snap-vitamoo.md; every name in packages/cabinet/vocabulary/).
 	// From here the room's other machines open in tabs of their own (one emulator to a page).
 	// Snap!'s own files are unchanged; the hooks go into its window from outside when it loads.
+	import HeightBar from '$lib/HeightBar.svelte';
 	import { onMount, setContext, untrack } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
@@ -397,6 +398,11 @@
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your Snap! projects, if you saved them' }));
+	/** The work's height, Snap! and what is beside it, dragged with the bar under it, kept in this browser; null for its own. */
+	let appHeight = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem('app-height-snap')) || null));
+	/** @type {HTMLElement | undefined} */
+	let heightEl = $state();
+	const keepHeight = () => (appHeight ? localStorage.setItem('app-height-snap', String(appHeight)) : localStorage.removeItem('app-height-snap'));
 </script>
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
@@ -476,7 +482,7 @@
 		<button type="button" aria-pressed={wide === 'city'} onclick={() => (wide = 'city')}>{machine.title}</button>
 	</div>
 {/if}
-<div class={['work', { both: !!machine && wide === 'both', dragging }]} style={machine && wide === 'both' ? `grid-template-columns: minmax(0, ${split}fr) 8px minmax(0, ${1 - split}fr)` : ''}>
+<div class={['work', { both: !!machine && wide === 'both', dragging }]} bind:this={heightEl} style={(machine && wide === 'both' ? `grid-template-columns: minmax(0, ${split}fr) 8px minmax(0, ${1 - split}fr);` : '') + (appHeight ? `height: ${appHeight}px;` : '')}>
 	{#key program}
 		{#if program}
 			<iframe class:hidden={!!machine && wide === 'city'} bind:this={frame} srcdoc={program} title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
@@ -487,6 +493,7 @@
 	{#if machine && wide === 'both'}<div class="split" role="separator" aria-orientation="vertical" aria-label="Drag to share the width between Snap! and {machine.title}" title="Drag to share the width between Snap! and {machine.title}" onpointerdown={dragSplit}></div>{/if}
 	{#if machine}<div class="box" class:hidden={wide === 'snap'} bind:this={box}></div>{/if}
 </div>
+<HeightBar title="Snap!{machine ? ` and ${machine.title}` : ''}" of={() => heightEl} bind:height={appHeight} least={240} onset={keepHeight} />
 <MachineToolbar {bar} label="Snap!'s toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>

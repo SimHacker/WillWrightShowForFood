@@ -8,6 +8,7 @@
 	//   this page's memory with the engine.
 	// Either way the Machine Room's shelf of snapshots is bound to the game's own, and the game
 	// answers titan://micropolis/. CARTRIDGES.md §7b compares the two.
+	import HeightBar from '$lib/HeightBar.svelte';
 	import { onMount, setContext, untrack } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
@@ -162,6 +163,11 @@
 	const PREF_KEYS = [/^shelf:micropolis$/, /^toolbar-micropolis$/, /^micropolis-/, /^outline:micropolis-/];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your snapshots' }));
+	/** The app's height, dragged with the bar under it, kept in this browser; null for its own. */
+	let appHeight = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem('app-height-micropolis')) || null));
+	/** @type {HTMLElement | undefined} */
+	let heightEl = $state();
+	const keepHeight = () => (appHeight ? localStorage.setItem('app-height-micropolis', String(appHeight)) : localStorage.removeItem('app-height-micropolis'));
 </script>
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
@@ -202,13 +208,14 @@
 	SimCity by <a href="https://en.wikipedia.org/wiki/Will_Wright_(game_designer)">Will Wright</a>, released as Micropolis under the GPL · web edition by Don Hopkins · <a href="https://github.com/SimHacker/MicropolisCore">source</a> · <a href={GAME} target="_blank" rel="noopener">play on its own page</a>
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
-<div class="game">
+<div class="game" bind:this={heightEl} style:height={appHeight ? `${appHeight}px` : null}>
 	{#if mounted}
 		<div class="box" bind:this={box}></div>
 	{:else}
 		<iframe bind:this={frame} src={GAME} title="Micropolis" allow="autoplay; fullscreen; pointer-lock" onload={loaded}></iframe>
 	{/if}
 </div>
+<HeightBar title="Micropolis" of={() => heightEl} bind:height={appHeight} least={240} onset={keepHeight} />
 <MachineToolbar {bar} label="Micropolis's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>

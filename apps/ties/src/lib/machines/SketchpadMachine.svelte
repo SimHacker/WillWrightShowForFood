@@ -2,6 +2,7 @@
 	// The machine for the catalog's Sketchpad: Alex Warth's Sketchpad beside its own data structures, live: the program in a frame, what is
 	// in its memory as a list and as a map of what refers to what, and labels over the drawing.
 	// Pointing at anything in one lights it in the others (lib/sketchpad/read.js does the reading).
+	import HeightBar from '$lib/HeightBar.svelte';
 	import { onMount, setContext } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
@@ -312,6 +313,11 @@
 
 	/** @param {string} key */
 	const pick = (key) => (picked = picked === key ? '' : key);
+	/** The app's height, dragged with the bar under it, kept in this browser; null for its own. */
+	let appHeight = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem('app-height-sketchpad')) || null));
+	/** @type {HTMLElement | undefined} */
+	let heightEl = $state();
+	const keepHeight = () => (appHeight ? localStorage.setItem('app-height-sketchpad', String(appHeight)) : localStorage.removeItem('app-height-sketchpad'));
 </script>
 
 {#snippet ref(/** @type {string} */ key)}
@@ -372,7 +378,7 @@
 <p class="by">
 	By <a href="https://alexwarth.github.io/">Alex Warth</a> at <a href="https://www.inkandswitch.com/project/sketchpad/">Ink &amp; Switch</a>, after Ivan Sutherland's Sketchpad of 1963 · <a href="https://github.com/alexwarth/sutherland">source</a>, MIT licence · <a href="https://github.com/alexwarth/sutherland#controls-for-desktop">controls</a>
 </p>
-<div class={['work', { wide: !showData }]}>
+<div class={['work', { wide: !showData }]} bind:this={heightEl} style:height={appHeight ? `${appHeight}px` : null}>
 	<div class="tools" role="toolbar" aria-label="Drawing tools">
 		<div class="kit"><button type="button" aria-pressed={!port.tool} title="Drag things, as his program does with no key held (Esc)" onclick={() => port.take('')}>Drag</button></div>
 		{#each TOOLS as g (g.title)}
@@ -500,6 +506,7 @@
 		</div>
 	</section>
 </div>
+<HeightBar title="Sketchpad" of={() => heightEl} bind:height={appHeight} least={240} onset={keepHeight} />
 {#if menu}
 	<PieMenu {...pieProps()} pie={menu.pie} at={menu} pressed={menu.pressed} lock={menu.lock} policy={{ showDelay: piePrefs.delay }} onchoose={chose} oncancel={closePie} />
 {/if}

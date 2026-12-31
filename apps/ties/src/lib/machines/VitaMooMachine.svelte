@@ -9,6 +9,7 @@
 	// display: this page with ?view=stage, which shows the stage alone. It is on this site, as the
 	// show here is, so the two stay in step: a command carried out in either is carried out in the
 	// other.
+	import HeightBar from '$lib/HeightBar.svelte';
 	import { onMount, setContext } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
@@ -114,6 +115,9 @@
 	const PREF_KEYS = [/^shelf:vitamoo$/, /^toolbar-vitamoo$/, /^vitamoo-/, /^outline:vitamoo-/];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS, kept: 'your snapshots' }));
+	/** The app's height, dragged with the bar under it, kept in this browser; null for its own. */
+	let appHeight = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem('app-height-vitamoo')) || null));
+	const keepHeight = () => (appHeight ? localStorage.setItem('app-height-vitamoo', String(appHeight)) : localStorage.removeItem('app-height-vitamoo'));
 </script>
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
@@ -166,7 +170,8 @@
 	The Sims' characters by Maxis, animated by VitaMoo, after The Sims' VitaBoy and SimShow · web edition by Don Hopkins · <a href="https://github.com/SimHacker/MicropolisCore/tree/main/apps/vitamoospace">source</a> · <a href={SITE} target="_blank" rel="noopener">on its own page</a> · <button type="button" class="link" onclick={openStage}>stage on another screen</button>
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
-<div class="show" class:stage-only={stageOnly} bind:this={box}></div>
+<div class="show" class:stage-only={stageOnly} bind:this={box} style:height={appHeight ? `${appHeight}px` : null}></div>
+<HeightBar title="VitaMoo" of={() => box} bind:height={appHeight} least={240} onset={keepHeight} />
 <MachineToolbar {bar} label="VitaMoo's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>
