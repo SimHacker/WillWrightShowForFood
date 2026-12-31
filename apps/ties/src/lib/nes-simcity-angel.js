@@ -26,6 +26,8 @@ export const CITY_HAND_X = 0xba;
 export const CITY_HAND_Y = 0xbb;
 export const CITY_HAND_DRAWN_X = 0x4f;
 export const CITY_HAND_DRAWN_Y = 0x50;
+/** The city's map starts this far from the screen's left edge; the tool panel is to its left. */
+export const MAP_LEFT = 56;
 export const NAME_SCREEN = 2;
 export const WHICH_NAME = 0x6de;
 export const HAND_COLUMN = 0x6d2;
@@ -160,7 +162,10 @@ export class Steer {
 	jump(x, y, poke) {
 		this.go(x, y);
 		const t = /** @type {{ x: number, y: number }} */ (this.target);
-		const hx = Math.max(0, Math.min(255, Math.round(t.x)));
+		// On the map the game works out the tile under the hand only when the pad moves it: the
+		// hand goes one tile short, and one tap right puts it there, the tile with it.
+		this.nudge = t.x >= MAP_LEFT;
+		const hx = Math.max(0, Math.min(255, Math.round(t.x) - (this.nudge ? 8 : 0)));
 		const hy = Math.max(0, Math.min(238, Math.round(t.y)));
 		poke(CITY_HAND_X, hx);
 		poke(CITY_HAND_Y, hy + 1);
@@ -173,10 +178,14 @@ export class Steer {
 		this.armedPress = true;
 	}
 	armedPress = false;
+	/** The tap right that follows a jump onto the map, and A after it. */
+	nudge = false;
+	afterNudge = false;
 
 	/** @param {number} x @param {number} y */
 	go(x, y) {
 		this.armedPress = false;
+		this.nudge = this.afterNudge = false;
 		// The hand's sprite is placed by its top left, near its fingertip.
 		this.target = { x: x - 2, y: y - 2 };
 		this.step = 0;
@@ -195,8 +204,19 @@ export class Steer {
 		const t = this.target;
 		if (!t) return -1;
 		if (this.armedPress) {
-			// After the jump: wait for the game to draw the hand there, then press A.
+			// After the jump: wait for the game to draw the hand there, a tap right onto the map's
+			// tile if it is one, then A.
 			if (this.gap > 0) return this.gap--, 0;
+			if (this.nudge) {
+				this.nudge = false;
+				this.hold = 2;
+				this.gap = 6;
+				this.dir = 0x80;
+				this.armedPress = false;
+				this.pressing = 0;
+				this.afterNudge = true;
+				return 0;
+			}
 			this.armedPress = false;
 			this.hold = 3;
 			this.gap = 3;
@@ -204,6 +224,14 @@ export class Steer {
 		}
 		if (this.hold > 0) return this.hold--, this.dir;
 		if (this.gap > 0) return this.gap--, 0;
+		if (this.afterNudge) {
+			this.afterNudge = false;
+			this.pressing = 1;
+			this.dir = 0x01;
+			this.hold = 3;
+			this.gap = 3;
+			return 0;
+		}
 		if (this.pressing) {
 			this.target = null;
 			return 0;
