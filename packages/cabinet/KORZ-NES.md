@@ -67,8 +67,23 @@ Its test is the game's own, translated
 `_is_build_available_here` and `_test_build_available_tile`, branch for branch, with the tile
 classes and the buildings' sizes from the source. Checked on the prototype so far: the map is the
 76 × 76 bytes at $6000 in the cartridge's RAM bank 4, and the tool chosen is at $00B7, 1 for roads
-and 7 for industrial, as the panel orders them. Still to read: where the hand is on the map, the
-map's scroll, which corner of a building the hand marks, and the game flags (auto-bulldoze, debug).
+and 7 for industrial, as the panel orders them. The tile under the hand is $00BC (its column, the hand's x
+less 56, over 8) and $00BD (its row, its y + 1 less 56, over 8): the map area's corner is at
+(56, 56) on the screen and its tiles are 8 pixels. The game works that tile out only when the pad
+moves the hand, so a jump onto the map lands one tile short and taps right. Still to read: the map's
+scroll (`_cur_map_wnd_pos`), which corner of a building the hand marks, and the game flags
+(auto-bulldoze, debug).
+
+### Dragging, as the newer SimCities do
+
+- **Roads, rails and power lines:** a press and drag becomes a path of tiles, the gaps between the
+  mouse's samples filled tile by tile the way Micropolis's road tool connects them, and the angel
+  builds each tile: a jump and A, about ten frames.
+- **Zones and buildings:** a drag lays out a row or a block of them at their own size, each tested
+  first with the game's own test, the cost added up before you let go.
+- **Scrolling:** pushing the hand against the map's edge doesn't scroll it; the game moves the view
+  with B and the pad, as its Practice says. A drag that reaches the edge scrolls the same way, a tile
+  at a time, then goes on building.
 
 ## Not yet
 
