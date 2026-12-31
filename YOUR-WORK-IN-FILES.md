@@ -105,29 +105,36 @@ in the room tell it what they're for.
 
 ## How it fits together
 
-Think of the file system as a tree of Self objects.
+Think of the file system as a tree of Self objects. There are two kinds of parent, and the
+difference matters:
 
-- **A directory is an object.** Its files are its slots, its `ROOM.yml` says what it is, and an
-  `inherits:` list names other directories it inherits from, as objects do in David Ungar and
-  Randall Smith's Self: what a directory doesn't say, it gets from its parents. Copy a directory
-  and you have a new instance that only stores what's different
+- **The directory you're in is where you are.** A file or folder gets its context and its location
+  from the directory around it, as a thing in a room does: what room it's in, what else is there,
+  which skills apply. It doesn't usually inherit behavior from it, though it can if you say so.
+- **Behavioral parents are the ones you name.** Each file or directory can declare a list of
+  parents to inherit from, in order, as objects do in David Ungar and Randall Smith's Self: what it
+  doesn't say, it looks up in each in turn, and the first that has it wins, as in CLOS mixins and
+  NeWS's `/Parents`. A speech archive can inherit from your writing conventions and from a
+  publishing template at once. Copy a directory and you have a new instance that only stores
+  what's different
   ([Self and MOOLLM](https://github.com/SimHacker/moollm/blob/main/designs/object-system/SELF-AND-MOOLLM.md)).
+- **A parent can be a file, or a name, or a description.** A relative URL points to another file
+  or folder. A well-known name ("a 1990s newspaper column", "The Sims' Bella Goth") points into the
+  model's latent space, and so can a detailed description in plain words: the model fills in what
+  it knows. That is latent-space inheritance
+  ([the design](https://github.com/SimHacker/moollm/blob/main/designs/object-system/LATENT-SPACE-INHERITANCE.md)).
+- **Latent space for the well known, files for the rest.** A name works best for ideas well
+  represented in what the model learned from. You can also have the model write out what it knows
+  about a name as files, a lossy, non-deterministic snapshot of latent space, and then review and
+  edit them by hand. The file system becomes a detailed, editable cache of the concepts you got
+  from latent space, and the home of the ones only you have. A file is explicit, versioned and
+  checkable; a name is fuzzy and can be wrong, so what has to be right goes in files.
 - **A file is a thing in a room.** A YAML file for an object says what it is and what it
   advertises; the room lists its objects.
 - **A room names its skills.** `skills: [summarize, no-ai-slop]` in an archive's `ROOM.yml` tells
-  the assistant how to work there; a folder that inherits from it gets them too, and adds its own.
+  the assistant how to work there, for everything in that room.
 - **An advertisement is a skill's action, offered by a thing.** A folder of speeches can advertise
   "summarize this speech" and "make it an article"; the assistant sees the offers where it is.
-
-- **Multiple inheritance, in order.** A directory can have several parents; what it doesn't say
-  is looked up in each in turn, the first that has it wins, as in Self, CLOS mixins and NeWS's
-  `/Parents`. A speech archive can inherit from your writing conventions and from a publishing
-  template at once.
-- **Latent-space inheritance.** A parent can be a name instead of a file: "a 1990s newspaper
-  column", "The Sims' Bella Goth". The model fills in what it associates with the name. A file is
-  explicit, versioned and checkable; a name is fuzzy and can be wrong, so use files for what has
-  to be right and names for the rest
-  ([latent-space inheritance](https://github.com/SimHacker/moollm/blob/main/designs/object-system/LATENT-SPACE-INHERITANCE.md)).
 - **Names are K-lines.** Marvin Minsky's K-lines are memories you wake by name: say the name and
   the whole constellation around it comes back. Skill and file names work that way for the model:
   "no-ai-slop" brings its rules with it, so a well-chosen name does work
