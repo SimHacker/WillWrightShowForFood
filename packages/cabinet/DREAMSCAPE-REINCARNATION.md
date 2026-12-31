@@ -33,6 +33,31 @@ On Don's machine, in `~/GroundUp/Code/ScriptX` (81 MB, from the ScriptX 1.5 CDs,
 - **The runtime**: the Kaleida Media Player and ScriptX for Windows (`CDs/ScriptX/APPS/KMP.EXE`,
   `SCRIPTX.EXE`) and the Macintosh.
 
+## The modules
+
+What each source file defines, from DreamScape's own documentation (`dream/about/files/*.htm`).
+Most come as an interface module and an implementation module.
+
+| File | What it defines | To rebuild as |
+|---|---|---|
+| `anim`, `animimp` | the Animation interface and its implementation | frame animation for any object |
+| `puppet` | PuppetPart, PuppetShape, PuppetLine, AnimationPuppetPartMedia, AnimatedProduct, AnimatedPuppetPart | articulated parts joined at attachment points, snapping together |
+| `pupimp` | a Director importer that reads specially formatted "puppets" from a Director score and turns them into data ScriptX can animate | the way the articulated animations come out of the Director files |
+| `track`, `trackimp` | the Tracking interface and its implementation | things that follow other things |
+| `throwing` | Catcher, CatcherShape, Thrower, ThrowerShape, ThrowerCatcherShape, ThrowerSpace, ThrowerCatcherSpace, Obstacle, Magic, Portal | throwing, catching, obstacles, portals between rooms; meets CraftSpace's physics |
+| `navigate` | Navigator | moving between rooms by avatar |
+| `rule`, `actcond` | Rule, ActionConductor | stimulus and response, Pavlov's lab; meets MOOLLM's advertisements |
+| `perp`, `action` | Perpetrator, PerpetrateAction | who did what to whom: actions with an agent, a person or the butterfly |
+| `timeline` | TimeLine | a score that plays actions in time |
+| `tool` | Tool, TimelineToolProtocol, DashboardToolProtocol | tools that anyone, user or agent, can wield |
+| `piemenu` | PiePopup, PieButton | pie menus (ours already) |
+| `painter` | PaintTool, ImageHose, WeeShroom | painting, and the image hose |
+| `room`, `ground` | Room, UpdateViewProtocol, OffscreenGround, Ground, ForegroundPuppetShape | rooms, their backgrounds and foregrounds |
+| `product`, `factory`, `warehous` | Product, factory utilities, Warehouse | things loaded at runtime and plugged together |
+| `frame`, `titlebar`, `picklist` | WindowFrame, WindowButton, WindowFrameTracker, TitleBar, PickList | the windows and their parts |
+| `sounds`, `utils` | sound utilities; brushes, unique ids and names | |
+| `builder`, `dir2sx`, `!mk*.sx` | DreamBuilder: importing media and building the title containers | the importer that gets everything out |
+
 ## The plan
 
 1. **Read it all**, source and documentation, and write down what each part does: a page per
