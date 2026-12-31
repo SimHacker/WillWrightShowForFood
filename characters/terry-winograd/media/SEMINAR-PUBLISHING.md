@@ -11,6 +11,25 @@ The first one, and the high bar for the rest, is
 simulations, keeping up the illusion for players while letting learners "open the hood" of the
 model, the year before SimCity 3000 and the years before The Sims.
 
+## Copies, and where they are
+
+Videos disappear. The Cambridge PIXIE film's digitized copies did, and survive only because Don had
+kept them and put them on YouTube. So every recording is copied, and its metadata in git says where
+it comes from and where its copies are ([seminar-videos.py](seminar-videos.py),
+`seminar/videos/<druid>.yml`):
+
+- **sources**: where it comes from, here the Stanford Digital Repository: its page, its file, its
+  size and its terms;
+- **mirrors**: its copies, YouTube first, then ours on the server's data volume, each with its
+  URL, whether it was there when last checked, and when;
+- **captions**: the transcript, kept in git, where it came from (YouTube's automatic transcript, to
+  start), and whether a person has proofread it.
+
+`seminar-videos.py check` checks every source and mirror and updates the metadata. A correction to a
+transcript goes into git, is checked and pushed like any change, and then goes out to every mirror,
+YouTube first. `seminar-videos.py kit` writes the title and description for each video still to go
+up on YouTube ([seminar/youtube-kit.md](seminar/youtube-kit.md)), with full attribution.
+
 ## The ladder
 
 Each rung is useful by itself, and each is a change in git that people can review.
