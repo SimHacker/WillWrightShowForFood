@@ -1,0 +1,9 @@
+# SimCity for the NES: a room of the Machine Room's catalog.
+
+type: room
+id: nes-simcity
+name: "NES SimCity (Nintendo, unreleased prototype, 1990)"
+short: "SimCity for the NES (1990)"
+also: [games]
+description: "The SimCity Nintendo made for the NES alongside the Super NES version, redesigned with Will Wright and Shigeru Miyamoto, shown once at the Winter CES in January 1991 and never released. This is the prototype of 20 December 1990, recovered by the Video Game History Foundation in 2017, on the Korz NES with its MMC5. Dr. Wright, a sister city named for your favorite word, speech samples, and Soyo Oka's music. CaH4e3's commented disassembly comes with it."
+tags: { game: simcity, by: [will-wright, shigeru-miyamoto, cah4e3], publisher: nintendo, machine: nes, year: 1990, topic: [simulation, city-building, prototype, disassembly] }

@@ -4,4 +4,4 @@ type: hub
 name: SimCity
 query: { tags: { game: simcity } }
 guide: packages/cabinet/guides/simcity.md
-description: "Every SimCity the Machine Room runs, each on the machine it was made for: Will Wright's SimCity for the Commodore 64 (Maxis, 1989), where he began it; SimCity for DOS 1.07 on an IBM PC AT (Maxis, 1990), its Red Sheet answered by a screen angel; SimCity, HyperLook Edition on NeWS (DUX Software, 1992) and Multi Player SimCity for X11 (1994) on a SPARCstation; and Micropolis, its open source simulator, in the browser with pie menus, and with Snap!."
+description: "Every SimCity the Machine Room runs, each on the machine it was made for: Will Wright's SimCity for the Commodore 64 (Maxis, 1989), where he began it; SimCity for DOS 1.07 on an IBM PC AT (Maxis, 1990), its Red Sheet answered by a screen angel; Nintendo's unreleased SimCity for the NES (1990), the prototype the Video Game History Foundation recovered; SimCity, HyperLook Edition on NeWS (DUX Software, 1992) and Multi Player SimCity for X11 (1994) on a SPARCstation; and Micropolis, its open source simulator, in the browser with pie menus, and with Snap!."

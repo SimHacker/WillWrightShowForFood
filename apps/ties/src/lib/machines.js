@@ -30,7 +30,9 @@ export const MACHINES = {
 	// PCjs, Jeff Parsons's IBM PC emulator: an IBM PC AT booting a hard disk built from a folder (apps/ties/PCJS.md).
 	pcjs: { name: 'pcjs', title: 'IBM PC', fresh: true, reboot: true, adapter: () => import('./machines/PcjsMachine.svelte') },
 	// VirtualC64 as vc64web, Dirk W. Hoffmann's and mithrendal's Commodore 64 emulator: a C64 loading a disk from drive 8 (apps/ties/C64.md).
-	c64: { name: 'c64', title: 'Commodore 64', fresh: true, reboot: true, adapter: () => import('./machines/C64Machine.svelte') }
+	c64: { name: 'c64', title: 'Commodore 64', fresh: true, reboot: true, adapter: () => import('./machines/C64Machine.svelte') },
+	// The Korz NES, the Machine Room's own, on the Korz 6502 in its nes flavor (packages/cabinet/KORZ-NES.md).
+	nes: { name: 'nes', title: 'NES', fresh: true, reboot: true, adapter: () => import('./machines/NesMachine.svelte') }
 };
 
 /** @param {string | undefined} name */

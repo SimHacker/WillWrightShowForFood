@@ -1,0 +1,22 @@
+# SimCity for the NES: Nintendo's unreleased prototype of 20 December 1990, on the Korz NES.
+# The cartridge format is CARTRIDGES.md's sketch; the page reads `machine`, `media` and `help`.
+id: simcity-nes
+label: SimCity (Nintendo, NES prototype, 1990)
+machine:
+  cpu: 6502            # the Ricoh 2A03's 6502, decimal mode ignored: the Korz 6502's nes flavor
+  board: nes           # src/korz/nes/board.ts
+  mapper: mmc5         # src/korz/nes/mmc5.ts
+media:
+  - kind: cartridge
+    path: /packs/nes/carts/simcity-nes.nes        # fetched by scripts/nes-carts.sh
+    sha1: 6ba9ea7000b2beb1a8ffabd198f4dc1338cb850e
+    from: https://archive.org/details/simcity-nes  # the Video Game History Foundation's archive
+resources:
+  - path: disassembly/                            # CaH4e3's commented disassembly, as published
+    kind: source
+    lang: 6502
+    dialect: dasm                                 # Matthew Dillon's DASM: nas/*.nas include the banks
+    builds: the ROM, bank by bank (disassembly/build.bat)
+  - { path: disassembly/doc/notes.txt, kind: notes }
+  - { path: disassembly/ram.inc, kind: symbols }
+help: README.md

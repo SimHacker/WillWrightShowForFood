@@ -1,0 +1,3 @@
+# SimCity for the NES: what the Machine Room plays.
+
+runs: { machine: nes, cart: simcity-nes }

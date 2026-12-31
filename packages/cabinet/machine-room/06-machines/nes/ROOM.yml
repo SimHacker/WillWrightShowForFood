@@ -1,0 +1,10 @@
+# NES: a hub of the Machine Room's catalog.
+
+type: hub
+name: NES
+query: { tags: { machine: nes } }
+description: "The Nintendo Entertainment System on the Korz NES, the Machine Room's own, on the same Korz 6502 as the Apple ][ and the Commodore 64. First on it: the SimCity Nintendo made for the NES and never released."
+# The Korz NES (packages/cabinet/KORZ-NES.md), run by apps/ties/src/lib/machines/NesMachine.svelte;
+# its cartridges are fetched by packages/cabinet/scripts/nes-carts.sh.
+defaults:
+  picture: /pictures/nes-simcity.jpg

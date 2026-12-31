@@ -8,6 +8,7 @@ runs:
   favorites:
     - { label: IBM PC, search: ibm-pc, facet: machine }
     - { label: Commodore 64, search: commodore-64, facet: machine }
+    - { label: NES, search: nes, facet: machine }
     - { label: HyperTIES, search: hyperties, facet: topic }
     - { label: Hypertext, search: hypertext, facet: topic }
     - { label: PC DOS, search: pc-dos, facet: system }

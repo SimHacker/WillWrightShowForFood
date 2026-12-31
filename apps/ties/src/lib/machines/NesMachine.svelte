@@ -1,0 +1,460 @@
+<script>
+	// The NES in the Machine Room (packages/cabinet/KORZ-NES.md): the Korz NES, the Machine Room's
+	// own, on the same Korz 6502 as the Apple ][ and the C64 in its `nes` flavor, drawn in this page.
+	// Its first cartridge is Nintendo's unreleased SimCity (packages/cabinet/cartridges/simcity-nes/),
+	// as the Video Game History Foundation recovered it.
+	import { setContext, untrack } from 'svelte';
+	import AboutPanel from '$lib/AboutPanel.svelte';
+	import GuideDoc from '$lib/GuideDoc.svelte';
+	import { guidePage } from '$lib/repo-docs.js';
+	import MachineToolbar from '$lib/MachineToolbar.svelte';
+	import Outline from '$lib/Outline.svelte';
+	import { OutlineOrder } from '$lib/outline-order.svelte.js';
+	import PagePrefs from '$lib/PagePrefs.svelte';
+	import { keepsForReset } from '$lib/page-reset.svelte.js';
+	import PieGuide from '$lib/PieGuide.svelte';
+	import PlacesPie from '$lib/PlacesPie.svelte';
+	import ShelfNote from '$lib/ShelfNote.svelte';
+	import WebPanel from '$lib/WebPanel.svelte';
+	import { stackFor } from '$lib/input-stack.js';
+	import { pageArrangement } from '$lib/page-state.svelte.js';
+	import { Shelf } from '$lib/shelf.svelte.js';
+	import { toolbar } from '$lib/toolbar.svelte.js';
+	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { Korz6502, Nes, WIDTH, HEIGHT } from '@wwsff/cabinet/korz/nes';
+
+	/** @typedef {{ id: string, title: string, year: number, about: string }} Cart */
+	/** @type {Cart[]} */
+	const CARTS = [
+		{
+			id: 'simcity-nes',
+			title: 'SimCity (NES prototype)',
+			year: 1990,
+			about: "Nintendo's SimCity for the NES, never released: the prototype of 20 December 1990, as the Video Game History Foundation recovered it."
+		}
+	];
+	const REPO = 'https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet';
+
+	/** @type {{ entry?: { id?: string, runs?: { machine?: string, cart?: string } } }} */
+	let { entry } = $props();
+	let current = $state(untrack(() => entry?.runs?.cart ?? CARTS[0].id));
+	const cart = $derived(CARTS.find((c) => c.id === current) ?? CARTS[0]);
+
+	/** @type {HTMLCanvasElement | null} */
+	let canvas = $state(null);
+	let status = $state('Loading the cartridge.');
+
+	/**
+	 * Speed and the picture: how many NES frames to run for each frame of the display, and how
+	 * often to draw one. Running fast and drawing every few frames gives the CPU the time, and you
+	 * still see what is happening. `max` runs as fast as the page allows.
+	 */
+	const SPEEDS = [1, 2, 4, 'max'];
+	const DRAWS = [1, 2, 4, 8];
+	const PREF = 'nes-speed';
+	const kept = (() => {
+		try {
+			return JSON.parse(globalThis.localStorage?.getItem(PREF) ?? 'null') ?? {};
+		} catch {
+			return {};
+		}
+	})();
+	/** @type {number | 'max'} */
+	let speed = $state(SPEEDS.includes(kept.speed) ? kept.speed : 1);
+	let drawEvery = $state(DRAWS.includes(kept.draw) ? kept.draw : 1);
+	$effect(() => globalThis.localStorage?.setItem(PREF, JSON.stringify({ speed, draw: drawEvery })));
+
+	/** The cartridge's battery-backed RAM, where SimCity saves its cities: kept in this browser. */
+	const SRAM = (/** @type {string} */ id) => `nes-sram-${id}`;
+	/** @param {Uint8Array} ram @param {string} id */
+	function loadSram(ram, id) {
+		const b64 = globalThis.localStorage?.getItem(SRAM(id));
+		if (!b64) return;
+		const bin = atob(b64);
+		for (let i = 0; i < bin.length && i < ram.length; i++) ram[i] = bin.charCodeAt(i);
+	}
+	/** @param {Uint8Array} ram @param {string} id */
+	function saveSram(ram, id) {
+		let s = '';
+		for (let i = 0; i < ram.length; i += 0x8000) s += String.fromCharCode(...ram.subarray(i, i + 0x8000));
+		try {
+			globalThis.localStorage?.setItem(SRAM(id), btoa(s));
+		} catch {}
+	}
+
+	/** The controller, from the keyboard: the arrows, X and Z, Return and Right Shift. */
+	/** @type {Record<string, import('@wwsff/cabinet/korz/nes').Button>} */
+	const KEYS = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', KeyX: 'A', KeyZ: 'B', Enter: 'Start', ShiftRight: 'Select', Backspace: 'Select' };
+
+	/** @type {Nes | null} */
+	let nes = null;
+	let generation = $state(0);
+	function boot() {
+		generation++;
+	}
+
+	$effect(() => {
+		void generation;
+		const id = cart.id;
+		const el = canvas;
+		if (!el) return;
+		const g = el.getContext('2d');
+		if (!g) return;
+		const image = new ImageData(WIDTH, HEIGHT);
+		let stopped = false;
+		/** @type {number} */
+		let raf = 0;
+		/** @type {ReturnType<typeof setInterval> | undefined} */
+		let saver;
+		status = 'Loading the cartridge.';
+		fetch(`/packs/nes/carts/${id}.nes`)
+			.then((r) => {
+				if (!r.ok) throw new Error(`HTTP ${r.status}`);
+				return r.arrayBuffer();
+			})
+			.then((buf) => {
+				if (stopped) return;
+				const board = new Nes(new Uint8Array(buf));
+				const sram = /** @type {any} */ (board.mapper).prgRam;
+				if (sram) loadSram(sram, id);
+				const cpu = new Korz6502(board, { korz: 'compile', flavor: 'nes' });
+				board.attach(cpu);
+				cpu.reset();
+				nes = board;
+				// For a screen angel or the console: the running NES.
+				/** @type {any} */ (globalThis).korzNes = board;
+				if (sram) saver = setInterval(() => saveSram(sram, id), 5000);
+				let last = performance.now();
+				let owed = 0;
+				let shown = 0;
+				let cyclesAt = board.cycles;
+				let timeAt = last;
+				const draw = () => {
+					image.data.set(board.ppu.pixels);
+					g.putImageData(image, 0, 0);
+				};
+				const loop = (/** @type {number} */ now) => {
+					if (stopped) return;
+					pad(board);
+					const dt = Math.min(100, now - last);
+					last = now;
+					const budget = now + 12;
+					if (speed === 'max') {
+						while (performance.now() < budget) {
+							const f = board.ppu.frame;
+							while (board.ppu.frame === f) cpu.step();
+							holdTaps(board);
+							if (++shown % drawEvery === 0) draw();
+						}
+					} else {
+						owed += (dt / 1000) * 60.0988 * speed;
+						while (owed >= 1 && performance.now() < budget) {
+							owed--;
+							const f = board.ppu.frame;
+							while (board.ppu.frame === f) cpu.step();
+							holdTaps(board);
+							if (++shown % drawEvery === 0) draw();
+						}
+						if (owed > 4) owed = 0;
+					}
+					if (now - timeAt > 1000) {
+						const mhz = (board.cycles - cyclesAt) / ((now - timeAt) * 1000);
+						status = `${(mhz / 1.789773).toFixed(1)}× a real NES · ${speed === 'max' ? 'max' : `${speed}×`}, drawing every ${drawEvery === 1 ? 'frame' : `${drawEvery} frames`} · arrows, X = A, Z = B, Return = Start, Right Shift = Select`;
+						cyclesAt = board.cycles;
+						timeAt = now;
+					}
+					raf = requestAnimationFrame(loop);
+				};
+				raf = requestAnimationFrame(loop);
+				el.focus();
+			})
+			.catch((e) => (status = `The cartridge did not load: ${e.message}`));
+		return () => {
+			stopped = true;
+			cancelAnimationFrame(raf);
+			if (saver) clearInterval(saver);
+			const sram = /** @type {any} */ (nes?.mapper)?.prgRam;
+			if (sram) saveSram(sram, id);
+			nes = null;
+		};
+	});
+
+	/** A gamepad, in the standard mapping: the right face button is A, the bottom one B. @param {Nes} board */
+	function pad(board) {
+		const gp = globalThis.navigator?.getGamepads?.()?.find((p) => p);
+		if (!gp) return;
+		const b = (/** @type {number} */ i) => !!gp.buttons[i]?.pressed;
+		const ax = gp.axes[0] ?? 0;
+		const ay = gp.axes[1] ?? 0;
+		const held = { A: b(1), B: b(0) || b(2), Select: b(8), Start: b(9), Up: b(12) || ay < -0.5, Down: b(13) || ay > 0.5, Left: b(14) || ax < -0.5, Right: b(15) || ax > 0.5 };
+		let bits = 0;
+		['A', 'B', 'Select', 'Start', 'Up', 'Down', 'Left', 'Right'].forEach((n, i) => /** @type {any} */ (held)[n] && (bits |= 1 << i));
+		board.pads[1] = bits;
+		// The gamepad is the first controller too, with the keyboard's buttons added in.
+		board.pads[0] = bits | keyBits;
+	}
+	let keyBits = 0;
+	/** When each button went down, by frame, so a quick tap is held long enough for the game to read it. */
+	const downAt = new Map();
+	/** Buttons let go too soon, released once two frames have passed. @type {Map<number, number>} */
+	const letGo = new Map();
+	/** @param {KeyboardEvent} e @param {boolean} down */
+	function key(e, down) {
+		const button = KEYS[e.code];
+		if (!button || !nes) return;
+		e.preventDefault();
+		const bit = 1 << ['A', 'B', 'Select', 'Start', 'Up', 'Down', 'Left', 'Right'].indexOf(button);
+		const frame = nes.ppu.frame;
+		if (down) {
+			keyBits |= bit;
+			downAt.set(bit, frame);
+			letGo.delete(bit);
+		} else if (frame - (downAt.get(bit) ?? -9) < 2) letGo.set(bit, (downAt.get(bit) ?? frame) + 2);
+		else keyBits &= ~bit;
+		nes.pads[0] = keyBits;
+	}
+	/** Once a frame: let go of the buttons whose two frames are up. @param {Nes} board */
+	function holdTaps(board) {
+		for (const [bit, at] of letGo)
+			if (board.ppu.frame >= at) {
+				keyBits &= ~bit;
+				letGo.delete(bit);
+			}
+		if (letGo.size || keyBits) board.pads[0] = keyBits;
+	}
+
+	/** @param {string} c */
+	function open(c) {
+		current = c;
+	}
+
+	const id = 'nes';
+	const bar = toolbar(id);
+	const shelf = new Shelf(`shelf:${id}`);
+	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-howto`, `${id}-carts`, `${id}-game`, `${id}-disassembly`, `${id}-korz`, `${id}-viewer`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
+	$effect(() => {
+		shelf.places = [
+			{ id: `${id}-howto`, name: 'How to play', title: 'How to play', hint: 'The keys, the gamepad, speed and the picture', group: 'program', essential: true },
+			{ id: `${id}-carts`, name: 'Cartridges', title: 'Cartridges this NES plays', hint: 'Every cartridge here, one click each', group: 'program' },
+			{ id: `${id}-game`, name: 'NES SimCity', title: 'SimCity for the NES', hint: 'The game Nintendo never released, and how it was found', group: 'program', essential: true },
+			{ id: `${id}-disassembly`, name: 'The disassembly', title: "CaH4e3's disassembly", hint: 'The game as commented 6502 source, in the cartridge', group: 'program' },
+			{ id: `${id}-korz`, name: 'The Korz NES', title: 'The Korz NES', hint: 'The emulator this NES runs on', group: 'program' },
+			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+			{ id: `${id}-pies`, title: 'Pie menus', hint: 'How pie menus work, menus to try', group: 'guides' },
+			{ id: `${id}-viewer`, title: 'The viewer', hint: 'Pages opened from links, beside the work', group: 'page', held: !!webPanel.view },
+			{ id: `${id}-prefs`, title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
+			{ id: `${id}-about`, title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+		];
+		shelf.plan = plan?.on ? /** @type {import('$lib/shelf.svelte.js').ShelfPlan} */ (plan.params) : {};
+	});
+	$effect(() => {
+		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`]), bar.offer('speed', 'Speed and the picture', speedButton, 'control', [`${id}-howto`])];
+		return () => off.forEach((f) => f());
+	});
+	const NODES = { [`${id}-howto`]: howtoNode, [`${id}-carts`]: cartsNode, [`${id}-game`]: gameNode, [`${id}-disassembly`]: disassemblyNode, [`${id}-korz`]: korzNode, [`${id}-viewer`]: viewerNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	pageArrangement(id, bar, shelf, outline);
+	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
+	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js): the settings, and the saved cities.
+	$effect(() => keepsForReset({ keys: PREF_KEYS }));
+	/**
+	 * The keys are the controller's from a click on the screen until a click anywhere else, read on
+	 * the window, so they reach the NES wherever the page puts the focus. Typing in a field is left alone.
+	 */
+	let armed = $state(false);
+	$effect(() => {
+		/** @param {Event} e */
+		const typing = (e) => e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+		/** @param {KeyboardEvent} e */
+		const down = (e) => armed && !typing(e) && key(e, true);
+		/** @param {KeyboardEvent} e */
+		const up = (e) => armed && !typing(e) && key(e, false);
+		/** @param {PointerEvent} e */
+		const point = (e) => (armed = e.target === canvas);
+		window.addEventListener('keydown', down, true);
+		window.addEventListener('keyup', up, true);
+		window.addEventListener('pointerdown', point, true);
+		return () => {
+			window.removeEventListener('keydown', down, true);
+			window.removeEventListener('keyup', up, true);
+			window.removeEventListener('pointerdown', point, true);
+		};
+	});
+	const nextSpeed = () => (speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]);
+	const focusScreen = () => ((armed = true), canvas?.focus());
+</script>
+
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} {shelf} />
+{/snippet}
+{#snippet speedButton(/** @type {boolean} */ compact)}
+	<button type="button" title="How fast the NES runs: 1×, 2×, 4× or as fast as it can. Click for the next" onclick={(e) => (nextSpeed(), e.currentTarget.blur(), focusScreen())}>⏩{compact ? '' : ` ${speed === 'max' ? 'Max' : `${speed}×`}`}</button>
+{/snippet}
+{#snippet howtoNode()}
+	<Outline id="{id}-howto" opened move={outline.move} title="How to play" hint="The keys, the gamepad, speed and the picture">
+		<ul class="note howto">
+			<li><strong>The controller:</strong> the arrow keys are the control pad, X is A, Z is B, Return is Start, and Right Shift (or Backspace) is Select. Click the screen first, so the keys go to it. A gamepad works too: the right face button is A, the bottom one B.</li>
+			<li><strong>SimCity:</strong> Start on the title screen opens the menu. Practice walks through the game with Dr. Wright's messages, A going on to the next. On the map the pad moves the hand; as Practice says, B with the pad shows the whole map.</li>
+			<li><strong>Saving:</strong> the cartridge's battery-backed RAM, where SimCity keeps its cities, is kept in this browser. "Reset this machine" on the base pie forgets it.</li>
+		</ul>
+		<p class="note">
+			Speed
+			{#each SPEEDS as s (s)}<label class="pick"><input type="radio" name="nes-speed" checked={speed === s} onchange={() => ((speed = s), focusScreen())} /> {s === 'max' ? 'max' : `${s}×`}</label>{/each}
+			· draw every
+			{#each DRAWS as d (d)}<label class="pick"><input type="radio" name="nes-draw" checked={drawEvery === d} onchange={() => ((drawEvery = d), focusScreen())} /> {d === 1 ? 'frame' : d}</label>{/each}
+		</p>
+		<p class="note">Running fast and drawing every few frames leaves the CPU the time, and you still see the city grow: the same knob as Micropolis's simulation passes per picture.</p>
+	</Outline>
+{/snippet}
+{#snippet cartsNode()}
+	<Outline id="{id}-carts" move={outline.move} title="Cartridges this NES plays" hint="Every cartridge here, one click each">
+		<ul class="carts">
+			{#each CARTS as c (c.id)}
+				<li class:on={c.id === current}>
+					<button type="button" onclick={() => (c.id === current ? boot() : open(c.id))}>{c.title}</button>
+					<span class="year">{c.year}</span>
+					<span class="about">{c.about}</span>
+				</li>
+			{/each}
+		</ul>
+	</Outline>
+{/snippet}
+{#snippet gameNode()}
+	<Outline id="{id}-game" opened move={outline.move} href="{REPO}/cartridges/simcity-nes" title="SimCity for the NES" hint="The game Nintendo never released, and how it was found">
+		<GuideDoc at="packages/cabinet/cartridges/simcity-nes/README.md" />
+	</Outline>
+{/snippet}
+{#snippet disassemblyNode()}
+	<Outline id="{id}-disassembly" move={outline.move} href="{REPO}/cartridges/simcity-nes/disassembly" title="CaH4e3's disassembly" hint="The game as commented 6502 source, in the cartridge">
+		<p class="note">
+			CaH4e3's complete, commented disassembly of the game, sixteen 8K banks of 6502 source for Matthew Dillon's DASM assembler, with his notes on how it works. It is in this cartridge as the VGHF archive has it, for the Machine Room's assembler and live coding tools to read: change the source, reassemble it into the running NES, and play the change at once.
+		</p>
+		<p class="note">
+			<a href="{REPO}/cartridges/simcity-nes/disassembly">The disassembly</a> ·
+			<a href="{REPO}/cartridges/simcity-nes/disassembly/doc/notes.txt">CaH4e3's notes</a> ·
+			<a href="{REPO}/cartridges/simcity-nes/disassembly/ram.inc">The RAM, named</a> ·
+			<a href="{REPO}/cartridges/simcity-nes/disassembly/bankF.inc">Bank F: reset and the NMI</a>
+		</p>
+	</Outline>
+{/snippet}
+{#snippet korzNode()}
+	<Outline id="{id}-korz" move={outline.move} href={guidePage('packages/cabinet/KORZ-NES.md')} title="The Korz NES" hint="The emulator this NES runs on">
+		<p class="note">
+			The Korz NES is the Machine Room's own NES, in TypeScript, on the same Korz 6502 that runs the Apple ][ and the Commodore 64, in its NES flavor: the Ricoh 2A03's 6502, with decimal mode ignored. Around it are the PPU, drawn a scanline at a time, the controllers, and Nintendo's MMC5 with its extended attributes and scanline counter, all written from the NESdev Wiki's documentation. Its sound is not here yet.
+		</p>
+		<p class="note">
+			<a href={guidePage('packages/cabinet/KORZ-NES.md')}>KORZ-NES.md</a> ·
+			<a href="https://www.nesdev.org/wiki/">The NESdev Wiki</a> ·
+			<a href="https://www.nesdev.org/wiki/MMC5">The MMC5</a>
+		</p>
+	</Outline>
+{/snippet}
+{#snippet roomGuideNode()}
+	<Outline id="{id}-guide-room" move={outline.move} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work">
+		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+	</Outline>
+{/snippet}
+{#snippet viewerNode()}
+	<WebPanel id="{id}-viewer" move={outline.move} />
+{/snippet}
+{#snippet piesNode()}
+	<PieGuide machine={id} move={outline.move} />
+{/snippet}
+{#snippet prefsNode()}
+	<Outline id="{id}-prefs" move={outline.move} title="Machine Room Preferences" hint="Back to how this page first came">
+		<PagePrefs {bar} keys={PREF_KEYS} pies="{id}-pies" />
+	</Outline>
+{/snippet}
+{#snippet aboutNode(away = false)}
+	<AboutPanel {away} {bar} machine={id} move={outline.move} />
+{/snippet}
+
+<p class="by">
+	The Korz NES · Nintendo Entertainment System, MMC5 · {cart.title} ({cart.year}), recovered by the <a href="https://gamehistory.org/simcity/">Video Game History Foundation</a>
+</p>
+<p class="status" aria-live="polite">{status}</p>
+<div class="screen">
+	{#key generation}
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<canvas bind:this={canvas} width={WIDTH} height={HEIGHT} tabindex="0" aria-label="The NES's screen: click it, then the arrows, X, Z, Return and Right Shift are the controller" class:armed onpointerdown={focusScreen}></canvas>
+	{/key}
+</div>
+<MachineToolbar {bar} label="The NES's toolbar">
+	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
+</MachineToolbar>
+<PlacesPie button={false} side={true} {shelf} />
+<section class="panels" aria-label="The NES's outline">
+	{#if shelf.has(`${id}-about`) && !shelf.out(`${id}-about`)}{@render aboutNode(true)}{/if}
+	{#each outline.order.filter((k) => shelf.out(k)) as k (k)}
+		{@render NODES[k]?.()}
+	{/each}
+	<ShelfNote {shelf} />
+</section>
+
+<style>
+	.by,
+	.status {
+		margin: 0.2rem 0 0.4rem;
+		font-size: 0.85rem;
+	}
+	.status {
+		min-height: 1.3em;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.screen {
+		aspect-ratio: 256 / 240;
+		max-height: 85dvh;
+		max-width: 100%;
+		margin: 0 auto;
+		background: #000;
+	}
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+		image-rendering: pixelated;
+		outline: none;
+	}
+	canvas.armed {
+		outline: 2px solid #7fd4ff;
+	}
+	.panels {
+		display: flex;
+		flex-direction: column;
+		margin-top: 0.6rem;
+	}
+	.carts {
+		margin: 0;
+		padding-left: 0;
+		list-style: none;
+	}
+	.carts li.on button {
+		font-weight: bold;
+	}
+	.year {
+		opacity: 0.7;
+		margin-left: 0.3rem;
+	}
+	.about {
+		margin-left: 0.4rem;
+		opacity: 0.85;
+	}
+	.howto {
+		margin: 0.3rem 0 0;
+		padding-left: 1.2rem;
+	}
+	.howto li {
+		margin: 0.2rem 0;
+	}
+	.pick {
+		margin-left: 0.4rem;
+	}
+	.note {
+		margin: 0.4rem 0 0;
+		font-size: 0.85rem;
+	}
+</style>

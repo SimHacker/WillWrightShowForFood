@@ -1,0 +1,6 @@
+# Nintendo: a hub of the Machine Room's catalog.
+
+type: hub
+name: "Nintendo"
+query: { tags: { publisher: nintendo } }
+description: "Nintendo's SimCity for the NES, made with Will Wright and Shigeru Miyamoto and never released."

@@ -37,6 +37,7 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	// The IBM PC (PcjsMachine.svelte): the speaker, since some programs screech in PCjs.
 	pcjs: { left: ['speaker'], right: [] },
 	c64: { left: ['joystick'], right: [] },
+	nes: { left: ['speed'], right: [] },
 	micropolis: { left: ['places'], right: [] },
 	'micropolis-mounted': { left: ['places'], right: [] },
 	snap: { left: ['places'], right: [] },
