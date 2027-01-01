@@ -33,6 +33,8 @@ I recorded a [demo for Norman Margolus](https://www.youtube.com/watch?v=LyLMHxRN
 
 The CAM-6 made a Forth programmer of [Rudy Rucker](../rudy-rucker/) too. When San José State's board arrived in 1987 with no software, Toffoli sent him the Forth, and Rudy wrote: "if I needed to know Forth to see cellular automata, then by God I'd know Forth." He picked it up fast, hacked the CAM-6 for months, and demoed it all night at the Hackers conference that October. Hackers is where he and I met ([his account, in the CelLab manual](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)).
 
+We never knew of each other, yet the same book sent us down the same road, each with a Forth, each in a HyperCard-like system, at about the same time. I love that kind of parallel evolution, and I know Tom and Norm will be delighted to hear about it.
+
 ## HC in the Machine Room
 
 I run the [HyperTIES Machine Room](https://hyperties.org/machine/), a museum of live software where many web-based emulators and apps, WASM modules and JavaScript, run side by side with their history.

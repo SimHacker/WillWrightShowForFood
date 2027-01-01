@@ -96,6 +96,10 @@ From her journal, in French:
 
 The talk she plans, according to her journal, covers the ants she watched as a child, the CAM-6 and her 1990 stack brought back to life, Worms, the ant, and her thesis.
 
+## Parallel evolution
+
+Her repositories and posts never mention Don Hopkins, HyperLook or SimHacker. Her CAM machines and Don's grew from the same book, *Cellular Automata Machines*, on two sides of the Atlantic: MAC•CAM in HyperCard in 1990 and Don's CAM-6 in HyperLook on NeWS at about the same time, then MacCam-6 and CAM6 in JavaScript, each with rules in Forth. Neither knew of the other until Don found HC on 1 January 2027. [Tommaso Toffoli](../tommaso-toffoli/) and [Norman Margolus](../norman-margolus/) seeded both.
+
 ## Links
 
 - [HC on GitHub](https://github.com/cleobuline/hc), [hc.labynet.fr](https://hc.labynet.fr) and [HC-Web](https://hc-web.labynet.fr)

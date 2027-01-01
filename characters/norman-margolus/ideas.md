@@ -33,3 +33,9 @@ CAM-6 + *Cellular Automata Machines* (with Toffoli, 1987; the book Don's CAM6 em
 
 - Show seed: [`repo-shows/norman-margolus/`](../../repo-shows/norman-margolus/)
 - [`CHARACTER.yml`](CHARACTER.yml)
+
+## The book's children: Patricia Benedetto's CAMs (Don, 1 January 2027)
+
+*Cellular Automata Machines* seeded two journeys that never crossed until now. In Paris, [Patricia Benedetto](../patricia-benedetto/) wrote MAC•CAM Workshop on a Mac SE in 1990, a HyperCard stack with its own Forth compiling rules to tables, and in 2026 rebuilt it as MacCam-6, which runs the book's 1987 Forth listings. In California, Don wrote a CAM-6 for HyperLook on NeWS, then CAM6 in JavaScript, also with rules in Forth.
+
+Neither knew of the other: her repositories never mention Don, HyperLook or SimHacker, only the book. It is parallel evolution from one seed, and the two machines can now run side by side in the Machine Room, the same rules on both. Tom and Norm will enjoy hearing that the book is still making Forth programmers, as it made [Rudy Rucker](../rudy-rucker/) one in 1987.
