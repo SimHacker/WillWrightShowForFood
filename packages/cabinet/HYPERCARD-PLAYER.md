@@ -54,6 +54,40 @@ networking with everything else. So for HyperCard:
 The machine page lists the players beside each stack (packages/cabinet/hypercard/STACKS.yml) and
 opens the stack in the one chosen.
 
+## One stack, moved between players (Don, 1 January 2027)
+
+The stack belongs to you, not to the player. Play and edit it on the emulated Mac, then pick HC-Web
+from the machine's menu, and the screen angel carries it across:
+
+1. It saves the stack where you are, in the player you're leaving: the card you're on, the fields
+   as you typed them, global variables and the message box, as far as that player can report them.
+2. It exports the stack as a file: out of the emulated Mac's disk image, or out of HC-Web's files.
+3. It imports that file into the player you picked, and opens it on the same card, so you go on
+   from where you left off.
+
+Switch back and the same happens the other way. Either side can be the one you edit in, and the
+stack moves between players as often as you like.
+
+It is the same idea as moving one city between SimCity's emulators, the C64, the NES, the Mac,
+Micropolis, insofar as they have the same save file or one we can convert. For each pair we write
+conversions both ways, import and export. A smaller city goes into a rectangle of a larger city's
+save file, and comes back out of the same rectangle.
+
+For HyperCard the file is usually the same one: HC opens Apple's own stack format, so the stack
+moves as it is. What needs work is around it:
+
+- **Resources.** Sounds, icons, XCMDs and XFCNs live in the stack's resource fork on the Mac. HC
+  runs XCMDs as WebAssembly, so each one the stack uses needs its WASM twin, or the angel says
+  which parts will not run in the player you picked.
+- **Where you were.** The current card moves with the stack; the rest of the running state (globals,
+  handlers in progress) goes only as far as both players can report and restore it. A Mac
+  emulator snapshot keeps all of it, for going back to the same player.
+- **Color and HC's additions.** A stack that uses HC's color, polygon buttons or video in a card
+  plays in HC; on the real HyperCard those parts are ignored or shown as they would be, and the
+  angel says so before you switch.
+- **A check both ways.** Each move can be compared: the same stack, the same card, drawn by both
+  players, the differences shown. That is the oracle, and the bug reports Patricia asks for.
+
 ## Phase 1: the player
 
 **Started** (1 January 2027): HC-Web is built from source at a pinned commit
