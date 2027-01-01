@@ -230,8 +230,6 @@ Each of these is a collection I've started and would like to grow with the Archi
 
 - **HyperSpace**, HyperCard stacks from the Archive's collection, playable in HC
   ([catalogs/hyperspace](../../catalogs/hyperspace/README.md)).
-- **SeminarSpace**, recorded talks and seminars, searchable by speaker and topic
-  ([catalogs/seminarspace](../../catalogs/seminarspace/SEMINARSPACE.yml)).
 - **AtkinsonSpace**, [Bill Atkinson](../bill-atkinson/)'s polaroids of the Lisa and Macintosh
   user interface as it was designed
   ([POLAROIDS.yml](../bill-atkinson/polaroids/POLAROIDS.yml)).
@@ -243,6 +241,26 @@ Each of these is a collection I've started and would like to grow with the Archi
   ([catalogs/blendspace](../../catalogs/blendspace/README.md)).
 
 Any other space the Archive would like is welcome too.
+
+### SeminarSpace: Terry Winograd's treasure trove
+
+[Terry Winograd](../terry-winograd/) started Stanford's HCI seminar, CS547, People, Computers, and
+Design, in 1990. SeminarSpace holds every one of its talks, more than a thousand, from then to now,
+by speaker, topic, year and organization, and by whether each is on YouTube, scanned by Stanford,
+or still on tape ([SeminarSpace](https://hyperties.org/machine/applications/seminarspace/)).
+
+The best of it is [Will Wright](../will-wright/)'s talk of April 1996, Interfacing to Microworlds:
+postmortems of SimEarth, SimAnt and SimCity 2000, then the first public demo of Dollhouse, which
+became The Sims. I was in the audience. I put the video on YouTube from Stanford's archive, corrected
+the transcript by hand, and wrote an article around it with frames from the video
+([the talk's sources](../will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/README.md)).
+
+That is the first rungs of a ladder every important talk can climb
+([publishing a talk, all the way](../terry-winograd/media/SEMINAR-PUBLISHING.md)): copies and
+attribution, a transcript in sync with the video, a review, frames and slides, layers side by side.
+The top rung upcycles the old video into a live simulation: the simulation the speaker is showing
+runs beside the video, in step. Pause the talk and the game pauses. Take over at any moment and play
+on yourself.
 
 ### Tools anyone can use
 

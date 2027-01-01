@@ -82,5 +82,7 @@ says who wrote what, and when, and the history is all there to read.
   other machines record and replay their inputs exactly.
 - Will's 1996 talk is already past the first rung: Stanford has scanned it
   ([yj113jt5999](https://purl.stanford.edu/yj113jt5999)), and it's on YouTube
-  ([nsxoZXaYJSk](https://www.youtube.com/watch?v=nsxoZXaYJSk)). Next: its transcript, by hand and
-  in sync, then the review.
+  ([nsxoZXaYJSk](https://www.youtube.com/watch?v=nsxoZXaYJSk)), with Don's transcript corrected by
+  hand and his article illustrated with frames from it
+  ([sources](../../will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/README.md)).
+  Next: the transcript in sync with the video, layers, and the simulations running beside it.
