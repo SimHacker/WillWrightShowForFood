@@ -59,6 +59,8 @@ The lesson from both: most web services have complete, well-maintained JavaScrip
 
 I want to redesign that bridge from scratch, independent of Unity, as a small "wire service" like the one TNT, the NeWS Toolkit, had: JSON messages on named channels that either side can send and listen to. I'll use it first for Micropolis, where I control both sides.
 
+It's how my HyperLook stacks in the NeWS server talked to programs written in C: SimCity, my Cellular Automata Machine, a sound mixer and a video capture app, with messages going both ways and shared memory so both sides could draw on the same bitmaps. When you pasted a HyperLook drawing into the CAM's cells, PostScript drew it into the very memory the C code was running the automaton in.
+
 For HC it would mean:
 
 - XCMDs and XFCNs written in JavaScript, beside the WASM ones;

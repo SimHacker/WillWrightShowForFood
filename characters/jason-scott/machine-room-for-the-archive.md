@@ -84,6 +84,11 @@ XCMD any stack can call; a stack can talk to another stack, or to a CAM simulato
 Micropolis, the open-source SimCity in WebAssembly, goes on the bus first, because I control both
 sides; HC follows, offered to Patricia as pull requests.
 
+This is how HyperLook stacks running in the NeWS server talked to clients written in C: SimCity,
+the Cellular Automata Machine, the Sound Mixer and the video capture app, sending messages both
+ways, and sharing memory so both sides could draw on the same bitmaps
+([Ruby and the shared-memory library](../don-hopkins/ruby/README.md)).
+
 Every wrapped emulator can be improved the same way, one hook at a time, without forking it.
 
 ## Rewrite what deserves it, in Korz
