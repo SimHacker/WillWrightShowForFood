@@ -24,6 +24,23 @@ designs; each says which.
 Jump and warp belong together in the basic controls of every space: one when you know where you're
 going, the other when you want to be surprised.
 
+## Marks
+
+A mark ring, as in [Emacs](https://www.gnu.org/software/emacs/manual/html_node/emacs/Mark-Ring.html),
+for flying back and forth between familiar places. A design:
+
+- **Set mark**: remember where you are now, the place and the whole view, pushed onto the ring.
+- **Pop mark**: fly back to the last mark, and take it off the ring.
+- **Rotate the ring**: step around the marks in turn, each jump a flight there.
+- **Exchange**: swap where you are with the last mark, to go back and forth between two places, as
+  Emacs's exchange point and mark does.
+- **Name a mark**: give it a name, so you can jump to it by name later.
+- **Mark to places**: put a mark in a places collection, a thing of its own that holds marks, to
+  keep, share, or put in a kit ([KITS.md](../craftspace/KITS.md)).
+
+A mark remembers the view as a family album page does, so jumping to one puts you back the way you
+were ([BLENDING.md](../craftspace/BLENDING.md#the-family-album)).
+
 ## Flying
 
 For spaces where you move freely, not along links: CraftSpace's plane, a complex of setups, and
