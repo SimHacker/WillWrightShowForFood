@@ -1,0 +1,51 @@
+recipe: probe-ruby
+about: >
+  A probe, saving nothing: Don's Fake Fish (1991), his image composition for Sun's Ruby project,
+  and Raster Rap (1990), run on OpenWindows 3 with TNT 3. Their copies adapted for the workstation
+  (news-workstation/ruby/) and their pictures (media.py) come in on a disc, dl/ruby/ruby.iso, and
+  go into /usr/local/news/ruby. Each demo's output goes to ttya, so its errors are in the report.
+include: [lib.yml]
+machine:
+  cdrom: dl/ruby/ruby.iso
+from: boot
+steps:
+  - console-login: don
+  - shell: sh
+  - shell: cat > /tmp/ruby.sh << 'EOF'
+  - shell: "[ -d /cdrom ] || mkdir /cdrom; mount -r -t hsfs /dev/sr0 /cdrom && cd /usr/local/news && tar xf /cdrom/ruby.tar && chmod -R a+rX ruby && ls -lR ruby; cd /; umount /cdrom; echo RUBY-IN"
+  - shell: EOF
+  - shell: su root -c 'sh /tmp/ruby.sh' > /dev/ttya 2>&1
+  - wait: { console: RUBY-IN, within: 120 }
+  - shell: exit
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: "xset m 1 1; clear; (psh /usr/local/news/ruby/fakefish.ps >& /dev/ttya &); echo FISH-SENT > /dev/ttya"
+    note: psh stays connected while the demo runs, so it goes in the background
+  - wait: { console: FISH-SENT, within: 60 }
+  - wait: 90
+  - wait: { stable: 3, screen: 2, within: 300 }
+  - shot: fakefish
+  - shell: "(sh /usr/local/news/ruby/rubyrap >& /dev/ttya &); echo RAP-SENT > /dev/ttya"
+    note: psh stays connected while Raster Rap runs, so it goes in the background
+  - wait: { console: RAP-SENT, within: 60 }
+  - wait: 240
+  - shot: rubyrap-placing
+  - point: [420, 160]
+  - click: left
+    note: TNT's /place waits for a click to put the window down; then each buffer window's
+  - wait: 20
+  - shot: rubyrap-placed
+  - point: [300, 650]
+  - click: left
+  - wait: 10
+  - point: [600, 650]
+  - click: left
+  - wait: 10
+  - point: [800, 450]
+  - click: left
+  - wait: 300
+  - shot: rubyrap-later
+  - wait: 600
+  - shot: rubyrap
