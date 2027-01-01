@@ -146,6 +146,37 @@ themselves live on the server's data volume, served under `/packs/hypercard/`; t
 is the metadata. `STACKS.yml` is the index the machine page reads, made from the directories, with
 the players. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
 
+## The stack pipeline (Don, 1 January 2027)
+
+One reusable pipeline takes a stack from wherever it lives into the library, run by scripts and
+under an LLM's control:
+
+1. **Find** its stacks: MacBinary `.bin` files, the stacks on Mac disk images (read with `machfs`,
+   each written out as MacBinary II with its resource fork), and later StuffIt archives
+   (`unar`). `scripts/hypercard-ia.py` does the first two for the Internet Archive's items.
+2. **Check** each stack's format: HC reads HyperCard 2.x stacks (format 9 and 10) and not yet 1.x
+   ones (up to 8), which are many of the landmarks, such as *Caper in the Castro* (1989).
+3. **Convert** the 1.x stacks in the real HyperCard 2.x on an emulated Mac, which converts a stack
+   as it opens it. The Archive has a HyperCard boot disk (`HyperCardBootSystem6`) that its own
+   emulator boots; a startup script in its Home stack can convert every stack in a shared folder
+   and save them, so a bash script puts the stacks in, boots the Mac headless, waits, and takes
+   them out. Patricia measured HC against HyperCard 2.4.1 in Basilisk II, so she knows this road.
+4. **Cache** each stack once, on our own server, in the pack's `ia/<item>/` beside HC-Web, so the
+   Machine Room loads it from there and never leans on the Archive; the Archive stays its source,
+   recorded in the stack's directory, as a second place to fetch it from.
+5. **Picture** its first card (`scripts/hypercard-cards.mjs`), **index** it (`hypercard/library.py`),
+   and **upload** the pack (`scripts/hypercard-packs.sh`).
+
+### Doing it live
+
+The conversion is a reason to have the real emulator in the Machine Room, not only in a script:
+a screen angel can orchestrate it live, sending messages back and forth between the emulated Mac
+and HC-Web, a stack carried from one to the other in front of you. And the same can pass live
+stacks around between browsers, over the net, several people at once, each playing, one handing a
+stack to the next. Titan, the room's hub, will share files between machines the way a GatorBox
+did, AppleShare, SMB and NFS onto the same trees
+([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)).
+
 ## Angelic controls: LiveCard's lesson (Don, 1 January 2027)
 
 Stacks were on the web once already. Chuck Shotton's MacHTTP, and WebSTAR after it, served the web

@@ -366,6 +366,12 @@ they are reached.
 
   In `/etc/fstab` as `titan:/browser /browser nfs rw,soft,rsize=1024,wsize=1024 0 0`: a kilobyte
   at a time keeps every datagram in one frame, since the adapter does not reassemble fragments.
+- **Titan as a GatorBox [proposed] (Don, 1 January 2027).** The GatorBox joined AppleTalk Macs
+  to Ethernet and its NFS servers. Titan does the same for the room's machines: Apple File Sharing
+  (AFP over AppleTalk) for the emulated Macs, SMB for the PCs, NFS for the Suns, and the web and
+  WebDAV for the browser, all onto the same trees, so a file saved by one machine opens on another.
+  It is the easy way to pass files between emulators: a HyperCard stack from the Mac to HC-Web and
+  back, a SimCity city between versions, a picture from a Sun to a Mac.
 - **A printer for `lpr` [proposed].** Titan answers lpd (RFC 1179) on 515: a printcap entry
   `lp|titan:rm=titan:rp=pdf:sd=/var/spool/lpd/titan:` on the guest, and `lpr` sends the job,
   a control file and a data file, to Titan. Each print comes out as a PDF to download or print
