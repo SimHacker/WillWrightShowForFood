@@ -23,7 +23,7 @@ representation:
   subject_rights: correction_edit_or_deletion_anytime
 
 bio:
-  summary: "Patricia Benedetto wrote MAC•CAM Workshop on a Mac SE in 1990: a HyperCard stack with a cellular-automata machine and a Forth compiler for its rules, written as XFCNs in THINK C, and chosen for the HyperCard Archive. She worked on Le Musicologue, a music-analysis system in HyperCard and C (1987 to 1990). In 2026, working with Claude, she wrote HC, a clean-room HyperCard that runs Apple's own Help stacks unchanged, is on the Mac App Store, and runs in the browser as HC-Web. MAC•CAM runs in it again, its XCMDs rebuilt in WebAssembly."
+  summary: "Patricia Benedetto wrote MAC•CAM Workshop on a Mac SE in 1990: a HyperCard stack with a cellular-automata machine and a Forth compiler for its rules, written as XFCNs in THINK C, and chosen for the HyperCard Archive. She worked on Le Musicologue, computer-assisted ear training in HyperCard, C and C++ (1987 to 1990), where she wrote the evaluator of students' answers. In 2026, working with Claude, she wrote HC, a clean-room HyperCard that runs Apple's own Help stacks unchanged, is on the Mac App Store, and runs in the browser as HC-Web. MAC•CAM runs in it again, its XCMDs rebuilt in WebAssembly."
 
 sources:
   github: https://github.com/cleobuline

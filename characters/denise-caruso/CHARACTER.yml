@@ -17,6 +17,7 @@ representation:
   public_figure: true
   consent:
     state: not_asked
+    next: "Don will ask Denise to review and approve this page (decided 2027-01-01). The page stays public meanwhile. Whether she's named in the Your Work in Files post depends on whether she wants to use AI or try Don's tools; a plug for her fundraiser can go somewhere more natural." 
   authored_by: don-hopkins
   note: "Don's friend from the Bay Area's technology circles of the 1980s and 1990s. From her Wikipedia article, her pages at Carnegie Mellon's STUDIO for Creative Inquiry and the Hybrid Vigor Institute, and the updates on her own fundraiser."
   subject_rights: correction_edit_or_deletion_anytime
