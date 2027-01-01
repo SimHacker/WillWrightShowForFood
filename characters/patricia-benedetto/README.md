@@ -98,7 +98,7 @@ The talk she plans, according to her journal, covers the ants she watched as a c
 
 ## Parallel evolution
 
-Her repositories and posts never mention Don Hopkins, HyperLook or SimHacker. Her CAM machines and Don's grew from the same book, *Cellular Automata Machines*, on two sides of the Atlantic: MAC•CAM in HyperCard in 1990 and Don's CAM-6 in HyperLook on NeWS at about the same time, then MacCam-6 and CAM6 in JavaScript, each with rules in Forth. Neither knew of the other until Don found HC on 1 January 2027. [Tommaso Toffoli](../tommaso-toffoli/) and [Norman Margolus](../norman-margolus/) seeded both.
+Her repositories and posts never mention Don Hopkins, HyperLook or SimHacker. Her CAM machines and Don's grew from the same book, *Cellular Automata Machines*, on two sides of the Atlantic: MAC•CAM in HyperCard in 1990 and Don's CAM-6 in HyperLook on NeWS at about the same time, then MacCam-6 and CAM6 in JavaScript, each with rules in Forth. Neither knew of the other until Don found HC on 1 January 2027. Both now bring their old software back by recreating the environments it ran on: she rebuilt MAC•CAM's 68000 XFCNs as WebAssembly in her own HyperCard, and Don is bringing HyperLook back on emulated SPARCstations in the Machine Room. [Tommaso Toffoli](../tommaso-toffoli/) and [Norman Margolus](../norman-margolus/) seeded both.
 
 ## Links
 

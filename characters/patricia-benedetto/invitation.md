@@ -27,7 +27,9 @@ I found HC while looking for a HyperCard that runs in a browser, and then I foun
 
 I've been playing with the same machine for decades. In the early 1990s I wrote a CAM-6 simulator for HyperLook, the HyperCard-like system I built on NeWS, Sun's PostScript window system. C wrote the cells into shared memory, and PostScript drew them, in zooming views and even in a lava-lamp-shaped window.
 
-I've ported it from platform to platform since. It is now JavaScript, [CAM6](https://github.com/SimHacker/CAM6), which [runs on my site](https://donhopkins.com/home/CAM6/) and programs its rules in Forth, right out of the book.
+Your second post on Reddit, about bringing your 1990s stack back to life on a 2026 Mac, is exactly what I'm doing with my own old software: recreating the environments it ran on, so it runs again. And your X11 CAM is real old school. Burger Becky, Rebecca Heineman, would have loved it.
+
+I've ported mine from platform to platform since. It is now JavaScript, [CAM6](https://github.com/SimHacker/CAM6), which [runs on my site](https://donhopkins.com/home/CAM6/) and programs its rules in Forth, right out of the book.
 
 I recorded a [demo for Norman Margolus](https://www.youtube.com/watch?v=LyLMHxRNuck) to tell him how much the book inspired me. I also kept copies of Tom Toffoli's original Forth that drove the real CAM-6: [the CAM screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt). You may enjoy comparing them with your own Forths.
 

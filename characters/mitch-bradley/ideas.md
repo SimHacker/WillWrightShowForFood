@@ -29,4 +29,9 @@
 - uwm with its main loop in Forth, used for the pie menu experiments.
 - HyperTIES on Mitch's Forth; Don's allocator still in Open Firmware.
 
+## To ask Mitch (Don, 1 January 2027)
+
+- **Sun Forth, Forthmacs, for 68k and SPARC.** Don still needs to restore it. The NeWS workbench has only the 68k build, and HyperTIES needs the Unix-hosted SPARC one (`wrapper.c`, `clink.f`, `save-forth`) to build `fmt.exe` ([NEWS-WORKBENCH.md](../../packages/cabinet/sparcstation/NEWS-WORKBENCH.md)). Ask Mitch whether he has copies of either.
+- **Patricia Benedetto's Forths.** [She](../patricia-benedetto/) wrote a Forth for CAM rules in HyperCard XFCNs in 1990, and its 68000 code words now run in her HC. Mitch would enjoy it.
+
 Primary: [`CHARACTER.yml`](CHARACTER.yml) · Invitation: [`invitation.md`](invitation.md)
