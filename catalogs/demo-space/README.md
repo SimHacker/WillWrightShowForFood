@@ -54,8 +54,27 @@ patterns and a hand on the controls. Several machines, side by side, trading rul
 - the Korz machines' own CAM, modular, built from the book a chapter at a time, as
   [Norman Margolus](../../characters/norman-margolus/) gave Don permission to do.
 
+Two kinds, both wanted:
+
+- **Single rules, standing alone**: Brian's Brain, Life, a lattice gas, each its own small page
+  that runs one rule well, to link to, embed and play.
+- **General, programmable CA synthesizers**: the whole machine, any rule, any neighborhood, rules
+  written in Forth or JavaScript or built from parts, planes wired together, as an instrument.
+
 Each records its performances the same way: the rule, the starting pattern, and every change the
 performer made, as a journal that plays back into any machine that runs the rule.
+
+### CelLab, preserved and reborn
+
+John Walker and [Rudy Rucker](../../characters/rudy-rucker/)'s Cellular Automata Laboratory, CA
+Lab (Autodesk, 1989), now free as [CelLab](https://www.fourmilab.ch/cellab/), brought the CAM-6's
+rules to the PC. Two things to do with it:
+
+- **Preserve it**: the original, running in the Machine Room's PC emulators, with its manual
+  beside it (a copy is kept in [characters/rudy-rucker/sources](../../characters/rudy-rucker/sources/README.md)).
+- **Recreate it** from its manuals, which are online and thorough: the ultimate clean-room
+  reimplementation of the great CA labs, CelLab, the CAM-6 and its Forth, MAC•CAM, in TypeScript,
+  on the Machine Room's modules and pie menus. One lab that runs every rule from all of them.
 
 ## The demoscene
 
@@ -70,5 +89,7 @@ the two collections link to each other where the same people made both.
 2. VitaMoo's performances recorded as journals, played back, and taken over.
 3. Electropaint in TypeScript: the picture and the sliders first, then `script.c`'s journals read
    and written, then import and export to the Machine Room's journals.
-4. The CAMs side by side, each recording its performances.
-5. The first scene demos, on the C64.
+4. The CAMs side by side, each recording its performances; single-rule pages, and the general
+   synthesizer.
+5. CelLab running in a PC emulator, then reimplemented from its manuals in TypeScript.
+6. The first scene demos, on the C64.
