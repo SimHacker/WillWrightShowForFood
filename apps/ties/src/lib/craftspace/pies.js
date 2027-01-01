@@ -432,7 +432,67 @@ function magnetsListItem(c) {
 			undefined
 		])
 	}));
-	return { label: `Magnets (${ms.length})`, about: 'Every magnet here: center on one, switch it, or open its pie', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 84, fit: true }, label: 'Magnets' }, withMore(items, 8)) };
+	const all = { label: 'All', about: 'Every magnet at once: on, off, spin, orbit, stop, strength, and Steer, all live', submenu: allMagnetsPie(ms, c.wake) };
+	return { label: `Magnets (${ms.length})`, about: 'Every magnet here: all of them at once, or one: center on it, switch it, or open its pie', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 84, fit: true }, label: 'Magnets' }, withMore([all, ...items], 8)) };
+}
+
+/**
+ * Every magnet at once. The pull-outs are live: while you pull, every magnet follows, and the
+ * flocks move with the pie, so you steer them as you wave it; back out and they return to where
+ * they were when the pie opened. Each magnet keeps its own settings: strength scales from its own.
+ *   N On   NE Orbit   E Spin clockwise   SE Stop   S Off   SW Steer   W Spin counterclockwise   NW Strength
+ * Steer is a cockpit of nothing but live pull-outs, the same controls turned another way.
+ * @param {any[]} ms @param {() => void} wake
+ */
+function allMagnetsPie(ms, wake) {
+	const base = ms.map((m) => ({ m, p: { ...m.params } }));
+	const restore = () => base.forEach(({ m, p }) => Object.assign(m.params, p));
+	/** A live pull-out applied to every magnet from its own starting settings. */
+	const live = (label, about, text, apply) => {
+		/** @type {number | null} */
+		let last = null;
+		return {
+			label,
+			about,
+			pull: { ...SMOOTH(), text },
+			preview: (n) => {
+				restore();
+				last = n;
+				if (n !== null) base.forEach(({ m, p }) => apply(m.params, p, n));
+				wake();
+			},
+			action: () => {
+				restore();
+				if (last !== null) base.forEach(({ m, p }) => apply(m.params, p, /** @type {number} */ (last)));
+				wake();
+			}
+		};
+	};
+	const now = (label, about, f) => ({ label, about, action: () => (ms.forEach((m) => f(m.params)), wake()) });
+	const orbit = (q, b, n) => ((q.orbitals = round(1.15 + n * 0.85, 2)), (q.spin = b.spin));
+	const spin = (dir) => (q, b, n) => ((q.spin = dir * n * 0.01), (q.orbitals ||= 2));
+	const swirl = (dir) => (q, b, n) => ((q.orbitForce = dir * n), (q.holeRadius = Math.max(b.holeRadius, 60)), (q.orbitWidth = Math.max(b.orbitWidth, 120)));
+	const strength = (q, b, n) => (q.strength = b.strength * (1 + n));
+	const steer = pie({ count: 8, center: { radius: 14 }, labels: { radius: 84 }, label: 'Steer' }, [
+		live('Strength', 'Pull out: every magnet pulls harder, each from its own', (n) => `Strength ×${round(1 + n, 1)}`, strength),
+		live('Orbit', 'Pull out: wider troughs around every magnet', (n) => `Orbit ${round(1.15 + n * 0.85, 1)}`, orbit),
+		live('Spin ↻', 'Pull out: every magnet spins clockwise, faster as you pull', (n) => `Spin ↻ ${round(n * 10, 1)}`, spin(1)),
+		live('Swirl ↻', 'Pull out: what they hold circles clockwise', (n) => `Swirl ↻ ${round(n, 1)}`, swirl(1)),
+		live('Hole', 'Pull out: a bigger empty middle in every magnet', (n) => `Hole ${round(n * 40, 0)}`, (q, b, n) => (q.holeRadius = n * 40)),
+		live('Swirl ↺', 'Pull out: what they hold circles counterclockwise', (n) => `Swirl ↺ ${round(n, 1)}`, swirl(-1)),
+		live('Spin ↺', 'Pull out: every magnet spins counterclockwise, faster as you pull', (n) => `Spin ↺ ${round(n * 10, 1)}`, spin(-1)),
+		live('Pickiness', 'Pull out: each magnet takes only its best matches', (n) => `Pickiness ${round(Math.min(1, n * 0.2), 2)}`, (q, b, n) => (q.scoreMin = Math.min(1, n * 0.2)))
+	]);
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 84 }, label: `All ${ms.length} magnets` }, [
+		now('On', 'Switch every magnet on, its settings kept', (q) => (q.enabled = true)),
+		live('Orbit', 'Pull out: what every magnet holds rolls in troughs, wider as you pull', (n) => `Orbit ${round(1.15 + n * 0.85, 1)}`, orbit),
+		live('Spin ↻', 'Pull out: every magnet spins clockwise, faster as you pull', (n) => `Spin ↻ ${round(n * 10, 1)}`, spin(1)),
+		now('Stop', 'Stop every magnet spinning and swirling', (q) => ((q.spin = 0), (q.orbitForce = 0))),
+		now('Off', 'Switch every magnet off, its settings kept', (q) => (q.enabled = false)),
+		{ label: 'Steer', about: 'A cockpit of live pull-outs for every magnet at once', submenu: steer },
+		live('Spin ↺', 'Pull out: every magnet spins counterclockwise, faster as you pull', (n) => `Spin ↺ ${round(n * 10, 1)}`, spin(-1)),
+		live('Strength', 'Pull out: every magnet pulls harder, each from its own', (n) => `Strength ×${round(1 + n, 1)}`, strength)
+	]);
 }
 
 /** Where each compass way goes in an eight-slice pie: north at the top, clockwise. */

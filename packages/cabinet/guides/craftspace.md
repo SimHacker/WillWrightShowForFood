@@ -76,7 +76,12 @@ let go, or let go in place and click one.
   words in the title, the description or both; and a slice for each tag, such as system, topic or
   year, with its values), **Effects** (crystal growth and fizz), and **Magnets**: every magnet in
   the space, each with Center (fly to it), On or Off (one stroke; its strength and settings are
-  kept), and its whole pie, so any magnet is reachable without finding it. Magnets are bright yellow
+  kept), and its whole pie, so any magnet is reachable without finding it. North of the list is
+  **All**, every magnet at once: On north, Off south, Spin clockwise east and counterclockwise
+  west, Orbit northeast, Stop southeast, Strength northwest, and **Steer** southwest, a cockpit of
+  nothing but live pull-outs (strength, orbit, spin and swirl both ways, hole, pickiness). The
+  pull-outs are live: every magnet follows as you pull, so you steer the flocks while you wave the
+  pie, and backing out puts them back where they were. Magnets are bright yellow
   discs drawn over the things; one that is off is a darker yellowish brown, with "(off)" after its
   name.
 
