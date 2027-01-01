@@ -4,8 +4,8 @@ Bill Atkinson's guest lecture to Brad Myers's Interaction Techniques class (05-4
 Carnegie Mellon University, about the Lisa, the Macintosh, MacPaint and HyperCard. He showed his
 polaroids of the Lisa's screen as it was designed, and answered the students' questions.
 
-Proofread by Don Hopkins from YouTube's automatic captions
-([youtube-auto.txt](youtube-auto.txt)), against the video. Bill's words are kept; the ums, the
+Proofread from YouTube's automatic captions ([youtube-auto.txt](youtube-auto.txt)), reading them
+for sense; not yet checked by ear against the video. Bill's words are kept; the ums, the
 false starts and the repeated words are taken out, and names are spelled right. A time opens the
 video at that moment. Where a word could not be made out it is marked [unclear].
 
