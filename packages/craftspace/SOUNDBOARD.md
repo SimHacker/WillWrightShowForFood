@@ -1,8 +1,12 @@
-# The sound board: sound bites as things you play
+# Sound bites: things you play
 
 A sound bite is a short clip cut from a talk, kept as a thing of its own: a few seconds of someone's
-voice, with its picture, where it came from, and the moment in the video. Bites go on a sound board,
-where you play them like instruments, over a video or a performance. None of this is built yet.
+voice, with its picture, where it came from, and the moment in the video. You play it like an
+instrument, over a video or a performance. None of this is built yet.
+
+A sound board is not a special kind of space. It's what you get when a bunch of things that behave
+like sound board buttons are together, in any space: a few of Bill's bites beside his polaroids in
+AtkinsonSpace, a cluster of them gathered by a magnet, a row of them on a spike.
 
 The first is Bill Atkinson asking a roomful of students, in front of their professor, "How many of
 you guys have done a psychedelic?", at 1:03:43 in his
@@ -21,8 +25,9 @@ is in [VISION.yml](../../characters/bill-atkinson/polaroids/vision/VISION.yml).
 
 ## Combining them
 
-A bite is a thing like any other, so bites combine: put several on a board, in a row or a ring, as a
-pie menu of sounds, and play them over a video, over each other, or over a performance. A
+A bite is a thing like any other, so bites combine wherever they are: gathered by a magnet, lined up
+on a spike ([SPIKES.md](SPIKES.md)), in a ring as a pie menu of sounds, or loose among other things.
+Play them over a video, over each other, or over a performance. A
 performance plays them to its cues, the way it plays its other moves
 ([BLENDING.md](BLENDING.md#a-performance-in-stages)).
 
@@ -45,7 +50,7 @@ of Will Wright's 1996 talk are listed. Each keeps its credit: who said it, where
 1. A bite: a clip with its in and out points, its source, and its credit.
 2. Press to play, overlapping copies, and random speeds.
 3. Steering by the pointer: speed up and down, backwards below the middle, volume across.
-4. A board of bites, and bites played to a performance's cues.
+4. Bites together in any space, and bites played to a performance's cues.
 5. Bites that send commands, with their speed and volume as parameters.
 
 The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).

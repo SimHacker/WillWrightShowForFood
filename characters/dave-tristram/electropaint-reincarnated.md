@@ -86,7 +86,7 @@ So two people could play one Electropaint together, from two places.
   push a picture toward examples you've drawn; I'm using it to blend whole setups of a space, to music,
   and to scrub recorded performances like a DJ scrubs records
   ([BLENDING.md](../../packages/craftspace/BLENDING.md), [BlendSpace](https://hyperties.org/machine/applications/blendspace/)).
-- **A sound board.** Sound bites played overlapping at random speeds and pitches, steered by the
+- **Sound bites.** Things in any space that play like sound board buttons, overlapping at random speeds and pitches, steered by the
   pointer, sending commands to what's on screen ([SOUNDBOARD.md](../../packages/craftspace/SOUNDBOARD.md)).
 - **Trips.** A dozen performances through blended spaces, from a line to every dimension at once, with
   light as an instrument ([TRIPS.md](../../packages/craftspace/TRIPS.md), [LIGHT.md](../../packages/craftspace/LIGHT.md)).

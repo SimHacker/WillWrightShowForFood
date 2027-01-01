@@ -15,7 +15,7 @@ video:
   play:
     - { from: "1:03:12", to: "1:10:05" }
     - { from: "1:15:15", to: "1:16:11" }
-# Sound bites cut from the talk, for the sound board (../../../../packages/craftspace/SOUNDBOARD.md):
+# Sound bites cut from the talk, things that play like sound board buttons (../../../../packages/craftspace/SOUNDBOARD.md):
 # played on cue by the performance, and by hand over it.
 bites:
   - id: done-a-psychedelic
