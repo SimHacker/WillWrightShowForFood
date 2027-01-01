@@ -1183,10 +1183,17 @@ DrawCanvas /settarget buttons send
 
 (Scratch) /setmode DrawCanvas send
 0 5 5 5 /setgaps window send
-/place window send
+% TNT's /place waits for a click to put the window down; here it opens in place, and its buffer
+% windows below it.
+200 250 /preferredsize window send /reshape window send
 
+/BufferY 20 def
 BufferWindows {
-    /place 1 index send
+    dup /preferredsize exch send		% win w h
+    200 BufferY 4 2 roll			% win x y w h
+    dup BufferY add 10 add /BufferY exch def
+    5 -1 roll dup 6 1 roll			% win x y w h win
+    /reshape exch send				% win
     /addsubwindow window send
 } forall
 /BufferWindows null def
