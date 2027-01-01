@@ -73,3 +73,9 @@ Public stub only: [`sources/live-canvas-effects-stub.md`](sources/live-canvas-ef
 - [HN — Psychedelic Graphics — David + Don (2025)](https://news.ycombinator.com/item?id=42804566)
 - [Infrared Roses — YouTube](https://www.youtube.com/watch?v=gkhr23asO-M)
 - Show seed: [`repo-shows/dave-tristram/`](../../repo-shows/dave-tristram/)
+
+## DemoSpace (Don, 1 January 2027)
+
+Electropaint recreated in TypeScript, the same bouncing sliders, recording and playback compatible
+with its classic event journals, in DemoSpace, beside VitaMoo and the cellular automata machines:
+[catalogs/demo-space](../../catalogs/demo-space/README.md).
