@@ -71,7 +71,7 @@ def macbinary(name, f):
     h[65:69] = f.type; h[69:73] = f.creator
     h[73] = (f.flags >> 8) & 0xFF
     struct.pack_into(">II", h, 83, len(f.data), len(f.rsrc))
-    struct.pack_into(">II", h, 91, f.crdat or 0, f.mddat or 0)
+    struct.pack_into(">II", h, 91, getattr(f, "crdate", 0) or 0, getattr(f, "mddate", 0) or 0)
     h[101] = f.flags & 0xFF
     h[122] = 129; h[123] = 129
     struct.pack_into(">H", h, 124, crc16(h[:124]))

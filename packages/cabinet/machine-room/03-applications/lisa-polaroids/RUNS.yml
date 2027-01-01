@@ -1,7 +1,22 @@
-# Bill Atkinson's Lisa polaroids: the CraftSpace page with the lisa-polaroids pack
-# (characters/bill-atkinson/polaroids/POLAROIDS.yml).
+# AtkinsonSpace: the CraftSpace page with the lisa-polaroids pack
+# (characters/bill-atkinson/polaroids/POLAROIDS.yml). It starts with a magnet for each stage of the Lisa's
+# design, in order, so the polaroids gather into the story: text and softkeys, windows and pop-ups, menus at
+# the bottom, menus at the top, drawing, the filer, QuickDraw, the mouse editor, and HyperCard's cameos.
+# Magnets for offers the features on the screens, the programs, the people named, and the kinds.
 
 runs:
   machine: craftspace
   collection: /packs/craftspace/lisa-polaroids/
-  facets: [kind]
+  facet: stage
+  facets: [stage, feature, app, people, kind]
+  favorites:
+    - { label: Windows, search: windows, facet: feature }
+    - { label: Pull-down menus, search: pull-down-menu, facet: feature }
+    - { label: Scroll bars, search: scroll-bar, facet: feature }
+    - { label: Softkeys, search: softkeys, facet: feature }
+    - { label: Icons, search: icons, facet: feature }
+    - { label: QuickDraw, search: QuickDraw, facet: app }
+    - { label: SketchPad, search: SketchPad, facet: app }
+    - { label: Jef Raskin, search: Jef Raskin, facet: people }
+    - { label: HyperCard, search: HyperCard }
+    - { label: The mouse, search: mouse }

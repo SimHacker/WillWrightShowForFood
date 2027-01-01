@@ -1,24 +1,42 @@
-# Bill Atkinson's polaroids of the Lisa in development, as a CraftSpace collection (an instance of the
-# craftspace skill). 'handwritten' is his caption on the polaroid, transcribed; 'caption' is what's on the screen.
+# AtkinsonSpace: Bill Atkinson's polaroids of the Lisa in development, as a CraftSpace collection (an
+# instance of the craftspace skill). 'handwritten' is his caption on the polaroid, transcribed word for word;
+# 'title' and 'caption' say what's on the screen in plain words. The facets are the magnets: stage (the design's
+# steps, in order), feature (what the screen shows), app, people (named on the screen).
 # The pictures: Brad Myers's server (sources) and our data volume (mirrors).
 id: lisa-polaroids
 inherits:
 - craftspace
 room: /machine/applications/lisa-polaroids/
-title: Bill Atkinson's polaroids of the Lisa in development
+title: 'AtkinsonSpace: Bill Atkinson''s polaroids of the Lisa in development'
 credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
   4 February 2019, with his captions in his own hand.
 facets:
   kind: {}
+  stage:
+    values:
+    - 1 text and softkeys
+    - 2 windows and pop-up menus
+    - 3 menus at the bottom
+    - 4 menus at the top
+    - 5 drawing
+    - 6 the filer and icons
+    - 7 QuickDraw
+    - 8 the mouse editor
+    - 9 HyperCard
+  feature: {}
+  app: {}
+  people: {}
 items:
 - id: polaroid-03
   file: Polaroids-03.jpg
   number: 3
-  title: Hand-Built Font, Proportional Spacing
+  title: 'A hand-built font, proportionally spaced: the Lisa Display System, second draft, 8 October 1979'
   kind: photo
   handwritten: Hand-Built Font, Proportional Spacing
-  caption: 'The Lisa Display System''s second draft, 8 October 1979, on the screen in a font Bill built by hand,
-    proportionally spaced: a bitmapped display of 356 lines of 720 dots.'
+  caption: 'The second draft of the Lisa Display System''s description, dated 8 October 1979, shown on the Lisa''s
+    bitmapped screen in a font Bill built by hand, with proportional spacing. It describes the screen itself: 356
+    scan lines of 720 dots each, every dot set or cleared to make white or black, so lines, characters and areas
+    can be drawn anywhere, in any style and size, and arranged into windows.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-03.jpg
@@ -33,14 +51,37 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 1 text and softkeys
+  feature:
+  - fonts
+  - proportional-spacing
+  - bitmap-display
+  app:
+  - document
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - '1979'
+  - display
+  - bitmap
+  - scan lines
+  - 720 dots
+  - font design
+  - typography
+  - Lisa Display System
 - id: polaroid-05
   file: Polaroids-05.jpg
   number: 5
-  title: 25×80 + Softkeys; 80×9 = 720 dots wide; Scanline pointers
+  title: 25 lines of 80, softkeys along the bottom, and scanline pointers
   kind: photo
   handwritten: 25×80 + Softkeys; 80×9 = 720 dots wide; Scanline pointers
-  caption: A text screen of 25 lines by 80 characters, nine dots each, 720 dots wide, with a row of softkeys along
-    the bottom.
+  caption: 'The early text screen: a status line at the top with the time and the current activity, 25 lines of
+    80 characters, each character nine dots wide, so 80 × 9 = 720 dots across, and a row of labelled softkeys along
+    the bottom for the commands, as on a terminal.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-05.jpg
@@ -55,13 +96,35 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 1 text and softkeys
+  feature:
+  - softkeys
+  - text-screen
+  app:
+  - system
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - terminal
+  - function keys
+  - softkeys
+  - 80 columns
+  - text mode
+  - status line
+  - scanline
 - id: polaroid-22
   file: Polaroids-22.jpg
   number: 22
-  title: windows
+  title: Windows, overlapping, in several fonts
   kind: photo
   handwritten: windows
-  caption: Overlapping windows of text.
+  caption: 'Overlapping windows of text, one in front of another, one titled Edit: Memo to Jef, and behind them
+    text set large in a bold serif. The memo quotes Pascal''s Pensées: "All our reasoning reduces itself to yielding
+    to feeling."'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-22.jpg
@@ -76,13 +139,36 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 2 windows and pop-up menus
+  feature:
+  - windows
+  - overlapping-windows
+  - fonts
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - overlapping windows
+  - memo
+  - Pascal
+  - Pensées
+  - serif
+  - multiple fonts
 - id: polaroid-23
   file: Polaroids-23.jpg
   number: 23
-  title: mouse & pop-up menu
+  title: The mouse, and a pop-up menu
   kind: photo
   handwritten: mouse & pop-up menu
-  caption: Overlapping windows, and a small pop-up menu where the mouse is.
+  caption: 'The same overlapping windows, and a small pop-up menu where the mouse is pointing: the mouse choosing
+    commands on the spot, before there was a menu bar.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-23.jpg
@@ -97,13 +183,34 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 2 windows and pop-up menus
+  feature:
+  - mouse
+  - pop-up-menu
+  - windows
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - pop-up menu
+  - context menu
+  - pointing
+  - mouse
 - id: polaroid-24
   file: Polaroids-24.jpg
   number: 24
-  title: windows + soft keys; Pop-up menu
+  title: Windows with the softkeys still along the bottom, and a pop-up menu
   kind: photo
   handwritten: windows + soft keys; Pop-up menu
-  caption: Windows with the softkeys still along the bottom, and a pop-up menu.
+  caption: 'Windows and a pop-up menu on the screen, and the row of softkeys still at the bottom: the old terminal
+    way and the new mouse way side by side.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-24.jpg
@@ -118,14 +225,32 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 2 windows and pop-up menus
+  feature:
+  - windows
+  - softkeys
+  - pop-up-menu
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - transition
+  - function keys
+  - pop-up menu
 - id: polaroid-25
   file: Polaroids-25.jpg
   number: 25
-  title: '"Thing & Place"'
+  title: '"Thing & Place": select something, then the command'
   kind: photo
   handwritten: '"Thing & Place"'
-  caption: 'A text selection window, with commands along its bottom edge: Edit, Delete, Undo, Remember, Copy, Move,
-    Find, Point.'
+  caption: 'A Text Selection window with its commands along the bottom: Edit, Delete, Undo, Remember, Copy, Move,
+    Find, Point. "Thing & Place" is the idea behind it: you select the thing first, then say what to do with it,
+    the noun before the verb, which is how the Lisa and the Macintosh came to work.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-25.jpg
@@ -140,13 +265,35 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - text-selection
+  - noun-verb
+  - command-menu
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - selection
+  - object-action
+  - noun then verb
+  - Thing and Place
+  - Undo
+  - Copy
+  - Move
 - id: polaroid-26
   file: Polaroids-26.jpg
   number: 26
-  title: First Scroll Bar
+  title: The first scroll bar
   kind: photo
   handwritten: First Scroll Bar
-  caption: A window of text with a scroll bar down its left side, the first.
+  caption: 'A window titled User Interface with a passage of text, and down its left side the first scroll bar.
+    Its commands run along the bottom: Copy, Insert, Delete, Search, Replace, Font.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-26.jpg
@@ -161,13 +308,31 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - scroll-bar
+  - command-menu
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - scroll bar
+  - scrolling
+  - first
+  - left side
 - id: polaroid-27
   file: Polaroids-27.jpg
   number: 27
-  title: Folder with menu at bottom
+  title: A folder, with its menu at the bottom
   kind: photo
   handwritten: Folder with menu at bottom
-  caption: A folder of text, its commands in a menu along the bottom, and a selection highlighted.
+  caption: A folder of text, Text Selection, with a phrase selected, "Who is smarter, you or me?", and its menu
+    of commands along the bottom of the window.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-27.jpg
@@ -182,14 +347,33 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - folders
+  - text-selection
+  - command-menu
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - folder
+  - selection
+  - highlight
+  - menu at bottom
 - id: polaroid-28
   file: Polaroids-28.jpg
   number: 28
-  title: text selection, scroll bar, menu at bottom, no more softkeys; Waste basket for cut & paste
+  title: 'No more softkeys: a scroll bar, the menu at the bottom, and a waste basket for cut and paste'
   kind: photo
   handwritten: text selection, scroll bar, menu at bottom, no more softkeys; Waste basket for cut & paste
-  caption: A letter with a word selected, a scroll bar, the menu along the bottom, the softkeys gone, and a waste
-    basket below for cut and paste.
+  caption: 'A Letter to Sandy with the words "eight months" selected, a scroll bar, the commands at the bottom (Cut,
+    Paste, Dup, Undo), the softkeys gone, and below it a Waste Basket window that holds what was cut, for pasting
+    back: the clipboard, before it had that name.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-28.jpg
@@ -204,13 +388,37 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - scroll-bar
+  - text-selection
+  - command-menu
+  - cut-and-paste
+  - waste-basket
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - letter
+  - clipboard
+  - waste basket
+  - cut
+  - paste
+  - softkeys gone
 - id: polaroid-29
   file: Polaroids-29.jpg
   number: 29
-  title: Scroll box not proportional; I-Beam Cursor for text; Commit to One-Button Mouse
+  title: The I-beam cursor, and the commitment to a one-button mouse
   kind: photo
   handwritten: Scroll box not proportional; I-Beam Cursor for text; Commit to One-Button Mouse
-  caption: 'The letter again, a phrase selected with the I-beam cursor: the decision for a mouse with one button.'
+  caption: 'The Letter to Sandy again, "how long is it now since you left here?" selected with the I-beam cursor
+    made for text. The scroll box is not yet proportional to the document. And Bill''s note records a decision:
+    commit to a mouse with one button.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-29.jpg
@@ -225,14 +433,36 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - i-beam
+  - one-button-mouse
+  - scroll-bar
+  - text-selection
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - I-beam
+  - cursor
+  - one button
+  - mouse design
+  - decision
+  - scroll box
 - id: polaroid-32
   file: Polaroids-32.jpg
   number: 32
-  title: Polaroid 32 (no caption)
+  title: A column of commands down the right side
   kind: photo
   handwritten: null
-  caption: 'A folder of text with a column of menus down the right side: Find, Calculator, Edit, Messages, Forms,
-    and a memo from Jef.'
+  caption: 'No caption on this one. The User Interface folder of text, with its commands along the bottom (Undo,
+    Copy, Move, Delete, Find, Replace), and down the right edge of the screen a column of things to open: Find,
+    Calculator, Edit, Messages, Forms, Query, Jef''s Memo.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-32.jpg
@@ -247,14 +477,35 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 3 menus at the bottom
+  feature:
+  - command-menu
+  - folders
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - side menu
+  - calculator
+  - messages
+  - forms
+  - no caption
 - id: polaroid-36
   file: Polaroids-36.jpg
   number: 36
-  title: pull down menus, grow icon next to title, separate horiz & vert scroll bars
+  title: Pull-down menus, the grow icon beside the title, and separate scroll bars
   kind: photo
   handwritten: pull down menus, grow icon next to title, separate horiz & vert scroll bars
-  caption: A pull-down menu from a menu bar at the top, the grow icon beside the window's title, and separate horizontal
-    and vertical scroll bars.
+  caption: A menu bar over a Letter to Jef, with its Find menu pulled down (Change, Change & Find, Change All, Ignore
+    Case, Forward, Help), the grow icon for resizing beside the window's title, and separate horizontal and vertical
+    scroll bars.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-36.jpg
@@ -269,14 +520,38 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 4 menus at the top
+  feature:
+  - pull-down-menu
+  - menu-bar
+  - grow-icon
+  - scroll-bar
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - pull-down
+  - menu bar
+  - find and replace
+  - resize
+  - two scroll bars
 - id: polaroid-38
   file: Polaroids-38.jpg
   number: 38
-  title: Polaroid 38 (no caption)
+  title: A window menu, and folder tabs along the bottom
   kind: photo
   handwritten: null
-  caption: A menu of window commands, Close Window, Print Window, Split Text, over a letter, with folder tabs along
-    the bottom of the screen.
+  caption: 'No caption on this one. A menu of window commands (Close Window, Print Window, Delete Window, Split
+    Vert, Split Horiz, Help) over a Letter to Jef about strolling by the Seine, and along the bottom of the screen
+    the tabs of the folders on the desk: The Scrap, In Basket, Calculator, SketchPad, Messages, Memo to Sally, Expense
+    Reports.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-38.jpg
@@ -291,13 +566,38 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 4 menus at the top
+  feature:
+  - pull-down-menu
+  - tabs
+  - folders
+  - windows
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - window menu
+  - split window
+  - folder tabs
+  - desk
+  - The Scrap
+  - no caption
 - id: polaroid-40
   file: Polaroids-40.jpg
   number: 40
-  title: rounded folder tabs, active folder hilited by bold; Double click on tab to open or close
+  title: Rounded folder tabs; double-click a tab to open or close it
   kind: photo
   handwritten: rounded folder tabs, active folder hilited by bold; Double click on tab to open or close
-  caption: Folders with rounded tabs along the bottom; the active one's tab in bold, and an Edit menu pulled down.
+  caption: 'Folders with rounded tabs along the bottom of the screen, the active folder''s tab in bold, and an Edit
+    menu pulled down over a Letter to Jef: Cut, Paste, Copy, Undo, Help. A double click on a tab opens or closes
+    its folder.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-40.jpg
@@ -312,14 +612,37 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 4 menus at the top
+  feature:
+  - tabs
+  - folders
+  - pull-down-menu
+  - double-click
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - folder tabs
+  - rounded
+  - bold
+  - double click
+  - Edit menu
 - id: polaroid-41
   file: Polaroids-41.jpg
   number: 41
-  title: Menus moved to top; Grow icon in bottom right; Both scroll bars required
+  title: Menus moved to the top; the grow icon to the bottom right; both scroll bars required
   kind: photo
   handwritten: Menus moved to top; Grow icon in bottom right; Both scroll bars required
-  caption: The menu bar at the top of the screen, a Ruler menu pulled down, the grow icon in the window's bottom
-    right corner.
+  caption: The menu bar now at the top of the screen, as on the Macintosh, with its Ruler menu pulled down (Show
+    Ruler, margins and tabs), the grow icon moved to the window's bottom right corner, and both scroll bars always
+    there.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-41.jpg
@@ -334,13 +657,35 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 4 menus at the top
+  feature:
+  - menu-bar
+  - pull-down-menu
+  - grow-icon
+  - scroll-bar
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - menu bar at top
+  - ruler
+  - margins
+  - tabs
+  - grow box
+  - bottom right
 - id: polaroid-45
   file: Polaroids-45.jpg
   number: 45
-  title: the dialog box
+  title: The dialog box
   kind: photo
   handwritten: the dialog box
-  caption: 'An empty window with its scroll bars: the dialog box.'
+  caption: 'An empty window, Letter to Jef, with its scroll bars and grow box, under the menu bar, over the folder
+    tabs: Bill''s note names it the dialog box.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-45.jpg
@@ -355,13 +700,33 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 4 menus at the top
+  feature:
+  - dialog-box
+  - windows
+  - scroll-bar
+  app:
+  - text editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - dialog
+  - window
+  - empty
 - id: polaroid-46
   file: Polaroids-46.jpg
   number: 46
-  title: SketchPad in a Folder
+  title: 'SketchPad in a folder: two snowmen'
   kind: photo
   handwritten: SketchPad in a Folder
-  caption: Two snowmen with top hats, pipes and brooms, drawn in SketchPad, in a folder.
+  caption: 'SketchPad, the drawing program, open in a folder, with two snowmen in top hats, smoking pipes and holding
+    brooms, and its menus along the top: Folder, Operation, PenSize, Pattern, PenMode, Text.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-46.jpg
@@ -376,13 +741,34 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 5 drawing
+  feature:
+  - drawing
+  - folders
+  - menu-bar
+  app:
+  - SketchPad
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - snowmen
+  - drawing
+  - pen
+  - pattern
+  - LisaDraw ancestor
 - id: polaroid-58
   file: Polaroids-58.jpg
   number: 58
-  title: rounded-corner pull-downs
+  title: Rounded-corner pull-down menus
   kind: photo
   handwritten: rounded-corner pull-downs
-  caption: A pull-down menu with rounded corners, over a recipe and a drawing.
+  caption: A pull-down menu with rounded corners, a testing menu (dialog height, turn time on and off, turn flicker
+    on and off, turn debug on and off, dispose folder, insertMenu, deleteMenu), over a recipe for Scarsdale eggplant
+    and a drawing, with tabs for Memories, NoteTaker and Mystery Box.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-58.jpg
@@ -397,13 +783,33 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 5 drawing
+  feature:
+  - pull-down-menu
+  - rounded-corners
+  - tabs
+  app:
+  - SketchPad
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - rounded corners
+  - debug menu
+  - recipe
+  - eggplant
+  - Mystery Box
 - id: polaroid-59
   file: Polaroids-59.jpg
   number: 59
-  title: Sketchpad & graphical menus
+  title: SketchPad, fancy fonts, and menus drawn as patterns
   kind: photo
   handwritten: Sketchpad & graphical menus
-  caption: SketchPad with fancy fonts, apples, shapes, and a menu of fill patterns shown as patterns.
+  caption: 'SketchPad with Normal and BOLDFACE type, a Fancy Font, apples and shapes, and its FillStyle menu pulled
+    down, each choice drawn as the pattern itself, not its name: a graphical menu.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-59.jpg
@@ -418,13 +824,35 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 5 drawing
+  feature:
+  - drawing
+  - graphical-menu
+  - patterns
+  - fonts
+  app:
+  - SketchPad
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - apples
+  - fill patterns
+  - graphical menu
+  - fonts
+  - shapes
 - id: polaroid-60
   file: Polaroids-60.jpg
   number: 60
-  title: '"THE TRAY"; check marks in menus; no closed tabs on desk'
+  title: The Tray, and check marks in menus
   kind: photo
   handwritten: '"THE TRAY"; check marks in menus; no closed tabs on desk'
-  caption: 'The tray: a menu of the things on the desk, some checked, over a drawing in SketchPad.'
+  caption: 'THE TRAY: a menu of the things on the desk (SketchPad, Accounts, Calendar, NoteTaker, the Scrap, Memories,
+    NetMail, Mystery Box, Scarsdale, Clock, Calculator), the open ones checked, over a drawing in SketchPad. No
+    closed tabs on the desk anymore.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-60.jpg
@@ -439,13 +867,34 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 5 drawing
+  feature:
+  - tray
+  - check-marks
+  - pull-down-menu
+  app:
+  - SketchPad
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - tray
+  - check marks
+  - desk accessories
+  - calendar
+  - calculator
+  - clock
 - id: polaroid-61
   file: Polaroids-61.jpg
   number: 61
-  title: Ideas for Graphics Editor
+  title: 'Ideas for the Graphics Editor: a Lisa drawn on a Lisa'
   kind: photo
   handwritten: Ideas for Graphics Editor
-  caption: Drawings of a Lisa computer, in a window titled Ideas for Graphics Editor.
+  caption: 'A window titled Ideas for Graphics Editor, with drawings of Lisa computers, screens, keyboards and mice,
+    and the editor''s menus: Folder, Edit, LineStyle, FillStyle, Misc.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-61.jpg
@@ -460,13 +909,32 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 5 drawing
+  feature:
+  - drawing
+  - graphics-editor
+  app:
+  - Graphics Editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - Lisa computer
+  - drawing
+  - LisaDraw
+  - line style
+  - fill style
 - id: polaroid-68
   file: Polaroids-68.jpg
   number: 68
-  title: filer ideas talking w/ Dan
+  title: 'Information structures as icons: filer ideas, talking with Dan'
   kind: photo
   handwritten: filer ideas talking w/ Dan
-  caption: 'Some information structures in Lisa, drawn as icons: file drawer, diskette, tray, folder, tool, document.'
+  caption: 'Some information structures in Lisa, drawn in SketchPad as icons with their names: file drawer, diskette,
+    tray, folder, tool, document. Bill''s note: filer ideas, from talking with Dan.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-68.jpg
@@ -481,14 +949,36 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - icons
+  - filer
+  - drawing
+  app:
+  - SketchPad
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - icons
+  - file drawer
+  - diskette
+  - folder
+  - document
+  - tool
+  - information structures
 - id: polaroid-69
   file: Polaroids-69.jpg
   number: 69
-  title: Office / Desk filer; lower box is exploded view
+  title: The office and desk filer; the lower box an exploded view
   kind: photo
   handwritten: Office / Desk filer; lower box is exploded view
-  caption: 'Graphics Editor 1.3: icons of a desk and office above, and below, an exploded view of the folder Jef
-    Raskin.'
+  caption: 'Graphics Editor 1.3 drawing the filer''s idea: icons of an office and a desk above (a file drawer, folders,
+    a wastebasket, letters), and below, an exploded view of the folder Jef Raskin, with Jef''s picture, Linda and
+    Jef, Recorder Music, Bestiary, a resume and Old Correspondence.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-69.jpg
@@ -503,13 +993,37 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - icons
+  - filer
+  - folders
+  - exploded-view
+  app:
+  - Graphics Editor
+  people:
+  - Jef Raskin
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - office
+  - desk
+  - wastebasket
+  - exploded view
+  - folder contents
 - id: polaroid-70
   file: Polaroids-70.jpg
   number: 70
-  title: graphical diskette directory
+  title: A diskette's directory, drawn
   kind: photo
   handwritten: graphical diskette directory
-  caption: A diskette's contents as a window of icons, the filer stuff, with icons down the right edge of the screen.
+  caption: The contents of a diskette as a window of icons, filer stuff, with folders such as Filer Source, Sketches,
+    User Testing, User Interface, Ideas from Larry, Schedule, Trends and Window Manager, and icons down the right
+    edge of the screen.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-70.jpg
@@ -524,13 +1038,36 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - icons
+  - filer
+  - desktop
+  app:
+  - Filer
+  people:
+  - Larry Tesler
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - diskette
+  - directory
+  - icons
+  - desktop
+  - Ideas from Larry
+  - user testing
 - id: polaroid-71
   file: Polaroids-71.jpg
   number: 71
-  title: Polaroid 71 (no caption)
+  title: Two filer windows
   kind: photo
   handwritten: null
-  caption: Two windows of icons, filer stuff and filer source, one over the other.
+  caption: No caption on this one. Two windows of icons, filer stuff and Filer Source, one over the other, with
+    the column of icons down the right edge.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-71.jpg
@@ -545,13 +1082,32 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - icons
+  - filer
+  - windows
+  app:
+  - Filer
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - filer
+  - icons
+  - windows
+  - no caption
 - id: polaroid-72
   file: Polaroids-72.jpg
   number: 72
-  title: Polaroid 72 (no caption)
+  title: An almost empty desktop
   kind: photo
   handwritten: null
-  caption: 'A nearly empty desktop: a few icons in the middle and a column of them down the right edge.'
+  caption: 'No caption on this one. A nearly empty desktop: a few icons in the middle, a column of them down the
+    right edge, and the Done and Filing menus at the top.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-72.jpg
@@ -566,13 +1122,31 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - icons
+  - desktop
+  app:
+  - Filer
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - desktop
+  - icons
+  - empty
+  - no caption
 - id: polaroid-73
   file: Polaroids-73.jpg
   number: 73
-  title: Polaroid 73 (no caption)
+  title: A story in proportional type, icons down the side
   kind: photo
   handwritten: null
-  caption: A window of proportionally spaced text, a story, with the icons down the right edge.
+  caption: No caption on this one. A window of proportionally spaced text, a story about a crowd at a meeting hall,
+    with the icons down the right edge of the screen.
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-73.jpg
@@ -587,14 +1161,33 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 6 the filer and icons
+  feature:
+  - fonts
+  - proportional-spacing
+  - icons
+  app:
+  - text editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - story
+  - proportional type
+  - serif
+  - no caption
 - id: polaroid-80
   file: Polaroids-80.jpg
   number: 80
-  title: QuickDraw Sampler
+  title: The QuickDraw sampler
   kind: photo
   handwritten: QuickDraw Sampler
-  caption: 'Look what you can draw with QuickDraw: text styles, lines, rectangles, rounded rectangles, bitmaps,
-    arcs, polygons, regions, ovals.'
+  caption: 'Look what you can draw with QuickDraw: Bill''s graphics library shown in nine panels, text in bold,
+    italic, underline, outline and shadow, lines, rectangles, rounded rectangles, bitmaps, arcs, polygons, regions
+    and ovals.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-80.jpg
@@ -609,13 +1202,37 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 7 QuickDraw
+  feature:
+  - quickdraw
+  - regions
+  - fonts
+  app:
+  - QuickDraw
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - QuickDraw
+  - graphics library
+  - regions
+  - rounded rectangles
+  - ovals
+  - arcs
+  - polygons
+  - bitmaps
+  - text styles
 - id: polaroid-81
   file: Polaroids-81.jpg
   number: 81
-  title: Pictures and Scaling
+  title: 'Pictures and scaling: QuickDraw inside itself'
   kind: photo
   handwritten: Pictures and Scaling
-  caption: 'The QuickDraw sampler drawn inside itself, smaller and smaller: pictures, and scaling.'
+  caption: 'The QuickDraw sampler drawn inside itself, smaller and smaller: a recorded picture played back at any
+    scale.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-81.jpg
@@ -630,14 +1247,33 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 7 QuickDraw
+  feature:
+  - quickdraw
+  - pictures
+  - scaling
+  app:
+  - QuickDraw
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - QuickDraw
+  - pictures
+  - scaling
+  - recursion
+  - Droste
 - id: polaroid-86
   file: Polaroids-86.jpg
   number: 86
-  title: MOUSE EDITOR; Hilite entire tab; I-beam cursor for drag-thru text selection
+  title: 'The mouse editor: selecting text by dragging'
   kind: photo
   handwritten: MOUSE EDITOR; Hilite entire tab; I-beam cursor for drag-thru text selection
-  caption: The mouse editor, editing Pascal source, a whole tab highlighted and text selected by dragging with the
-    I-beam.
+  caption: 'MOUSE EDITOR: Pascal source open in an editor driven by the mouse, a whole tab highlighted, and text
+    selected by dragging through it with the I-beam cursor.'
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-86.jpg
@@ -652,3 +1288,183 @@ items:
     there: true
   credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
     4 February 2019, with his captions in his own hand.
+  stage: 8 the mouse editor
+  feature:
+  - text-selection
+  - i-beam
+  - drag-select
+  - tabs
+  app:
+  - mouse editor
+  keywords:
+  - Lisa
+  - Apple
+  - Bill Atkinson
+  - polaroid
+  - user interface
+  - GUI history
+  - Pascal
+  - source code
+  - editor
+  - drag
+  - programming
+  - Lisa Pascal
+- id: talk-bill-atkinson-cmu-2019
+  file: talk-tjjyTjIU5QQ.jpg
+  title: Bill Atkinson at Carnegie Mellon, 4 February 2019
+  kind: video
+  caption: 'Bill''s talk to Brad Myers''s Interaction Techniques class at Carnegie Mellon, where he shared these
+    polaroids: the Lisa, QuickDraw, MacPaint and HyperCard, in his own words. At 1:03:43 he tells where the idea
+    for HyperCard came from.'
+  stage: 9 HyperCard
+  feature:
+  - talk
+  app:
+  - HyperCard
+  - QuickDraw
+  - MacPaint
+  people:
+  - Brad Myers
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - Apple
+  - Macintosh
+  - talk
+  - video
+  - Carnegie Mellon
+  - CMU
+  - Brad Myers
+  - Lisa
+  - MacPaint
+  - QuickDraw
+  - history
+  video: https://www.youtube.com/embed/tjjyTjIU5QQ
+  opens: https://www.youtube.com/watch?v=tjjyTjIU5QQ
+  credit: Bill Atkinson, Carnegie Mellon University, 4 February 2019
+- id: talk-don-hopkins-cmu-2019
+  file: talk-c85i5SzHIpY.jpg
+  title: Don Hopkins at Carnegie Mellon, a week later
+  kind: video
+  caption: Don's talk to the same class on 11 February 2019, the week after Bill's. At 37:12 he asks the students,
+    "Have any of you ever used... HyperCard?"
+  stage: 9 HyperCard
+  feature:
+  - talk
+  app:
+  - HyperCard
+  people:
+  - Don Hopkins
+  - Brad Myers
+  keywords:
+  - Don Hopkins
+  - HyperCard
+  - talk
+  - video
+  - Carnegie Mellon
+  - CMU
+  - Brad Myers
+  - pie menus
+  - HyperLook
+  video: https://www.youtube.com/embed/c85i5SzHIpY
+  opens: https://www.youtube.com/watch?v=c85i5SzHIpY&t=2232s
+  credit: Don Hopkins, Carnegie Mellon University, 11 February 2019
+- id: stack-hypercard-help
+  file: stack-hypercard-help.png
+  title: HyperCard Help, the stack, playing here
+  kind: stack
+  caption: 'Apple''s own HyperCard Help stack for Bill''s HyperCard, a cameo from HyperSpace: it runs here in HC-Web,
+    Patricia Benedetto''s HyperCard in the browser, without a script changed. Open it to play it, or go over to
+    HyperSpace for the stacks around it.'
+  stage: 9 HyperCard
+  feature:
+  - stack
+  - help
+  app:
+  - HyperCard
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - Apple
+  - Macintosh
+  - HyperCard Help
+  - stack
+  - HyperSpace
+  - HC-Web
+  - play
+  opens: /machine/machines/hypercard/hypercard-help/
+  credit: Apple Computer; played by HC-Web, Patricia Benedetto
+- id: stack-hypertalk-reference
+  file: stack-hypertalk-reference.png
+  title: The HyperTalk Reference, the stack, playing here
+  kind: stack
+  caption: 'Apple''s HyperTalk Reference: every command, function and property of Dan Winkler''s HyperTalk, the
+    scripting language of Bill''s HyperCard. A cameo from HyperSpace, played by HC-Web.'
+  stage: 9 HyperCard
+  feature:
+  - stack
+  - reference
+  app:
+  - HyperCard
+  people:
+  - Dan Winkler
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - Apple
+  - Macintosh
+  - HyperTalk
+  - Dan Winkler
+  - scripting
+  - reference
+  - stack
+  - HyperSpace
+  opens: /machine/machines/hypercard/hypertalk-reference/
+  credit: Apple Computer; played by HC-Web, Patricia Benedetto
+- id: link-hyperspace
+  file: stack-home.png
+  title: 'Over to HyperSpace: HyperCard''s stacks'
+  kind: link
+  caption: 'HyperSpace, the Machine Room''s collection of HyperCard stacks, the stacks people made with what Bill
+    gave away with every Macintosh: MAC•CAM, games, music, Apple''s own, and the Internet Archive''s classics to
+    come.'
+  stage: 9 HyperCard
+  feature:
+  - stack
+  - collection
+  app:
+  - HyperCard
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - Apple
+  - Macintosh
+  - HyperSpace
+  - stacks
+  - collection
+  - HC-Web
+  - Internet Archive
+  opens: /machine/machines/hypercard/
+  credit: The Machine Room
+- id: link-why-hypercard-matters
+  file: stack-hypertalk-reference.png
+  title: HyperCard, for people who've never heard of it
+  kind: link
+  caption: Why HyperCard mattered, what it let millions of people make, Myst, the press that called it useless,
+    and Bill telling the story himself.
+  stage: 9 HyperCard
+  feature:
+  - essay
+  app:
+  - HyperCard
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - Apple
+  - Macintosh
+  - essay
+  - history
+  - Myst
+  - HyperTalk
+  opens: https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/bill-atkinson/HYPERCARD.md
+  credit: Don Hopkins
