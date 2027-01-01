@@ -1,0 +1,17 @@
+# HC's Home stack: a HyperCard stack, a room of the Machine Room's catalog (packages/cabinet/hypercard/STACKS.yml).
+
+type: room
+id: hypercard-home
+name: 'HyperCard: HC''s Home stack'
+short: HC's Home stack
+description: 'HC''s Home stack: where everything starts. A HyperCard stack made with HC, Patricia Benedetto''s clean-room
+  HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk

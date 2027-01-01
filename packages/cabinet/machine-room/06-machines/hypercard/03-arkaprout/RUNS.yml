@@ -1,0 +1,3 @@
+# Arkaprout: HC-Web opens Arkaprout.stack.
+
+runs: { machine: hypercard, stack: Arkaprout }

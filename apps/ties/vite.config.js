@@ -25,6 +25,8 @@ function itsPacks() {
 		// The Commodore 64's disks for vc64web (packages/cabinet/scripts/c64-disks.sh fetches them; c64-packs-upload.sh sends them).
 		// The NES's cartridges for the Korz NES (packages/cabinet/scripts/nes-carts.sh fetches them; nes-packs-upload.sh sends them).
 		{ at: '/packs/nes/', dir: process.env.NES_WORK ?? join(homedir(), 'GroundUp/git/nes-packs'), names: /^carts\/[a-z0-9-]+\.nes$/ },
+		// The HyperCard players the Machine Room wraps (packages/cabinet/scripts/hypercard-packs.sh builds them), and their stacks.
+		{ at: '/packs/hypercard/', dir: process.env.HYPERCARD_WORK ?? join(homedir(), 'GroundUp/git/hypercard-packs'), names: /^hc-web\/([\w.-]+\.(html|js|wasm|stack|png|txt|xml|wav|aiff?|mp3)|VERSION|LICENSE\.txt|sounds\/[\w.-]+|partage\/[\w.\/-]+)$/ },
 		{ at: '/packs/c64/', dir: process.env.C64_WORK ?? join(homedir(), 'GroundUp/git/c64-packs'), names: /^disks\/[a-z0-9-]+\.d64$/ },
 		{ at: '/packs/pc/', dir: process.env.PC_WORK ?? join(homedir(), 'GroundUp/git/pc-packs'), names: /^((disks|floppies)\/[a-z0-9-]+|private\/[a-z0-9]{16,64}\/disk)\.json$/ },
 		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
@@ -46,7 +48,7 @@ function itsPacks() {
 					const size = statSync(file).size;
 					const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
 					res.setHeader('Accept-Ranges', 'bytes');
-					const types = { png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json', html: 'text/html; charset=utf-8' };
+					const types = { png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json', html: 'text/html; charset=utf-8', js: 'text/javascript', wasm: 'application/wasm', wav: 'audio/wav', txt: 'text/plain; charset=utf-8' };
 					res.setHeader('Content-Type', types[/** @type {keyof typeof types} */ (name.split('.').pop())] ?? 'application/octet-stream');
 					if (!m) {
 						res.setHeader('Content-Length', size);

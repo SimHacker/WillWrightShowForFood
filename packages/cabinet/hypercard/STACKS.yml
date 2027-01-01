@@ -1,0 +1,34 @@
+# The HyperCard stacks the Machine Room plays, and the players it has for them
+# (packages/cabinet/HYPERCARD-PLAYER.md). A stack's room in machine-room/06-machines/hypercard/ names
+# it (runs: { machine: hypercard, stack: <id> }); the machine page offers every stack here.
+#
+# players: the ways to run a stack. The Machine Room's way is to have several, each with its own
+# goals and trade-offs, and let you switch to whichever plays a stack best: a native one for speed
+# and integration, the real HyperCard on an emulated Macintosh as the oracle.
+
+players:
+  - id: hc-web
+    name: HC-Web
+    by: "Patricia Benedetto, with Claude"
+    what: "HC's kernel (C99, MIT) compiled to WebAssembly: opens original HyperCard stacks (1987-1998) and runs their scripts as they are, 99.7% of a real corpus's scripts; XCMDs and XFCNs rebuilt in WebAssembly; colour as a superset"
+    source: https://github.com/cleobuline/hc
+    site: https://hc-web.labynet.fr
+    license: MIT
+    served: /packs/hypercard/hc-web/   # built by packages/cabinet/scripts/hypercard-packs.sh at a pinned commit
+  - id: emulated-mac
+    name: HyperCard on an emulated Macintosh
+    what: "The real HyperCard 2.x on a classic Macintosh in the browser: the oracle, for what HC-Web can't run yet and to compare"
+    status: planned
+
+stacks:
+  # HC's own stacks, built with HC-Web from HC's sources.
+  - { id: Home, file: Home.stack, player: hc-web, title: "HC's Home stack", about: "HC's Home stack: where everything starts" }
+  - { id: Tetris, file: Tetris.stack, player: hc-web, title: "Tetris, in HyperTalk", about: "Falling blocks, written in HyperTalk and played in HC" }
+  - { id: Arkaprout, file: Arkaprout.stack, player: hc-web, title: "Arkaprout", about: "A brick-breaking game in HyperTalk" }
+  - { id: Pendu, file: Pendu.stack, player: hc-web, title: "Le Pendu", about: "Hangman, the first game HC shipped" }
+  - { id: AlienMusk, file: AlienMusk.stack, player: hc-web, title: "Alien Musk", about: "He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk" }
+  - { id: MinSynth, file: MinSynth.stack, player: hc-web, title: "MinSynth", about: "A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard" }
+  - { id: MiniDrum, file: MiniDrum.stack, player: hc-web, title: "MiniDrum", about: "A drum machine: ten pads, sixteen steps, tempo and swing" }
+  - { id: Music, file: Music.stack, player: hc-web, title: "Music", about: "HC's music stack" }
+  - { id: SoundLessons, file: SoundLessons.stack, player: hc-web, title: "Sound lessons", about: "Lessons in HyperCard's sound commands" }
+  - { id: Dessins, file: Dessins.stack, player: hc-web, title: "Dessins", about: "HC's drawings" }

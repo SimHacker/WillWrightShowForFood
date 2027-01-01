@@ -1,0 +1,19 @@
+# MinSynth: a HyperCard stack, a room of the Machine Room's catalog (packages/cabinet/hypercard/STACKS.yml).
+
+type: room
+id: hypercard-minsynth
+name: 'HyperCard: MinSynth'
+short: MinSynth
+description: 'A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard. A HyperCard stack
+  made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel
+  in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music

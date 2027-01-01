@@ -1,0 +1,3 @@
+# HC's Home stack: HC-Web opens Home.stack.
+
+runs: { machine: hypercard, stack: Home }

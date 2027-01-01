@@ -31,7 +31,37 @@ Patricia Benedetto and Claude everywhere it runs (in the code, the docs and the 
 fix and add upstream as pull requests, and invite Patricia to work on it with us. What we add goes
 around and on top of her kernel: a TypeScript layer, the Machine Room's tools, and the bridges.
 
+## Several players, each for something
+
+This is the Machine Room's way with everything: not one emulator per machine, but several,
+each with its own goals and trade-offs, and you switch to whichever plays what you want best. The
+same CPU, the same program, run more than one way, for live programming, for historic preservation,
+for showing in a museum, for exploring, for instrumenting and analyzing, for integrating and
+networking with everything else. So for HyperCard:
+
+- **HC-Web**, wrapped as it comes: the fastest way to play the original stacks today.
+- **The real HyperCard on an emulated Macintosh**: the oracle, for what nothing else runs yet.
+- **Other web players** as they mature, wrapped the same way, side by side.
+- **Our own**, later: a TypeScript player and editor built on the Machine Room's shared
+  infrastructure (the catalog, snapshots and tangent runs, pie menus, screen angels, CraftSpace,
+  the network), reading stacks with what HC has established, and checked against HC-Web and the
+  emulator card by card.
+- **The stretch goal: a Korz HyperTalk JIT**, compiling HyperTalk handlers to JavaScript the
+  browser's own JIT optimizes, as the Korz 6502 does for machine code
+  ([KORZ-CPU.md](KORZ-CPU.md)): the message path, the card, background and stack hierarchy as the
+  lookup, scripts recompiled when they're edited.
+
+The machine page lists the players beside each stack (packages/cabinet/hypercard/STACKS.yml) and
+opens the stack in the one chosen.
+
 ## Phase 1: the player
+
+**Started** (1 January 2027): HC-Web is built from source at a pinned commit
+(packages/cabinet/scripts/hypercard-packs.sh), served from the data volume at
+/packs/hypercard/hc-web/, and wrapped as the Machine Room's `hypercard` machine
+(apps/ties/src/lib/machines/HyperCardMachine.svelte), with a room for each of HC's stacks under
+Machines / HyperCard.
+
 
 1. **Build it here.** HC-Web from its source with Emscripten, at a pinned commit, into a pack on the
    server's data volume, with its license and credits, rebuilt when we move the pin.

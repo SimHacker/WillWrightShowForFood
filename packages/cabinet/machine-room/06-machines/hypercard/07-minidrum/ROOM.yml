@@ -1,0 +1,18 @@
+# MiniDrum: a HyperCard stack, a room of the Machine Room's catalog (packages/cabinet/hypercard/STACKS.yml).
+
+type: room
+id: hypercard-minidrum
+name: 'HyperCard: MiniDrum'
+short: MiniDrum
+description: 'A drum machine: ten pads, sixteen steps, tempo and swing. A HyperCard stack made with HC, Patricia
+  Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music

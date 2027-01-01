@@ -1,0 +1,11 @@
+# HyperCard: a hub of the Machine Room's catalog. Its stacks are played by HC-Web, Patricia Benedetto's
+# clean-room HyperCard written with Claude (apps/ties/src/lib/machines/HyperCardMachine.svelte); the
+# stacks and players are listed in packages/cabinet/hypercard/STACKS.yml.
+
+type: hub
+name: HyperCard
+query: { tags: { machine: hypercard } }
+guide: characters/bill-atkinson/HYPERCARD.md
+description: "HyperCard, Bill Atkinson's stacks of cards with buttons, fields and Dan Winkler's HyperTalk, the program Apple gave away with every Macintosh from 1987 that let millions of people make their own software. Its stacks play here natively in the browser, in HC-Web, Patricia Benedetto's clean-room HyperCard written with Claude, which opens the original stacks and runs their scripts as they are. First, HC's own stacks; next, the Internet Archive's collection, with the real HyperCard on an emulated Macintosh beside it."
+defaults:
+  picture: /pictures/shots/hypercard-home.png

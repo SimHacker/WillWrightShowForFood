@@ -1,0 +1,3 @@
+# Dessins: HC-Web opens Dessins.stack.
+
+runs: { machine: hypercard, stack: Dessins }

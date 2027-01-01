@@ -106,6 +106,15 @@ HyperCard was looked down on in its day, for the same reason some people now loo
 things with AI: it let too many people make software who hadn't earned it the hard way. Real
 programmers wrote real programs; HyperCard stacks were toys, amateur, slow, not serious.
 
+The press of the time said so. In November 1988 Tony Tyler, a columnist for The Guardian, called
+it "fundamentally useless"; reviewers doubted it was fit for business applications
+([Computer Chronicles Revisited](https://www.smoliva.blog/post/computer-chronicles-revisited-092-hypercard-focal-point-national-gallery-art-laserguide/)).
+A 1988 essay, [HyperAngst](https://www.gregraven.org/articles/md_HyperAngst), wondered whether it
+would survive as a real program if Apple didn't give it away with every Macintosh. The Washington
+Post wrote in 1989 that programmers complained about its tools for building stacks, and that stacks
+hadn't rolled over old-fashioned Macintosh programs the way some had predicted
+([Improving Apple's HyperCard](https://www.washingtonpost.com/archive/business/1989/08/21/improving-apples-hypercard/dc271318-397f-4df7-af5c-0315cc11271c/)).
+
 Myst was a HyperCard stack. The point of a tool that lets more people make things is the things
 they make, and the people who would never have made anything without it. That argument was
 settled by what came out of HyperCard, and it's worth remembering now.

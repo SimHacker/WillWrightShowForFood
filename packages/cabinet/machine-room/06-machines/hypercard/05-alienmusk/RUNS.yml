@@ -1,0 +1,3 @@
+# Alien Musk: HC-Web opens AlienMusk.stack.
+
+runs: { machine: hypercard, stack: AlienMusk }

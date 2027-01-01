@@ -1,0 +1,3 @@
+# Sound lessons: HC-Web opens SoundLessons.stack.
+
+runs: { machine: hypercard, stack: SoundLessons }
