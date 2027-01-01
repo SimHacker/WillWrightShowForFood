@@ -45,6 +45,27 @@ are designed in [server/CRAFTSPACES.md](../../server/CRAFTSPACES.md). Because st
 git, a change to one is a change anyone can see, discuss and take back, and a new branch of the
 story can be offered like a pull request.
 
+## Not only CraftSpace
+
+CraftSpace is the full tool, not the only one. There will be simpler viewers and commenters too: a
+page that reads an album as a slideshow, a list of scenes to comment on, a map, a printout, a
+post. What CraftSpace makes is universal DNA, files that stream between all kinds of organisms and
+the organelles inside them.
+
+So the files follow the rules of [MOOLLM's soul model](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/CHARACTER-ENDOSYMBIOSIS.md),
+as the Machine Room's cartridges do ([organelles](../cabinet/UPCYCLING-FORMATS.md#organelles-nesting-without-flattening)):
+
+- **Ignore what you don't understand, and never delete it.** A viewer that knows only pictures and
+  captions shows those, and passes the rest along untouched, so a simple tool can't damage what a
+  richer one wrote.
+- **Organelles keep their own formats.** A soul in Soul City can carry organelles from many
+  different games' save files: a Sim from The Sims, a city from Micropolis, a character from
+  another game. Each stays in its own format inside, never flattened into one schema.
+- **Importers, exporters, converters and renderers.** Tools bring things in from other formats,
+  send them out, convert between them, and render them, each enriching what it passes on: a Sims
+  family album becomes story pages, a story becomes a Facebook album and comes back, a scene's
+  save file renders as a picture ([FILE-FORMATS.md](../cabinet/FILE-FORMATS.md)).
+
 ## Steps
 
 1. Album pages as things in a space, with their pictures and captions.
@@ -53,3 +74,5 @@ story can be offered like a pull request.
 4. Following an edge as an ECG blend between the two setups.
 5. Making, editing and curating scenes and edges in the space, saved as files.
 6. Reviews and comments on scenes, through the CraftSpace database.
+7. A simple album viewer and commenter outside CraftSpace, and importers and exporters for the
+   Sims family album and other formats, keeping what they don't understand.
