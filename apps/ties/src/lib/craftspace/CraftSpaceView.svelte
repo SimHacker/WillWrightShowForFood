@@ -156,6 +156,13 @@
 	/** The keys held down, and when Space went down, for a jump's power. */
 	const held = new Set();
 	let spaceDown = 0;
+	// Magnets by letter: ' or / then a letter, A to Z in the order the magnets were made (either
+	// case), sends your avatar to that magnet. Letters typed while it is still flying wait their turn.
+	let magnetKey = false;
+	/** @type {number[]} */
+	const magnetQueue = [];
+	/** The magnet last chosen by its letter, drawn ringed. @type {any} */
+	let chosenMagnet = $state(null);
 	let standingOn = $state('');
 	/**
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
@@ -484,6 +491,7 @@
 			fastest = Math.max(fastest, space.step());
 		}
 		const flying = me && !me.on && !me.hovering;
+		if (magnetQueue.length && me && !me.target) toMagnet(/** @type {number} */ (magnetQueue.shift()));
 		standingOn = me?.on ?? '';
 		// The thing you stand on is in full focus, so it shows itself: its label, its card, its guides.
 		if (me?.on) focus.raise(me.on, 1);
@@ -720,6 +728,13 @@
 			g.strokeStyle = m.params.enabled ? '#fff3a0' : '#a8842a';
 			g.lineWidth = 4;
 			g.stroke();
+			if (m === chosenMagnet) {
+				g.beginPath();
+				g.arc(sx, sy, Math.max(18, magnetR * cam.scale) + 7, 0, 2 * Math.PI);
+				g.strokeStyle = '#7fffd4';
+				g.lineWidth = 3;
+				g.stroke();
+			}
 			// Its letter, A to Z in the order the magnets were made, in the disc; its name above.
 			if (i < 26) {
 				g.fillStyle = m.params.enabled ? '#1a1400' : '#f0d890';
@@ -994,6 +1009,7 @@
 	}
 
 	// Keys, while the space has the focus (click it first), as in SpaceCraft (InputManager.cs):
+	// - ' or / then a letter goes to that magnet (A to Z, either case); keys typed on the way are kept.
 	// - Arrows hop to the neighbor that way: the nearest thing in that quarter of the circle.
 	// - Shift and arrows push the thing you stand on (puck), or turn and thrust (turtle; T
 	//   switches); Caps Lock pushes without Shift, and Shift then hops. Held longer, the push
@@ -1013,6 +1029,20 @@
 		const b = presences.platform(me);
 		if (!b) return;
 		b.scale = k ? Math.min(6, Math.max(0.25, b.scale * k)) : 1;
+	}
+
+	/** Send your avatar to magnet i: onto the thing nearest it among those it pulls, or the nearest at all. @param {number} i */
+	function toMagnet(i) {
+		const m = space?.magnets[i];
+		if (!m || !me) return;
+		chosenMagnet = m;
+		const shown = space.shown();
+		const d = (/** @type {any} */ b) => Math.hypot(b.x - m.position.x, b.y - m.position.y);
+		const pulled = shown.filter((/** @type {any} */ b) => m.pulls(b.thing));
+		const pick = (pulled.length ? pulled : shown).reduce((/** @type {any} */ best, /** @type {any} */ b) => (!best || d(b) < d(best) ? b : best), null);
+		if (pick) presences.hopOnto(me, pick);
+		follow = true;
+		wake();
 	}
 
 	/** @param {KeyboardEvent} e */
@@ -1036,6 +1066,22 @@
 			if (!e.repeat) spaceDown = performance.now();
 			return;
 		}
+		if ((k === "'" || k === '/') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+			e.preventDefault();
+			magnetKey = true;
+			return;
+		}
+		if (magnetKey && /^[a-z]$/i.test(k)) {
+			e.preventDefault();
+			magnetKey = false;
+			const i = k.toUpperCase().charCodeAt(0) - 65;
+			if (space.magnets[i]) {
+				if (me.target || magnetQueue.length) magnetQueue.push(i);
+				else toMagnet(i);
+			}
+			return wake();
+		}
+		magnetKey = false;
 		const lower = k.toLowerCase();
 		if ('wasdqe,.b'.includes(lower) && lower.length === 1 && !e.metaKey && !e.ctrlKey) {
 			held.add(lower);
@@ -1202,7 +1248,7 @@
 		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
 		{#if url}<button type="button" onclick={copyLink} title="Copy a link that opens this view: what shows, and its magnets around a circle">Link</button>{/if}
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}{linkNote ? `, ${linkNote}` : ''}</span>
-		<span class="note keys" title="Click the space first">Right press: pie menus · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>
+		<span class="note keys" title="Click the space first">Right press: pie menus · ' or / then a letter goes to that magnet · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>
 	</div>
 	<div class="stage" bind:this={box} style:height>
 		<canvas

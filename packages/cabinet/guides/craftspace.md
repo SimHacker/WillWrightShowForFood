@@ -83,7 +83,10 @@ let go, or let go in place and click one.
   pull-outs are live: every magnet follows as you pull, so you steer the flocks while you wave the
   pie, and backing out puts them back where they were. Each is zero from the centre to the end of
   its label, a big easy target, so a short flick either way stops a spin; it ramps up only past
-  the label. Magnets are bright yellow
+  the label. Each magnet has a letter, A to Z in
+  the order the magnets were made: type ' or / and then its letter (either case) and your avatar
+  flies to it, onto the nearest thing it pulls, with the magnet ringed; letters typed while it is
+  still flying wait their turn, so you can type ahead. Magnets are bright yellow
   discs drawn over the things; one that is off is a darker yellowish brown, with "(off)" after its
   name.
 
