@@ -29,6 +29,8 @@ the Fizz effect. The rest is to build:
 
 - **Cues played to audio.** A player that reads VISION.yml and runs each cue at its time in the
   audio, the way Machine Room journals replay inputs into a machine.
+- **Light.** The ambient light down, and magnets lighting their things like street lamps
+  ([LIGHT.md](../../../../packages/craftspace/LIGHT.md)).
 - **Lines between things.** CraftSpace draws a line from the pointer to a magnet; it needs lines
   between related things, and between magnets.
 - **Blends between magnet setups.** Fading one set of magnets out and another in, and moving
