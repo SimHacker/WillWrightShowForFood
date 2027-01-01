@@ -132,6 +132,11 @@ spaces (HyperSpace) showcase the important stacks, curated, each with its room, 
 snapshots of it in use where HC can save one. Once any stack is running, the whole library is a
 click away. The same design holds the Apple ]['s vast libraries of floppies.
 
+People on the site make items too: their own stacks or a stack from the library, with their own
+snapshots and several recorded runs, speedruns among them, shared, added to, and traded back and
+forth, as [PLAYING-TOGETHER.md](PLAYING-TOGETHER.md) and [KEEP-AND-SHARE.md](KEEP-AND-SHARE.md)
+design for every machine.
+
 `packages/cabinet/hypercard/STACKS.yml` is the library: every stack, grouped by where it came
 from (HC's web stacks, HC.dmg, Apple's own help stacks, the Archive's), with its title and what
 it is. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
