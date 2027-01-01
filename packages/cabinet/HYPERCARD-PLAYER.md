@@ -113,6 +113,29 @@ Machines / HyperCard.
 5. **A CraftSpace of the stacks**: thousands of them, by year, author, kind, with magnets, each
    card's picture its thumbnail.
 
+## Stacks like floppy disks: a library, and a few showcased (Don, 1 January 2027)
+
+One HyperCard machine has the whole library: every stack we have, not only the one its catalog
+item names. Stacks are treated like the Apple ]['s floppy disks:
+
+- **Switch in one session.** Open a stack, then another, then go back, in the same player, as you
+  would swap floppies. HC-Web runs a stack from its directory, so every stack of the library sits
+  in one directory and a stack's own `go stack` finds the others.
+- **Explore a huge collection.** The library can be a whole hard disk's worth, or the Internet
+  Archive's thousands, browsed and searched from the machine page's Stacks panel, and loaded into
+  the running session with a click.
+- **Or package a few.** An item can name one or two stacks and their saved state, as Little
+  Computer People's cartridge carries its floppies and save files.
+
+So a catalog item is how a stack surfaces, not the only way to reach it. The catalog and the
+spaces (HyperSpace) showcase the important stacks, curated, each with its room, story, picture, and
+snapshots of it in use where HC can save one. Once any stack is running, the whole library is a
+click away. The same design holds the Apple ]['s vast libraries of floppies.
+
+`packages/cabinet/hypercard/STACKS.yml` is the library: every stack, grouped by where it came
+from (HC's web stacks, HC.dmg, Apple's own help stacks, the Archive's), with its title and what
+it is. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
+
 ## Next, soon (Don, 1 January 2027)
 
 Two things make HyperSpace real, and they come before the rest of Phase 2:
