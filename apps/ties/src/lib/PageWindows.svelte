@@ -89,6 +89,7 @@
 				style:top={w.mode === 'full' ? null : `${w.rect.y}px`}
 				style:width={w.mode === 'full' ? null : `${w.rect.w}px`}
 				style:height={w.mode === 'full' || w.folded ? null : `${w.rect.h}px`}
+				style:--body-w={w.mode === 'full' ? '100vw' : `${w.rect.w}px`}
 				onpointerdown={() => pageWindows.raise(w.id)}
 			>
 				<div
@@ -187,6 +188,20 @@
 		cursor: default;
 		border-left: 0;
 		border-top-left-radius: 0;
+	}
+	/* Where a tab is wider than its window and sticks out, its bottom edge past the window gets a
+	   border of its own. */
+	.tab::after {
+		content: '';
+		position: absolute;
+		right: -1px;
+		bottom: 0;
+		width: max(0px, calc(100% + 2px - var(--body-w)));
+		border-bottom: 1px solid #3c6e3d;
+		pointer-events: none;
+	}
+	.folded .tab::after {
+		display: none;
 	}
 	/* Folded down to its tab: the tab alone is the window, its icon. */
 	.folded .tab {
