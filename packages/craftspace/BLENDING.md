@@ -1,0 +1,48 @@
+# Blending magnet setups with ECG, to music
+
+A plan (Don, 1 January 2027). CraftSpace arranges things with magnets, and a space can have
+several interesting setups: the stages of a story, the people, the features, a swirl, a crystal.
+ECG, Tom Ngo's Embedded Constraint Graphics ([packages/ecg](../ecg/README.md)), blends example
+configurations and lets you drag the result. Put the two together, and a space moves between its
+setups smoothly, under your hand or in time to music.
+
+## A setup is a configuration
+
+A setup is a vector of numbers, the same kind of thing an ECG example is:
+
+- for every magnet that appears in any setup: its position, strength, reach, spin, swirl, orbitals,
+  hole, pickiness, and an opacity, 0 where the setup doesn't have it;
+- the world's settings: gravity, swirl, fizz, wind, friction, center pull, the sizes;
+- the camera: where it looks and how close.
+
+Setups with different magnets are made comparable the way
+[VIEW-BLENDING.md](../ecg/VIEW-BLENDING.md) makes views with different windows comparable: every
+magnet gets a slot, and blending fades a magnet in or out as its weight changes. A magnet at
+opacity 0 pulls nothing; as it fades in it pulls harder, so one set of magnets lets go of the
+things while the next takes them, and the flocks stream from one arrangement to the other.
+
+## Three ways to move between them
+
+- **Fade**: from one setup to another along an edge, a slider or a pull-out in the pie, the old
+  magnets fading out as the new ones fade in.
+- **Blend**: several setups at the corners of a triangle or a bigger simplex, glued into a complex
+  as ECG does, and a point inside it that you drag. Grab a magnet and pull it, and the solver works
+  out which setups you're moving toward, as ECG does with a lip.
+- **Perform**: a journal of the blend's weights over time, recorded as you play it, played back,
+  taken over, and shared, like every other journal in the Machine Room.
+
+## To music
+
+The weights can follow music. A track's beats and bars, from its analysis (the Infinite Jukebox
+already has that data), step the blend from setup to setup: on each bar a new corner, on each beat a
+pulse of spin or strength, the sections of the song as regions of the complex. VitaMoo's dancers do
+the same with Electropaint's bouncing sliders, and the demos in [DemoSpace](../../catalogs/demospace/README.md)
+are performances of exactly this kind.
+
+## Steps
+
+1. Save the current setup as a named example, in the space's pie, and list the saved ones.
+2. Fade between two setups, with a pull-out that previews live.
+3. A triangle of three setups and a point to drag, with the weights as bars, from ECG's own code.
+4. Record the weights as a journal, and play it back.
+5. Drive the weights from a track's beats and sections.
