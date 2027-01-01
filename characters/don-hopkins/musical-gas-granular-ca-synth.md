@@ -12,6 +12,13 @@ sound**, so the drifting, colliding gas *is* the score: the CA's dynamics play t
 
 Built on **DirectSound** (Windows-era) for real-time grain playback.
 
+## Gases you can mix (Don, 1 January 2027)
+
+Making a gas sound pleasing to the ear is a hard, interesting problem. The fun ones were the **fart
+gas** and the **laughing gas**, and you could **mix gases in any proportion, at any pressure**: how
+much of each voice is in the box, and how dense it is, which sets how often they collide and so how
+busy the music gets.
+
 ## Sound model (Don's firsthand)
 
 **Two people, braided into every grain** — but the braid is not “person A's timbre + person B's timbre.”

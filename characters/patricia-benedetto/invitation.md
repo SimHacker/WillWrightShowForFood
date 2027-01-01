@@ -70,7 +70,9 @@ Nothing else comes close to what you've done, and it's something I really need. 
 
 ## Music
 
-And Le Musicologue! We have a lot to talk about. Did you use Max, or Max/MSP? Do you remember AntiOPR? Were you on nettime, or around IRCAM or STEIM? I'd love to introduce you to my friends David Levitt, who made computational jazz with Marvin Minsky at MIT, and Paul Lamere, who made the Infinite Jukebox.
+And Le Musicologue! We have a lot to talk about. Did you use Max, or Max/MSP? Do you remember antiorp, Netochka Nezvanova, and NATO.0+55? Were you on nettime, or around IRCAM or STEIM? I'd love to introduce you to my friends David Levitt, who made computational jazz with Marvin Minsky at MIT, and Paul Lamere, who made the Infinite Jukebox.
+
+I've also made a "musical gas", a lattice-gas CA whose collisions play grains of sound. Making it pleasing to the ear is a hard and interesting problem, though my fart gas and laughing gas were fun, and you could mix them in any proportion and at any pressure. Your FHP gas could sing too.
 
 ## A conversation
 

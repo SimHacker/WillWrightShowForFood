@@ -38,9 +38,10 @@ Not a contest. More like Julia Child and Jacques Pépin in their kitchen: two co
 
 Le Musicologue, HyperCard with C drivers and sequencers for musicologists in 1987, opens a whole other conversation.
 
-- **Which tools?** Did she use Max, or later Max/MSP? Does she remember AntiOPR?
+- **Which tools?** Did she use Max, or later Max/MSP? Does she remember antiorp, [Netochka Nezvanova](../netochka-nezvanova/) (NN), the net-art persona behind NATO.0+55+3d, the real-time video externals for Max on the Mac?
 - **Which circles?** Was she on nettime or the other mailing lists of the time? Was she associated with IRCAM in Paris, or STEIM in Amsterdam?
 - **Introductions.** [David Levitt](../david-levitt/), who did computational jazz with Minsky at MIT and visual music programming in Hookup, and [Paul Lamere](../paul-lamere/), of music recommendation and the Infinite Jukebox.
+- **Musical gas.** Don's [Musical Gas](../don-hopkins/musical-gas-granular-ca-synth.md) is a lattice-gas CA whose collisions fire grains of sound. Making it pleasing to the ear is a hard, interesting problem; his fart gas and laughing gas were the fun ones, and you could mix them in any proportion and at any pressure. Her FHP gas in MacCam-6 could sing the same way, and her music background is what the problem needs.
 - **Score analysis then and now.** Her XFCNs for a musicologist, beside what the Machine Room does with music today.
 
 ## Stories
