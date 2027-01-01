@@ -269,6 +269,11 @@ Above all, the Family Album and Simlish. Neither had a name yet in 1996, and nei
 but Will described both in that talk, with the thinking behind them, in front of Terry's students.
 He had it all in his head already.
 
+And he asked nobody to sign an NDA. He was open and generous with his designs, years before the
+game shipped or was anywhere near finished. That is the opposite of the "idea guy" who wants game
+developers to sign an NDA before he'll tell them the great idea he wants them to build for him,
+for free, in exchange for the promise of equity.
+
 - **The Family Album.** Players of SimCity tell stories about what happened in their cities, he
   said. I asked from the audience whether they were using it as a medium, a piece of paper to write
   on, and he agreed: the story becomes their way of understanding the simulation
