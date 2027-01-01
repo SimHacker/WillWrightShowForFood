@@ -43,6 +43,11 @@
 	/** @type {{ entry?: { id?: string, runs?: { machine?: string, stack?: string } } }} */
 	let { entry } = $props();
 	let current = $state(untrack(() => entry?.runs?.stack ?? 'home'));
+	// Choosing another stack's room in the catalog while a stack is running opens that one.
+	$effect(() => {
+		const wanted = entry?.runs?.stack;
+		if (wanted) untrack(() => (current = wanted));
+	});
 	const stack = $derived(STACKS.find((s) => s.id === current) ?? STACKS[0]);
 	const player = $derived(PLAYERS.find((p) => p.id === stack.player) ?? PLAYERS[0]);
 

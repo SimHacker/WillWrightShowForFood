@@ -14,16 +14,22 @@
 	import { openLinkWindow } from '$lib/page-windows.svelte.js';
 
 	let { entry } = $props();
-	const pack = /** @type {string | undefined} */ (entry?.runs?.collection);
-	const source = /** @type {string | undefined} */ (entry?.runs?.source);
-	const facet = /** @type {string} */ (entry?.runs?.facet ?? (pack || source ? '' : 'system'));
+	// Everything follows the entry, so choosing another CraftSpace in the catalog while one is
+	// running loads the new one (and the view below is remade for it, keyed by the entry's id).
+	const pack = $derived(/** @type {string | undefined} */ (entry?.runs?.collection));
+	const source = $derived(/** @type {string | undefined} */ (entry?.runs?.source));
+	const facet = $derived(/** @type {string} */ (entry?.runs?.facet ?? (pack || source ? '' : 'system')));
 	/** The facets "Magnets for" offers: the entry's own list (runs.facets), else the view's defaults. */
-	const facets = /** @type {string[] | undefined} */ (entry?.runs?.facets);
+	const facets = $derived(/** @type {string[] | undefined} */ (entry?.runs?.facets));
 
 	/** A pack's things, its arrangement if it has one, and its thumbnail atlas if it has one
 	 * (packages/craftspace/scripts/atlas.mjs), its sheets' urls made whole. */
 	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any, map?: any }>} */
-	const loaded = source === 'zork-map'
+	const loaded = $derived(load(source, pack, entry?.id));
+
+	/** @param {string | undefined} source @param {string | undefined} pack @param {string | undefined} self */
+	function load(source, pack, self) {
+		return source === 'zork-map'
 		? Promise.all([import('$lib/zork-space.js'), import('$lib/zork-map.svelte.js')]).then(([{ zorkSpace }, { ZorkMapState }]) => ({ ...zorkSpace(new ZorkMapState()), atlas: null, map: { compass: true } }))
 		: pack
 		? Promise.all([
@@ -36,10 +42,11 @@
 				atlas: t && { ...t, sheets: t.sheets.map((/** @type {string[]} */ l) => l.map((u) => pack + u)) }
 			}))
 		: Promise.resolve({
-				things: catalogCollection(catalog, { base: CATALOG_BASE, guideUrl: guidePage }).things.filter((t) => t.id !== entry?.id),
+				things: catalogCollection(catalog, { base: CATALOG_BASE, guideUrl: guidePage }).things.filter((t) => t.id !== self),
 				initial: null,
 				atlas: null
 			});
+	}
 
 	/** A thing opens in a new tab. @param {import('@wwsff/craftspace').Thing} t */
 	function open(t) {
@@ -48,6 +55,7 @@
 </script>
 
 <div class="craftspace-machine">
+	{#key entry?.id}
 	{#await loaded}
 		<p class="hint">Loading the collection…</p>
 	{:then { things, initial, atlas, map }}
@@ -81,6 +89,7 @@
 	{:catch e}
 		<p class="hint">The collection did not load: {e.message}</p>
 	{/await}
+	{/key}
 	<p class="hint">
 		Drag things and magnets; flick to throw; click a picture to open it, shift-click to select it. Wheel or pinch to zoom, drag the background to pan, double click it to fit.
 		<a href={guidePage('packages/cabinet/guides/craftspace.md')}>How it works</a>
