@@ -133,6 +133,19 @@ a big screen and a phone, say, or several phones in a game.
 - **Signing in** joins that identity to an account, so its avatars, reviews, likes and runs become
   the account's, and follow it to other browsers, without losing anything done before signing in.
 
+## Reviews on the pages (Don, 1 January 2027)
+
+Reviews show on a thing's page through the database, not read from the files by the page: the
+import and export pipeline fills the tables from the files in git (and writes changes back), and a
+SvelteKit API serves a thing's reviews and takes new ones, at `/api/craftspace/<space>/<thing>/reviews`.
+The page asks the API. So the pipeline and the API come first, then the reviews on the pages.
+
+## More spaces to make (TODO, Don, 1 January 2027)
+
+- **eBikeSpace**: Don's eBike Safari bike rides.
+- **CoffeeshopSpace**: the coffeeshops.
+- **AmsterSpace**: Amsterdam urban safaris.
+
 ## The first use
 
 Don's review of Alien Musk is the first review, in git in
@@ -147,8 +160,10 @@ are HyperSpace's stacks, from `packages/cabinet/hypercard/stacks/`.
 2. The sync: each collection's files into `spaces` and `things`, and their reviews into `reviews`,
    run with the pack builds.
 3. The push back: rows changed on the site written to their files and committed.
-4. An API: a thing with its reviews, likes and runs; post a review or a like when signed in.
-5. The pages: a thing's page shows its reviews and likes, and a signed-in person adds their own.
+4. The SvelteKit API: a thing with its reviews, likes and runs; post a review or a like when
+   signed in.
+5. The pages: a thing's page shows its reviews and likes from the API, and a signed-in person
+   adds their own.
 6. Export: a person's reviews, likes, things and runs as plain files, from their account page.
 7. The admin browser, editor and visualizer.
 8. Editable spaces, then multi-player spaces over WebRTC, with identities, avatars, and phones
