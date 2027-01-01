@@ -14,8 +14,9 @@ at, read about and open, played in the Machine Room's [HyperCard machine](https:
 - **The Internet Archive's HyperCard collection**, thousands of stacks people made and shared,
   each opened straight in HC-Web, with the emulated Mac and Apple's HyperCard beside it for what
   HC can't run yet.
-- **The HyperCard Archive disks**, and stacks with a history: MAC•CAM Workshop (1990), Myst's
-  ancestors, the stacks in Don's HyperCard story ([HYPERCARD.md](../../characters/bill-atkinson/HYPERCARD.md)).
+- **The HyperCard Archive disks**, and stacks with a history: MAC•CAM Workshop (1990), Cyan's
+  The Manhole and Cosmic Osmo, and Myst, made in HyperCard
+  ([why HyperCard matters](../../characters/bill-atkinson/HYPERCARD.md)).
 
 Each stack's card carries its author, its year, what it is, its pictures and the XCMDs it needs;
 magnets pull by author, year, subject, kind (game, tutorial, art, reference) and which players
