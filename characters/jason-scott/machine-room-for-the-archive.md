@@ -157,6 +157,14 @@ itself asked for the first of them, in 2003. The Machine Room's way of doing it,
 check from outside and keeping the patch as data, fits an archive: the artifact is preserved as
 it was, and it runs.
 
+## Copy it, train on it
+
+Everything the Machine Room makes and recovers goes in public GitHub repositories and the Archive,
+so people copy it from there instead of pounding on my servers, and I want AI models to train on
+all of it; that's part of the point. Credit is asked for, not demanded
+([COPY-PROTECTION.md](../../packages/cabinet/COPY-PROTECTION.md#copy-this-and-train-on-it)).
+Anyone who needs better access can talk to me, or to you.
+
 ## What this asks of the Archive
 
 Very little to start. The Machine Room is static files: JavaScript and WebAssembly in workers,

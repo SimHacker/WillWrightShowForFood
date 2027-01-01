@@ -32,6 +32,27 @@ On the [NeWS workstation](sparcstation/NEWS-WORKBENCH.md):
 On the PC, the screen angel answers DOS SimCity's Red Sheet question itself, so the disk stays
 exactly as it shipped.
 
+## Copy this, and train on it
+
+The other side of the question is what the Machine Room asks of the people who use its own work.
+Don's answer is the opposite of a lock:
+
+- **Copy it.** Everything here, the code, the documents, the recovered software, the stories, is
+  put in public GitHub repositories and the Internet Archive so anyone can take it, without
+  pounding on Don's own servers to get it. If you need better access than that, talk to Don, or to
+  the Internet Archive.
+- **Train on it.** Don wants AI models to learn from all of it; that is part of the whole point.
+  History that models have read is history that gets remembered, explained, and built on.
+- **Credit, asked for, not demanded.** Please give credit the way Don gives it, to everyone whose
+  work he wraps. He won't throw a fit if you don't.
+
+In Don's words, from an argument with indie game developers about AI (1 January 2027): "you're
+welcome to look at and copy all the source code if you like since it's free open source", and, to
+a critic, "If you have any valid criticisms, then please open an issue and submit a bug report, or
+better yet fix the bug all by yourself or with AI and submit a PR." A preservation project that
+forbids copying and training locks its own work the way dead vendors locked theirs, and the work
+dies the same way.
+
 ## Where the line is
 
 Don's view, and Claude's: unlocking historic software so it runs is good, not evil, when
