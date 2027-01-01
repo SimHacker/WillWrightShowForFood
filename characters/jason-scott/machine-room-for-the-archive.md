@@ -182,6 +182,39 @@ I would be delighted to visit the Archive's Amsterdam office, show lots of demos
 If [Brewster Kahle](../brewster-kahle/) is in town, all the better.
 Demos land better in a room than in a document.
 
+### PIXIE, the first one done all the way
+
+The best demo of what these tools do is a program brought back with its author.
+[Heinz Lemke](../heinz-lemke/) wrote PIXIE at Cambridge with Neil Wiseman and John Hiles in
+1969: a light pen drawing system for the PDP-7 with one of the first radial menus. It survived
+as one lineprinter listing, 128 pages of PDP-7 assembly printed in February 1972, which Heinz
+kept for 54 years and scanned in 2026.
+
+Heinz has been the first guinea pig for these tools, and a generous one. Here is what we did
+with his pages ([Restoring PIXIE](../../packages/cabinet/PIXIE-RESTORATION.md),
+[the listing](../../packages/cabinet/PIXIE-LISTING.md)):
+
+- **Transcribed.** Language models read all 128 pages into text, one page at a time. Then every
+  octal digit, address and opcode was checked mechanically.
+- **Assembled.** A new assembler for the Cambridge dialect must reproduce the listing's octal,
+  word for word.
+- **Running.** A PDP-7 and Type 340 display in the browser run the program unchanged, with the
+  mouse or a finger as the light pen and a stand-in for Titan, the university mainframe, at the
+  other end of the link ([live](https://hyperties.org/machine/symelec/)).
+- **Tied to the paper.** Every word in the running machine's core memory is linked to the
+  line of assembly that made it, and every line to its place on Heinz's scanned page. Step the
+  machine and the line lights up on the scan.
+
+The documentation is the other half: his thesis transcribed and annotated, the 1969 films, the
+manuals, a bug journal, a tutorial, and his own memoirs in
+[his room](../heinz-lemke/README.md).
+
+Heinz means to use PIXIE again, instead of PowerPoint, to build models of health care
+situations, and it will be shown at the CARS 2027 conference in Berlin. Roy Eagleson's students
+at Western University are reimplementing it. This is the kind of thing the Archive's scanned
+listings and manuals could all become: a scan, its text, its code and the machine running it,
+all linked.
+
 ### CraftSpace itself
 
 [CraftSpace](../../packages/craftspace/README.md) is the engine under the catalogs: a collection
