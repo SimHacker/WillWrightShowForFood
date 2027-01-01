@@ -74,7 +74,11 @@ let go, or let go in place and click one.
 - **On the empty space**: gravity, a whirlpool here (pull out for stronger), explode here (pull
   out for bigger), shake (pull out for harder), a grid, **Magnet here** (a pie: Words, for
   words in the title, the description or both; and a slice for each tag, such as system, topic or
-  year, with its values), crystal growth and fizz.
+  year, with its values), **Effects** (crystal growth and fizz), and **Magnets**: every magnet in
+  the space, each with Center (fly to it), On or Off (one stroke; its strength and settings are
+  kept), and its whole pie, so any magnet is reachable without finding it. Magnets are bright yellow
+  discs drawn over the things; one that is off is a darker yellowish brown, with "(off)" after its
+  name.
 
 ## Things and magnets
 

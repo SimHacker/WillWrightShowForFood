@@ -319,7 +319,7 @@ export function magnetPie(c) {
 	]);
 	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 84 }, label: `Magnet: ${m.search}` }, [
 		setting('Strength', 'strength', 20, { negative: true }),
-		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on', action: () => ((p.enabled = !p.enabled), wake()) },
+		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on, one stroke northeast; its strength and settings are kept', action: () => ((p.enabled = !p.enabled), wake()) },
 		setting('Reach', 'radius', 3000),
 		{ label: `Spin ${round(p.spin * 1000, 1)}`, about: 'Turn its rings: clockwise, counterclockwise, faster, slower, stop', submenu: spinPie({ get: () => p.spin, set: (v) => ((p.spin = v), (p.orbitals ||= 2)), wake }) },
 		{
@@ -374,7 +374,7 @@ function explode(c) {
 
 /**
  * The pie on the space itself, where it was pressed.
- * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[] }} c
+ * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[], center?: (x: number, y: number) => void }} c
  */
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
@@ -400,9 +400,39 @@ export function spacePie(c) {
 			action: () => wake()
 		},
 		{ label: 'Magnet here', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(s.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet(q, at, facet, field), c.suggest ?? '', c.favorites ?? []) },
-		{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
-		{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() }
+		{
+			label: 'Effects',
+			about: 'Crystal growth, or a fizz that jiggles everything',
+			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Effects' }, [
+				{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
+				undefined,
+				{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() },
+				undefined
+			])
+		},
+		magnetsListItem(c)
 	]);
+}
+
+/**
+ * Every magnet in the space, from the space's own pie, so any one is a stroke away without finding
+ * it: each with Center (fly to it), On or Off (its settings kept), and its whole pie.
+ * @param {{ space: any, wake: () => void, center?: (x: number, y: number) => void }} c
+ */
+function magnetsListItem(c) {
+	const ms = c.space.magnets;
+	if (!ms.length) return { label: 'Magnets', about: 'No magnets yet: make one with Magnet here', action: () => {} };
+	const items = ms.map((/** @type {any} */ m) => ({
+		label: m.params.enabled ? m.search : `${m.search} (off)`,
+		about: `${m.search}: center on it, switch it, or its pie`,
+		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: m.search }, [
+			{ label: 'Center', about: 'Fly to it', action: () => (c.center?.(m.position.x, m.position.y), c.wake()) },
+			{ label: m.params.enabled ? 'Off' : 'On', about: 'Switch it off or on; its strength and settings are kept', action: () => ((m.params.enabled = !m.params.enabled), c.wake()) },
+			{ label: 'Its pie', about: 'Strength, reach, spin, shape, orbitals, delete', submenu: magnetPie({ space: c.space, magnet: m, wake: c.wake }) },
+			undefined
+		])
+	}));
+	return { label: `Magnets (${ms.length})`, about: 'Every magnet here: center on one, switch it, or open its pie', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 84, fit: true }, label: 'Magnets' }, withMore(items, 8)) };
 }
 
 /** Where each compass way goes in an eight-slice pie: north at the top, clockwise. */

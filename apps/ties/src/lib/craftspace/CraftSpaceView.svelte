@@ -119,6 +119,13 @@
 		follow = true;
 		wake();
 	}
+	/** Move the view to a point of the space, as the space pie's Magnets list does. @param {number} x @param {number} y */
+	function centerOn(x, y) {
+		follow = false;
+		cam.x = x;
+		cam.y = y;
+		wake();
+	}
 	/** Back to where the game says you are. */
 	function home() {
 		if (game?.on) goTo(game.on);
@@ -211,7 +218,7 @@
 							thing: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 						})
 					: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 
@@ -521,17 +528,6 @@
 			g.lineWidth = 2 / cam.scale;
 			g.strokeRect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0);
 		}
-		// Each magnet's ring is its solid circle: things gather around it, not on it.
-		const magnetR = space.o.baseSize * space.o.magnetBody;
-		for (const m of space.magnets) {
-			g.beginPath();
-			g.arc(m.position.x, m.position.y, Math.max(18 / cam.scale, magnetR), 0, 2 * Math.PI);
-			g.fillStyle = 'rgba(255,79,216,0.07)';
-			g.fill();
-			g.strokeStyle = m.params.enabled ? '#ff4fd8' : '#666';
-			g.lineWidth = 4 / cam.scale;
-			g.stroke();
-		}
 		// A map's exits, under the rooms: plain, dashed through a door, dotted where a flag decides.
 		if (map) {
 			const at = new Map(space.bodies.map((b) => [b.thing.id, b]));
@@ -558,7 +554,7 @@
 			if (fw < 0.1) continue;
 			for (const m of space.magnets) {
 				if (!m.pulls(b.thing)) continue;
-				g.strokeStyle = `rgba(255,79,216,${0.15 + 0.6 * fw})`;
+				g.strokeStyle = `rgba(255,214,10,${0.15 + 0.6 * fw})`;
 				g.lineWidth = (1 + 2 * fw) / cam.scale;
 				g.setLineDash([6 / cam.scale, 4 / cam.scale]);
 				g.beginPath();
@@ -710,10 +706,21 @@
 		g.textAlign = 'left';
 		g.textAlign = 'center';
 		g.font = 'bold 13px system-ui, sans-serif';
+		// Each magnet is a solid disc, drawn over the things, so what it pulls never hides it
+		// (things gather around it, not on it), with its name above.
+		const magnetR = space.o.baseSize * space.o.magnetBody;
 		for (const m of space.magnets) {
 			const sx = (m.position.x - cam.x) * cam.scale + W / 2;
-			const sy = (m.position.y - cam.y) * cam.scale + H / 2 - 24;
-			label(g, m.search, sx, sy, 200, '#ff4fd8');
+			const sy = (m.position.y - cam.y) * cam.scale + H / 2;
+			g.beginPath();
+			g.arc(sx, sy, Math.max(18, magnetR * cam.scale), 0, 2 * Math.PI);
+			// Bright yellow when on; a darker yellowish brown when off, still easy to see.
+			g.fillStyle = m.params.enabled ? '#ffd60a' : '#7a5a12';
+			g.fill();
+			g.strokeStyle = m.params.enabled ? '#fff3a0' : '#a8842a';
+			g.lineWidth = 4;
+			g.stroke();
+			label(g, m.params.enabled ? m.search : `${m.search} (off)`, sx, sy - 24, 200, m.params.enabled ? '#ffd60a' : '#c9a24a');
 		}
 	}
 
