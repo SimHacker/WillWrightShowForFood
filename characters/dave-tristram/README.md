@@ -34,6 +34,7 @@ graphics to music** on stream — the Dead-at-Shoreline energy, forkable.
 ## Browse
 
 - Show seed: [`repo-shows/dave-tristram/`](../../repo-shows/dave-tristram/README.md)
+- **Electropaint, brought back:** [`electropaint-reincarnated.md`](electropaint-reincarnated.md), the proposal to Dave and everything around it
 - **The source:** [Panel Library and Electropaint](sources/panel-library-electropaint/README.md), Dave's own code (GPL 2), from the IGL archive he allowed it into: `ep.c`, the modulated sliders, scripting
 - Hooks: [`ideas.md`](ideas.md) · [`invitation.md`](../../characters/dave-tristram/invitation.md)
 - Don ↔ Dave thread: [`../don-hopkins/media/computing-sun-brochure/`](../don-hopkins/media/computing-sun-brochure/computing-sun-brochure.yml) (Sun 4/200 brochure comments)
