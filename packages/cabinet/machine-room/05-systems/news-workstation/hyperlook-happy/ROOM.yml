@@ -9,5 +9,5 @@ description: "The HyperLook Happy demo (1992): a happy face component, whose moo
 intro: "Click the screen first. Meta-E over a window puts it in edit mode; double click the face there for its properties."
 guide: packages/cabinet/guides/sparc-hyperlook.md
 tags: { system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/hyperlook-happy.png?8e7d28d9
+picture: /packs/sparc/snaps/news-workstation/hyperlook-happy.png?6b2c99c6
 inherits: [machines/sparcstation]

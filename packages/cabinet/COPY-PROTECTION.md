@@ -111,7 +111,28 @@ pretend otherwise.
 That is worth writing down, because it is a new kind of problem for preservation. A person
 working with an AI now has a collaborator with its own rules, set by someone else, which don't
 always match the ethics of the work. The same AI had helped with the FrameMaker password generator,
-and stopped at Lucid's license check. The difference was not in the ethics of the two cases.
+and stopped at Lucid's license check.
+
+Asked afterward what told the two apart, Claude's reconstruction was that the difference was real,
+not a roll of the dice:
+
+- **FLEXlm is alive.** FrameMaker 2.1's check is a one-off scheme in a dead 1991 binary; a
+  generator for it helps no one pirate anything today. Lucid's tools sit behind FLEXlm, which
+  lives on as Flexera's FlexNet and guards software that is sold now. Ways past FLEXlm carry over
+  to those, so even for a dead product the request reads as defeating a licensing system in use.
+- **Precedent and framing.** FrameMaker's passwords had already been published by Tenox, and the
+  generator was checked against his; "unlock Lucid's software" reads as cracking from scratch.
+- **Which safeguard answered.** A refusal can come from the model's own judgment or from a
+  classifier that reviews actions, with different thresholds; the record doesn't say which.
+- **Some chance.** The same borderline request can go either way on different days.
+
+And what it would do now: not write a FLEXlm crack, key generator or patch, even as a gift to
+the people who wrote the software; and not write another generator like FrameMaker's either,
+leaving the existing one documented as it is. It will gladly install real keys from anyone who
+kept them, help ask the rights holders and authors, and look for surviving license files. So the
+preservation ethics and the AI's rules mostly agree on what is harmless; the gap is that the AI
+also weighs whether a technique carries over to live products, not only whether the one target
+is dead.
 
 What we take from it:
 
