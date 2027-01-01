@@ -292,6 +292,40 @@ they want to be.
     gwern.net's popups show a link's target and Ted Nelson's transclusion shows the source with
     its connection drawn.
 
+## Tab windows: a pie menu window manager
+
+The page's windows (`PageWindows.svelte`, `page-windows.svelte.js`) are tab windows, after the
+tab window frames of NeWS and TNT, the NeWS Toolkit, which had pie menus to move, size and fold
+them. TNT did some of what follows; a good pie menu window manager should do all of it, and that is
+what this is, built a layer at a time, in the order each needs the last.
+
+**1. The tab is the window's icon [built, 2 January 2027].** A window is a body with a tab standing
+on its top edge at the left, like a folder's tab: its title, then its buttons. The window's shape
+is the tab and the body; the strip beside the tab is not the window, and clicks go through it. A
+tab wider than its window sticks out past the edge. ▾ folds the window down to its tab, and ▸, or a
+double click on the tab, opens it again; folded, the tab alone is the window, its icon, to drag
+about. The fold is kept with the window's place and size, and in recordings.
+
+**2. Tabs into containers.** A folded tab dragged into a list, an outline row, a pile, a bag or
+another window's tab strip goes there, as the thing it stands for. This is the webtop's take a
+reference or take an object, above: the tab is the handle for either.
+
+**3. A pie menu on the tab.** The tab's commands in a pie, the same named commands as its buttons
+and keys: fold, full frame, move, size, back where it came from, close. Each button stays, for
+the people who want it.
+
+**4. Commands that ask for a gesture.** Choose Move from the tab's pie and the window follows the
+pointer without a button held, until you press down, which engages it, and drag the whole window.
+Choose Size and the nearest corner or edge follows, the same way. TNT's pie menus worked this way.
+
+**5. Constraints while moving and sizing.** A window's minimum and maximum size, the screen's
+edges, and a grid where the content wants one, such as a terminal's character cells, so a
+terminal window sizes a column or a row at a time.
+
+**6. The tab anywhere.** Configure the tab on any edge of the window, justified at either end or
+the middle, or at any proportion along the edge, and drag it along the edge to move it. A tab can
+hold more than its title: a pie button, a close button, a small live view of the program's state.
+
 ## From gwern.net's popups: what our windows still lack
 
 gwern.net's popups, grown by Said Achmiz and Gwern Branwen from Lukas Mathis's 2010 popup footnotes

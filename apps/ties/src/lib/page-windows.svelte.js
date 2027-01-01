@@ -29,7 +29,7 @@ import { pagePart } from './page-state.svelte.js';
  * view and lights it, `back` puts the content back under it.
  */
 /**
- * @typedef {{ id: string, title: string, url?: string, slot?: boolean, mode: WindowMode, rect: Rect, z: number, origin?: Origin, el?: HTMLElement | null, onclose?: () => void }} PageWindow
+ * @typedef {{ id: string, title: string, url?: string, slot?: boolean, mode: WindowMode, folded: boolean, rect: Rect, z: number, origin?: Origin, el?: HTMLElement | null, onclose?: () => void }} PageWindow
  */
 
 /** Whether this page is inside a frame, such as a window's: then the page at the top keeps the windows. */
@@ -85,7 +85,8 @@ function onScreen(r) {
 	const H = globalThis.innerHeight ?? 800;
 	const w = Math.max(240, Math.min(r.w, W));
 	const h = Math.max(140, Math.min(r.h, H));
-	return { x: Math.min(Math.max(r.x, 80 - w), W - 80), y: Math.min(Math.max(r.y, 0), H - 40), w, h };
+	// The tab is at the window's top left, so the left edge stays on the screen with it.
+	return { x: Math.min(Math.max(r.x, 0), W - 80), y: Math.min(Math.max(r.y, 0), H - 40), w, h };
 }
 
 class PageWindows {
@@ -113,7 +114,7 @@ class PageWindows {
 		let rect = kept?.rect ? onScreen(kept.rect) : firstRect(this.list.length);
 		if (o.at && !kept?.rect) rect = onScreen({ ...rect, x: o.at.x - 40, y: o.at.y - 14 });
 		/** @type {PageWindow} */
-		const w = { id: o.id, title: o.title, url: o.url, slot: o.slot, mode: o.mode ?? kept?.mode ?? 'overlap', rect, z: ++this.#top, origin: o.origin, el: null, onclose: o.onclose };
+		const w = { id: o.id, title: o.title, url: o.url, slot: o.slot, mode: o.mode ?? kept?.mode ?? 'overlap', folded: kept?.folded === true, rect, z: ++this.#top, origin: o.origin, el: null, onclose: o.onclose };
 		this.list.push(w);
 		this.#save(w);
 		this.#saveLinks();
@@ -144,6 +145,19 @@ class PageWindows {
 		this.#save(w);
 	}
 
+	/**
+	 * Fold a window down to its tab, or open it out again. A folded window is only its tab: the tab
+	 * is the window's icon, to drag about, and later to put in lists, outlines and containers. Its
+	 * size is kept for when it opens. @param {string} id @param {boolean} [folded] the other way if not named
+	 */
+	fold(id, folded) {
+		const w = this.get(id);
+		if (!w) return;
+		w.folded = folded ?? !w.folded;
+		this.raise(id);
+		this.#save(w);
+	}
+
 	/** @param {string} id @param {Rect} rect */
 	place(id, rect) {
 		const w = this.get(id);
@@ -159,7 +173,7 @@ class PageWindows {
 
 	/** @param {PageWindow} w */
 	#save(w) {
-		untrack(() => keep(KEY(w.id), { mode: w.mode, rect: w.rect }));
+		untrack(() => keep(KEY(w.id), { mode: w.mode, folded: w.folded, rect: w.rect }));
 	}
 
 	#saveLinks() {
@@ -180,7 +194,7 @@ class PageWindows {
 
 	/** What a recording or a shared page holds of the windows: which links are open, and where every window is. */
 	snapshot() {
-		return this.list.map((w) => ({ id: w.id, title: w.title, url: w.url, mode: w.mode, rect: w.rect }));
+		return this.list.map((w) => ({ id: w.id, title: w.title, url: w.url, mode: w.mode, folded: w.folded, rect: w.rect }));
 	}
 
 	/** @param {any[]} v */
@@ -190,6 +204,7 @@ class PageWindows {
 			const w = this.get(s.id) ?? (s.url ? this.open({ id: s.id, title: s.title ?? s.url, url: s.url }) : undefined);
 			if (!w) continue;
 			if (s.mode === 'overlap' || s.mode === 'full') w.mode = s.mode;
+			if (typeof s.folded === 'boolean') w.folded = s.folded;
 			if (s.rect) w.rect = onScreen(s.rect);
 		}
 		for (const w of [...this.list]) if (w.url && !v.some((s) => s.id === w.id)) this.close(w.id);

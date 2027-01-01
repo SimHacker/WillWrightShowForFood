@@ -1,9 +1,14 @@
 <script>
 	/**
 	 * The windows on the page (page-windows.svelte.js), drawn over everything, once, from the root
-	 * layout. Each is a frame with a tab at its top left: the title, then its buttons. Drag the tab
-	 * to move it, the corner to size it; a double click on the tab, or ⤢, switches between
-	 * overlapping and full frame. A part pulled out of an outline has ⌖, to show the row it came
+	 * layout. Each is a body with a tab standing on its top edge at the left, like a folder's tab:
+	 * the title, then its buttons. The window's shape is the tab and the body; the rest of the strip
+	 * beside the tab is not the window, and clicks go through it. A tab wider than its window sticks
+	 * out past the edge. Drag the tab to move it, the corner to size it; ▾ folds the window down to
+	 * its tab, the tab then being the window's icon (▸, or a double click, opens it again); a double
+	 * click on the tab, or ⤢, switches between overlapping and full frame.
+	 * Later (WEBTOP.md, "Tab windows"): the tab on any edge, at any place along it, pie menus on
+	 * the tab, and commands that ask for a gesture after they are chosen. A part pulled out of an outline has ⌖, to show the row it came
 	 * from, and ↩, to put it back there; its ✕ puts it back too. A link has ⧉, a browser tab of its
 	 * own. Escape puts the window in front back, or closes it.
 	 */
@@ -76,14 +81,14 @@
 	<div class="page-windows" class:dragging={!!drag}>
 		{#each pageWindows.list as w (w.id)}
 			<div
-				class={['page-window', w.mode]}
+				class={['page-window', w.mode, w.folded && 'folded']}
 				role="dialog"
 				aria-label={w.title}
 				style:z-index={1000 + w.z}
 				style:left={w.mode === 'full' ? null : `${w.rect.x}px`}
 				style:top={w.mode === 'full' ? null : `${w.rect.y}px`}
 				style:width={w.mode === 'full' ? null : `${w.rect.w}px`}
-				style:height={w.mode === 'full' ? null : `${w.rect.h}px`}
+				style:height={w.mode === 'full' || w.folded ? null : `${w.rect.h}px`}
 				onpointerdown={() => pageWindows.raise(w.id)}
 			>
 				<div
@@ -96,9 +101,10 @@
 					onpointermove={moved}
 					onpointerup={done}
 					onpointercancel={done}
-					ondblclick={(e) => !/** @type {Element} */ (e.target).closest('button, a') && pageWindows.setMode(w.id)}
+					ondblclick={(e) => !/** @type {Element} */ (e.target).closest('button, a') && (w.folded ? pageWindows.fold(w.id, false) : pageWindows.setMode(w.id))}
 				>
 					<span class="title">{w.title}</span>
+					<button type="button" title={w.folded ? 'Open the window out again' : 'Fold the window down to its tab'} aria-label={w.folded ? 'Open the window' : 'Fold to its tab'} aria-expanded={!w.folded} onclick={() => pageWindows.fold(w.id)}>{w.folded ? '▸' : '▾'}</button>
 					<button type="button" title={w.mode === 'full' ? 'An overlapping window' : 'Full frame'} aria-label={w.mode === 'full' ? 'Overlapping window' : 'Full frame'} onclick={() => pageWindows.setMode(w.id)}>{w.mode === 'full' ? '❐' : '⤢'}</button>
 					{#if w.origin?.show}
 						<button type="button" title={`Show where it came from: ${w.origin.label}`} aria-label="Show where it came from" onclick={() => w.origin?.show?.()}>⌖</button>
@@ -111,6 +117,7 @@
 					{/if}
 					<button type="button" class="close" title={w.origin?.back ? `Close: back into ${w.origin.label}` : 'Close'} aria-label="Close" onclick={() => pageWindows.close(w.id)}>✕</button>
 				</div>
+				<div class="body">
 				<div class="frame">
 					{#if w.url}
 						<iframe src={w.url} title={w.title}></iframe>
@@ -122,6 +129,7 @@
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<div class="grip" title="Drag to size the window" onpointerdown={(e) => start(e, w, 'size')} onpointermove={moved} onpointerup={done} onpointercancel={done}></div>
 				{/if}
+				</div>
 			</div>
 		{/each}
 	</div>
@@ -134,49 +142,81 @@
 		pointer-events: none;
 		z-index: 1000;
 	}
+	/* The window's box is only where it is: the tab and the body take the clicks, and the strip
+	   beside the tab is see-through and click-through. */
 	.page-window {
 		position: fixed;
-		pointer-events: auto;
+		pointer-events: none;
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
-		background: #000;
 		color: #d8e8d8;
-		border: 1px solid #3c6e3d;
-		box-shadow: 0 8px 30px rgb(0 0 0 / 0.6);
 		font: 14px/1.4 system-ui, sans-serif;
 		color-scheme: dark;
 	}
 	.page-window.full {
 		inset: 0;
-		border: 0;
-		box-shadow: none;
 	}
+	.tab,
+	.body {
+		pointer-events: auto;
+	}
+	/* A folder's tab, standing on the body's top edge: rounded at the top, open at the bottom, over
+	   the body's border so the two are one shape. As wide as its title and buttons, even past the
+	   window's edge. */
 	.tab {
+		position: relative;
+		z-index: 1;
 		flex: 0 0 auto;
 		align-self: flex-start;
+		width: max-content;
 		display: flex;
 		align-items: center;
 		gap: 2px;
-		max-width: calc(100% - 8px);
-		margin: -1px 0 0 -1px;
-		padding: 2px 4px 2px 10px;
+		margin-bottom: -1px;
+		padding: 2px 4px 3px 10px;
 		background: #17331a;
 		border: 1px solid #3c6e3d;
 		border-bottom: 0;
-		border-radius: 0 0 8px 0;
+		border-radius: 8px 8px 0 0;
 		cursor: grab;
 		user-select: none;
 		touch-action: none;
 	}
 	.full .tab {
-		margin: 0;
 		cursor: default;
+		border-left: 0;
+		border-top-left-radius: 0;
+	}
+	/* Folded down to its tab: the tab alone is the window, its icon. */
+	.folded .tab {
+		border-bottom: 1px solid #3c6e3d;
+		border-radius: 8px;
+		margin-bottom: 0;
+		padding-bottom: 2px;
+		box-shadow: 0 4px 14px rgb(0 0 0 / 0.55);
+	}
+	.body {
+		position: relative;
+		flex: 1 1 auto;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		background: #000;
+		border: 1px solid #3c6e3d;
+		box-shadow: 0 8px 30px rgb(0 0 0 / 0.6);
+	}
+	.full .body {
+		border-left: 0;
+		border-right: 0;
+		border-bottom: 0;
+		box-shadow: none;
+	}
+	.folded .body {
+		display: none;
 	}
 	.title {
-		overflow: hidden;
 		white-space: nowrap;
-		text-overflow: ellipsis;
 		font-weight: 600;
 		margin-right: 6px;
 	}
