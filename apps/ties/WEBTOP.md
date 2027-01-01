@@ -321,6 +321,13 @@ things. While a thing is dragged over a pie, the pie shows what dropping on each
 and an item that can't take it says why, as a disabled item does
 ([pie-menu-design](https://github.com/SimHacker/MicropolisCore/tree/main/packages/pie)).
 
+Dropping in a pie can also edit it. Drop a thing on any receptive item and the item takes it; drop
+it between items, in an empty slice, and it becomes a new item of the pie, one that opens or does
+that thing; drop a group of things there and they become a new submenu. So a pie is built by
+dropping things into it, the way Kando's editor builds pies, and what you drop stays a live
+reference or moves as the object itself, as everywhere in the webtop (take a reference or take an
+object, above).
+
 **5. A pie menu on the tab.** The tab's own commands in a pie, the same named commands as its buttons
 and keys: fold, full frame, move, size, back where it came from, close. Each button stays, for
 the people who want it.
