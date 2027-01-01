@@ -42,7 +42,18 @@ Le Musicologue, HyperCard with C drivers and sequencers for musicologists in 198
 - **Which circles?** Was she on nettime or the other mailing lists of the time? Was she associated with IRCAM in Paris, or STEIM in Amsterdam?
 - **Introductions.** [David Levitt](../david-levitt/), who did computational jazz with Minsky at MIT and visual music programming in Hookup, and [Paul Lamere](../paul-lamere/), of music recommendation and the Infinite Jukebox.
 - **Musical gas.** Don's [Musical Gas](../don-hopkins/musical-gas-granular-ca-synth.md) is a lattice-gas CA whose collisions fire grains of sound. Making it pleasing to the ear is a hard, interesting problem; his fart gas and laughing gas were the fun ones, and you could mix them in any proportion and at any pressure. Her FHP gas in MacCam-6 could sing the same way, and her music background is what the problem needs.
+- **MaCamusik meets Musical Gas.** Her plan to draw stencils over MAC•CAM and read melody, rhythm, velocity and duration from the automaton, and Don's gas whose collisions play grains, are two answers to the same question: how do you make a CA sound good? Trade them.
+- **MinSynth and MiniDrum.** Her pocket synth and drum pads in HyperTalk, played from the Machine Room's other machines over the wire service.
+- **The ear-training evaluator.** Le Musicologue compared a student's dictation with the score, a tree explored by recursion. What would it be now?
 - **Score analysis then and now.** Her XFCNs for a musicologist, beside what the Machine Room does with music today.
+
+## Her projects and Don's
+
+- **A museum of recovered HyperCard stacks.** She is naming one; the Machine Room has a HyperCard machine waiting for the Internet Archive's stacks. Build it together.
+- **One lookup table per cell.** Her CAM with a bank of tables and mutating rules, beside Don's CAM work and the Korz machines.
+- **A multitasking Forth and the GA144.** With [Mitch Bradley](../mitch-bradley/), who knows Forth inside out.
+- **Her book and Don's method.** *Mes aventures avec Claude*, "anti-slop and anti-anti-AI", beside Don's [Your Work in Files](../../YOUR-WORK-IN-FILES.md): two people writing openly about working with Claude.
+- **The Minitel trie.** She wants to rebuild her 1991 forest of letters for fun on a Sunday; the Machine Room has terminals and could give it a Minitel to run on.
 
 ## Stories
 

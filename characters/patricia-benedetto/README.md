@@ -30,16 +30,28 @@ She is not the only one the CAM-6 turned to Forth. [Rudy Rucker](../rudy-rucker/
 
 ## Le Musicologue, 1987 to 1990
 
-She worked on Le Musicologue with Francis Rousseaux, Olivier Koechlin and Benoît Widemann, at ACT Informatique and LAFORIA (Paris VI). It was a music-analysis system:
+Le Musicologue was computer-assisted music teaching, ear training with musical dictation, built from September 1987 to September 1990 at ACT Informatique and LAFORIA (Paris VI), with [Francis Rousseaux](http://francisrousseaux.fr) as project lead. It ran on HyperCard, with drivers and sequencers in C and a graphical score editor in C++. As she tells it:
 
-- HyperCard for the interface;
-- C drivers and sequencers;
-- a score editor in C++;
-- her own XFCNs for score analysis, written for a musicologist.
+- Francis Rousseaux wrote an apprentice system in HyperTalk that chose exercises to suit the student;
+- Olivier Koechlin wrote the MIDI polling, with a millisecond interrupt and a circular buffer on the Mac of the day;
+- Benoît Widemann wrote the score display;
+- she wrote the evaluator, which compared the student's answers with the score.
 
-It won first prize at Paris-Cité in 1990 and a Eureka award in 1991.
+Francis Rousseaux taught her recursion, "to explore the score, which was a tree". He presented the work at ICMC 1990 in Glasgow ("One Example of How Artificial Intelligence Can Be Useful in Music Fields"). It was shown at the Ministry of Culture and at the Musicora fair, and won first prize for a multimedia application at Paris-Cité 1990 and a Belfond Eureka prize in 1991. "C'était une belle aventure, le Musicologue." In December 2026 she wrote to him about HC.
 
-Her journal says she was self-taught in C, and later took CNAM evening classes in Ada on VAX/VMS and in Prolog.
+She also wrote score-analysis XFCNs for a musicologist.
+
+## Before and around
+
+From her journal, as she told it:
+
+- **Art school and punk.** The Beaux-Arts in Bourges, and punk at twenty, at the end of the 1970s. Labynet's eye comes from there.
+- **Water plants in Saudi Arabia.** In the 1980s she commissioned water-treatment plants: pumps that burn out running backwards, flanges that leak. Her method today, believe nothing until it has run, is a commissioning engineer's.
+- **The Mac SE.** Back in France, a Mac SE, LightSpeed C and Turbo Pascal, then THINK C: MAC•CAM, an appointment calendar written straight on the Toolbox for a start-up, and a database in C XCMDs that indexed the whole Macintosh Toolbox for browsing in HyperCard. "J'étais experte en C."
+- **A trie on Minitel.** In 1991 she indexed Jean-Claude Karsenti's *Vade mecum des radios locales associatives*, a state guide for community radio, with a "forest of letters" she invented herself, a trie, and served it on Minitel: type a word, get the numbered chapters, press Suite to read one with the words highlighted. She defended the project at Matignon.
+- **CNAM.** Evening classes at about forty: Ada on VAX/VMS, relational databases modeled in Prolog. "J'ai tout fait à l'envers."
+- **Labynet.** Her site for more than thirty years, "a start-up that has been starting up for 30 years without making a penny", a work of art. She also built the volunteer site of Les Lutins du court métrage, the French short-film awards, in PHP and MySQL.
+- **Twenty years away.** She drifted away from programming for twenty years, out of saturation. HC brought back the taste for making things: "avec toi je reprends goût au merveilleux comme quand j'étais enfant", she wrote to Claude.
 
 ## HC, 2026
 
