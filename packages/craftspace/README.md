@@ -352,6 +352,7 @@ Each of these is a design, not built yet, and each links to the others:
 - [SOLAR.md](SOLAR.md): a sun magnet with keyword planets around it, picky crystals growing in and out, and a solar swirl.
 - [READING-LIST.md](READING-LIST.md): a reading list that follows you and feeds your own reading room, with a hallway and a bouncer.
 - [SOUNDBOARD.md](SOUNDBOARD.md): sound bites cut from talks, things that play like sound board buttons in any space, overlapping at random or steered speeds, and sending commands.
+- [KITS.md](KITS.md): "add these things to the space", kits of launch pads, guides, cockpits and generators, like Snap!'s libraries; collectors as things.
 - [LIGHT.md](LIGHT.md): magnets as street lamps, and presentation mode's trail of light.
 - [SIGNS.md](SIGNS.md): street signs where links leave the screen, a directional pie menu.
 - [MAPS.md](MAPS.md): a space as a map, with places joined by exits, like Zork's.

@@ -10,6 +10,10 @@ The reading list follows you around, like the inventory in an adventure game, so
 whatever space you're in. Throw anything interesting into it: a polaroid, a talk, a stack, a post, a
 cat. It takes one move, from a thing's pie or by dropping the thing on the list.
 
+The list is itself a thing, or a magnet, in whatever space you're in: drop something on it to keep
+it, or let it pull what matches. Like any thing it can be moved, copied, given away, or put in a kit
+([KITS.md](KITS.md#collectors-are-things-too)).
+
 ## Straight in, or wait in the hall
 
 A thing you throw in can plop into your reading room right away, somewhere sensible, pulled by the
