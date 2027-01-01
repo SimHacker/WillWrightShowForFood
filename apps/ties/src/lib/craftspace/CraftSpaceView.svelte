@@ -709,7 +709,7 @@
 		// Each magnet is a solid disc, drawn over the things, so what it pulls never hides it
 		// (things gather around it, not on it), with its name above.
 		const magnetR = space.o.baseSize * space.o.magnetBody;
-		for (const m of space.magnets) {
+		space.magnets.forEach((m, i) => {
 			const sx = (m.position.x - cam.x) * cam.scale + W / 2;
 			const sy = (m.position.y - cam.y) * cam.scale + H / 2;
 			g.beginPath();
@@ -720,8 +720,17 @@
 			g.strokeStyle = m.params.enabled ? '#fff3a0' : '#a8842a';
 			g.lineWidth = 4;
 			g.stroke();
+			// Its letter, A to Z in the order the magnets were made, in the disc; its name above.
+			if (i < 26) {
+				g.fillStyle = m.params.enabled ? '#1a1400' : '#f0d890';
+				g.font = `bold ${Math.round(Math.max(14, Math.min(28, magnetR * cam.scale * 1.1)))}px system-ui, sans-serif`;
+				g.textBaseline = 'middle';
+				g.fillText(String.fromCharCode(65 + i), sx, sy + 1);
+				g.textBaseline = 'alphabetic';
+				g.font = 'bold 13px system-ui, sans-serif';
+			}
 			label(g, m.params.enabled ? m.search : `${m.search} (off)`, sx, sy - 24, 200, m.params.enabled ? '#ffd60a' : '#c9a24a');
-		}
+		});
 	}
 
 	/**

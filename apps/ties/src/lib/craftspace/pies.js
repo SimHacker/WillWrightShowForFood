@@ -422,8 +422,8 @@ export function spacePie(c) {
 function magnetsListItem(c) {
 	const ms = c.space.magnets;
 	if (!ms.length) return { label: 'Magnets', about: 'No magnets yet: make one with Magnet here', action: () => {} };
-	const items = ms.map((/** @type {any} */ m) => ({
-		label: m.params.enabled ? m.search : `${m.search} (off)`,
+	const items = ms.map((/** @type {any} */ m, /** @type {number} */ i) => ({
+		label: `${i < 26 ? String.fromCharCode(65 + i) + ' ' : ''}${m.params.enabled ? m.search : `${m.search} (off)`}`,
 		about: `${m.search}: center on it, switch it, or its pie`,
 		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: m.search }, [
 			{ label: 'Center', about: 'Fly to it', action: () => (c.center?.(m.position.x, m.position.y), c.wake()) },
