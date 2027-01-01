@@ -230,9 +230,6 @@ Each of these is a collection I've started and would like to grow with the Archi
 
 - **HyperSpace**, HyperCard stacks from the Archive's collection, playable in HC
   ([catalogs/hyperspace](../../catalogs/hyperspace/README.md)).
-- **AtkinsonSpace**, [Bill Atkinson](../bill-atkinson/)'s polaroids of the Lisa and Macintosh
-  user interface as it was designed
-  ([POLAROIDS.yml](../bill-atkinson/polaroids/POLAROIDS.yml)).
 - **CrackSpace**, crack screens as art and history, with the questions they raise
   ([catalogs/crackspace](../../catalogs/crackspace/README.md)).
 - **DemoSpace** and **HackSpace**, the demoscene and programming cultures
@@ -255,12 +252,25 @@ became The Sims. I was in the audience. I put the video on YouTube from Stanford
 the transcript by hand, and wrote an article around it with frames from the video
 ([the talk's sources](../will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/README.md)).
 
-That is the first rungs of a ladder every important talk can climb
+Those are the first rungs of a ladder every important talk can climb
 ([publishing a talk, all the way](../terry-winograd/media/SEMINAR-PUBLISHING.md)): copies and
 attribution, a transcript in sync with the video, a review, frames and slides, layers side by side.
 The top rung upcycles the old video into a live simulation: the simulation the speaker is showing
 runs beside the video, in step. Pause the talk and the game pauses. Take over at any moment and play
 on yourself.
+
+### AtkinsonSpace
+
+[Bill Atkinson](../bill-atkinson/) died in 2025. AtkinsonSpace starts with thirty polaroids he took
+of the Lisa's screen as he and the team designed it, with his captions in his own hand: the first
+scroll bar, menus moving from the bottom of the screen to the top, pull-downs, the dialog box,
+SketchPad, QuickDraw ([AtkinsonSpace](https://hyperties.org/machine/applications/lisa-polaroids/),
+[POLAROIDS.yml](../bill-atkinson/polaroids/POLAROIDS.yml)).
+
+The polaroids are a start, and there is much more to add. The first is his own HyperCard: the
+stacks that came with it, and the important stacks made with it, that you can open and run in the
+page beside the pictures. Some of HyperCard's own stacks are already there, with his talks.
+After that, MacPaint, QuickDraw, and the rest of his work, each running where it can.
 
 ### Tools anyone can use
 
