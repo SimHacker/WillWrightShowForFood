@@ -32,7 +32,9 @@ bug report for HC.
 ## Steps
 
 1. HyperSpace in CraftSpace, starting with HC's stacks.
-2. The Archive's HyperCard collection swept through HC-Web: which open, which run, pictures of
+2. The Archive's stacks opened in HC with no emulation, read out of their disk images; the
+   collection swept through HC-Web: which open, which run, pictures of
    their first cards.
-3. The emulated Mac as the second player, and the stack handoff between them.
+3. The emulated Mac as the second player, wrapping Infinite Mac, and the stack handoff between
+   them ([HYPERCARD-PLAYER.md, Next, soon](../../packages/cabinet/HYPERCARD-PLAYER.md#next-soon-don-1-january-2027)).
 4. The stories: who made the stacks, and what became of them.

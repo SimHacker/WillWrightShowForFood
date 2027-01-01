@@ -113,6 +113,26 @@ Machines / HyperCard.
 5. **A CraftSpace of the stacks**: thousands of them, by year, author, kind, with magnets, each
    card's picture its thumbnail.
 
+## Next, soon (Don, 1 January 2027)
+
+Two things make HyperSpace real, and they come before the rest of Phase 2:
+
+- **Wrap an existing Mac emulator.** [Infinite Mac](https://github.com/mihaip/infinite-mac),
+  Mihai Parparita's classic Mac OS in the browser, has Mini vMac, Basilisk II and SheepShaver built
+  as WebAssembly, is under the Apache 2.0 license, is kept up to date, and is made to be embedded
+  in other pages and controlled from them ([its embedding guide](https://infinitemac.org/embed-docs)).
+  Wrapped as a second player of the `hypercard` machine, with Apple's HyperCard on its disk, it is
+  the oracle beside HC-Web, and the player for stacks HC can't run yet.
+- **Run the Internet Archive's stacks in HC, with no emulation.** The Archive's HyperCard items
+  are stacks on Macintosh disk images, played today by booting a Mac in Mini vMac. Read the HFS
+  volume, take the stack out with its resource fork (its icons, sounds and XCMDs), and open it
+  straight in HC-Web, in a fraction of a second. Infinite Mac's own disk tools and Python's
+  `machfs` read HFS; a small reader in TypeScript could do it in the page, so any Archive item
+  opens in HC from its URL.
+
+Then each stack opens in HC-Web first and in the emulated Mac with one click, and the screen angel
+carries it between them ([above](#one-stack-moved-between-players-don-1-january-2027)).
+
 ## Phase 2: at home in the Machine Room
 
 - **Screen angels and pie menus**: the buttons of a stack as a pie; messages to the stack from the
