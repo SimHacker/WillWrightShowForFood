@@ -33,7 +33,7 @@ Don went on to build SimCity, the CAM-6 and much else in HyperLook, not Ruby.
 
 ## What it led to
 
-The double buffering Don designed for Ruby, and prototyped for TNT and in Raster Rap, led to his fancy double-buffered stack editor for HyperLook, which let you drag and edit a card's objects smoothly over everything around them. The editor is lost; these files are what survives of the idea.
+The double buffering Don designed for Ruby, and prototyped for TNT and in Raster Rap, led to his fancy double-buffered stack editor for HyperLook. The editor is lost; these files are what survives of the idea.
 
 ## What the Ruby team needed
 
