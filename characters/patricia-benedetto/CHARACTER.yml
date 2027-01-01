@@ -1,0 +1,54 @@
+# Patricia Benedetto: invitation portrayal. NOT Patricia Benedetto.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: patricia-benedetto
+name: "Patricia Benedetto"
+handle: cleobuline
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🐜"
+status: living
+real_being: true
+field: "Programmer in Paris: author of HC, a clean-room HyperCard for macOS and the web that opens original stacks; MAC•CAM Workshop (1990), a HyperCard cellular-automata lab with its own Forth; MacCam-6, CamX11 and cam-faceless, CAM machines after Toffoli and Margolus"
+home: characters/patricia-benedetto/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: false
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Don has not met her. Written from her own public work: her GitHub profile and READMEs, the journal in the HC repository (docs/carnet.md), the MAC•CAM manual (xcmd/maccam/LISEZMOI.md), her posts about HC on r/vintagecomputing, and Korben.info's write-up. Her repositories do not mention Don's work."
+  subject_rights: correction_edit_or_deletion_anytime
+
+bio:
+  summary: "Patricia Benedetto wrote MAC•CAM Workshop on a Mac SE in 1990: a HyperCard stack with a cellular-automata machine and a Forth compiler for its rules, written as XFCNs in THINK C, and chosen for the HyperCard Archive. She worked on Le Musicologue, a music-analysis system in HyperCard and C (1987 to 1990). In 2026, working with Claude, she wrote HC, a clean-room HyperCard that runs Apple's own Help stacks unchanged, is on the Mac App Store, and runs in the browser as HC-Web. MAC•CAM runs in it again, its XCMDs rebuilt in WebAssembly."
+
+sources:
+  github: https://github.com/cleobuline
+  web:
+    - http://labynet.fr
+    - https://hc.labynet.fr
+    - https://hc-web.labynet.fr
+    - https://github.com/cleobuline/hc
+    - https://github.com/cleobuline/hc/blob/main/docs/carnet.md
+    - https://github.com/cleobuline/hc/blob/main/xcmd/maccam/LISEZMOI.md
+    - https://github.com/cleobuline/hc/blob/main/xcmd/MANUAL.md
+    - https://github.com/cleobuline/maccam-6
+    - https://github.com/cleobuline/camX11
+    - https://github.com/cleobuline/cam-faceless
+    - https://github.com/cleobuline/micro-forth-assembly
+    - https://apps.apple.com/app/hc/id6827783201
+    - https://korben.info/hc-hypercard-mac.html
+    - https://www.youtube.com/shorts/3PsfD_9gNaA
+
+see_also:
+  - { path: README.md, why: "Who she is and what she made" }
+  - { path: invitation.md, why: "Draft invitation from Don: CAM-6, Forth, HyperCard and a wire service between WASM and JavaScript" }
+  - { path: ideas.md, why: "Things to build and talk about together" }
+  - { path: ../bill-atkinson/HYPERCARD.md, why: "Why HyperCard matters; HC-Web is in the Machine Room" }
+  - { path: ../../packages/cabinet/HYPERCARD-PLAYER.md, why: "The Machine Room's HyperCard machine, which plays HC-Web" }
+  - { path: ../tommaso-toffoli/, why: "Co-author of Cellular Automata Machines, the book both her CAMs and Don's follow" }
+  - { path: ../norman-margolus/, why: "The other author; Don's CAM6 demo for him" }
+  - { path: ../don-hopkins/, why: "Don's CAM6 in HyperLook and in JavaScript, with its own Forth layer" }

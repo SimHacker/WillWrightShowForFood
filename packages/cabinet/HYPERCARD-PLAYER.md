@@ -9,7 +9,7 @@ to [Bill Atkinson](../../characters/bill-atkinson/HYPERCARD.md), and something
 
 | Project | What it is | Runs original stacks? |
 |---|---|---|
-| **[HC](https://github.com/cleobuline/hc)**, Patricia Benedetto with Claude, since July 2026, MIT | A clean-room HyperCard in C99, for the Mac; **[HC-Web](https://hc-web.labynet.fr)** is the same kernel compiled to WebAssembly (about 750 KB) | **Yes**: Apple's binary format, 1987–1998, scripts as they are; 99.7% of the scripts in a corpus of real stacks accepted; behavior measured against HyperCard 2.4.1 in Basilisk II, more than 260 tests; XCMDs and XFCNs rebuilt in WebAssembly, sandboxed (WAMR); color as a superset |
+| **[HC](https://github.com/cleobuline/hc)**, [Patricia Benedetto](../../characters/patricia-benedetto/) with Claude, since July 2026, MIT | A clean-room HyperCard in C99, for the Mac; **[HC-Web](https://hc-web.labynet.fr)** is the same kernel compiled to WebAssembly (about 750 KB) | **Yes**: Apple's binary format, 1987–1998, scripts as they are; 99.7% of the scripts in a corpus of real stacks accepted; behavior measured against HyperCard 2.4.1 in Basilisk II, more than 260 tests; XCMDs and XFCNs rebuilt in WebAssembly, sandboxed (WAMR); color as a superset |
 | Emulation: the [Internet Archive's HyperCard collection](https://archive.org/details/hypercardstacks), [Infinite Mac](https://infinitemac.org) | The real HyperCard on an emulated Macintosh | Yes, in an emulated Mac |
 | [ViperCard](https://github.com/moltenform/vipercard), Ben Fisher, GPL 3 | An open source rewrite, in the browser | Not yet (an unfunded goal) |
 | [HyperCard Simulator](https://www.hcsimulator.com/) | A web app that says it imports stacks | Unknown; not open source |

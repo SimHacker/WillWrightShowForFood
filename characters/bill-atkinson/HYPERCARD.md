@@ -141,8 +141,8 @@ to it in 1992, and it runs again in the Machine Room, on an emulated SPARCstatio
 
 ## Try it
 
-The newest way needs no emulated Mac at all. [HC](https://github.com/cleobuline/hc), by Patricia
-Benedetto with Claude, is a careful clean-room HyperCard that opens the original stacks and runs
+The newest way needs no emulated Mac at all. [HC](https://github.com/cleobuline/hc), by [Patricia
+Benedetto](../patricia-benedetto/) with Claude, is a careful clean-room HyperCard that opens the original stacks and runs
 their scripts as they are, and [HC-Web](https://hc-web.labynet.fr) is its kernel in WebAssembly,
 in your browser. The Machine Room plans to build on it:
 [a HyperCard player, and then an editor](../../packages/cabinet/HYPERCARD-PLAYER.md).
