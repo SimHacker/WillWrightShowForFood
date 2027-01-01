@@ -10,7 +10,46 @@ Around the same demos, a guide: a Markdown document with each demo's full-size s
 icon, what it is, who made it, and how to run it, for the NeWS workstation cartridge. It goes on
 GitHub with the rest of the cabinet, and becomes a Patreon post.
 
-## The demos
+## What goes in
+
+Everything that ran on NeWS that we can get running, in six groups:
+
+1. **Sun's own demos**, the ones Sun shipped: OpenWindows' demos in `$OPENWINHOME/demo`, the TNT
+   sampler, pizzatool, Raster Rap, spider, the eyes, and the NeWS 1.1 demos on NeWS 1.1.
+2. **HyperLook's demos and applications**: its own demo stack, SimCity, the CAM-6 and Lava Lamp,
+   Happy, the Clocks, Flowers, and the Funtime builds you can edit.
+3. **Commercial products** of the time: FrameMaker 2.1 for NeWS, Altsys Virtuoso, Aldus's, and
+   any others that turn up.
+4. **The NeWS tape**, which Don curated at the University of Maryland from 1988 to 1991, lots of
+   other people's work: about 90 utilities, about 50 fun demos and games (boing, breakout, lander,
+   mandel, melt, psgammon, spirograph, square-limit, warhol, wallpaper, ...), and the applications
+   (newsdraw, paint, psterm, faces, popi, ...). It is in
+   [PieMenus/NeWS/news-tape](https://github.com/SimHacker/PieMenus/tree/master/NeWS/news-tape).
+5. **NeMACS**, UniPress Emacs with NeWS menus and pie menus, and the other Emacses' NeWS faces.
+6. **HyperTIES**, when it is recovered and reincarnated: on a Sun-3 emulator, as it ran on NeWS
+   1.1, or on the SPARCstation with Mitch Bradley's Sun Forth for SPARC (Forthmacs), which
+   HyperTIES's build needs ([NEWS-WORKBENCH.md](NEWS-WORKBENCH.md), Missing).
+
+Most of the tape is for NeWS 1.1 and OpenWindows 1 and 2, so much of it runs on the workstation's
+NeWS 1.1, or on OpenWindows 3 through the Lite package ([NEWS-HACKERS.md](NEWS-HACKERS.md)).
+Each program that runs gets a page in the stack; each that doesn't yet gets a note of why.
+
+## The people
+
+The tape is other people's work, and the stack and the guide credit every program to its author
+by name, with the tape's own notes on where it came from. Some of them are still Don's friends:
+
+- **Elizabeth Zwicky**: spirograph, wallpaper, wrappingpaper.
+- **Stan Switzer**: boing, catchme, display-face, ifs, kanji, pspyro, quine, runit, track, warhol,
+  the clocks, colors, graph, keysee, newsbomb, patternfill, blankscreen, and work on GNU Emacs's
+  NeWS interface.
+- **Josh Siegel**: strange, logo, mail-popup, newsbiff, pspp, scrolldata, stickem, zap, duper, and
+  more among the utilities.
+
+The rest are to look up, from the names in their files and the NeWS-makers archive, and to write
+to, with a link to their program running again in the browser.
+
+## The demos with recipes
 
 Each has a recipe in [recipes/news-workstation/](recipes/news-workstation/) already, or needs one.
 The recipe is what makes its thumbnail, its screenshot and its snapshot, so the stack and the
@@ -39,16 +78,22 @@ guide are remade by playing the recipes again.
 | Garnet, Lucid | Garnet's demos; Lucid's tools | `garnet`, `lucid` |
 | Mosaic, Netscape | the first browsers, on SunOS | `mosaic`, `netscape-1`, `netscape-4-61` |
 | Pizzatool | Sun's pizza ordering tool | `pizzatool` |
+| The TNT sampler, spider, OpenWindows' demos | Sun's own | to write |
+| The NeWS tape | a page each, as they run | to write, a recipe per group |
+| HyperTIES | when recovered | to write |
 
 Some run on NeWS 1.1 or in X with olwm rather than on OpenWindows 3 with owm; the stack's button
 says so, and launches what it can in the running session.
 
 ## Steps
 
-1. A recipe for each demo still without one, with a `shot` for its thumbnail and one full size.
-2. The guide, `NEWS-DEMOS-GUIDE.md` or in the cartridge's guide, written from those shots.
-3. The stack: a HyperLook stack, written as PostScript, one card per demo, its picture made from
+1. Which of the tape's programs run, on NeWS 1.1 or through Lite on OpenWindows 3: a probe
+   recipe per group of them, with a shot each.
+2. A recipe for each demo still without one, with a `shot` for its thumbnail and one full size.
+3. The guide, `NEWS-DEMOS-GUIDE.md` or in the cartridge's guide, written from those shots.
+4. The stack: a HyperLook stack, written as PostScript, one card per demo, its picture made from
    the thumbnail, its button running the demo's command. The launching shell commands are those
    the recipes type.
-4. The super demo snapshot: OpenWindows 3 up, HyperLook running the stack, saved by a recipe.
-5. The catalog entry, the upload, and a Patreon post.
+5. The super demo snapshot: OpenWindows 3 up, HyperLook running the stack, saved by a recipe.
+6. The catalog entry, the upload, and a Patreon post.
+7. Letters to the authors, with links to their programs running.
