@@ -24,6 +24,10 @@ The case to make, in one page: [The Machine Room for the Archive](machine-room-f
 (the Machine Room to bring the Archive's emulators together, HC for HyperCard, Korz where an
 emulator deserves rewriting).
 
+A proposal to raise after it, possibly for the Archive to fund: [Crack screens](crack-screens.md),
+a CraftSpace museum of the crackers' art over playable games, with recorded sessions you can take
+over.
+
 ## The topics, in the order to raise them
 
 1. **[The Archive](talk-archive.md).** What it takes for archive.org to host and run what the
