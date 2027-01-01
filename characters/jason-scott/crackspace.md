@@ -4,10 +4,10 @@ character_id: jason-scott
 public: true
 ---
 
-# Crack screens: a museum of the crackers' art, over playable games
+# CrackSpace: a museum of the crackers' art, over playable games
 
 *A proposal from Don Hopkins to raise with Jason Scott, the Internet Archive's software curator,
-possibly for the Archive to fund. TODO: nothing here is built. [The agenda](talk-agenda.md) ·
+and [Brewster Kahle](../brewster-kahle/), its founder, possibly for the Archive to fund. TODO: nothing here is built. [The agenda](talk-agenda.md) ·
 [The Machine Room for the Archive](machine-room-for-the-archive.md).*
 
 ## The idea
@@ -19,8 +19,35 @@ They are folk art of software, the way graffiti is of the city.
 
 Amsterdam's [STRAAT](https://straatmuseum.com/en), in a former shipyard welding hall on the NDSM wharf, shows street art and graffiti as art, with
 the artists' names and stories beside the work. This would do the same for crack screens: a
-CraftSpace collection of them, each one a thing you can look at, read about, and play, because
-behind every crack screen is the game it opened.
+CraftSpace collection of them, CrackSpace, each one a thing you can look at, read about, and
+play, because behind every crack screen is the game it opened.
+
+## Let Me Be Myself
+
+Over STRAAT's entrance is Eduardo Kobra's huge portrait of Anne Frank, painted in
+2016 on the old welding hall and titled with her own words, "Let me be myself"
+([STRAAT's page](https://straatmuseum.com/en/collection/let-me-be-myself),
+[Eduardo Kobra on Wikipedia](https://en.wikipedia.org/wiki/Eduardo_Kobra)).
+
+The building and the shipping containers all around it are there for graffiti artists to paint
+on, and they are covered in layer on layer of it. Other writers painted over the lower parts of
+Kobra's portrait, as far up as they could reach. Kobra was fine with it, as Don tells it:
+that is what graffiti artists are supposed to do. The wall is his, and it is
+everyone's, and the layers are the art too.
+
+That is the attitude CrackSpace is about. A cracker painted over a publisher's title screen, and
+other crackers painted over theirs; the layers are history. The museum keeps all of them, the
+original under the crack and the crack over the original, and lets each be itself.
+
+## What it raises
+
+CrackSpace is meant to raise the questions, as art should, and to talk about them in the open:
+piracy and preservation, who owns a dead program and who keeps it alive, what a museum may show
+and what an archive must keep, emulation and simulation and abstraction, and moving data between
+games, versions, platforms and apps. The Machine Room has this on its hands already: it unlocks
+dead software to keep it running, and says so
+([COPY-PROTECTION.md](../../packages/cabinet/COPY-PROTECTION.md)). A museum of crack screens
+hangs those questions on the wall.
 
 ## Two layers
 
@@ -61,7 +88,7 @@ Each recording has stills and a video for browsing, and the live session behind 
 
 ## For Jason
 
-- Would the Archive want this, as a collection and an exhibit, and would it fund the work?
+- Would the Archive, and Brewster, want this, as a collection and an exhibit, and would it fund the work?
 - Which collections to start from: the Archive's Apple ][ and C64 cracked software, the DOS
   collection, the Amiga?
 - How to credit crackers who are still anonymous, and how to invite the ones who aren't.

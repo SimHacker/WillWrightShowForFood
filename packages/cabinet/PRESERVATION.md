@@ -232,6 +232,11 @@ Verified in October 2026. The detail and sources are in
 The pattern is the same for most of them: a clear license, a project rather than a person, and an
 institution willing to be named as a partner.
 
+## Locked software
+
+Copy protection and license checks on dead software, what the Machine Room does about them and
+where the line is: [COPY-PROTECTION.md](COPY-PROTECTION.md).
+
 ## Unfinished work
 
 1. **A LICENSE file** at the root, matching what RIGHTS.md already declares. Don's decision; it

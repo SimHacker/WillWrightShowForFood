@@ -42,10 +42,12 @@ networking with everything else. So for HyperCard:
 - **HC-Web**, wrapped as it comes: the fastest way to play the original stacks today.
 - **The real HyperCard on an emulated Macintosh**: the oracle, for what nothing else runs yet.
 - **Other web players** as they mature, wrapped the same way, side by side.
-- **Our own**, later: a TypeScript player and editor built on the Machine Room's shared
-  infrastructure (the catalog, snapshots and tangent runs, pie menus, screen angels, CraftSpace,
-  the network), reading stacks with what HC has established, and checked against HC-Web and the
-  emulator card by card.
+- **Our own**, later: HyperLook on Noticias as the authoring tool, making stacks HC and the Mac
+  play, rather than a new HyperCard written from scratch
+  ([below](#hyperlook-on-noticias-as-hypercards-authoring-tool-don-1-january-2027)), on the
+  Machine Room's shared infrastructure (the catalog, snapshots and tangent runs, pie menus,
+  screen angels, CraftSpace, the network), and checked against HC-Web and the emulator card by
+  card.
 - **The stretch goal: a Korz HyperTalk JIT**, compiling HyperTalk handlers to JavaScript the
   browser's own JIT optimizes, as the Korz 6502 does for machine code
   ([KORZ-CPU.md](KORZ-CPU.md)): the message path, the card, background and stack hierarchy as the

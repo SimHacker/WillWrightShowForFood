@@ -38,6 +38,8 @@
 #                      the machine after make-tools.sh
 #   build.sh www       onto the system work image again, after make-apache.sh: the web site,
 #                      from the markdown in www/ (www.py), and httpd.conf
+#   build.sh ruby      onto the system work image again: Fake Fish and Raster Rap, in
+#                      /usr/local/news/ruby
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
 #   build.sh lisp      onto the system work image again: CMU Common Lisp 18a and Garnet 3.0's
@@ -446,6 +448,7 @@ system() {
 	lite
 	mail
 	apache
+	ruby
 
 	# The key generator for SimCity's later Unix versions; machine.sh compiles it. SunOS 4's cc
 	# is K&R: no // comments, no prototype in a definition.
@@ -972,6 +975,21 @@ lucid() {
 #   build.sh hidden        disks/news-workstation-hidden-work.hd: made from sunos414-src.hd the
 #                          first time, then OpenWindows 3.1's source and the .mountpoint put on it
 #   build.sh hiddenfinish  disks/news-workstation-hidden.hd, packed, and its .sha1
+# Don's Fake Fish (1991) and Raster Rap (1990), from Sun's Ruby project, adapted for OpenWindows
+# 3 (ruby/), with their pictures (ruby/media.py): OpenWindows' demo images and realxfishdb's fish
+# from the OpenWindows 3 tree, the fish with masks. In /usr/local/news/ruby: psh fakefish.ps,
+# sh rubyrap. Also onto a work image: build.sh ruby.
+ruby() {
+	local OW=$W/dl/ow3-src/repo/solaris2.1/ow
+	rm -rf "$T/ruby"
+	python3 "$HERE/ruby/media.py" "$OW" "$T/ruby"
+	cp "$HERE/ruby/fakefish.ps" "$HERE/ruby/rubyrap" "$HERE/ruby/README.md" "$T/ruby/"
+	chmod 755 "$T/ruby/rubyrap"
+	pack "$T/ruby" "$T/ruby.tar"
+	$U rm "$SYS" /usr/local/news/ruby 2>/dev/null || true
+	install_tar "$SYS" "$T/ruby.tar" /usr/local/news/ruby 0 10
+}
+
 hidden() {
 	local HID=$W/disks/news-workstation-hidden-work.hd OW=$W/dl/ow3-src/repo/solaris2.1/ow P="--part h"
 	[ -e "$HID" ] || cp -c "$W/disks/sunos414-src.hd" "$HID"
@@ -1005,6 +1023,6 @@ hiddenfinish() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid | hidden | hiddenfinish) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid|hidden|hiddenfinish" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | funtime | muds | lisp | emacs18 | lemacs | lucid | ruby | hidden | hiddenfinish) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|funtime|muds|lisp|emacs18|lemacs|lucid|ruby|hidden|hiddenfinish" >&2; exit 2 ;;
 esac
