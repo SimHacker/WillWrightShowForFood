@@ -19,3 +19,11 @@ card: /packs/hypercard/cards/maccam-forth.png
 showcase: 3
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+reviews:
+- by: don-hopkins
+  name: Don Hopkins
+  date: '2027-01-01'
+  text: Oh my god this is beautiful! A whole Forth manual with examples, all in French!
+  picture: /packs/hypercard/reviews/maccam-forth-pick.png
+  about_picture: 'The card "Usage de '','' ->PICK ,i ,j ,k": PICK and the loop indexes i, j and k defined
+    with 68000 code words laid down by the comma, and TEST1, n! for 1 to 7, run with Executer'
