@@ -105,6 +105,34 @@ Lists (a top ten, a guide's tour, someone's favorites) are the library's lists
 ([ACCOUNTS-AND-LIBRARY.md](ACCOUNTS-AND-LIBRARY.md#storage-and-the-library-in-it-proposed)),
 whose items can point at things by `(space, id)`.
 
+## Editing, together (Don, 1 January 2027)
+
+On top of the tables and their sync, hyperties.org gets:
+
+- **An admin browser and editor for Don**: every space and thing, searched, browsed, created,
+  edited and deleted, with its reviews, likes and runs, and a visualizer of the whole collection.
+  Each change goes back to the files in git through the push back.
+- **Editable spaces**: a CraftSpace page where a signed-in person with the right grant moves,
+  adds, tags and edits things in the space itself, sending each change through the web API.
+- **Multi-player spaces**: several people in one space at once, their changes and their movements
+  kept in step through the web API and WebRTC, as the Machine Room's rooms server does for
+  machines ([PLAYING-TOGETHER.md](../packages/cabinet/PLAYING-TOGETHER.md)). This is what it takes
+  to recreate SpaceCraft's QR codes, which let a phone join a big screen as a controller
+  ([FROM-SPACECRAFT.md](../packages/craftspace/FROM-SPACECRAFT.md#many-screens-and-many-hands)).
+
+### Identities and avatars
+
+A CraftSpace already has an avatar: the one that hops between items and flies through the space.
+In a shared space each connection gets one: a phone that scans the QR code, another tab, another
+person. Behind them is an **identity**, and one identity can drive any number of avatars at once,
+a big screen and a phone, say, or several phones in a game.
+
+- **Without signing in**: an anonymous identity, made in the browser and kept there, is enough to
+  join a space, fly an avatar and play, as the accounts design's first principle asks: nothing that
+  is safe to do anonymously needs an account.
+- **Signing in** joins that identity to an account, so its avatars, reviews, likes and runs become
+  the account's, and follow it to other browsers, without losing anything done before signing in.
+
 ## The first use
 
 Don's review of Alien Musk is the first review, in git in
@@ -122,3 +150,6 @@ are HyperSpace's stacks, from `packages/cabinet/hypercard/stacks/`.
 4. An API: a thing with its reviews, likes and runs; post a review or a like when signed in.
 5. The pages: a thing's page shows its reviews and likes, and a signed-in person adds their own.
 6. Export: a person's reviews, likes, things and runs as plain files, from their account page.
+7. The admin browser, editor and visualizer.
+8. Editable spaces, then multi-player spaces over WebRTC, with identities, avatars, and phones
+   joining by QR code.
