@@ -29,7 +29,7 @@ on the same files.
 | Commodore 64 | The 1541's `.d64` images | `src/c64/d64.ts`, through the same `Volume` interface |
 | SPARCstation | SunOS 4's UFS, read and write, from the Mac, machine stopped | [packages/sunos-ufs](../sunos-ufs/) |
 | PDP-10 | ITS's jobs, symbols and display; MacLisp's and MDL's objects in memory | `src/ka10/its-jobs.ts`, `its-symbols.ts`, `maclisp.ts`, `mdl.ts` |
-| PDP-7 | Pixie's ring structures, in memory and in listings | [packages/pixie](../pixie/) |
+| PDP-7 | PIXIE's ring structures, imported and exported every way they travel: photographed from the 18-bit core memory of the running machine, and relocated; the Titan link's wire format, the blocklet transfer with its stream heading, as words or 3 bytes a word; ring images as JSON or YAML; any graph document built into rings and read back out of them, as JSON or YAML, saved into an existing file without losing what the reader doesn't know; the outline of a ring structure as YAML; and adventure maps and the PSIBER paper's dictionary networks, from their PostScript sources and written back byte for byte | [packages/pixie](../pixie/): `image.ts` (core and the wire), `scene.ts` (`readRings`, whatever you have), `graph.ts` and `graph-ring.ts` (graphs, JSON, YAML, rings), `outline-yaml.ts`, `advent-ring.ts`, `psiber.ts` |
 
 ## What it needs
 
