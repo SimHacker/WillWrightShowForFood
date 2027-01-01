@@ -349,6 +349,7 @@ Each of these is a design, not built yet, and each links to the others:
 - [SPIKES.md](SPIKES.md): videos as things, a thing's own magnet as a tab, links as rubber bands,
   spikes that line things up and carry them like logistics.
 - [TRIPS.md](TRIPS.md): a dozen trips through blended spaces, from a line to every dimension at once, and flying through them.
+- [SOLAR.md](SOLAR.md): a sun magnet with keyword planets around it, picky crystals growing in and out, and a solar swirl.
 - [LIGHT.md](LIGHT.md): magnets as street lamps, and presentation mode's trail of light.
 - [SIGNS.md](SIGNS.md): street signs where links leave the screen, a directional pie menu.
 - [MAPS.md](MAPS.md): a space as a map, with places joined by exits, like Zork's.
