@@ -29,7 +29,11 @@ Don went on to build SimCity, the CAM-6 and much else in HyperLook, not Ruby.
 
 - [ruby-design.txt](ruby-design.txt) (December 1990): Don's design note, "Image Composition for Ruby". It composes complicated images off screen for smooth, double-buffered animation of an arbitrarily shaped, layered object among the card's other objects. The card's panel is normally transparent and unretained; for animation it is unmapped, made opaque and retained, and painted off screen. An underlay holds everything below the moving object, an overlay with a one-bit mask holds everything above it, and each frame is background, object, overlay, then copied to the screen. When the animation ends the panel goes back as if nothing happened.
 - [fakefish3.ps](fakefish3.ps) (February 1991): "fakefish.ps, Image Composition Demo, Don Hopkins", the working demo of that design for OpenWindows with TNT: ClassFakeCanvas, ClassFakePanel, the underlay and overlay canvases, and the overlay's clipping path made from its mask with `imagepath`.
-- [rubyrap](rubyrap) (November 1990): "Raster Rap", Sun's demo of NeWS image manipulation (scaling, rotation, skewing, clipping) with double buffering to make updates smooth, version 1.4 of 22 August 1990. It is a shell script that feeds its PostScript to `psh`. A "Show Buffers" button opens windows on the buffer canvases, so you can see the double buffering behind the scenes.
+- [rubyrap](rubyrap) (November 1990): Don's prototype of the Ruby design in Raster Rap, Sun's demo of NeWS image manipulation (scaling, rotation, skewing, clipping) with double buffering to make updates smooth, version 1.4 of 22 August 1990. It is a shell script that feeds its PostScript to `psh`. A "Show Buffers" button opens windows on the buffer canvases, so you can see the double buffering behind the scenes.
+
+## What it led to
+
+The double buffering Don designed for Ruby, and prototyped for TNT and in Raster Rap, led to his fancy double-buffered stack editor for HyperLook, which let you drag and edit a card's objects smoothly over everything around them. The editor is lost; these files are what survives of the idea.
 
 ## What the Ruby team needed
 
