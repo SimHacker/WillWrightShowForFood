@@ -10,6 +10,17 @@ public: true
 Archive use the Machine Room to bring its emulators together, and HC for HyperCard. Draft, not
 sent. [The agenda](talk-agenda.md) · [What it would take](talk-archive.md).*
 
+## The point
+
+An archive should not pick one emulator per machine. No single emulator can serve every purpose
+an archive has: historic preservation, showing the software in a museum, exploring it, live
+programming, instrumenting and analyzing it, integrating and networking it with everything else.
+Each emulator has its own goals and trade-offs.
+
+So the Machine Room runs several for each machine, and you switch to whichever plays what you
+want best: the same CPU, the same program, run more than one way. That is the case for the
+Archive using it, and the rest of this page is how it works.
+
 ## The short version
 
 The Archive already proved that software should play in the browser, one click from the

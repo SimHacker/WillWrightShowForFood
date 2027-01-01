@@ -517,6 +517,11 @@ async function finish(why) {
 		if (p.titan.text()) writeFileSync(join(out, `${n}-titan.txt`), p.titan.text());
 		if (p.simcities.text()) writeFileSync(join(out, `${n}-simcity.txt`), p.simcities.text());
 	}
+	// What each machine printed on its serial ports, for reading errors after the run.
+	for (const [n, t] of [["m0", ttya], ...peers.map((p) => [p.name, p.ttya])]) {
+		if (t.text) writeFileSync(join(out, `${n}-ttya.txt`), t.text);
+		if (t.textB) writeFileSync(join(out, `${n}-ttyb.txt`), t.textB);
+	}
 	writeFileSync(join(out, "report.yml"), stringify(report));
 	process.stderr.write(`\n${stringify(report)}`);
 	process.exit(failed ? 1 : 0);
