@@ -125,11 +125,37 @@ and it would give the Archive things a fast black box can't.
 - **Measurement.** Profiles of the guest program, not the emulator: where SimCity spends its
   frames, which blocks it compiles, lockstep runs that print the first instruction where two
   players disagree.
-- **Copy protection, answered.** The screen angel can answer a code-wheel or Red Sheet question
-  by itself, as it does for DOS SimCity, so the artifact is kept exactly as it shipped and still
-  plays.
 - **Upcycling**, microM8's word: the old program, untouched, given what it never had. Little
   Computer People gets buttons, a guide, and a way to carry the little person out to other games.
+
+## Copy protection and license checks
+
+Much of the software worth keeping is locked: code wheels, key disks, license servers, passwords
+a vendor read out over the phone for one machine's host ID. The companies that answered those
+phones are gone, and without them the software dies even when every byte survives. I've
+unlocked it, with Claude's help, and I think it's right to say so plainly.
+
+What the NeWS workstation does today:
+
+- **FrameMaker 2.1.** Frame gave out passwords by phone for a host ID. We read the check out of
+  the program and wrote [a generator](../../packages/cabinet/sparcstation/news-workstation/fmpasswd.py)
+  for the emulated machine's host ID.
+- **Altsys Virtuoso.** Its license server is bypassed by two changed branches, Tenox's patch, with
+  the 1993 binary kept beside it.
+- **SimCity for HyperLook.** DUX's license daemon and key generator are part of the artifact, and
+  the screen angel answers DOS SimCity's Red Sheet question itself, so the disk stays as it
+  shipped.
+- **Lucid's compilers and Energize.** Installed, but stopped at their FLEXlm license check. Lucid
+  went bankrupt in 1994; nobody can sell a key now.
+
+My line: unlocking is good when the vendor is gone or no longer sells or supports the software,
+when the original stays untouched beside the working copy, and when every change is written down
+where anyone can read it. It is wrong when it takes a sale from someone still selling. The law
+has come to a similar place: the Library of Congress's exemptions let libraries and archives get
+past access controls to preserve software that is no longer sold or supported, and the Archive
+itself asked for the first of them, in 2003. The Machine Room's way of doing it, answering the
+check from outside and keeping the patch as data, fits an archive: the artifact is preserved as
+it was, and it runs.
 
 ## What this asks of the Archive
 
