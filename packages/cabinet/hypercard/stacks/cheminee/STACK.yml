@@ -1,0 +1,20 @@
+# La cheminée: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: cheminee
+file: cheminee.stack
+title: La cheminée
+about: A wood fire in a fireplace, burning as a cellular automaton, with its sound
+group: ca
+by: Patricia Benedetto
+year: 2026
+topics:
+- cellular-automata
+- sound
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/cheminee.png
+showcase: 7
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

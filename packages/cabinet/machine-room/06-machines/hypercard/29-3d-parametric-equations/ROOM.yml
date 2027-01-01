@@ -1,0 +1,24 @@
+# 3D parametric equations: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/3d-parametric-equations/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-3d-parametric-equations
+name: HyperCard 3D parametric equations
+short: 3D parametric equations
+picture: /packs/hypercard/cards/3d-parametric-equations.png
+description: Alexander Thomas's ("Dr. Lex") stack that graphs curves from x(t), y(t) and z(t); it sat beside MAC•CAM
+  in HyperCard Archive vol. 1. A HyperCard stack by Alexander Thomas, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - alexander-thomas
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - math
+  - 3d
+  - hypercard-archive
+runs:
+  machine: hypercard
+  stack: 3d-parametric-equations

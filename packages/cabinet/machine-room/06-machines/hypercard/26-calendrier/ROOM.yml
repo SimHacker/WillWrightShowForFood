@@ -1,0 +1,25 @@
+# Calendrier: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/calendrier/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-calendrier
+name: HyperCard Calendrier
+short: Calendrier
+picture: /packs/hypercard/cards/calendrier.png
+description: 'The French Republican calendar: today''s date in it, its months and the thing each day is named for.
+  A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by
+  HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - calendar
+  - history
+runs:
+  machine: hypercard
+  stack: calendrier

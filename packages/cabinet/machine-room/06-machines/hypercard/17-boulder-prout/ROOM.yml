@@ -1,0 +1,26 @@
+# Boulder-Prout: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/boulder-prout/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-boulder-prout
+name: HyperCard Boulder-Prout
+short: Boulder-Prout
+picture: /packs/hypercard/cards/boulder-prout.png
+description: 'A Boulder Dash: dig for diamonds under falling boulders, in HyperTalk. A HyperCard stack made with
+  HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - arcade
+runs:
+  machine: hypercard
+  stack: boulder-prout
+also:
+- games

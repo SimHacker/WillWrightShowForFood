@@ -1,0 +1,18 @@
+# Des sliders dans HC: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: sliders
+file: Sliders.stack
+title: Des sliders dans HC
+about: 'HC''s sliders: red, green, blue, opacity and size of a shape, and a frequency'
+group: hc
+by: Patricia Benedetto
+year: 2026
+topics:
+- widgets
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/sliders.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

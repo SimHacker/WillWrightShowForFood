@@ -20,15 +20,550 @@ players:
     what: "The real HyperCard 2.x on a classic Macintosh in the browser: the oracle, for what HC-Web can't run yet and to compare"
     status: planned
 
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
+
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 stacks:
-  # HC's own stacks, built with HC-Web from HC's sources.
-  - { id: Home, file: Home.stack, player: hc-web, title: "HC's Home stack", about: "HC's Home stack: where everything starts" }
-  - { id: Tetris, file: Tetris.stack, player: hc-web, title: "Tetris, in HyperTalk", about: "Falling blocks, written in HyperTalk and played in HC" }
-  - { id: Arkaprout, file: Arkaprout.stack, player: hc-web, title: "Arkaprout", about: "A brick-breaking game in HyperTalk" }
-  - { id: Pendu, file: Pendu.stack, player: hc-web, title: "Le Pendu", about: "Hangman, the first game HC shipped" }
-  - { id: AlienMusk, file: AlienMusk.stack, player: hc-web, title: "Alien Musk", about: "He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk" }
-  - { id: MinSynth, file: MinSynth.stack, player: hc-web, title: "MinSynth", about: "A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard" }
-  - { id: MiniDrum, file: MiniDrum.stack, player: hc-web, title: "MiniDrum", about: "A drum machine: ten pads, sixteen steps, tempo and swing" }
-  - { id: Music, file: Music.stack, player: hc-web, title: "Music", about: "HC's music stack" }
-  - { id: SoundLessons, file: SoundLessons.stack, player: hc-web, title: "Sound lessons", about: "Lessons in HyperCard's sound commands" }
-  - { id: Dessins, file: Dessins.stack, player: hc-web, title: "Dessins", about: "HC's drawings" }
+- id: home
+  file: Home.stack
+  title: HC's Home stack
+  about: 'Where everything starts: the stacks HC ships, one click each'
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/home.png
+  player: hc-web
+  group_name: HC
+- id: maccam
+  file: MACCAM.stack
+  title: MAC•CAM Workshop
+  about: 'Patricia''s cellular automata machine of 1990, in the spirit of the CAM-6, running again unchanged: its
+    XFCNs rebuilt in WebAssembly'
+  group: ca
+  by: Patricia Benedetto
+  year: 1990
+  card: /packs/hypercard/cards/maccam.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: maccam-forth
+  file: MACCAM FORTH.stack
+  title: MAC•CAM FORTH tutorial
+  about: 'The FORTH that MAC•CAM''s rules are written in: chapters on words, arithmetic, recursion, the comma and
+    its 68000 code words, with advice'
+  group: ca
+  by: Patricia Benedetto
+  year: 1990
+  card: /packs/hypercard/cards/maccam-forth.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: maccam-help
+  file: Maccam Help.stack
+  title: MacCam Help
+  about: 'MAC•CAM''s manual in fourteen chapters, in French and English: the machine, the FORTH, the neighborhoods,
+    Moore, von Neumann and Margolus'
+  group: ca
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/maccam-help.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: special-short-maccam
+  file: Special short Maccam.stack
+  title: Special short MAC•CAM
+  about: 'MAC•CAM''s experiments, one card each: overflowing basins, ants, and new ones to make'
+  group: ca
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/special-short-maccam.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: pluie
+  file: Pluie.stack
+  title: Pluie
+  about: 'Rain on a pond: a girl with a red umbrella, and the raindrops'' ripples on the water as a cellular automaton,
+    with sound'
+  group: ca
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/pluie.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: cheminee
+  file: cheminee.stack
+  title: La cheminée
+  about: A wood fire in a fireplace, burning as a cellular automaton, with its sound
+  group: ca
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/cheminee.png
+  player: hc-web
+  group_name: MAC•CAM and cellular automata
+- id: surfaces
+  file: surfaces.stack
+  title: Surfaces
+  about: 'Parametric surfaces drawn in HyperTalk: a torus of shaded facets, your own equations in x(u,v), y(u,v),
+    z(u,v)'
+  group: math
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/surfaces.png
+  player: hc-web
+  group_name: Math and graphs
+- id: minsynth
+  file: MinSynth.stack
+  title: MinSynth
+  about: 'A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard. It began as a slider
+    on Christmas Day and ended as a mini Moog'
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/minsynth.png
+  player: hc-web
+  group_name: Music
+- id: minidrum
+  file: MiniDrum.stack
+  title: MiniDrum
+  about: 'A drum machine: ten pads, sixteen steps, tempo and swing, made for a drummer on Patricia''s IRC'
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/minidrum.png
+  player: hc-web
+  group_name: Music
+- id: rotators
+  file: Rotators.stack
+  title: Un oscillateur et son LFO
+  about: 'An oscillator and its LFO: frequency, volume, phase, timbre, tremolo and FM on knobs, the wave drawn live'
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/rotators.png
+  player: hc-web
+  group_name: Music
+- id: souris
+  file: Souris.stack
+  title: La souris xylophoniste
+  about: 'A mouse that plays the xylophone: click a bar or type, three octaves, and it plays a tune; its eyes follow
+    the bar it strikes'
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/souris.png
+  player: hc-web
+  group_name: Music
+- id: music
+  file: Music.stack
+  title: Music
+  about: HC's music stack
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/music.png
+  player: hc-web
+  group_name: Music
+- id: soundlessons
+  file: SoundLessons.stack
+  title: Sound lessons
+  about: Lessons in HyperCard's sound commands
+  group: music
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/soundlessons.png
+  player: hc-web
+  group_name: Music
+- id: gobe-prout
+  file: Gobe-Prout.stack
+  title: Gobe-Prout
+  about: 'A Pac-Man of Patricia''s own, in HyperTalk: her own maze, four ghosts that each hunt their own way'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/gobe-prout.png
+  player: hc-web
+  group_name: Games
+- id: lingot-prout
+  file: Lingot-Prout.stack
+  title: Lingot-Prout
+  about: 'A Lode Runner of her own: run, climb and dig for the gold, in HyperTalk'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/lingot-prout.png
+  player: hc-web
+  group_name: Games
+- id: boulder-prout
+  file: Boulder-Prout.stack
+  title: Boulder-Prout
+  about: 'A Boulder Dash: dig for diamonds under falling boulders, in HyperTalk'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/boulder-prout.png
+  player: hc-web
+  group_name: Games
+- id: astro-prout
+  file: Astro-Prout.stack
+  title: Astro-Prout
+  about: 'An Asteroids drawn with white-outlined polygon buttons: momentum, wraparound, a saucer and the heartbeat'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/astro-prout.png
+  player: hc-web
+  group_name: Games
+- id: pousse-prout
+  file: Pousse-Prout.stack
+  title: Pousse-Prout
+  about: 'A Sokoban: push the boxes onto their marks, with undo'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/pousse-prout.png
+  player: hc-web
+  group_name: Games
+- id: pinball
+  file: pinball.stack
+  title: Pinball
+  about: A pinball in plain HyperTalk, over a mermaid, with bumpers and flippers
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/pinball.png
+  player: hc-web
+  group_name: Games
+- id: tetris
+  file: Tetris.stack
+  title: Tetris, in HyperTalk
+  about: Falling blocks, written in HyperTalk
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/tetris.png
+  player: hc-web
+  group_name: Games
+- id: invaders
+  file: Invaders.stack
+  title: Invaders
+  about: Space invaders in HyperTalk
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/invaders.png
+  player: hc-web
+  group_name: Games
+- id: arkaprout
+  file: Arkaprout.stack
+  title: Arkaprout
+  about: A brick-breaking game in HyperTalk
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/arkaprout.png
+  player: hc-web
+  group_name: Games
+- id: alienmusk
+  file: AlienMusk.stack
+  title: Alien Musk
+  about: 'He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/alienmusk.png
+  player: hc-web
+  group_name: Games
+- id: pendu
+  file: Pendu.stack
+  title: Le Pendu
+  about: Hangman, the first game HC shipped
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/pendu.png
+  player: hc-web
+  group_name: Games
+- id: calendrier
+  file: Calendrier.stack
+  title: Calendrier
+  about: 'The French Republican calendar: today''s date in it, its months and the thing each day is named for'
+  group: math
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/calendrier.png
+  player: hc-web
+  group_name: Math and graphs
+- id: mondrian
+  file: Mondrian.stack
+  title: Mondrian
+  about: A Mondrian painted by script
+  group: art
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/mondrian.png
+  player: hc-web
+  group_name: Art
+- id: dessins
+  file: Dessins.stack
+  title: Dessins
+  about: HC's drawings
+  group: art
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/dessins.png
+  player: hc-web
+  group_name: Art
+- id: 3d-parametric-equations
+  file: 3D parametrics equations.stack
+  title: 3D parametric equations
+  about: Alexander Thomas's ("Dr. Lex") stack that graphs curves from x(t), y(t) and z(t); it sat beside MAC•CAM
+    in HyperCard Archive vol. 1
+  group: classics
+  by: Alexander Thomas
+  card: /packs/hypercard/cards/3d-parametric-equations.png
+  player: hc-web
+  group_name: Classics
+- id: hypercard-help
+  file: HyperCard Help.stack
+  title: HyperCard Help
+  about: Apple's own HyperCard Help, which runs in HC without a script changed
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/hypercard-help.png
+  player: hc-web
+  group_name: Classics
+- id: hypertalk-reference
+  file: HyperTalk Reference.stack
+  title: HyperTalk Reference
+  about: 'Apple''s HyperTalk Reference: every command, function and property'
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/hypertalk-reference.png
+  player: hc-web
+  group_name: Classics
+- id: hypertexte
+  file: Hypertexte.stack
+  title: Bienvenue dans HC
+  about: 'A hypertext welcome to HC, in French and English: 1987, your old stacks, HyperTalk, color, games'
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/hypertexte.png
+  player: hc-web
+  group_name: HC
+- id: champ-couleur
+  file: champ couleur.stack
+  title: Champ couleur
+  about: Fields in color
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/champ-couleur.png
+  player: hc-web
+  group_name: HC
+- id: demo
+  file: demo.stack
+  title: Demo
+  about: 'A list of demonstrations, one double-click each: calendar, popups, buttons, drawing, histogram, colors,
+    pie, torus, key test, icons'
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/demo.png
+  player: hc-web
+  group_name: HC
+- id: sliders
+  file: Sliders.stack
+  title: Des sliders dans HC
+  about: 'HC''s sliders: red, green, blue, opacity and size of a shape, and a frequency'
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/sliders.png
+  player: hc-web
+  group_name: HC
+- id: hc-help
+  file: HC Help.stack
+  title: HC Help
+  about: 'HC''s own help: what it adds to HyperCard, polygon buttons, colors, the keys held down, externals in WebAssembly,
+    MAC•CAM'
+  group: hc
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/hc-help.png
+  player: hc-web
+  group_name: HC
+- id: arka-prout
+  file: Arka-prout.stack
+  title: Arka-prout
+  about: Arkaprout, as HC.dmg ships it
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/arka-prout.png
+  player: hc-web
+  group_name: Games
+- id: briques
+  file: Briques.stack
+  title: Briques
+  about: 'A brick breaker: Q and D to move, Z or space to launch'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/briques.png
+  player: hc-web
+  group_name: Games
+- id: casse-briques
+  file: Casse-briques.stack
+  title: Casse-briques
+  about: A brick breaker
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/casse-briques.png
+  player: hc-web
+  group_name: Games
+- id: flipper
+  file: flipper.stack
+  title: Flipper
+  about: A pinball in HyperTalk
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/flipper.png
+  player: hc-web
+  group_name: Games
+- id: pinball-construction-set
+  file: Pinball Construction Set.stack
+  title: Pinball construction set
+  about: Build a pinball table of your own from parts, over the mermaid, and play it
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/pinball-construction-set.png
+  player: hc-web
+  group_name: Games
+- id: space-invaders
+  file: Space Invaders.stack
+  title: Space Invaders
+  about: Another Space Invaders
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/space-invaders.png
+  player: hc-web
+  group_name: Games
+- id: courbes
+  file: courbes.stack
+  title: Courbes
+  about: 'Functions graphed: after Dominic Yu''s original, in HC by Patricia'
+  group: math
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/courbes.png
+  player: hc-web
+  group_name: Math and graphs
+- id: graph-maker
+  file: Graph Maker.stack
+  title: Graph Maker
+  about: Bar, column and pie charts from a table
+  group: math
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/graph-maker.png
+  player: hc-web
+  group_name: Math and graphs
+- id: chameau
+  file: Chameau.stack
+  title: Chameau
+  about: 'A drawing stack: Chameau draws, Effacer clears'
+  group: art
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/chameau.png
+  player: hc-web
+  group_name: Art
+- id: paint-sphere
+  file: paint sphère.stack
+  title: Paint sphère
+  about: A shaded sphere painted by script
+  group: art
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/paint-sphere.png
+  player: hc-web
+  group_name: Art
+- id: help-extras
+  file: Help Extras.stack
+  title: Help Extras
+  about: Apple's Help Extras
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/help-extras.png
+  player: hc-web
+  group_name: Classics
+- id: readymade-buttons
+  file: Readymade Buttons.stack
+  title: Readymade Buttons
+  about: Apple's buttons to copy into your stacks
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/readymade-buttons.png
+  player: hc-web
+  group_name: Classics
+- id: readymade-fields
+  file: Readymade Fields.stack
+  title: Readymade Fields
+  about: Apple's fields to copy into your stacks
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/readymade-fields.png
+  player: hc-web
+  group_name: Classics
+- id: stack-templates
+  file: Stack Templates.stack
+  title: Stack Templates
+  about: Apple's templates for new stacks
+  group: classics
+  by: Apple
+  card: /packs/hypercard/cards/stack-templates.png
+  player: hc-web
+  group_name: Classics
+- id: files
+  file: files.stack
+  title: Files
+  about: Reading and writing files from a script
+  group: tests
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/files.png
+  player: hc-web
+  group_name: Tests
+- id: outils
+  file: outils.stack
+  title: Outils
+  about: HC's tools
+  group: tests
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/outils.png
+  player: hc-web
+  group_name: Tests
+- id: sort
+  file: sort.stack
+  title: Sort
+  about: Sorting cards and fields
+  group: tests
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/sort.png
+  player: hc-web
+  group_name: Tests
+- id: torture
+  file: torture.stack
+  title: Torture
+  about: HC's torture test of HyperTalk
+  group: tests
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/torture.png
+  player: hc-web
+  group_name: Tests

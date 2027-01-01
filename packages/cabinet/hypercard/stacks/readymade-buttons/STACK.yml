@@ -1,0 +1,18 @@
+# Readymade Buttons: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: readymade-buttons
+file: Readymade Buttons.stack
+title: Readymade Buttons
+about: Apple's buttons to copy into your stacks
+group: classics
+by: Apple
+topics:
+- apple
+- templates
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/readymade-buttons.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

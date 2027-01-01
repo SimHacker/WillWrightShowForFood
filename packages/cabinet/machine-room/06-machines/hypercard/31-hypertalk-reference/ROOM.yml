@@ -1,0 +1,23 @@
+# HyperTalk Reference: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hypertalk-reference/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hypertalk-reference
+name: HyperCard HyperTalk Reference
+short: HyperTalk Reference
+picture: /packs/hypercard/cards/hypertalk-reference.png
+description: 'Apple''s HyperTalk Reference: every command, function and property. A HyperCard stack by Apple, played
+  here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - apple
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - apple
+  - reference
+runs:
+  machine: hypercard
+  stack: hypertalk-reference

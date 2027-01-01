@@ -1,0 +1,20 @@
+# HyperTalk Reference: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: hypertalk-reference
+file: HyperTalk Reference.stack
+title: HyperTalk Reference
+about: 'Apple''s HyperTalk Reference: every command, function and property'
+group: classics
+by: Apple
+topics:
+- apple
+- hypertalk
+- reference
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/hypertalk-reference.png
+showcase: 31
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

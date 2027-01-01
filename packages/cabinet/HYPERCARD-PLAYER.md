@@ -146,6 +146,29 @@ themselves live on the server's data volume, served under `/packs/hypercard/`; t
 is the metadata. `STACKS.yml` is the index the machine page reads, made from the directories, with
 the players. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
 
+## Angelic controls: LiveCard's lesson (Don, 1 January 2027)
+
+Stacks were on the web once already. Chuck Shotton's MacHTTP, and WebSTAR after it, served the web
+from a Mac, and in 1996 Royal Software's LiveCard used HyperCard itself as a CGI behind them: it
+showed a stack's cards as compressed image maps with HTML form elements for its fields and
+buttons, translating between HTML, HTTP and HyperCard on the fly, so people could browse a stack,
+and add and change its data, from any browser ([TidBITS, July 1996](https://tidbits.com/1996/07/29/livecard-hits-the-web/),
+and Don on [Hacker News](https://news.ycombinator.com/item?id=7865263)). It was one of the first
+scriptable web authoring tools ordinary people and children could use.
+
+That is exactly what the Machine Room's screen angels do for Little Computer People and Zork: under
+the picture of the screen, ordinary HTML controls bound to what is on it. These angelic controls
+bring everything the browser gives for free: accessibility and screen readers, copy and paste,
+dictation, speech, password managers, translation, find in page. Retrofitting all of that into a
+stack's own drawn controls is hard.
+
+So for HC-Web: hot-synced controls below the card, one for each field and button on it, kept in
+step both ways. HC-Web exposes, over the WASM and JavaScript bridge, the card's parts and their
+values, so the page can peek and poke them and hear when they change, like Svelte 5's runes
+binding a value to the DOM. HC-Web already draws a stack's fields as HTML elements, which is a
+head start: they can be joined to the browser's accessibility tree as they are. Something to
+design with Patricia, and to show Chuck.
+
 ## Next, soon (Don, 1 January 2027)
 
 Two things make HyperSpace real, and they come before the rest of Phase 2:

@@ -47,6 +47,17 @@ Le Musicologue, HyperCard with C drivers and sequencers for musicologists in 198
 - **The ear-training evaluator.** Le Musicologue compared a student's dictation with the score, a tree explored by recursion. What would it be now?
 - **Score analysis then and now.** Her XFCNs for a musicologist, beside what the Machine Room does with music today.
 
+## Stacks on the web, then and now
+
+- **LiveCard and MacHTTP.** In 1996 LiveCard served HyperCard stacks on the web through Chuck
+  Shotton's MacHTTP and WebSTAR, as image maps with HTML form controls for their fields and
+  buttons. Don has talked it over with Chuck, a friend invited to WWSFF.
+- **Angelic controls for HC-Web.** The same idea, as the Machine Room's screen angels do it: HTML
+  controls below the card, bound both ways to its fields and buttons over the WASM/JS bridge, so a
+  stack gets accessibility, copy and paste, dictation, speech and password managers for free.
+  HC-Web already draws fields as HTML, a head start
+  ([HYPERCARD-PLAYER.md](../../packages/cabinet/HYPERCARD-PLAYER.md#angelic-controls-livecards-lesson-don-1-january-2027)).
+
 ## Her projects and Don's
 
 - **A museum of recovered HyperCard stacks.** She is naming one; the Machine Room has a HyperCard machine waiting for the Internet Archive's stacks. Build it together.

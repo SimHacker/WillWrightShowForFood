@@ -1,0 +1,25 @@
+# La souris xylophoniste: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/souris/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-souris
+name: HyperCard La souris xylophoniste
+short: La souris xylophoniste
+picture: /packs/hypercard/cards/souris.png
+description: 'A mouse that plays the xylophone: click a bar or type, three octaves, and it plays a tune; its eyes
+  follow the bar it strikes. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written
+  with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - sound
+runs:
+  machine: hypercard
+  stack: souris

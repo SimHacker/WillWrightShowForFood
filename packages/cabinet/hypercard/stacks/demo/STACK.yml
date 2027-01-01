@@ -1,0 +1,19 @@
+# Demo: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: demo
+file: demo.stack
+title: Demo
+about: 'A list of demonstrations, one double-click each: calendar, popups, buttons, drawing, histogram,
+  colors, pie, torus, key test, icons'
+group: hc
+by: Patricia Benedetto
+year: 2026
+topics:
+- demo
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/demo.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

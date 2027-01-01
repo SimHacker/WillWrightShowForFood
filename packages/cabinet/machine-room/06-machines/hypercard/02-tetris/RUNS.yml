@@ -1,3 +1,0 @@
-# Tetris, in HyperTalk: HC-Web opens Tetris.stack.
-
-runs: { machine: hypercard, stack: Tetris }

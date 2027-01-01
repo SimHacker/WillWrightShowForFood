@@ -1,0 +1,21 @@
+# MAC•CAM FORTH tutorial: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: maccam-forth
+file: MACCAM FORTH.stack
+title: MAC•CAM FORTH tutorial
+about: 'The FORTH that MAC•CAM''s rules are written in: chapters on words, arithmetic, recursion, the
+  comma and its 68000 code words, with advice'
+group: ca
+by: Patricia Benedetto
+year: 1990
+topics:
+- forth
+- cellular-automata
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/maccam-forth.png
+showcase: 3
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

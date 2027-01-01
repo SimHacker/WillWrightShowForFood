@@ -1,3 +1,0 @@
-# MinSynth: HC-Web opens MinSynth.stack.
-
-runs: { machine: hypercard, stack: MinSynth }

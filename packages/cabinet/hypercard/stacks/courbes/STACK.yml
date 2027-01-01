@@ -1,0 +1,19 @@
+# Courbes: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: courbes
+file: courbes.stack
+title: Courbes
+about: 'Functions graphed: after Dominic Yu''s original, in HC by Patricia'
+group: math
+by: Patricia Benedetto
+year: 2026
+topics:
+- math
+- graphs
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/courbes.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

@@ -30,15 +30,19 @@
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import stacksYaml from '../../../../../packages/cabinet/hypercard/STACKS.yml?raw';
 
-	/** @typedef {{ id: string, file: string, player: string, title: string, about: string }} Stack */
+	/** @typedef {{ id: string, file: string, player: string, title: string, about: string, group_name?: string, by?: string }} Stack */
 	/** @typedef {{ id: string, name: string, by?: string, what: string, source?: string, site?: string, license?: string, served?: string, status?: string }} Player */
 	const LIST = /** @type {{ stacks: Stack[], players: Player[] }} */ (loadYaml(stacksYaml));
 	const STACKS = LIST.stacks;
 	const PLAYERS = LIST.players;
+	/** The library in its groups, in the order STACKS.yml gives (library.py: the showcase first). */
+	const GROUPS = [...new Set(STACKS.map((s) => s.group_name ?? 'Stacks'))].map((name) => ({ name, stacks: STACKS.filter((s) => (s.group_name ?? 'Stacks') === name) }));
+	let filter = $state('');
+	const shown = (/** @type {Stack} */ s) => !filter || `${s.title} ${s.about} ${s.by ?? ''}`.toLowerCase().includes(filter.toLowerCase());
 
 	/** @type {{ entry?: { id?: string, runs?: { machine?: string, stack?: string } } }} */
 	let { entry } = $props();
-	let current = $state(untrack(() => entry?.runs?.stack ?? 'Home'));
+	let current = $state(untrack(() => entry?.runs?.stack ?? 'home'));
 	const stack = $derived(STACKS.find((s) => s.id === current) ?? STACKS[0]);
 	const player = $derived(PLAYERS.find((p) => p.id === stack.player) ?? PLAYERS[0]);
 
@@ -85,16 +89,22 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet stacksNode()}
-	<Outline id="{id}-stacks" opened move={outline.move} title="Stacks to play" hint="Every stack here, one click each, in this page">
-		<ul class="stacks">
-			{#each STACKS as s (s.id)}
-				<li class:on={s.id === current}>
-					<button type="button" onclick={() => ((current = s.id), focusScreen())}>{s.title}</button>
-					<span class="about">{s.about}</span>
-				</li>
-			{/each}
-		</ul>
-		<p class="note">Each opens in a fresh player. Click the card first, so the keys go to the stack. The Internet Archive's HyperCard stacks come next.</p>
+	<Outline id="{id}-stacks" opened move={outline.move} title="Stacks to play" hint="The whole library: every stack, one click each, in this page">
+		<input class="find" type="search" placeholder="Find a stack" bind:value={filter} aria-label="Find a stack" />
+		{#each GROUPS as g (g.name)}
+			{#if g.stacks.some(shown)}
+				<h4>{g.name}</h4>
+				<ul class="stacks">
+					{#each g.stacks.filter(shown) as s (s.id)}
+						<li class:on={s.id === current}>
+							<button type="button" onclick={() => ((current = s.id), focusScreen())}>{s.title}</button>
+							<span class="about">{s.about}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		{/each}
+		<p class="note">{STACKS.length} stacks. Each opens in a fresh player; click the card first, so the keys go to the stack. The Internet Archive's HyperCard stacks come next.</p>
 	</Outline>
 {/snippet}
 {#snippet playersNode()}
@@ -175,6 +185,15 @@
 		display: flex;
 		flex-direction: column;
 		margin-top: 0.6rem;
+	}
+	.find {
+		width: 100%;
+		box-sizing: border-box;
+		margin: 0 0 0.4em;
+	}
+	h4 {
+		margin: 0.6em 0 0.2em;
+		font-size: 0.85em;
 	}
 	.stacks {
 		margin: 0;

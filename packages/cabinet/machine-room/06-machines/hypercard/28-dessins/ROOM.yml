@@ -1,0 +1,23 @@
+# Dessins: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/dessins/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-dessins
+name: HyperCard Dessins
+short: Dessins
+picture: /packs/hypercard/cards/dessins.png
+description: HC's drawings. A HyperCard stack made with HC, Patricia Benedetto's clean-room HyperCard written with
+  Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+runs:
+  machine: hypercard
+  stack: dessins

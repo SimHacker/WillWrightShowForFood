@@ -1,0 +1,22 @@
+# MAC•CAM Workshop: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: maccam
+file: MACCAM.stack
+title: MAC•CAM Workshop
+about: 'Patricia''s cellular automata machine of 1990, in the spirit of the CAM-6, running again unchanged:
+  its XFCNs rebuilt in WebAssembly'
+group: ca
+by: Patricia Benedetto
+year: 1990
+topics:
+- cellular-automata
+- cam-6
+- forth
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/maccam.png
+showcase: 2
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

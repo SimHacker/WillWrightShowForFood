@@ -1,0 +1,21 @@
+# Astro-Prout: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: astro-prout
+file: Astro-Prout.stack
+title: Astro-Prout
+about: 'An Asteroids drawn with white-outlined polygon buttons: momentum, wraparound, a saucer and the
+  heartbeat'
+group: games
+by: Patricia Benedetto
+year: 2026
+topics:
+- game
+- arcade
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/astro-prout.png
+showcase: 18
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

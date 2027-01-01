@@ -1,0 +1,27 @@
+# Astro-Prout: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/astro-prout/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-astro-prout
+name: HyperCard Astro-Prout
+short: Astro-Prout
+picture: /packs/hypercard/cards/astro-prout.png
+description: 'An Asteroids drawn with white-outlined polygon buttons: momentum, wraparound, a saucer and the heartbeat.
+  A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by
+  HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - arcade
+runs:
+  machine: hypercard
+  stack: astro-prout
+also:
+- games

@@ -1,3 +1,0 @@
-# MiniDrum: HC-Web opens MiniDrum.stack.
-
-runs: { machine: hypercard, stack: MiniDrum }

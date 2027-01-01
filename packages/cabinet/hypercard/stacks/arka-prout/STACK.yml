@@ -1,0 +1,19 @@
+# Arka-prout: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: arka-prout
+file: Arka-prout.stack
+title: Arka-prout
+about: Arkaprout, as HC.dmg ships it
+group: games
+by: Patricia Benedetto
+year: 2026
+topics:
+- game
+- arcade
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/arka-prout.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

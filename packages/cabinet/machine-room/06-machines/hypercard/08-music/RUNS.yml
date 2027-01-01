@@ -1,3 +1,0 @@
-# Music: HC-Web opens Music.stack.
-
-runs: { machine: hypercard, stack: Music }

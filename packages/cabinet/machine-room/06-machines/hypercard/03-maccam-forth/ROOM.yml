@@ -1,0 +1,25 @@
+# MAC•CAM FORTH tutorial: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/maccam-forth/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-maccam-forth
+name: HyperCard MAC•CAM FORTH tutorial
+short: MAC•CAM FORTH tutorial
+picture: /packs/hypercard/cards/maccam-forth.png
+description: 'The FORTH that MAC•CAM''s rules are written in: chapters on words, arithmetic, recursion, the comma
+  and its 68000 code words, with advice. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard
+  written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 1990
+  topic:
+  - hypercard
+  - hypertalk
+  - forth
+  - cellular-automata
+runs:
+  machine: hypercard
+  stack: maccam-forth

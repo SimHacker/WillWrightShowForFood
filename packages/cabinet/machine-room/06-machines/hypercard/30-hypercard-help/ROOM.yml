@@ -1,0 +1,23 @@
+# HyperCard Help: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hypercard-help/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hypercard-help
+name: HyperCard HyperCard Help
+short: HyperCard Help
+picture: /packs/hypercard/cards/hypercard-help.png
+description: Apple's own HyperCard Help, which runs in HC without a script changed. A HyperCard stack by Apple,
+  played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - apple
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - apple
+  - help
+runs:
+  machine: hypercard
+  stack: hypercard-help

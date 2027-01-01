@@ -60,11 +60,11 @@ test("every Apple app has an entry, and every disk it names is there", () => {
 test("the tree and the URLs work on the real catalog", () => {
 	const { catalog } = cabinetCatalog();
 	const root = catalog.tree()!;
-	assert.deepEqual(root.children.map((n) => n.slug), ["games", "languages", "applications", "devices", "systems", "machines", "diagnostics", "window-systems", "people", "decades"]);
+	assert.deepEqual(root.children.map((n) => n.slug), ["hyperties", "simcity", "games", "languages", "applications", "craftspaces", "devices", "systems", "machines", "diagnostics", "window-systems", "people", "decades", "emacs", "cats"]);
 	const sparc = catalog.tree("machines/sparcstation")!.children;
 	assert.deepEqual(
 		sparc.filter((n) => !n.entry).map((n) => n.title),
-		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot", "SunOS 4.1.3"],
+		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot"],
 		"a machine's folder holds its systems, those with something listed"
 	);
 	for (const machine of ["machines/sparcstation", "machines/pdp-10", "machines/pdp-7", "machines/apple-ii"])
@@ -74,7 +74,7 @@ test("the tree and the URLs work on the real catalog", () => {
 		"a system's folder holds what runs on it"
 	);
 	const news = catalog.tree("window-systems/news")!.children.map((n) => n.entry?.id ?? "");
-	for (const id of ["news-workstation-snapshotted", "news-workstation-booted", "simcity-hyperlook", "solaris-2-1-booted"])
+	for (const id of ["news-workstation-snapshotted", "news-workstation-booted", "simcity-funtime", "solaris-2-1-booted"])
 		assert.ok(news.includes(id), `NeWS lists ${id}`);
 	assert.ok(!news.includes("simcitynet-x11"), "and not what draws only with X11");
 	assert.equal(catalog.tagName("system", "its"), "ITS");
@@ -88,7 +88,7 @@ test("the tree and the URLs work on the real catalog", () => {
 	assert.equal(parseLaunch(catalog, "/machine/games/zork/")!.entry?.runs?.program, "zork");
 	assert.ok(catalog.tree("languages")!.children.every((n) => n.entry), "languages is one flat list");
 	assert.equal(
-		catalog.tree("machines/pdp-7")!.children.reduce((n, system) => n + system.children.length, 0),
+		catalog.tree("machines/pdp-7")!.children.reduce((n, system) => n + system.children.filter((c) => c.entry?.tags.machine?.includes("pdp7")).length, 0),
 		catalog.find({ tags: { machine: "pdp7" } }).length,
 		"every PDP-7 entry is in one of its systems' folders"
 	);

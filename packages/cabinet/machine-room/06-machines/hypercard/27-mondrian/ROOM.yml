@@ -1,0 +1,24 @@
+# Mondrian: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/mondrian/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-mondrian
+name: HyperCard Mondrian
+short: Mondrian
+picture: /packs/hypercard/cards/mondrian.png
+description: A Mondrian painted by script. A HyperCard stack made with HC, Patricia Benedetto's clean-room HyperCard
+  written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+  - painting
+runs:
+  machine: hypercard
+  stack: mondrian

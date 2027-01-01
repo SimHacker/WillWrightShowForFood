@@ -1,0 +1,21 @@
+# 3D parametric equations: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: 3d-parametric-equations
+file: 3D parametrics equations.stack
+title: 3D parametric equations
+about: Alexander Thomas's ("Dr. Lex") stack that graphs curves from x(t), y(t) and z(t); it sat beside
+  MAC•CAM in HyperCard Archive vol. 1
+group: classics
+by: Alexander Thomas
+topics:
+- math
+- 3d
+- hypercard-archive
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/3d-parametric-equations.png
+showcase: 29
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

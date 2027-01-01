@@ -1,0 +1,26 @@
+# Pluie: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/pluie/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-pluie
+name: HyperCard Pluie
+short: Pluie
+picture: /packs/hypercard/cards/pluie.png
+description: 'Rain on a pond: a girl with a red umbrella, and the raindrops'' ripples on the water as a cellular
+  automaton, with sound. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with
+  Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - cellular-automata
+  - video
+  - sound
+runs:
+  machine: hypercard
+  stack: pluie

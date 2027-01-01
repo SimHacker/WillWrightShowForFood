@@ -1,0 +1,26 @@
+# MAC•CAM Workshop: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/maccam/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-maccam
+name: HyperCard MAC•CAM Workshop
+short: MAC•CAM Workshop
+picture: /packs/hypercard/cards/maccam.png
+description: 'Patricia''s cellular automata machine of 1990, in the spirit of the CAM-6, running again unchanged:
+  its XFCNs rebuilt in WebAssembly. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written
+  with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 1990
+  topic:
+  - hypercard
+  - hypertalk
+  - cellular-automata
+  - cam-6
+  - forth
+runs:
+  machine: hypercard
+  stack: maccam

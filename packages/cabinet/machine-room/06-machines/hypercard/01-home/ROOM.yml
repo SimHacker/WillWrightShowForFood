@@ -1,11 +1,13 @@
-# HC's Home stack: a HyperCard stack, a room of the Machine Room's catalog (packages/cabinet/hypercard/STACKS.yml).
+# HC's Home stack: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/home/),
+# written by packages/cabinet/hypercard/library.py.
 
 type: room
 id: hypercard-home
-name: 'HyperCard: HC''s Home stack'
+name: HyperCard HC's Home stack
 short: HC's Home stack
-description: 'HC''s Home stack: where everything starts. A HyperCard stack made with HC, Patricia Benedetto''s clean-room
-  HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+picture: /packs/hypercard/cards/home.png
+description: 'Where everything starts: the stacks HC ships, one click each. A HyperCard stack made with HC, Patricia
+  Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
 tags:
   by:
   - patricia-benedetto
@@ -15,3 +17,7 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - home
+runs:
+  machine: hypercard
+  stack: home

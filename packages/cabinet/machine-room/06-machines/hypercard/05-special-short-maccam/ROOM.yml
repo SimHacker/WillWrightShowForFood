@@ -1,0 +1,25 @@
+# Special short MAC•CAM: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/special-short-maccam/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-special-short-maccam
+name: HyperCard Special short MAC•CAM
+short: Special short MAC•CAM
+picture: /packs/hypercard/cards/special-short-maccam.png
+description: 'MAC•CAM''s experiments, one card each: overflowing basins, ants, and new ones to make. A HyperCard
+  stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s
+  kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - cellular-automata
+  - langtons-ant
+runs:
+  machine: hypercard
+  stack: special-short-maccam

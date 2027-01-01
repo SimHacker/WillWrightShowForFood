@@ -22,6 +22,18 @@ Each stack's card carries its author, its year, what it is, its pictures and the
 magnets pull by author, year, subject, kind (game, tutorial, art, reference) and which players
 run it.
 
+## Its first hundred
+
+HyperSpace starts with Patricia's 54 stacks, all of HC's, each tagged with her name, then about fifty
+classics from the Archive's collection, to reach a hundred:
+[CANDIDATES.yml](CANDIDATES.yml). The Archive has no curated best-of list, so the choice is ours:
+landmarks like CM Ralph's *Caper in the Castro* and the Miller brothers' *Forbidden Secrets from
+Beyond HyperCard*, hypertext literature from William Dickey and Stuart Moulthrop, bands' stacks,
+games, and stacks people are still making. Every stack is tagged generously (by, year, kind,
+subject, language, where it came from), so it is at home among CraftSpace's magnets. Underneath
+is the whole library, each stack with its own directory
+([HYPERCARD-PLAYER.md](../../packages/cabinet/HYPERCARD-PLAYER.md#stacks-like-floppy-disks-a-library-and-a-few-showcased-don-1-january-2027)).
+
 ## How it plays
 
 From [HYPERCARD-PLAYER.md](../../packages/cabinet/HYPERCARD-PLAYER.md): several players for each

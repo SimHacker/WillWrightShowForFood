@@ -1,0 +1,26 @@
+# Pinball: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/pinball/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-pinball
+name: HyperCard Pinball
+short: Pinball
+picture: /packs/hypercard/cards/pinball.png
+description: A pinball in plain HyperTalk, over a mermaid, with bumpers and flippers. A HyperCard stack made with
+  HC, Patricia Benedetto's clean-room HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - pinball
+runs:
+  machine: hypercard
+  stack: pinball
+also:
+- games

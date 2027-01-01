@@ -1,0 +1,26 @@
+# Le Pendu: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/pendu/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-pendu
+name: HyperCard Le Pendu
+short: Le Pendu
+picture: /packs/hypercard/cards/pendu.png
+description: Hangman, the first game HC shipped. A HyperCard stack made with HC, Patricia Benedetto's clean-room
+  HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - words
+runs:
+  machine: hypercard
+  stack: pendu
+also:
+- games

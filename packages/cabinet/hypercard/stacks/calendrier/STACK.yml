@@ -1,0 +1,21 @@
+# Calendrier: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: calendrier
+file: Calendrier.stack
+title: Calendrier
+about: 'The French Republican calendar: today''s date in it, its months and the thing each day is named
+  for'
+group: math
+by: Patricia Benedetto
+year: 2026
+topics:
+- calendar
+- history
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/calendrier.png
+showcase: 26
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

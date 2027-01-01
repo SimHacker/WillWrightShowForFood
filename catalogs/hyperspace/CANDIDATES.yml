@@ -1,0 +1,68 @@
+# Classic stacks for HyperSpace, from the Internet Archive's hypercardstacks collection (3,695 items,
+# started by Jason Scott in 2017; archive.org/details/hypercardstacks). The Archive has no curated
+# best-of list, so this is ours: chosen for history, for the people behind them, and for fun, from
+# the collection's most played items and its landmarks. Each item carries its stack as a MacBinary
+# .bin, which HC-Web opens directly, icons and sounds included. Next: fetch each, try it in HC-Web,
+# give it a directory in packages/cabinet/hypercard/stacks/, and tag it generously.
+#
+# ia: the Archive's identifier. why: what makes it worth showing.
+
+candidates:
+  # Landmarks and the people behind them
+  - { ia: hypercard_caper-in-the-castro, title: Caper in the Castro, by: CM Ralph, year: 1989, why: "A detective game set in San Francisco's Castro, thought to be the first LGBT video game; shareware for AIDS charities", topics: [game, adventure, lgbt, history] }
+  - { ia: hypercard_murder-on-main-street_2017-12-20, title: Murder on Main Street, by: CM Ralph, why: "CM Ralph's other mystery", topics: [game, adventure, mystery] }
+  - { ia: hypercard_beyondhc, title: Forbidden Secrets from Beyond HyperCard, by: [Rand Miller, Robyn Miller], year: 1990, why: "By the Miller brothers of Cyan, before Myst", topics: [cyan, myst, tutorial, history] }
+  - { ia: hypercard_inigo_gets_out, title: Inigo Gets Out, by: Amanda Goodenough, year: 1987, why: "An early hypertext picture story for children, from HyperCard's first year", topics: [children, hypertext, story] }
+  - { ia: hypercard-tenth-anniversary-stack-v101, title: HyperCard Tenth Anniversary Stack, by: Grant Hutchinson, year: 1997, why: "HyperCard's own history, told in a stack", topics: [history, hypercard] }
+  - { ia: hypercard_what_is_hypercard_2, title: "What is HyperCard? v2.3", by: Apple, year: 1998, why: "Apple's own introduction", topics: [apple, tutorial] }
+  - { ia: hypercard_cmu-tunnels, title: CMU Tunnels, by: Dennis Moul, year: 1988, why: "A map of Carnegie Mellon's steam tunnels: hacker lore in a stack", topics: [hacking, map, history] }
+  - { ia: hypercard_hypermacintalk, title: HyperMacintalk, by: Dennis C. DeMars, year: 1987, why: "Speech in HyperCard's first year", topics: [speech, macintalk] }
+  - { ia: hypercard_macintalkstack4, title: MacinTalk Stack v4.0, by: Nigel Perry, year: 1992, why: "The Mac talking, from a stack", topics: [speech, macintalk] }
+  - { ia: hypercard_zaum-gadget, title: Zaum Gadget, by: Amendant Hardiker, year: 1988, why: "Sound and word play, early", topics: [art, sound, words] }
+  - { ia: Shmoocon2019, title: Shmoocon 2019, by: Soldier of FORTRAN, why: "A hacker conference talk given as a HyperCard stack", topics: [hacking, talk] }
+  - { ia: hypercard_hyperhacker-v10, title: HyperHacker, by: Keith Anderson, year: 1995, why: "Hacking tools and lore of the time", topics: [hacking] }
+  # Hypertext, literature and the net
+  - { ia: william_dickey_hyperpoems_volume_1, title: "HyperPoems, Volume 1", by: William H. Dickey, why: "Hypertext poetry by an award-winning poet, recovered and published in 2020", topics: [poetry, hypertext, literature] }
+  - { ia: william_dickey_hyperpoems_volume_2, title: "HyperPoems, Volume 2", by: William H. Dickey, why: "The second volume", topics: [poetry, hypertext, literature] }
+  - { ia: hypercard_dreamtime-a-hypertext, title: "Dreamtime: A Hypertext", by: Stuart Moulthrop, year: 1992, why: "By the author of Victory Garden, a pioneer of hypertext fiction", topics: [hypertext, literature] }
+  - { ia: hypercard_the-hacker-crackdown, title: The Hacker Crackdown, by: Bruce Sterling, year: 1995, why: "Sterling's book on the 1990 crackdown, as a stack", topics: [hacking, book, history, cyberpunk] }
+  - { ia: hypercard_beyond-cyberpunk, title: Beyond Cyberpunk!, by: [Gareth Branwyn, Peter Sugarman], year: 1991, why: "A hypertext guide to cyberpunk culture", topics: [cyberpunk, hypertext, culture] }
+  - { ia: dracula-hypercard-novel, title: Dracula, by: Bram Stoker, year: 1995, why: "A novel as a stack", topics: [book, literature] }
+  - { ia: mark-twain---300-quotations, title: "Mark Twain: 300 quotations", by: Richard Wanderman, year: 1996, why: "Quotations, browsed", topics: [quotations, literature] }
+  - { ia: hypercard_in-cerca-di-fortuna, title: In cerca di fortuna, by: Enrico Colombini, why: "By the Italian interactive fiction pioneer", topics: [game, interactive-fiction, italian] }
+  # Music and art
+  - { ia: hypercard_john-henry-sampler, title: John Henry (Sampler), by: They Might Be Giants, year: 1994, why: "A band's album sampler as a stack", topics: [music, band] }
+  - { ia: hypercard_pere-ubu, title: Pere Ubu, by: David Thomas, year: 1994, why: "The band's own stack", topics: [music, band] }
+  - { ia: hypercard_obliquestrategies, title: Oblique Strategies, by: Brian Eno, why: "Eno and Peter Schmidt's cards for breaking creative blocks", topics: [art, music, cards] }
+  - { ia: hypercard_music-composition, title: Music Composition, by: Dennis E. Henley, year: 1993, why: "Composing in HyperCard", topics: [music] }
+  - { ia: hypercard_cheapsequencersit, title: CheapSequencer, by: Tree Frog Studio, year: 1989, why: "A sequencer in a stack", topics: [music, sequencer] }
+  - { ia: hypercard_midi-metronome, title: Midi Metronome, year: 1994, why: "MIDI from HyperCard", topics: [music, midi] }
+  - { ia: hypercard_the-complete-works-of-mozart-, title: The Complete Works of Mozart, by: Kevin Harris, year: 1993, why: "A catalog of Mozart's works", topics: [music, reference] }
+  - { ia: hypercard_hyper-animator-20, title: Hyper Animator 2.0, by: Jared Schiffman, year: 1995, why: "Animation in a stack", topics: [animation, art] }
+  - { ia: hypercard_origami, title: Origami, by: Eric Lease Morgan, year: 1994, why: "Folding, step by step", topics: [art, craft, tutorial] }
+  # Games
+  - { ia: hyperbattleship, title: HyperBattleship, by: Claris, year: 1991, why: "Battleship from Claris, who sold HyperCard", topics: [game, claris] }
+  - { ia: hypercard_dark-castle-stack, title: Dark Castle Stack, year: 1990, why: "A tribute to the Mac classic", topics: [game] }
+  - { ia: hypercard_royal-game-of-ur, title: Royal Game of Ur, by: _SDGOL_, year: 2021, why: "The oldest board game, in a stack made in 2021", topics: [game, board-game, history] }
+  - { ia: hypercard_hyper-wordle, title: Hyper-Wordle, by: _SDGOL_, year: 2022, why: "Wordle, made in HyperCard in 2022", topics: [game, words] }
+  - { ia: hypercard_evegame, title: EVE, by: Piero Campanini, year: 1993, why: "An adventure", topics: [game, adventure] }
+  - { ia: hypercard_survival, title: Survival, by: Clint Hollingsworth, year: 1995, why: "A survival game", topics: [game] }
+  - { ia: hypercard_sokobanleveleditor, title: Sokoban Level Editor, by: Franz Stadler, year: 1997, why: "Sokoban with its editor, beside Pousse-Prout", topics: [game, puzzle, editor] }
+  - { ia: hypercard_mortal-wombat-ii, title: Mortal Wombat II, by: James Silva, year: 1995, why: "A parody fighting game", topics: [game, parody] }
+  # Made with HyperCard lately
+  - { ia: hypercard_neuroblast-cyberdelia, title: "NEUROBLAST: Cyberdelia", by: James Sime, year: 2023, why: "A diskzine made in HyperCard in 2023", topics: [zine, cyberpunk, art] }
+  - { ia: hypercard_neuroblast-hypercard-diskzine, title: NEUROBLAST HyperCard DiskZine, by: James Sime, year: 2023, why: "The diskzine's other issue", topics: [zine, art] }
+  - { ia: hypercard_foul-airs, title: Foul Airs, by: whtrbt, year: 2020, why: "Made in 2020", topics: [art] }
+  # Reference, learning and tools
+  - { ia: hypercard_unix-in-a-nutshell, title: Unix in a Nutshell, year: 1988, why: "Unix, looked up from a Mac", topics: [unix, reference, programming] }
+  - { ia: hypercard_thinkcfromscratch, title: Think C/C++ From Scratch, by: Ralph Gonzalez, year: 1994, why: "Learning C on the Mac, the THINK C Patricia used", topics: [programming, tutorial, c] }
+  - { ia: hypercard_turbonotes1, title: TurboNotes, by: Slava Pestov, year: 1996, why: "By Slava Pestov, later the creator of the Factor language", topics: [notes, programming] }
+  - { ia: hypercard_usgs---teaching-earth-science, title: "USGS: Teaching Earth Science", year: 1998, why: "The US Geological Survey teaching in stacks", topics: [science, education, geology] }
+  - { ia: hypercard_chem-graphics-iisit, title: Chem Graphics II, by: Ron LeMay, year: 1993, why: "Chemistry drawn", topics: [science, chemistry] }
+  - { ia: hypercard_apple-service-source-may-1993, title: Apple Service Source, by: Apple, year: 1993, why: "Apple's repair manual for its Macs, as stacks", topics: [apple, reference, hardware] }
+  - { ia: hypercard_azteccalendar, title: Aztec Calendar, year: 1996, why: "Beside Patricia's French Republican calendar", topics: [calendar, history] }
+  - { ia: hypercard_klingondictionary, title: Klingon Dictionary, by: Ingo Hellwege, year: 1996, why: "A dictionary of Klingon", topics: [language, star-trek] }
+  - { ia: hypercard_fantasylanguagecreat1, title: Fantasy Language Creator, by: Dan Zappone, year: 1994, why: "Invent a language", topics: [language, writing] }
+  - { ia: hypercard_japanesekanjiflashcard, title: Japanese Kanji Flashcards, by: Charles I. Kelly, year: 1996, why: "Learning kanji", topics: [language, japanese, education] }
+  - { ia: hypercard_random-sentences, title: Random Sentences, by: Charles Kelly, year: 1993, why: "Generated sentences", topics: [language, words] }
+  - { ia: hypercard_greyhawk-weather-generator, title: Greyhawk Weather Generator, by: Michael Eilon, year: 1996, why: "A Dungeons and Dragons tool", topics: [rpg, tools] }

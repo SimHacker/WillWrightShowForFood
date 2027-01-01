@@ -1,0 +1,21 @@
+# MinSynth: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: minsynth
+file: MinSynth.stack
+title: MinSynth
+about: 'A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard. It began as
+  a slider on Christmas Day and ended as a mini Moog'
+group: music
+by: Patricia Benedetto
+year: 2026
+topics:
+- music
+- synthesizer
+players:
+- hc-web
+from: HC's web stacks, built from its source
+card: /packs/hypercard/cards/minsynth.png
+showcase: 9
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

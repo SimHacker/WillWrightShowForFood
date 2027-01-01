@@ -1,0 +1,25 @@
+# MacCam Help: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/maccam-help/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-maccam-help
+name: HyperCard MacCam Help
+short: MacCam Help
+picture: /packs/hypercard/cards/maccam-help.png
+description: 'MAC•CAM''s manual in fourteen chapters, in French and English: the machine, the FORTH, the neighborhoods,
+  Moore, von Neumann and Margolus. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written
+  with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - cellular-automata
+  - manual
+runs:
+  machine: hypercard
+  stack: maccam-help

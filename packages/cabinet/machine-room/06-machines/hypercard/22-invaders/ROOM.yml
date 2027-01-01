@@ -1,0 +1,26 @@
+# Invaders: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/invaders/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-invaders
+name: HyperCard Invaders
+short: Invaders
+picture: /packs/hypercard/cards/invaders.png
+description: Space invaders in HyperTalk. A HyperCard stack made with HC, Patricia Benedetto's clean-room HyperCard
+  written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - arcade
+runs:
+  machine: hypercard
+  stack: invaders
+also:
+- games

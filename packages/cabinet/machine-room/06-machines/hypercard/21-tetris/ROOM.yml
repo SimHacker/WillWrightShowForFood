@@ -1,0 +1,25 @@
+# Tetris, in HyperTalk: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/tetris/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-tetris
+name: HyperCard Tetris, in HyperTalk
+short: Tetris, in HyperTalk
+picture: /packs/hypercard/cards/tetris.png
+description: Falling blocks, written in HyperTalk. A HyperCard stack made with HC, Patricia Benedetto's clean-room
+  HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+runs:
+  machine: hypercard
+  stack: tetris
+also:
+- games

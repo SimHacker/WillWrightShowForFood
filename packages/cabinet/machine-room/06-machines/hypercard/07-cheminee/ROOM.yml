@@ -1,0 +1,25 @@
+# La cheminée: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/cheminee/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-cheminee
+name: HyperCard La cheminée
+short: La cheminée
+picture: /packs/hypercard/cards/cheminee.png
+description: A wood fire in a fireplace, burning as a cellular automaton, with its sound. A HyperCard stack made
+  with HC, Patricia Benedetto's clean-room HyperCard written with Claude, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - cellular-automata
+  - sound
+runs:
+  machine: hypercard
+  stack: cheminee

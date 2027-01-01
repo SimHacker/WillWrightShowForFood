@@ -1,0 +1,19 @@
+# Flipper: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: flipper
+file: flipper.stack
+title: Flipper
+about: A pinball in HyperTalk
+group: games
+by: Patricia Benedetto
+year: 2026
+topics:
+- game
+- pinball
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/flipper.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

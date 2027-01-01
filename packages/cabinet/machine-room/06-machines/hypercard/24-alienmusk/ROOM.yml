@@ -1,0 +1,28 @@
+# Alien Musk: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/alienmusk/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-alienmusk
+name: HyperCard Alien Musk
+short: Alien Musk
+picture: /packs/hypercard/cards/alienmusk.png
+description: 'He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk. A
+  HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web,
+  HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - arcade
+  - parody
+runs:
+  machine: hypercard
+  stack: alienmusk
+also:
+- games

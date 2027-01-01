@@ -1,0 +1,25 @@
+# MiniDrum: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/minidrum/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-minidrum
+name: HyperCard MiniDrum
+short: MiniDrum
+picture: /packs/hypercard/cards/minidrum.png
+description: 'A drum machine: ten pads, sixteen steps, tempo and swing, made for a drummer on Patricia''s IRC. A
+  HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web,
+  HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - drums
+runs:
+  machine: hypercard
+  stack: minidrum

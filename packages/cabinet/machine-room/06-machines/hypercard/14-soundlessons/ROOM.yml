@@ -1,0 +1,25 @@
+# Sound lessons: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/soundlessons/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-soundlessons
+name: HyperCard Sound lessons
+short: Sound lessons
+picture: /packs/hypercard/cards/soundlessons.png
+description: Lessons in HyperCard's sound commands. A HyperCard stack made with HC, Patricia Benedetto's clean-room
+  HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - sound
+  - tutorial
+runs:
+  machine: hypercard
+  stack: soundlessons

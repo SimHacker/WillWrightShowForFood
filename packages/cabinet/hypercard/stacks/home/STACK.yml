@@ -1,0 +1,19 @@
+# HC's Home stack: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: home
+file: Home.stack
+title: HC's Home stack
+about: 'Where everything starts: the stacks HC ships, one click each'
+group: hc
+by: Patricia Benedetto
+year: 2026
+topics:
+- home
+players:
+- hc-web
+from: HC's web stacks, built from its source
+card: /packs/hypercard/cards/home.png
+showcase: 1
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

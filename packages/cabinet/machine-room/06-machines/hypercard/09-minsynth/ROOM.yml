@@ -1,0 +1,25 @@
+# MinSynth: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/minsynth/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-minsynth
+name: HyperCard MinSynth
+short: MinSynth
+picture: /packs/hypercard/cards/minsynth.png
+description: 'A pocket synth: shape a wave with knobs and sliders, then play it on the keyboard. It began as a slider
+  on Christmas Day and ended as a mini Moog. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard
+  written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - synthesizer
+runs:
+  machine: hypercard
+  stack: minsynth

@@ -1,0 +1,19 @@
+# Space Invaders: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: space-invaders
+file: Space Invaders.stack
+title: Space Invaders
+about: Another Space Invaders
+group: games
+by: Patricia Benedetto
+year: 2026
+topics:
+- game
+- arcade
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/space-invaders.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

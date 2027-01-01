@@ -1,0 +1,18 @@
+# Outils: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: outils
+file: outils.stack
+title: Outils
+about: HC's tools
+group: tests
+by: Patricia Benedetto
+year: 2026
+topics:
+- tools
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/outils.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

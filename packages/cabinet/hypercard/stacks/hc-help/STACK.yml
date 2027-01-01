@@ -1,0 +1,19 @@
+# HC Help: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: hc-help
+file: HC Help.stack
+title: HC Help
+about: 'HC''s own help: what it adds to HyperCard, polygon buttons, colors, the keys held down, externals
+  in WebAssembly, MAC•CAM'
+group: hc
+by: Patricia Benedetto
+year: 2026
+topics:
+- help
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/hc-help.png
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

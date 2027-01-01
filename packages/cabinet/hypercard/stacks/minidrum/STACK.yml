@@ -1,0 +1,20 @@
+# MiniDrum: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: minidrum
+file: MiniDrum.stack
+title: MiniDrum
+about: 'A drum machine: ten pads, sixteen steps, tempo and swing, made for a drummer on Patricia''s IRC'
+group: music
+by: Patricia Benedetto
+year: 2026
+topics:
+- music
+- drums
+players:
+- hc-web
+from: HC's web stacks, built from its source
+card: /packs/hypercard/cards/minidrum.png
+showcase: 10
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

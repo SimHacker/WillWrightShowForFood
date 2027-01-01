@@ -1,0 +1,21 @@
+# La souris xylophoniste: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: souris
+file: Souris.stack
+title: La souris xylophoniste
+about: 'A mouse that plays the xylophone: click a bar or type, three octaves, and it plays a tune; its
+  eyes follow the bar it strikes'
+group: music
+by: Patricia Benedetto
+year: 2026
+topics:
+- music
+- sound
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/souris.png
+showcase: 12
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

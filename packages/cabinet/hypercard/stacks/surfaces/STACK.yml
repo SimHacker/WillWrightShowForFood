@@ -1,0 +1,22 @@
+# Surfaces: a stack of the Machine Room's HyperCard library (packages/cabinet/HYPERCARD-PLAYER.md).
+# This directory gathers what is known about it: metadata, card pictures, keywords, links, notes.
+
+id: surfaces
+file: surfaces.stack
+title: Surfaces
+about: 'Parametric surfaces drawn in HyperTalk: a torus of shaded facets, your own equations in x(u,v),
+  y(u,v), z(u,v)'
+group: math
+by: Patricia Benedetto
+year: 2026
+topics:
+- math
+- 3d
+- graphics
+players:
+- hc-web
+from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
+card: /packs/hypercard/cards/surfaces.png
+showcase: 8
+notes:
+- Opens in HC-Web with no errors (1 January 2027).

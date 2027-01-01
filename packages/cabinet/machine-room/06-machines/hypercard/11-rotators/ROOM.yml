@@ -1,0 +1,25 @@
+# Un oscillateur et son LFO: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/rotators/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-rotators
+name: HyperCard Un oscillateur et son LFO
+short: Un oscillateur et son LFO
+picture: /packs/hypercard/cards/rotators.png
+description: 'An oscillator and its LFO: frequency, volume, phase, timbre, tremolo and FM on knobs, the wave drawn
+  live. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here
+  by HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - synthesizer
+runs:
+  machine: hypercard
+  stack: rotators

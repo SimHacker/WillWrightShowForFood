@@ -1,0 +1,23 @@
+# Music: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/music/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-music
+name: HyperCard Music
+short: Music
+picture: /packs/hypercard/cards/music.png
+description: HC's music stack. A HyperCard stack made with HC, Patricia Benedetto's clean-room HyperCard written
+  with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+runs:
+  machine: hypercard
+  stack: music

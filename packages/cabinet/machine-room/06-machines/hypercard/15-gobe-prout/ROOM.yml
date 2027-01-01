@@ -1,0 +1,27 @@
+# Gobe-Prout: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/gobe-prout/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-gobe-prout
+name: HyperCard Gobe-Prout
+short: Gobe-Prout
+picture: /packs/hypercard/cards/gobe-prout.png
+description: 'A Pac-Man of Patricia''s own, in HyperTalk: her own maze, four ghosts that each hunt their own way.
+  A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by
+  HC-Web, HC''s kernel in WebAssembly.'
+tags:
+  by:
+  - patricia-benedetto
+  machine: hypercard
+  system: hypercard
+  year: 2026
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - arcade
+runs:
+  machine: hypercard
+  stack: gobe-prout
+also:
+- games

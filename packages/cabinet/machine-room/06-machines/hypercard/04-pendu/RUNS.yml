@@ -1,3 +1,0 @@
-# Le Pendu: HC-Web opens Pendu.stack.
-
-runs: { machine: hypercard, stack: Pendu }
