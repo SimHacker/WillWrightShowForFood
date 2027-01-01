@@ -1,4 +1,4 @@
-# The NeWS demo stack (plan, Don, 1 January 2027)
+# NeWSSpace: the NeWS demo stack (plan, Don, 1 January 2027)
 
 One snapshot of the NeWS workstation with every demo on it, opened from one HyperLook stack:
 a page per demo, with its thumbnail, a line about it, and a button that launches it. HyperLook
@@ -9,6 +9,33 @@ like nemacs and FrameMaker."
 Around the same demos, a guide: a Markdown document with each demo's full-size screenshot and
 icon, what it is, who made it, and how to run it, for the NeWS workstation cartridge. It goes on
 GitHub with the rest of the cabinet, and becomes a Patreon post.
+
+NeWSSpace is its name among the Machine Room's collections (MachineSpace, SciFiSpace, CatSpace,
+CrackSpace, DemoSpace, HackSpace): all the NeWS demos, and much better than the root menu for
+finding and starting them.
+
+## The catalog rendered into a stack
+
+The demos' catalog, the same data the Machine Room's catalog and the guide are made from, is
+rendered into PostScript and loaded into the stack as a stack-level global: every demo's title,
+description, category, keywords, author, pictures, links, and the command that launches it.
+
+Everything that presents it is written by hand in HyperLook, with PostScript scripts and
+HyperLook's components: backgrounds and cards for the categories, lists of demos, a card for each
+demo with its description, pictures and keywords, searching, and links between them, and the
+buttons that launch the demos.
+
+When demos are added, turning the crank regenerates the data file only. The hand-written
+backgrounds, cards, objects and scripts are not touched; they read the new data and show it. So
+the stack grows with the catalog, and its design is kept.
+
+## A TNT Warehouse, for pie menus
+
+HyperLook's Object Warehouse is a template stack of objects you drag into your own stacks
+(`Warehouse.stack`, [hyperlook-funtime/EDITOR.md](news-workstation/hyperlook-funtime/EDITOR.md)).
+A TNT Warehouse would do the same for The NeWS Toolkit's components, wrapped as HyperLook
+objects: Don's pie menus, OPEN LOOK sliders, buttons, settings and the rest. NeWSSpace's stack uses
+it first, so the demo catalog is browsed with pie menus.
 
 ## What goes in
 
@@ -91,9 +118,9 @@ says so, and launches what it can in the running session.
    recipe per group of them, with a shot each.
 2. A recipe for each demo still without one, with a `shot` for its thumbnail and one full size.
 3. The guide, `NEWS-DEMOS-GUIDE.md` or in the cartridge's guide, written from those shots.
-4. The stack: a HyperLook stack, written as PostScript, one card per demo, its picture made from
-   the thumbnail, its button running the demo's command. The launching shell commands are those
-   the recipes type.
+4. The stack: the catalog rendered as a PostScript data file, loaded as a stack-level global; the
+   hand-written HyperLook backgrounds, cards and scripts that present it, with search and links;
+   the launching commands are those the recipes type. The TNT Warehouse, with pie menus, for it.
 5. The super demo snapshot: OpenWindows 3 up, HyperLook running the stack, saved by a recipe.
 6. The catalog entry, the upload, and a Patreon post.
 7. Letters to the authors, with links to their programs running.
