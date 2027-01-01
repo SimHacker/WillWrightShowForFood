@@ -2,13 +2,16 @@
 
 Things to build and talk about with Patricia, from her work and Don's. See [README.md](README.md) for who she is and [invitation.md](invitation.md) for the draft letter.
 
-## Two CAMs side by side
+## Cooking together: trading rules
 
-- **One rule, two machines.** Run the same rule in MAC•CAM in HC-Web and in Don's [CAM6](https://github.com/SimHacker/CAM6), in one Machine Room page, stepping together.
-- **Three Forths.** Compare her 1990 MAC•CAM Forth, her newer CAM-Forth in MacCam-6, and the Forth layer in Don's CAM6. Which words did each need, and why?
-- **The book's listings.** MacCam-6 runs the 1987 Forth listings from *Cellular Automata Machines*. Run them in Don's CAM6 too, and check the results match step by step.
-- **Brian's Brain, the FHP gas, reversible rules.** The bestiary both of them have built, with Toffoli and Margolus invited to watch.
-- **Tom Toffoli's own Forth.** Don kept the original CAM-6 Forth screens. Set them beside MAC•CAM's Forth and CAM-Forth, word by word.
+Not a contest. More like Julia Child and Jacques Pépin in their kitchen: two cooks who learned from the same book, each showing the other their own dishes and tricks, and making a feast together.
+
+- **Trade rules.** Her bestiary and Don's, each rule brought over and tried in the other's machine, in one Machine Room page. What does MAC•CAM do with Don's rules, and CAM6 with hers?
+- **Show each other's kitchens.** The features only one of them has: her FHP gas, reversible rules and pseudo-hexagonal neighborhood; Don's zooming views, lava lamp, pie menus and the HyperLook stacks around the machine.
+- **Three Forths, and Tom's.** Her 1990 MAC•CAM Forth, her CAM-Forth in MacCam-6, the Forth layer in Don's CAM6, and Tom Toffoli's original CAM-6 Forth screens, which Don kept. What each needed, and the tricks each found.
+- **The book's listings.** MacCam-6 runs the 1987 Forth listings from *Cellular Automata Machines*. Cook them in CAM6 too.
+- **The book, made playable.** [Norman Margolus](../norman-margolus/) has given Don permission to take chapters of *Cellular Automata Machines* and make fun, educational web versions of them, with his own text explaining them. Patricia, who knows the book this well, is the ideal partner: chapter by chapter, with the rules running live beside the text, in English and in French.
+- **Brian's Brain, the FHP gas, reversible rules.** The dishes both of them love, served for Toffoli and Margolus.
 - **The CAM-6 as a Forth teacher.** It made Forth programmers of Patricia, of Don, and of [Rudy Rucker](../rudy-rucker/), who learned it in 1987 because "if I needed to know Forth to see cellular automata, then by God I'd know Forth" ([CelLab manual](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)). A conversation with all three.
 - **Ants.** Langton's ant, Worms, and the ants she watched as a child: the talk she already plans.
 
@@ -31,9 +34,19 @@ Things to build and talk about with Patricia, from her work and Don's. See [READ
 - **Emulator, interpreter or simulator?** A visitor to #labynet called HC-Web an emulator; she said it is an interpreter, with no 68000 and no Apple code, keeping HyperCard's time in ticks. Don asks the same of his CAM6: an emulator of a simulator. A good conversation for the room.
 - **Video in cards.** Her new release puts masked video in a card. Cards that show Machine Room videos, or CAM fields as live video.
 
+## Music
+
+Le Musicologue, HyperCard with C drivers and sequencers for musicologists in 1987, opens a whole other conversation.
+
+- **Which tools?** Did she use Max, or later Max/MSP? Does she remember AntiOPR?
+- **Which circles?** Was she on nettime or the other mailing lists of the time? Was she associated with IRCAM in Paris, or STEIM in Amsterdam?
+- **Introductions.** [David Levitt](../david-levitt/), who did computational jazz with Minsky at MIT and visual music programming in Hookup, and [Paul Lamere](../paul-lamere/), of music recommendation and the Infinite Jukebox.
+- **Score analysis then and now.** Her XFCNs for a musicologist, beside what the Machine Room does with music today.
+
 ## Stories
 
 - **Le Musicologue.** HyperCard, C drivers and a C++ score editor for musicologists in 1987, and its prizes.
 - **Working with Claude.** Her four months on HC, the clean-room method of measuring HyperCard in Basilisk II, and the Reddit readers who dismissed it. Don works the same way, and both could say what the collaboration is like.
+- **Bringing old software back.** Her second Reddit post: her 1990s stack back to life on a 2026 Mac, its 68000 XFCNs running as sandboxed WebAssembly, and an offer to restore other people's old apps the same way. That is exactly what Don does in the Machine Room, recreating the environment old software ran on. His HyperLook CAM is the perfect parallel to her MAC•CAM.
 - **Self-taught in C.** Her path from the Mac SE and THINK C to CNAM's evening classes, and back to the same stack thirty-six years later.
 - **Emergence.** Her line from 1990: numbers make things emerge that the rules don't predict. A conversation about that with Don, Toffoli and Margolus.

@@ -41,7 +41,11 @@ I run the [HyperTIES Machine Room](https://hyperties.org/machine/), a museum of 
 
 HC-Web is already its HyperCard player, built from your repository at a pinned commit, credited to you and to Claude, with your MIT license beside it. It plays your Home stack, Tetris, Arkaprout and the others. An emulated Mac with Apple's HyperCard can later run beside it as a reference.
 
-I'd like MAC•CAM to be the centerpiece: your 1990 stack running next to my CAM6, the same rules on both. And I saw pluie.stack, video in a card through a mask: beautiful.
+I'd like MAC•CAM to be the centerpiece. I'd love for us to trade rules, yours in my CAM6 and mine in MAC•CAM, and show each other the tricks our machines have that the other's doesn't: two cooks from the same cookbook making a feast together. And I saw pluie.stack, video in a card through a mask: beautiful.
+
+## The book, made playable
+
+Norman Margolus has given me permission to take chapters of *Cellular Automata Machines* and make fun, educational web versions of them, even with his own text explaining them. I can't think of a better partner for that than you. Would you like to work on it with me, chapter by chapter, with the rules running live beside the text, in English and in French?
 
 ## A bridge between WASM and JavaScript
 
@@ -61,6 +65,10 @@ For HC it would mean:
 - two stacks in two windows, or a stack and my CAM6, talking to each other.
 
 Nothing else comes close to what you've done, and it's something I really need. I'd like to collaborate with you, improve it, and build on top of it. If you like the idea, I'd be glad to write the bridge with you and send you pull requests, so HC stays yours and it fits the way HC works.
+
+## Music
+
+And Le Musicologue! We have a lot to talk about. Did you use Max, or Max/MSP? Do you remember AntiOPR? Were you on nettime, or around IRCAM or STEIM? I'd love to introduce you to my friends David Levitt, who made computational jazz with Marvin Minsky at MIT, and Paul Lamere, who made the Infinite Jukebox.
 
 ## A conversation
 
