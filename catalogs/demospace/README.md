@@ -4,7 +4,7 @@
 
 DemoSpace is the CraftSpace collection for demos: the demoscene's, and demos as performances,
 live graphics and music played by a person, recorded, and played back. It sits beside
-[CrackSpace](../crack-space/README.md), since many crackers became demoscene artists, and beside
+[CrackSpace](../crackspace/README.md), since many crackers became demoscene artists, and beside
 the Machine Room, whose machines the demos run on.
 
 What holds it together is recording and playback. A performance in DemoSpace is not a video: it

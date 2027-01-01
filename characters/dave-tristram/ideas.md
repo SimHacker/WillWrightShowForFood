@@ -78,4 +78,4 @@ Public stub only: [`sources/live-canvas-effects-stub.md`](sources/live-canvas-ef
 
 Electropaint recreated in TypeScript, the same bouncing sliders, recording and playback compatible
 with its classic event journals, in DemoSpace, beside VitaMoo and the cellular automata machines:
-[catalogs/demo-space](../../catalogs/demo-space/README.md).
+[catalogs/demospace](../../catalogs/demospace/README.md).

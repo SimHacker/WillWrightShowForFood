@@ -4,8 +4,8 @@
 the space and the adventure are not built yet.*
 
 HackSpace is the CraftSpace collection about programming and hacking: the machines, networks and
-programs hackers lived in, and how they got there. It sits beside [DemoSpace](../demo-space/README.md)
-and [CrackSpace](../crack-space/README.md), which are about what hackers made of games and demos;
+programs hackers lived in, and how they got there. It sits beside [DemoSpace](../demospace/README.md)
+and [CrackSpace](../crackspace/README.md), which are about what hackers made of games and demos;
 HackSpace is about the places and the code.
 
 ## What is in it
