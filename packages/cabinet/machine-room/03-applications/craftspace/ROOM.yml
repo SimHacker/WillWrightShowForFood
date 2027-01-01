@@ -2,7 +2,7 @@
 
 type: room
 id: craftspace
-name: CraftSpace, the catalog as a space
+name: "MachineSpace: the Machine Room's catalog as a space"
 description: "The Machine Room's catalog as pictures on a plane you pan and zoom, arranged by magnets: each a search, pulling what matches and growing it the better it matches. Add gravity, a whirlpool, a jiggle, or grow crystals by diffusion-limited aggregation; flick things to throw them; click one to open it. A fresh start on SpaceCraft, Don Hopkins and Ben Cerveny's explorer for the Internet Archive's books."
 intro: "Drag the background to pan, wheel or pinch to zoom; pick Magnets for a facet, or type a search magnet; click a picture to open it."
 guide: packages/cabinet/guides/craftspace.md

@@ -64,7 +64,7 @@
 		const query = new URLSearchParams(search);
 		solo = query.has('solo');
 		if (solo) sidebar = false;
-		// `?map`: a link that shows a folder's CraftSpace Map first, open and in view. Without it
+		// `?map`: a link that shows a folder's MachineSpace first, open and in view. Without it
 		// the Map starts closed, so a first visit is not a wall of moving things.
 		if (query.has('map')) {
 			mapOpen = true;
@@ -718,7 +718,7 @@
 			     shrunk to dots. Closed at first, so the page reads as it always has; it stays open
 			     from folder to folder once opened, and is built only when open. -->
 			<details class="space" bind:open={mapOpen} bind:this={mapEl}>
-				<summary title="The whole catalog as a space you move around in, arranged by magnets (HyperTIES CraftSpace)">CraftSpace Map</summary>
+				<summary title="The whole catalog as a space you move around in, arranged by magnets: MachineSpace, in HyperTIES CraftSpace">MachineSpace</summary>
 				{#if mapOpen}
 				<CraftSpaceView
 					things={catalogThings}

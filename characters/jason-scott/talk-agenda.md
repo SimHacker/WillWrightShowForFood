@@ -24,7 +24,7 @@ The case to make, in one page: [The Machine Room for the Archive](machine-room-f
 (the Machine Room to bring the Archive's emulators together, HC for HyperCard, Korz where an
 emulator deserves rewriting).
 
-A proposal to raise after it: [CrackSpace](../../catalogs/crackspace/README.md),
+A proposal to raise after it: [CrackSpace](../../catalogs/crack-space/README.md),
 a CraftSpace museum of the crackers' art over playable games, with recorded sessions you can take
 over.
 
