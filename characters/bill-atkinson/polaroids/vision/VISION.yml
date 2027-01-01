@@ -15,6 +15,16 @@ video:
   play:
     - { from: "1:03:12", to: "1:10:05" }
     - { from: "1:15:15", to: "1:16:11" }
+# Sound bites cut from the talk, for the sound board (../../../../packages/craftspace/SOUNDBOARD.md):
+# played on cue by the performance, and by hand over it.
+bites:
+  - id: done-a-psychedelic
+    from: "1:03:43.1"
+    to: "1:03:46.5"
+    says: "How many of you guys have done a psychedelic?"
+    by: Bill Atkinson
+    play: "Pressed again and again, each copy at a random speed and pitch, overlapping."
+    sends: "Dims the lights a step each time it's pressed."
 credit: "Bill Atkinson's words, from his guest lecture to Brad Myers's Interaction Techniques class, Carnegie Mellon University, 4 February 2019"
 
 parts:
@@ -32,6 +42,7 @@ parts:
     at: "1:03:43"
     says: "How many of you guys have done a psychedelic?"
     space: "Everything stops moving. The camera holds."
+    bites: "done-a-psychedelic, once as it's said; then, at the end of the silence, echoing back at other pitches."
     light: "The ambient light begins to fall."
     music: "None."
   - part: 3
