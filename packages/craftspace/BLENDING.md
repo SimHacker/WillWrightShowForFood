@@ -77,6 +77,42 @@ another person's CraftSpace, and made into new ones, as The Sims Exchange shared
 Albums that branch and merge, shown as adventure maps and made in the space itself, are in
 [STORIES.md](STORIES.md).
 
+## Scrubbing a simulation
+
+What gets recorded is not a video but an event script: the weights of the blend over time, and
+every change to a magnet's settings. Played back, it drives the space's simulation, and the
+simulation is not deterministic: the things are pulled by the same magnets in the same order, but
+they flock their own way each time. So a playback is a performance, not a copy, the way the Machine
+Room's journals replay a session's inputs into a running machine
+([tangent runs](../cabinet/KORZ-NES.md), [keep and share](../cabinet/KEEP-AND-SHARE.md)).
+
+That makes it easy, and fun, to scrub. Drag back and forth along the journal and the magnets follow,
+and the things stream after them. In a complex of many dimensions, scrubbing is flying: the journal is
+a path through the complex, and you can leave it at any point and push off in another direction
+([A Triangle of Pictures](https://hyperties.org/read/ecg/a-triangle-of-pictures/),
+[Gluing Triangles Together](https://hyperties.org/read/ecg/gluing-triangles-together/)).
+
+## Escape rooms in state space
+
+A complex can be a maze. Glue its regions together through single vertices, like beads on a string,
+and each region is a room of possible setups, with one way out: the one point it shares with the
+next. To get through, you have to find it.
+
+That is the String of Beads, one of the caves of [Hunt the Wumpus](https://en.wikipedia.org/wiki/Hunt_the_Wumpus):
+Gregory Yob's game of 1973 began on a dodecahedron, and his Wumpus II offered other shapes of cave to
+get lost in. In state space, a cave can have any topology: a ring, a Möbius strip, a tree, rooms
+joined only at a corner ([A Fork in the Complex](https://hyperties.org/read/ecg/a-fork-in-the-complex/)).
+
+So a space of magnet setups can be an escape room game, like the ones planned for
+[HackSpace](../../catalogs/hackspace/README.md), where the puzzle is finding your way through a maze of
+states. The wumpus has friends waiting in [Mixing Up Adventures](../../repo-shows/mixing-up-adventures/README.md),
+where Hunt the Wumpus, the grue and the troll share one graph.
+
+All of this links together: blending ([ECG](https://hyperties.org/read/ecg/embedded-constraint-graphics/)
+and [BlendSpace](https://hyperties.org/machine/applications/blendspace/)), stories that branch
+([STORIES.md](STORIES.md)), light ([LIGHT.md](LIGHT.md)), street signs at the edge of the screen
+([SIGNS.md](SIGNS.md)), and magnets with spikes and links ([SPIKES.md](SPIKES.md)).
+
 ## Steps
 
 1. Save the current setup as a named example, in the space's pie, and list the saved ones: an
@@ -87,3 +123,5 @@ Albums that branch and merge, shown as adventure maps and made in the space itse
    neighbors.
 5. Record the weights as a journal, and play it back.
 6. Drive the weights from a track's beats and sections.
+7. Scrub a journal back and forth, and leave it to push off in another direction.
+8. Complexes glued at single vertices, as mazes to escape.
