@@ -1,0 +1,7 @@
+# Bill Atkinson's Lisa polaroids: the CraftSpace page with the lisa-polaroids pack
+# (characters/bill-atkinson/polaroids/POLAROIDS.yml).
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/lisa-polaroids/
+  facets: [kind]

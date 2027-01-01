@@ -1,0 +1,11 @@
+# Bill Atkinson's polaroids of the Lisa in development, a room of the Machine Room's catalog. The
+# list and his captions are in characters/bill-atkinson/polaroids/POLAROIDS.yml.
+
+type: room
+id: lisa-polaroids
+name: "Bill Atkinson's polaroids of the Lisa in development"
+description: "Thirty polaroids Bill Atkinson took of the Lisa's screen as he and the team designed it, with his captions in his own hand: a hand-built proportional font in 1979, softkeys, the first scroll bar, the one-button mouse, menus moving from the bottom to the top, pull-downs with rounded corners, the tray, the dialog box, SketchPad, the filer, QuickDraw's sampler and the mouse editor. Shared with Brad Myers's Interaction Techniques class at Carnegie Mellon in February 2019. Type a search magnet (menu, scroll, filer, SketchPad) or click a polaroid to see it full size."
+intro: "Type a search magnet (menus, scroll bar, filer, SketchPad, tray); click a polaroid to see it full size with Bill's caption."
+guide: packages/cabinet/guides/craftspace.md
+picture: /packs/craftspace/lisa-polaroids/media/polaroid-26.jpg
+tags: { by: [bill-atkinson], system: browser, year: 2019, topic: [craftspace, lisa, apple, photos, collections, magnets, history, user-interface] }

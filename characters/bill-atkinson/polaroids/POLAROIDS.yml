@@ -1,0 +1,654 @@
+# Bill Atkinson's polaroids of the Lisa in development, as a CraftSpace collection (an instance of the
+# craftspace skill). 'handwritten' is his caption on the polaroid, transcribed; 'caption' is what's on the screen.
+# The pictures: Brad Myers's server (sources) and our data volume (mirrors).
+id: lisa-polaroids
+inherits:
+- craftspace
+room: /machine/applications/lisa-polaroids/
+title: Bill Atkinson's polaroids of the Lisa in development
+credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+  4 February 2019, with his captions in his own hand.
+facets:
+  kind: {}
+items:
+- id: polaroid-03
+  file: Polaroids-03.jpg
+  number: 3
+  title: Hand-Built Font, Proportional Spacing
+  kind: photo
+  handwritten: Hand-Built Font, Proportional Spacing
+  caption: 'The Lisa Display System''s second draft, 8 October 1979, on the screen in a font Bill built by hand,
+    proportionally spaced: a bitmapped display of 356 lines of 720 dots.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-03.jpg
+    size: 532886
+    sha1: 249974bd8b9ec2c1a3762578e5217919edbc5add
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-03.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-05
+  file: Polaroids-05.jpg
+  number: 5
+  title: 25×80 + Softkeys; 80×9 = 720 dots wide; Scanline pointers
+  kind: photo
+  handwritten: 25×80 + Softkeys; 80×9 = 720 dots wide; Scanline pointers
+  caption: A text screen of 25 lines by 80 characters, nine dots each, 720 dots wide, with a row of softkeys along
+    the bottom.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-05.jpg
+    size: 459409
+    sha1: cff89a36285c628f2945e15d492b984e5bfc29ab
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-05.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-22
+  file: Polaroids-22.jpg
+  number: 22
+  title: windows
+  kind: photo
+  handwritten: windows
+  caption: Overlapping windows of text.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-22.jpg
+    size: 411231
+    sha1: 962a0dc953e97e4ea376b75209ca41f7b894db43
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-22.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-23
+  file: Polaroids-23.jpg
+  number: 23
+  title: mouse & pop-up menu
+  kind: photo
+  handwritten: mouse & pop-up menu
+  caption: Overlapping windows, and a small pop-up menu where the mouse is.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-23.jpg
+    size: 400949
+    sha1: da0b10bf60844338e1bc704282b64376e45aaad3
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-23.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-24
+  file: Polaroids-24.jpg
+  number: 24
+  title: windows + soft keys; Pop-up menu
+  kind: photo
+  handwritten: windows + soft keys; Pop-up menu
+  caption: Windows with the softkeys still along the bottom, and a pop-up menu.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-24.jpg
+    size: 355570
+    sha1: 61c0e1861a68ed2338dddc884fd78c084a078556
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-24.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-25
+  file: Polaroids-25.jpg
+  number: 25
+  title: '"Thing & Place"'
+  kind: photo
+  handwritten: '"Thing & Place"'
+  caption: 'A text selection window, with commands along its bottom edge: Edit, Delete, Undo, Remember, Copy, Move,
+    Find, Point.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-25.jpg
+    size: 341912
+    sha1: bce2afd13e899e7f52b771166329ad37ec6cdc15
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-25.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-26
+  file: Polaroids-26.jpg
+  number: 26
+  title: First Scroll Bar
+  kind: photo
+  handwritten: First Scroll Bar
+  caption: A window of text with a scroll bar down its left side, the first.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-26.jpg
+    size: 378449
+    sha1: 0f7aa1301a2249da3a9f65e55f64202f84d74341
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-26.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-27
+  file: Polaroids-27.jpg
+  number: 27
+  title: Folder with menu at bottom
+  kind: photo
+  handwritten: Folder with menu at bottom
+  caption: A folder of text, its commands in a menu along the bottom, and a selection highlighted.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-27.jpg
+    size: 413286
+    sha1: 9020de5cdac5c42cd9c735606beebdb52cbf7108
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-27.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-28
+  file: Polaroids-28.jpg
+  number: 28
+  title: text selection, scroll bar, menu at bottom, no more softkeys; Waste basket for cut & paste
+  kind: photo
+  handwritten: text selection, scroll bar, menu at bottom, no more softkeys; Waste basket for cut & paste
+  caption: A letter with a word selected, a scroll bar, the menu along the bottom, the softkeys gone, and a waste
+    basket below for cut and paste.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-28.jpg
+    size: 495032
+    sha1: 44a5e3364c9898d6d694e5da4f5a99a2d80252e8
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-28.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-29
+  file: Polaroids-29.jpg
+  number: 29
+  title: Scroll box not proportional; I-Beam Cursor for text; Commit to One-Button Mouse
+  kind: photo
+  handwritten: Scroll box not proportional; I-Beam Cursor for text; Commit to One-Button Mouse
+  caption: 'The letter again, a phrase selected with the I-beam cursor: the decision for a mouse with one button.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-29.jpg
+    size: 439503
+    sha1: 41023d2b73aea0cb93280de6a67afb60b30aeb2a
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-29.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-32
+  file: Polaroids-32.jpg
+  number: 32
+  title: Polaroid 32 (no caption)
+  kind: photo
+  handwritten: null
+  caption: 'A folder of text with a column of menus down the right side: Find, Calculator, Edit, Messages, Forms,
+    and a memo from Jef.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-32.jpg
+    size: 368026
+    sha1: bee9f5e6b6fed73d122455ac5a9a828d9711e5c0
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-32.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-36
+  file: Polaroids-36.jpg
+  number: 36
+  title: pull down menus, grow icon next to title, separate horiz & vert scroll bars
+  kind: photo
+  handwritten: pull down menus, grow icon next to title, separate horiz & vert scroll bars
+  caption: A pull-down menu from a menu bar at the top, the grow icon beside the window's title, and separate horizontal
+    and vertical scroll bars.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-36.jpg
+    size: 375719
+    sha1: 6bbc581e5994925ff0044ac26f889612200c0cbe
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-36.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-38
+  file: Polaroids-38.jpg
+  number: 38
+  title: Polaroid 38 (no caption)
+  kind: photo
+  handwritten: null
+  caption: A menu of window commands, Close Window, Print Window, Split Text, over a letter, with folder tabs along
+    the bottom of the screen.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-38.jpg
+    size: 388034
+    sha1: 83202402df1966eb97765e767ba32d7ac06d6738
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-38.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-40
+  file: Polaroids-40.jpg
+  number: 40
+  title: rounded folder tabs, active folder hilited by bold; Double click on tab to open or close
+  kind: photo
+  handwritten: rounded folder tabs, active folder hilited by bold; Double click on tab to open or close
+  caption: Folders with rounded tabs along the bottom; the active one's tab in bold, and an Edit menu pulled down.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-40.jpg
+    size: 460668
+    sha1: a70c68deded0082a469ffbf564751b44dfc30a38
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-40.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-41
+  file: Polaroids-41.jpg
+  number: 41
+  title: Menus moved to top; Grow icon in bottom right; Both scroll bars required
+  kind: photo
+  handwritten: Menus moved to top; Grow icon in bottom right; Both scroll bars required
+  caption: The menu bar at the top of the screen, a Ruler menu pulled down, the grow icon in the window's bottom
+    right corner.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-41.jpg
+    size: 427347
+    sha1: 9b2b8e92e6266150ae80ceb3c0f900b552b4f43f
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-41.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-45
+  file: Polaroids-45.jpg
+  number: 45
+  title: the dialog box
+  kind: photo
+  handwritten: the dialog box
+  caption: 'An empty window with its scroll bars: the dialog box.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-45.jpg
+    size: 422385
+    sha1: 07696f3898b2bcdf234de82c3653561d98bc1700
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-45.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-46
+  file: Polaroids-46.jpg
+  number: 46
+  title: SketchPad in a Folder
+  kind: photo
+  handwritten: SketchPad in a Folder
+  caption: Two snowmen with top hats, pipes and brooms, drawn in SketchPad, in a folder.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-46.jpg
+    size: 428203
+    sha1: a74a734fc338c7806ec1b1b4b43688df190459d1
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-46.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-58
+  file: Polaroids-58.jpg
+  number: 58
+  title: rounded-corner pull-downs
+  kind: photo
+  handwritten: rounded-corner pull-downs
+  caption: A pull-down menu with rounded corners, over a recipe and a drawing.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-58.jpg
+    size: 436046
+    sha1: 7167a5a1b4e79f0c17eb3e4412b3248faa2bb488
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-58.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-59
+  file: Polaroids-59.jpg
+  number: 59
+  title: Sketchpad & graphical menus
+  kind: photo
+  handwritten: Sketchpad & graphical menus
+  caption: SketchPad with fancy fonts, apples, shapes, and a menu of fill patterns shown as patterns.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-59.jpg
+    size: 457581
+    sha1: e42f12313763dc0e67d82fdff0ab9d092931f63f
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-59.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-60
+  file: Polaroids-60.jpg
+  number: 60
+  title: '"THE TRAY"; check marks in menus; no closed tabs on desk'
+  kind: photo
+  handwritten: '"THE TRAY"; check marks in menus; no closed tabs on desk'
+  caption: 'The tray: a menu of the things on the desk, some checked, over a drawing in SketchPad.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-60.jpg
+    size: 461459
+    sha1: e5af5e5d7918b600bace6ce427ecb17c9bb0ccb8
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-60.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-61
+  file: Polaroids-61.jpg
+  number: 61
+  title: Ideas for Graphics Editor
+  kind: photo
+  handwritten: Ideas for Graphics Editor
+  caption: Drawings of a Lisa computer, in a window titled Ideas for Graphics Editor.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-61.jpg
+    size: 462971
+    sha1: 5248d8dbea8040cbc45dd13f375f18aa88bab071
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-61.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-68
+  file: Polaroids-68.jpg
+  number: 68
+  title: filer ideas talking w/ Dan
+  kind: photo
+  handwritten: filer ideas talking w/ Dan
+  caption: 'Some information structures in Lisa, drawn as icons: file drawer, diskette, tray, folder, tool, document.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-68.jpg
+    size: 417929
+    sha1: da8864bc120042f5f59abb160283649b14733ba0
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-68.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-69
+  file: Polaroids-69.jpg
+  number: 69
+  title: Office / Desk filer; lower box is exploded view
+  kind: photo
+  handwritten: Office / Desk filer; lower box is exploded view
+  caption: 'Graphics Editor 1.3: icons of a desk and office above, and below, an exploded view of the folder Jef
+    Raskin.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-69.jpg
+    size: 466659
+    sha1: eacbe521681406d2662fe7265b4f3e88000ca188
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-69.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-70
+  file: Polaroids-70.jpg
+  number: 70
+  title: graphical diskette directory
+  kind: photo
+  handwritten: graphical diskette directory
+  caption: A diskette's contents as a window of icons, the filer stuff, with icons down the right edge of the screen.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-70.jpg
+    size: 382332
+    sha1: 4ac279bd7065598ad6df824b4c3864606c795c55
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-70.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-71
+  file: Polaroids-71.jpg
+  number: 71
+  title: Polaroid 71 (no caption)
+  kind: photo
+  handwritten: null
+  caption: Two windows of icons, filer stuff and filer source, one over the other.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-71.jpg
+    size: 364999
+    sha1: d01b8c5168a07f615238f0580233a16d3aa4d173
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-71.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-72
+  file: Polaroids-72.jpg
+  number: 72
+  title: Polaroid 72 (no caption)
+  kind: photo
+  handwritten: null
+  caption: 'A nearly empty desktop: a few icons in the middle and a column of them down the right edge.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-72.jpg
+    size: 388897
+    sha1: bc296a624c21b91380df1f2f3da10f73b8d3f61b
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-72.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-73
+  file: Polaroids-73.jpg
+  number: 73
+  title: Polaroid 73 (no caption)
+  kind: photo
+  handwritten: null
+  caption: A window of proportionally spaced text, a story, with the icons down the right edge.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-73.jpg
+    size: 443879
+    sha1: 38ebe6516772310a628b104e3e379b5c41f3e3bb
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-73.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-80
+  file: Polaroids-80.jpg
+  number: 80
+  title: QuickDraw Sampler
+  kind: photo
+  handwritten: QuickDraw Sampler
+  caption: 'Look what you can draw with QuickDraw: text styles, lines, rectangles, rounded rectangles, bitmaps,
+    arcs, polygons, regions, ovals.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-80.jpg
+    size: 480591
+    sha1: 98c10d49fba00ad7cbd3a272cd5feda8eb4c9166
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-80.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-81
+  file: Polaroids-81.jpg
+  number: 81
+  title: Pictures and Scaling
+  kind: photo
+  handwritten: Pictures and Scaling
+  caption: 'The QuickDraw sampler drawn inside itself, smaller and smaller: pictures, and scaling.'
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-81.jpg
+    size: 467869
+    sha1: 6513b79af9cfb0c609dfe4a1fdcb794031e82ee0
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-81.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.
+- id: polaroid-86
+  file: Polaroids-86.jpg
+  number: 86
+  title: MOUSE EDITOR; Hilite entire tab; I-beam cursor for drag-thru text selection
+  kind: photo
+  handwritten: MOUSE EDITOR; Hilite entire tab; I-beam cursor for drag-thru text selection
+  caption: The mouse editor, editing Pascal source, a whole tab highlighted and text selected by dragging with the
+    I-beam.
+  sources:
+  - kind: cmu
+    file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-86.jpg
+    size: 466783
+    sha1: 06ce11ab173017fba109f27ba5009b1286a803d0
+    checked: '2027-01-01'
+    there: true
+  mirrors:
+  - kind: hyperties
+    url: https://hyperties.org/packs/craftspace/lisa-polaroids/full/polaroid-86.jpg
+    checked: '2027-01-01'
+    there: true
+  credit: Photographs by Bill Atkinson, shared with Brad Myers's Interaction Techniques class at Carnegie Mellon,
+    4 February 2019, with his captions in his own hand.

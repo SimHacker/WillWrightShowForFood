@@ -58,7 +58,8 @@ physicists and economists all unable to share what they knew. HyperCard was how 
 - [The talk on YouTube](https://www.youtube.com/watch?v=tjjyTjIU5QQ), and
   [the LSD story, at 1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s)
 - [The original video](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill-Atkinson-2019-Feb-04_default.mp4)
-  and [his Lisa development polaroids](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/),
+  and [his Lisa development polaroids](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/)
+  (and [our copy, with his captions](https://hyperties.org/machine/applications/lisa-polaroids/)),
   on [the class's 2019 schedule](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html)
 
 Don spoke to the same class the next week, about pie menus, a tough act to follow. He opened his
