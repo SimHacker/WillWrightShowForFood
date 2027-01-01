@@ -265,11 +265,26 @@ at the end, is lost as far as I know. What it became is not: The Sims, and what 
 as [VitaMoo](https://hyperties.org/machine/applications/vitamoo/), which runs The Sims' characters
 in the browser, and the content tools for The Sims I'm writing now.
 
-Above all, the Family Album. In The Sims, players took snapshots of their families and wrote
-captions under them, and on The Sims Exchange millions of them shared those albums as stories the
-game never scripted. I'm designing the album as a storymaker: scenes that branch and merge, with the
+Above all, the Family Album and Simlish. Neither had a name yet in 1996, and neither was built,
+but Will described both in that talk, with the thinking behind them, in front of Terry's students.
+He had it all in his head already.
+
+- **The Family Album.** Players of SimCity tell stories about what happened in their cities, he
+  said. I asked from the audience whether they were using it as a medium, a piece of paper to write
+  on, and he agreed: the story becomes their way of understanding the simulation
+  ([1:16:14](https://www.youtube.com/watch?v=nsxoZXaYJSk&t=4574s)). In The Sims, four years later,
+  players took snapshots of their families and wrote captions under them, and on The Sims Exchange
+  millions shared those albums as stories the game never scripted.
+- **Simlish.** The people's conversation, he said, might have "structural ambiguity, more like
+  Peanuts": you hear the adults go "mwa mwa mwa", you can tell if they're mad, and you read into it
+  ([1:17:29](https://www.youtube.com/watch?v=nsxoZXaYJSk&t=4649s)). That became Simlish.
+
+I'm designing the album further, as a storymaker: scenes that branch and merge, with the
 characters and houses inside them
 ([Family Album as Storymaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
+
+And there are so many other seminar talks this good. Will's is the first to get the full treatment,
+not the last.
 
 ### AtkinsonSpace
 
