@@ -1183,24 +1183,19 @@ DrawCanvas /settarget buttons send
 
 (Scratch) /setmode DrawCanvas send
 0 5 5 5 /setgaps window send
-% TNT's /place waits for a click to put the window down; here it opens in place, and its buffer
-% windows below it.
-200 250 /preferredsize window send /reshape window send
+% The event manager first, then placing and mapping, as Fake Fish does: on OpenWindows 3, TNT's
+% /place needs the window active (in the 1990 order the window never appeared).
+/new ClassEventMgr send
+/activate window send
+/place window send
 
-/BufferY 20 def
 BufferWindows {
-    dup /preferredsize exch send		% win w h
-    200 BufferY 4 2 roll			% win x y w h
-    dup BufferY add 10 add /BufferY exch def
-    5 -1 roll dup 6 1 roll			% win x y w h win
-    /reshape exch send				% win
+    /place 1 index send
     /addsubwindow window send
 } forall
 /BufferWindows null def
 
 /map window send
-/new ClassEventMgr send
-/activate window send
 
 
 %newprocessgroup
