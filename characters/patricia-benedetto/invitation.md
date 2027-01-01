@@ -6,7 +6,7 @@ On 1 January 2027 Don introduced himself in #labynet, the public chat on her sit
 
 - how he found her work, looking for a HyperCard in the browser, and their shared love of Toffoli and Margolus's *Cellular Automata Machines*;
 - his [CAM6 demo](https://www.youtube.com/watch?v=LyLMHxRNuck), recorded for Norman Margolus, with rules programmed in Forth right out of the book;
-- the original Forth that drove the CAM-6, which Don preserved: [the CAM Forth screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt);
+- the original Forth that drove the CAM-6 (which also made Rudy Rucker learn Forth, in [his words](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)), which Don preserved: [the CAM Forth screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt);
 - his email address;
 - the [Machine Room](https://hyperties.org/machine/), where he wants HC to play along with, control, and be controlled by the other emulators, web apps and visual languages like Snap!;
 - [Micropolis](https://micropolisweb.com/) and [Bridge](https://github.com/SimHacker/bridge), his WASM and JavaScript work;
@@ -29,6 +29,8 @@ I've been playing with the same machine for decades. In the early 1990s I wrote 
 I've ported it from platform to platform since. It is now JavaScript, [CAM6](https://github.com/SimHacker/CAM6), which [runs on my site](https://donhopkins.com/home/CAM6/) and programs its rules in Forth, right out of the book.
 
 I recorded a [demo for Norman Margolus](https://www.youtube.com/watch?v=LyLMHxRNuck) to tell him how much the book inspired me. I also kept copies of Tom Toffoli's original Forth that drove the real CAM-6: [the CAM screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt). You may enjoy comparing them with your own Forths.
+
+The CAM-6 made a Forth programmer of [Rudy Rucker](../rudy-rucker/) too. When San José State's board arrived in 1987 with no software, Toffoli sent him the Forth, and Rudy wrote: "if I needed to know Forth to see cellular automata, then by God I'd know Forth." He picked it up fast, hacked the CAM-6 for months, and demoed it all night at the Hackers conference that October, which is where he and I met ([his account, in the CelLab manual](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)).
 
 ## HC in the Machine Room
 

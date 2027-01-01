@@ -9,6 +9,7 @@ Things to build and talk about with Patricia, from her work and Don's. See [READ
 - **The book's listings.** MacCam-6 runs the 1987 Forth listings from *Cellular Automata Machines*. Run them in Don's CAM6 too, and check the results match step by step.
 - **Brian's Brain, the FHP gas, reversible rules.** The bestiary both of them have built, with Toffoli and Margolus invited to watch.
 - **Tom Toffoli's own Forth.** Don kept the original CAM-6 Forth screens. Set them beside MAC•CAM's Forth and CAM-Forth, word by word.
+- **The CAM-6 as a Forth teacher.** It made Forth programmers of Patricia, of Don, and of [Rudy Rucker](../rudy-rucker/), who learned it in 1987 because "if I needed to know Forth to see cellular automata, then by God I'd know Forth" ([CelLab manual](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)). A conversation with all three.
 - **Ants.** Langton's ant, Worms, and the ants she watched as a child: the talk she already plans.
 
 ## The wire service

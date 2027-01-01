@@ -26,6 +26,8 @@ The Forth is worth reading about in her [MAC•CAM manual](https://github.com/cl
 
 HC emulates the handful of 68000 code words the original rules used.
 
+She is not the only one the CAM-6 turned to Forth. [Rudy Rucker](../rudy-rucker/) learned it in 1987 to program San José State's board: "if I needed to know Forth to see cellular automata, then by God I'd know Forth" ([CelLab manual, chapter 5](https://www.fourmilab.ch/cellab/manual/chap5.html#t2)).
+
 ## Le Musicologue, 1987 to 1990
 
 She worked on Le Musicologue with Francis Rousseaux, Olivier Koechlin and Benoît Widemann, at ACT Informatique and LAFORIA (Paris VI). It was a music-analysis system:

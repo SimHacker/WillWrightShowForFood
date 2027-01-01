@@ -51,4 +51,5 @@ see_also:
   - { path: ../../packages/cabinet/HYPERCARD-PLAYER.md, why: "The Machine Room's HyperCard machine, which plays HC-Web" }
   - { path: ../tommaso-toffoli/, why: "Co-author of Cellular Automata Machines, the book both her CAMs and Don's follow" }
   - { path: ../norman-margolus/, why: "The other author; Don's CAM6 demo for him" }
+  - { path: ../rudy-rucker/, why: "The CAM-6 made him learn Forth too, in 1987; he and Don met at the Hackers conference that October" }
   - { path: ../don-hopkins/, why: "Don's CAM6 in HyperLook and in JavaScript, with its own Forth layer" }
