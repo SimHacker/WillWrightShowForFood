@@ -227,9 +227,10 @@
 		const w = toWorld(p.x, p.y);
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
-		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet };
+		const camera = { get: () => ({ x: cam.x, y: cam.y, scale: cam.scale }), set: setCamera };
+		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet, camera };
 		const made = magnet
-			? magnetPie({ space, magnet, wake })
+			? magnetPie({ space, magnet, wake, camera, goToMagnet: toMagnet })
 			: body
 				? map?.compass
 					? roomPie({
@@ -241,7 +242,7 @@
 							thing: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 						})
 					: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, camera: { get: () => ({ x: cam.x, y: cam.y, scale: cam.scale }), set: setCamera }, goToMagnet: toMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, camera, goToMagnet: toMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 

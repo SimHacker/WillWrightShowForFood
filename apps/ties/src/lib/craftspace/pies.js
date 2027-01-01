@@ -186,7 +186,8 @@ export function thingPie(c) {
 	// Its guides: its own first, then those it shares; each a link pie.
 	const guides = (t.links ?? []).filter((/** @type {any} */ l) => l.rel === 'guide' || l.rel === 'guide-shared');
 	const places = (t.links ?? []).filter((l) => l.rel === 'in');
-	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 70 }, label: t.label ?? t.title }, [
+	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 74 }, label: t.label ?? t.title }, [
+		centerItem(() => ({ x: b.x, y: b.y }), c, me ? () => presences.hopOnto(me, b) : null, 'it'),
 		landHere(presences, me, b, wake, 'Your avatar hops over and lands on it'),
 		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: `Size · ${b.pinned ? 'pinned' : 'pin'}`, about: 'Make it bigger or smaller (pull out for more), its own size again, or pin it where it is', submenu: sizePie(b, wake) },
@@ -293,7 +294,8 @@ function spinPie(o) {
  * The pie on a magnet, a tree: each setting a submenu of the same shape (settingPie).
  *   N Strength   NE on/off   E Reach   SE Spin   S Swirl   SW Delete   W Shape   NW Orbitals
  * Delete asks again, its Yes in a different direction from the way in.
- * @param {{ space: any, magnet: any, wake: () => void }} c
+ * Center is a ninth slice, north, as on every pie (centerItem).
+ * @param {{ space: any, magnet: any, wake: () => void, camera?: any, goToMagnet?: (i: number) => void }} c
  */
 export function magnetPie(c) {
 	const { magnet: m, wake } = c;
@@ -317,7 +319,9 @@ export function magnetPie(c) {
 		undefined,
 		undefined
 	]);
-	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 84 }, label: `Magnet: ${m.search}` }, [
+	const mi = c.space.magnets.indexOf(m);
+	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 88 }, label: `Magnet: ${m.search}` }, [
+		centerItem(() => m.position, c, c.goToMagnet && mi >= 0 ? () => c.goToMagnet?.(mi) : null, 'this magnet'),
 		setting('Strength', 'strength', 20, { negative: true }),
 		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on, one stroke northeast; its strength and settings are kept', action: () => ((p.enabled = !p.enabled), wake()) },
 		setting('Reach', 'radius', 3000),
@@ -378,7 +382,8 @@ function explode(c) {
  */
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
-	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 76 }, label: 'The space' }, [
+	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 80 }, label: 'The space' }, [
+		centerItem(() => at, c, null, 'here'),
 		{ label: 'Gravity', about: 'Everything falls, inside walls', action: () => c.toggles.gravity() },
 		{
 			label: 'Whirlpool',
@@ -431,18 +436,19 @@ function magnetAbout(m, i) {
 }
 
 /**
- * Center, as a pull-out: the moment it is current the view flies to the magnet, close up, and
- * pulling out draws back to show its neighborhood. Choosing it goes there; leaving it, or Escape,
- * puts the view back where it was.
- * @param {any} m @param {number} i @param {any} c
+ * Center, the same on every pie, a ninth slice always north: a peek. The moment it is current the
+ * view eases to the place, close up, and pulling out draws back to show the neighborhood. Choosing
+ * it keeps the view there and `go`es (your avatar flies over); leaving it, or Escape, eases the view
+ * back to where it was.
+ * @param {() => { x: number, y: number }} where @param {any} c @param {(() => void) | null} go @param {string} what
  */
-function centerItem(m, i, c) {
+export function centerItem(where, c, go, what) {
 	/** @type {{ x: number, y: number, scale: number } | null} */
 	let was = null;
 	const scale = (n) => 3 / (1 + n * 0.8);
 	return {
 		label: 'Center',
-		about: 'Peek at it: close up, then pull out to see its neighborhood; choose to go there, leave to come back',
+		about: `Peek at ${what}: close up, then pull out to see around it; choose to ${go ? 'go there' : 'stay'}, leave or Escape to come back`,
 		pull: { ...SMOOTH(), text: (n) => `Center ×${round(scale(n), 1)}` },
 		preview: (n) => {
 			if (n === null) {
@@ -450,11 +456,12 @@ function centerItem(m, i, c) {
 				was = null;
 			} else {
 				was ??= c.camera?.get() ?? null;
-				c.camera?.set(m.position.x, m.position.y, scale(n));
+				const p = where();
+				c.camera?.set(p.x, p.y, scale(n));
 			}
 			c.wake();
 		},
-		action: () => ((was = null), c.goToMagnet?.(i), c.wake())
+		action: () => ((was = null), go?.(), c.wake())
 	};
 }
 
@@ -472,9 +479,9 @@ function magnetsListItem(c) {
 		about: magnetAbout(m, i),
 		magnet: m,
 		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: `${magnetLetter(i)}: ${m.search}` }, [
-			centerItem(m, i, c),
+			centerItem(() => m.position, c, () => c.goToMagnet?.(i), 'this magnet'),
 			{ label: m.params.enabled ? 'Off' : 'On', about: 'Switch it off or on; its strength and settings are kept', action: () => ((m.params.enabled = !m.params.enabled), c.wake()) },
-			{ label: 'Its pie', about: 'Strength, reach, spin, shape, orbitals, delete', submenu: magnetPie({ space: c.space, magnet: m, wake: c.wake }) },
+			{ label: 'Its pie', about: 'Strength, reach, spin, shape, orbitals, delete', submenu: magnetPie({ space: c.space, magnet: m, wake: c.wake, camera: c.camera, goToMagnet: c.goToMagnet }) },
 			{ label: 'Go', about: 'Fly your avatar to it', action: () => (c.goToMagnet?.(i), c.wake()) }
 		])
 	}));

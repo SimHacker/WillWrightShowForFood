@@ -68,15 +68,20 @@ in place and click one. A pull-out item does more the further you pull past its 
 its value as you go, on the label and in the menu's title; the space moves while you pull, and
 backing out puts it back.
 
-**On a thing**: land here, open it, **Size** (north bigger, south smaller, west its own size, east
-pin or unpin), kick it, **Magnet for…** (a magnet beside it for any of its tags, or for words),
-and a slice of the collection's own choices where it has them.
+**Center** is on every pie, the same ninth slice, always north: a peek. The moment you enter it
+the view eases to the thing, magnet or place, close up; pulling out draws back to show what is
+around it. Choose it to stay (on a thing or a magnet, your avatar flies there), or leave it, or
+press Escape, and the view eases back to where it was. The other slices follow clockwise.
 
-**On a magnet**, a tree of pies: **Strength** north, on or off northeast, **Reach** east,
-**Spin** southeast, **Swirl** south, **Delete** southwest (it asks again), **Shape** west (hole,
-softness, pickiness), **Orbitals** northwest. Every setting's own pie has the same shape: north
-stronger, south weaker, east positive, west negative, northeast double, southwest half, northwest
-zero, southeast its default.
+**On a thing**: Center, land here, open it in a new tab, **Size** (north bigger, south smaller,
+west its own size, east pin or unpin), its places, kick it, **Magnet for…** (a magnet beside it
+for any of its tags, or for words), its guides, and a slice of the collection's own choices where
+it has them.
+
+**On a magnet**, a tree of pies: Center, **Strength**, on or off, **Reach**, **Spin**, **Swirl**,
+**Delete** (it asks again), **Shape** (hole, softness, pickiness), **Orbitals**. Every setting's
+own pie has the same shape: north stronger, south weaker, east positive, west negative, northeast
+double, southwest half, northwest zero, southeast its default.
 
 **Orbitals**: what a magnet pulls rolls in circular troughs around it, the best matches innermost.
 Pull out **Radius** to spread them. **Snap** puts dips in them, so each thing settles in one;
@@ -84,15 +89,14 @@ Pull out **Radius** to spread them. **Snap** puts dips in them, so each thing se
 
 ### On the empty space
 
-Gravity, a whirlpool here, explode here, shake (pull out for more of each), a grid, **Magnet
-here** (for words, or any value of any tag), **Effects** (crystal growth, fizz), and **Magnets**.
+Center, gravity, a whirlpool here, explode here, a grid, shake (pull out for more of each),
+**Magnet here** (for words, or any value of any tag), **Effects** (crystal growth, fizz), and
+**Magnets**.
 
 **Magnets** lists every magnet by its letter: **All** pinned at the top, then each magnet
 clockwise, A, B, C, and **Make magnet** last, as many slices as there are magnets. Pointing at a
 letter shows that magnet's settings in the description and draws a line from the pointer to it.
-Each letter's pie has **Center** north, a peek: the view flies to the magnet close up the moment
-you enter it, and pulling out draws back to show its neighborhood; choose it to go there, or leave
-it, or press Escape, and the view eases back to where it was. East switches the magnet on or off,
+Each letter's pie has Center north, the same peek; east switches the magnet on or off,
 south is its whole pie, and west, **Go**, flies your avatar there. With no magnets, All is there
 but off, and says to make one. North of the list is **All**, every magnet at once: On north,
 Off south, Spin clockwise east and counterclockwise west, Orbit northeast, Hole southeast, Strength
