@@ -57,9 +57,27 @@ pulse of spin or strength, the sections of the song as regions of the complex. V
 the same with Electropaint's bouncing sliders, and the demos in [DemoSpace](../../catalogs/demospace/README.md)
 are performances of exactly this kind.
 
+## The family album
+
+While you browse a space, CraftSpace can keep a family album of your visit, the way players of
+The Sims did of their families: a page for each snapshot, with a picture of the screen and a
+caption you write under it.
+
+A snapshot is more than a picture. It holds the whole setup at that moment: every magnet and its
+settings, where the things are, the camera, and the rest of the interface, such as which panels
+are open and what is chosen. Click a page and the space jumps back into that moment, and you can
+carry on from there.
+
+The album's pages are setups, so they are ECG examples too. Drag between the pages of an album and
+the space blends between the moments they hold. An album can be read as a tour from page to page,
+or its pages glued into a complex to push through. Albums are files: they can be shared, read by
+another person's CraftSpace, and made into new ones, as The Sims Exchange shared them
+([Family Album as Storymaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
+
 ## Steps
 
-1. Save the current setup as a named example, in the space's pie, and list the saved ones.
+1. Save the current setup as a named example, in the space's pie, and list the saved ones: an
+   album page, with its picture and caption; click a page to jump back into it.
 2. Fade between two setups, with a pull-out that previews live.
 3. A triangle of three setups and a point to drag, with the weights as bars, from ECG's own code.
 4. Setups glued into a complex of any shape, its map beside the space, and each setup's pie of its
