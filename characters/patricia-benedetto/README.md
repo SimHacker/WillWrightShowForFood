@@ -57,6 +57,22 @@ Her milestones:
 
 When she posted HC on r/vintagecomputing, some readers dismissed it because Claude had written much of it. Her answer was plain: it is a clean room with nothing to copy, the whole history is public, and the credit belongs to Bill Atkinson and Dan Winkler. She asked people to send her the stacks that don't work.
 
+## Radio Labynet
+
+Her site, [labynet.fr](http://labynet.fr), is Radio Labynet, "a poetic cyberpunk citadel", the same phrase that opens her MacCam-6 README. It subtitles itself a symbiosis of humans and parallel intelligence.
+
+The radio plays music between spoken segments: a news flash on the hour and philosophy on the half hour, with the segment's text shown on the page. Beside it is #labynet, a chat that joins web visitors to the IRC channels of the same server, with bots that announce the titles of links people post. Her IRC bots and chat programs are among her GitHub repositories.
+
+She answers questions about HC there, and asks people to test stacks for her.
+
+## Measuring HC
+
+In #labynet she explained HC-Web to a visitor who called it an emulator: there is no 68000 and no Apple code inside. It is a new HyperTalk interpreter in C compiled to WebAssembly, so scripts run at the full speed of the machine. Time is kept, though: "wait 60 ticks" is one second, and melodies keep their tempo.
+
+She times stacks in ticks, as HyperCard did. Drawing the facets in her Surfaces stack takes 123 ticks on her 2012 i7 and about 25 on an Apple M4.
+
+Her next release, due to go to Apple on 2 January 2027, adds video in a card, with masks ([pluie.stack](https://hc-web.labynet.fr/?stack=pluie.stack) shows it), palettes, and sound generation.
+
 ## The CAM machines
 
 She rebuilt the CAM machine outside HyperCard too:

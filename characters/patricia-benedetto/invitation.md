@@ -1,47 +1,66 @@
-# Invitation to Patricia Benedetto (draft)
+# Invitation to Patricia Benedetto
 
-Draft in Don's voice. Not sent. It can go in English, or in French if she prefers; she can answer in either.
+## What Don has sent so far
+
+On 1 January 2027 Don introduced himself in #labynet, the public chat on her site, Radio Labynet. He wrote as a web visitor, and sent:
+
+- how he found her work, looking for a HyperCard in the browser, and their shared love of Toffoli and Margolus's *Cellular Automata Machines*;
+- his [CAM6 demo](https://www.youtube.com/watch?v=LyLMHxRNuck), recorded for Norman Margolus, with rules programmed in Forth right out of the book;
+- the original Forth that drove the CAM-6, which Don preserved: [the CAM Forth screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt);
+- his email address;
+- the [Machine Room](https://hyperties.org/machine/), where he wants HC to play along with, control, and be controlled by the other emulators, web apps and visual languages like Snap!;
+- [Micropolis](https://micropolisweb.com/) and [Bridge](https://github.com/SimHacker/bridge), his WASM and JavaScript work;
+- the idea of XCMDs written in JavaScript, and JS libraries wrapped as XCMDs.
+
+Patricia wasn't in the channel to answer when he wrote. The letter below is the follow-up by email, in English; it could go in French, and she can answer in either.
 
 ---
 
 Dear Patricia,
 
-I'm Don Hopkins. I found HC while looking for a HyperCard that runs in a browser, and then I found MAC•CAM Workshop inside it, with its Forth compiling rules to tables, and I had to write to you.
+I'm Don Hopkins, the visitor who left you a long message in #labynet on New Year's Day. Here it is again, properly, with more room.
 
-I've been playing with the same machine for a long time. In the early 1990s I wrote a CAM-6 simulator for HyperLook, the HyperCard-like system I built on NeWS, Sun's PostScript window system. C wrote the cells into shared memory, and PostScript drew them, in zooming views and even in a lava-lamp-shaped window.
+I found HC while looking for a HyperCard that runs in a browser, and then I found MAC•CAM Workshop inside it, with its Forth compiling rules to tables. I think we may have been separated at birth.
 
-Years later I rewrote it in JavaScript as [CAM6](https://github.com/SimHacker/CAM6), which [runs on my site](https://donhopkins.com/home/CAM6/). It has a Forth layer for rules too. I also wrote the multi-player SimCity for HyperLook.
+## Our two CAMs
 
-I showed the CAM6 to [Norman Margolus](../norman-margolus/the-cam6-demo-for-norman.md). So your stack and mine are cousins, both children of the same book.
+I've been playing with the same machine for decades. In the early 1990s I wrote a CAM-6 simulator for HyperLook, the HyperCard-like system I built on NeWS, Sun's PostScript window system. C wrote the cells into shared memory, and PostScript drew them, in zooming views and even in a lava-lamp-shaped window.
 
-## What I've done with HC already
+I've ported it from platform to platform since. It is now JavaScript, [CAM6](https://github.com/SimHacker/CAM6), which [runs on my site](https://donhopkins.com/home/CAM6/) and programs its rules in Forth, right out of the book.
 
-I run a museum of live software, the HyperTIES Machine Room, where old machines run in the browser beside their history. HC-Web is now its HyperCard player, built from your repository at a pinned commit, credited to you and to Claude, with your MIT license beside it.
+I recorded a [demo for Norman Margolus](https://www.youtube.com/watch?v=LyLMHxRNuck) to tell him how much the book inspired me. I also kept copies of Tom Toffoli's original Forth that drove the real CAM-6: [the CAM screens](https://donhopkins.com/home/code/tomt-cam-forth-scr.txt) and [the users' screens](https://donhopkins.com/home/code/tomt-users-forth-scr.txt). You may enjoy comparing them with your own Forths.
 
-The HyperCard machine plays your Home stack, Tetris, Arkaprout and the others. Each machine in the room can have several players, so later an emulated Mac with Apple's HyperCard can run beside HC-Web as the reference.
+## HC in the Machine Room
 
-I'd like MAC•CAM to be the centerpiece: your 1990 stack running next to my CAM6, the same rules on both.
+I run the [HyperTIES Machine Room](https://hyperties.org/machine/), a museum of live software where many web-based emulators and apps, WASM modules and JavaScript, run side by side with their history.
 
-## A wire service between WASM and JavaScript
+HC-Web is already its HyperCard player, built from your repository at a pinned commit, credited to you and to Claude, with your MIT license beside it. It plays your Home stack, Tetris, Arkaprout and the others. An emulated Mac with Apple's HyperCard can later run beside it as a reference.
 
-HC-Web is a beautiful example of a C program compiled to WebAssembly, and I'd like to use it to show how such a program can talk to the page around it.
+I'd like MAC•CAM to be the centerpiece: your 1990 stack running next to my CAM6, the same rules on both. And I saw pluie.stack, video in a card through a mask: beautiful.
 
-I wrote a bridge like that for Unity, UnityJS, that passes JSON messages between C# and JavaScript. I want to redesign it from scratch, independent of Unity, as a small "wire service" like the one TNT, the NeWS Toolkit, had: named channels that either side can publish on and listen to.
+## A bridge between WASM and JavaScript
 
-I'd use it first for my own Micropolis, the open-source SimCity, whose engine is C++ in WebAssembly.
+What I want most is for HC to play along with everything else in the room: to control, and be controlled by, the other emulators, web apps, and visual programming languages like Snap!.
 
-For HC it could mean XCMDs and XFCNs written in JavaScript, not only in WASM:
+I've done a lot of this. [Bridge](https://github.com/SimHacker/bridge) lets you control and develop Unity3D apps in JavaScript, so they can be extended and live-coded while they run. Its most important back end is Unity's WebGL build in WebAssembly. [Micropolis](https://micropolisweb.com/), the open-source SimCity, is a C++ engine in WASM driven from JavaScript.
 
-- a stack asks the page for data, a map, a sound, a camera;
-- the page sends messages into a stack;
-- two stacks in two windows talk to each other.
+The lesson from both: most web services have complete, well-maintained JavaScript libraries, and few have anything else. So don't reimplement them inside the WASM module. Use the best JS libraries in the browser, and let the module call them over a bridge.
+
+I want to redesign that bridge from scratch, independent of Unity, as a small "wire service" like the one TNT, the NeWS Toolkit, had: JSON messages on named channels that either side can send and listen to. I'll use it first for Micropolis, where I control both sides.
+
+For HC it would mean:
+
+- XCMDs and XFCNs written in JavaScript, beside the WASM ones;
+- JavaScript libraries and web services wrapped as XCMDs that any stack can use;
+- the page sending messages into a stack, and a stack asking the page for a map, a sound or a camera;
+- two stacks in two windows, or a stack and my CAM6, talking to each other.
 
 If you like the idea, I'd be glad to write it with you and send you pull requests, so it stays yours and fits the way HC works.
 
 ## A conversation
 
-I also make Repo Shows: long conversations with people about their code, recorded, with the code on screen. I'd love to do one with you about HC, MAC•CAM, Le Musicologue, your Forths and your ants. It could be in French, with subtitles.
+I also make Repo Shows: long recorded conversations with people about their code, with the code on screen. I'd love to do one with you about HC, MAC•CAM, Le Musicologue, your Forths and your ants. It could be in French, with subtitles.
 
-Thank you for HC, and for bringing MAC•CAM back. Reading your carnet made my year.
+Thank you for HC, and for bringing MAC•CAM back. Reading your carnet made my year, and it's only the first day of it.
 
 Don Hopkins
