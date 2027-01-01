@@ -348,6 +348,7 @@ Each of these is a design, not built yet, and each links to the others:
 - [STORIES.md](STORIES.md): albums that branch and merge, shown as adventure maps and made in the space.
 - [SPIKES.md](SPIKES.md): videos as things, a thing's own magnet as a tab, links as rubber bands,
   spikes that line things up and carry them like logistics.
+- [TRIPS.md](TRIPS.md): a dozen trips through blended spaces, from a line to every dimension at once, and flying through them.
 - [LIGHT.md](LIGHT.md): magnets as street lamps, and presentation mode's trail of light.
 - [SIGNS.md](SIGNS.md): street signs where links leave the screen, a directional pie menu.
 - [MAPS.md](MAPS.md): a space as a map, with places joined by exits, like Zork's.
