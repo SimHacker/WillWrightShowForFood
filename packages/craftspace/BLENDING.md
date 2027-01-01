@@ -57,6 +57,19 @@ pulse of spin or strength, the sections of the song as regions of the complex. V
 the same with Electropaint's bouncing sliders, and the demos in [DemoSpace](../../catalogs/demospace/README.md)
 are performances of exactly this kind.
 
+## A performance in stages
+
+A performance space can be built as a series of scenes, each on its own stage. A stage is a small
+complex: a neutral setup where the performer enters, a handful of blend targets to dance between,
+and a spectacular climax to end on. From the climax a linear hall leads out, a single edge like the
+bridge between two songs, to the entry point of the next stage.
+
+So the shape of the whole complex is the shape of the show: rooms to play in, joined by corridors
+you pass through. A performer improvises inside each stage, to the music
+([above](#to-music)), and the halls keep the show moving in order. Recorded, the performance is a
+journal that can be scrubbed and taken over at any point ([below](#scrubbing-a-simulation)), and
+the stages can be laid out as a map of the show ([MAPS.md](MAPS.md)).
+
 ## The family album
 
 While you browse a space, CraftSpace can keep a family album of your visit, the way players of
