@@ -1,0 +1,34 @@
+# Jamie Zawinski — invitation portrayal. NOT Jamie Zawinski.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: jamie-zawinski
+name: "Jamie Zawinski"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🦎"
+status: living
+real_being: true
+field: "Lucid (Lucid Emacs, the Emacs of Energize, later XEmacs); Netscape Navigator's early Unix versions and mozilla.org; XScreenSaver; the DNA Lounge in San Francisco"
+home: characters/jamie-zawinski/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "He put the Lucid Demo Pack CD of 1994 on the Internet Archive, which is how Lucid's software runs on the NeWS workstation. Jamie may shape, delay, reduce, or delete any of this portrayal at any time."
+  subject_rights: correction_edit_or_deletion_anytime
+
+sources:
+  wikipedia: https://en.wikipedia.org/wiki/Jamie_Zawinski
+  web:
+    - https://www.jwz.org/
+    - https://archive.org/details/lucid_demo_pack_cdrom
+
+see_also:
+  - { path: invitation.md, why: "Draft letter: his Lucid CD runs again, and Energize wants a key" }
+  - { path: ../richard-gabriel/, why: "Lucid's founder" }
+  - { path: ../../packages/cabinet/sparcstation/news-workstation/lucid/README.md, why: "Lucid on the NeWS workstation" }
+  - { path: ../../packages/cabinet/COPY-PROTECTION.md, why: "The Lucid case" }

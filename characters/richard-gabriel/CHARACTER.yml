@@ -1,0 +1,32 @@
+# Richard P. Gabriel — invitation portrayal. NOT Richard P. Gabriel.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: richard-gabriel
+name: "Richard P. Gabriel"
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "📜"
+status: living
+real_being: true
+field: "Founder of Lucid, Inc. (Lucid Common Lisp, Energize); Lisp and Common Lisp; \"Worse is Better\"; Patterns of Software; poet"
+home: characters/richard-gabriel/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: "Asked for his blessing, or keys, to run Lucid's tools on the NeWS workstation. Richard may shape, delay, reduce, or delete any of this portrayal at any time."
+  subject_rights: correction_edit_or_deletion_anytime
+
+sources:
+  wikipedia: https://en.wikipedia.org/wiki/Richard_P._Gabriel
+  web:
+    - https://www.dreamsongs.com/
+
+see_also:
+  - { path: invitation.md, why: "Draft letter: Lucid runs again, and needs a blessing or a key" }
+  - { path: ../jamie-zawinski/, why: "Lucid Emacs; he put the Lucid CD on the Internet Archive" }
+  - { path: ../../packages/cabinet/COPY-PROTECTION.md, why: "The Lucid case" }
