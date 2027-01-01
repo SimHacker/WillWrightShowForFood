@@ -363,6 +363,11 @@ into another place together. Arrange them on the screen first in the pattern you
 in, if that matters; where it doesn't, the place you drop them into is an input hopper that takes
 them as they come ([SPIKES.md](SPIKES.md#spikes-as-logistics)).
 
+Seen this way, ordinary drag and drop is a shortcut for the same three steps in one gesture:
+pressing pins the thing to the screen, moving carries the screen's view of it to where you're
+going, and letting go unpins it there. So the two are one operation, and a drag can always be
+turned into a pin halfway, to let go of the button and keep collecting.
+
 ## Designs for what comes next
 
 Each of these is a design, not built yet, and each links to the others:
