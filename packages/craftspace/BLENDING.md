@@ -64,6 +64,11 @@ complex: a neutral setup where the performer enters, a handful of blend targets 
 and a spectacular climax to end on. From the climax a linear hall leads out, a single edge like the
 bridge between two songs, to the entry point of the next stage.
 
+The hall carries the music too. Walking it blends the music machine's settings and the Infinite
+Jukebox's from one stage's song to the next
+([MicropolisCore/packages/jukebox](https://github.com/SimHacker/MicropolisCore/tree/main/packages/jukebox)),
+so the bridge between songs is a place you move through.
+
 So the shape of the whole complex is the shape of the show: rooms to play in, joined by corridors
 you pass through. A performer improvises inside each stage, to the music
 ([above](#to-music)), and the halls keep the show moving in order. Recorded, the performance is a
