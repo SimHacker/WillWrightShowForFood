@@ -1,0 +1,25 @@
+# What is HyperCard? v2.3: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/what-is-hypercard-v2-3/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-what-is-hypercard-v2-3
+name: HyperCard What is HyperCard? v2.3
+short: What is HyperCard? v2.3
+picture: /packs/hypercard/cards/what-is-hypercard-v2-3.png
+description: Apple's own introduction. A HyperCard stack by Apple, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - apple
+  machine: hypercard
+  system: hypercard
+  year: 1998
+  topic:
+  - hypercard
+  - hypertalk
+  - apple
+  - tutorial
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: what-is-hypercard-v2-3

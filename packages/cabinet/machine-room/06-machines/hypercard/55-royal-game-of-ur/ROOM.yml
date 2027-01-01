@@ -1,0 +1,27 @@
+# Royal Game of Ur: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/royal-game-of-ur/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-royal-game-of-ur
+name: HyperCard Royal Game of Ur
+short: Royal Game of Ur
+picture: /packs/hypercard/cards/royal-game-of-ur.png
+description: The oldest board game, in a stack made in 2021. A HyperCard stack by _SDGOL_, played here by HC-Web,
+  HC's kernel in WebAssembly.
+tags:
+  by:
+  - sdgol
+  machine: hypercard
+  system: hypercard
+  year: 2021
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - board-game
+  - history
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: royal-game-of-ur

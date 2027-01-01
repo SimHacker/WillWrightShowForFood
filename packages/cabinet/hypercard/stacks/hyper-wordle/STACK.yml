@@ -1,0 +1,29 @@
+# Hyper-Wordle: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyper-wordle
+file: Hyper-Wordle.bin
+title: Hyper-Wordle
+about: Wordle, made in HyperCard in 2022
+group: archive
+by: _SDGOL_
+year: 2022
+topics:
+- game
+- words
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_hyper-wordle
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_hyper-wordle
+  file: https://archive.org/download/hypercard_hyper-wordle/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Hyper-Wordle.bin
+card: /packs/hypercard/cards/hyper-wordle.png
+showcase: 56
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

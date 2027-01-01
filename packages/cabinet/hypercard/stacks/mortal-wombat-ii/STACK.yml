@@ -1,0 +1,29 @@
+# Mortal Wombat II: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: mortal-wombat-ii
+file: Mortal Wombat II.bin
+title: Mortal Wombat II
+about: A parody fighting game
+group: archive
+by: James Silva
+year: 1995
+topics:
+- game
+- parody
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_mortal-wombat-ii
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_mortal-wombat-ii
+  file: https://archive.org/download/hypercard_mortal-wombat-ii/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Mortal Wombat II.bin
+card: /packs/hypercard/cards/mortal-wombat-ii.png
+showcase: 60
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

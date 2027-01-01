@@ -1,0 +1,29 @@
+# Home: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: apple-service-source-home
+file: hypercard_apple-service-source-may-1993-Home.bin
+title: Home
+about: A stack of Apple Service Source
+group: archive
+by: Apple
+year: 1993
+topics:
+- apple
+- reference
+- hardware
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_apple-service-source-may-1993
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_apple-service-source-may-1993
+  file: https://archive.org/download/hypercard_apple-service-source-may-1993/Service_Source_May_1993.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/hypercard_apple-service-source-may-1993-Home.bin
+card: /packs/hypercard/cards/apple-service-source-home.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

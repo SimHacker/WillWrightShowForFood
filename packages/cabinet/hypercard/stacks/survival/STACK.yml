@@ -1,0 +1,28 @@
+# Survival: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: survival
+file: Clint's Tracker Notes Survival.bin
+title: Survival
+about: A survival game
+group: archive
+by: Clint Hollingsworth
+year: 1995
+topics:
+- game
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_survival
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_survival
+  file: https://archive.org/download/hypercard_survival/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Clint's Tracker Notes Survival.bin
+card: /packs/hypercard/cards/survival.png
+showcase: 58
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

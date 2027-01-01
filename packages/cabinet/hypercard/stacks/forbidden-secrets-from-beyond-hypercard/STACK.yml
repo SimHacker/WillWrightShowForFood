@@ -1,0 +1,31 @@
+# Forbidden Secrets from Beyond HyperCard: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: forbidden-secrets-from-beyond-hypercard
+file: Beyond HyperCard.bin
+title: Forbidden Secrets from Beyond HyperCard
+about: By the Miller brothers of Cyan, before Myst
+group: archive
+by: Rand Miller, Robyn Miller
+year: 1990
+topics:
+- cyan
+- myst
+- tutorial
+- history
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_beyondhc
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_beyondhc
+  file: https://archive.org/download/hypercard_beyondhc/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Beyond HyperCard.bin
+card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard.png
+showcase: 32
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

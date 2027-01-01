@@ -1,0 +1,29 @@
+# Dreamtime: A Hypertext: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: dreamtime-a-hypertext
+file: Dreamtime 3-HC2.bin
+title: 'Dreamtime: A Hypertext'
+about: By the author of Victory Garden, a pioneer of hypertext fiction
+group: archive
+by: Stuart Moulthrop
+year: 1992
+topics:
+- hypertext
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_dreamtime-a-hypertext
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_dreamtime-a-hypertext
+  file: https://archive.org/download/hypercard_dreamtime-a-hypertext/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Dreamtime 3-HC2.bin
+card: /packs/hypercard/cards/dreamtime-a-hypertext.png
+showcase: 40
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

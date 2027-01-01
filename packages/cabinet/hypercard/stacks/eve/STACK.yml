@@ -1,0 +1,29 @@
+# EVE: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: eve
+file: EVE!.bin
+title: EVE
+about: An adventure
+group: archive
+by: Piero Campanini
+year: 1993
+topics:
+- game
+- adventure
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_evegame
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_evegame
+  file: https://archive.org/download/hypercard_evegame/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/EVE!.bin
+card: /packs/hypercard/cards/eve.png
+showcase: 57
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

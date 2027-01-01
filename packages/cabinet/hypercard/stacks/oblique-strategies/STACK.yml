@@ -1,0 +1,29 @@
+# Oblique Strategies: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: oblique-strategies
+file: Oblique Strategies.bin
+title: Oblique Strategies
+about: Eno and Peter Schmidt's cards for breaking creative blocks
+group: archive
+by: Brian Eno
+topics:
+- art
+- music
+- cards
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_obliquestrategies
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_obliquestrategies
+  file: https://archive.org/download/hypercard_obliquestrategies/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Oblique Strategies.bin
+card: /packs/hypercard/cards/oblique-strategies.png
+showcase: 48
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

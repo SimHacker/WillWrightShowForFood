@@ -1,0 +1,25 @@
+# Dracula: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/dracula/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-dracula
+name: HyperCard Dracula
+short: Dracula
+picture: /packs/hypercard/cards/dracula.png
+description: A novel as a stack. A HyperCard stack by Bram Stoker, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - bram-stoker
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - book
+  - literature
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: dracula

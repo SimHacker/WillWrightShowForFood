@@ -1,0 +1,29 @@
+# HyperCard Tenth Anniversary Stack: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hypercard-tenth-anniversary-stack
+file: HyperCard 10th Anniversary.bin
+title: HyperCard Tenth Anniversary Stack
+about: HyperCard's own history, told in a stack
+group: archive
+by: Grant Hutchinson
+year: 1997
+topics:
+- history
+- hypercard
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard-tenth-anniversary-stack-v101
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard-tenth-anniversary-stack-v101
+  file: https://archive.org/download/hypercard-tenth-anniversary-stack-v101/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/HyperCard 10th Anniversary.bin
+card: /packs/hypercard/cards/hypercard-tenth-anniversary-stack.png
+showcase: 33
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

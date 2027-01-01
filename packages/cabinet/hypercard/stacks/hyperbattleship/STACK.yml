@@ -1,0 +1,29 @@
+# HyperBattleship: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyperbattleship
+file: HyperBattleship!.bin
+title: HyperBattleship
+about: Battleship from Claris, who sold HyperCard
+group: archive
+by: Claris
+year: 1991
+topics:
+- game
+- claris
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hyperbattleship
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hyperbattleship
+  file: https://archive.org/download/hyperbattleship/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/HyperBattleship!.bin
+card: /packs/hypercard/cards/hyperbattleship.png
+showcase: 54
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,29 @@
+# Volcano: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: usgs-teaching-earth-science-volcano
+file: hypercard_usgs---teaching-earth-science-Volcano.bin
+title: Volcano
+about: 'A stack of USGS: Teaching Earth Science'
+group: archive
+by: unknown
+year: 1998
+topics:
+- science
+- education
+- geology
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_usgs---teaching-earth-science
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_usgs---teaching-earth-science
+  file: https://archive.org/download/hypercard_usgs---teaching-earth-science/USGS-Teaching-Earth-Science.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/hypercard_usgs---teaching-earth-science-Volcano.bin
+card: /packs/hypercard/cards/usgs-teaching-earth-science-volcano.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

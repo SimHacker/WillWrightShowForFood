@@ -1,0 +1,29 @@
+# BCP! UpdateStack: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: beyond-cyberpunk-bcp-updatestack
+file: BCP! UpdateStack.bin
+title: BCP! UpdateStack
+about: A stack of Beyond Cyberpunk!
+group: archive
+by: Gareth Branwyn, Peter Sugarman
+year: 1991
+topics:
+- cyberpunk
+- hypertext
+- culture
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_beyond-cyberpunk
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_beyond-cyberpunk
+  file: https://archive.org/download/hypercard_beyond-cyberpunk/BeyondCyberpunk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/BCP! UpdateStack.bin
+card: /packs/hypercard/cards/beyond-cyberpunk-bcp-updatestack.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

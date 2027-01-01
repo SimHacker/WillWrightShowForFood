@@ -1,0 +1,25 @@
+# Chem Graphics II: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/chem-graphics-ii/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-chem-graphics-ii
+name: HyperCard Chem Graphics II
+short: Chem Graphics II
+picture: /packs/hypercard/cards/chem-graphics-ii.png
+description: Chemistry drawn. A HyperCard stack by Ron LeMay, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - ron-lemay
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - science
+  - chemistry
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: chem-graphics-ii

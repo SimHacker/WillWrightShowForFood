@@ -27,6 +27,10 @@ players:
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
+
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
+
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 stacks:
 - id: home
   file: Home.stack
@@ -598,6 +602,422 @@ stacks:
   - Dan Winkler
   player: hc-web
   group_name: Classics
+- id: forbidden-secrets-from-beyond-hypercard
+  file: Beyond HyperCard.bin
+  title: Forbidden Secrets from Beyond HyperCard
+  about: By the Miller brothers of Cyan, before Myst
+  group: archive
+  by: Rand Miller, Robyn Miller
+  year: 1990
+  card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hypercard-tenth-anniversary-stack
+  file: HyperCard 10th Anniversary.bin
+  title: HyperCard Tenth Anniversary Stack
+  about: HyperCard's own history, told in a stack
+  group: archive
+  by: Grant Hutchinson
+  year: 1997
+  card: /packs/hypercard/cards/hypercard-tenth-anniversary-stack.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: what-is-hypercard-v2-3
+  file: What is HyperCard?.bin
+  title: What is HyperCard? v2.3
+  about: Apple's own introduction
+  group: archive
+  by: Apple
+  year: 1998
+  card: /packs/hypercard/cards/what-is-hypercard-v2-3.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: macintalk-stack-v4-0
+  file: MacinTalk Stack v4.0.bin
+  title: MacinTalk Stack v4.0
+  about: The Mac talking, from a stack
+  group: archive
+  by: Nigel Perry
+  year: 1992
+  card: /packs/hypercard/cards/macintalk-stack-v4-0.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: zaum-gadget
+  file: Zaum Gadget.bin
+  title: Zaum Gadget
+  about: Sound and word play, early
+  group: archive
+  by: Amendant Hardiker
+  year: 1988
+  card: /packs/hypercard/cards/zaum-gadget.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperhacker
+  file: HyperHacker v1.0.bin
+  title: HyperHacker
+  about: Hacking tools and lore of the time
+  group: archive
+  by: Keith Anderson
+  year: 1995
+  card: /packs/hypercard/cards/hyperhacker.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1
+  file: Dick & Jane.bin
+  title: HyperPoems, Volume 1
+  about: Hypertext poetry by an award-winning poet, recovered and published in 2020
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-2
+  file: In Hazard.bin
+  title: HyperPoems, Volume 2
+  about: The second volume
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-2.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: dreamtime-a-hypertext
+  file: Dreamtime 3-HC2.bin
+  title: 'Dreamtime: A Hypertext'
+  about: By the author of Victory Garden, a pioneer of hypertext fiction
+  group: archive
+  by: Stuart Moulthrop
+  year: 1992
+  card: /packs/hypercard/cards/dreamtime-a-hypertext.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: the-hacker-crackdown
+  file: “The Hacker Crackdown”.bin
+  title: The Hacker Crackdown
+  about: Sterling's book on the 1990 crackdown, as a stack
+  group: archive
+  by: Bruce Sterling
+  year: 1995
+  card: /packs/hypercard/cards/the-hacker-crackdown.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk
+  file: MedStr (v.1.5).bin
+  title: Beyond Cyberpunk!
+  about: A hypertext guide to cyberpunk culture
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: dracula
+  file: Dracula 1.0.bin
+  title: Dracula
+  about: A novel as a stack
+  group: archive
+  by: Bram Stoker
+  year: 1995
+  card: /packs/hypercard/cards/dracula.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: mark-twain-300-quotations
+  file: Mark Twain.bin
+  title: 'Mark Twain: 300 quotations'
+  about: Quotations, browsed
+  group: archive
+  by: Richard Wanderman
+  year: 1996
+  card: /packs/hypercard/cards/mark-twain-300-quotations.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: in-cerca-di-fortuna
+  file: ICDF-1.2.bin
+  title: In cerca di fortuna
+  about: By the Italian interactive fiction pioneer
+  group: archive
+  by: Enrico Colombini
+  card: /packs/hypercard/cards/in-cerca-di-fortuna.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: john-henry-sampler
+  file: John_Henry_Sampler.stk.bin
+  title: John Henry (Sampler)
+  about: A band's album sampler as a stack
+  group: archive
+  by: They Might Be Giants
+  year: 1994
+  card: /packs/hypercard/cards/john-henry-sampler.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: pere-ubu
+  file: The Story of Pere Ubu.bin
+  title: Pere Ubu
+  about: The band's own stack
+  group: archive
+  by: David Thomas
+  year: 1994
+  card: /packs/hypercard/cards/pere-ubu.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: oblique-strategies
+  file: Oblique Strategies.bin
+  title: Oblique Strategies
+  about: Eno and Peter Schmidt's cards for breaking creative blocks
+  group: archive
+  by: Brian Eno
+  card: /packs/hypercard/cards/oblique-strategies.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: music-composition
+  file: Composer 1.0.bin
+  title: Music Composition
+  about: Composing in HyperCard
+  group: archive
+  by: Dennis E. Henley
+  year: 1993
+  card: /packs/hypercard/cards/music-composition.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: midi-metronome
+  file: Midi Metronome.bin
+  title: Midi Metronome
+  about: MIDI from HyperCard
+  group: archive
+  by: unknown
+  year: 1994
+  card: /packs/hypercard/cards/midi-metronome.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: the-complete-works-of-mozart
+  file: The Complete Works of Mozart.bin
+  title: The Complete Works of Mozart
+  about: A catalog of Mozart's works
+  group: archive
+  by: Kevin Harris
+  year: 1993
+  card: /packs/hypercard/cards/the-complete-works-of-mozart.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyper-animator-2-0
+  file: Hyper Animator 2.0.bin
+  title: Hyper Animator 2.0
+  about: Animation in a stack
+  group: archive
+  by: Jared Schiffman
+  year: 1995
+  card: /packs/hypercard/cards/hyper-animator-2-0.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: origami
+  file: Origami.bin
+  title: Origami
+  about: Folding, step by step
+  group: archive
+  by: Eric Lease Morgan
+  year: 1994
+  card: /packs/hypercard/cards/origami.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperbattleship
+  file: HyperBattleship!.bin
+  title: HyperBattleship
+  about: Battleship from Claris, who sold HyperCard
+  group: archive
+  by: Claris
+  year: 1991
+  card: /packs/hypercard/cards/hyperbattleship.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: royal-game-of-ur
+  file: Royal Game of Ur.bin
+  title: Royal Game of Ur
+  about: The oldest board game, in a stack made in 2021
+  group: archive
+  by: _SDGOL_
+  year: 2021
+  card: /packs/hypercard/cards/royal-game-of-ur.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyper-wordle
+  file: Hyper-Wordle.bin
+  title: Hyper-Wordle
+  about: Wordle, made in HyperCard in 2022
+  group: archive
+  by: _SDGOL_
+  year: 2022
+  card: /packs/hypercard/cards/hyper-wordle.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: eve
+  file: EVE!.bin
+  title: EVE
+  about: An adventure
+  group: archive
+  by: Piero Campanini
+  year: 1993
+  card: /packs/hypercard/cards/eve.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: survival
+  file: Clint's Tracker Notes Survival.bin
+  title: Survival
+  about: A survival game
+  group: archive
+  by: Clint Hollingsworth
+  year: 1995
+  card: /packs/hypercard/cards/survival.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: sokoban-level-editor
+  file: Sokoban Level Editor 3.5.bin
+  title: Sokoban Level Editor
+  about: Sokoban with its editor, beside Pousse-Prout
+  group: archive
+  by: Franz Stadler
+  year: 1997
+  card: /packs/hypercard/cards/sokoban-level-editor.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: mortal-wombat-ii
+  file: Mortal Wombat II.bin
+  title: Mortal Wombat II
+  about: A parody fighting game
+  group: archive
+  by: James Silva
+  year: 1995
+  card: /packs/hypercard/cards/mortal-wombat-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-cyberdelia
+  file: NEUROBLAST_Cyberdelia.bin
+  title: 'NEUROBLAST: Cyberdelia'
+  about: A diskzine made in HyperCard in 2023
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-cyberdelia.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine
+  file: NEUROBLAST_HyperCard.bin
+  title: NEUROBLAST HyperCard DiskZine
+  about: The diskzine's other issue
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: foul-airs
+  file: Foul Airs (source).bin
+  title: Foul Airs
+  about: Made in 2020
+  group: archive
+  by: whtrbt
+  year: 2020
+  card: /packs/hypercard/cards/foul-airs.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: think-c-c-from-scratch
+  file: Think C-C++ From Scratch.bin
+  title: Think C/C++ From Scratch
+  about: Learning C on the Mac, the THINK C Patricia used
+  group: archive
+  by: Ralph Gonzalez
+  year: 1994
+  card: /packs/hypercard/cards/think-c-c-from-scratch.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: turbonotes
+  file: TurboNotes.bin
+  title: TurboNotes
+  about: By Slava Pestov, later the creator of the Factor language
+  group: archive
+  by: Slava Pestov
+  year: 1996
+  card: /packs/hypercard/cards/turbonotes.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science
+  file: Earth Science.bin
+  title: 'USGS: Teaching Earth Science'
+  about: The US Geological Survey teaching in stacks
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: chem-graphics-ii
+  file: chem graphics II.bin
+  title: Chem Graphics II
+  about: Chemistry drawn
+  group: archive
+  by: Ron LeMay
+  year: 1993
+  card: /packs/hypercard/cards/chem-graphics-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source
+  file: SE.bin
+  title: Apple Service Source
+  about: Apple's repair manual for its Macs, as stacks
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: klingon-dictionary
+  file: KlingonDictionary.bin
+  title: Klingon Dictionary
+  about: A dictionary of Klingon
+  group: archive
+  by: Ingo Hellwege
+  year: 1996
+  card: /packs/hypercard/cards/klingon-dictionary.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: fantasy-language-creator
+  file: FLC 1.1.bin
+  title: Fantasy Language Creator
+  about: Invent a language
+  group: archive
+  by: Dan Zappone
+  year: 1994
+  card: /packs/hypercard/cards/fantasy-language-creator.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: japanese-kanji-flashcards
+  file: Jpn Kanji Flashcards 1.0 CK.bin
+  title: Japanese Kanji Flashcards
+  about: Learning kanji
+  group: archive
+  by: Charles I. Kelly
+  year: 1996
+  card: /packs/hypercard/cards/japanese-kanji-flashcards.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: random-sentences
+  file: RandomSentences1.08pCK.bin
+  title: Random Sentences
+  about: Generated sentences
+  group: archive
+  by: Charles Kelly
+  year: 1993
+  card: /packs/hypercard/cards/random-sentences.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: greyhawk-weather-generator
+  file: Greyhawk™ Weather Generator.bin
+  title: Greyhawk Weather Generator
+  about: A Dungeons and Dragons tool
+  group: archive
+  by: Michael Eilon
+  year: 1996
+  card: /packs/hypercard/cards/greyhawk-weather-generator.png
+  player: hc-web
+  group_name: From the Internet Archive
 - id: hypertexte
   file: Hypertexte.stack
   title: Bienvenue dans HC
@@ -919,6 +1339,1591 @@ stacks:
   - templates
   player: hc-web
   group_name: Classics
+- id: beyond-cyberpunk-0-cyberdeck-v-1-5
+  file: 0 CyberDeck (v.1.5).bin
+  title: 0 CyberDeck (v.1.5)
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-0-cyberdeck-v-1-5.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-110v-wiring-diagram-print
+  file: 110V Wiring Diagram.print.bin
+  title: 110V Wiring Diagram.print
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-110v-wiring-diagram-print.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-12-monochrome
+  file: 12'' Monochrome.bin
+  title: 12'' Monochrome
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-12-monochrome.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-12-rgb
+  file: 12'' RGB.bin
+  title: 12'' RGB
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-12-rgb.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-16-color-display
+  file: 16'' Color Display.bin
+  title: 16'' Color Display
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-16-color-display.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-21-color-display
+  file: 21'' Color Display.bin
+  title: 21'' Color Display
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-21-color-display.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-400k-drive
+  file: 400K Drive.bin
+  title: 400K Drive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-400k-drive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-800k-drive
+  file: 800K Drive.bin
+  title: 800K Drive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-800k-drive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-about-hypercard
+  file: hypercard_apple-service-source-may-1993-About HyperCard....bin
+  title: About HyperCard...
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-about-hypercard.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-about-hypercard
+  file: About HyperCard....bin
+  title: About HyperCard...
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-about-hypercard.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-2-accomplished-night
+  file: Accomplished Night.bin
+  title: Accomplished Night
+  about: A stack of HyperPoems, Volume 2
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-2-accomplished-night.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-adb-devices
+  file: ADB Devices.bin
+  title: ADB Devices
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-adb-devices.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-addresses
+  file: hypercard_apple-service-source-may-1993-Addresses.bin
+  title: Addresses
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-addresses.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-addresses
+  file: Addresses.bin
+  title: Addresses
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-addresses.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-3-5-drive
+  file: Apple 3.5 Drive.bin
+  title: Apple 3.5 Drive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-3-5-drive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-basic-color-monitor
+  file: Apple Basic Color Monitor.bin
+  title: Apple Basic Color Monitor
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-basic-color-monitor.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-color-onescanner
+  file: Apple Color OneScanner.bin
+  title: Apple Color OneScanner
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-color-onescanner.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-color-printer
+  file: Apple Color Printer.bin
+  title: Apple Color Printer
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-color-printer.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-event-primer
+  file: hypercard_apple-service-source-may-1993-Apple Event Primer.bin
+  title: Apple Event Primer
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-event-primer.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-apple-event-primer
+  file: Apple Event Primer.bin
+  title: Apple Event Primer
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-apple-event-primer.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-hi-res-mono
+  file: Apple Hi-Res Mono.bin
+  title: Apple Hi-Res Mono
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-hi-res-mono.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-hi-res-rgb
+  file: Apple Hi-Res RGB.bin
+  title: Apple Hi-Res RGB
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-hi-res-rgb.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-pc-5-25-drive
+  file: Apple PC 5.25 Drive.bin
+  title: Apple PC 5.25 Drive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-pc-5-25-drive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-scanners
+  file: Apple Scanners.bin
+  title: Apple Scanners
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-scanners.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-apple-superdrive
+  file: Apple SuperDrive.bin
+  title: Apple SuperDrive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-apple-superdrive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-applecd-150-300
+  file: AppleCD 150-300.bin
+  title: AppleCD 150/300
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-applecd-150-300.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-applecd-sc-sc-plus
+  file: AppleCD SC-SC Plus.bin
+  title: AppleCD SC/SC Plus
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-applecd-sc-sc-plus.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-appledesign-powered-speakers
+  file: AppleDesign Powered Speakers.bin
+  title: AppleDesign Powered Speakers
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-appledesign-powered-speakers.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-appleorder-bugreporter
+  file: AppleOrder BugReporter.bin
+  title: AppleOrder BugReporter
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-appleorder-bugreporter.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-appleorder-tour
+  file: AppleOrder Tour.bin
+  title: AppleOrder Tour
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-appleorder-tour.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk-bcp-updatestack
+  file: BCP! UpdateStack.bin
+  title: BCP! UpdateStack
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-bcp-updatestack.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk-blipvert-zone
+  file: BlipVert Zone.bin
+  title: BlipVert Zone
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-blipvert-zone.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-blue
+  file: Blue.bin
+  title: Blue
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-blue.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-centris-610
+  file: Centris 610.bin
+  title: Centris 610
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-centris-610.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-centris-650
+  file: Centris 650.bin
+  title: Centris 650
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-centris-650.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-chicxulub
+  file: Chicxulub.bin
+  title: Chicxulub
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-chicxulub.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-classic-ii-per-200
+  file: Classic-II-Per 200.bin
+  title: Classic/II/Per 200
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-classic-ii-per-200.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-color-classic
+  file: Color Classic.bin
+  title: Color Classic
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-color-classic.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-color-tools
+  file: hypercard_apple-service-source-may-1993-Color Tools.bin
+  title: Color Tools
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-color-tools.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-color-tools
+  file: Color Tools.bin
+  title: Color Tools
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-color-tools.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-communications-cards
+  file: Communications Cards.bin
+  title: Communications Cards
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-communications-cards.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-coral-reefs
+  file: Coral Reefs.bin
+  title: Coral Reefs
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-coral-reefs.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-crinoid
+  file: Crinoid.bin
+  title: Crinoid
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-crinoid.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-cross-reference
+  file: Cross Reference.bin
+  title: Cross Reference
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-cross-reference.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: forbidden-secrets-from-beyond-hypercard-cyanimator
+  file: Cyanimator.bin
+  title: Cyanimator
+  about: A stack of Forbidden Secrets from Beyond HyperCard
+  group: archive
+  by: Rand Miller, Robyn Miller
+  year: 1990
+  card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard-cyanimator.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk-cybman-v-1-5
+  file: CybMan (v.1.5).bin
+  title: CybMan (v.1.5)
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-cybman-v-1-5.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-deltas
+  file: Deltas.bin
+  title: Deltas
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-deltas.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-deuce
+  file: Deuce.bin
+  title: Deuce
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-deuce.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-duo-dock
+  file: Duo Dock.bin
+  title: Duo Dock
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-duo-dock.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-duo-minidock
+  file: Duo MiniDock.bin
+  title: Duo MiniDock
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-duo-minidock.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-earth-science
+  file: hypercard_usgs---teaching-earth-science-Earth Science.bin
+  title: Earth Science
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-earth-science.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-earthquake-effects
+  file: Earthquake Effects.bin
+  title: Earthquake Effects
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-earthquake-effects.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-ethernet-products
+  file: Ethernet Products.bin
+  title: Ethernet Products
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-ethernet-products.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-faulting
+  file: Faulting.bin
+  title: Faulting
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-faulting.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-fossils
+  file: Fossils.bin
+  title: Fossils
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-fossils.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: foul-airs-foul-airs-source
+  file: hypercard_foul-airs-Foul Airs (source).bin
+  title: Foul Airs (source)
+  about: A stack of Foul Airs
+  group: archive
+  by: whtrbt
+  year: 2020
+  card: /packs/hypercard/cards/foul-airs-foul-airs-source.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-fours
+  file: Fours.bin
+  title: Fours
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-fours.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-fuji-title
+  file: Fuji.Title.bin
+  title: Fuji.Title
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-fuji-title.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-fuji1
+  file: Fuji1.bin
+  title: Fuji1
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-fuji1.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-fuji2
+  file: Fuji2.bin
+  title: Fuji2
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-fuji2.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-fuji3
+  file: Fuji3.bin
+  title: Fuji3
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-fuji3.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: forbidden-secrets-from-beyond-hypercard-group-radio-test
+  file: Group Radio Test.bin
+  title: Group Radio Test
+  about: A stack of Forbidden Secrets from Beyond HyperCard
+  group: archive
+  by: Rand Miller, Robyn Miller
+  year: 1990
+  card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard-group-radio-test.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-hard-disk-20
+  file: Hard Disk 20.bin
+  title: Hard Disk 20
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-hard-disk-20.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-hdi-20-1-4-mb-drive
+  file: HDI-20 1.4 MB Drive.bin
+  title: HDI-20 1.4 MB Drive
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-hdi-20-1-4-mb-drive.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-help-extras
+  file: hypercard_apple-service-source-may-1993-Help Extras.bin
+  title: Help Extras
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-help-extras.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-help-extras
+  file: Help Extras.bin
+  title: Help Extras
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-help-extras.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-heresy
+  file: Heresy.bin
+  title: Heresy
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-heresy.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-history
+  file: History.bin
+  title: History
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-history.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-home
+  file: hypercard_apple-service-source-may-1993-Home.bin
+  title: Home
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-home.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-home
+  file: Home.bin
+  title: Home
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-home.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-hypercard-help
+  file: hypercard_apple-service-source-may-1993-HyperCard Help.bin
+  title: HyperCard Help
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-hypercard-help.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-hypercard-help
+  file: HyperCard Help.bin
+  title: HyperCard Help
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-hypercard-help.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-hypertalk-reference
+  file: hypercard_apple-service-source-may-1993-HyperTalk Reference.bin
+  title: HyperTalk Reference
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-hypertalk-reference.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-hypertalk-reference
+  file: HyperTalk Reference.bin
+  title: HyperTalk Reference
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-hypertalk-reference.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-ice-valley
+  file: Ice Valley.bin
+  title: Ice Valley
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-ice-valley.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-ii
+  file: II.bin
+  title: II
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iici
+  file: IIci.bin
+  title: IIci
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iici.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iicx
+  file: IIcx.bin
+  title: IIcx
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iicx.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iifx
+  file: IIfx.bin
+  title: IIfx
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iifx.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iisi
+  file: IIsi.bin
+  title: IIsi
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iisi.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iivx-iivi-per-600
+  file: IIvx-IIvi-Per 600.bin
+  title: IIvx/IIvi/Per 600
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iivx-iivi-per-600.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-iix
+  file: IIx.bin
+  title: IIx
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-iix.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-imagewriter-ii
+  file: ImageWriter II.bin
+  title: ImageWriter II
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-imagewriter-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-imagewriter-ii-l
+  file: ImageWriter II-L.bin
+  title: ImageWriter II/L
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-imagewriter-ii-l.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-imagewriter-lq
+  file: ImageWriter LQ.bin
+  title: ImageWriter LQ
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-imagewriter-lq.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-karst
+  file: Karst.bin
+  title: Karst
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-karst.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk-katas-pick
+  file: Kata's Pick.bin
+  title: Kata's Pick
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-katas-pick.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: the-complete-works-of-mozart-k-chel-appendix
+  file: Köchel Appendix.bin
+  title: Köchel Appendix
+  about: A stack of The Complete Works of Mozart
+  group: archive
+  by: Kevin Harris
+  year: 1993
+  card: /packs/hypercard/cards/the-complete-works-of-mozart-k-chel-appendix.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: the-complete-works-of-mozart-k-chel-catalogue
+  file: Köchel Catalogue.bin
+  title: Köchel Catalogue
+  about: A stack of The Complete Works of Mozart
+  group: archive
+  by: Kevin Harris
+  year: 1993
+  card: /packs/hypercard/cards/the-complete-works-of-mozart-k-chel-catalogue.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: the-complete-works-of-mozart-k-chel-deest
+  file: Köchel deest.bin
+  title: Köchel deest
+  about: A stack of The Complete Works of Mozart
+  group: archive
+  by: Kevin Harris
+  year: 1993
+  card: /packs/hypercard/cards/the-complete-works-of-mozart-k-chel-deest.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-landslide-effects
+  file: Landslide Effects.bin
+  title: Landslide Effects
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-landslide-effects.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-laserwriter-plus
+  file: LaserWriter -Plus.bin
+  title: LaserWriter /Plus
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-laserwriter-plus.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-laserwriter-ii
+  file: LaserWriter II.bin
+  title: LaserWriter II
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-laserwriter-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-laserwriter-pro
+  file: LaserWriter Pro.bin
+  title: LaserWriter Pro
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-laserwriter-pro.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-laserwriter-select
+  file: LaserWriter Select.bin
+  title: LaserWriter Select
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-laserwriter-select.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-lc-iii-per-450
+  file: LC III-Per 450.bin
+  title: LC III/Per 450
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-lc-iii-per-450.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-lc-lc-ii-per-400-405-430
+  file: LC-LC II-Per 400-405-430.bin
+  title: LC/LC II/Per 400/405/430
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-lc-lc-ii-per-400-405-430.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-loma-preta-earthquake
+  file: Loma Preta Earthquake.bin
+  title: Loma Preta Earthquake
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-loma-preta-earthquake.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-lw-pro-envelope-feeder
+  file: LW Pro Envelope Feeder.bin
+  title: LW Pro Envelope Feeder
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-lw-pro-envelope-feeder.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-lw-pro-sheet-feeder
+  file: LW Pro Sheet Feeder.bin
+  title: LW Pro Sheet Feeder
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-lw-pro-sheet-feeder.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-macintosh
+  file: Macintosh.bin
+  title: Macintosh
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-macintosh.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-macintosh-color-display
+  file: Macintosh Color Display.bin
+  title: Macintosh Color Display
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-macintosh-color-display.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-macintosh-portable
+  file: Macintosh Portable.bin
+  title: Macintosh Portable
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-macintosh-portable.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-map-projections
+  file: Map Projections.bin
+  title: Map Projections
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-map-projections.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: beyond-cyberpunk-medstr-v-1-5
+  file: hypercard_beyond-cyberpunk-MedStr (v.1.5).bin
+  title: MedStr (v.1.5)
+  about: A stack of Beyond Cyberpunk!
+  group: archive
+  by: Gareth Branwyn, Peter Sugarman
+  year: 1991
+  card: /packs/hypercard/cards/beyond-cyberpunk-medstr-v-1-5.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: forbidden-secrets-from-beyond-hypercard-menumaster
+  file: MenuMaster.bin
+  title: MenuMaster
+  about: A stack of Forbidden Secrets from Beyond HyperCard
+  group: archive
+  by: Rand Miller, Robyn Miller
+  year: 1990
+  card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard-menumaster.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-modems
+  file: Modems.bin
+  title: Modems
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-modems.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-neuroblast-hypercard
+  file: hypercard_neuroblast-hypercard-diskzine-NEUROBLAST_HyperCard.bin
+  title: NEUROBLAST_HyperCard
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-neuroblast-hypercard.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-northridge-earthquake
+  file: Northridge Earthquake.bin
+  title: Northridge Earthquake
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-northridge-earthquake.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-notices
+  file: Notices.bin
+  title: Notices
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-notices.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-ocean-trenches
+  file: Ocean Trenches.bin
+  title: Ocean Trenches
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-ocean-trenches.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: forbidden-secrets-from-beyond-hypercard-osmoisland
+  file: OsmoIsland.bin
+  title: OsmoIsland
+  about: A stack of Forbidden Secrets from Beyond HyperCard
+  group: archive
+  by: Rand Miller, Robyn Miller
+  year: 1990
+  card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard-osmoisland.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-performa-display-plus
+  file: Performa Display-Plus.bin
+  title: Performa Display/Plus
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-performa-display-plus.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-personal-laserwriter
+  file: Personal LaserWriter.bin
+  title: Personal LaserWriter
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-personal-laserwriter.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyper-animator-2-0-phileu
+  file: Phileu ∑.bin
+  title: Phileu ∑
+  about: A stack of Hyper Animator 2.0
+  group: archive
+  by: Jared Schiffman
+  year: 1995
+  card: /packs/hypercard/cards/hyper-animator-2-0-phileu.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-pigs
+  file: Pigs.bin
+  title: Pigs
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-pigs.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-plus
+  file: Plus.bin
+  title: Plus
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-plus.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-portrait-display
+  file: Portrait Display.bin
+  title: Portrait Display
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-portrait-display.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-powerbook-100
+  file: PowerBook 100.bin
+  title: PowerBook 100
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-powerbook-100.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-powerbook-140-145-170
+  file: PowerBook 140-145-170.bin
+  title: PowerBook 140/145/170
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-powerbook-140-145-170.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-powerbook-160-180
+  file: PowerBook 160-180.bin
+  title: PowerBook 160/180
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-powerbook-160-180.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-powerbook-165c
+  file: PowerBook 165c.bin
+  title: PowerBook 165c
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-powerbook-165c.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-powerbook-duo-210-230
+  file: PowerBook Duo 210-230.bin
+  title: PowerBook Duo 210/230
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-powerbook-duo-210-230.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-practice
+  file: hypercard_apple-service-source-may-1993-Practice.bin
+  title: Practice
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-practice.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: neuroblast-hypercard-diskzine-practice
+  file: Practice.bin
+  title: Practice
+  about: A stack of NEUROBLAST HyperCard DiskZine
+  group: archive
+  by: James Sime
+  year: 2023
+  card: /packs/hypercard/cards/neuroblast-hypercard-diskzine-practice.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-programs
+  file: Programs.bin
+  title: Programs
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-programs.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-q-stack-tac
+  file: Q-stack TAC.bin
+  title: Q-stack TAC
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-q-stack-tac.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-quadra-700
+  file: Quadra 700.bin
+  title: Quadra 700
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-quadra-700.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-quadra-800
+  file: Quadra 800.bin
+  title: Quadra 800
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-quadra-800.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-quadra-900-950-wgs-95
+  file: Quadra 900-950-WGS 95.bin
+  title: Quadra 900/950/WGS 95
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-quadra-900-950-wgs-95.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-safety-information
+  file: Safety Information.bin
+  title: Safety Information
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-safety-information.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-scsi-hard-drives
+  file: SCSI Hard Drives.bin
+  title: SCSI Hard Drives
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-scsi-hard-drives.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-se-30
+  file: SE-30.bin
+  title: SE/30
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-se-30.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-sea-floor-spreading
+  file: Sea-Floor Spreading.bin
+  title: Sea-Floor Spreading
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-sea-floor-spreading.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendip
+  file: Serendip.bin
+  title: Serendip
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendip.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendip-0
+  file: Serendip.0.bin
+  title: Serendip.0
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendip-0.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendipa-329
+  file: SerendipA.329.bin
+  title: SerendipA.329
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendipa-329.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendipb-329
+  file: SerendipB.329.bin
+  title: SerendipB.329
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendipb-329.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendipc-329
+  file: SerendipC.329.bin
+  title: SerendipC.329
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendipc-329.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendipd-330
+  file: SerendipD.330.bin
+  title: SerendipD.330
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendipd-330.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-serendipe-330
+  file: SerendipE.330.bin
+  title: SerendipE.330
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-serendipe-330.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-service-source-help
+  file: Service Source Help.bin
+  title: Service Source Help
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-service-source-help.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-service-source-startup
+  file: Service Source Startup.bin
+  title: Service Source Startup
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-service-source-startup.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-simms
+  file: SIMMS.bin
+  title: SIMMS
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-simms.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-ssroot
+  file: SSRoot.bin
+  title: SSRoot
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-ssroot.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-statue-music
+  file: Statue Music.bin
+  title: Statue Music
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-statue-music.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-stylewriter
+  file: StyleWriter.bin
+  title: StyleWriter
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-stylewriter.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-stylewriter-ii
+  file: StyleWriter II.bin
+  title: StyleWriter II
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-stylewriter-ii.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-tape-backup-40sc
+  file: Tape Backup 40SC.bin
+  title: Tape Backup 40SC
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-tape-backup-40sc.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: turbonotes-text-export-stack
+  file: Text Export Stack.bin
+  title: Text Export Stack
+  about: A stack of TurboNotes
+  group: archive
+  by: Slava Pestov
+  year: 1996
+  card: /packs/hypercard/cards/turbonotes-text-export-stack.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-the-throats-of-birds
+  file: The Throats of Birds.bin
+  title: The Throats of Birds
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-the-throats-of-birds.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-token-ring-products
+  file: Token Ring Products.bin
+  title: Token Ring Products
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-token-ring-products.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-two-page-monochrome
+  file: Two-Page Monochrome.bin
+  title: Two-Page Monochrome
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-two-page-monochrome.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-video-cards
+  file: Video Cards.bin
+  title: Video Cards
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-video-cards.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-volcano
+  file: Volcano.bin
+  title: Volcano
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-volcano.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: usgs-teaching-earth-science-volcano
+  file: hypercard_usgs---teaching-earth-science-Volcano.bin
+  title: Volcano
+  about: 'A stack of USGS: Teaching Earth Science'
+  group: archive
+  by: unknown
+  year: 1998
+  card: /packs/hypercard/cards/usgs-teaching-earth-science-volcano.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-volume-1-title
+  file: Volume 1.Title.bin
+  title: Volume 1.Title
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-volume-1-title.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-2-volume-2-title
+  file: Volume 2.Title.bin
+  title: Volume 2.Title
+  about: A stack of HyperPoems, Volume 2
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-2-volume-2-title.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-2-warrens-poem
+  file: Warren's Poem.bin
+  title: Warren's Poem
+  about: A stack of HyperPoems, Volume 2
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-2-warrens-poem.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: apple-service-source-whats-new
+  file: What's New.bin
+  title: What's New
+  about: A stack of Apple Service Source
+  group: archive
+  by: Apple
+  year: 1993
+  card: /packs/hypercard/cards/apple-service-source-whats-new.png
+  player: hc-web
+  group_name: From the Internet Archive
+- id: hyperpoems-volume-1-zenobia-queen-of-palmyra
+  file: Zenobia, Queen of Palmyra.bin
+  title: Zenobia, Queen of Palmyra
+  about: A stack of HyperPoems, Volume 1
+  group: archive
+  by: William H. Dickey
+  card: /packs/hypercard/cards/hyperpoems-volume-1-zenobia-queen-of-palmyra.png
+  player: hc-web
+  group_name: From the Internet Archive
 - id: files
   file: files.stack
   title: Files

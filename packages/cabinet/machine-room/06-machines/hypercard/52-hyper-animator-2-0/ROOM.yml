@@ -1,0 +1,25 @@
+# Hyper Animator 2.0: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyper-animator-2-0/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyper-animator-2-0
+name: HyperCard Hyper Animator 2.0
+short: Hyper Animator 2.0
+picture: /packs/hypercard/cards/hyper-animator-2-0.png
+description: Animation in a stack. A HyperCard stack by Jared Schiffman, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - jared-schiffman
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - animation
+  - art
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyper-animator-2-0

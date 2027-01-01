@@ -1,0 +1,29 @@
+# The Complete Works of Mozart: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: the-complete-works-of-mozart
+file: The Complete Works of Mozart.bin
+title: The Complete Works of Mozart
+about: A catalog of Mozart's works
+group: archive
+by: Kevin Harris
+year: 1993
+topics:
+- music
+- reference
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_the-complete-works-of-mozart-
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_the-complete-works-of-mozart-
+  file: https://archive.org/download/hypercard_the-complete-works-of-mozart-/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/The Complete Works of Mozart.bin
+card: /packs/hypercard/cards/the-complete-works-of-mozart.png
+showcase: 51
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

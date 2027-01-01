@@ -1,0 +1,27 @@
+# Zaum Gadget: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/zaum-gadget/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-zaum-gadget
+name: HyperCard Zaum Gadget
+short: Zaum Gadget
+picture: /packs/hypercard/cards/zaum-gadget.png
+description: Sound and word play, early. A HyperCard stack by Amendant Hardiker, played here by HC-Web, HC's kernel
+  in WebAssembly.
+tags:
+  by:
+  - amendant-hardiker
+  machine: hypercard
+  system: hypercard
+  year: 1988
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+  - sound
+  - words
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: zaum-gadget

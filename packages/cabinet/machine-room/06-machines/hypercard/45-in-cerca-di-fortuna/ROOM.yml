@@ -1,0 +1,26 @@
+# In cerca di fortuna: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/in-cerca-di-fortuna/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-in-cerca-di-fortuna
+name: HyperCard In cerca di fortuna
+short: In cerca di fortuna
+picture: /packs/hypercard/cards/in-cerca-di-fortuna.png
+description: By the Italian interactive fiction pioneer. A HyperCard stack by Enrico Colombini, played here by HC-Web,
+  HC's kernel in WebAssembly.
+tags:
+  by:
+  - enrico-colombini
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - interactive-fiction
+  - italian
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: in-cerca-di-fortuna

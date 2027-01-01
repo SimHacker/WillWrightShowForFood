@@ -1,0 +1,28 @@
+# Volume 1.Title: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyperpoems-volume-1-volume-1-title
+file: Volume 1.Title.bin
+title: Volume 1.Title
+about: A stack of HyperPoems, Volume 1
+group: archive
+by: William H. Dickey
+topics:
+- poetry
+- hypertext
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, william_dickey_hyperpoems_volume_1
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/william_dickey_hyperpoems_volume_1
+  file: https://archive.org/download/william_dickey_hyperpoems_volume_1/volume1.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Volume 1.Title.bin
+card: /packs/hypercard/cards/hyperpoems-volume-1-volume-1-title.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,25 @@
+# Mortal Wombat II: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/mortal-wombat-ii/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-mortal-wombat-ii
+name: HyperCard Mortal Wombat II
+short: Mortal Wombat II
+picture: /packs/hypercard/cards/mortal-wombat-ii.png
+description: A parody fighting game. A HyperCard stack by James Silva, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - james-silva
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - parody
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: mortal-wombat-ii

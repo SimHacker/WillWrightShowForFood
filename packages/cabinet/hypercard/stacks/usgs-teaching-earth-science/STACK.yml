@@ -1,0 +1,30 @@
+# USGS: Teaching Earth Science: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: usgs-teaching-earth-science
+file: Earth Science.bin
+title: 'USGS: Teaching Earth Science'
+about: The US Geological Survey teaching in stacks
+group: archive
+by: unknown
+year: 1998
+topics:
+- science
+- education
+- geology
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_usgs---teaching-earth-science
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_usgs---teaching-earth-science
+  file: https://archive.org/download/hypercard_usgs---teaching-earth-science/USGS-Teaching-Earth-Science.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Earth Science.bin
+card: /packs/hypercard/cards/usgs-teaching-earth-science.png
+showcase: 66
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

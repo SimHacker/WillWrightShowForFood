@@ -1,0 +1,28 @@
+# HyperHacker: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyperhacker
+file: HyperHacker v1.0.bin
+title: HyperHacker
+about: Hacking tools and lore of the time
+group: archive
+by: Keith Anderson
+year: 1995
+topics:
+- hacking
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_hyperhacker-v10
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_hyperhacker-v10
+  file: https://archive.org/download/hypercard_hyperhacker-v10/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/HyperHacker v1.0.bin
+card: /packs/hypercard/cards/hyperhacker.png
+showcase: 37
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

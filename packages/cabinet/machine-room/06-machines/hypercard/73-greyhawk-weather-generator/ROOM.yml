@@ -1,0 +1,26 @@
+# Greyhawk Weather Generator: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/greyhawk-weather-generator/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-greyhawk-weather-generator
+name: HyperCard Greyhawk Weather Generator
+short: Greyhawk Weather Generator
+picture: /packs/hypercard/cards/greyhawk-weather-generator.png
+description: A Dungeons and Dragons tool. A HyperCard stack by Michael Eilon, played here by HC-Web, HC's kernel
+  in WebAssembly.
+tags:
+  by:
+  - michael-eilon
+  machine: hypercard
+  system: hypercard
+  year: 1996
+  topic:
+  - hypercard
+  - hypertalk
+  - rpg
+  - tools
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: greyhawk-weather-generator

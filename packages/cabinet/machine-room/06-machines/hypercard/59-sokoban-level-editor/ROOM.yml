@@ -1,0 +1,27 @@
+# Sokoban Level Editor: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/sokoban-level-editor/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-sokoban-level-editor
+name: HyperCard Sokoban Level Editor
+short: Sokoban Level Editor
+picture: /packs/hypercard/cards/sokoban-level-editor.png
+description: Sokoban with its editor, beside Pousse-Prout. A HyperCard stack by Franz Stadler, played here by HC-Web,
+  HC's kernel in WebAssembly.
+tags:
+  by:
+  - franz-stadler
+  machine: hypercard
+  system: hypercard
+  year: 1997
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - puzzle
+  - editor
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: sokoban-level-editor

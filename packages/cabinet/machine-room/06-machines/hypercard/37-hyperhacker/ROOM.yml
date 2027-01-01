@@ -1,0 +1,25 @@
+# HyperHacker: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyperhacker/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyperhacker
+name: HyperCard HyperHacker
+short: HyperHacker
+picture: /packs/hypercard/cards/hyperhacker.png
+description: Hacking tools and lore of the time. A HyperCard stack by Keith Anderson, played here by HC-Web, HC's
+  kernel in WebAssembly.
+tags:
+  by:
+  - keith-anderson
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - hacking
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyperhacker

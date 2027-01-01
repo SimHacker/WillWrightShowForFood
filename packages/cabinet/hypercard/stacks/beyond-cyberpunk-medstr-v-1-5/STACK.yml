@@ -1,0 +1,29 @@
+# MedStr (v.1.5): a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: beyond-cyberpunk-medstr-v-1-5
+file: hypercard_beyond-cyberpunk-MedStr (v.1.5).bin
+title: MedStr (v.1.5)
+about: A stack of Beyond Cyberpunk!
+group: archive
+by: Gareth Branwyn, Peter Sugarman
+year: 1991
+topics:
+- cyberpunk
+- hypertext
+- culture
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_beyond-cyberpunk
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_beyond-cyberpunk
+  file: https://archive.org/download/hypercard_beyond-cyberpunk/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/hypercard_beyond-cyberpunk-MedStr (v.1.5).bin
+card: /packs/hypercard/cards/beyond-cyberpunk-medstr-v-1-5.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

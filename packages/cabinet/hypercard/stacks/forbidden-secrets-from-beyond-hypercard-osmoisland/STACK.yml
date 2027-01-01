@@ -1,0 +1,30 @@
+# OsmoIsland: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: forbidden-secrets-from-beyond-hypercard-osmoisland
+file: OsmoIsland.bin
+title: OsmoIsland
+about: A stack of Forbidden Secrets from Beyond HyperCard
+group: archive
+by: Rand Miller, Robyn Miller
+year: 1990
+topics:
+- cyan
+- myst
+- tutorial
+- history
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_beyondhc
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_beyondhc
+  file: https://archive.org/download/hypercard_beyondhc/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/OsmoIsland.bin
+card: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard-osmoisland.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

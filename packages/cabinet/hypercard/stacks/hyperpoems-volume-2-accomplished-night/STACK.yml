@@ -1,0 +1,28 @@
+# Accomplished Night: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyperpoems-volume-2-accomplished-night
+file: Accomplished Night.bin
+title: Accomplished Night
+about: A stack of HyperPoems, Volume 2
+group: archive
+by: William H. Dickey
+topics:
+- poetry
+- hypertext
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, william_dickey_hyperpoems_volume_2
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/william_dickey_hyperpoems_volume_2
+  file: https://archive.org/download/william_dickey_hyperpoems_volume_2/volume2.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Accomplished Night.bin
+card: /packs/hypercard/cards/hyperpoems-volume-2-accomplished-night.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,24 @@
+# Foul Airs: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/foul-airs/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-foul-airs
+name: HyperCard Foul Airs
+short: Foul Airs
+picture: /packs/hypercard/cards/foul-airs.png
+description: Made in 2020. A HyperCard stack by whtrbt, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - whtrbt
+  machine: hypercard
+  system: hypercard
+  year: 2020
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: foul-airs

@@ -1,0 +1,29 @@
+# John Henry (Sampler): a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: john-henry-sampler
+file: John_Henry_Sampler.stk.bin
+title: John Henry (Sampler)
+about: A band's album sampler as a stack
+group: archive
+by: They Might Be Giants
+year: 1994
+topics:
+- music
+- band
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_john-henry-sampler
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_john-henry-sampler
+  file: https://archive.org/download/hypercard_john-henry-sampler/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/John_Henry_Sampler.stk.bin
+card: /packs/hypercard/cards/john-henry-sampler.png
+showcase: 46
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

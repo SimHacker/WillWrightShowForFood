@@ -1,0 +1,25 @@
+# HyperCard Tenth Anniversary Stack: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hypercard-tenth-anniversary-stack/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hypercard-tenth-anniversary-stack
+name: HyperCard HyperCard Tenth Anniversary Stack
+short: HyperCard Tenth Anniversary Stack
+picture: /packs/hypercard/cards/hypercard-tenth-anniversary-stack.png
+description: HyperCard's own history, told in a stack. A HyperCard stack by Grant Hutchinson, played here by HC-Web,
+  HC's kernel in WebAssembly.
+tags:
+  by:
+  - grant-hutchinson
+  machine: hypercard
+  system: hypercard
+  year: 1997
+  topic:
+  - hypercard
+  - hypertalk
+  - history
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hypercard-tenth-anniversary-stack

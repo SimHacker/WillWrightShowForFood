@@ -1,0 +1,29 @@
+# Pere Ubu: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: pere-ubu
+file: The Story of Pere Ubu.bin
+title: Pere Ubu
+about: The band's own stack
+group: archive
+by: David Thomas
+year: 1994
+topics:
+- music
+- band
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_pere-ubu
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_pere-ubu
+  file: https://archive.org/download/hypercard_pere-ubu/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/The Story of Pere Ubu.bin
+card: /packs/hypercard/cards/pere-ubu.png
+showcase: 47
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

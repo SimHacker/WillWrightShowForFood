@@ -1,0 +1,25 @@
+# Pere Ubu: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/pere-ubu/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-pere-ubu
+name: HyperCard Pere Ubu
+short: Pere Ubu
+picture: /packs/hypercard/cards/pere-ubu.png
+description: The band's own stack. A HyperCard stack by David Thomas, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - david-thomas
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - band
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: pere-ubu

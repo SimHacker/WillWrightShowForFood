@@ -1,0 +1,29 @@
+# MacinTalk Stack v4.0: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: macintalk-stack-v4-0
+file: MacinTalk Stack v4.0.bin
+title: MacinTalk Stack v4.0
+about: The Mac talking, from a stack
+group: archive
+by: Nigel Perry
+year: 1992
+topics:
+- speech
+- macintalk
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_macintalkstack4
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_macintalkstack4
+  file: https://archive.org/download/hypercard_macintalkstack4/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/MacinTalk Stack v4.0.bin
+card: /packs/hypercard/cards/macintalk-stack-v4-0.png
+showcase: 35
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

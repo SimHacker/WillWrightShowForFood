@@ -1,0 +1,30 @@
+# Sokoban Level Editor: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: sokoban-level-editor
+file: Sokoban Level Editor 3.5.bin
+title: Sokoban Level Editor
+about: Sokoban with its editor, beside Pousse-Prout
+group: archive
+by: Franz Stadler
+year: 1997
+topics:
+- game
+- puzzle
+- editor
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_sokobanleveleditor
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_sokobanleveleditor
+  file: https://archive.org/download/hypercard_sokobanleveleditor/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Sokoban Level Editor 3.5.bin
+card: /packs/hypercard/cards/sokoban-level-editor.png
+showcase: 59
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

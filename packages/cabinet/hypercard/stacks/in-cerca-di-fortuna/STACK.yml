@@ -1,0 +1,29 @@
+# In cerca di fortuna: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: in-cerca-di-fortuna
+file: ICDF-1.2.bin
+title: In cerca di fortuna
+about: By the Italian interactive fiction pioneer
+group: archive
+by: Enrico Colombini
+topics:
+- game
+- interactive-fiction
+- italian
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_in-cerca-di-fortuna
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_in-cerca-di-fortuna
+  file: https://archive.org/download/hypercard_in-cerca-di-fortuna/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/ICDF-1.2.bin
+card: /packs/hypercard/cards/in-cerca-di-fortuna.png
+showcase: 45
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,26 @@
+# Mark Twain: 300 quotations: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/mark-twain-300-quotations/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-mark-twain-300-quotations
+name: 'HyperCard Mark Twain: 300 quotations'
+short: 'Mark Twain: 300 quotations'
+picture: /packs/hypercard/cards/mark-twain-300-quotations.png
+description: Quotations, browsed. A HyperCard stack by Richard Wanderman, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - richard-wanderman
+  machine: hypercard
+  system: hypercard
+  year: 1996
+  topic:
+  - hypercard
+  - hypertalk
+  - quotations
+  - literature
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: mark-twain-300-quotations

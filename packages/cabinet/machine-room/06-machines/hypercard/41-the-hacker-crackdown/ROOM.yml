@@ -1,0 +1,28 @@
+# The Hacker Crackdown: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/the-hacker-crackdown/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-the-hacker-crackdown
+name: HyperCard The Hacker Crackdown
+short: The Hacker Crackdown
+picture: /packs/hypercard/cards/the-hacker-crackdown.png
+description: Sterling's book on the 1990 crackdown, as a stack. A HyperCard stack by Bruce Sterling, played here
+  by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - bruce-sterling
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - hacking
+  - book
+  - history
+  - cyberpunk
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: the-hacker-crackdown

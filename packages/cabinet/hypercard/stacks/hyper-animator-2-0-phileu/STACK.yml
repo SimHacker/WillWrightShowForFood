@@ -1,0 +1,28 @@
+# Phileu ∑: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyper-animator-2-0-phileu
+file: Phileu ∑.bin
+title: Phileu ∑
+about: A stack of Hyper Animator 2.0
+group: archive
+by: Jared Schiffman
+year: 1995
+topics:
+- animation
+- art
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_hyper-animator-20
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_hyper-animator-20
+  file: https://archive.org/download/hypercard_hyper-animator-20/approved/0fdc4adf/15137683/Phileu.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Phileu ∑.bin
+card: /packs/hypercard/cards/hyper-animator-2-0-phileu.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

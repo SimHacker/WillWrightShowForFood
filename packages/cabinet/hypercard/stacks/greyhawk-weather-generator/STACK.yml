@@ -1,0 +1,29 @@
+# Greyhawk Weather Generator: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: greyhawk-weather-generator
+file: Greyhawk™ Weather Generator.bin
+title: Greyhawk Weather Generator
+about: A Dungeons and Dragons tool
+group: archive
+by: Michael Eilon
+year: 1996
+topics:
+- rpg
+- tools
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_greyhawk-weather-generator
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_greyhawk-weather-generator
+  file: https://archive.org/download/hypercard_greyhawk-weather-generator/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Greyhawk™ Weather Generator.bin
+card: /packs/hypercard/cards/greyhawk-weather-generator.png
+showcase: 73
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

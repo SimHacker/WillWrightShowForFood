@@ -1,0 +1,26 @@
+# Japanese Kanji Flashcards: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/japanese-kanji-flashcards/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-japanese-kanji-flashcards
+name: HyperCard Japanese Kanji Flashcards
+short: Japanese Kanji Flashcards
+picture: /packs/hypercard/cards/japanese-kanji-flashcards.png
+description: Learning kanji. A HyperCard stack by Charles I. Kelly, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - charles-i-kelly
+  machine: hypercard
+  system: hypercard
+  year: 1996
+  topic:
+  - hypercard
+  - hypertalk
+  - language
+  - japanese
+  - education
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: japanese-kanji-flashcards

@@ -1,0 +1,27 @@
+# Apple Service Source: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/apple-service-source/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-apple-service-source
+name: HyperCard Apple Service Source
+short: Apple Service Source
+picture: /packs/hypercard/cards/apple-service-source.png
+description: Apple's repair manual for its Macs, as stacks. A HyperCard stack by Apple, played here by HC-Web, HC's
+  kernel in WebAssembly.
+tags:
+  by:
+  - apple
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - apple
+  - reference
+  - hardware
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: apple-service-source

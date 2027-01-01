@@ -1,0 +1,28 @@
+# Forbidden Secrets from Beyond HyperCard: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/forbidden-secrets-from-beyond-hypercard/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-forbidden-secrets-from-beyond-hypercard
+name: HyperCard Forbidden Secrets from Beyond HyperCard
+short: Forbidden Secrets from Beyond HyperCard
+picture: /packs/hypercard/cards/forbidden-secrets-from-beyond-hypercard.png
+description: By the Miller brothers of Cyan, before Myst. A HyperCard stack by Rand Miller, Robyn Miller, played
+  here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - rand-miller-robyn-miller
+  machine: hypercard
+  system: hypercard
+  year: 1990
+  topic:
+  - hypercard
+  - hypertalk
+  - cyan
+  - myst
+  - tutorial
+  - history
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: forbidden-secrets-from-beyond-hypercard

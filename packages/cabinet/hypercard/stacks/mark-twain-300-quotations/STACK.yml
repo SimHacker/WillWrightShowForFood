@@ -1,0 +1,29 @@
+# Mark Twain: 300 quotations: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: mark-twain-300-quotations
+file: Mark Twain.bin
+title: 'Mark Twain: 300 quotations'
+about: Quotations, browsed
+group: archive
+by: Richard Wanderman
+year: 1996
+topics:
+- quotations
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, mark-twain---300-quotations
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/mark-twain---300-quotations
+  file: https://archive.org/download/mark-twain---300-quotations/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Mark Twain.bin
+card: /packs/hypercard/cards/mark-twain-300-quotations.png
+showcase: 44
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

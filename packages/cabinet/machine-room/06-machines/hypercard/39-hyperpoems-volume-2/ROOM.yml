@@ -1,0 +1,25 @@
+# HyperPoems, Volume 2: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyperpoems-volume-2/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyperpoems-volume-2
+name: HyperCard HyperPoems, Volume 2
+short: HyperPoems, Volume 2
+picture: /packs/hypercard/cards/hyperpoems-volume-2.png
+description: The second volume. A HyperCard stack by William H. Dickey, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - william-h-dickey
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - poetry
+  - hypertext
+  - literature
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyperpoems-volume-2

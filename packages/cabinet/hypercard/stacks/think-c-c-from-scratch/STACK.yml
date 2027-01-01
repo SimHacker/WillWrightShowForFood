@@ -1,0 +1,30 @@
+# Think C/C++ From Scratch: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: think-c-c-from-scratch
+file: Think C-C++ From Scratch.bin
+title: Think C/C++ From Scratch
+about: Learning C on the Mac, the THINK C Patricia used
+group: archive
+by: Ralph Gonzalez
+year: 1994
+topics:
+- programming
+- tutorial
+- c
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_thinkcfromscratch
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_thinkcfromscratch
+  file: https://archive.org/download/hypercard_thinkcfromscratch/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Think C-C++ From Scratch.bin
+card: /packs/hypercard/cards/think-c-c-from-scratch.png
+showcase: 64
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

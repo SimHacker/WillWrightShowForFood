@@ -1,0 +1,26 @@
+# Hyper-Wordle: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyper-wordle/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyper-wordle
+name: HyperCard Hyper-Wordle
+short: Hyper-Wordle
+picture: /packs/hypercard/cards/hyper-wordle.png
+description: Wordle, made in HyperCard in 2022. A HyperCard stack by _SDGOL_, played here by HC-Web, HC's kernel
+  in WebAssembly.
+tags:
+  by:
+  - sdgol
+  machine: hypercard
+  system: hypercard
+  year: 2022
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - words
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyper-wordle

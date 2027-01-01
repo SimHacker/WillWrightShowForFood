@@ -1,0 +1,29 @@
+# Hyper Animator 2.0: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyper-animator-2-0
+file: Hyper Animator 2.0.bin
+title: Hyper Animator 2.0
+about: Animation in a stack
+group: archive
+by: Jared Schiffman
+year: 1995
+topics:
+- animation
+- art
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_hyper-animator-20
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_hyper-animator-20
+  file: https://archive.org/download/hypercard_hyper-animator-20/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Hyper Animator 2.0.bin
+card: /packs/hypercard/cards/hyper-animator-2-0.png
+showcase: 52
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

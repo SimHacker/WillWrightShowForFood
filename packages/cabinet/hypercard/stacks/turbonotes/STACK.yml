@@ -1,0 +1,29 @@
+# TurboNotes: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: turbonotes
+file: TurboNotes.bin
+title: TurboNotes
+about: By Slava Pestov, later the creator of the Factor language
+group: archive
+by: Slava Pestov
+year: 1996
+topics:
+- notes
+- programming
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_turbonotes1
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_turbonotes1
+  file: https://archive.org/download/hypercard_turbonotes1/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/TurboNotes.bin
+card: /packs/hypercard/cards/turbonotes.png
+showcase: 65
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

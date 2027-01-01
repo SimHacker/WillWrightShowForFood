@@ -1,0 +1,24 @@
+# Survival: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/survival/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-survival
+name: HyperCard Survival
+short: Survival
+picture: /packs/hypercard/cards/survival.png
+description: A survival game. A HyperCard stack by Clint Hollingsworth, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - clint-hollingsworth
+  machine: hypercard
+  system: hypercard
+  year: 1995
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: survival

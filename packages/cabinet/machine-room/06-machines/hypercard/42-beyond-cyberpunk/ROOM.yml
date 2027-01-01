@@ -1,0 +1,27 @@
+# Beyond Cyberpunk!: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/beyond-cyberpunk/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-beyond-cyberpunk
+name: HyperCard Beyond Cyberpunk!
+short: Beyond Cyberpunk!
+picture: /packs/hypercard/cards/beyond-cyberpunk.png
+description: A hypertext guide to cyberpunk culture. A HyperCard stack by Gareth Branwyn, Peter Sugarman, played
+  here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - gareth-branwyn-peter-sugarman
+  machine: hypercard
+  system: hypercard
+  year: 1991
+  topic:
+  - hypercard
+  - hypertalk
+  - cyberpunk
+  - hypertext
+  - culture
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: beyond-cyberpunk

@@ -1,0 +1,29 @@
+# Fantasy Language Creator: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: fantasy-language-creator
+file: FLC 1.1.bin
+title: Fantasy Language Creator
+about: Invent a language
+group: archive
+by: Dan Zappone
+year: 1994
+topics:
+- language
+- writing
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_fantasylanguagecreat1
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_fantasylanguagecreat1
+  file: https://archive.org/download/hypercard_fantasylanguagecreat1/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/FLC 1.1.bin
+card: /packs/hypercard/cards/fantasy-language-creator.png
+showcase: 70
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

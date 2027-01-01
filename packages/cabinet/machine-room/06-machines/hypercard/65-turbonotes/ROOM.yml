@@ -1,0 +1,26 @@
+# TurboNotes: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/turbonotes/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-turbonotes
+name: HyperCard TurboNotes
+short: TurboNotes
+picture: /packs/hypercard/cards/turbonotes.png
+description: By Slava Pestov, later the creator of the Factor language. A HyperCard stack by Slava Pestov, played
+  here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - slava-pestov
+  machine: hypercard
+  system: hypercard
+  year: 1996
+  topic:
+  - hypercard
+  - hypertalk
+  - notes
+  - programming
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: turbonotes

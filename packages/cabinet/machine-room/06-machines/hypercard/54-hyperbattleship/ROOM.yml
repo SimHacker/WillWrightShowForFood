@@ -1,0 +1,26 @@
+# HyperBattleship: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyperbattleship/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyperbattleship
+name: HyperCard HyperBattleship
+short: HyperBattleship
+picture: /packs/hypercard/cards/hyperbattleship.png
+description: Battleship from Claris, who sold HyperCard. A HyperCard stack by Claris, played here by HC-Web, HC's
+  kernel in WebAssembly.
+tags:
+  by:
+  - claris
+  machine: hypercard
+  system: hypercard
+  year: 1991
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - claris
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyperbattleship

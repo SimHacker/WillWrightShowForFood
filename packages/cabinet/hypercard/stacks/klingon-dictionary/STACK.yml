@@ -1,0 +1,29 @@
+# Klingon Dictionary: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: klingon-dictionary
+file: KlingonDictionary.bin
+title: Klingon Dictionary
+about: A dictionary of Klingon
+group: archive
+by: Ingo Hellwege
+year: 1996
+topics:
+- language
+- star-trek
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_klingondictionary
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_klingondictionary
+  file: https://archive.org/download/hypercard_klingondictionary/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/KlingonDictionary.bin
+card: /packs/hypercard/cards/klingon-dictionary.png
+showcase: 69
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

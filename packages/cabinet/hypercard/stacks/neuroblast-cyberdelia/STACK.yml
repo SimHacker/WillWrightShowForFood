@@ -1,0 +1,30 @@
+# NEUROBLAST: Cyberdelia: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: neuroblast-cyberdelia
+file: NEUROBLAST_Cyberdelia.bin
+title: 'NEUROBLAST: Cyberdelia'
+about: A diskzine made in HyperCard in 2023
+group: archive
+by: James Sime
+year: 2023
+topics:
+- zine
+- cyberpunk
+- art
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_neuroblast-cyberdelia
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_neuroblast-cyberdelia
+  file: https://archive.org/download/hypercard_neuroblast-cyberdelia/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/NEUROBLAST_Cyberdelia.bin
+card: /packs/hypercard/cards/neuroblast-cyberdelia.png
+showcase: 61
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

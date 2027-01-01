@@ -1,0 +1,27 @@
+# USGS: Teaching Earth Science: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/usgs-teaching-earth-science/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-usgs-teaching-earth-science
+name: 'HyperCard USGS: Teaching Earth Science'
+short: 'USGS: Teaching Earth Science'
+picture: /packs/hypercard/cards/usgs-teaching-earth-science.png
+description: The US Geological Survey teaching in stacks. A HyperCard stack by unknown, played here by HC-Web, HC's
+  kernel in WebAssembly.
+tags:
+  by:
+  - unknown
+  machine: hypercard
+  system: hypercard
+  year: 1998
+  topic:
+  - hypercard
+  - hypertalk
+  - science
+  - education
+  - geology
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: usgs-teaching-earth-science

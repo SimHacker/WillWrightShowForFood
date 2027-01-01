@@ -1,0 +1,25 @@
+# Fantasy Language Creator: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/fantasy-language-creator/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-fantasy-language-creator
+name: HyperCard Fantasy Language Creator
+short: Fantasy Language Creator
+picture: /packs/hypercard/cards/fantasy-language-creator.png
+description: Invent a language. A HyperCard stack by Dan Zappone, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - dan-zappone
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - language
+  - writing
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: fantasy-language-creator

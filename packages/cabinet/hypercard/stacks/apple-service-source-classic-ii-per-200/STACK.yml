@@ -1,0 +1,29 @@
+# Classic/II/Per 200: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: apple-service-source-classic-ii-per-200
+file: Classic-II-Per 200.bin
+title: Classic/II/Per 200
+about: A stack of Apple Service Source
+group: archive
+by: Apple
+year: 1993
+topics:
+- apple
+- reference
+- hardware
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_apple-service-source-may-1993
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_apple-service-source-may-1993
+  file: https://archive.org/download/hypercard_apple-service-source-may-1993/Service_Source_May_1993.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Classic-II-Per 200.bin
+card: /packs/hypercard/cards/apple-service-source-classic-ii-per-200.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

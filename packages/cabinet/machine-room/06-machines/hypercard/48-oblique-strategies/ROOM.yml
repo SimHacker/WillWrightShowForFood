@@ -1,0 +1,26 @@
+# Oblique Strategies: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/oblique-strategies/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-oblique-strategies
+name: HyperCard Oblique Strategies
+short: Oblique Strategies
+picture: /packs/hypercard/cards/oblique-strategies.png
+description: Eno and Peter Schmidt's cards for breaking creative blocks. A HyperCard stack by Brian Eno, played
+  here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - brian-eno
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+  - music
+  - cards
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: oblique-strategies

@@ -1,0 +1,25 @@
+# Music Composition: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/music-composition/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-music-composition
+name: HyperCard Music Composition
+short: Music Composition
+picture: /packs/hypercard/cards/music-composition.png
+description: Composing in HyperCard. A HyperCard stack by Dennis E. Henley, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - dennis-e-henley
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: music-composition

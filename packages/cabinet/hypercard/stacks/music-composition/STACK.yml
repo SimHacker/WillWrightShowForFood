@@ -1,0 +1,28 @@
+# Music Composition: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: music-composition
+file: Composer 1.0.bin
+title: Music Composition
+about: Composing in HyperCard
+group: archive
+by: Dennis E. Henley
+year: 1993
+topics:
+- music
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_music-composition
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_music-composition
+  file: https://archive.org/download/hypercard_music-composition/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Composer 1.0.bin
+card: /packs/hypercard/cards/music-composition.png
+showcase: 49
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,29 @@
+# Midi Metronome: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: midi-metronome
+file: Midi Metronome.bin
+title: Midi Metronome
+about: MIDI from HyperCard
+group: archive
+by: unknown
+year: 1994
+topics:
+- music
+- midi
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_midi-metronome
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_midi-metronome
+  file: https://archive.org/download/hypercard_midi-metronome/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Midi Metronome.bin
+card: /packs/hypercard/cards/midi-metronome.png
+showcase: 50
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

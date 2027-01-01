@@ -1,0 +1,27 @@
+# Think C/C++ From Scratch: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/think-c-c-from-scratch/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-think-c-c-from-scratch
+name: HyperCard Think C/C++ From Scratch
+short: Think C/C++ From Scratch
+picture: /packs/hypercard/cards/think-c-c-from-scratch.png
+description: Learning C on the Mac, the THINK C Patricia used. A HyperCard stack by Ralph Gonzalez, played here
+  by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - ralph-gonzalez
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - programming
+  - tutorial
+  - c
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: think-c-c-from-scratch

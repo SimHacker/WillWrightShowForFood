@@ -1,0 +1,26 @@
+# John Henry (Sampler): a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/john-henry-sampler/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-john-henry-sampler
+name: HyperCard John Henry (Sampler)
+short: John Henry (Sampler)
+picture: /packs/hypercard/cards/john-henry-sampler.png
+description: A band's album sampler as a stack. A HyperCard stack by They Might Be Giants, played here by HC-Web,
+  HC's kernel in WebAssembly.
+tags:
+  by:
+  - they-might-be-giants
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - band
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: john-henry-sampler

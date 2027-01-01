@@ -1,0 +1,25 @@
+# EVE: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/eve/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-eve
+name: HyperCard EVE
+short: EVE
+picture: /packs/hypercard/cards/eve.png
+description: An adventure. A HyperCard stack by Piero Campanini, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - piero-campanini
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - game
+  - adventure
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: eve

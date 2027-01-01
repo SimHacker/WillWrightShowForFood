@@ -1,0 +1,28 @@
+# Text Export Stack: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: turbonotes-text-export-stack
+file: Text Export Stack.bin
+title: Text Export Stack
+about: A stack of TurboNotes
+group: archive
+by: Slava Pestov
+year: 1996
+topics:
+- notes
+- programming
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_turbonotes1
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_turbonotes1
+  file: https://archive.org/download/hypercard_turbonotes1/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Text Export Stack.bin
+card: /packs/hypercard/cards/turbonotes-text-export-stack.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

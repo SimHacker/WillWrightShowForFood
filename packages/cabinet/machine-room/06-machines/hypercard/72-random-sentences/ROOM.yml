@@ -1,0 +1,25 @@
+# Random Sentences: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/random-sentences/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-random-sentences
+name: HyperCard Random Sentences
+short: Random Sentences
+picture: /packs/hypercard/cards/random-sentences.png
+description: Generated sentences. A HyperCard stack by Charles Kelly, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - charles-kelly
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - language
+  - words
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: random-sentences

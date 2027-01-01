@@ -1,0 +1,25 @@
+# Midi Metronome: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/midi-metronome/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-midi-metronome
+name: HyperCard Midi Metronome
+short: Midi Metronome
+picture: /packs/hypercard/cards/midi-metronome.png
+description: MIDI from HyperCard. A HyperCard stack by unknown, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - unknown
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - midi
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: midi-metronome

@@ -1,0 +1,29 @@
+# Dracula: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: dracula
+file: Dracula 1.0.bin
+title: Dracula
+about: A novel as a stack
+group: archive
+by: Bram Stoker
+year: 1995
+topics:
+- book
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, dracula-hypercard-novel
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/dracula-hypercard-novel
+  file: https://archive.org/download/dracula-hypercard-novel/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Dracula 1.0.bin
+card: /packs/hypercard/cards/dracula.png
+showcase: 43
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

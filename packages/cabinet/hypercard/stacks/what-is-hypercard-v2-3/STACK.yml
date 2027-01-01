@@ -1,0 +1,29 @@
+# What is HyperCard? v2.3: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: what-is-hypercard-v2-3
+file: What is HyperCard?.bin
+title: What is HyperCard? v2.3
+about: Apple's own introduction
+group: archive
+by: Apple
+year: 1998
+topics:
+- apple
+- tutorial
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_what_is_hypercard_2
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_what_is_hypercard_2
+  file: https://archive.org/download/hypercard_what_is_hypercard_2/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/What is HyperCard?.bin
+card: /packs/hypercard/cards/what-is-hypercard-v2-3.png
+showcase: 34
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

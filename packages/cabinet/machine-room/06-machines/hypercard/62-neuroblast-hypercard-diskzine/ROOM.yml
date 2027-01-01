@@ -1,0 +1,26 @@
+# NEUROBLAST HyperCard DiskZine: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/neuroblast-hypercard-diskzine/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-neuroblast-hypercard-diskzine
+name: HyperCard NEUROBLAST HyperCard DiskZine
+short: NEUROBLAST HyperCard DiskZine
+picture: /packs/hypercard/cards/neuroblast-hypercard-diskzine.png
+description: The diskzine's other issue. A HyperCard stack by James Sime, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - james-sime
+  machine: hypercard
+  system: hypercard
+  year: 2023
+  topic:
+  - hypercard
+  - hypertalk
+  - zine
+  - art
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: neuroblast-hypercard-diskzine

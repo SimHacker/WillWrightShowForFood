@@ -1,0 +1,30 @@
+# Japanese Kanji Flashcards: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: japanese-kanji-flashcards
+file: Jpn Kanji Flashcards 1.0 CK.bin
+title: Japanese Kanji Flashcards
+about: Learning kanji
+group: archive
+by: Charles I. Kelly
+year: 1996
+topics:
+- language
+- japanese
+- education
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_japanesekanjiflashcard
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_japanesekanjiflashcard
+  file: https://archive.org/download/hypercard_japanesekanjiflashcard/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Jpn Kanji Flashcards 1.0 CK.bin
+card: /packs/hypercard/cards/japanese-kanji-flashcards.png
+showcase: 71
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

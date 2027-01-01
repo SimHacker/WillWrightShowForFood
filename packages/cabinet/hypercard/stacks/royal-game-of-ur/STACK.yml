@@ -1,0 +1,30 @@
+# Royal Game of Ur: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: royal-game-of-ur
+file: Royal Game of Ur.bin
+title: Royal Game of Ur
+about: The oldest board game, in a stack made in 2021
+group: archive
+by: _SDGOL_
+year: 2021
+topics:
+- game
+- board-game
+- history
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_royal-game-of-ur
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_royal-game-of-ur
+  file: https://archive.org/download/hypercard_royal-game-of-ur/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Royal Game of Ur.bin
+card: /packs/hypercard/cards/royal-game-of-ur.png
+showcase: 55
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,30 @@
+# Origami: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: origami
+file: Origami.bin
+title: Origami
+about: Folding, step by step
+group: archive
+by: Eric Lease Morgan
+year: 1994
+topics:
+- art
+- craft
+- tutorial
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_origami
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_origami
+  file: https://archive.org/download/hypercard_origami/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Origami.bin
+card: /packs/hypercard/cards/origami.png
+showcase: 53
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

@@ -1,0 +1,26 @@
+# MacinTalk Stack v4.0: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/macintalk-stack-v4-0/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-macintalk-stack-v4-0
+name: HyperCard MacinTalk Stack v4.0
+short: MacinTalk Stack v4.0
+picture: /packs/hypercard/cards/macintalk-stack-v4-0.png
+description: The Mac talking, from a stack. A HyperCard stack by Nigel Perry, played here by HC-Web, HC's kernel
+  in WebAssembly.
+tags:
+  by:
+  - nigel-perry
+  machine: hypercard
+  system: hypercard
+  year: 1992
+  topic:
+  - hypercard
+  - hypertalk
+  - speech
+  - macintalk
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: macintalk-stack-v4-0

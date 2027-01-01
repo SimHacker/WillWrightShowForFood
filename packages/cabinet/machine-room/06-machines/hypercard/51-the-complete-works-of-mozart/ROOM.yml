@@ -1,0 +1,26 @@
+# The Complete Works of Mozart: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/the-complete-works-of-mozart/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-the-complete-works-of-mozart
+name: HyperCard The Complete Works of Mozart
+short: The Complete Works of Mozart
+picture: /packs/hypercard/cards/the-complete-works-of-mozart.png
+description: A catalog of Mozart's works. A HyperCard stack by Kevin Harris, played here by HC-Web, HC's kernel
+  in WebAssembly.
+tags:
+  by:
+  - kevin-harris
+  machine: hypercard
+  system: hypercard
+  year: 1993
+  topic:
+  - hypercard
+  - hypertalk
+  - music
+  - reference
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: the-complete-works-of-mozart

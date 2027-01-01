@@ -1,0 +1,26 @@
+# Klingon Dictionary: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/klingon-dictionary/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-klingon-dictionary
+name: HyperCard Klingon Dictionary
+short: Klingon Dictionary
+picture: /packs/hypercard/cards/klingon-dictionary.png
+description: A dictionary of Klingon. A HyperCard stack by Ingo Hellwege, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - ingo-hellwege
+  machine: hypercard
+  system: hypercard
+  year: 1996
+  topic:
+  - hypercard
+  - hypertalk
+  - language
+  - star-trek
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: klingon-dictionary

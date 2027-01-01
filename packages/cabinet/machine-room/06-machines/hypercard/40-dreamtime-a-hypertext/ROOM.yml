@@ -1,0 +1,26 @@
+# Dreamtime: A Hypertext: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/dreamtime-a-hypertext/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-dreamtime-a-hypertext
+name: 'HyperCard Dreamtime: A Hypertext'
+short: 'Dreamtime: A Hypertext'
+picture: /packs/hypercard/cards/dreamtime-a-hypertext.png
+description: By the author of Victory Garden, a pioneer of hypertext fiction. A HyperCard stack by Stuart Moulthrop,
+  played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - stuart-moulthrop
+  machine: hypercard
+  system: hypercard
+  year: 1992
+  topic:
+  - hypercard
+  - hypertalk
+  - hypertext
+  - literature
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: dreamtime-a-hypertext

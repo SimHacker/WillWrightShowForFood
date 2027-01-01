@@ -1,0 +1,27 @@
+# NEUROBLAST: Cyberdelia: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/neuroblast-cyberdelia/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-neuroblast-cyberdelia
+name: 'HyperCard NEUROBLAST: Cyberdelia'
+short: 'NEUROBLAST: Cyberdelia'
+picture: /packs/hypercard/cards/neuroblast-cyberdelia.png
+description: A diskzine made in HyperCard in 2023. A HyperCard stack by James Sime, played here by HC-Web, HC's
+  kernel in WebAssembly.
+tags:
+  by:
+  - james-sime
+  machine: hypercard
+  system: hypercard
+  year: 2023
+  topic:
+  - hypercard
+  - hypertalk
+  - zine
+  - cyberpunk
+  - art
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: neuroblast-cyberdelia

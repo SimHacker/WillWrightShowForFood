@@ -1,0 +1,26 @@
+# HyperPoems, Volume 1: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/hyperpoems-volume-1/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-hyperpoems-volume-1
+name: HyperCard HyperPoems, Volume 1
+short: HyperPoems, Volume 1
+picture: /packs/hypercard/cards/hyperpoems-volume-1.png
+description: Hypertext poetry by an award-winning poet, recovered and published in 2020. A HyperCard stack by William
+  H. Dickey, played here by HC-Web, HC's kernel in WebAssembly.
+tags:
+  by:
+  - william-h-dickey
+  machine: hypercard
+  system: hypercard
+  topic:
+  - hypercard
+  - hypertalk
+  - poetry
+  - hypertext
+  - literature
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: hyperpoems-volume-1

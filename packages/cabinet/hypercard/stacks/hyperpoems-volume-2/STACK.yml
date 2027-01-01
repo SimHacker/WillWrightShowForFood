@@ -1,0 +1,29 @@
+# HyperPoems, Volume 2: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: hyperpoems-volume-2
+file: In Hazard.bin
+title: HyperPoems, Volume 2
+about: The second volume
+group: archive
+by: William H. Dickey
+topics:
+- poetry
+- hypertext
+- literature
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, william_dickey_hyperpoems_volume_2
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/william_dickey_hyperpoems_volume_2
+  file: https://archive.org/download/william_dickey_hyperpoems_volume_2/volume2.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/In Hazard.bin
+card: /packs/hypercard/cards/hyperpoems-volume-2.png
+showcase: 39
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

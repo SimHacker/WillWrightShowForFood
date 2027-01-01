@@ -1,0 +1,27 @@
+# Foul Airs (source): a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: foul-airs-foul-airs-source
+file: hypercard_foul-airs-Foul Airs (source).bin
+title: Foul Airs (source)
+about: A stack of Foul Airs
+group: archive
+by: whtrbt
+year: 2020
+topics:
+- art
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_foul-airs
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_foul-airs
+  file: https://archive.org/download/hypercard_foul-airs/foul_airs.dsk
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/hypercard_foul-airs-Foul Airs (source).bin
+card: /packs/hypercard/cards/foul-airs-foul-airs-source.png
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

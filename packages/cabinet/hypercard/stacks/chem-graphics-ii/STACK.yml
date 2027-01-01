@@ -1,0 +1,29 @@
+# Chem Graphics II: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: chem-graphics-ii
+file: chem graphics II.bin
+title: Chem Graphics II
+about: Chemistry drawn
+group: archive
+by: Ron LeMay
+year: 1993
+topics:
+- science
+- chemistry
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_chem-graphics-iisit
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_chem-graphics-iisit
+  file: https://archive.org/download/hypercard_chem-graphics-iisit/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/chem graphics II.bin
+card: /packs/hypercard/cards/chem-graphics-ii.png
+showcase: 67
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

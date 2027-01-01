@@ -18,7 +18,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOMS = HERE.parent / "machine-room/06-machines/hypercard"
 GROUPS = {"hc": "HC", "ca": "MAC•CAM and cellular automata", "music": "Music", "games": "Games",
-          "math": "Math and graphs", "art": "Art", "classics": "Classics", "tests": "Tests"}
+          "math": "Math and graphs", "art": "Art", "classics": "Classics", "archive": "From the Internet Archive", "tests": "Tests"}
 ORDER = list(GROUPS)
 
 

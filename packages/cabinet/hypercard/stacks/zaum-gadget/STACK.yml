@@ -1,0 +1,30 @@
+# Zaum Gadget: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: zaum-gadget
+file: Zaum Gadget.bin
+title: Zaum Gadget
+about: Sound and word play, early
+group: archive
+by: Amendant Hardiker
+year: 1988
+topics:
+- art
+- sound
+- words
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_zaum-gadget
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_zaum-gadget
+  file: https://archive.org/download/hypercard_zaum-gadget/disk.img
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/Zaum Gadget.bin
+card: /packs/hypercard/cards/zaum-gadget.png
+showcase: 36
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).

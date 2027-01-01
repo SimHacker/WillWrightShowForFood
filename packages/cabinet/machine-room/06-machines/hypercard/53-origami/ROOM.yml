@@ -1,0 +1,27 @@
+# Origami: a showcased stack of the HyperCard library (packages/cabinet/hypercard/stacks/origami/),
+# written by packages/cabinet/hypercard/library.py.
+
+type: room
+id: hypercard-origami
+name: HyperCard Origami
+short: Origami
+picture: /packs/hypercard/cards/origami.png
+description: Folding, step by step. A HyperCard stack by Eric Lease Morgan, played here by HC-Web, HC's kernel in
+  WebAssembly.
+tags:
+  by:
+  - eric-lease-morgan
+  machine: hypercard
+  system: hypercard
+  year: 1994
+  topic:
+  - hypercard
+  - hypertalk
+  - art
+  - craft
+  - tutorial
+  - internet-archive
+  - hyperspace
+runs:
+  machine: hypercard
+  stack: origami

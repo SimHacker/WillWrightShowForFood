@@ -1,0 +1,29 @@
+# Random Sentences: a stack of the Machine Room's HyperCard library, from the Internet Archive.
+
+id: random-sentences
+file: RandomSentences1.08pCK.bin
+title: Random Sentences
+about: Generated sentences
+group: archive
+by: Charles Kelly
+year: 1993
+topics:
+- language
+- words
+- internet-archive
+- hyperspace
+players:
+- hc-web
+from: The Internet Archive, hypercard_random-sentences
+sources:
+- kind: internet-archive
+  page: https://archive.org/details/hypercard_random-sentences
+  file: https://archive.org/download/hypercard_random-sentences/RandomSentences1.08pCK.bin
+  format: 10
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/hypercard/hc-web/RandomSentences1.08pCK.bin
+card: /packs/hypercard/cards/random-sentences.png
+showcase: 72
+notes:
+- Fetched from the Internet Archive and cached on our server (1 January 2027).
