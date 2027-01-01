@@ -74,6 +74,9 @@ or its pages glued into a complex to push through. Albums are files: they can be
 another person's CraftSpace, and made into new ones, as The Sims Exchange shared them
 ([Family Album as Storymaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
 
+Albums that branch and merge, shown as adventure maps and made in the space itself, are in
+[STORIES.md](STORIES.md).
+
 ## Steps
 
 1. Save the current setup as a named example, in the space's pie, and list the saved ones: an

@@ -282,6 +282,10 @@ He had it all in his head already.
 I'm designing the album further, as a storymaker: scenes that branch and merge, with the
 characters and houses inside them
 ([Family Album as Storymaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
+At Stupid Fun Club I built StoryMaker for branching stories, and a Unity3D app that showed Urban
+Safari's branching stories as a whole. CraftSpace can do that too, like an adventure map you fly
+over, and be the tool for creating, curating, editing, reviewing and commenting on the stories
+([STORIES.md](../../packages/craftspace/STORIES.md)).
 
 And there are so many other seminar talks this good. Will's is the first to get the full treatment,
 not the last.
