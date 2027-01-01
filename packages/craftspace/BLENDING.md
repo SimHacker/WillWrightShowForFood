@@ -67,7 +67,10 @@ bridge between two songs, to the entry point of the next stage.
 The hall carries the music too. Walking it blends the music machine's settings and the Infinite
 Jukebox's from one stage's song to the next
 ([MicropolisCore/packages/jukebox](https://github.com/SimHacker/MicropolisCore/tree/main/packages/jukebox)),
-so the bridge between songs is a place you move through.
+so the bridge between songs is a place you move through. The magnets change along it as well:
+one stage's set of magnets fades out as you walk, letting go of the things, and the next stage's set
+fades in and takes them ([above](#a-setup-is-a-configuration)), so the things stream from one
+arrangement into the next.
 
 So the shape of the whole complex is the shape of the show: rooms to play in, joined by corridors
 you pass through. A performer improvises inside each stage, to the music
