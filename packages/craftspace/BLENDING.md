@@ -130,6 +130,13 @@ a path through the complex, and you can leave it at any point and push off in an
 ([A Triangle of Pictures](https://hyperties.org/read/ecg/a-triangle-of-pictures/),
 [Gluing Triangles Together](https://hyperties.org/read/ecg/gluing-triangles-together/)).
 
+So you can scrub simulations the way a DJ scrubs records. Two journals on two decks: scratch one
+back and forth, play it backwards, speed it up or slow it down, and crossfade from one to the other,
+the crossfader being one more blend weight. Backwards means the journal's weights and magnet changes
+run in reverse; the things are pulled back along the way they came, and flock their own way as they
+go, so even a rewind is a new performance. The beats of the music can keep the two decks in step
+([to music](#to-music)).
+
 ## Escape rooms in state space
 
 A complex can be a maze. Glue its regions together through single vertices, like beads on a string,
