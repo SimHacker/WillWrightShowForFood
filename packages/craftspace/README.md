@@ -356,6 +356,13 @@ A thing can be pinned in two ways: to a place in the world, where it stays as th
 a place on your screen, where it stays in view wherever you go, the way the reading list follows you
 ([READING-LIST.md](READING-LIST.md)).
 
+Pinning to the screen is also a relaxed kind of drag and drop, for many things at once. There is
+no tension of holding a button down: pin things to the screen as you come across them, over as wide
+a distance and as long a time as you like, then go somewhere else and drop all of them, or some,
+into another place together. Arrange them on the screen first in the pattern you want them to land
+in, if that matters; where it doesn't, the place you drop them into is an input hopper that takes
+them as they come ([SPIKES.md](SPIKES.md#spikes-as-logistics)).
+
 ## Designs for what comes next
 
 Each of these is a design, not built yet, and each links to the others:
