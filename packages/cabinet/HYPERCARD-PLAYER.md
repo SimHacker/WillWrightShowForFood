@@ -137,9 +137,14 @@ snapshots and several recorded runs, speedruns among them, shared, added to, and
 forth, as [PLAYING-TOGETHER.md](PLAYING-TOGETHER.md) and [KEEP-AND-SHARE.md](KEEP-AND-SHARE.md)
 design for every machine.
 
-`packages/cabinet/hypercard/STACKS.yml` is the library: every stack, grouped by where it came
-from (HC's web stacks, HC.dmg, Apple's own help stacks, the Archive's), with its title and what
-it is. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
+Underneath HyperSpace, the high-profile catalog, is the much larger library: every stack has its
+own id, a directory, `packages/cabinet/hypercard/stacks/<id>/`, that anything can point to. Its
+`STACK.yml` says where the stack came from, its file, its title and what it is, and the directory
+gathers more over time: metadata, screen snapshots of its cards, keywords, links, the XCMDs it
+needs, which players run it, and notes on what doesn't work yet. The stack files and pictures
+themselves live on the server's data volume, served under `/packs/hypercard/`; the directory in git
+is the metadata. `STACKS.yml` is the index the machine page reads, made from the directories, with
+the players. A stack gets a room in `machine-room/06-machines/hypercard/` only when it is showcased.
 
 ## Next, soon (Don, 1 January 2027)
 
