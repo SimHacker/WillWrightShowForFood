@@ -272,6 +272,18 @@ code's count moved between 0 and 12 times, and no block was dropped.
 Against a question of even five frames, 3 to 6 ms, either is small. Pulling matters for many short
 questions, such as a preview that asks one frame ahead for each of a dozen choices.
 
+## SPARCstation 2, the NeWS workstation
+
+The machine the Machine Room runs: an SS2 with 64 MB, SunOS 4.1.4 and OpenWindows 3. Measured by
+the recipe runner, whose report gives emulated seconds per wall second, 60 emulated seconds from a
+saved snapshot (`probe-bench-ow3.yml` and `probe-bench-ow3-simcity.yml` in
+`sparcstation/recipes/news-workstation/`). Node 20.19, Apple M4 Max, 1 January 2027.
+
+| From the snapshot | Times a real SS2 |
+|---|---:|
+| SimCity for HyperLook running Detroit (`simcity-hyperlook-detroit`) | 6.1× |
+| The OpenWindows 3 desktop, idle (`news-workstation-snapshotted`); the idle loop skips to the next interrupt | 184× |
+
 ## SPARCstation 1
 
 The saved OpenWindows desktop, `snaps/sunos413-openwin.zip`, with the cgthree, the Type 5 keyboard

@@ -113,7 +113,8 @@ Measured in Node on an Apple M4 Max ([BENCHMARKS.md](../../packages/cabinet/BENC
 | Commodore 64, BASIC `10 GOTO 10` | 39× (switch) | vc64web in WebAssembly: 31×, with a cycle-exact 1541 |
 | NES, SimCity's city, every frame drawn | 16× a real NES (compiler) | |
 | PDP-7, UNIX v0 boot | 189 million instructions a second (compiler) | the real one: about 0.3 million |
-| SPARCstation 1, OpenWindows desktop | 3.4× a real SS1 on every instruction; 223× when the idle loop skips to the next interrupt | |
+| SPARCstation 2, OpenWindows 3, SimCity for HyperLook running | 6× a real SS2 | |
+| SPARCstation 2, OpenWindows 3, the desktop idle | 184× a real SS2, the idle loop skipping to the next interrupt | |
 
 The comparisons are not like for like, and the benchmark file says where they differ. The point
 survives the caveats: TypeScript that suits the browser's JIT runs these machines with room to

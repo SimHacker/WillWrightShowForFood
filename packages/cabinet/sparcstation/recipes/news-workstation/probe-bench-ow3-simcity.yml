@@ -1,0 +1,11 @@
+recipe: probe-bench-ow3-simcity
+about: >
+  A probe, saving nothing: how fast the SPARCstation 2 runs with SimCity for HyperLook running Detroit on OpenWindows 3, on
+  the NeWS workstation. Its report's speed is emulated seconds per wall second; the idle loop
+  skips to the next interrupt, as on the page.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip }
+steps:
+  - wait: 5
+  - mark: desktop
+  - wait: 60

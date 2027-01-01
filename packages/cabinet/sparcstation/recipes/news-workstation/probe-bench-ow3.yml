@@ -1,0 +1,11 @@
+recipe: probe-bench-ow3
+about: >
+  A probe, saving nothing: how fast the SPARCstation 2 runs on the saved OpenWindows 3 desktop of
+  the NeWS workstation. Its report's speed is emulated seconds per wall second; the idle loop
+  skips to the next interrupt, as on the page.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - wait: 5
+  - mark: desktop
+  - wait: 60
