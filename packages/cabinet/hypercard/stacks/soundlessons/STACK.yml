@@ -12,6 +12,10 @@ topics:
 - music
 - sound
 - tutorial
+- hypertalk
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -19,3 +23,14 @@ card: /packs/hypercard/cards/soundlessons.png
 showcase: 14
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: tutorial
+language: en
+keywords:
+- sound commands
+- play
+- beep
+- tempo
+- notes
+related:
+- music
+- souris

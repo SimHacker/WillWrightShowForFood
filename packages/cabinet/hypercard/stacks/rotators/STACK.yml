@@ -12,6 +12,12 @@ year: 2026
 topics:
 - music
 - synthesizer
+- oscillator
+- lfo
+- sound
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -19,3 +25,18 @@ card: /packs/hypercard/cards/rotators.png
 showcase: 11
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: instrument
+language: fr
+keywords:
+- oscillator
+- LFO
+- frequency
+- volume
+- phase
+- timbre
+- tremolo
+- FM
+- knobs
+related:
+- minsynth
+- sliders

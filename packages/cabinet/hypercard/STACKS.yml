@@ -25,6 +25,8 @@ players:
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
+
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 stacks:
 - id: home
   file: Home.stack
@@ -34,6 +36,10 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/home.png
+  kind: home
+  keywords:
+  - stacks
+  - start
   player: hc-web
   group_name: HC
 - id: maccam
@@ -45,6 +51,17 @@ stacks:
   by: Patricia Benedetto
   year: 1990
   card: /packs/hypercard/cards/maccam.png
+  kind: lab
+  language: fr
+  keywords:
+  - cellular automata machine
+  - CAM-6
+  - rules
+  - planes
+  - Moore
+  - von Neumann
+  - Margolus
+  - FORTH
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: maccam-forth
@@ -56,6 +73,16 @@ stacks:
   by: Patricia Benedetto
   year: 1990
   card: /packs/hypercard/cards/maccam-forth.png
+  kind: tutorial
+  language: fr
+  keywords:
+  - Forth
+  - stack
+  - words
+  - recursion
+  - 68000 code
+  - DO LOOP
+  - PICK
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: maccam-help
@@ -67,6 +94,16 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/maccam-help.png
+  kind: manual
+  language: fr-en
+  keywords:
+  - MacCam help
+  - neighborhoods
+  - Margolus
+  - random
+  - properties
+  - French
+  - English
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: special-short-maccam
@@ -77,6 +114,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/special-short-maccam.png
+  kind: lab
+  language: fr
+  keywords:
+  - experiments
+  - ants
+  - basins
+  - overflow
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: pluie
@@ -88,6 +132,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/pluie.png
+  kind: animation
+  language: fr
+  keywords:
+  - rain
+  - pond
+  - umbrella
+  - ripples
+  - masked video
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: cheminee
@@ -98,6 +150,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/cheminee.png
+  kind: animation
+  language: fr
+  keywords:
+  - wood fire
+  - fireplace
+  - flames
+  - crackling
   player: hc-web
   group_name: MAC•CAM and cellular automata
 - id: surfaces
@@ -109,6 +168,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/surfaces.png
+  kind: math
+  language: en
+  keywords:
+  - torus
+  - parametric surface
+  - facets
+  - x(u,v)
+  - ticks
+  - shading
   player: hc-web
   group_name: Math and graphs
 - id: minsynth
@@ -120,6 +188,16 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/minsynth.png
+  kind: instrument
+  language: en
+  keywords:
+  - synth
+  - wave
+  - knobs
+  - sliders
+  - attack
+  - decay
+  - mini Moog
   player: hc-web
   group_name: Music
 - id: minidrum
@@ -130,6 +208,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/minidrum.png
+  kind: instrument
+  language: en
+  keywords:
+  - drum machine
+  - pads
+  - 16 steps
+  - tempo
+  - swing
   player: hc-web
   group_name: Music
 - id: rotators
@@ -140,6 +226,18 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/rotators.png
+  kind: instrument
+  language: fr
+  keywords:
+  - oscillator
+  - LFO
+  - frequency
+  - volume
+  - phase
+  - timbre
+  - tremolo
+  - FM
+  - knobs
   player: hc-web
   group_name: Music
 - id: souris
@@ -151,6 +249,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/souris.png
+  kind: instrument
+  language: fr
+  keywords:
+  - mouse
+  - xylophone
+  - do re mi
+  - three octaves
+  - tune
   player: hc-web
   group_name: Music
 - id: music
@@ -161,6 +267,12 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/music.png
+  kind: instrument
+  language: en
+  keywords:
+  - music
+  - notes
+  - play
   player: hc-web
   group_name: Music
 - id: soundlessons
@@ -171,6 +283,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/soundlessons.png
+  kind: tutorial
+  language: en
+  keywords:
+  - sound commands
+  - play
+  - beep
+  - tempo
+  - notes
   player: hc-web
   group_name: Music
 - id: alienmusk
@@ -181,6 +301,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/alienmusk.png
+  kind: game
+  language: en
+  keywords:
+  - Elon Musk
+  - Mars
+  - Martians
+  - buying Earth
+  - side-scroller
   player: hc-web
   group_name: Games
 - id: gobe-prout
@@ -191,6 +319,16 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/gobe-prout.png
+  kind: game
+  language: en
+  after: Pac-Man
+  keywords:
+  - Pac-Man
+  - maze
+  - ghosts
+  - dots
+  - ZQSD
+  - WASD
   player: hc-web
   group_name: Games
 - id: lingot-prout
@@ -201,6 +339,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/lingot-prout.png
+  kind: game
+  language: en
+  after: Lode Runner
+  keywords:
+  - Lode Runner
+  - ladders
+  - gold
+  - dig
+  - bricks
   player: hc-web
   group_name: Games
 - id: boulder-prout
@@ -211,6 +358,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/boulder-prout.png
+  kind: game
+  language: en
+  after: Boulder Dash
+  keywords:
+  - Boulder Dash
+  - diamonds
+  - boulders
+  - dig
+  - exit
   player: hc-web
   group_name: Games
 - id: astro-prout
@@ -221,6 +377,16 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/astro-prout.png
+  kind: game
+  language: en
+  after: Asteroids
+  keywords:
+  - Asteroids
+  - ship
+  - thrust
+  - hyperspace
+  - saucer
+  - polygon buttons
   player: hc-web
   group_name: Games
 - id: pousse-prout
@@ -231,6 +397,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/pousse-prout.png
+  kind: game
+  language: en
+  after: Sokoban
+  keywords:
+  - Sokoban
+  - boxes
+  - push
+  - undo
+  - levels
   player: hc-web
   group_name: Games
 - id: pinball
@@ -241,6 +416,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/pinball.png
+  kind: game
+  language: en
+  after: pinball
+  keywords:
+  - pinball
+  - flippers
+  - bumpers
+  - mermaid
+  - balls
   player: hc-web
   group_name: Games
 - id: tetris
@@ -251,6 +435,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/tetris.png
+  kind: game
+  language: en
+  after: Tetris
+  keywords:
+  - Tetris
+  - blocks
+  - lines
+  - rotate
   player: hc-web
   group_name: Games
 - id: invaders
@@ -261,6 +453,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/invaders.png
+  kind: game
+  language: en
+  after: Space Invaders
+  keywords:
+  - Space Invaders
+  - aliens
+  - shields
+  - waves
   player: hc-web
   group_name: Games
 - id: arkaprout
@@ -271,6 +471,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/arkaprout.png
+  kind: game
+  language: en
+  after: Breakout
+  keywords:
+  - Breakout
+  - Arkanoid
+  - bricks
+  - paddle
+  - ball
   player: hc-web
   group_name: Games
 - id: pendu
@@ -281,6 +490,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/pendu.png
+  kind: game
+  language: fr
+  after: hangman
+  keywords:
+  - hangman
+  - pendu
+  - letters
+  - guess
   player: hc-web
   group_name: Games
 - id: calendrier
@@ -291,6 +508,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/calendrier.png
+  kind: reference
+  language: fr
+  keywords:
+  - French Republican calendar
+  - Nivôse
+  - décadi
+  - day names
   player: hc-web
   group_name: Math and graphs
 - id: mondrian
@@ -301,6 +525,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/mondrian.png
+  kind: art
+  language: en
+  keywords:
+  - Piet Mondrian
+  - rectangles
+  - primary colors
+  - paint
   player: hc-web
   group_name: Art
 - id: dessins
@@ -311,6 +542,11 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/dessins.png
+  kind: art
+  language: fr
+  keywords:
+  - drawings
+  - dessins
   player: hc-web
   group_name: Art
 - id: 3d-parametric-equations
@@ -321,6 +557,13 @@ stacks:
   group: classics
   by: Alexander Thomas
   card: /packs/hypercard/cards/3d-parametric-equations.png
+  kind: math
+  language: en
+  keywords:
+  - x(t) y(t) z(t)
+  - helix
+  - graph
+  - Dr. Lex
   player: hc-web
   group_name: Classics
 - id: hypercard-help
@@ -330,6 +573,12 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/hypercard-help.png
+  kind: help
+  language: en
+  keywords:
+  - HyperCard Help
+  - topics
+  - how to
   player: hc-web
   group_name: Classics
 - id: hypertalk-reference
@@ -339,6 +588,14 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/hypertalk-reference.png
+  kind: reference
+  language: en
+  keywords:
+  - HyperTalk
+  - commands
+  - functions
+  - properties
+  - Dan Winkler
   player: hc-web
   group_name: Classics
 - id: hypertexte
@@ -349,6 +606,16 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/hypertexte.png
+  kind: hypertext
+  language: fr-en
+  keywords:
+  - Bienvenue dans HC
+  - links
+  - '1987'
+  - old stacks
+  - HyperTalk
+  - color
+  - games
   player: hc-web
   group_name: HC
 - id: champ-couleur
@@ -359,6 +626,11 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/champ-couleur.png
+  kind: demo
+  language: fr
+  keywords:
+  - colored fields
+  - text colors
   player: hc-web
   group_name: HC
 - id: demo
@@ -370,6 +642,17 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/demo.png
+  kind: demo
+  language: fr
+  keywords:
+  - calendar
+  - popup
+  - buttons
+  - histogram
+  - pie
+  - torus
+  - key test
+  - icons
   player: hc-web
   group_name: HC
 - id: sliders
@@ -380,6 +663,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/sliders.png
+  kind: demo
+  language: fr
+  keywords:
+  - sliders
+  - red green blue
+  - opacity
+  - size
+  - frequency
   player: hc-web
   group_name: HC
 - id: hc-help
@@ -391,6 +682,15 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/hc-help.png
+  kind: help
+  language: en-fr
+  keywords:
+  - HC Help
+  - what HC adds
+  - polygon buttons
+  - keys held down
+  - externals in WebAssembly
+  - MAC•CAM
   player: hc-web
   group_name: HC
 - id: arka-prout
@@ -401,6 +701,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/arka-prout.png
+  kind: game
+  language: en
+  after: Breakout
+  keywords:
+  - Breakout
+  - Arkanoid
+  - bricks
+  - paddle
   player: hc-web
   group_name: Games
 - id: briques
@@ -411,6 +719,14 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/briques.png
+  kind: game
+  language: fr
+  after: Breakout
+  keywords:
+  - bricks
+  - paddle
+  - lives
+  - levels
   player: hc-web
   group_name: Games
 - id: casse-briques
@@ -421,6 +737,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/casse-briques.png
+  kind: game
+  language: fr
+  after: Breakout
+  keywords:
+  - casse-briques
+  - bricks
+  - paddle
   player: hc-web
   group_name: Games
 - id: flipper
@@ -431,6 +754,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/flipper.png
+  kind: game
+  language: fr
+  after: pinball
+  keywords:
+  - flipper
+  - pinball
+  - score
   player: hc-web
   group_name: Games
 - id: pinball-construction-set
@@ -441,6 +771,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/pinball-construction-set.png
+  kind: game
+  language: en
+  after: pinball
+  keywords:
+  - pinball
+  - table editor
+  - build your own
   player: hc-web
   group_name: Games
 - id: space-invaders
@@ -451,6 +788,12 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/space-invaders.png
+  kind: game
+  language: en
+  after: Space Invaders
+  keywords:
+  - Space Invaders
+  - aliens
   player: hc-web
   group_name: Games
 - id: courbes
@@ -461,6 +804,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/courbes.png
+  kind: math
+  language: fr
+  keywords:
+  - curves
+  - f(x)
+  - plot
+  - Dominic Yu
   player: hc-web
   group_name: Math and graphs
 - id: graph-maker
@@ -471,6 +821,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/graph-maker.png
+  kind: tool
+  language: en
+  keywords:
+  - bar chart
+  - column chart
+  - pie chart
+  - table
   player: hc-web
   group_name: Math and graphs
 - id: chameau
@@ -481,6 +838,12 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/chameau.png
+  kind: art
+  language: fr
+  keywords:
+  - camel
+  - draw
+  - erase
   player: hc-web
   group_name: Art
 - id: paint-sphere
@@ -491,6 +854,12 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/paint-sphere.png
+  kind: art
+  language: en
+  keywords:
+  - sphere
+  - shading
+  - facets
   player: hc-web
   group_name: Art
 - id: help-extras
@@ -500,6 +869,10 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/help-extras.png
+  kind: help
+  language: en
+  keywords:
+  - Help Extras
   player: hc-web
   group_name: Classics
 - id: readymade-buttons
@@ -509,6 +882,12 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/readymade-buttons.png
+  kind: template
+  language: en
+  keywords:
+  - buttons
+  - copy
+  - reuse
   player: hc-web
   group_name: Classics
 - id: readymade-fields
@@ -518,6 +897,12 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/readymade-fields.png
+  kind: template
+  language: en
+  keywords:
+  - fields
+  - copy
+  - reuse
   player: hc-web
   group_name: Classics
 - id: stack-templates
@@ -527,6 +912,11 @@ stacks:
   group: classics
   by: Apple
   card: /packs/hypercard/cards/stack-templates.png
+  kind: template
+  language: en
+  keywords:
+  - new stack
+  - templates
   player: hc-web
   group_name: Classics
 - id: files
@@ -537,6 +927,12 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/files.png
+  kind: test
+  language: en
+  keywords:
+  - read file
+  - write file
+  - open file
   player: hc-web
   group_name: Tests
 - id: outils
@@ -547,6 +943,11 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/outils.png
+  kind: tool
+  language: fr
+  keywords:
+  - outils
+  - tools
   player: hc-web
   group_name: Tests
 - id: sort
@@ -557,6 +958,13 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/sort.png
+  kind: test
+  language: en
+  keywords:
+  - sort cards
+  - sort fields
+  - ascending
+  - descending
   player: hc-web
   group_name: Tests
 - id: torture
@@ -567,5 +975,11 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/torture.png
+  kind: test
+  language: fr
+  keywords:
+  - torture test
+  - parser
+  - HyperTalk
   player: hc-web
   group_name: Tests

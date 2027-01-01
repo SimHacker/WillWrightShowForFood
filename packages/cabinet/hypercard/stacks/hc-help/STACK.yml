@@ -11,9 +11,27 @@ by: Patricia Benedetto
 year: 2026
 topics:
 - help
+- hc
+- polygon-buttons
+- color
+- webassembly
+- hyperspace
+- patricia-benedetto
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/hc-help.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: help
+language: en-fr
+keywords:
+- HC Help
+- what HC adds
+- polygon buttons
+- keys held down
+- externals in WebAssembly
+- MAC•CAM
+related:
+- hypercard-help
+- home

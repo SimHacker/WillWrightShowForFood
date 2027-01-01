@@ -11,6 +11,10 @@ year: 2026
 topics:
 - game
 - pinball
+- physics
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -18,3 +22,15 @@ card: /packs/hypercard/cards/pinball.png
 showcase: 21
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: game
+language: en
+after: pinball
+keywords:
+- pinball
+- flippers
+- bumpers
+- mermaid
+- balls
+related:
+- flipper
+- pinball-construction-set

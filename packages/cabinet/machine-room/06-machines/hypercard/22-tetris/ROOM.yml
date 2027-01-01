@@ -6,8 +6,8 @@ id: hypercard-tetris
 name: HyperCard Tetris, in HyperTalk
 short: Tetris, in HyperTalk
 picture: /packs/hypercard/cards/tetris.png
-description: Falling blocks, written in HyperTalk. A HyperCard stack made with HC, Patricia Benedetto's clean-room
-  HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+description: Falling blocks, written in HyperTalk. After Tetris. A HyperCard stack made with HC, Patricia Benedetto's
+  clean-room HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
 tags:
   by:
   - patricia-benedetto
@@ -18,6 +18,14 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - english
+  - puzzle
+  - falling-blocks
+  - retro
+  - remake
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: tetris

@@ -6,8 +6,9 @@ id: hypercard-pinball
 name: HyperCard Pinball
 short: Pinball
 picture: /packs/hypercard/cards/pinball.png
-description: A pinball in plain HyperTalk, over a mermaid, with bumpers and flippers. A HyperCard stack made with
-  HC, Patricia Benedetto's clean-room HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+description: A pinball in plain HyperTalk, over a mermaid, with bumpers and flippers. After pinball. A HyperCard
+  stack made with HC, Patricia Benedetto's clean-room HyperCard written with Claude, played here by HC-Web, HC's
+  kernel in WebAssembly.
 tags:
   by:
   - patricia-benedetto
@@ -18,7 +19,12 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - english
   - pinball
+  - physics
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: pinball

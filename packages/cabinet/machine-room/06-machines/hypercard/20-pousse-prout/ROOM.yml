@@ -6,8 +6,8 @@ id: hypercard-pousse-prout
 name: HyperCard Pousse-Prout
 short: Pousse-Prout
 picture: /packs/hypercard/cards/pousse-prout.png
-description: 'A Sokoban: push the boxes onto their marks, with undo. A HyperCard stack made with HC, Patricia Benedetto''s
-  clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+description: 'A Sokoban: push the boxes onto their marks, with undo. After Sokoban. A HyperCard stack made with
+  HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
 tags:
   by:
   - patricia-benedetto
@@ -18,7 +18,13 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - english
   - puzzle
+  - retro
+  - remake
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: pousse-prout

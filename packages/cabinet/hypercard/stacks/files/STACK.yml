@@ -10,9 +10,23 @@ by: Patricia Benedetto
 year: 2026
 topics:
 - files
+- scripting
+- test
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/files.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: test
+language: en
+keywords:
+- read file
+- write file
+- open file
+related:
+- sort
+- outils

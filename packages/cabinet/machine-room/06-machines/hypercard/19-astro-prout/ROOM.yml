@@ -7,8 +7,8 @@ name: HyperCard Astro-Prout
 short: Astro-Prout
 picture: /packs/hypercard/cards/astro-prout.png
 description: 'An Asteroids drawn with white-outlined polygon buttons: momentum, wraparound, a saucer and the heartbeat.
-  A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by
-  HC-Web, HC''s kernel in WebAssembly.'
+  After Asteroids. A HyperCard stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude,
+  played here by HC-Web, HC''s kernel in WebAssembly.'
 tags:
   by:
   - patricia-benedetto
@@ -19,7 +19,15 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - english
   - arcade
+  - space
+  - polygons
+  - retro
+  - remake
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: astro-prout

@@ -18,8 +18,15 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - reference
+  - french
   - calendar
   - history
+  - french-revolution
+  - dates
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: calendrier

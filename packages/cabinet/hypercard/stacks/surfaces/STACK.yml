@@ -13,6 +13,11 @@ topics:
 - math
 - 3d
 - graphics
+- parametric
+- benchmark
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -20,3 +25,16 @@ card: /packs/hypercard/cards/surfaces.png
 showcase: 8
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: math
+language: en
+keywords:
+- torus
+- parametric surface
+- facets
+- x(u,v)
+- ticks
+- shading
+related:
+- courbes
+- 3d-parametric-equations
+- paint-sphere

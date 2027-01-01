@@ -19,8 +19,14 @@ tags:
   - hypercard
   - hypertalk
   - math
+  - english
   - 3d
   - graphics
+  - parametric
+  - benchmark
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: surfaces

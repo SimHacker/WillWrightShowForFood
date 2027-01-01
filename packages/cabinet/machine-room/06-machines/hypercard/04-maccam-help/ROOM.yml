@@ -18,8 +18,15 @@ tags:
   topic:
   - hypercard
   - hypertalk
-  - cellular-automata
   - manual
+  - french
+  - english
+  - cellular-automata
+  - neighborhoods
+  - forth
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: maccam-help

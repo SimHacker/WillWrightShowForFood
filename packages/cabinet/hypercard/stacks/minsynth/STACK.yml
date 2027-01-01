@@ -12,6 +12,12 @@ year: 2026
 topics:
 - music
 - synthesizer
+- wavetable
+- keyboard
+- sound
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -19,3 +25,18 @@ card: /packs/hypercard/cards/minsynth.png
 showcase: 9
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: instrument
+language: en
+keywords:
+- synth
+- wave
+- knobs
+- sliders
+- attack
+- decay
+- mini Moog
+related:
+- rotators
+- minidrum
+- souris
+- music

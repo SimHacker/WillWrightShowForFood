@@ -16,8 +16,12 @@ tags:
   topic:
   - hypercard
   - hypertalk
-  - apple
   - reference
+  - english
+  - apple
+  - programming
+  - scripting
+  - hyperspace
 runs:
   machine: hypercard
   stack: hypertalk-reference

@@ -17,7 +17,13 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - instrument
+  - english
   - music
+  - sound
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: music

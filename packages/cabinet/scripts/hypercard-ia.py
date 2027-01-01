@@ -53,6 +53,11 @@ def stacks_of(ia):
     return out
 
 
+def safe(name):
+    """A Mac file name as a file name here: a slash is an ordinary character on the Mac."""
+    return name.replace("/", "-").replace("\0", "")
+
+
 def crc16(b):
     c = 0
     for x in b:
@@ -90,7 +95,7 @@ def disk_stacks(ia, name, url):
                 walk(x, f"{path}/{n}")
             elif x.type == b"STAK" and len(x.data) > 20:
                 fmt = struct.unpack(">I", x.data[16:20])[0]
-                out.append({"file": f"{n}.bin", "from": f"{name}:{path}/{n}", "url": url, "title": n,
+                out.append({"file": f"{safe(n)}.bin", "from": f"{name}:{path}/{n}", "url": url, "title": n,
                             "format": fmt, "size": len(x.data) + len(x.rsrc), "bytes": macbinary(n, x)})
     walk(v, "")
     return out

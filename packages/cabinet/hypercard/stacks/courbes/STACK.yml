@@ -11,9 +11,23 @@ year: 2026
 topics:
 - math
 - graphs
+- functions
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/courbes.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: math
+language: fr
+keywords:
+- curves
+- f(x)
+- plot
+- Dominic Yu
+related:
+- graph-maker
+- 3d-parametric-equations

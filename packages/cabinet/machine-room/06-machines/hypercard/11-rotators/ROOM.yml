@@ -18,8 +18,16 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - instrument
+  - french
   - music
   - synthesizer
+  - oscillator
+  - lfo
+  - sound
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: rotators

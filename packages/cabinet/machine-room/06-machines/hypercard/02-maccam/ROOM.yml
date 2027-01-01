@@ -18,9 +18,20 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - lab
+  - french
   - cellular-automata
   - cam-6
   - forth
+  - simulation
+  - emergence
+  - toffoli-margolus
+  - xcmd
+  - webassembly
+  - '1990'
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: maccam

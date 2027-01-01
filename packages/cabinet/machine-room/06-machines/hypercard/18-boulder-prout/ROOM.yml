@@ -6,8 +6,9 @@ id: hypercard-boulder-prout
 name: HyperCard Boulder-Prout
 short: Boulder-Prout
 picture: /packs/hypercard/cards/boulder-prout.png
-description: 'A Boulder Dash: dig for diamonds under falling boulders, in HyperTalk. A HyperCard stack made with
-  HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s kernel in WebAssembly.'
+description: 'A Boulder Dash: dig for diamonds under falling boulders, in HyperTalk. After Boulder Dash. A HyperCard
+  stack made with HC, Patricia Benedetto''s clean-room HyperCard written with Claude, played here by HC-Web, HC''s
+  kernel in WebAssembly.'
 tags:
   by:
   - patricia-benedetto
@@ -18,7 +19,14 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - english
   - arcade
+  - puzzle
+  - retro
+  - remake
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: boulder-prout

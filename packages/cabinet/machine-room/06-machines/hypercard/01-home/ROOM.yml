@@ -18,6 +18,11 @@ tags:
   - hypercard
   - hypertalk
   - home
+  - launcher
+  - hub
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: home

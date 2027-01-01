@@ -18,8 +18,14 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - animation
+  - french
   - cellular-automata
   - sound
+  - fire
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: cheminee

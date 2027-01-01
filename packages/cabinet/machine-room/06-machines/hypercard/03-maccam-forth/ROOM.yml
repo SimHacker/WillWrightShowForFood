@@ -18,8 +18,15 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - tutorial
+  - french
   - forth
   - cellular-automata
+  - programming
+  - '68000'
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: maccam-forth

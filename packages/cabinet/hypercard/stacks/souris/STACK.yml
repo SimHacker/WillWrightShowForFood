@@ -12,6 +12,12 @@ year: 2026
 topics:
 - music
 - sound
+- xylophone
+- animation
+- children
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -19,3 +25,14 @@ card: /packs/hypercard/cards/souris.png
 showcase: 12
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: instrument
+language: fr
+keywords:
+- mouse
+- xylophone
+- do re mi
+- three octaves
+- tune
+related:
+- minsynth
+- soundlessons

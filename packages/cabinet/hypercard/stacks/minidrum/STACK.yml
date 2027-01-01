@@ -11,6 +11,12 @@ year: 2026
 topics:
 - music
 - drums
+- sequencer
+- rhythm
+- sound
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -18,3 +24,14 @@ card: /packs/hypercard/cards/minidrum.png
 showcase: 10
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: instrument
+language: en
+keywords:
+- drum machine
+- pads
+- 16 steps
+- tempo
+- swing
+related:
+- minsynth
+- music

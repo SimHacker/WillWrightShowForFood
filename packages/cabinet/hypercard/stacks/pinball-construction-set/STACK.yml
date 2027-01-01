@@ -11,9 +11,24 @@ year: 2026
 topics:
 - game
 - pinball
+- editor
+- construction-set
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/pinball-construction-set.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: game
+language: en
+after: pinball
+keywords:
+- pinball
+- table editor
+- build your own
+related:
+- pinball
+- flipper

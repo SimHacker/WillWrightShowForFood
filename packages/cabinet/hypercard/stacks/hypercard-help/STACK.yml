@@ -10,6 +10,9 @@ by: Apple
 topics:
 - apple
 - help
+- hypercard
+- manual
+- hyperspace
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -17,3 +20,13 @@ card: /packs/hypercard/cards/hypercard-help.png
 showcase: 30
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: help
+language: en
+keywords:
+- HyperCard Help
+- topics
+- how to
+related:
+- hypertalk-reference
+- help-extras
+- hc-help

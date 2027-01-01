@@ -16,8 +16,11 @@ tags:
   topic:
   - hypercard
   - hypertalk
-  - apple
   - help
+  - english
+  - apple
+  - manual
+  - hyperspace
 runs:
   machine: hypercard
   stack: hypercard-help

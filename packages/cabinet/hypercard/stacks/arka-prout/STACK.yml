@@ -11,9 +11,26 @@ year: 2026
 topics:
 - game
 - arcade
+- brick-breaker
+- retro
+- remake
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/arka-prout.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: game
+language: en
+after: Breakout
+keywords:
+- Breakout
+- Arkanoid
+- bricks
+- paddle
+related:
+- arkaprout
+- casse-briques

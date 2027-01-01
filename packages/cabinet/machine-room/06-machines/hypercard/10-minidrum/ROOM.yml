@@ -18,8 +18,16 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - instrument
+  - english
   - music
   - drums
+  - sequencer
+  - rhythm
+  - sound
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: minidrum

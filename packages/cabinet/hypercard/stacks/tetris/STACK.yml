@@ -10,6 +10,13 @@ by: Patricia Benedetto
 year: 2026
 topics:
 - game
+- puzzle
+- falling-blocks
+- retro
+- remake
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -17,3 +24,14 @@ card: /packs/hypercard/cards/tetris.png
 showcase: 22
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: game
+language: en
+after: Tetris
+keywords:
+- Tetris
+- blocks
+- lines
+- rotate
+related:
+- casse-briques
+- briques

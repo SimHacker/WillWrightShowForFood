@@ -18,9 +18,17 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - animation
+  - french
   - cellular-automata
   - video
   - sound
+  - rain
+  - water
+  - ripples
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: pluie

@@ -18,8 +18,16 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - instrument
+  - english
   - music
   - synthesizer
+  - wavetable
+  - keyboard
+  - sound
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: minsynth

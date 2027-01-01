@@ -13,6 +13,15 @@ topics:
 - cellular-automata
 - cam-6
 - forth
+- simulation
+- emergence
+- toffoli-margolus
+- xcmd
+- webassembly
+- '1990'
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -20,3 +29,20 @@ card: /packs/hypercard/cards/maccam.png
 showcase: 2
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: lab
+language: fr
+keywords:
+- cellular automata machine
+- CAM-6
+- rules
+- planes
+- Moore
+- von Neumann
+- Margolus
+- FORTH
+related:
+- maccam-forth
+- maccam-help
+- special-short-maccam
+- pluie
+- cheminee

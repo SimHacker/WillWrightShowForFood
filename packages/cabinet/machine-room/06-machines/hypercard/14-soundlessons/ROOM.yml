@@ -17,9 +17,13 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - tutorial
+  - english
   - music
   - sound
-  - tutorial
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: soundlessons

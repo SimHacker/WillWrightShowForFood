@@ -30,7 +30,7 @@
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import stacksYaml from '../../../../../packages/cabinet/hypercard/STACKS.yml?raw';
 
-	/** @typedef {{ id: string, file: string, player: string, title: string, about: string, group_name?: string, by?: string }} Stack */
+	/** @typedef {{ id: string, file: string, player: string, title: string, about: string, group_name?: string, by?: string, kind?: string, after?: string, keywords?: string[] }} Stack */
 	/** @typedef {{ id: string, name: string, by?: string, what: string, source?: string, site?: string, license?: string, served?: string, status?: string }} Player */
 	const LIST = /** @type {{ stacks: Stack[], players: Player[] }} */ (loadYaml(stacksYaml));
 	const STACKS = LIST.stacks;
@@ -38,7 +38,7 @@
 	/** The library in its groups, in the order STACKS.yml gives (library.py: the showcase first). */
 	const GROUPS = [...new Set(STACKS.map((s) => s.group_name ?? 'Stacks'))].map((name) => ({ name, stacks: STACKS.filter((s) => (s.group_name ?? 'Stacks') === name) }));
 	let filter = $state('');
-	const shown = (/** @type {Stack} */ s) => !filter || `${s.title} ${s.about} ${s.by ?? ''}`.toLowerCase().includes(filter.toLowerCase());
+	const shown = (/** @type {Stack} */ s) => !filter || `${s.title} ${s.about} ${s.by ?? ''} ${s.kind ?? ''} ${s.after ?? ''} ${(s.keywords ?? []).join(' ')}`.toLowerCase().includes(filter.toLowerCase());
 
 	/** @type {{ entry?: { id?: string, runs?: { machine?: string, stack?: string } } }} */
 	let { entry } = $props();

@@ -12,6 +12,12 @@ topics:
 - game
 - arcade
 - parody
+- shooter
+- satire
+- mars
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -27,3 +33,14 @@ reviews:
   text: Highly recommend Alien Musk, which gets his misshapen head just right. Looking forward to Alien
     Andreessen and Alien Zuckerberg.
   picture: /packs/hypercard/cards/alienmusk.png
+kind: game
+language: en
+keywords:
+- Elon Musk
+- Mars
+- Martians
+- buying Earth
+- side-scroller
+related:
+- astro-prout
+- invaders

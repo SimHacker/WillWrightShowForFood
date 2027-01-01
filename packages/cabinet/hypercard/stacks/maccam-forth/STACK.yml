@@ -12,6 +12,12 @@ year: 1990
 topics:
 - forth
 - cellular-automata
+- programming
+- tutorial
+- '68000'
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -27,3 +33,16 @@ reviews:
   picture: /packs/hypercard/reviews/maccam-forth-pick.png
   about_picture: 'The card "Usage de '','' ->PICK ,i ,j ,k": PICK and the loop indexes i, j and k defined
     with 68000 code words laid down by the comma, and TEST1, n! for 1 to 7, run with Executer'
+kind: tutorial
+language: fr
+keywords:
+- Forth
+- stack
+- words
+- recursion
+- 68000 code
+- DO LOOP
+- PICK
+related:
+- maccam
+- maccam-help

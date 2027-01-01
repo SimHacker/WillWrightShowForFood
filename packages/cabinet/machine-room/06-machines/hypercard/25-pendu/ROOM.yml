@@ -6,8 +6,8 @@ id: hypercard-pendu
 name: HyperCard Le Pendu
 short: Le Pendu
 picture: /packs/hypercard/cards/pendu.png
-description: Hangman, the first game HC shipped. A HyperCard stack made with HC, Patricia Benedetto's clean-room
-  HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
+description: Hangman, the first game HC shipped. After hangman. A HyperCard stack made with HC, Patricia Benedetto's
+  clean-room HyperCard written with Claude, played here by HC-Web, HC's kernel in WebAssembly.
 tags:
   by:
   - patricia-benedetto
@@ -18,7 +18,11 @@ tags:
   - hypercard
   - hypertalk
   - game
+  - french
   - words
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: pendu

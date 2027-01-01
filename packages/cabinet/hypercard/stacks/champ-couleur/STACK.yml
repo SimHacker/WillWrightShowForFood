@@ -10,9 +10,21 @@ by: Patricia Benedetto
 year: 2026
 topics:
 - color
+- text-styles
+- fields
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/champ-couleur.png
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: demo
+language: fr
+keywords:
+- colored fields
+- text colors
+related:
+- sliders

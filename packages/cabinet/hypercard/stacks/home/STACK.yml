@@ -10,6 +10,11 @@ by: Patricia Benedetto
 year: 2026
 topics:
 - home
+- launcher
+- hub
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC's web stacks, built from its source
@@ -17,3 +22,10 @@ card: /packs/hypercard/cards/home.png
 showcase: 1
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: home
+keywords:
+- stacks
+- start
+related:
+- hc-help
+- hypertexte

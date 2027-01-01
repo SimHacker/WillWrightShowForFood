@@ -13,6 +13,13 @@ topics:
 - cellular-automata
 - video
 - sound
+- rain
+- water
+- ripples
+- animation
+- hyperspace
+- patricia-benedetto
+- hc
 players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
@@ -20,3 +27,14 @@ card: /packs/hypercard/cards/pluie.png
 showcase: 6
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+kind: animation
+language: fr
+keywords:
+- rain
+- pond
+- umbrella
+- ripples
+- masked video
+related:
+- cheminee
+- maccam

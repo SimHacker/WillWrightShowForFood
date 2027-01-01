@@ -18,8 +18,15 @@ tags:
   topic:
   - hypercard
   - hypertalk
+  - lab
+  - french
   - cellular-automata
   - langtons-ant
+  - experiments
+  - simulation
+  - hyperspace
+  - patricia-benedetto
+  - hc
 runs:
   machine: hypercard
   stack: special-short-maccam
