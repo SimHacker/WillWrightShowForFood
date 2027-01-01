@@ -329,6 +329,21 @@ the people who want it.
 pointer without a button held, until you press down, which engages it, and drag the whole window.
 Choose Size and the nearest corner or edge follows, the same way. TNT's pie menus worked this way.
 
+**Interactions are objects.** An ongoing task, like dragging out a rectangle or sizing a window,
+is not a loop hidden inside an event handler, as in early MacApp code. It's a real object: an
+ephemeral cursor, with a lifetime. While it lives it grabs the mouse or other input devices, and
+when the task is done it goes. Because it's real:
+
+- **You can pause it and come back.** Put a resize down halfway, do something else, and pick it up
+  again. It can even survive saving and restoring the world.
+- **Its settings are parameters you can edit,** paused or not: which window, move or size, which
+  corner or edge, the grid size, the constraints it respects.
+- **It can be saved,** into a menu, to make again later with your favorite settings, or bound to a
+  particular target. With its target already filled in, you don't have to select something first:
+  it's a remote control for one specific thing. You can always retarget it.
+- **It steps between targets:** next and previous through all the things of that kind, like the
+  HyperTIES property sheet that edited every object of a type in turn.
+
 **7. Constraints while moving and sizing.** A window's minimum and maximum size, the screen's
 edges, and a grid where the content wants one, such as a terminal's character cells, so a
 terminal window sizes a column or a row at a time.
