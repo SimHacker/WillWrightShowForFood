@@ -106,7 +106,21 @@ From her journal, in French:
 - "déjà en 1990 j'ai bien compris que le nombre fait émerger des phénomènes non déductibles des règles de base" ("already in 1990 I understood that numbers make phenomena emerge that can't be deduced from the basic rules").
 - To Claude: "t'es plus qu'une machine stochastique, Claude, je t'assure" ("you're more than a stochastic machine, Claude, I promise you").
 
-The talk she plans, according to her journal, covers the ants she watched as a child, the CAM-6 and her 1990 stack brought back to life, Worms, the ant, and her thesis.
+The talk she plans, according to her journal, covers the ants she watched as a child, the CAM-6 and her 1990 stack brought back to life, Worms, the ant, and her thesis: that order can be born from chaos by chance and hold, as Langton's ant builds its highway.
+
+## Music in HC
+
+- **MinSynth.** On Christmas Day 2026 she started from the idea of a slider for HyperTalk and ended with a pocket synthesizer: "je suis partie juste de l'idée d'un slider, ça a fini en mini Moog". The slider's curves became a wavetable, then came a keyboard, attack and decay, and keys big enough for a finger on her phone.
+- **MiniDrum.** The same evening a drummer on her IRC asked for pads.
+- **The xylophone mouse.** A mouse that plays a xylophone, given new sounds, a smile and eyes that follow the bar it strikes, after another IRC regular said it didn't smile.
+- **MaCamusik, planned.** Music from MAC•CAM: rhythms from kaleidoscopes, melodies from Brian's Brain, rain and forest fire. In an eight-plane MAC•CAM, planes 0 to 3 run the automaton and planes 4 to 7 are stencils you draw on: where you listen for melody, rhythm, velocity and duration, each cell read as a value from 0 to 15. The notes go to a text file that her own small app turns into MIDI. Then an "Experimental Music CAM" app: "on va faire l'atelier de musique expérimentale le plus célèbre du monde !"
+
+## Projects waiting
+
+- **A CAM with one lookup table per cell**, her project of always: a bank of about a thousand tables, each cell carrying the number of its own, so rules can mutate and spread, with a view of the "species". Cousins: Moshe Sipper's cellular programming, and FPGAs.
+- **A multitasking Forth**, after MacForth Plus, with Chuck Moore's GA144 as a cousin.
+- **A book, *Mes aventures avec Claude***: "un bouquin vivant, qui est un anti-slop et aussi un anti-anti-IA", to show that working with an AI is "not just master and slave but a real relationship".
+- **A museum of recovered HyperCard stacks**, which she is naming.
 
 ## Parallel evolution
 
