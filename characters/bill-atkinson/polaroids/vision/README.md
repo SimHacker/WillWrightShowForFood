@@ -13,14 +13,24 @@ it that are about the very idea: his polaroids, his talk, HyperCard's own stacks
 
 ## The score
 
-[VISION.yml](VISION.yml) is the cue sheet: each moment in his words, and what the space does then.
-It starts dark and scattered, with the things far apart like stars. When he lowers his gaze to the
-street lamps, magnets light up as pools of knowledge with darkness between. When he comes to the
-how and why connections, lines appear, first inside the pools and then between them.
+[VISION.yml](VISION.yml) is the score: 22 parts, each with its moment in the video, his words, and
+what the space, the light and the music do then. The video itself plays, and the space performs to
+it. It is built the way [BLENDING.md](../../../../packages/craftspace/BLENDING.md#a-performance-in-stages)
+builds a performance: stages to dance in, each ending on a climax, joined by halls like the bridges
+between songs.
 
-Then the things slither between magnets along those lines, and the HyperCard stacks rise to the
-center and pour in from the edges. It ends pulled back, with everything connected, on "it worked
-for me."
+- **The prelude** (part 1). A student asks what the impetus for HyperCard was.
+- **The hush** (parts 2 to 4). Bill asks the class, in front of their professor, how many of them
+  have done a psychedelic. Four seconds of silence follow. Everything stops, the light falls nearly
+  to black, and there is no music at all. Then "No hands", and a single low note.
+- **The hall to the bench** (part 5). The note opens as the camera moves down a dark hall into his
+  story: the fleck of gelatin, the park bench in Los Gatos.
+- **Five stages.** Above: the galaxies, ending as the universe comes alive. Below: the street lamps,
+  ending on "As above, so below". The blue marble team, ending on wisdom as the weak link. How and
+  why: the connections as lines, ending on the trickle-up theory. HyperCard: the stacks pouring in,
+  ending on "it worked for me".
+- **The coda** (parts 21 and 22). "You pet the cat, it purrs", to laughter, and then, cut in from
+  later in the talk, "make tools to empower creative people".
 
 ## What it needs
 

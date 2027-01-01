@@ -1,68 +1,190 @@
-# "As above, so below": a performance in AtkinsonSpace to the audio of Bill Atkinson telling where
-# HyperCard came from, in his guest lecture at Carnegie Mellon on 4 February 2019, from 1:03:43 to
-# 1:08:42 (../../talks/2019-02-04-cmu/TALK.yml). Each cue is a moment in his words and what the space
-# does then. The space's things are the polaroids and cameos in ../POLAROIDS.yml, with HyperSpace's
-# stacks visiting. README.md says what it is and what it needs built.
+# "As above, so below": a performance in AtkinsonSpace to the video of Bill Atkinson telling where
+# HyperCard came from, in his guest lecture at Carnegie Mellon on 4 February 2019
+# (../../talks/2019-02-04-cmu/TALK.yml, transcript.md). The video plays, and the space performs to it.
+#
+# It is built the way BLENDING.md builds a performance: a prelude, the hush, five stages, each entered
+# from a neutral setup, danced between a few blend targets and ending on a climax, with a bridge hall
+# from each climax to the next stage's entry, and a coda. Each part has its moment in the video, his
+# words, and what the space, the light and the music do then. The things are the polaroids and cameos
+# in ../POLAROIDS.yml, with HyperSpace's stacks visiting. README.md says what it is and what it needs.
 
-audio:
+video:
   talk: ../../talks/2019-02-04-cmu/TALK.yml
-  from: "1:03:43"
-  to: "1:08:42"
-  youtube: "https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s"
+  youtube: "https://www.youtube.com/watch?v=tjjyTjIU5QQ"
+  # The video plays these stretches, in order; between them it cuts.
+  play:
+    - { from: "1:03:12", to: "1:10:05" }
+    - { from: "1:15:15", to: "1:16:11" }
 credit: "Bill Atkinson's words, from his guest lecture to Brad Myers's Interaction Techniques class, Carnegie Mellon University, 4 February 2019"
 
-cues:
-  - at: "1:03:43"
+parts:
+  # Prelude
+  - part: 1
+    name: The question
+    at: "1:03:12"
+    says: "I have a question about HyperCard. What was the impetus for that? Because it was kind of an odd thing at the time."
+    space: "The polaroids at rest by stage, as the space starts, the room's ordinary light."
+    music: "None. The room's own sound."
+
+  # The hush
+  - part: 2
+    name: The question back
+    at: "1:03:43"
     says: "How many of you guys have done a psychedelic?"
-    space: "Dark. Every magnet off, the things scattered and still, far out."
-  - at: "1:04:06"
-    says: "I gazed up at a hundred billion galaxies, each with a hundred billion stars"
-    space: "The camera pulls back until each thing is a point of light. Fizz on, slow."
-  - at: "1:04:20"
-    says: "we're not alone ... not the only pocket of consciousness in the universe"
+    space: "Everything stops moving. The camera holds."
+    light: "The ambient light begins to fall."
+    music: "None."
+  - part: 3
+    name: The silence
+    at: "1:03:46"
+    to: "1:03:50"
+    says: "(Four seconds of silence, in front of their professor.)"
+    space: "Nothing moves. The things hang where they are."
+    light: "Down and down, nearly to black, every magnet dark."
+    music: "Silence. Let it be awkward."
+  - part: 4
+    name: No hands
+    at: "1:03:50"
+    says: "No hands."
+    note: "Don remembers Brad Myers answering; the captions have only the words. To check by ear."
+    space: "A single thing, far off, glints."
+    music: "A low note, held, the first sound since the question."
+
+  # Bridge into the story
+  - part: 5
+    name: The hall to the bench
+    at: "1:03:53"
+    hall: true
+    says: "In 1985, I swallowed a teeny fleck of gelatin containing a medium dose of LSD. And I spent most of the night sitting on a concrete park bench outside my home in Los Gatos, California."
+    space: "The camera moves down a straight hall in the dark, toward the first stage."
+    music: "The held note opens into a slow swell."
+
+  # Stage I: above
+  - part: 6
+    name: A hundred billion galaxies
+    at: "1:04:06"
+    stage: 1
+    says: "I gazed up at a hundred billion galaxies, each with a hundred billion stars, and each star a giant thermonuclear fusion reaction as powerful as our sun."
+    space: "The camera pulls back until every thing is a point of light. Fizz on, slow."
+    music: "Wide and high."
+  - part: 7
+    name: We're not alone
+    at: "1:04:20"
+    stage: 1
+    says: "For the first time in my life, I knew deep down inside that we're not alone."
     space: "The points begin to drift, each in its own slow orbit."
-  - at: "1:04:48"
-    says: "the stars are separated by enormous distances of darkness and vacuum"
-    space: "The things spread apart, as far from each other as the plane allows."
-  - at: "1:04:55"
-    says: "I lowered my gaze and saw the street lamps below glowing brightly"
-    space: "The camera comes down and the ambient light stays dark. One magnet per kind of knowledge turns on, far apart, floating above its things and lighting them like a street lamp: a pool of light, and darkness between."
-  - at: "1:05:04"
+  - part: 8
+    name: The universe coming alive
+    at: "1:04:34"
+    stage: 1
+    climax: true
+    says: "It seemed to me that the universe is in a process of coming alive. Consciousness is blossoming and propagating to colonize the universe."
+    space: "The points brighten and multiply; HyperSpace's stacks join them as more stars, filling the sky."
+    music: "The first climax, full and bright."
+  - part: 9
+    name: The darkness between the stars
+    at: "1:04:48"
+    hall: true
+    says: "But the stars are separated by enormous distances of darkness and vacuum, which may hinder communication between them."
+    space: "The stars spread apart, as far as the plane allows, and the camera turns its gaze down, along the hall to the next stage."
+    music: "Thins out to a few voices, far apart."
+
+  # Stage II: below
+  - part: 10
+    name: The street lamps
+    at: "1:04:55"
+    stage: 2
+    says: "I lowered my gaze and saw the street lamps below glowing brightly, each casting a pool of light, but surrounded by darkness before the next lamp."
+    space: "The camera comes down. One magnet per kind of knowledge turns on, far apart, floating above its things and lighting them like a street lamp: a pool of light, and darkness between."
+    light: "Ambient dark; each magnet a lamp (../../../../packages/craftspace/LIGHT.md)."
+  - part: 11
+    name: As above, so below
+    at: "1:05:04"
+    stage: 2
+    climax: true
     says: "As above, so below."
-    space: "Hold."
-  - at: "1:05:16"
-    says: "Poets, artists, musicians, physicists, chemists, biologists, mathematicians, and economists all have separate pools of knowledge"
-    space: "The camera visits the pools in turn, one after another, each closed on itself."
-  - at: "1:05:28"
-    says: "I felt the pull of gravity toward its center"
-    space: "Every magnet's strength rises; each pool pulls tighter, and the camera rises to see them all."
-  - at: "1:06:07"
-    says: "the weak link for the blue marble team is wisdom"
+    space: "Hold. The pools below echo the stars above."
+    music: "A single chord, and quiet."
+  - part: 12
+    name: Separate pools
+    at: "1:05:07"
+    hall: true
+    says: "The street lamps reminded me of bodies of knowledge. Poets, artists, musicians, physicists, chemists, biologists, mathematicians and economists all have separate pools of knowledge, but are hindered from sharing and finding the deeper connections."
+    space: "The camera visits the pools in turn, one after another, each closed on itself, then rises."
+
+  # Stage III: the blue marble team
+  - part: 13
+    name: Standing at the apex
+    at: "1:05:28"
+    stage: 3
+    says: "I felt the pull of gravity toward its center, such that every one of us is standing at the very apex. Each of us is a leader, or captain, of the blue marble team."
+    space: "Every magnet's strength rises; each pool pulls tighter, and the camera rises to see them all on one curved horizon."
+  - part: 14
+    name: The weak link is wisdom
+    at: "1:05:50"
+    stage: 3
+    climax: true
+    says: "How could I help? By focusing on the weak link. It occurred to me that the weak link for the blue marble team is wisdom."
     space: "Stillness. The pools dim."
-  - at: "1:06:29"
-    says: "Knowledge ... consists of the how connections between pieces of information"
+    music: "Drops away to one voice."
+  - part: 15
+    name: Power without perspective
+    at: "1:06:12"
+    hall: true
+    says: "Humanity has achieved sufficient technological power to change the course of life, but we seem to lack the perspective to choose wisely between alternative futures."
+    space: "A hall through the dim pools."
+
+  # Stage IV: how and why
+  - part: 16
+    name: The how connections
+    at: "1:06:29"
+    stage: 4
+    says: "Knowledge, it seemed to me, consists of the how connections between pieces of information."
     space: "Lines appear between related things inside each pool: cause and effect, this led to that."
-  - at: "1:06:44"
-    says: "Wisdom ... the why connections between pieces of knowledge"
+  - part: 17
+    name: The why connections
+    at: "1:06:44"
+    stage: 4
+    says: "Wisdom, it seemed to me, was the bigger perspective of the why connections between pieces of knowledge."
     space: "Lines appear between the pools themselves, magnet to magnet."
-  - at: "1:06:57"
-    says: "if we could encourage sharing of ideas between different areas of knowledge"
+  - part: 18
+    name: Trickle up
+    at: "1:06:57"
+    stage: 4
+    climax: true
+    says: "If we could encourage sharing of ideas between different areas of knowledge, perhaps more of the bigger picture would emerge. Sort of a trickle-up theory: information leading to knowledge, leading to wisdom."
     space: "The magnets draw nearer. Things slither between them along the lines, blending from one magnet setup to the next: by stage, then by person, then by program."
-  - at: "1:07:14"
-    says: "This was the underlying inspiration for HyperCard"
-    space: "The HyperCard things rise to the center: his talk, HyperCard Help, the HyperTalk reference."
-  - at: "1:07:26"
-    says: "Each card in a HyperCard stack included graphics, text, interactive buttons, and links"
-    space: "A stack opens and runs, its cards turning, a link followed to another card."
-  - at: "1:07:50"
-    says: "Apple shipped HyperCard in August 1987 and included it free with every Mac"
-    space: "HyperSpace's stacks pour in from the edges, hundreds of them, each finding its pool."
-  - at: "1:08:08"
-    says: "HyperCard was a precursor to the first web browser"
-    space: "Lines run out past the edge of the plane, to the web."
-  - at: "1:08:26"
-    says: "that's where the idea for HyperCard came from"
-    space: "The camera pulls back to see everything connected, every magnet on, settling."
-  - at: "1:08:42"
-    says: "it worked for me."
-    space: "Settle on his talk, and stop."
+    music: "Builds, voice after voice joining."
+
+  # Stage V: HyperCard
+  - part: 19
+    name: HyperCard
+    at: "1:07:14"
+    stage: 5
+    says: "This was the underlying inspiration for HyperCard. Apple shipped HyperCard in August 1987 and included it free with every Mac. Several million interactive HyperCard stacks were created. HyperCard was a precursor to the first web browser."
+    space: "The HyperCard things rise to the center: his talk, HyperCard Help, the HyperTalk reference. A stack opens and runs, its cards turning. Then HyperSpace's stacks pour in from the edges, hundreds of them, each finding its pool, and lines run out past the edge of the plane, to the web."
+    music: "The grand climax."
+  - part: 20
+    name: It worked for me
+    at: "1:08:26"
+    stage: 5
+    climax: true
+    says: "So, honestly, that's where the idea for HyperCard came from. I'm not advocating that every software designer should go out and take LSD, but it worked for me."
+    space: "The camera pulls back to see everything connected, every magnet on, every lamp lit."
+    music: "Resolves, and stops on his last word."
+
+  # Coda
+  - part: 21
+    name: Pet the cat
+    at: "1:09:33"
+    coda: true
+    says: "Programmers think if-then-else. But non-programmers think action, reaction. You pet the cat, it purrs. You push the cat, it scratches you."
+    space: "A visitor from CatSpace purrs when touched, and scratches when pushed."
+    music: "Light and playful, under the laughter."
+  - part: 22
+    name: Tools to empower creative people
+    at: "1:15:15"
+    coda: true
+    says: "I always thought it was easier to give programming ability to someone with a passion than to take a programmer and try to instill passion. Of the twelve years I spent at Apple, what I did was make tools to empower creative people."
+    space: "Settle on his talk, among the polaroids, and stop."
+    music: "The theme from the first stage, once, softly."

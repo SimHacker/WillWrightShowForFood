@@ -801,7 +801,13 @@ this is going to work.
 [1:03:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3792s) **Student:** I have a question about HyperCard. What was the impetus for that, the
 motivation to do that? Because it was kind of an odd thing at the time.
 
-**Bill Atkinson:** [1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s) How many of you guys have done a psychedelic? No hands.
+**Bill Atkinson:** [1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s) How many of you guys have done a psychedelic?
+
+[Four seconds of silence.]
+
+"No hands." [Don remembers Brad Myers saying it; to check by ear.]
+
+**Bill Atkinson:**
 
 In 1985, I swallowed a teeny fleck of gelatin containing a medium dose of LSD. [1:03:59](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3839s) And I spent
 most of the night sitting on a concrete park bench outside my home in Los Gatos, California. I gazed
