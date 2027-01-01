@@ -2,7 +2,18 @@
 
 Ruby was the internal name of a Sun Microsystems project in 1990 to port a HyperCard clone to NeWS, Sun's PostScript window system, on top of TNT, The NeWS Toolkit. Don Hopkins joined Sun in 1990 to work on TNT and on using it for Ruby.
 
-The clone was PLUS, from Format Software GmbH, the German company Sun co-developed Ruby with. PLUS was one of the big HyperCard-style systems of the time, made to run on several platforms (it was later sold as Spinnaker Plus). Don's mail from 1990 names Format as Sun's partner, and shows Format's people visiting Sun that September.
+The clone was PLUS, from Format Software GmbH in Cologne, the German company Sun co-developed Ruby with. PLUS was one of the big HyperCard-style systems of the time, made to run on several platforms with one stack format. Don's mail from 1990 names Format as Sun's partner, and shows Format's people visiting Sun that September.
+
+## What became of PLUS
+
+- **1989:** PLUS came out for the Mac, for HyperCard power users. It ran HyperCard stacks directly, a little faster than HyperCard did.
+- **Around 1990:** Spinnaker Software took it over as Spinnaker Plus and ported it to Windows and OS/2 Presentation Manager, with the same file format, so one stack ran on all of them. COMPUTE! reported a demo that moved a stack from a Mac to an OS/2 machine.
+- **1994:** a new company, ObjectPlus, bought it, dropped the Mac and OS/2 versions, and sold the Windows one as WinPlus 3.0 and 3.1.
+- **Oracle Media Objects,** built on the same code, was Oracle's HyperCard-style multimedia tool of the mid-1990s. It went nowhere and was gone by the end of the decade.
+
+The Unix version Ruby aimed at never shipped.
+
+Sources: [WinPlus on Wikipedia](https://en.wikipedia.org/wiki/WinPlus), [COMPUTE! 117, February 1990](https://www.atarimagazines.com/compute/issue117/p06_newsnotes1_HYPERWHERE.php).
 
 ## Why HyperLook won
 
