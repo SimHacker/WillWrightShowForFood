@@ -6,6 +6,6 @@ id: lisa-polaroids
 name: "AtkinsonSpace: Bill Atkinson's polaroids of the Lisa in development"
 description: "In memory of Bill Atkinson (1951 to 2025). Thirty polaroids he took of the Lisa's screen as he and the team designed it, with his captions in his own hand: a hand-built proportional font in 1979, softkeys, the first scroll bar, the one-button mouse, menus moving from the bottom to the top, pull-downs with rounded corners, the tray, the dialog box, SketchPad, the filer, QuickDraw's sampler and the mouse editor. Shared with Brad Myers's Interaction Techniques class at Carnegie Mellon in February 2019. It starts with a magnet for each stage of the design, in order; with them are his talk, HyperCard's own stacks to play, visiting from HyperSpace, and the way over there. Pull by feature, program or person with Magnets for, or click a polaroid to see it full size with his caption."
 intro: "Type a search magnet (menus, scroll bar, filer, SketchPad, tray); click a polaroid to see it full size with Bill's caption."
-guide: packages/cabinet/guides/craftspace.md
+guide: packages/cabinet/guides/atkinsonspace.md
 picture: /packs/craftspace/lisa-polaroids/media/polaroid-26.jpg
 tags: { by: [bill-atkinson], system: browser, year: 2019, topic: [craftspace, lisa, apple, photos, collections, magnets, history, user-interface] }

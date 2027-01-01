@@ -6,5 +6,6 @@ name: "CraftSpace: Zork's Map"
 short: "Zork's map"
 also: [games]
 description: "Zork's dungeon as a CraftSpace, with no game running: all 196 rooms of MIT's Zork in their regions' colors, where Zork Map puts them, joined by their exits (dashed through doors, dotted where a flag decides), from the game's own source. A room's pie gives its exits in their directions, and your avatar goes along them; pan, zoom, and fly ahead. Shake it, and it settles back, like SimCity's earthquake. To play with the map beside the game, Zork's own page has it."
+guide: packages/cabinet/guides/zork-map.md
 picture: /pictures/shots/zork.svg?1f245085
 tags: { year: "1977", by: [mit, don-hopkins], topic: [craftspace, maps, zork, web-app] }
