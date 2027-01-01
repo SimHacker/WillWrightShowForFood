@@ -371,6 +371,11 @@ under it as you pan, zoom and travel. Both are one operation, a thing held by th
 something moves, and a drag can be turned into a pin halfway, to let go of the button and keep
 collecting.
 
+Drop things while you're moving, and they take on your velocity. Fly over a place and let go of
+what you've pinned, the way a bomber drops its load: you veer away, and they keep going on the way
+you sent them, slowing with the space's friction, until they land or a magnet takes them
+([NAVIGATION.md](../cabinet/NAVIGATION.md#flying)).
+
 ## Designs for what comes next
 
 Each of these is a design, not built yet, and each links to the others:
