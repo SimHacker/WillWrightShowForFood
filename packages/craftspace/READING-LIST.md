@@ -30,6 +30,20 @@ interfaces instead of agents ([README.md](README.md#what-the-lineage-teaches-cra
 - It works in the open. You see each thing it lets in or turns away, and where it puts it.
 - You can take over at any time, undo what it did, and hand the door back when you like.
 
+## What a saved thing remembers
+
+A thing on your list is saved with the state you saw it in, the way a page of the family album holds
+the whole setup of the space ([BLENDING.md](BLENDING.md#the-family-album)): where you were in it,
+what was open, the magnets around it, what you'd popped up beside it. Open it from the list and you
+are back where you were. So the list is your curated history of documents, each placed in the
+interface state you found it in.
+
+Sites made for deep reading, like [gwern.net](https://gwern.net/) with its popups of links inside
+links, remember how you like to view them: dark or light, which features on. What they don't keep is
+this: a reading list of your own, with each document where you left it and the trail of what you
+opened from it. That is the piece this design adds, and it could serve sites like that one as well
+as CraftSpace.
+
 ## Steps
 
 1. A reading list that follows you between spaces, and a move to add any thing to it.
