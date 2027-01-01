@@ -1,14 +1,13 @@
 ---
 status: todo
-character_id: jason-scott
 public: true
 ---
 
 # CrackSpace: a museum of the crackers' art, over playable games
 
-*A proposal from Don Hopkins to raise with Jason Scott, the Internet Archive's software curator,
-and [Brewster Kahle](../brewster-kahle/), its founder, possibly for the Archive to fund. TODO: nothing here is built. [The agenda](talk-agenda.md) ·
-[The Machine Room for the Archive](machine-room-for-the-archive.md).*
+*The design, by Don Hopkins. TODO: nothing here is built. The introduction is the
+[README](README.md); see also [COPY-PROTECTION.md](../../packages/cabinet/COPY-PROTECTION.md) and
+[the Machine Room for the Archive](../../characters/jason-scott/machine-room-for-the-archive.md).*
 
 ## The idea
 
@@ -52,7 +51,7 @@ hangs those questions on the wall.
 ## Two layers
 
 1. **The machines and the games.** The Machine Room's emulators and the game collections they
-   play, several players for each machine, as in [the case for the Archive](machine-room-for-the-archive.md).
+   play, several players for each machine, as in [the case for the Archive](../../characters/jason-scott/machine-room-for-the-archive.md).
 2. **The exhibit on top.** The crack screens, as art: each with the group, the cracker, the year,
    the game, the machine, and where the copy came from. Click one and the game starts from that
    screen, in whichever emulator plays it best.
@@ -86,9 +85,9 @@ machine cycles, so a recording plays back into the real emulator, not as a video
 
 Each recording has stills and a video for browsing, and the live session behind them.
 
-## For Jason
+## Questions for the Archive
 
-- Would the Archive, and Brewster, want this, as a collection and an exhibit, and would it fund the work?
+- Would the Archive want this, as a collection and an exhibit beside its own?
 - Which collections to start from: the Archive's Apple ][ and C64 cracked software, the DOS
   collection, the Amiga?
 - How to credit crackers who are still anonymous, and how to invite the ones who aren't.

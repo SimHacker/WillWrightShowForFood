@@ -3,7 +3,7 @@
 A design note for the Machine Room: what it does when old software is locked, why, where the
 line is, and a question it raised about working with an AI. Written from a conversation between
 Don Hopkins and Claude, 1 January 2027. See also [PRESERVATION.md](PRESERVATION.md), and the
-proposal for an exhibit of crack screens, [CrackSpace](../../characters/jason-scott/crackspace.md).
+proposal for an exhibit of crack screens, [CrackSpace](../../catalogs/crackspace/README.md).
 
 ## The problem
 
