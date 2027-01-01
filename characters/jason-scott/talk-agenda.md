@@ -20,6 +20,10 @@ public: true
 
 The links in those emails still work: `/cabinet/...` redirects to `/machine/...`.
 
+The case to make, in one page: [The Machine Room for the Archive](machine-room-for-the-archive.md)
+(the Machine Room to bring the Archive's emulators together, HC for HyperCard, Korz where an
+emulator deserves rewriting).
+
 ## The topics, in the order to raise them
 
 1. **[The Archive](talk-archive.md).** What it takes for archive.org to host and run what the

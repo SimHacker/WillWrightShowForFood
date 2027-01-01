@@ -1,0 +1,144 @@
+---
+status: draft
+character_id: jason-scott
+public: true
+---
+
+# The Machine Room for the Archive
+
+*A case from Don Hopkins to Jason Scott, the Internet Archive's software curator: that the
+Archive use the Machine Room to bring its emulators together, and HC for HyperCard. Draft, not
+sent. [The agenda](talk-agenda.md) · [What it would take](talk-archive.md).*
+
+## The short version
+
+The Archive already proved that software should play in the browser, one click from the
+catalog. The Emularity did that by wrapping emulators other people maintain: MAME, DOSBox, Mini
+vMac. Each item runs in one emulator, in its own page, and nothing in the page can talk to it.
+
+The [HyperTIES Machine Room](https://hyperties.org/machine/) takes the same idea one step on.
+It wraps the good emulators as they are, lets each machine have several players you can switch
+between, and joins them all to one message bus, so machines, pages and tools can watch and drive
+each other. Where a wrapped emulator is slow, monolithic or unmaintained, it reimplements the
+machine in Korz, a TypeScript emulator framework, and has measured it running old software
+many times faster than the real machine.
+
+## Several players for each machine
+
+In the Machine Room a machine is not one emulator. It is a menu of players, each good at
+something: accuracy, speed, instrumentation, museum presentation, networking. The Apple ][ runs
+on a Korz 6502 and on [microM8](https://paleotronic.com/software/microm8/), which is kept beside
+it as the reference. The SPARCstation is checked against MAME's `sun4` running the same disks.
+The PDP-7 and PDP-10 follow SIMH.
+
+That is your own division of labor from March 2025, made concrete: MAME keeps to accuracy, and
+the collection is served and presented around it. The reference emulator stays in the room, one
+menu item away, so anyone can compare.
+
+Switching players keeps your work. The screen angel, the helper that watches each machine, saves
+the program where you are, exports its file, imports it into the player you picked, and goes on
+from the same place. A SimCity city moves between the C64, NES, Mac and Micropolis versions the
+same way, with conversions both ways; a small city goes into a rectangle of a larger one.
+
+## HyperCard: HC, with the real Mac beside it
+
+For HyperCard there is no need to write a new player. Patricia Benedetto, in Paris, has written
+[HC](https://github.com/cleobuline/hc), a clean-room HyperCard in C, with Claude, under the MIT
+license. It opens Apple's own stack format and runs the scripts as they are: Apple's HyperCard
+Help, HyperTalk Reference and Help Extras run with no script changed. Its behavior was measured
+against HyperCard 2.4.1 in Basilisk II, one commit per measurement.
+
+[HC-Web](https://hc-web.labynet.fr) is the same engine compiled to WebAssembly, about 850 KB,
+with no special headers. XCMDs and XFCNs run as sandboxed WebAssembly; her own 1990 stack, a
+cellular-automata lab with its own Forth, runs again unchanged. It is already the Machine Room's
+[HyperCard machine](https://hyperties.org/machine/machines/hypercard/), built from a pinned
+commit with her credit and license beside it.
+
+The Archive's HyperCard collection runs on Mini vMac today, which means booting a Mac to see a
+stack. HC-Web opens the stack directly, in a fraction of a second. The emulated Mac stays in the
+menu as the reference for what HC can't run yet, and every difference between the two is a bug
+report Patricia has asked for.
+
+## Integrate, then improve
+
+HC is good enough that rewriting it would waste the work. What it needs is to be joined to the
+rest of the page. I wrote [Bridge](https://github.com/SimHacker/bridge) for Unity: JSON messages
+between C# in WebAssembly and JavaScript, so Unity apps can be driven and extended live from
+JavaScript and use any JavaScript library. I'm redesigning it, independent of Unity, as a small
+message bus with named channels that both sides publish on and listen to.
+
+On that bus, an XCMD can be JavaScript; a web service's JavaScript library can be wrapped as an
+XCMD any stack can call; a stack can talk to another stack, or to a CAM simulator, or to
+[Snap!](https://snap.berkeley.edu), which already reads the room's machines as `titan://` URLs.
+Micropolis, the open-source SimCity in WebAssembly, goes on the bus first, because I control both
+sides; HC follows, offered to Patricia as pull requests.
+
+Every wrapped emulator can be improved the same way, one hook at a time, without forking it.
+
+## Rewrite what deserves it, in Korz
+
+Some emulators are monolithic, hard to hook, slow in the browser, or no longer maintained. For
+those the Machine Room writes the machine again in Korz. A Korz machine is a table of the
+instruction set that the same code runs four ways, each checked against the one below on the
+same bytes: an interpreter, which is the slow oracle; a resolver; a switch; and a compiler that
+turns straight runs of guest code into JavaScript functions V8 optimizes.
+
+The surprise is how little speed a plain TypeScript switch written to suit V8 gives up. It is
+already far more than fast enough to run the software.
+
+## Fast enough is plenty
+
+Measured in Node on an Apple M4 Max ([BENCHMARKS.md](../../packages/cabinet/BENCHMARKS.md)):
+
+| Machine, workload | Korz | For comparison |
+|---|---|---|
+| Apple ][, DOS 3.3 boot | 80× a real Apple (switch) | microM8's WebAssembly build: 2.5× |
+| Apple ][, `DEX`/`JMP` loop | 150× (compiler) | microM8: 2.9× |
+| Commodore 64, BASIC `10 GOTO 10` | 39× (switch) | vc64web in WebAssembly: 31×, with a cycle-exact 1541 |
+| NES, SimCity's city, every frame drawn | 16× a real NES (compiler) | |
+| PDP-7, UNIX v0 boot | 189 million instructions a second (compiler) | the real one: about 0.3 million |
+| SPARCstation 1, OpenWindows desktop | 3.4× a real SS1 on every instruction; 223× when the idle loop skips to the next interrupt | |
+
+The comparisons are not like for like, and the benchmark file says where they differ. The point
+survives the caveats: TypeScript that suits the browser's JIT runs these machines with room to
+spare. A Korz machine that came out slower than a native emulator would still be fast enough,
+and it would give the Archive things a fast black box can't.
+
+## What a hookable machine gives you
+
+- **Live coding.** Every instruction, device and memory cell is reachable from JavaScript while
+  the machine runs. The PDP-7's core maps word by word to its source listing and the scanned page.
+- **Tangent runs.** A Korz machine copies its whole state in place, so a second machine can run
+  a question ahead and be forgotten: what would this road cost, what does that menu lead to,
+  what will the city look like in ten years.
+- **Measurement.** Profiles of the guest program, not the emulator: where SimCity spends its
+  frames, which blocks it compiles, lockstep runs that print the first instruction where two
+  players disagree.
+- **Copy protection, answered.** The screen angel can answer a code-wheel or Red Sheet question
+  by itself, as it does for DOS SimCity, so the artifact is kept exactly as it shipped and still
+  plays.
+- **Upcycling**, microM8's word: the old program, untouched, given what it never had. Little
+  Computer People gets buttons, a guide, and a way to carry the little person out to other games.
+
+## What this asks of the Archive
+
+Very little to start. The Machine Room is static files: JavaScript and WebAssembly in workers,
+no server code, no cross-origin isolation. Its packs are plain HTTP, large disks read in ranges.
+What it preserves is the cartridge, a directory of media, provenance and checksums that depends
+on no emulator, so an item outlives any player.
+
+A first step could be one item: HyperCard stacks from the Archive's collection, played in HC-Web
+with Mini vMac beside it, both in one page. If that works, the rest follows machine by machine.
+
+— Don Hopkins
+
+## Links
+
+- [The Machine Room](https://hyperties.org/machine/)
+- [HC on GitHub](https://github.com/cleobuline/hc) and [HC-Web](https://hc-web.labynet.fr)
+- [The HyperCard machine's design](../../packages/cabinet/HYPERCARD-PLAYER.md)
+- [Korz machines](../../packages/cabinet/KORZ-MACHINES.md) and [benchmarks](../../packages/cabinet/BENCHMARKS.md)
+- [Cartridges](../../packages/cabinet/CARTRIDGES.md) and [preservation](../../packages/cabinet/PRESERVATION.md)
+- [Snap! in the Machine Room](../../packages/cabinet/SNAP.md)
+- [Upcycling Little Computer People](../../packages/cabinet/UPCYCLING-LCP.md)
+- [Patricia Benedetto](../patricia-benedetto/)
