@@ -12,6 +12,8 @@ but the language is **PostScript** and the window server **ships code to the gla
 HyperLook SimCity showcase took that shape seriously: a simulation you can **see, edit, and
 author** in place — scalable vector tiles and chrome, not a bolt-on UI around a black box.
 
+Before HyperLook there was **Ruby**: Sun's 1990 project, with Format Software, to port the HyperCard clone PLUS to NeWS and TNT, which Don joined Sun to work on. HyperNeWS made it moot → [ruby/](ruby/README.md).
+
 ## What shipped at DUX
 
 | Layer | Role |
