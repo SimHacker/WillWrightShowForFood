@@ -339,6 +339,23 @@ and a brake, hopping to the nearest neighbor in a direction and jumping between 
 hovering in mid-air, landing; several avatars on one thing add their pushes; one soul can have
 several avatars. In the view: your avatar, the keys, the camera following you until you pan.
 
+## Any kind of thing, in any space
+
+A space is a polymorphic container: it can hold any kind of thing, side by side. A polaroid, a talk,
+a HyperCard stack, a machine, a sound bite, a kit, a reading list, a magnet, a control pad. Each
+thing takes part in the protocols it knows, such as physics, magnets, search, navigation, light and
+sound, and ignores the ones it doesn't. A space asks each thing only what it can answer, and a thing
+never breaks a space by not knowing something.
+
+Robust first: a thing of a kind a space has never seen still shows, with its title and picture, and
+still moves, floats and can be carried, so the space keeps working and nothing is lost. What a thing
+carries that a space doesn't understand, it keeps, untouched, for the next space that does
+([STORIES.md](STORIES.md#not-only-craftspace)).
+
+A thing can be pinned in two ways: to a place in the world, where it stays as the camera moves; or to
+a place on your screen, where it stays in view wherever you go, the way the reading list follows you
+([READING-LIST.md](READING-LIST.md)).
+
 ## Designs for what comes next
 
 Each of these is a design, not built yet, and each links to the others:
