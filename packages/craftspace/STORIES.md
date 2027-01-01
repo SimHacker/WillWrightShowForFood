@@ -76,3 +76,5 @@ as the Machine Room's cartridges do ([organelles](../cabinet/UPCYCLING-FORMATS.m
 6. Reviews and comments on scenes, through the CraftSpace database.
 7. A simple album viewer and commenter outside CraftSpace, and importers and exporters for the
    Sims family album and other formats, keeping what they don't understand.
+
+The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).

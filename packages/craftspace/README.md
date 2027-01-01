@@ -339,6 +339,19 @@ and a brake, hopping to the nearest neighbor in a direction and jumping between 
 hovering in mid-air, landing; several avatars on one thing add their pushes; one soul can have
 several avatars. In the view: your avatar, the keys, the camera following you until you pan.
 
+## Designs for what comes next
+
+Each of these is a design, not built yet, and each links to the others:
+
+- [BLENDING.md](BLENDING.md): setups of magnets blended with Tom Ngo's ECG, over a complex of any
+  shape, to music; the family album; scrubbing journals; escape rooms in state space.
+- [STORIES.md](STORIES.md): albums that branch and merge, shown as adventure maps and made in the space.
+- [SPIKES.md](SPIKES.md): videos as things, a thing's own magnet as a tab, links as rubber bands,
+  spikes that line things up and carry them like logistics.
+- [LIGHT.md](LIGHT.md): magnets as street lamps, and presentation mode's trail of light.
+- [SIGNS.md](SIGNS.md): street signs where links leave the screen, a directional pie menu.
+- [MAPS.md](MAPS.md): a space as a map, with places joined by exits, like Zork's.
+
 ## Order of work
 
 1. **The object model and the catalog adapter**, under Node, with tests.

@@ -28,3 +28,5 @@ journal, the trail plays back with the talk, the same way the cues in
 2. Magnets that light their things, with a brightness and a reach.
 3. A pointer light, and a trail that fades along the things hopped between.
 4. Light in setups, blended, and in journals, played back.
+
+The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).

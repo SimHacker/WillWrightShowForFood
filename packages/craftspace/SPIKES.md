@@ -74,3 +74,5 @@ now.
 3. Links made by bumping, drawn as lines, with a tension from tight to loose.
 4. Spikes on a magnet, with things snapped into order along them, and the overlap setting.
 5. Several spikes per magnet, advertisements, and spikes connected end to end.
+
+The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).

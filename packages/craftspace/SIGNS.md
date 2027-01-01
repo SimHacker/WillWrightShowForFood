@@ -36,3 +36,5 @@ room's exits. It's also how a screen reader can name them.
    unfurling with distance.
 3. Signs spread apart in clockwise order when they crowd.
 4. Keys to list, step through and follow exits, and the names for a screen reader.
+
+The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).
