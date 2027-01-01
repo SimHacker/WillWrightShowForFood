@@ -1,0 +1,37 @@
+# HyperSpace
+
+*A plan, by Don Hopkins, 1 January 2027. The HyperCard machine it plays on is built; the
+collection is not yet.*
+
+HyperSpace is the CraftSpace collection of HyperCard stacks: every stack as a thing you can look
+at, read about and open, played in the Machine Room's [HyperCard machine](https://hyperties.org/machine/machines/hypercard/).
+
+## What is in it
+
+- **HC's own stacks** first: Patricia Benedetto's Home, Tetris, Arkaprout and the others that
+  ship with [HC](https://github.com/cleobuline/hc), already in the machine
+  ([STACKS.yml](../../packages/cabinet/hypercard/STACKS.yml)).
+- **The Internet Archive's HyperCard collection**, thousands of stacks people made and shared,
+  each opened straight in HC-Web, with the emulated Mac and Apple's HyperCard beside it for what
+  HC can't run yet.
+- **The HyperCard Archive disks**, and stacks with a history: MAC•CAM Workshop (1990), Myst's
+  ancestors, the stacks in Don's HyperCard story ([HYPERCARD.md](../../characters/bill-atkinson/HYPERCARD.md)).
+
+Each stack's card carries its author, its year, what it is, its pictures and the XCMDs it needs;
+magnets pull by author, year, subject, kind (game, tutorial, art, reference) and which players
+run it.
+
+## How it plays
+
+From [HYPERCARD-PLAYER.md](../../packages/cabinet/HYPERCARD-PLAYER.md): several players for each
+stack, HC-Web now and the real HyperCard on an emulated Mac next, and a stack moved between them
+by the screen angel, going on from the same card. Every difference between the two players is a
+bug report for HC.
+
+## Steps
+
+1. HyperSpace in CraftSpace, starting with HC's stacks.
+2. The Archive's HyperCard collection swept through HC-Web: which open, which run, pictures of
+   their first cards.
+3. The emulated Mac as the second player, and the stack handoff between them.
+4. The stories: who made the stacks, and what became of them.

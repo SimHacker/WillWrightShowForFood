@@ -165,7 +165,8 @@ What it preserves is the cartridge, a directory of media, provenance and checksu
 on no emulator, so an item outlives any player.
 
 A first step could be one item: HyperCard stacks from the Archive's collection, played in HC-Web
-with Mini vMac beside it, both in one page. If that works, the rest follows machine by machine.
+with Mini vMac beside it, both in one page. Those stacks would be the first of HyperSpace, the Machine Room's
+collection of HyperCard stacks ([catalogs/hyperspace](../../catalogs/hyperspace/README.md)). If that works, the rest follows machine by machine.
 
 — Don Hopkins
 

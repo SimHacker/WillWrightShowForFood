@@ -154,6 +154,10 @@ can meet HyperCard both ways:
 That makes "our own player and editor" a matter of joining what exists, HC for playing stacks and
 HyperLook on Noticias for authoring them, more than of writing a new HyperCard.
 
+## HyperSpace
+
+The stacks as a CraftSpace collection, HyperSpace: [catalogs/hyperspace](../../catalogs/hyperspace/README.md).
+
 ## For the Internet Archive
 
 What would make Jason smile: a player the Archive can embed, static files and nothing else, that
