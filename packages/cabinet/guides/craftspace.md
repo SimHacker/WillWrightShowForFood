@@ -78,10 +78,12 @@ let go, or let go in place and click one.
   the space, each with Center (fly to it), On or Off (one stroke; its strength and settings are
   kept), and its whole pie, so any magnet is reachable without finding it. North of the list is
   **All**, every magnet at once: On north, Off south, Spin clockwise east and counterclockwise
-  west, Orbit northeast, Stop southeast, Strength northwest, and **Steer** southwest, a cockpit of
+  west, Orbit northeast, Hole southeast, Strength northwest, and **Steer** southwest, a cockpit of
   nothing but live pull-outs (strength, orbit, spin and swirl both ways, hole, pickiness). The
   pull-outs are live: every magnet follows as you pull, so you steer the flocks while you wave the
-  pie, and backing out puts them back where they were. Magnets are bright yellow
+  pie, and backing out puts them back where they were. Each is zero from the centre to the end of
+  its label, a big easy target, so a short flick either way stops a spin; it ramps up only past
+  the label. Magnets are bright yellow
   discs drawn over the things; one that is off is a darker yellowish brown, with "(off)" after its
   name.
 
