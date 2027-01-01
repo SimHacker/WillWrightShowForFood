@@ -259,6 +259,18 @@ The top rung upcycles the old video into a live simulation: the simulation the s
 runs beside the video, in step. Pause the talk and the game pauses. Take over at any moment and play
 on yourself.
 
+For Will's talk, that means SimEarth, SimAnt and SimCity 2000 running beside the video while he
+takes each one apart, on the emulated Macs and PCs they ran on. Dollhouse, the prototype he demoed
+at the end, is lost as far as I know. What it became is not: The Sims, and what came after it, such
+as [VitaMoo](https://hyperties.org/machine/applications/vitamoo/), which runs The Sims' characters
+in the browser, and the content tools for The Sims I'm writing now.
+
+Above all, the Family Album. In The Sims, players took snapshots of their families and wrote
+captions under them, and on The Sims Exchange millions of them shared those albums as stories the
+game never scripted. I'm designing the album as a storymaker: scenes that branch and merge, with the
+characters and houses inside them
+([Family Album as Storymaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
+
 ### AtkinsonSpace
 
 [Bill Atkinson](../bill-atkinson/) died in 2025. AtkinsonSpace starts with thirty polaroids he took
