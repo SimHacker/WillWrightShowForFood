@@ -11,6 +11,7 @@ On 1 January 2027 Don introduced himself in #labynet, the public chat on her sit
 - the [Machine Room](https://hyperties.org/machine/), where he wants HC to play along with, control, and be controlled by the other emulators, web apps and visual languages like Snap!;
 - [Micropolis](https://micropolisweb.com/) and [Bridge](https://github.com/SimHacker/bridge), his WASM and JavaScript work;
 - the idea of XCMDs written in JavaScript, and JS libraries wrapped as XCMDs.
+- and that nothing else comes close to what she has done, that he really needs it, and that he'd like to collaborate, improve it and build on top of it.
 
 Patricia wasn't in the channel to answer when he wrote. The letter below is the follow-up by email, in English; it could go in French, and she can answer in either.
 
@@ -57,7 +58,7 @@ For HC it would mean:
 - the page sending messages into a stack, and a stack asking the page for a map, a sound or a camera;
 - two stacks in two windows, or a stack and my CAM6, talking to each other.
 
-If you like the idea, I'd be glad to write it with you and send you pull requests, so it stays yours and fits the way HC works.
+Nothing else comes close to what you've done, and it's something I really need. I'd like to collaborate with you, improve it, and build on top of it. If you like the idea, I'd be glad to write the bridge with you and send you pull requests, so HC stays yours and it fits the way HC works.
 
 ## A conversation
 
