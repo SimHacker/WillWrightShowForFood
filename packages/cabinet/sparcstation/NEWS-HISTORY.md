@@ -145,6 +145,17 @@ object-oriented C to PostScript compiler, whose classes and PostScript's could s
 
 - [LispScript and NeScheme](https://donhopkins.com/home/archive/NeWS/NeScheme.txt)
 
+## TNT 1.0 to TNT 2.0, as Don lived it
+
+The NeWS Toolkit went through three versions, and Don worked on two of them. At the University of
+Maryland he was a beta tester of OpenWindows 1.0, and made tabbed windows and pie menus for TNT
+1.0, a monstrosity that nonetheless made TNT 2.0 possible, and TNT 2.0 delivered on its promise of
+"half the size and twice the speed". He joined Sun in 1990 still in the NeWS 1.1 mindset, worked on
+TNT 2.0 himself, and wrote the TNT 2.0 tab windows and pie menus again, much better for it. One
+version of them works with both TNT 2.0 and TNT 3.0, the `winit.ps` set the NeWS workstation
+loads ([NEWS-WORKBENCH.md](NEWS-WORKBENCH.md)). The TNT 1.0 work he did at Maryland he left behind
+when he graduated. (Don, 1 January 2027.)
+
 ## HyperLook, and SimCity on it
 
 HyperLook, written in PdB, was HyperCard in PostScript for NeWS, with a difference: its own
