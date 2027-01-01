@@ -1,7 +1,7 @@
 # AtkinsonSpace: Bill Atkinson's polaroids of the Lisa in development, as a CraftSpace collection (an
 # instance of the craftspace skill). 'handwritten' is his caption on the polaroid, transcribed word for word;
 # 'title' and 'caption' say what's on the screen in plain words. The facets are the magnets: stage (the design's
-# steps, in order), feature (what the screen shows), app, people (named on the screen).
+# steps, in order), feature (what the screen shows), app, people (who took it or is in it, and who is named on the screen).
 # The pictures: Brad Myers's server (sources) and our data volume (mirrors).
 id: lisa-polaroids
 inherits:
@@ -25,7 +25,14 @@ facets:
     - 9 HyperCard
   feature: {}
   app: {}
-  people: {}
+  people:
+    order:
+    - Don Hopkins
+    - Brad Myers
+    - Bill Atkinson
+    - Jef Raskin
+    - Larry Tesler
+    - Dan Winkler
 items:
 - id: polaroid-03
   file: Polaroids-03.jpg
@@ -73,6 +80,8 @@ items:
   - font design
   - typography
   - Lisa Display System
+  people:
+  - Bill Atkinson
 - id: polaroid-05
   file: Polaroids-05.jpg
   number: 5
@@ -116,6 +125,8 @@ items:
   - text mode
   - status line
   - scanline
+  people:
+  - Bill Atkinson
 - id: polaroid-22
   file: Polaroids-22.jpg
   number: 22
@@ -147,6 +158,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -191,6 +203,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -242,6 +255,8 @@ items:
   - transition
   - function keys
   - pop-up menu
+  people:
+  - Bill Atkinson
 - id: polaroid-25
   file: Polaroids-25.jpg
   number: 25
@@ -286,6 +301,8 @@ items:
   - Undo
   - Copy
   - Move
+  people:
+  - Bill Atkinson
 - id: polaroid-26
   file: Polaroids-26.jpg
   number: 26
@@ -325,6 +342,8 @@ items:
   - scrolling
   - first
   - left side
+  people:
+  - Bill Atkinson
 - id: polaroid-27
   file: Polaroids-27.jpg
   number: 27
@@ -365,6 +384,8 @@ items:
   - selection
   - highlight
   - menu at bottom
+  people:
+  - Bill Atkinson
 - id: polaroid-28
   file: Polaroids-28.jpg
   number: 28
@@ -410,6 +431,8 @@ items:
   - cut
   - paste
   - softkeys gone
+  people:
+  - Bill Atkinson
 - id: polaroid-29
   file: Polaroids-29.jpg
   number: 29
@@ -454,6 +477,8 @@ items:
   - mouse design
   - decision
   - scroll box
+  people:
+  - Bill Atkinson
 - id: polaroid-32
   file: Polaroids-32.jpg
   number: 32
@@ -484,6 +509,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -529,6 +555,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -575,6 +602,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -621,6 +649,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -678,6 +707,8 @@ items:
   - tabs
   - grow box
   - bottom right
+  people:
+  - Bill Atkinson
 - id: polaroid-45
   file: Polaroids-45.jpg
   number: 45
@@ -708,6 +739,7 @@ items:
   app:
   - text editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -760,6 +792,8 @@ items:
   - pen
   - pattern
   - LisaDraw ancestor
+  people:
+  - Bill Atkinson
 - id: polaroid-58
   file: Polaroids-58.jpg
   number: 58
@@ -802,6 +836,8 @@ items:
   - recipe
   - eggplant
   - Mystery Box
+  people:
+  - Bill Atkinson
 - id: polaroid-59
   file: Polaroids-59.jpg
   number: 59
@@ -844,6 +880,8 @@ items:
   - graphical menu
   - fonts
   - shapes
+  people:
+  - Bill Atkinson
 - id: polaroid-60
   file: Polaroids-60.jpg
   number: 60
@@ -887,6 +925,8 @@ items:
   - calendar
   - calculator
   - clock
+  people:
+  - Bill Atkinson
 - id: polaroid-61
   file: Polaroids-61.jpg
   number: 61
@@ -927,6 +967,8 @@ items:
   - LisaDraw
   - line style
   - fill style
+  people:
+  - Bill Atkinson
 - id: polaroid-68
   file: Polaroids-68.jpg
   number: 68
@@ -970,6 +1012,8 @@ items:
   - document
   - tool
   - information structures
+  people:
+  - Bill Atkinson
 - id: polaroid-69
   file: Polaroids-69.jpg
   number: 69
@@ -1002,6 +1046,7 @@ items:
   app:
   - Graphics Editor
   people:
+  - Bill Atkinson
   - Jef Raskin
   keywords:
   - Lisa
@@ -1046,6 +1091,7 @@ items:
   app:
   - Filer
   people:
+  - Bill Atkinson
   - Larry Tesler
   keywords:
   - Lisa
@@ -1100,6 +1146,8 @@ items:
   - icons
   - windows
   - no caption
+  people:
+  - Bill Atkinson
 - id: polaroid-72
   file: Polaroids-72.jpg
   number: 72
@@ -1139,6 +1187,8 @@ items:
   - icons
   - empty
   - no caption
+  people:
+  - Bill Atkinson
 - id: polaroid-73
   file: Polaroids-73.jpg
   number: 73
@@ -1179,6 +1229,8 @@ items:
   - proportional type
   - serif
   - no caption
+  people:
+  - Bill Atkinson
 - id: polaroid-80
   file: Polaroids-80.jpg
   number: 80
@@ -1225,6 +1277,8 @@ items:
   - polygons
   - bitmaps
   - text styles
+  people:
+  - Bill Atkinson
 - id: polaroid-81
   file: Polaroids-81.jpg
   number: 81
@@ -1266,6 +1320,8 @@ items:
   - scaling
   - recursion
   - Droste
+  people:
+  - Bill Atkinson
 - id: polaroid-86
   file: Polaroids-86.jpg
   number: 86
@@ -1294,6 +1350,9 @@ items:
   - i-beam
   - drag-select
   - tabs
+  - programming
+  - source-code
+  - editor
   app:
   - mouse editor
   keywords:
@@ -1309,6 +1368,12 @@ items:
   - drag
   - programming
   - Lisa Pascal
+  - code editor
+  - procedure
+  - window
+  - programmer
+  people:
+  - Bill Atkinson
 - id: talk-bill-atkinson-cmu-2019
   file: talk-tjjyTjIU5QQ.jpg
   title: Bill Atkinson at Carnegie Mellon, 4 February 2019
@@ -1324,6 +1389,7 @@ items:
   - QuickDraw
   - MacPaint
   people:
+  - Bill Atkinson
   - Brad Myers
   keywords:
   - Bill Atkinson

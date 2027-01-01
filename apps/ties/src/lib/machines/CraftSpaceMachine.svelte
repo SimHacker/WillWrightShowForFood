@@ -24,7 +24,7 @@
 
 	/** A pack's things, its arrangement if it has one, and its thumbnail atlas if it has one
 	 * (packages/craftspace/scripts/atlas.mjs), its sheets' urls made whole. */
-	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any, map?: any }>} */
+	/** @type {Promise<{ things: import('@wwsff/craftspace').Thing[], initial: any, atlas: any, map?: any, facetOrder?: Record<string, string[]> }>} */
 	const loaded = $derived(load(source, pack, entry?.id));
 
 	/** @param {string | undefined} source @param {string | undefined} pack @param {string | undefined} self */
@@ -38,6 +38,7 @@
 				fetch(`${pack}atlas.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
 			]).then(([c, a, t]) => ({
 				things: c.things,
+				facetOrder: c.facetOrder ?? {},
 				initial: a,
 				atlas: t && { ...t, sheets: t.sheets.map((/** @type {string[]} */ l) => l.map((u) => pack + u)) }
 			}))
@@ -58,9 +59,10 @@
 	{#key entry?.id}
 	{#await loaded}
 		<p class="hint">Loading the collection…</p>
-	{:then { things, initial, atlas, map }}
+	{:then { things, initial, atlas, map, facetOrder }}
 		<CraftSpaceView
 			{map}
+			facetOrder={facetOrder ?? {}}
 			favorites={entry?.runs?.favorites ?? []}
 			{things}
 			{initial}

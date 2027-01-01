@@ -50,7 +50,7 @@
 	 * named `thingItemsLabel`; `ctx.addMagnet(search, facet?)` puts a magnet beside the thing.
 	 * @type {{ things: Thing[], id: string, facet?: string, facets?: string[], initial?: Arrangement | null, onopen?: (t: Thing) => void, onplace?: ((url: string) => void) | null, height?: string, visible?: ((t: Thing) => boolean) | null, thingItems?: ((t: Thing, ctx: { addMagnet: (search: string, facet?: string) => void }) => any[]) | null, thingItemsLabel?: string, url?: boolean, favorites?: import('./pies.js').Favorite[], map?: MapOptions | null }}
 	 */
-	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false, favorites = [], map = null } = $props();
+	let { things, id, facet = 'machine', facets = ['machine', 'system', 'topic', 'year', 'by', 'folder'], initial = null, atlas = null, onopen, onplace = null, height = '480px', visible = null, thingItems = null, thingItemsLabel = 'More', url = false, favorites = [], map = null, facetOrder = {} } = $props();
 
 	/** The magnets a URL asked for, around a circle, kept through new views until a facet is picked from the bar. @type {{ magnets: string[], center: string } | null} */
 	let pinned = null;
@@ -365,7 +365,7 @@
 		} else if (arr?.version === 1 && !outgrown(arr)) {
 			space.restore(arr);
 			readWorld();
-		} else space.magnetsFor(chosen);
+		} else space.magnetsFor(chosen, 12, facetOrder[chosen] ?? []);
 		presences = new Presences(space);
 		me = presences.add({ id: 'you', name: 'you', color: '#7fffd4' });
 		const first = space.shown()[0];
@@ -417,7 +417,7 @@
 	function placeMagnets() {
 		space.magnets = [];
 		if (pinned) space.magnetsAround(pinned.magnets, pinned.center);
-		else if (chosen) space.magnetsFor(chosen);
+		else if (chosen) space.magnetsFor(chosen, 12, facetOrder[chosen] ?? []);
 		// A map keeps its rooms where they are; magnets are added by hand.
 		else if (!map) space.grid();
 	}

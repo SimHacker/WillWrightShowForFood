@@ -195,5 +195,8 @@ if (check) {
 	process.exit(missing.length ? 1 : 0);
 }
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "things.json"), JSON.stringify({ id, title: spec.title, things }, null, 1));
+// Each facet's order, where the YAML gives one (its values, or an order for a free facet): the page
+// places that facet's magnets clockwise from the top in this order.
+const facetOrder = Object.fromEntries(facetNames.map((f) => [f, spec.facets[f]?.order ?? spec.facets[f]?.values]).filter(([, v]) => Array.isArray(v)));
+writeFileSync(join(out, "things.json"), JSON.stringify({ id, title: spec.title, ...(Object.keys(facetOrder).length ? { facetOrder } : {}), things }, null, 1));
 console.log(`${out}: ${things.length} things, ${things.filter((t) => t.pictures.length).length} with pictures, ${repeats} repeats left out (${basename(yml)})`);

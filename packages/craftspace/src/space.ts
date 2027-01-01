@@ -256,15 +256,18 @@ export class Space {
 
 	/**
 	 * A magnet for each of the most common values of a facet, `count` at most, placed evenly on
-	 * a circle in order of how common they are. Their reach goes far past the whole space, so
+	 * a circle, in the collection's `order` for the facet if it gives one, else by how common they are. Their reach goes far past the whole space, so
 	 * nothing left out on the edge is missed when the view changes.
 	 */
-	magnetsFor(facet: string, count = 8): Magnet[] {
+	magnetsFor(facet: string, count = 12, order: string[] = []): Magnet[] {
 		const counts = new Map<string, number>();
 		for (const b of this.shown()) for (const v of b.thing.facets[facet] ?? []) counts.set(v, (counts.get(v) ?? 0) + 1);
 		// A value nearly everything shown has sorts nothing, so it gets no magnet.
 		const shown = this.shown().length;
-		const top = [...counts].filter(([, n]) => n < shown * 0.9 || counts.size === 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
+		// The collection's own order first (a story's stages, people placed beside each other), then the
+		// rest by how common they are; clockwise from the top.
+		const rank = (v: string) => (order.includes(v) ? order.indexOf(v) : Infinity);
+		const top = [...counts].filter(([, n]) => n < shown * 0.9 || counts.size === 1).sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
 		const r = this.ringRadius();
 		this.magnets = top.map(([value], i) => {
 			const a = (i / top.length) * 2 * Math.PI - Math.PI / 2;
