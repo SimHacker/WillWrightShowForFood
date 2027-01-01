@@ -210,7 +210,9 @@ manuals, a bug journal, a tutorial, and his own memoirs in
 [his room](../heinz-lemke/README.md).
 
 Heinz means to use PIXIE again, instead of PowerPoint, to build models of health care
-situations, and it will be shown at the CARS 2027 conference in Berlin. Roy Eagleson's students
+situations, and it will be shown at
+[CARS 2027](https://cars-int.org/about) in Berlin. CARS, the Computer Assisted Radiology and
+Surgery congress, is the one Heinz founded in Berlin in 1985, as CAR, and has run ever since. Roy Eagleson's students
 at Western University are reimplementing it. This is the kind of thing the Archive's scanned
 listings and manuals could all become: a scan, its text, its code and the machine running it,
 all linked.
