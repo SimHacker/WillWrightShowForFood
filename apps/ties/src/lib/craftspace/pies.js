@@ -374,7 +374,7 @@ function explode(c) {
 
 /**
  * The pie on the space itself, where it was pressed.
- * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[], center?: (x: number, y: number) => void }} c
+ * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[], center?: (x: number, y: number) => void, camera?: any, goToMagnet?: (i: number) => void }} c
  */
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
@@ -414,26 +414,80 @@ export function spacePie(c) {
 	]);
 }
 
+/** A magnet's letter: A to Z, then AA to ZZ, in the order the magnets were made. @param {number} i */
+export function magnetLetter(i) {
+	return i < 26 ? String.fromCharCode(65 + i) : String.fromCharCode(65 + Math.floor((i - 26) / 26) % 26) + String.fromCharCode(65 + ((i - 26) % 26));
+}
+
+/** What a magnet is and how it is set, for the pie's description while it is pointed at. @param {any} m @param {number} i */
+function magnetAbout(m, i) {
+	const p = m.params;
+	const parts = [`${magnetLetter(i)}: ${m.facet ? `${m.facet}:` : ''}${m.search}`, p.enabled ? 'on' : 'off', `strength ${round(p.strength, 1)}`];
+	if (p.spin) parts.push(`spin ${round(p.spin * 1000, 1)}`);
+	if (p.orbitals) parts.push(`orbitals ${round(p.orbitals, 1)}`);
+	if (p.orbitForce) parts.push(`swirl ${round(p.orbitForce, 1)}`);
+	if (p.holeRadius) parts.push(`hole ${round(p.holeRadius, 0)}`);
+	return parts.join(', ');
+}
+
+/**
+ * Center, as a pull-out: the moment it is current the view flies to the magnet, close up, and
+ * pulling out draws back to show its neighborhood. Choosing it goes there; leaving it, or Escape,
+ * puts the view back where it was.
+ * @param {any} m @param {number} i @param {any} c
+ */
+function centerItem(m, i, c) {
+	/** @type {{ x: number, y: number, scale: number } | null} */
+	let was = null;
+	const scale = (n) => 3 / (1 + n * 0.8);
+	return {
+		label: 'Center',
+		about: 'Peek at it: close up, then pull out to see its neighborhood; choose to go there, leave to come back',
+		pull: { ...SMOOTH(), text: (n) => `Center ×${round(scale(n), 1)}` },
+		preview: (n) => {
+			if (n === null) {
+				if (was) c.camera?.set(was.x, was.y, was.scale);
+				was = null;
+			} else {
+				was ??= c.camera?.get() ?? null;
+				c.camera?.set(m.position.x, m.position.y, scale(n));
+			}
+			c.wake();
+		},
+		action: () => ((was = null), c.goToMagnet?.(i), c.wake())
+	};
+}
+
 /**
  * Every magnet in the space, from the space's own pie, so any one is a stroke away without finding
- * it: each with Center (fly to it), On or Off (its settings kept), and its whole pie.
- * @param {{ space: any, wake: () => void, center?: (x: number, y: number) => void }} c
+ * it. All is pinned at the top, then each magnet by its letter clockwise, A, B, C, and Make magnet
+ * last, so the slices are as many as there are magnets, not eight. Pointing at a letter shows the
+ * magnet's settings in the description and draws a line from the pointer to it.
+ * @param {{ space: any, wake: () => void, camera?: any, goToMagnet?: (i: number) => void, at?: any, addMagnet?: any, suggest?: string, favorites?: any[] }} c
  */
 function magnetsListItem(c) {
 	const ms = c.space.magnets;
-	if (!ms.length) return { label: 'Magnets', about: 'No magnets yet: make one with Magnet here', action: () => {} };
 	const items = ms.map((/** @type {any} */ m, /** @type {number} */ i) => ({
-		label: `${i < 26 ? String.fromCharCode(65 + i) + ' ' : ''}${m.params.enabled ? m.search : `${m.search} (off)`}`,
-		about: `${m.search}: center on it, switch it, or its pie`,
-		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: m.search }, [
-			{ label: 'Center', about: 'Fly to it', action: () => (c.center?.(m.position.x, m.position.y), c.wake()) },
+		label: magnetLetter(i),
+		about: magnetAbout(m, i),
+		magnet: m,
+		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: `${magnetLetter(i)}: ${m.search}` }, [
+			centerItem(m, i, c),
 			{ label: m.params.enabled ? 'Off' : 'On', about: 'Switch it off or on; its strength and settings are kept', action: () => ((m.params.enabled = !m.params.enabled), c.wake()) },
 			{ label: 'Its pie', about: 'Strength, reach, spin, shape, orbitals, delete', submenu: magnetPie({ space: c.space, magnet: m, wake: c.wake }) },
-			undefined
+			{ label: 'Go', about: 'Fly your avatar to it', action: () => (c.goToMagnet?.(i), c.wake()) }
 		])
 	}));
-	const all = { label: 'All', about: 'Every magnet at once: on, off, spin, orbit, stop, strength, and Steer, all live', submenu: allMagnetsPie(ms, c.wake) };
-	return { label: `Magnets (${ms.length})`, about: 'Every magnet here: all of them at once, or one: center on it, switch it, or open its pie', submenu: pie({ count: 8, center: { radius: 14 }, labels: { radius: 84, fit: true }, label: 'Magnets' }, withMore([all, ...items], 8)) };
+	const all = ms.length
+		? { label: 'All', about: 'Every magnet at once: on, off, spin, orbit, hole, strength, and Steer, all live', submenu: allMagnetsPie(ms, c.wake) }
+		: { label: 'All', about: 'There are no magnets yet: choose Make magnet to make them', disabled: true, whyDisabled: 'There are no magnets yet: choose Make magnet to make them' };
+	const make = { label: 'Make magnet', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(c.space.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet?.(q, c.at, facet, field), c.suggest ?? '', c.favorites ?? []) };
+	const slices = [all, ...items, make];
+	return {
+		label: `Magnets (${ms.length})`,
+		about: 'All of them at once, or one by its letter: peek at it, switch it, its pie, or go there; or make one',
+		submenu: slices.length <= 28 ? pie({ count: slices.length, center: { radius: 14 }, labels: { radius: 60 + slices.length * 4, fit: true }, label: 'Magnets' }, slices) : pie({ count: 8, center: { radius: 14 }, labels: { radius: 84, fit: true }, label: 'Magnets' }, withMore(slices, 8))
+	};
 }
 
 /**

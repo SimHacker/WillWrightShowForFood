@@ -41,15 +41,15 @@ label, and its card when you come close. Click the space first, so it takes the 
 - **+** and **−** make the thing you stand on bigger and smaller, **0** its own size again.
 - **Space** jumps the way you face; hold it longer to go further. **H** stops you in mid-air,
   and sends you on again.
-- **'** or **/** and then a magnet's letter flies you to that magnet. Keys you type on the way
-  are kept, so you can type ahead.
+- **'** or **/** and then a magnet's letter flies you to that magnet; twice, then two letters,
+  for the magnets after Z (AA to ZZ). Keys you type on the way are kept, so you can type ahead.
 - **F** has the camera follow you again. **Enter** gives the link pie for the thing you stand on.
 
 ## Magnets
 
 Magnets are bright yellow discs with their names above them, drawn over the things, which gather
 around them. One that is off is a darker yellowish brown, with "(off)" after its name. Each has a
-letter, A to Z in the order they were made.
+letter, A to Z in the order they were made, then AA, AB and on.
 
 - **Drag** a magnet, and what it pulls follows.
 - **Magnets for** picks a tag and puts a magnet on each of its values, up to twelve, clockwise
@@ -87,8 +87,14 @@ Pull out **Radius** to spread them. **Snap** puts dips in them, so each thing se
 Gravity, a whirlpool here, explode here, shake (pull out for more of each), a grid, **Magnet
 here** (for words, or any value of any tag), **Effects** (crystal growth, fizz), and **Magnets**.
 
-**Magnets** lists every magnet by its letter, each with Center (fly to it), On or Off (its
-settings kept), and its whole pie. North of the list is **All**, every magnet at once: On north,
+**Magnets** lists every magnet by its letter: **All** pinned at the top, then each magnet
+clockwise, A, B, C, and **Make magnet** last, as many slices as there are magnets. Pointing at a
+letter shows that magnet's settings in the description and draws a line from the pointer to it.
+Each letter's pie has **Center** north, a peek: the view flies to the magnet close up the moment
+you enter it, and pulling out draws back to show its neighborhood; choose it to go there, or leave
+it, or press Escape, and the view eases back to where it was. East switches the magnet on or off,
+south is its whole pie, and west, **Go**, flies your avatar there. With no magnets, All is there
+but off, and says to make one. North of the list is **All**, every magnet at once: On north,
 Off south, Spin clockwise east and counterclockwise west, Orbit northeast, Hole southeast, Strength
 northwest, and **Steer** southwest, a cockpit of nothing but live pull-outs.
 

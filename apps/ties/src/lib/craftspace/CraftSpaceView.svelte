@@ -36,7 +36,7 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { linkPie, magnetPie, roomPie, spacePie, thingPie } from './pies.js';
+	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter } from './pies.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -126,6 +126,20 @@
 		cam.y = y;
 		wake();
 	}
+	/** Put the view at a point and a zoom, as the magnets' Center peeks. @param {number} x @param {number} y @param {number} scale */
+	function setCamera(x, y, scale) {
+		follow = false;
+		// Eased there, smoothly but quickly, the pan and the zoom together.
+		camTo = { x, y, scale };
+		camRate = 0.3;
+		wake();
+	}
+	/** How fast the camera eases to camTo, per frame: quicker for a peek than for following. */
+	let camRate = 0.12;
+	/** The magnet a pie is pointing at, drawn joined to the pointer. @type {any} */
+	let pieMagnet = $state(null);
+	let pointerX = 0;
+	let pointerY = 0;
 	/** Back to where the game says you are. */
 	function home() {
 		if (game?.on) goTo(game.on);
@@ -157,8 +171,10 @@
 	const held = new Set();
 	let spaceDown = 0;
 	// Magnets by letter: ' or / then a letter, A to Z in the order the magnets were made (either
-	// case), sends your avatar to that magnet. Letters typed while it is still flying wait their turn.
-	let magnetKey = false;
+	// case), sends your avatar to that magnet; twice, then two letters, AA to ZZ past the 26th.
+	// Letters typed while it is still flying wait their turn.
+	let magnetKey = 0;
+	let magnetFirst = -1;
 	/** @type {number[]} */
 	const magnetQueue = [];
 	/** The magnet last chosen by its letter, drawn ringed. @type {any} */
@@ -225,7 +241,7 @@
 							thing: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 						})
 					: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, camera: { get: () => ({ x: cam.x, y: cam.y, scale: cam.scale }), set: setCamera }, goToMagnet: toMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 
@@ -498,14 +514,15 @@
 		if (follow && me) {
 			const p = presences.where(me);
 			camTo = { x: p.x, y: p.y, scale: cam.scale };
+			camRate = 0.12;
 		}
 		const fading = focus.step();
 		if (camTo) {
 			// The camera eases toward where it is going; the scale in proportion, so zooming feels even.
-			cam.x += (camTo.x - cam.x) * 0.12;
-			cam.y += (camTo.y - cam.y) * 0.12;
-			cam.scale *= Math.pow(camTo.scale / cam.scale, 0.12);
-			if (Math.abs(camTo.x - cam.x) * cam.scale < 0.5 && Math.abs(camTo.y - cam.y) * cam.scale < 0.5 && Math.abs(Math.log(camTo.scale / cam.scale)) < 0.002) camTo = null;
+			cam.x += (camTo.x - cam.x) * camRate;
+			cam.y += (camTo.y - cam.y) * camRate;
+			cam.scale *= Math.pow(camTo.scale / cam.scale, camRate);
+			if (Math.abs(camTo.x - cam.x) * cam.scale < 0.5 && Math.abs(camTo.y - cam.y) * cam.scale < 0.5 && Math.abs(Math.log(camTo.scale / cam.scale)) < 0.002) (camTo = null), (camRate = 0.12);
 		}
 		draw();
 		const moving = fastest > space.o.restSpeed || drag || fading || flying || held.size || (camTo && !follow) || space.world.fizz || space.world.swirl.strength || space.world.wind.x || space.world.wind.y;
@@ -736,16 +753,30 @@
 				g.stroke();
 			}
 			// Its letter, A to Z in the order the magnets were made, in the disc; its name above.
-			if (i < 26) {
+			{
 				g.fillStyle = m.params.enabled ? '#1a1400' : '#f0d890';
 				g.font = `bold ${Math.round(Math.max(14, Math.min(28, magnetR * cam.scale * 1.1)))}px system-ui, sans-serif`;
 				g.textBaseline = 'middle';
-				g.fillText(String.fromCharCode(65 + i), sx, sy + 1);
+				g.fillText(magnetLetter(i), sx, sy + 1);
 				g.textBaseline = 'alphabetic';
 				g.font = 'bold 13px system-ui, sans-serif';
 			}
 			label(g, m.params.enabled ? m.search : `${m.search} (off)`, sx, sy - 24, 200, m.params.enabled ? '#ffd60a' : '#c9a24a');
 		});
+		// The magnet a pie is pointing at, joined to the pointer, so you see which one it is.
+		if (pieMagnet && pieAt) {
+			const r = canvas.getBoundingClientRect();
+			const sx = (pieMagnet.position.x - cam.x) * cam.scale + W / 2;
+			const sy = (pieMagnet.position.y - cam.y) * cam.scale + H / 2;
+			g.beginPath();
+			g.moveTo(pointerX - r.left, pointerY - r.top);
+			g.lineTo(sx, sy);
+			g.strokeStyle = '#7fffd4';
+			g.lineWidth = 3;
+			g.setLineDash([10, 6]);
+			g.stroke();
+			g.setLineDash([]);
+		}
 	}
 
 	/**
@@ -1066,22 +1097,28 @@
 			if (!e.repeat) spaceDown = performance.now();
 			return;
 		}
+		// ' or / then a letter: magnets A to Z. Twice, then two letters: AA to ZZ, past the 26th.
 		if ((k === "'" || k === '/') && !e.metaKey && !e.ctrlKey && !e.altKey) {
 			e.preventDefault();
-			magnetKey = true;
+			magnetKey = magnetKey ? 2 : 1;
+			magnetFirst = -1;
 			return;
 		}
 		if (magnetKey && /^[a-z]$/i.test(k)) {
 			e.preventDefault();
-			magnetKey = false;
-			const i = k.toUpperCase().charCodeAt(0) - 65;
+			const n = k.toUpperCase().charCodeAt(0) - 65;
+			let i = -1;
+			if (magnetKey === 1) i = n;
+			else if (magnetFirst < 0) return void (magnetFirst = n);
+			else i = 26 + magnetFirst * 26 + n;
+			magnetKey = 0;
 			if (space.magnets[i]) {
 				if (me.target || magnetQueue.length) magnetQueue.push(i);
 				else toMagnet(i);
 			}
 			return wake();
 		}
-		magnetKey = false;
+		magnetKey = 0;
 		const lower = k.toLowerCase();
 		if ('wasdqe,.b'.includes(lower) && lower.length === 1 && !e.metaKey && !e.ctrlKey) {
 			held.add(lower);
@@ -1306,8 +1343,10 @@
 	</div>
 </div>
 
+<svelte:window onpointermove={(e) => { pointerX = e.clientX; pointerY = e.clientY; if (pieMagnet) wake(); }} />
+
 {#if pieAt}
-	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed ?? true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => ((pieAt = null), (pieClosedAt = performance.now()), refocus())} />
+	<PieMenu {...pieProps()} pie={pieAt.pie} at={pieAt} pressed={pieAt.pressed ?? true} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => ((pieAt = null), (pieMagnet = null), (pieClosedAt = performance.now()), refocus())} onhighlight={(_id, item) => ((pieMagnet = /** @type {any} */ (item)?.magnet ?? null), wake())} />
 {/if}
 
 <style>
