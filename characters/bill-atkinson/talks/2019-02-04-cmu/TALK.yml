@@ -14,4 +14,5 @@ mirrors:
 captions:
   drafts:
     - { from: youtube-auto, file: youtube-auto.vtt, text: youtube-auto.txt }
-  proofread: false
+  proofread: true
+  transcript: transcript.md

@@ -2,6 +2,8 @@
 # instance of the craftspace skill). 'handwritten' is his caption on the polaroid, transcribed word for word;
 # 'title' and 'caption' say what's on the screen in plain words. The facets are the magnets: stage (the design's
 # steps, in order), feature (what the screen shows), app, people (who took it or is in it, and who is named on the screen).
+# 'said' is what Bill said about the polaroid in his talk at CMU on 4 February 2019, with the moment in the video
+# (../talks/2019-02-04-cmu/transcript.md).
 # The pictures: Brad Myers's server (sources) and our data volume (mirrors).
 id: lisa-polaroids
 inherits:
@@ -33,6 +35,7 @@ facets:
     - Jef Raskin
     - Larry Tesler
     - Dan Winkler
+said_by: "Bill Atkinson, at Carnegie Mellon, 4 February 2019,"
 items:
 - id: polaroid-03
   file: Polaroids-03.jpg
@@ -44,6 +47,10 @@ items:
     bitmapped screen in a font Bill built by hand, with proportional spacing. It describes the screen itself: 356
     scan lines of 720 dots each, every dot set or cleared to make white or black, so lines, characters and areas
     can be drawn anywhere, in any style and size, and arranged into windows.'
+  said:
+  - at: '0:04:18'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=258s
+    words: "This is an example of one of the first fonts that we used. I made this by hand. It's a variable-width font, which was sort of new to us, compared to what we had before with the character-oriented ROMs."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-03.jpg
@@ -91,6 +98,13 @@ items:
   caption: 'The early text screen: a status line at the top with the time and the current activity, 25 lines of
     80 characters, each character nine dots wide, so 80 × 9 = 720 dots across, and a row of labelled softkeys along
     the bottom for the commands, as on a terminal.'
+  said:
+  - at: '0:04:51'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=291s
+    words: "The first user interface on the Lisa had 25 lines of text, with softkeys at the bottom. They corresponded to unlabeled keys on the top of the keyboard. We played around with this a while and found that it was very error-prone."
+  - at: '0:07:05'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=425s
+    words: "The initial design had scan line pointers. We were worried about how slow scrolling was going to be. But of course these were never used, because we went to windows."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-05.jpg
@@ -136,6 +150,10 @@ items:
   caption: 'Overlapping windows of text, one in front of another, one titled Edit: Memo to Jef, and behind them
     text set large in a bold serif. The memo quotes Pascal''s Pensées: "All our reasoning reduces itself to yielding
     to feeling."'
+  said:
+  - at: '0:07:58'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=478s
+    words: "This is not real software. This is just a demo I wrote, fixed code that just drew these windows, as an example of what windows and a gray background would look like. The pixels on the Lisa were actually half again as tall as they were wide, which was a bad idea."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-22.jpg
@@ -181,6 +199,13 @@ items:
   handwritten: mouse & pop-up menu
   caption: 'The same overlapping windows, and a small pop-up menu where the mouse is pointing: the mouse choosing
     commands on the spot, before there was a menu bar.'
+  said:
+  - at: '0:09:03'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=543s
+    words: "From the Xerox papers about the Smalltalk system, they had something called a pop-up menu. It says edit, font, save, cut, paste. But a real application doesn't just have five commands."
+  - at: '0:16:34'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s
+    words: "As long as you had more than one button, beginners spent a lot of time looking at the mouse. When it was only one button, they stopped looking at the mouse entirely."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-23.jpg
@@ -224,6 +249,10 @@ items:
   handwritten: windows + soft keys; Pop-up menu
   caption: 'Windows and a pop-up menu on the screen, and the row of softkeys still at the bottom: the old terminal
     way and the new mouse way side by side.'
+  said:
+  - at: '0:09:40'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=580s
+    words: "Here's a version where we tried to kind of merge the two. Here we've got windows, and some softkeys at the bottom. It took us a little while to let go of the softkeys."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-24.jpg
@@ -266,6 +295,13 @@ items:
   caption: 'A Text Selection window with its commands along the bottom: Edit, Delete, Undo, Remember, Copy, Move,
     Find, Point. "Thing & Place" is the idea behind it: you select the thing first, then say what to do with it,
     the noun before the verb, which is how the Lisa and the Macintosh came to work.'
+  said:
+  - at: '0:09:58'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=598s
+    words: "The notion of thing and place. You would select a range of text, and up here is the thing. This arrow here, that's the place. Move the thing to the place."
+  - at: '0:10:34'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=634s
+    words: "How we did user testing was with a half-silvered mirror and spouses. What we found is that people didn't get thing and place. You couldn't be two places at once."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-25.jpg
@@ -311,6 +347,10 @@ items:
   handwritten: First Scroll Bar
   caption: 'A window titled User Interface with a passage of text, and down its left side the first scroll bar.
     Its commands run along the bottom: Copy, Insert, Delete, Search, Replace, Font.'
+  said:
+  - at: '0:12:13'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=733s
+    words: "Here's our first scroll bar. But notice we still have one menu across the bottom. If you touched the title of this menu, it would give you a choice of other titles."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-26.jpg
@@ -352,6 +392,10 @@ items:
   handwritten: Folder with menu at bottom
   caption: A folder of text, Text Selection, with a phrase selected, "Who is smarter, you or me?", and its menu
     of commands along the bottom of the window.
+  said:
+  - at: '0:12:55'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=775s
+    words: "These all have tabs at the top. We were kind of confused about the difference between a folder and a document. So every document had a little folder tab here."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-27.jpg
@@ -395,6 +439,13 @@ items:
   caption: 'A Letter to Sandy with the words "eight months" selected, a scroll bar, the commands at the bottom (Cut,
     Paste, Dup, Undo), the softkeys gone, and below it a Waste Basket window that holds what was cut, for pasting
     back: the clipboard, before it had that name.'
+  said:
+  - at: '0:14:28'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=868s
+    words: "Here we went to a scroll bar that was proportional. Users didn't get that it was an affordance you could touch."
+  - at: '0:14:54'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=894s
+    words: "We tried to deal with the hiddenness of cut and paste by having what we called the waste basket. I think it ended up being called the clipboard eventually."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-28.jpg
@@ -442,6 +493,13 @@ items:
   caption: 'The Letter to Sandy again, "how long is it now since you left here?" selected with the I-beam cursor
     made for text. The scroll box is not yet proportional to the document. And Bill''s note records a decision:
     commit to a mouse with one button.'
+  said:
+  - at: '0:15:43'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=943s
+    words: "We went back to a non-proportional scroll box. We even tried an I-beam cursor, that encouraged people to point between characters."
+  - at: '0:16:34'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s
+    words: "I convinced Tom Whitney that we needed to have a pointing device in the box, guaranteed. So that's the main reason we went to one button: to get them to stop looking at the mouse."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-29.jpg
@@ -488,6 +546,10 @@ items:
   caption: 'No caption on this one. The User Interface folder of text, with its commands along the bottom (Undo,
     Copy, Move, Delete, Find, Replace), and down the right edge of the screen a column of things to open: Find,
     Calculator, Edit, Messages, Forms, Query, Jef''s Memo.'
+  said:
+  - at: '0:18:59'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1139s
+    words: "Here's an example of our first things on the desktop. If you touched it, it would zoom down to be just a little thing there. Still the menus across the bottom here."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-32.jpg
@@ -532,6 +594,13 @@ items:
   caption: A menu bar over a Letter to Jef, with its Find menu pulled down (Change, Change & Find, Change All, Ignore
     Case, Forward, Help), the grow icon for resizing beside the window's title, and separate horizontal and vertical
     scroll bars.
+  said:
+  - at: '0:19:24'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1164s
+    words: "Now we moved the menus up toward the top. This was the first drop-down menus."
+  - at: '0:19:47'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1187s
+    words: "Next to the title, there was a grow area. People would stab at this, and the window would go away, and it felt to them like they'd broken it."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-36.jpg
@@ -626,6 +695,10 @@ items:
   caption: 'Folders with rounded tabs along the bottom of the screen, the active folder''s tab in bold, and an Edit
     menu pulled down over a Letter to Jef: Cut, Paste, Copy, Undo, Help. A double click on a tab opens or closes
     its folder.'
+  said:
+  - at: '0:26:50'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1610s
+    words: "We went to rounded corners on the folder tabs, to make them look more like folders. You could double click on a tab to open or close it, and they closed down to the bottom of the screen, as though it was a little filing drawer."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-40.jpg
@@ -672,6 +745,13 @@ items:
   caption: The menu bar now at the top of the screen, as on the Macintosh, with its Ruler menu pulled down (Show
     Ruler, margins and tabs), the grow icon moved to the window's bottom right corner, and both scroll bars always
     there.
+  said:
+  - at: '0:27:32'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1652s
+    words: "This is the first time we moved the menus to the top of the whole screen. Everybody complained: it's too far away. So to make that work, we introduced mouse scaling."
+  - at: '0:30:53'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1853s
+    words: "We moved the grow icon down to the bottom right. But it also meant that we had to have both scroll bars. The real reason is so we'd have a place to put the grow icon."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-41.jpg
@@ -717,6 +797,10 @@ items:
   handwritten: the dialog box
   caption: 'An empty window, Letter to Jef, with its scroll bars and grow box, under the menu bar, over the folder
     tabs: Bill''s note names it the dialog box.'
+  said:
+  - at: '0:35:05'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2105s
+    words: "Here was the first dialog box, this thing across the whole width of the screen. It felt like an extension of the menu bar. But it just looked ugly, compared to having a little sheet there."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-45.jpg
@@ -759,6 +843,10 @@ items:
   handwritten: SketchPad in a Folder
   caption: 'SketchPad, the drawing program, open in a folder, with two snowmen in top hats, smoking pipes and holding
     brooms, and its menus along the top: Folder, Operation, PenSize, Pattern, PenMode, Text.'
+  said:
+  - at: '0:36:15'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
+    words: "This is SketchPad, a prototype of what became MacPaint."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-46.jpg
@@ -803,6 +891,10 @@ items:
   caption: A pull-down menu with rounded corners, a testing menu (dialog height, turn time on and off, turn flicker
     on and off, turn debug on and off, dispose folder, insertMenu, deleteMenu), over a recipe for Scarsdale eggplant
     and a drawing, with tabs for Memories, NoteTaker and Mystery Box.
+  said:
+  - at: '0:36:15'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
+    words: "We tried putting rounded corners and shadows on the pull-down menus. The rounded corners were getting in the way of the patterns. We wanted the menus not to be so intrusive, so we backed off."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-58.jpg
@@ -846,6 +938,10 @@ items:
   handwritten: Sketchpad & graphical menus
   caption: 'SketchPad with Normal and BOLDFACE type, a Fancy Font, apples and shapes, and its FillStyle menu pulled
     down, each choice drawn as the pattern itself, not its name: a graphical menu.'
+  said:
+  - at: '0:36:15'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
+    words: "These are texture patterns, and this is SketchPad, a prototype of what became MacPaint. You would choose one of these patterns from one of the pull-down menus."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-59.jpg
@@ -891,6 +987,13 @@ items:
   caption: 'THE TRAY: a menu of the things on the desk (SketchPad, Accounts, Calendar, NoteTaker, the Scrap, Memories,
     NetMail, Mystery Box, Scarsdale, Clock, Calculator), the open ones checked, over a drawing in SketchPad. No
     closed tabs on the desk anymore.'
+  said:
+  - at: '0:37:06'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2226s
+    words: "At one point we tried something called the tray. You touch that, and it would minimize. This is basically what later became minimize to the Dock. Things that were open would show with a check mark."
+  - at: '0:37:52'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2272s
+    words: "We used the tray instead of having these tabs on the desktop. It didn't last very long."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-60.jpg
@@ -935,6 +1038,10 @@ items:
   handwritten: Ideas for Graphics Editor
   caption: 'A window titled Ideas for Graphics Editor, with drawings of Lisa computers, screens, keyboards and mice,
     and the editor''s menus: Folder, Edit, LineStyle, FillStyle, Misc.'
+  said:
+  - at: '0:38:40'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2320s
+    words: "When Rod Perkins was working on the Lisa graphics editor, you would stretch out a rectangle of selection and then say put an oval in it. I said, this is just brain dead. That's where the first tool palette came from."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-61.jpg
@@ -977,6 +1084,10 @@ items:
   handwritten: filer ideas talking w/ Dan
   caption: 'Some information structures in Lisa, drawn in SketchPad as icons with their names: file drawer, diskette,
     tray, folder, tool, document. Bill''s note: filer ideas, from talking with Dan.'
+  said:
+  - at: '0:43:48'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2628s
+    words: "Here were some of the original ideas about it. We need to deal with file drawers, and the tray, and tools. A diskette, a folder. Now we finally got the difference between folder and document."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-68.jpg
@@ -1023,6 +1134,10 @@ items:
   caption: 'Graphics Editor 1.3 drawing the filer''s idea: icons of an office and a desk above (a file drawer, folders,
     a wastebasket, letters), and below, an exploded view of the folder Jef Raskin, with Jef''s picture, Linda and
     Jef, Recorder Music, Bestiary, a resume and Old Correspondence.'
+  said:
+  - at: '0:44:30'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2670s
+    words: "This is just made in the graphics editor. When you selected this folder that says Jef Raskin, it says exploded view of folder Jef Raskin. It's kind of one level of the column view."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-69.jpg
@@ -1069,6 +1184,13 @@ items:
   caption: The contents of a diskette as a window of icons, filer stuff, with folders such as Filer Source, Sketches,
     User Testing, User Interface, Ideas from Larry, Schedule, Trends and Window Manager, and icons down the right
     edge of the screen.
+  said:
+  - at: '0:45:18'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2718s
+    words: "Here's a graphical diskette directory. Okay, let's put the damn icons on the desktop. I had to add a new primitive to QuickDraw, an icon, with a mask."
+  - at: '0:46:29'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2789s
+    words: "Here was my first sketched trash can. One version even had animated flies. This was the first use of drag and drop on the Lisa."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-70.jpg
@@ -1114,6 +1236,10 @@ items:
   handwritten: null
   caption: No caption on this one. Two windows of icons, filer stuff and Filer Source, one over the other, with
     the column of icons down the right edge.
+  said:
+  - at: '0:47:18'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2838s
+    words: "This is where we introduced the double click. Double click on filer source, and a new window would come out. All of this work happened in less than two weeks."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-71.jpg
@@ -1240,6 +1366,13 @@ items:
   caption: 'Look what you can draw with QuickDraw: Bill''s graphics library shown in nine panels, text in bold,
     italic, underline, outline and shadow, lines, rectangles, rounded rectangles, bitmaps, arcs, polygons, regions
     and ovals.'
+  said:
+  - at: '0:21:56'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1316s
+    words: "I wrote the QuickDraw graphics primitives, that drew proportionally spaced characters, drew lines, drew areas filled with patterns."
+  - at: '0:49:32'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2972s
+    words: "I worked out a new scheme called regions. I was in a car accident, and Steve Jobs came to the hospital, and the first thing I said was, don't worry, I still remember how regions work."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-80.jpg
@@ -1287,6 +1420,10 @@ items:
   handwritten: Pictures and Scaling
   caption: 'The QuickDraw sampler drawn inside itself, smaller and smaller: a recorded picture played back at any
     scale.'
+  said:
+  - at: '0:57:03'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3423s
+    words: "We made in QuickDraw a sort of journaling system called pictures. Open picture, do a bunch of drawing, and close picture. Each window had a picture, to redraw it without waking up the application, and we used them for printing."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-81.jpg
@@ -1330,6 +1467,10 @@ items:
   handwritten: MOUSE EDITOR; Hilite entire tab; I-beam cursor for drag-thru text selection
   caption: 'MOUSE EDITOR: Pascal source open in an editor driven by the mouse, a whole tab highlighted, and text
     selected by dragging through it with the I-beam cursor.'
+  said:
+  - at: '0:15:43'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=943s
+    words: "We even tried an I-beam cursor, that encouraged people to point between characters."
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-86.jpg

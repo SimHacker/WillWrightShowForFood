@@ -79,7 +79,7 @@ for (const item of spec.items ?? []) {
 		links: [],
 		// What a search magnet reads: the caption and story, then the item's keywords and its facet
 		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
-		text: [item.caption, item.story, [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
+		text: [item.caption, item.story, ...(item.said ?? []).map((q) => q.words), [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),
 		...(item.year || item.date ? { date: String(item.date ?? item.year) } : {}),
 		...(item.opens ? { opens: item.opens } : fullDir ? { opens: `/packs/craftspace/${id}/pages/${item.id}.html` } : {}),
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
@@ -140,6 +140,19 @@ function credits(item, name) {
 }
 
 /**
+ * What someone said about the thing, in a talk: each quotation with a link to its moment in the
+ * video. An item's `said` is a list of { at, video, words, by? }; `by` defaults to the talk's speaker
+ * named in the spec's `said_by`.
+ * @param {any} item
+ */
+function said(item) {
+	if (!item.said?.length) return "";
+	return item.said
+		.map((q) => `<blockquote><p>\u201c${esc(q.words)}\u201d</p><p>${esc(q.by ?? spec.said_by ?? "")} <a href="${esc(q.video)}" target="_blank" rel="noopener">at ${esc(q.at)} in the video</a></p></blockquote>`)
+		.join("\n");
+}
+
+/**
  * A thing's page: title, picture, caption, and its facets and keywords as magnet links.
  * @param {any} item @param {Record<string, string[]>} facets @param {string} name
  */
@@ -165,6 +178,8 @@ p { margin: 14px 0; max-width: 60em; }
 a.magnet { display: inline-block; margin: 2px 3px; padding: 1px 9px; border: 1.5px solid #ff4fd8; border-radius: 999px; color: #ffb3ee; text-decoration: none; font-size: 0.9em; }
 a.magnet:hover { background: #ff4fd8; color: #111; }
 .full { color: #9ab; font-size: 0.85em; }
+blockquote { margin: 12px 0; padding: 2px 14px; border-left: 3px solid #ffd60a; max-width: 58em; }
+blockquote a { color: #ffd60a; font-size: 0.85em; }
 .player { position: relative; width: 100%; aspect-ratio: 4 / 3; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; }
 video, audio { display: block; width: 100%; margin: 6px 0; border-radius: 4px; }
@@ -173,6 +188,7 @@ video, audio { display: block; width: 100%; margin: 6px 0; border-radius: 4px; }
 ${player(item, name)}
 <p>${esc(item.caption)}</p>
 ${(item.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join("\n")}
+${said(item)}
 <div class="facets">${rows.join("\n")}</div>
 ${credits(item, name)}
 <script>

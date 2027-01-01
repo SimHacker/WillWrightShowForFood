@@ -55,6 +55,7 @@ psychedelic?", and told the story of a night in 1985 on a park bench in Los Gato
 below him like pools of knowledge, each separated from the next by darkness, poets, artists,
 physicists and economists all unable to share what they knew. HyperCard was how he'd connect them.
 
+- [The transcript, proofread](talks/2019-02-04-cmu/transcript.md), with every moment linked to the video
 - [The talk on YouTube](https://www.youtube.com/watch?v=tjjyTjIU5QQ), and
   [the LSD story, at 1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s)
 - [The original video](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill-Atkinson-2019-Feb-04_default.mp4)
