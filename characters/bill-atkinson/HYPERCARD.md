@@ -3,7 +3,7 @@
 If you've never heard of HyperCard, this is for you. It was a program Apple gave away with every
 Macintosh from 1987, and for a few years it let millions of people who weren't programmers, kids,
 teachers, artists, writers, make their own interactive software, and share it. Some of them made
-games you've heard of. Written by [Don Hopkins](characters/don-hopkins/), who built a descendant of
+games you've heard of. Written by [Don Hopkins](../don-hopkins/), who built a descendant of
 it, HyperLook, in the early 1990s.
 
 ## What it was
@@ -29,13 +29,13 @@ change it, and make their own. There was no compiler to install, no separate "de
 the program you used was the program you made things with, and every stack you got was a lesson in
 how to make one.
 
-[Bill Atkinson](characters/bill-atkinson/), who had written MacPaint, created it; Dan Winkler
+[Bill Atkinson](./), who had written MacPaint, created it; Dan Winkler
 designed HyperTalk. [Wikipedia](https://en.wikipedia.org/wiki/HyperCard) has the history.
 
 ## Why it mattered
 
-[Alan Kay](characters/alan-kay/), who helped get it shipped, tells it this way
-([his account](characters/alan-kay/media/quora-recaps/hypercard-personal-computing-breakthrough.md)):
+[Alan Kay](../alan-kay/), who helped get it shipped, tells it this way
+([his account](../alan-kay/media/quora-recaps/hypercard-personal-computing-breakthrough.md)):
 the people who invented personal computing at ARPA and Xerox PARC meant it to be **symmetric**:
 whatever professionals could do with a computer, everyone else should be able to do too, including
 programming. The Macintosh shipped the part that let you use a computer. HyperCard shipped, for the
@@ -44,6 +44,37 @@ first time at scale, the part that let you make things with it.
 Within a few years Apple counted more than **four million** HyperTalk applications written by
 different people, which Kay believes is still the largest adoption in history of a media system
 with real programming in it for everyone.
+
+## Bill tells it himself
+
+Bill Atkinson gave a guest lecture to [Brad Myers](https://www.cs.cmu.edu/~bam/)'s Interaction
+Techniques class at Carnegie Mellon on 4 February 2019, about the Lisa, the Macintosh, MacPaint and
+HyperCard, with his polaroids of the Lisa and Mac in development. When a student asked what the
+impetus for HyperCard was, he answered with a question, "How many of you guys have done a
+psychedelic?", and told the story of a night in 1985 on a park bench in Los Gatos: the street lamps
+below him like pools of knowledge, each separated from the next by darkness, poets, artists,
+physicists and economists all unable to share what they knew. HyperCard was how he'd connect them.
+
+- [The talk on YouTube](https://www.youtube.com/watch?v=tjjyTjIU5QQ), and
+  [the LSD story, at 1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s)
+- [The original video](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill-Atkinson-2019-Feb-04_default.mp4)
+  and [his Lisa development polaroids](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/),
+  on [the class's 2019 schedule](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html)
+
+Don spoke to the same class the next week, about pie menus, a tough act to follow. He opened his
+HyperCard part with a question of his own, pausing long enough for a class still recovering from
+the week before to fear the worst: "Have any of you ever used... HyperCard?" Then he told how it
+changed his life when Mike Gallagher showed it to him in 1987: a scripting language, and above all
+a program you could put into edit mode and change while it ran.
+
+- [Don's talk on YouTube](https://www.youtube.com/watch?v=c85i5SzHIpY), and
+  [the question, at 37:12](https://www.youtube.com/watch?v=c85i5SzHIpY&t=2232s)
+- [The original video](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Don-Hopkins-2019-Feb-11_default.mp4)
+
+Both are on YouTube as well as Brad's server, because videos disappear: the class's 2019 guest
+lectures went missing for a while in 2026, until Brad restored them. YouTube's automatic
+transcripts are kept beside this file, as first drafts to proofread
+([talks/](talks/)).
 
 ## What people made
 
@@ -100,12 +131,12 @@ to it in 1992, and it runs again in the Machine Room, on an emulated SPARCstatio
 
 The Internet Archive runs thousands of HyperCard stacks in your browser, on an emulated Macintosh,
 in its [HyperCard collection](https://archive.org/details/hypercardstacks), which
-[Jason Scott](characters/jason-scott/) gathered. Open a few, hold down Command and Option to see
+[Jason Scott](../jason-scott/) gathered. Open a few, hold down Command and Option to see
 where the buttons are, and look at their scripts: that's how everyone learned.
 
 ## Why we keep it in mind
 
 Everything in this repository, the Machine Room's emulators, CraftSpace, MOOLLM, comes from the
 same idea HyperCard shipped: the thing you use should be the thing you make things with, and
-everyone should get to make things. See [YOUR-WORK-IN-FILES.md](YOUR-WORK-IN-FILES.md) for what
+everyone should get to make things. See [YOUR-WORK-IN-FILES.md](../../YOUR-WORK-IN-FILES.md) for what
 that looks like with today's tools.

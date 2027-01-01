@@ -1,0 +1,2187 @@
+00:00:10 So, I'm delighted to introduce our first
+00:00:12 guest speaker, Bill Atkinson. Um
+00:00:15 he is widely known as an amazing
+00:00:19 implementer that managed to get all the
+00:00:22 Macintosh uh code actually work on their
+00:00:24 tiny machines that they had at the time.
+00:00:27 And for implementing MacPaint and one of
+00:00:29 the other
+00:00:31 uh
+00:00:32 fundamental
+00:00:34 original Lisa and Macintosh
+00:00:36 I mean
+00:00:37 &gt;&gt; [clears throat]
+00:00:38 &gt;&gt; systems and applications. He's also well
+00:00:40 known as the inventor of HyperCard. But
+00:00:43 I don't think he gets enough credit as a
+00:00:46 really amazing designer and interaction
+00:00:49 technique inventor. Uh he invented the
+00:00:52 menu bar, uh tear-off menus, uh
+00:00:57 and many of the other interactions that
+00:00:59 were were on the original Lisa and
+00:01:01 Macintosh. And as you know, now pretty
+00:01:04 much
+00:01:05 uh taken over the world and the standard
+00:01:07 for what we use every day. So, we're
+00:01:10 very lucky to have Bill to uh tell us a
+00:01:13 bunch of great stories. I already got a
+00:01:15 preview of some of these uh when we were
+00:01:17 testing out the system. Uh so, I'm
+00:01:20 delighted to welcome uh Bill Atkinson.
+00:01:27 &gt;&gt; Thank you.
+00:01:29 Um
+00:01:31 Well, so this is a class on user
+00:01:34 interaction, right?
+00:01:36 &gt;&gt; Yeah.
+00:01:37 &gt;&gt; I guess
+00:01:38 the first piece of wisdom that I would
+00:01:39 give you
+00:01:41 is that real-life user testing is the
+00:01:44 only way to get it to work.
+00:01:46 Um when you design something, you have
+00:01:49 an idea how it's supposed to work,
+00:01:51 but what you really find out is when you
+00:01:54 get real people to try to use your
+00:01:55 software and they don't quite see it the
+00:01:58 same way you do. And the mistakes that
+00:02:00 they make are really what allow you to
+00:02:02 make it better.
+00:02:04 Um, this is like if if I have to give,
+00:02:07 you know, one strong piece of advice to
+00:02:10 any
+00:02:11 um, user interface designer or any
+00:02:13 software designer, it's get some real
+00:02:16 users in there and try it.
+00:02:18 Um, and that you'll it's kind of
+00:02:21 humbling cuz you'll find that your great
+00:02:24 ideas uh,
+00:02:25 people didn't see them the same way.
+00:02:28 Um, to start with, I'm going to show you
+00:02:30 some Polaroids from
+00:02:33 um, I have a binder of
+00:02:35 uh, Polaroids that I made when we were
+00:02:37 working on the Lisa, which was the
+00:02:39 prototype that became later became the
+00:02:41 Mac.
+00:02:42 But um, I had a prototype at my home
+00:02:46 and in order to show the work I've been
+00:02:48 working on,
+00:02:49 I'd have to take a picture and bring it
+00:02:51 in to Apple and show it to my friends
+00:02:54 there.
+00:02:55 And so the Polaroids sort of
+00:02:58 accidentally end up documenting some of
+00:03:00 our blundering into the user interface.
+00:03:03 Um,
+00:03:04 and I guess the uh, so I've got I
+00:03:07 So you can see them a little better, I
+00:03:08 put them in a window here and I can say
+00:03:10 share this.
+00:03:15 One of the first decisions that we made
+00:03:17 for the
+00:03:19 Lisa
+00:03:21 was to switch to
+00:03:23 um,
+00:03:24 using a bit map display.
+00:03:26 And
+00:03:28 on the Apple II
+00:03:29 you could just put um, a character into
+00:03:32 um, a byte into a location and a
+00:03:35 character generator ROM would make the
+00:03:37 character show up on the screen. So it
+00:03:38 was very easy.
+00:03:40 Um, but it was limited. Uh, you could
+00:03:42 only do um, characters. You couldn't
+00:03:45 really do graphics without
+00:03:48 sort of standing on your head. And then
+00:03:50 um, the other problem was
+00:03:52 uh, the all the characters were the same
+00:03:54 width. So, an I character was the same
+00:03:56 width as a W. And and that meant it was
+00:03:58 pretty awkward to look at. So, we tried
+00:04:01 with the the Lisa, we decided to use a
+00:04:05 um full bit map display where each pixel
+00:04:08 on the display was represented by
+00:04:11 uh a bit in memory. And so, in order to
+00:04:13 actually draw characters, you would have
+00:04:15 to to set and clear a lot of pixels.
+00:04:18 Um
+00:04:20 This is an example of uh
+00:04:22 uh one of the first uh
+00:04:24 uh fonts that we used. I I I made this
+00:04:27 by hand.
+00:04:28 Uh
+00:04:29 and it's a a variable width font, which
+00:04:33 was sort of new to us compared to you
+00:04:35 know, what what we had before with the
+00:04:37 character oriented ROMs.
+00:04:39 Um the first user interface on the Lisa
+00:04:43 had uh 25 lines of text with soft keys
+00:04:49 at the bottom. These things at the
+00:04:50 bottom of the screen here, these uh
+00:04:52 there's 10 little
+00:04:53 sort of places that you can put a label.
+00:04:56 They corresponded to unlabeled keys on
+00:04:59 the top of the keyboard that sort of
+00:05:01 lined up to the screen there. And uh you
+00:05:04 would press one of these soft keys to
+00:05:06 perform some function.
+00:05:09 And we played around with this a while
+00:05:11 and found that it was very error-prone.
+00:05:14 Uh in order to do a real application,
+00:05:17 you would need
+00:05:19 more than just 10 total commands. And
+00:05:22 so, when you touched one of them, that
+00:05:23 would relabel the others. And
+00:05:27 people didn't stop to read the
+00:05:28 relabeling. So, they would just go uh
+00:05:30 tap this and tap that and tap that. And
+00:05:33 it so, it was very very error-prone. A
+00:05:35 lot of times people Uh-oh, I just typed
+00:05:38 delete this file, yes, confirm, you
+00:05:39 know. [laughter]
+00:05:40 So, uh we we didn't stay with the soft
+00:05:43 keys for very long.
+00:05:45 Now, another uh issue that we ran into
+00:05:48 on the on the Apple II,
+00:05:51 we always used a black background with
+00:05:54 white characters or some of the monitors
+00:05:57 were green, but basically a black
+00:05:59 background and white characters.
+00:06:02 And we wanted to do graphics on the
+00:06:05 Lisa.
+00:06:07 And
+00:06:08 my argument was that it's okay to have
+00:06:10 text go negative when you print it cuz
+00:06:13 you're always going to print on white
+00:06:14 paper. Nobody's going to print on black
+00:06:16 paper
+00:06:17 with white ink.
+00:06:18 So, if you're going to print on white
+00:06:20 paper, text could go displayed on the
+00:06:24 screen as white and then printed as
+00:06:26 black, but it wouldn't work if you're
+00:06:28 going to do graphics cuz you didn't want
+00:06:30 photographs to go negative.
+00:06:33 I had a um
+00:06:36 There was kind of a battle over this.
+00:06:38 The Lisa hardware team
+00:06:41 didn't want to use a white background
+00:06:43 because it would flicker more. It would
+00:06:45 be hard on people's eyes. It would also
+00:06:48 require a faster refresh
+00:06:50 of the screen and it would require a
+00:06:54 shorter persistence phosphor so it
+00:06:56 wouldn't smear as you scrolled. And all
+00:06:58 of that was going to require faster RAM
+00:07:00 in order to
+00:07:01 to display it and it was going to raise
+00:07:03 the cost of things.
+00:07:05 Ultimately,
+00:07:07 Steve Jobs made the call and he
+00:07:11 he listened to my argument about
+00:07:13 uh
+00:07:14 that you didn't want photographs to go
+00:07:16 negative. So, we ended up with a white
+00:07:17 background instead of a black one.
+00:07:19 The initial design had um
+00:07:22 uh scan line pointers. So, in the
+00:07:26 hardware,
+00:07:27 you could Well, we were worried about
+00:07:29 how how slow was scrolling going to be.
+00:07:33 And so, we had um
+00:07:35 the memory for each scan line was read
+00:07:38 out sort of indirectly by a table. A
+00:07:40 table said, "Well, where do you get the
+00:07:41 memory for the first line? Where do you
+00:07:43 get the memory for the next line?"
+00:07:45 And that uh
+00:07:46 uh that would allow us simply by
+00:07:48 overriding the the address pointers to
+00:07:51 to the the uh
+00:07:53 um
+00:07:54 scan line pointers to scroll things up.
+00:07:58 But, of course,
+00:07:59 these were never used because we went to
+00:08:03 Windows.
+00:08:05 So, being able to organize things in uh
+00:08:08 this is this is not real software. This
+00:08:10 is just a demo that I wrote that just
+00:08:12 would draw these things uh uh fixed code
+00:08:15 just drew these windows as an example of
+00:08:18 what Windows uh and a gray background uh
+00:08:22 would look like.
+00:08:23 Uh this is I this is before our visit to
+00:08:26 Xerox PARC, but was definitely
+00:08:28 influenced by some papers that Xerox had
+00:08:30 published uh uh with their Smalltalk
+00:08:32 system.
+00:08:34 And um
+00:08:35 uh
+00:08:36 one thing you might notice here, a lot
+00:08:37 of the
+00:08:39 Well, there's one font that's a normal
+00:08:41 size that I wrote I made myself, but the
+00:08:43 other fonts are kind of stretched
+00:08:45 vertically. Um
+00:08:47 the pixels on the Lisa were actually
+00:08:49 half again as tall as they were wide, uh
+00:08:52 which was a bad idea, but we didn't
+00:08:55 realize it at the time. We thought this
+00:08:56 was a good way to to have sort of more
+00:08:59 resolution in X and didn't need quite as
+00:09:02 much in Y.
+00:09:03 But, uh later we found that having
+00:09:06 uh the resolution the same, we called it
+00:09:08 square pixels, was a was a better idea.
+00:09:11 Now, these windows didn't do anything,
+00:09:12 but they gave an example,
+00:09:14 and
+00:09:16 uh also from the the Xerox papers about
+00:09:19 the Smalltalk system, they had something
+00:09:20 called a pop-up menu.
+00:09:22 You can see this over here. It says uh
+00:09:24 edit, font, save, cut, paste.
+00:09:28 But, one of the problems that, you know,
+00:09:30 as we tried to start thinking about
+00:09:32 using something like this, a real
+00:09:34 application doesn't just have five total
+00:09:36 commands.
+00:09:39 Um
+00:09:40 here's a a version where we tried to
+00:09:41 kind of merge the two. Here we've got
+00:09:43 Windows and some soft keys at the
+00:09:45 bottom.
+00:09:47 Uh so, these soft key titles were you
+00:09:49 know, would change. Uh took us a little
+00:09:52 while to let go of the soft keys.
+00:09:55 Um
+00:09:56 here's an example
+00:09:58 of
+00:10:01 Uh we had a
+00:10:02 We were I think we're working on this uh
+00:10:05 the Lisa applications.
+00:10:07 We came up with the notion of thing and
+00:10:09 place.
+00:10:10 Let's say you want to move some text
+00:10:12 from one place to another.
+00:10:14 Well,
+00:10:15 if you selected it, select a range of
+00:10:18 text, and then so, this is up here is
+00:10:21 the thing. That's the what's selected.
+00:10:23 And over here, this arrow here, that's
+00:10:25 the place. And you would click there,
+00:10:27 and then you would choose a command
+00:10:29 saying move. Move this from there to
+00:10:32 there. Move the thing to the place.
+00:10:34 Well, then user testing came in. And how
+00:10:37 we did user testing is with a
+00:10:39 half-silvered mirror and spouses. So,
+00:10:42 spouses of Apple employees were sort of
+00:10:44 under non-disclosure, but they were also
+00:10:47 um didn't know how the software worked,
+00:10:50 so they were better naive testers.
+00:10:53 What we found is that people didn't get
+00:10:56 thing and place. There's something
+00:10:59 kinesthetic about being someplace in the
+00:11:01 document. You know, um
+00:11:03 when you scroll through a document,
+00:11:06 you actually say, "I am a certain place
+00:11:08 in the document. I want to I want to be
+00:11:11 down lower in the document." But you
+00:11:13 couldn't be two places at once.
+00:11:15 So, thing and place
+00:11:17 um was
+00:11:19 just clashed with the way that people
+00:11:21 perceive their location in a document.
+00:11:25 We ended up giving up on that and having
+00:11:27 just the selection, and we would you you
+00:11:31 use a a cut and paste instead of a move.
+00:11:33 Well, that was kind of bad because right
+00:11:35 after the cut the stuff is gone. It's a
+00:11:37 little scary. And then you go to paste
+00:11:40 it, well, then it comes back, but it was
+00:11:42 a little, you know,
+00:11:44 we were we were not we thought that
+00:11:46 maybe thing in place would be more
+00:11:48 reassuring, but it just didn't match
+00:11:51 with the way people thought about being
+00:11:52 someplace in a document.
+00:11:55 You notice across the bottom here,
+00:11:57 here's the edit menu. There's the title
+00:11:58 on the left and then delete, undo,
+00:12:02 uh remember, copy, move, find,
+00:12:05 uh point. These are uh commands,
+00:12:09 but they're along the bottom of this
+00:12:11 window.
+00:12:13 Um
+00:12:15 Here's our first scroll bar.
+00:12:18 We figured well, you have to be able to
+00:12:19 get
+00:12:20 get up and down in a document more, you
+00:12:22 know, later parts and you weren't able
+00:12:24 to see everything.
+00:12:25 And our first scroll bar
+00:12:28 um
+00:12:29 looked like this.
+00:12:31 And
+00:12:33 um
+00:12:35 I'll this more about scroll bars later,
+00:12:37 I'll tell you, but notice we still have
+00:12:38 one menu across the bottom. If you
+00:12:41 tapped if you touched on the edit part,
+00:12:44 this title of this menu, then it would
+00:12:46 give you a
+00:12:47 choice of other titles and you could
+00:12:49 choose one of those. Instead of edit, it
+00:12:50 might be file.
+00:12:53 Um
+00:12:54 Here um
+00:12:59 uh we went to a different kind of
+00:13:00 selection that really
+00:13:02 blacked it out.
+00:13:05 Uh
+00:13:06 and oh, yes, I might mention that
+00:13:09 you notice on these
+00:13:10 these things, they all have these tabs
+00:13:12 at the top. We were kind of confused
+00:13:14 about the difference between a folder
+00:13:16 and a document. So, today we think of a
+00:13:19 document as having some words on it or
+00:13:21 numbers or whatever. It's it's the the
+00:13:23 the paper equivalent. And a folder as is
+00:13:26 a container that you don't necessarily
+00:13:28 write a bunch of stuff on. You may put a
+00:13:30 label on it, but a folder is a
+00:13:32 container. Well, we had those two kind
+00:13:34 of confused. So, every document had a
+00:13:36 little folder tab here.
+00:13:38 Uh and later it took us a while to
+00:13:40 realize that folders were separate from
+00:13:42 documents.
+00:13:44 Um notice that our our cursor is an
+00:13:46 arrow. And one of the problems we had,
+00:13:50 when you wanted to type some new text,
+00:13:52 let's say you wanted to insert some text
+00:13:53 between a couple of characters,
+00:13:56 did you tap did you select the character
+00:13:59 that was after where you wanted to type
+00:14:01 or that was before where you wanted to
+00:14:03 type?
+00:14:04 And uh there was confusion about that.
+00:14:07 Um selecting characters was sort of a
+00:14:09 natural fall off from the old character
+00:14:11 generator ROMs. That on a
+00:14:15 dumb terminal or on an Apple II, you
+00:14:17 could select a character and it would
+00:14:20 just that character would be drawn in
+00:14:22 inverse video or in blinking video. But
+00:14:25 we actually wanted to kind of be able to
+00:14:26 select between characters.
+00:14:30 Uh here's uh
+00:14:32 uh
+00:14:33 text selection, the scroll bar. Now,
+00:14:35 here we went to a scroll bar that was
+00:14:38 proportional, where the thumb
+00:14:42 was
+00:14:43 proportional to the portion of the
+00:14:44 document that was showing. In this case,
+00:14:47 you know, uh 70% of the document is
+00:14:49 visible. There's only a little more down
+00:14:51 here, so it showed like that.
+00:14:54 Our experiments with users were that
+00:14:57 they didn't get that that was an
+00:14:58 affordance you could touch on. It now
+00:15:00 was just this empty space and they would
+00:15:02 click over here, but they wouldn't have
+00:15:04 any idea that this was something you
+00:15:05 could click on.
+00:15:07 Uh we also added arrows for, you know,
+00:15:09 moving a little up or a little down or a
+00:15:11 little left or a little right.
+00:15:14 Uh and we tried to deal with the
+00:15:18 the hiddenness of cut and paste by
+00:15:20 having what we called the waste basket.
+00:15:21 It's gone through a number of different
+00:15:23 names. I think it ended up being called
+00:15:24 the clipboard eventually, but it was a
+00:15:27 way that when you cut something, it
+00:15:29 would go down into this little area that
+00:15:31 you could still see it. Oh,
+00:15:34 Oh, it hasn't hasn't disappeared. It's
+00:15:35 just it's still here. Again, we still
+00:15:38 have the menus. Here's the title and
+00:15:40 then cut, paste, do, undo.
+00:15:43 Um
+00:15:50 We went back because people didn't see
+00:15:53 the scroll bars as an affordance. We
+00:15:56 went back to a non-proportional
+00:15:59 uh affordance here. This is the thing
+00:16:00 you touch on and drag if you want to
+00:16:02 scroll and it's no longer proportional
+00:16:05 to the portion of text that's that's
+00:16:07 visible.
+00:16:08 The scroll bars are not proportional. We
+00:16:10 even tried an I-beam cursor.
+00:16:12 I don't know if you can see this very
+00:16:13 well on the video there, but the cursor,
+00:16:16 instead of being an arrow that points at
+00:16:18 a character,
+00:16:20 is this sort of uh
+00:16:22 uh I-beam shape that encouraged people
+00:16:24 to point between characters. So, that if
+00:16:27 you want to do an insertion, you know
+00:16:28 where to click in order to make it make
+00:16:31 the selection be between two characters.
+00:16:34 So, we call that an I-beam cursor.
+00:16:37 Uh we went I had a lot of discussions
+00:16:39 about how many buttons should be on the
+00:16:40 mouse. So,
+00:16:43 um
+00:16:44 one of the discussions was about whether
+00:16:46 we have a mouse or whether the mouse is
+00:16:48 optional.
+00:16:49 And on the Apple II,
+00:16:52 we had these IO game paddles, knobs you
+00:16:54 could turn,
+00:16:55 but not everybody had them. And so, you
+00:16:59 couldn't write software that counted on
+00:17:00 them.
+00:17:01 And I convinced uh
+00:17:04 Tom Whitney was one of the managers on
+00:17:06 the Lisa project that we that we needed
+00:17:08 to have a pointing device in the box,
+00:17:10 guaranteed, so that we could write
+00:17:12 software that counted on it. We didn't
+00:17:14 want to have to write a graphics editor,
+00:17:16 let's say, that might have to work only
+00:17:18 with cursor keys.
+00:17:19 So, we did commit to uh having a mouse
+00:17:23 after going through we checked out
+00:17:25 tablets and we checked out touch and a
+00:17:28 uh
+00:17:29 touch systems really didn't work at all
+00:17:31 at that time. They didn't have anything
+00:17:33 like we have on an iPad now, it's a very
+00:17:35 gentle touch. What they had back then,
+00:17:37 you had to really press and you couldn't
+00:17:39 drag and it was
+00:17:41 not really usable.
+00:17:42 Uh so, we we went uh with a mouse. And
+00:17:45 we had but we had to do a lot of
+00:17:46 discussion about, well, how many buttons
+00:17:48 should be on the mouse? Some of the
+00:17:50 uh mice that we'd seen from Xerox PARC
+00:17:52 had three buttons.
+00:17:54 And so, we went through a little of
+00:17:56 experiment of, what if we were to put
+00:17:58 labels on the buttons?
+00:18:00 What does this button mean? Well,
+00:18:02 obviously the first one would be select.
+00:18:04 And the next one maybe option and the
+00:18:06 next one every app had something
+00:18:08 different they would do with it.
+00:18:10 And then we tried sort of user testing
+00:18:13 with this.
+00:18:14 And what we found is as long as you had
+00:18:16 more than one button,
+00:18:18 people spent a lot of time, this is
+00:18:19 beginners, spent a lot of time looking
+00:18:21 at the mouse before they would touch it.
+00:18:24 When it was only one button,
+00:18:27 they stopped looking at the mouse
+00:18:28 entirely and were just looking at the
+00:18:30 cursor on the screen.
+00:18:31 And so, that's the main reason we went
+00:18:33 to one button is to uh simplify it
+00:18:35 there. We also had the argument that if
+00:18:38 you were at a
+00:18:39 uh touch screen kiosk, you'd only have
+00:18:41 one finger and things like that. But the
+00:18:43 main argument was
+00:18:45 to get them to stop looking at the
+00:18:46 mouse,
+00:18:47 uh one button seemed to be uh
+00:18:51 the better way to do it. Of course, that
+00:18:53 left us in situations like we ended up
+00:18:55 with double click, which is a
+00:18:57 bad design.
+00:18:59 Um
+00:19:03 Uh here's an example of This is sort of
+00:19:06 our first things on the desktop. These
+00:19:09 titles here, and little tab on the
+00:19:12 folder {slash} document as we were
+00:19:14 confused about the difference.
+00:19:16 Uh if you would touch on it, it would
+00:19:17 zoom down to uh
+00:19:21 be there on just as a little thing. So,
+00:19:22 you could bring it open and close it.
+00:19:25 Uh still having the menus across the
+00:19:27 bottom here.
+00:19:29 Now, we moved the menus up toward the
+00:19:31 top.
+00:19:33 And so, again, these are These now are
+00:19:37 titles of menus
+00:19:39 and these are the items. Whereas in that
+00:19:42 previous one, this over here edit is the
+00:19:44 title and each of these is an item.
+00:19:47 So, this was kind of sort of uh
+00:19:50 I think of it as
+00:19:52 kind of like
+00:19:53 con- contextual pop-ups that depended on
+00:19:56 where you clicked. You click on find,
+00:19:57 you get these choices. You You click on
+00:20:00 on ruler, you get those choices. Or you
+00:20:02 click on edit, you get some other
+00:20:04 choices.
+00:20:05 So, this was the first um first
+00:20:07 drop-down menus.
+00:20:09 Um
+00:20:13 Uh next to the title, there was a grow
+00:20:15 area here. And the way this worked is
+00:20:17 you'd press in the grow icon
+00:20:20 and you'd stretch out a new window size
+00:20:23 and you'd let go. And the window would
+00:20:25 resize to that size.
+00:20:27 But in our user testing, we found this
+00:20:30 was really a bad idea. Because people
+00:20:34 sort of new to it would kind of
+00:20:37 kind of stutter a little. They'd stab at
+00:20:39 this and pull it out just a little and
+00:20:40 let go. And what would that would be
+00:20:42 interpreted as is I want to make the
+00:20:44 window only this big. Just just in this
+00:20:47 little corner. And so, what would happen
+00:20:49 is people would kind of double click or
+00:20:53 click and slash a little bit on this
+00:20:54 thing and the window would go away.
+00:20:57 And it felt to them like they'd broken
+00:21:00 it. Cuz it looked to them like a TV a
+00:21:03 television used to look like when you
+00:21:04 turn off the power to a television, and
+00:21:07 kind of zooms down, well, it would look
+00:21:09 like that. So, this putting that grow up
+00:21:11 there was kind of a bad idea. That
+00:21:13 didn't work so well.
+00:21:15 &gt;&gt; Malcolm, may I ask you a quick question?
+00:21:17 &gt;&gt; Yes, please.
+00:21:18 &gt;&gt; So, all these screens you're showing us,
+00:21:20 uh did you have to implement those in
+00:21:22 the assembly language or
+00:21:24 &gt;&gt; No, no. Most of these
+00:21:26 Most of these are implemented in
+00:21:28 uh Pascal running on an Apple II
+00:21:32 um that's driving the Lisa display.
+00:21:36 Uh so, Pascal, the
+00:21:39 the um
+00:21:41 character drawing had to be done in
+00:21:42 assembly language in order to make it uh
+00:21:45 efficient enough. Uh without without uh
+00:21:48 optimized assembly language, uh we
+00:21:50 couldn't have afforded to do a graphical
+00:21:52 user interface. It would be hundreds of
+00:21:54 times too slow.
+00:21:56 So, that had to be done at low-level
+00:21:58 code, and um
+00:22:00 so, I wrote the QuickDraw graphics
+00:22:02 primitives that um
+00:22:05 drew proportion-spaced characters, drew
+00:22:07 lines, drew areas filled with patterns
+00:22:10 cuz our display only had one-bit
+00:22:12 display. It was just black or white each
+00:22:14 pixel. So, we kind of made up for that
+00:22:16 by using texture patterns. And uh so,
+00:22:19 yeah, the division was that um most of
+00:22:21 the code was written in Pascal, and then
+00:22:25 um
+00:22:26 lower-level things were the just the
+00:22:28 graphics primitives were written in
+00:22:30 assembly language.
+00:22:31 &gt;&gt; And And to do these prototypes, you had
+00:22:33 to just write them on paper. You didn't
+00:22:35 have anything to help prototype.
+00:22:40 &gt;&gt; You mean like a prototyping uh software?
+00:22:43 No, those things didn't exist back then.
+00:22:46 &gt;&gt; Right.
+00:22:47 &gt;&gt; No, I wrote I wrote code to I mean,
+00:22:49 hardwired into the code was the content
+00:22:51 of this text here. I didn't even have a
+00:22:54 text editor to be able to put the text
+00:22:56 in with them.
+00:22:57 &gt;&gt; Cool. Thanks.
+00:22:59 &gt;&gt; Okay.
+00:23:00 G- good. I do like you interrupting for
+00:23:02 questions. That's a good I I'd rather
+00:23:04 have this be a conversation than a
+00:23:06 lecture.
+00:23:07 Okay? So, you come up with questions,
+00:23:09 keep interrupting.
+00:23:10 &gt;&gt; Yes, one one more.
+00:23:11 &gt;&gt; Oh, yeah.
+00:23:11 &gt;&gt; Yeah.
+00:23:12 &gt;&gt; What what inspires you to like come up
+00:23:14 with new user interactions?
+00:23:17 And then how do you like when you come
+00:23:19 up with a new one, like how do you tell
+00:23:20 your teammates that they
+00:23:22 this might work?
+00:23:24 &gt;&gt; Did you hear?
+00:23:25 &gt;&gt; How do you like
+00:23:26 &gt;&gt; All right. Something about if I come up
+00:23:27 with a change, how would I tell my
+00:23:28 teammates?
+00:23:29 &gt;&gt; And also like where do you get
+00:23:31 inspiration?
+00:23:32 &gt;&gt; Where did you get inspiration for your
+00:23:33 ideas?
+00:23:34 &gt;&gt; Yeah.
+00:23:35 &gt;&gt; I just tried stuff. Um it it wasn't
+00:23:38 rocket science. It was just like, well,
+00:23:40 this isn't working. Let's try something
+00:23:41 else.
+00:23:43 Um
+00:23:46 I'll give you an I'll give you an
+00:23:47 example of that. Okay?
+00:23:50 We
+00:23:51 we had a place
+00:23:53 Well, this is a little bit later when we
+00:23:55 had actual text editing and things like
+00:23:57 that. But we had a place where we would
+00:24:00 put up a dialogue that would say,
+00:24:02 "Do it or cancel."
+00:24:04 And
+00:24:06 um
+00:24:07 we'd give somebody a document say,
+00:24:09 "Here, edit this and save it." And
+00:24:13 they get to the point where they're
+00:24:14 supposed to choose do it.
+00:24:16 And [clears throat] they look a little
+00:24:17 miffed.
+00:24:18 You know, maybe I'll switch I'm going to
+00:24:20 switch back to me now. They look they
+00:24:22 look a little miffed and then hit
+00:24:24 cancel. All right. And
+00:24:27 we saw that several times, different
+00:24:29 people.
+00:24:30 And so we took the we had actually had
+00:24:33 we had in the in the ceiling we had a
+00:24:35 video camera on the keyboard and mouse.
+00:24:38 And another on the screen with their
+00:24:40 face reflected in it. And we actually
+00:24:43 synced those two up and we asked them to
+00:24:46 mutter under their breath a stream of
+00:24:48 consciousness. What are they thinking
+00:24:49 about? What are they doing? Cuz actually
+00:24:52 it's more interesting to know why
+00:24:53 somebody did something than it just what
+00:24:55 they did.
+00:24:56 And when we saw this, people kind of
+00:24:59 looking a little miffed and then hitting
+00:25:01 uh cancel instead of do it,
+00:25:03 we turned up the volume, played it back,
+00:25:05 and what's this? Dolt. I'm no dolt. So,
+00:25:09 I hit cancel.
+00:25:11 So, we knew that it said d o uppercase i
+00:25:14 t.
+00:25:16 They read it as d o lowercase l t.
+00:25:19 We couldn't possibly read it as dolt cuz
+00:25:22 we already knew what it meant. It meant
+00:25:23 It was do it.
+00:25:25 To them, they read it as dolt.
+00:25:27 So,
+00:25:28 what we had to do was change it to okay
+00:25:31 and cancel. Now, we didn't like okay
+00:25:32 because it's a an abbreviation and a
+00:25:34 colloquialism and and and but what we
+00:25:38 did and so you're asking, where do these
+00:25:39 ideas come from?
+00:25:41 User testing. When a user doesn't get
+00:25:43 it, you say, okay, three different
+00:25:45 people
+00:25:47 interpreted that as dolt. So, we can't
+00:25:49 use dolt. Well, I thought about, well,
+00:25:51 we could put a few more spaces up to in
+00:25:52 the do and the it, but we ended up going
+00:25:55 with okay and cancel. Well, years later,
+00:25:58 I would say it would have been much
+00:25:59 better to write save and cancel.
+00:26:02 Right? I have verbs that say what you
+00:26:05 want to do, not not do it
+00:26:07 and not okay. Okay, what? And the reason
+00:26:11 is when you have a a
+00:26:12 dialogue with some text there and then a
+00:26:15 yes and a no kind of thing, they don't
+00:26:17 read the text. It's just small. They're
+00:26:19 in a hurry. They just want to go for the
+00:26:20 buttons. So, the buttons have to have
+00:26:22 the essence of the meaning in them.
+00:26:25 That's why save and cancel would have
+00:26:27 been much better than okay and cancel.
+00:26:29 But, we didn't learn that at first.
+00:26:32 So, that's where some of these ideas
+00:26:33 come from is just brute force
+00:26:37 um
+00:26:38 trying different things and see what
+00:26:39 works.
+00:26:42 Um
+00:26:44 I'm going [snorts] to go back to sharing
+00:26:45 that Polaroid.
+00:26:50 &gt;&gt; [snorts]
+00:26:52 &gt;&gt; Uh we went to rounded corners on the
+00:26:55 folder tabs to make them look more like
+00:26:57 folders. We were still confused about
+00:26:58 the difference between a document and a
+00:27:00 folder.
+00:27:02 Uh when you had related folders, folders
+00:27:04 related to the one well then that one
+00:27:07 would sort of highlight also.
+00:27:09 Um
+00:27:11 and you could double click on a tab to
+00:27:13 open or close it. And now instead of
+00:27:14 open and close to little tabs over on
+00:27:16 the right, we had them open and close
+00:27:18 down to the bottom of the screen as
+00:27:20 though it was like a little filing
+00:27:22 drawer. You know, a a a a
+00:27:24 filing cabinet and you could double
+00:27:27 click or later we made it so you could
+00:27:28 drag this down to there and it would
+00:27:30 position itself there.
+00:27:32 You could click on a tab to open or
+00:27:33 close it.
+00:27:35 And we still had
+00:27:37 these drop down menus attached to the
+00:27:39 window.
+00:27:41 And the grow icon was here and still a
+00:27:44 problem.
+00:27:45 Um
+00:27:48 We fixed the scroll Well, okay. So, this
+00:27:51 is the first time we moved the menus to
+00:27:53 the top of the whole screen.
+00:27:55 Now, one of the problems when you have
+00:27:56 menus attached to the window, if the
+00:27:58 window isn't wide enough, you don't get
+00:28:00 all the menus.
+00:28:02 And if the window is near the bottom,
+00:28:03 you don't you know, it's how you going
+00:28:05 to show all of the choices within each
+00:28:07 you know, the items within each menu.
+00:28:10 Well,
+00:28:11 I tried moving them to moving the menus
+00:28:13 to the top of the screen. And everybody
+00:28:16 bitched. They complained and said, "Oh,
+00:28:17 this is terrible. It's too far away.
+00:28:19 It'll be hard to reach. It's farther
+00:28:21 away. You your your your your
+00:28:23 cursor is closer to where you're typing
+00:28:25 and now you got to reach all the way up
+00:28:27 to the top of the screen."
+00:28:29 So, in order to make that work, um we
+00:28:32 introduced mouse scaling.
+00:28:35 Uh the millimeters of movement on the
+00:28:37 table and the millimeters of movement on
+00:28:39 the screen instead of being in a fixed
+00:28:41 ratio,
+00:28:42 they would be dynamic depending on how
+00:28:44 quickly you move. If you move quickly,
+00:28:47 it would get up there, uh
+00:28:49 move more millimeters on the screen than
+00:28:51 it did on the table.
+00:28:53 Well, people complained said, "Oh, this
+00:28:55 will be That'll be terrible. The mouse
+00:28:56 will fall off the table. It'll get out
+00:28:57 of sync."
+00:28:59 There's another thing we did.
+00:29:01 I believe the mouse cursor used to wrap.
+00:29:04 If you brought it up to the top
+00:29:06 and you brought it kept going up, it
+00:29:08 would wrap around to the bottom, which
+00:29:09 was very computer geeky and not not
+00:29:12 something people understood. Uh and I
+00:29:14 said, "We have to pin it at the top. So,
+00:29:16 when it gets to the top of the screen,
+00:29:18 more movement doesn't wrap it around,
+00:29:20 but just keeps it at the top." Again,
+00:29:22 the complaint was, "Well, now you've got
+00:29:24 movement on the table, but no movement
+00:29:26 on the screen. The mouse is going to get
+00:29:28 out of sync and eventually it's going to
+00:29:29 fall off the table."
+00:29:31 And it's true, every so often you do
+00:29:33 have to pick up a mouse and and re-
+00:29:35 recenter it. That's, you know, that
+00:29:37 happens. But,
+00:29:40 with
+00:29:41 the menus at the top of the screen,
+00:29:43 we had the full guaranteed the full
+00:29:45 width,
+00:29:47 guaranteed the full height for items.
+00:29:49 And also another thing happened.
+00:29:51 There's sort of a kinesthetic memory of
+00:29:53 where something is. Oh, the file menu is
+00:29:56 over here, you know, so
+00:29:58 um you even before you really
+00:30:02 remember what command you're looking
+00:30:04 for,
+00:30:05 you started moving in that direction
+00:30:06 already. Your kinesthetic memory was
+00:30:09 leveraged there. And that could really
+00:30:12 only be done by having the menus at the
+00:30:14 top of the whole screen. So, they had
+00:30:15 they were in a fixed
+00:30:17 location.
+00:30:19 Um we did want them to be discoverable,
+00:30:21 so we made it so if you if you press
+00:30:23 down and swum through, they would flap
+00:30:25 flap flap flap flap. So, one menu would
+00:30:28 disappear and another one would show and
+00:30:30 that would be really fast. Um it allowed
+00:30:33 you to kind of sweep through and see
+00:30:34 what What are my range of options that I
+00:30:36 have? What are the commands that are
+00:30:38 available to me? So, they weren't hidden
+00:30:40 in some kind of hierarchical tree that I
+00:30:43 I
+00:30:44 would have to, you know,
+00:30:47 uh
+00:30:48 search reverse every branch before I
+00:30:50 could find out what my choices were.
+00:30:53 At the same time, we also moved the grow
+00:30:55 icon instead of being next to the folder
+00:30:57 tab, we moved it down to the bottom
+00:30:58 right.
+00:31:00 Now, if you made a little movement, it
+00:31:02 only made a little change in the folder.
+00:31:04 No little movement will suddenly make
+00:31:06 the this folder zip down to a teeny
+00:31:09 little size.
+00:31:10 But, it also meant that we had to have
+00:31:12 both scroll bars. Many apps didn't feel
+00:31:15 like they needed a horizontal scroll
+00:31:16 bar. Most of them felt like they needed
+00:31:18 a vertical one. But, requiring both,
+00:31:22 even and if it wasn't scrollable, we
+00:31:23 would just have it grayed out. There was
+00:31:25 like this one doesn't have any
+00:31:27 scrolling horizontally, so there's
+00:31:29 there's a little white box here. The
+00:31:32 affordance for moving the scroll
+00:31:34 uh is is missing.
+00:31:36 But, that way that gave a place in the
+00:31:38 corner that was guaranteed that's where
+00:31:41 we would we move the the
+00:31:43 uh grow icon, too.
+00:31:45 Now,
+00:31:46 &gt;&gt; That's why you moved it to the right
+00:31:47 side?
+00:31:48 The
+00:31:49 &gt;&gt; Yes, we moved it to the right and bottom
+00:31:51 so that if you
+00:31:52 go if you press down in it, drag over a
+00:31:55 little bit, and let go,
+00:31:57 well, the little bit the window would
+00:31:59 only get resized by a little bit.
+00:32:02 Whereas if it was in the top of the top
+00:32:05 next to the folder tab, if you did that,
+00:32:08 the window would suddenly jump down to a
+00:32:09 smaller size.
+00:32:11 And people thought it was broken.
+00:32:14 They thought they they thought they had
+00:32:15 broken the computer.
+00:32:17 &gt;&gt; I've heard all sorts of other stories of
+00:32:19 why the scroll bar was on the right
+00:32:20 instead of the left, but
+00:32:22 that's uh
+00:32:24 interesting that that was the real
+00:32:25 reason.
+00:32:26 &gt;&gt; The real reason is so we'd have a place
+00:32:28 to put the grow icon.
+00:32:30 &gt;&gt; [laughter]
+00:32:31 &gt;&gt; Now, um there were issues about
+00:32:35 the direction of the scroll arrows.
+00:32:38 Let's say you're looking at a document
+00:32:40 and you want to see see more of what's
+00:32:43 later in the document, more of what's
+00:32:44 down below.
+00:32:46 There'd be an argument for pressing a
+00:32:48 down arrow to to to sort of move the
+00:32:51 viewer down, move the selection down, or
+00:32:53 move move my point of view down, right?
+00:32:57 But as you do that, the document has to
+00:32:59 slide up. So there's also an argument
+00:33:01 for pressing on a up arrow to make the
+00:33:03 document move up.
+00:33:06 So we were curious which, you know,
+00:33:08 which would be more obvious to to users.
+00:33:11 And initially, these arrows worked
+00:33:13 together. Instead of you Right, in this
+00:33:15 picture you're seeing an arrow at the
+00:33:17 bottom and an arrow at the top.
+00:33:19 They were right next to each other cuz
+00:33:21 then if you overshot a little, you could
+00:33:23 just reach back a little. They were like
+00:33:24 close to each other.
+00:33:26 Well, we did some user testing with the
+00:33:29 half-silvered mirror again.
+00:33:31 And we said we asked people to show us
+00:33:33 what was later in the document. And then
+00:33:35 we just looked to see which arrow did
+00:33:36 they go for.
+00:33:39 And
+00:33:40 it wasn't even 60/40. It was 50/50
+00:33:43 whether they went for the up arrow or
+00:33:44 the down arrow.
+00:33:47 &gt;&gt; [snorts]
+00:33:47 &gt;&gt; It wasn't until we moved the arrows
+00:33:49 apart from each other.
+00:33:52 This one down here and this one way up
+00:33:54 here, then they never made a mistake.
+00:33:57 It's the location of the arrows
+00:33:58 mattered, not the direction of the
+00:34:00 arrows.
+00:34:01 Now this had some bearing because it had
+00:34:03 to it also had to relate to um
+00:34:07 keys on the keyboard. You An up or a
+00:34:08 down arrow there does something.
+00:34:11 Now we we So we thought we got it right
+00:34:13 by moving them apart, but then we said,
+00:34:16 "Well, for advanced users, they can then
+00:34:18 they can move them back together for for
+00:34:20 convenience, for being able to reach
+00:34:21 them more easily."
+00:34:23 But it wasn't really until much later
+00:34:25 that the iPad came out where you are
+00:34:28 physically scrubbing on the surface with
+00:34:30 your finger
+00:34:31 that it became obvious that seeing
+00:34:34 what's later in the document
+00:34:37 should be a push up
+00:34:39 instead of
+00:34:41 you know, pointing down.
+00:34:42 So, even even when you do user testing,
+00:34:45 you have to kind of keep doing the user
+00:34:47 testing when the when the conditions are
+00:34:50 changed. When you're working a tablet
+00:34:51 where you're stroking it with your
+00:34:53 finger, stroking up and having the
+00:34:55 document move down just was backwards.
+00:34:58 It clearly that it it broke
+00:35:01 the tactile feel.
+00:35:04 Uh here was the first dialogue box. This
+00:35:07 thing across the whole width of the
+00:35:08 screen here that
+00:35:11 pops down there. So, what a dialogue box
+00:35:13 was is when you needed further
+00:35:15 parameters to something. You know, I
+00:35:17 want to
+00:35:19 &gt;&gt; [snorts]
+00:35:19 &gt;&gt; uh
+00:35:21 um
+00:35:23 I I
+00:35:24 I want to choose a color for the text.
+00:35:26 You got to show which color. Well, we
+00:35:27 don't have color on this display, but
+00:35:29 I want to you know, something like that.
+00:35:31 Now, the Lisa had dialogue boxes that
+00:35:33 went the full width.
+00:35:35 We made that a little more polished when
+00:35:37 it went to the Mac by making the
+00:35:39 dialogue boxes only occupy a portion of
+00:35:42 the screen. So, they didn't feel like
+00:35:44 they were kind of taking over.
+00:35:47 The original rationale for making the
+00:35:48 dialogue box the full width is that it
+00:35:51 felt like an extension of the menu bar.
+00:35:54 The menu bar, you had chosen a command
+00:35:57 and that command had further parameters
+00:35:59 to it. But, it just looked ugly compared
+00:36:02 to having a little
+00:36:04 uh
+00:36:06 a little sheet there with the choices
+00:36:09 and and some
+00:36:11 um yes and no buttons or something like
+00:36:12 that.
+00:36:15 Um
+00:36:19 We tried [snorts] putting rounded
+00:36:20 corners and shadows on on the pull-down
+00:36:23 menus.
+00:36:24 And
+00:36:26 we ended up backing off of that. One of
+00:36:28 the things that happened is when you had
+00:36:30 graphical menus that sort of like here's
+00:36:32 a
+00:36:33 these are texture patterns and though
+00:36:36 this is Sketchpad a prototype of what
+00:36:38 became MacPaint
+00:36:41 and when you would choose one of these
+00:36:43 texture patterns you choose it from one
+00:36:45 of the pull down menus here and all
+00:36:48 we've got a problem here the rounded
+00:36:50 corners mean kind of
+00:36:53 getting in the way there. So we decided
+00:36:55 it was it was sort of
+00:36:57 too heavy. We wanted it to the menus not
+00:37:00 to be so intrusive so we went we backed
+00:37:02 off from the
+00:37:04 rounded corners.
+00:37:06 Um
+00:37:07 At one point we tried something called
+00:37:10 the tray.
+00:37:11 So when you have multiple documents that
+00:37:13 you're working with how do you sort of
+00:37:15 quickly get back and forth between them
+00:37:17 and so you could in the title here this
+00:37:20 is Sketchpad and there's a little icon
+00:37:22 of a tray here you touch on that it
+00:37:24 would minimize. This is basically what
+00:37:27 later became minimize to the dock.
+00:37:29 All
+00:37:30 right
+00:37:31 this would minimize but it was available
+00:37:34 from this one little area
+00:37:36 [clears throat] here the
+00:37:37 the tray if you could see
+00:37:40 things that were out and things that are
+00:37:42 actually currently open would show with
+00:37:45 a check mark on them those that weren't
+00:37:47 open you could still like you want the
+00:37:49 calendar touch on it the calendar would
+00:37:50 come up.
+00:37:52 And I here's one of the names that the
+00:37:54 clipboard became the clipboard was the
+00:37:56 scrap for a while it was you know the
+00:37:58 wastebasket the scrap the you know
+00:38:00 various names for this place to put the
+00:38:02 the visible
+00:38:04 for a visible appearance of what's in
+00:38:07 the results of a cut or over copy.
+00:38:11 Um
+00:38:12 And instead the we used the tray instead
+00:38:15 of having these tabs on the desktop.
+00:38:20 It didn't last very long.
+00:38:22 Now,
+00:38:27 very often
+00:38:29 dogma gets in the way of common sense.
+00:38:33 And I'll give you an example of that. Uh
+00:38:35 Larry Tesler had a license plate "No
+00:38:38 Modes".
+00:38:40 Well, generally that's a good idea. Uh
+00:38:42 like in a in a word processor, it's a
+00:38:44 better just select some text and then
+00:38:46 say delete it or make it bold than to
+00:38:49 get into a deletion mode and
+00:38:51 run over the text with a machine gun
+00:38:53 saying, you know, whatever you have move
+00:38:54 your cursor over it deletes. That's
+00:38:56 that's That would be a deletion mode.
+00:38:58 And we were trying to avoid modes. But
+00:39:01 we kind of took it to extreme.
+00:39:03 When uh Rod Perkins was working on the
+00:39:06 the Lisa graphics editor,
+00:39:09 um
+00:39:10 you would stretch out a rectangle of
+00:39:12 selection, a marching ants rectangle,
+00:39:15 and then say put an oval in it. Uh
+00:39:18 or but you wouldn't get see the oval
+00:39:20 while you're stretching it out. Or you'd
+00:39:22 say stretch out a rectangle and put a
+00:39:23 line in it or or put a rectangle in it
+00:39:26 or and
+00:39:27 so I came in one day
+00:39:29 and I said, you know, this is just brain
+00:39:31 dead. If if you're
+00:39:34 if you're drawing something, you first
+00:39:36 pick up a crayon or you pick up a
+00:39:38 Sharpie or you pick up a pencil or you
+00:39:40 pick up an eraser
+00:39:41 and then you do a bunch of stuff with
+00:39:43 that eraser.
+00:39:44 And so you'd need to be in a mode. I
+00:39:47 thought the creation tool in graphics
+00:39:50 editing uh needed to be in a mode. But
+00:39:53 we wanted that mode to be in front of
+00:39:55 your face so it wouldn't be confusing.
+00:39:58 And so that's where the first tool
+00:39:59 palette came from. So this is a tool
+00:40:02 palette here where you could dip into
+00:40:04 horizontal lines and now anything you
+00:40:06 did with the mouse would make a
+00:40:07 horizontal line or dip into diagonal
+00:40:09 lines you could make diagonal lines or
+00:40:10 dip into rectangles or dip in and you
+00:40:12 could make text.
+00:40:14 And I I this in to the Lisa team
+00:40:17 and I sat down in front of Rod Perkins
+00:40:20 and
+00:40:22 I had him just try some stuff. Here, use
+00:40:24 this and dip and draw. Dip and drag.
+00:40:27 While you were dragging out a rectangle,
+00:40:29 you were seeing the rectangle.
+00:40:31 While you were dragging out a line, you
+00:40:33 were seeing the line.
+00:40:35 And
+00:40:36 um
+00:40:37 it did require that you be in a mode,
+00:40:38 but that mode was made visible by this
+00:40:41 tool palette that highlighted the one
+00:40:42 you're in.
+00:40:43 And uh
+00:40:46 the reaction, you know, there was a lot
+00:40:48 of, you know, uh forehead slapping. Duh,
+00:40:51 uh duh, of course, right? And people
+00:40:54 gathered around. There was a maybe a
+00:40:55 gather, maybe 20 people were gathered
+00:40:57 around looking at this and yeah, of
+00:40:59 course. And and so we we realized that
+00:41:03 our
+00:41:04 our dogma about no modes was causing us
+00:41:07 to be
+00:41:09 um blind to
+00:41:11 what
+00:41:13 you know, just uh
+00:41:16 um
+00:41:18 look
+00:41:19 we weren't thinking we're letting the
+00:41:22 the the dogma of no modes cause us not
+00:41:26 to design in a straightforward fashion.
+00:41:29 So, getting rid of uh
+00:41:32 you know, being in a mode for the
+00:41:35 graphics creation stroke um was
+00:41:38 that's the right way to do it.
+00:41:41 Now
+00:41:43 the Lisa desktop manager, what we called
+00:41:46 it the filer and um
+00:41:49 in the Macintosh, we call it the finder.
+00:41:51 Um
+00:41:53 it didn't have icons on the desktop and
+00:41:55 there was no drag and drop.
+00:41:57 And
+00:41:59 we were also really hustling to get out
+00:42:01 the door. This project was taking too
+00:42:03 long. Um
+00:42:05 we were in lockdown. At a certain point,
+00:42:08 we were locked down. We're we're not
+00:42:10 supposed to make any changes to the
+00:42:11 software, no feature changes. Just fix
+00:42:13 the damn bugs and get it out the door.
+00:42:16 And um
+00:42:18 and Dan Heller was working on the
+00:42:21 desktop manager and came to me and he
+00:42:24 said, "We have a problem here. People
+00:42:26 don't understand this What we had was we
+00:42:28 called the 20 questions filer." If you
+00:42:31 wanted to move a a document from one
+00:42:34 floppy to another or something like
+00:42:35 that, you'd have to sort of first go
+00:42:38 through this text-only
+00:42:40 hierarchical list of choices.
+00:42:43 And then
+00:42:44 switch over to me for a minute here.
+00:42:50 Okay, can you see me now? Okay. So, we
+00:42:53 had you'd have to type in what folder it
+00:42:55 was in what disk it was in and what
+00:42:57 folder it was in and which document and
+00:42:59 that would be the source. And then you
+00:43:00 do the same thing for the destination.
+00:43:02 Where did you want to put it?
+00:43:04 And Dan said, "We have to do something
+00:43:06 better than that. We have to do
+00:43:08 something where where people can
+00:43:09 understand it more easily." And he came
+00:43:11 to me and
+00:43:13 uh we started a skunk works project. Um
+00:43:16 we got Wayne Rosings, who was the
+00:43:19 engineering manager,
+00:43:21 uh we got his blessing to do this even
+00:43:23 though we were in lockdown.
+00:43:25 And he said, "But I don't want to
+00:43:27 demotivate everybody else on the troop
+00:43:29 on the team. I don't want them starting
+00:43:31 to add any new features. So, you guys
+00:43:33 have to do this at your your houses and
+00:43:35 you you have to still do the regular
+00:43:37 work you've been doing at Apple, but you
+00:43:38 know, on your own time at your home you
+00:43:40 can do this." So, a week and a half
+00:43:42 later we came in with a drag-and-drop
+00:43:45 uh interface for moving files around.
+00:43:48 Here were some of the original ideas
+00:43:50 about it.
+00:43:52 We said, "Well, what you know, what are
+00:43:54 the things we need to deal with? We need
+00:43:56 to deal with file drawers and the tray
+00:43:58 or or tray we had and and uh tools,
+00:44:01 that's what we call applications now."
+00:44:03 Um
+00:44:05 I didn't like application because it
+00:44:06 sounded like, you know, application of
+00:44:08 paint. I would have called it a software
+00:44:10 tool or a software program, but you
+00:44:13 know, Larry Tesler got to say on that,
+00:44:15 so they became apps.
+00:44:17 Um
+00:44:18 a diskette,
+00:44:20 uh a folder. Now we finally got the
+00:44:21 difference between folder and document.
+00:44:23 That a a document was something you
+00:44:25 wrote on, and a folder was container
+00:44:28 that you put documents into.
+00:44:30 Uh
+00:44:31 and then uh one of the first
+00:44:34 sort of
+00:44:35 prototypes, and this is just
+00:44:37 made in the graphics editor. So I didn't
+00:44:39 write any code for this, but this is in
+00:44:41 the Lisa graphics editor that now had a
+00:44:44 a a uh
+00:44:46 a tool palette. Um I drew one window
+00:44:49 here that showed kind of uh one level of
+00:44:52 the hierarchy. When you selected this
+00:44:54 folder that says Jeff Raskin,
+00:44:57 then it says exploded view of folder
+00:44:59 Jeff Raskin. This one below is looking
+00:45:02 at the contents of the one above. It's
+00:45:04 kind of like what later became
+00:45:07 uh
+00:45:08 what do they call it? Column view?
+00:45:09 Except that's only in text, but it's
+00:45:11 sort of the it's kind of one level of
+00:45:13 the column view. If you touch something
+00:45:15 here, that would move to the top, and
+00:45:16 you'd see more of what's in there.
+00:45:18 Uh this [clears throat] was just
+00:45:20 sketched out in the graphics editor as
+00:45:22 an as an idea. I didn't really didn't
+00:45:25 really make it. Um
+00:45:27 we uh we tried Here's a graphical
+00:45:30 diskette directory. We tried, "Okay,
+00:45:32 let's put the damn icons on the
+00:45:34 desktop."
+00:45:36 Now,
+00:45:37 remember this display was a black and
+00:45:40 white display. There were no gray
+00:45:41 scales. So even the desktop was a
+00:45:44 checkerboard of black and white. So
+00:45:47 it was a little tricky. Icons, if they
+00:45:50 landed on the even or odd uh
+00:45:53 pixel, they would draw differently.
+00:45:56 And so we had to uh sort of cheat a
+00:45:59 little and make the icons always go to
+00:46:02 uh to the even X
+00:46:04 &gt;&gt; [laughter]
+00:46:04 &gt;&gt; X X equals Y when you we're trying to
+00:46:07 drag one and actually grid it a little
+00:46:09 teeny bit so they wouldn't go weird when
+00:46:11 you drag them around. I had to add
+00:46:13 something to QuickDraw, a new primitive
+00:46:15 which was an icon. And an icon had not
+00:46:17 only it had one pixel map that was the
+00:46:21 the data
+00:46:23 and another pixel map was the mask. It
+00:46:25 says what's opaque and not opaque. So
+00:46:26 what's part of this and what what should
+00:46:28 show through.
+00:46:29 And here was my first sketched trash can
+00:46:33 here which had
+00:46:36 it has junk lying on the side. When it
+00:46:38 when it had stuff in it, the lid was a
+00:46:40 jar and even one version had animated
+00:46:43 flies but that was pretty quickly
+00:46:45 sanitized out.
+00:46:47 We were trying to you know, we wanted
+00:46:49 people in an office to use this thing so
+00:46:50 we were afraid of offending them with
+00:46:52 the animated
+00:46:54 flies. So
+00:46:56 but this was the first graphical
+00:46:57 diskette directory and the first use of
+00:46:59 drag and drop on the Lisa.
+00:47:01 Everywhere else, we hadn't really used
+00:47:04 drag and drop. So now you could drag a
+00:47:07 document into that diskette or you could
+00:47:11 shrink that diskette down and drag that
+00:47:13 to somewhere else. So that was the first
+00:47:15 graphical diskette directory.
+00:47:18 Uh here's an example of that hierarchy.
+00:47:21 You
+00:47:22 and this is where we introduced the
+00:47:24 double click.
+00:47:25 Uh double click on file or source and
+00:47:29 you'd a new window would come out that
+00:47:30 has the contents of that. And now we're
+00:47:33 using overlapping windows here
+00:47:35 and can go as deep as we wanted. We've
+00:47:38 got icons on the desktop. So all of this
+00:47:41 work happened in less than two weeks.
+00:47:44 And when we brought it in to show Wayne
+00:47:47 Rosing had made t-shirts for each of us
+00:47:50 that said Rosing's Rascals.
+00:47:52 These t-shirts were his way of saying
+00:47:55 Uh, sanctioned this work.
+00:47:57 Don't you Don't everybody else get ideas
+00:47:59 of doing a
+00:48:02 big user interface changes.
+00:48:05 Um,
+00:48:05 uh, but, we were we were allowed to make
+00:48:08 this change. So, that actually
+00:48:10 the Lisa this this happened oh, less
+00:48:13 than 6 months before Lisa shipped. And
+00:48:16 it was wasn't going to be drag and drop
+00:48:19 filing. That kind of got added late.
+00:48:22 Uh, it wasn't till years later
+00:48:25 um,
+00:48:27 somebody told me
+00:48:28 oh, by the way, the Xerox Star didn't do
+00:48:30 drag and drop. Oh, I didn't know that.
+00:48:33 &gt;&gt; [laughter]
+00:48:36 &gt;&gt; Sometimes the things you don't know or
+00:48:38 can be empowered. What when we visited
+00:48:42 when we visited Xerox Park and saw a
+00:48:44 demo of the Smalltalk system
+00:48:46 uh, we saw overlapping windows.
+00:48:49 And
+00:48:51 I think I didn't look carefully enough
+00:48:53 because I thought I saw them drawing
+00:48:56 into a non-rectangular area.
+00:48:58 When you have um,
+00:49:01 when you have multiple overlapping
+00:49:02 windows,
+00:49:03 you know, what
+00:49:06 one window might occlude another leaving
+00:49:09 this part needs to be drawn into.
+00:49:12 And what they were doing was actually
+00:49:15 was redrawing this this whole rectangle.
+00:49:19 And then redrawing this whole rectangle.
+00:49:21 So, there were a lot of flickering going
+00:49:22 on. But, I didn't know that. I didn't I
+00:49:25 guess I didn't pay well, good enough
+00:49:26 attention. I thought they were
+00:49:28 efficiently drawing into a
+00:49:29 non-rectangular area this L-shape here.
+00:49:32 So, I figured out how to do that.
+00:49:35 Uh, and uh, it was oh, 100 times faster
+00:49:39 than what the Siggraph core graphics
+00:49:41 things could do with polygon clipping. I
+00:49:44 I worked out a new scheme called
+00:49:45 regions.
+00:49:46 And of course, there's a story about
+00:49:48 that that I was in a car accident and
+00:49:50 bumped my head and got a retrograde
+00:49:52 amnesia and Steve Jobs came to the
+00:49:54 hospital and the first thing I said is
+00:49:56 don't worry, I still remember how
+00:49:57 regions work.
+00:50:00 Cuz I worked on the graphics primitives
+00:50:02 myself. I I
+00:50:04 found I couldn't write code at Apple.
+00:50:06 There were people buzzing around talking
+00:50:07 and I just I don't I needed like focus
+00:50:11 and so I wrote my code at home and would
+00:50:14 bring it in to others to show. I I met
+00:50:16 with other people but I couldn't
+00:50:18 actually write code while people were
+00:50:20 walking around.
+00:50:21 So I I was the only one that's uh
+00:50:25 that worked on QuickDraw or um
+00:50:28 it ended up I I ended up in order to do
+00:50:32 the overlapping windows, I ended up
+00:50:33 having to write the window manager, the
+00:50:35 event manager and the menu manager. Uh
+00:50:38 cuz the window manager has to kind of
+00:50:40 work in tandem with the graphics to do
+00:50:42 the right clipping to these L-shapes.
+00:50:45 Um
+00:50:47 &gt;&gt; So there is no Lisa supported output to
+00:50:50 covered windows while they were covered?
+00:50:54 &gt;&gt; I I can't quite hear your question.
+00:50:57 &gt;&gt; So originally the original Lisa and Mac
+00:51:00 supported output to covered windows
+00:51:02 while they were still covered?
+00:51:04 &gt;&gt; Supported output
+00:51:06 of what?
+00:51:07 &gt;&gt; Drawing graphics in the windows while
+00:51:08 they were still covered.
+00:51:11 &gt;&gt; Yes, they did.
+00:51:12 And I did that using the um the region
+00:51:15 clipping. I made it so you could draw
+00:51:17 into a behind window that only had a
+00:51:20 a piece of it showing and the graphics
+00:51:22 primitives
+00:51:24 the apps didn't know about the other
+00:51:25 windows but the graphics primitives
+00:51:27 would keep it from uh
+00:51:29 uh it would keep it within the visible
+00:51:31 region of that window. So each window
+00:51:33 had what was called a vis region as well
+00:51:36 as a clipping region that the app could
+00:51:38 use for its own purposes. And uh
+00:51:41 QuickDraw would uh
+00:51:44 uh make sure that the app couldn't get
+00:51:46 out of its window.
+00:51:47 Cool.
+00:51:49 &gt;&gt; Uh
+00:51:50 &gt;&gt; Yeah.
+00:51:51 What else do we have here? We're running
+00:51:52 out of Let me see. Um
+00:51:55 &gt;&gt; What about the
+00:51:56 &gt;&gt; some of the
+00:51:57 &gt;&gt; Yeah, the accelerators you were going to
+00:51:59 talk about the key
+00:52:01 assignments for the menus.
+00:52:03 &gt;&gt; Oh.
+00:52:05 Uh
+00:52:05 yeah, how did we end up with
+00:52:07 cut, paste, copy? Uh
+00:52:10 We have We have undo, cut, copy, paste
+00:52:14 on Z, X, C, V.
+00:52:16 And that was Initially, we were going to
+00:52:19 have on the keyboard
+00:52:21 we were going to have
+00:52:22 uh cut, paste, copy, undo, and redo
+00:52:26 keys, hard keys. And we ended up backing
+00:52:31 off from that. And so, we wanted to make
+00:52:34 them uh
+00:52:35 uh accessible.
+00:52:37 Um
+00:52:38 At first, uh all the commands were
+00:52:41 available only from the pull-down menus.
+00:52:44 And I went to visit um
+00:52:46 Doug Engelbart, and he showed me his
+00:52:48 Augment system. Now, [snorts] this is a
+00:52:50 system designed for professional
+00:52:52 knowledge workers, and it didn't matter
+00:52:55 that it took years to learn how to use
+00:52:57 it. Uh it gave them power. And he said,
+00:53:01 "As you're working on this user-friendly
+00:53:03 system,
+00:53:05 uh be careful in your desire to make it
+00:53:08 usable by somebody just walking up to
+00:53:10 it. Be careful to not lock out the power
+00:53:13 user.
+00:53:14 When somebody gets uh proficient at
+00:53:17 using this thing, you don't want to You
+00:53:18 don't want to slow them down."
+00:53:21 And he said, "A- As an example, he said,
+00:53:23 'Look how hard it is to learn to ride a
+00:53:25 bicycle.
+00:53:27 Uh but it's worth it.
+00:53:29 So, it Bicycles are not
+00:53:30 beginner-friendly.
+00:53:32 You crash a lot, and eventually you
+00:53:34 learn how to keep it balanced, but it's
+00:53:36 worth it because it really amplifies
+00:53:38 your leg muscles, and you can go much
+00:53:40 further than you could go walking.
+00:53:43 And so, with that in mind, I went home
+00:53:45 and that night I added the command keys
+00:53:48 onto the pull-down menus.
+00:53:50 So,
+00:53:51 uh when you pull down a menu over on the
+00:53:54 right, uh there were there were letters
+00:53:57 that you could use uh we put a keyboard
+00:54:00 a key on the on the keyboard uh
+00:54:03 the command key. If you hold command
+00:54:06 down and then type that letter, then it
+00:54:08 would uh be a shortcut for doing that
+00:54:10 menu. How we specifically ended up with
+00:54:13 ZXCV was because we wanted them to be
+00:54:17 um
+00:54:17 on the left hand cuz your right hand
+00:54:19 typically for most people are
+00:54:21 right-handed and typically your right
+00:54:22 hand is on the mouse.
+00:54:24 Your left thumb could go on the command
+00:54:26 key and then the keys that were easy to
+00:54:28 reach are those that were right adjacent
+00:54:30 to it, ZXCV.
+00:54:32 And uh
+00:54:33 C was sort of a natural for copy.
+00:54:36 V sounded like an insertion, you know,
+00:54:39 it looked like a editor's mark for
+00:54:40 insert here. So, that was uh
+00:54:43 uh that was uh paste. And X sounded like
+00:54:46 a little exit out, that's cut. And
+00:54:49 command Z was was for
+00:54:52 we use that for undo and it didn't have
+00:54:53 a mnemonic, it just was uh
+00:54:56 those four [clears throat] characters
+00:54:57 were the easiest ones to reach.
+00:55:00 Um
+00:55:02 &gt;&gt; Was the command key uh was the glyph on
+00:55:04 the keyboard at the time?
+00:55:06 &gt;&gt; What was the picture on the keyboard? Do
+00:55:07 you mind if
+00:55:08 &gt;&gt; Yeah, we already had the command key on
+00:55:10 the keyboard, but it wasn't linked up to
+00:55:11 the menus and we didn't we weren't sure
+00:55:14 exactly how we were going to use it.
+00:55:16 Um and it it actually was an Apple logo.
+00:55:20 And later when we did the Mac, uh Steve
+00:55:23 Jobs hated abusing the Apple logo by
+00:55:26 using it for that function. So, he asked
+00:55:29 Susan Kare to come up with an icon
+00:55:33 uh for for command or feature. And the
+00:55:36 little cloverleaf uh
+00:55:38 freeway interchange symbol that that she
+00:55:41 chose came from a finished map and it
+00:55:44 was a symbol for
+00:55:46 an outstanding feature like a
+00:55:49 uh oh maybe there's a a statue here or a
+00:55:52 park here or you know something like
+00:55:54 that. So she sort of used feature and I
+00:55:59 you know and for a while the Lisa
+00:56:01 actually had both the Apple and the
+00:56:03 cloverleaf on it. Um
+00:56:07 it that's symbol never
+00:56:09 really worked for me.
+00:56:12 &gt;&gt; [snorts]
+00:56:13 &gt;&gt; But we definitely wanted you see
+00:56:14 software before this
+00:56:17 you would have commands in the text so
+00:56:19 you'd be
+00:56:21 you'd be typing and some letter would be
+00:56:24 part of you know
+00:56:26 the
+00:56:27 the per per per perform a function and
+00:56:30 having a command key allowed us to
+00:56:33 separate those out. With command key
+00:56:35 down now whatever you type is trying to
+00:56:37 perform some function.
+00:56:40 Um
+00:56:41 and so we already had the command key
+00:56:44 there but we hooked it up to the
+00:56:46 pull-down menus
+00:56:48 by putting them over on the right with a
+00:56:50 letter and that made it so
+00:56:53 at least it was in front of you every
+00:56:54 time you chose it manually then you
+00:56:56 would see it and you could learn
+00:56:58 oh yeah we can use you know command C
+00:57:01 for undo.
+00:57:03 Um see what else I have for you. Oh
+00:57:06 uh
+00:57:07 QuickDraw
+00:57:09 could do
+00:57:17 could draw these different things
+00:57:19 and
+00:57:22 because we didn't have
+00:57:25 we didn't have PostScript or anything
+00:57:26 like that at the time. Today when we we
+00:57:29 when an application prints they
+00:57:32 generally image in a structured form to
+00:57:34 a postscript file and later another
+00:57:37 process reads the postscript file and
+00:57:40 and um
+00:57:41 and generates
+00:57:47 sending it to a printer. We didn't have
+00:57:49 that. So, what we did um
+00:57:51 we made uh uh made in QuickDraw a sort
+00:57:54 of journaling system called pictures and
+00:57:56 you could say open picture, do a bunch
+00:57:58 of drawing, and close picture. And that
+00:58:00 would put uh that would make a very
+00:58:02 compact representation of uh uh
+00:58:05 um
+00:58:06 logical representation of the things
+00:58:08 that were being drawn in that picture.
+00:58:11 And then when
+00:58:13 an application was asleep,
+00:58:16 um cuz the Lisa was really slow and it
+00:58:19 wasn't really multitasking like they
+00:58:21 said it was. When an application was
+00:58:23 dead, it it really couldn't draw. You
+00:58:25 want to be able to move the windows
+00:58:26 around. So, each window had uh a picture
+00:58:30 associated with it, one of these
+00:58:32 structured representation of the
+00:58:33 contents of the window, and that would
+00:58:35 allow us to for to redraw the contents
+00:58:38 of the window without waking up the
+00:58:39 application.
+00:58:41 Uh our process swapping was really slow.
+00:58:43 It might have been, you know, if you
+00:58:44 were to drag a window around and it
+00:58:46 doesn't redraw for 10 or 15 seconds,
+00:58:49 that wasn't acceptable. So, putting
+00:58:51 these pictures and then we used the
+00:58:52 pictures also for the printing
+00:58:54 architecture.
+00:58:56 Uh the printing architecture
+00:58:59 Oh, it's Here's a Okay, this is a funny
+00:59:01 one. Um
+00:59:06 Stop sharing here.
+00:59:08 Uh a little before the Lisa was about to
+00:59:10 ship.
+00:59:12 Uh the engineering manager, Wayne
+00:59:14 Rosing, got an error message
+00:59:17 that says
+00:59:18 the Lisa print manager has {slash} is
+00:59:21 up.
+00:59:25 So, he was really upset about that
+00:59:26 because this almost went out the door.
+00:59:28 And Steve Jobs Jobs got a big reprimand
+00:59:31 reprimand for that, and it instigated a
+00:59:35 a buddy system where every piece of code
+00:59:38 had to be walked through by two people
+00:59:40 and signed off.
+00:59:42 And that was actually the first time
+00:59:44 that anybody else had really seen the
+00:59:46 QuickDraw and
+00:59:48 um
+00:59:49 uh window manager and event manager menu
+00:59:51 manager code. I had been writing them
+00:59:55 myself,
+00:59:56 and uh
+00:59:57 I got somebody else to walk through me
+00:59:59 through with me.
+01:00:00 I'm pleased to say that the event
+01:00:02 manager, window manager, menu manager
+01:00:04 were handed off to Andy Hertzfeld for
+01:00:06 the Macintosh ROM, and he recoded in in
+01:00:09 assembly just for size, not for There's
+01:00:11 no performance issues there. Uh and I
+01:00:15 guess I'm very proud that he didn't have
+01:00:17 to come back to me with any questions.
+01:00:19 My code was pretty well documented.
+01:00:22 Um
+01:00:24 Now, what do you think about here for
+01:00:25 you?
+01:00:27 Uh
+01:00:28 Yeah, I think this is pretty sure.
+01:00:30 Okay, that's what I have for you on
+01:00:33 this all right.
+01:00:35 Uh questions?
+01:00:40 You're all writing software, right?
+01:00:44 What kind of questions do you run into?
+01:00:52 Nobody?
+01:00:54 &gt;&gt; Uh I have a question about the spouses.
+01:00:56 &gt;&gt; Okay.
+01:00:56 &gt;&gt; Um so, you said you tested
+01:00:58 [clears throat]
+01:00:59 on the spouses of the employees. Um did
+01:01:02 they go through every single version and
+01:01:04 then they like and they like get the
+01:01:05 gist of it as they went through or they
+01:01:07 were like the same people or keep doing
+01:01:09 the same testing or were the versions
+01:01:11 were different or did you find another
+01:01:13 like group of spouses and
+01:01:16 &gt;&gt; We used lots of testers.
+01:01:18 Um
+01:01:19 we would use we'd bring in one one
+01:01:22 subject and run a bunch of tests on them
+01:01:25 and then they were they were done and we
+01:01:27 bring in somebody else and and
+01:01:29 um
+01:01:31 I
+01:01:31 I you know you can find out most of what
+01:01:34 you're going to find out in the first
+01:01:36 five testers. You don't need 50 testers
+01:01:39 to find out
+01:01:41 if something like don't, right?
+01:01:43 Um
+01:01:44 a lot of what you're going to find
+01:01:45 you'll find really I think in the first
+01:01:47 five testers. But what you have to have
+01:01:50 is
+01:01:51 um
+01:01:52 the humility to realize that it's not
+01:01:55 their problem.
+01:01:57 It's yours.
+01:01:58 You wrote the software they don't
+01:02:00 understand it. It's not that they're
+01:02:02 stupid. It's that you have misled them.
+01:02:05 And you have to figure out a way to not
+01:02:07 mislead them. So yeah, we used a lot of
+01:02:09 testers but we used each one we'd run
+01:02:13 different things through and then we'd
+01:02:15 let them go.
+01:02:17 And try to try to try to have mostly
+01:02:19 beginning users that were you know
+01:02:21 approaching this without a lot of
+01:02:24 previous experience.
+01:02:26 &gt;&gt; And um
+01:02:27 sorry.
+01:02:28 And also like
+01:02:30 this is irrelevant from the first
+01:02:31 question but what was like your biggest
+01:02:32 joy when you were making making those
+01:02:38 &gt;&gt; Um
+01:02:40 &gt;&gt; What would be?
+01:02:46 &gt;&gt; Uh
+01:02:47 &gt;&gt; [sighs]
+01:02:49 &gt;&gt; I was pretty excited when I moved the
+01:02:51 menus to the top of the screen and
+01:02:53 suddenly it just clicked. Like okay, we
+01:02:56 have the full width, the full height,
+01:02:58 there's this kinesthetic reaching over
+01:03:00 for this place. Uh the the pull down
+01:03:03 menus moving to the top of the screen uh
+01:03:06 I
+01:03:07 I thought yeah, this is going to work.
+01:03:12 &gt;&gt; Um I have I have a question about
+01:03:14 HyperCard.
+01:03:16 &gt;&gt; Yeah.
+01:03:17 &gt;&gt; What was the impetus for that and like
+01:03:20 how did what
+01:03:22 the
+01:03:24 the motivation to like do that because
+01:03:26 it was kind of odd thing at the time. I
+01:03:34 &gt;&gt; [snorts]
+01:03:43 &gt;&gt; How many of you How many of you guys
+01:03:44 have done a psychedelic?
+01:03:50 No hands.
+01:03:53 In 1985, I swallowed a teeny fleck of
+01:03:55 gelatin containing a medium dose of LSD.
+01:03:59 And I spent most of the night sitting on
+01:04:01 a concrete park bench outside my home in
+01:04:04 Los Gatos, California.
+01:04:06 I gazed up at a hundred billion
+01:04:07 galaxies, each with a hundred billion
+01:04:09 stars, and each star a giant
+01:04:12 thermonuclear fusion reaction as
+01:04:14 powerful as our sun.
+01:04:18 And for the first time in my life, I
+01:04:20 knew deep down inside that we're not
+01:04:22 alone.
+01:04:23 I knew that life on planet Earth is not
+01:04:25 the only pocket of consciousness in the
+01:04:27 universe, and likely not the most
+01:04:29 advanced. But we still have a role to
+01:04:31 play in the unfolding drama of creation.
+01:04:34 It seemed to me that the universe is in
+01:04:36 a process of coming alive. Consciousness
+01:04:39 is blossoming and propagating to
+01:04:40 colonize the universe.
+01:04:42 And life on Earth is one of many bright
+01:04:45 spots in the cosmic birth of
+01:04:46 consciousness.
+01:04:48 But the stars are separated by enormous
+01:04:50 distances of darkness and vacuum, which
+01:04:52 may hinder communication between them.
+01:04:55 I lowered my gaze and saw the street
+01:04:57 lamps below glowing brightly, each
+01:05:00 casting a pool of light, but surrounded
+01:05:02 by darkness before the next lamp.
+01:05:04 As above, so below.
+01:05:07 The street lamps reminded me of bodies
+01:05:09 of knowledge, gems of discovery and
+01:05:11 understanding, but separated from each
+01:05:13 other by distance and different
+01:05:15 languages.
+01:05:16 Poets, artists, musicians, physicists,
+01:05:19 chemists, biologists, mathematicians,
+01:05:21 and economists all have separate pools
+01:05:23 of knowledge, but are hindered from
+01:05:25 sharing and finding the deeper
+01:05:26 connections.
+01:05:28 My vision distorted by thick eyeglasses,
+01:05:31 I witnessed the curvature of the Earth's
+01:05:33 horizon, and I felt the pull of gravity
+01:05:35 toward its center, such that every one
+01:05:38 of us is standing at the very apex.
+01:05:41 Each of us stands at the top of planet
+01:05:43 Earth, and each of us is a leader or
+01:05:46 captain of the blue marble team.
+01:05:50 How could I help?
+01:05:52 By focusing on the weak link. If I were
+01:05:55 captain of a soccer team, I'd look for
+01:05:57 the weak link and work on it. If the
+01:06:00 goalie was letting too many through, I
+01:06:02 would spend extra practice time with
+01:06:03 him, and the whole team would prosper.
+01:06:07 It occurred to me that the weak link for
+01:06:09 the blue marble team is wisdom.
+01:06:12 Humanity has achieved sufficient
+01:06:13 technological power to change the course
+01:06:15 of life and the entire global ecosystem,
+01:06:19 but we seem to lack the perspective to
+01:06:21 choose wisely between alternative
+01:06:22 futures.
+01:06:24 I was young, without much life
+01:06:26 experience or wisdom myself.
+01:06:29 Knowledge, it seemed to me, consists of
+01:06:31 the how connections between pieces of
+01:06:33 information. The cause and effect
+01:06:36 relationships. How does this action
+01:06:38 bring about that result?
+01:06:39 Science is a systematic attempt to
+01:06:41 discover the how connections.
+01:06:44 Wisdom, it seemed to me, was a step
+01:06:46 further removed. The bigger perspective
+01:06:49 of the why connections between pieces of
+01:06:51 knowledge. Why, for reasons ethical and
+01:06:54 aesthetic, should we choose one future
+01:06:55 over another?
+01:06:57 I thought if we could encourage sharing
+01:06:59 of ideas between different areas of
+01:07:01 knowledge, perhaps more of the bigger
+01:07:04 picture would emerge, and eventually
+01:07:06 more wisdom might develop. Sort of a
+01:07:08 trickle-up theory of information leading
+01:07:11 to knowledge leading to wisdom.
+01:07:14 This was the underlying inspiration for
+01:07:16 HyperCard, a multimedia authoring
+01:07:18 environment that empowered
+01:07:20 non-programmers to share ideas using new
+01:07:23 interactive media called HyperCard
+01:07:25 stacks.
+01:07:26 Each card in a HyperCard stack included
+01:07:28 graphics, text, interactive buttons, and
+01:07:32 links that took you to another card or
+01:07:33 stack.
+01:07:35 Built-in painting tools, drag-and-drop
+01:07:37 authoring with a library of prefab
+01:07:39 buttons and fields,
+01:07:41 and simple event-based scripting made
+01:07:43 HyperCard flexible and easy to use.
+01:07:46 It took a lot of hard work and a
+01:07:48 dedicated team to complete this mission.
+01:07:50 Apple shipped HyperCard in August 1987
+01:07:54 and included it free with every Mac, so
+01:07:57 any user could create and share
+01:07:58 HyperCard stacks.
+01:08:00 Many creative people expressed their
+01:08:02 ideas and passions, and several million
+01:08:04 interactive HyperCard stacks were
+01:08:06 created.
+01:08:08 HyperCard was a precursor to the first
+01:08:10 web browser, except chained to a hard
+01:08:12 drive before the World Wide Web.
+01:08:15 Six years later, Mosaic was introduced,
+01:08:18 influenced by some of the ideas in
+01:08:20 HyperCard and indirectly by an inspiring
+01:08:23 LSD experience.
+01:08:26 So, that's
+01:08:29 honest, that's where the idea for
+01:08:31 HyperCard came from.
+01:08:33 And uh
+01:08:35 and I
+01:08:37 I'm not like advocating that every
+01:08:39 software designer should go out and take
+01:08:41 LSD, but
+01:08:42 &gt;&gt; [clears throat]
+01:08:42 &gt;&gt; it worked for me.
+01:08:44 &gt;&gt; Can you talk about some of the
+01:08:45 interaction techniques in HyperCard and
+01:08:47 the HyperTalk language, why it was
+01:08:50 English-like and
+01:08:51 &gt;&gt; Uh
+01:08:51 &gt;&gt; pop-up menus and
+01:08:53 &gt;&gt; Well, the design goal on the HyperTalk
+01:08:55 language just was to make it readable,
+01:08:58 not necessarily writable, but readable
+01:09:00 to a non-programmer. If you open up and
+01:09:02 it was all open source. You know, you
+01:09:04 you got a HyperCard stack, you could
+01:09:07 open up a button and see it says on
+01:09:09 mouse up go to next card.
+01:09:11 Um it was designed so that somebody who
+01:09:13 wasn't a programmer could look at this
+01:09:17 and see how they could modify it for
+01:09:19 their own needs. Could could tweak it
+01:09:21 and write their own. Um
+01:09:24 and uh
+01:09:25 the general notion, I think people think
+01:09:28 it was object-oriented. I think actually
+01:09:30 I think of it as more event-based.
+01:09:33 Uh when people think about like
+01:09:36 programmers think if then else.
+01:09:39 But
+01:09:40 pe- non-programmers think action
+01:09:43 reaction. You poke it here, it does
+01:09:45 this. You know, you pet the cat, it
+01:09:47 purrs. You you you
+01:09:50 push the cat, it scratches you.
+01:09:52 &gt;&gt; [laughter]
+01:09:53 &gt;&gt; So instead of having if then else
+01:09:55 things, we just have buttons that do
+01:09:57 something when you poke them.
+01:09:59 Um
+01:10:00 I worked with Dan Winkler on the
+01:10:03 HyperTalk language.
+01:10:05 Uh I did most of the specifying and he
+01:10:07 did most of the implementing, which was
+01:10:09 the harder part. Um but I I wanted it to
+01:10:12 be
+01:10:13 sort of like you could look at it and
+01:10:15 sort of get what it did uh by looking at
+01:10:18 it. Um
+01:10:22 Uh I you know, uh HyperCard initially
+01:10:24 was uh called um WildCard. It was
+01:10:27 supposed to be like this this uh you
+01:10:29 know, ace up your sleeve. You could you
+01:10:30 could uh
+01:10:32 you could write software without having
+01:10:33 to be a programmer, without having to
+01:10:35 have a compiler, linker, code generator,
+01:10:37 all that stuff. Uh it had high-level
+01:10:40 structures that saved you a lot of work.
+01:10:42 Like when you just dragged and dropped a
+01:10:44 field there,
+01:10:45 you could type into the field and close
+01:10:47 the stack and it would stay there. It
+01:10:48 would be there. So all of that
+01:10:50 persistent memory stuff was handled for
+01:10:52 you. So you weren't dealing with uh as a
+01:10:55 as a programmer, you know, you would
+01:10:56 have to read and write your state out to
+01:10:58 a disk or something.
+01:11:00 Uh
+01:11:01 I wanted to make it In fact, one of the
+01:11:03 criteria I had is uh
+01:11:05 you should be able to unplug the
+01:11:07 computer
+01:11:08 and lose no more than a few seconds
+01:11:10 worth of work.
+01:11:12 And that
+01:11:13 So, what I did for that was to always
+01:11:15 trickle a journal out of
+01:11:18 uh what's happening and make it so that
+01:11:21 there is sort of transaction-based.
+01:11:23 If you didn't If you Here's the
+01:11:25 beginning of the transaction, and here's
+01:11:26 the end. If you don't see the end, then
+01:11:28 the beginning didn't happen. So, you'll
+01:11:30 always have a consistent state. Uh you
+01:11:32 never have half of an edit operation
+01:11:35 because the power got blown uh the power
+01:11:37 plug got blown.
+01:11:38 &gt;&gt; So, the
+01:11:38 &gt;&gt; Uh this is partly because the the
+01:11:40 HyperCard stacks needed to be big. You
+01:11:43 needed to be able to
+01:11:44 like uh somebody puts um
+01:11:47 the Old and New Testament into it as a
+01:11:49 HyperCard stack. Now, we're talking
+01:11:51 about a small computer that doesn't have
+01:11:53 that much RAM.
+01:11:55 Um HyperCard did require the the
+01:11:58 1 MB Mac at that time.
+01:12:01 Uh
+01:12:02 but uh
+01:12:03 in order I I I figured out a way with
+01:12:06 hint bits and stuff like that that you
+01:12:08 could start at Genesis and search for
+01:12:11 Jesus wept, which doesn't occur until
+01:12:13 the New Testament in John,
+01:12:15 uh and it will find it in 8 seconds on
+01:12:17 that that slow computer.
+01:12:21 One of the mistakes we made in the Lisa
+01:12:23 was opening a document,
+01:12:25 doing editing,
+01:12:27 hoping the computer doesn't crash, and
+01:12:30 and then saving the document. How many
+01:12:32 times have you heard somebody say, "Oh
+01:12:35 I did all this work and I forgot
+01:12:36 to save it." That's just a mistake. It
+01:12:39 should not have been done that way. It
+01:12:40 should have been done as a journal
+01:12:45 As you're making operations, it's
+01:12:47 trickling edits out to an edit file. At
+01:12:49 some point, you may want to consolidate
+01:12:51 and say, "Well, call that version so and
+01:12:53 and and and state it that way, but uh
+01:12:56 this notion of opening a document into
+01:12:58 RAM, editing it there, and saving it out
+01:13:01 to disk later wasn't practical for
+01:13:04 something that could have uh
+01:13:07 a huge I mean, HyperCard stacks had all
+01:13:09 32-bit addressing. There's no way that I
+01:13:11 mean, they could have been 4 GB big, and
+01:13:13 nobody had 4 GB of RAM back in those
+01:13:16 days.
+01:13:17 Uh HyperCard was intended to be called
+01:13:19 WildCard, but uh
+01:13:22 unfortunately, Apple was in a lawsuit
+01:13:24 with a company that made a card that
+01:13:25 went into the Apple II computer that
+01:13:27 defeated copy protection. It it it did
+01:13:30 nibble to nibble copy, and Apple
+01:13:33 um
+01:13:34 really had to fight that because all of
+01:13:36 software writers for Apple II would lose
+01:13:39 they wouldn't be able to sell their
+01:13:40 software. We'd sell one copy, and then
+01:13:42 somebody would pirate it. So, in order
+01:13:45 to get the name WildCard, uh they would
+01:13:47 have had to uh settle that lawsuit, and
+01:13:49 they were not willing to. So, Chris
+01:13:51 Espinosa named it HyperCard because of
+01:13:54 the feature of linking uh from from one
+01:13:57 card to another uh like uh Ted Nelson's
+01:14:00 hypertext.
+01:14:02 Uh
+01:14:03 What were your other questions?
+01:14:05 &gt;&gt; I just wanted the um the way it refills
+01:14:08 the same screen instead of popping up
+01:14:11 new windows. Uh so, it was really useful
+01:14:14 as a prototyping or, you know, pretend
+01:14:16 to animate, things like that.
+01:14:19 &gt;&gt; I wanted to uh
+01:14:21 I wanted the app to have full access to
+01:14:23 the screen. The whole thing. So, there
+01:14:26 were even visual effects that would
+01:14:27 transition. You could say set a visual
+01:14:29 effect, and then go to this card. And
+01:14:31 what would happen is it would image the
+01:14:34 new screen off screen,
+01:14:36 and then blend it on if that was the
+01:14:38 animation or or Venetian blind it on or
+01:14:41 there was a, you know, a whole list of
+01:14:42 animations. Um I wanted to be able to to
+01:14:45 to to use the whole
+01:14:48 Um
+01:14:48 So, you could use it I mean, people used
+01:14:50 it for things that didn't look like
+01:14:52 programs. They used it also for
+01:14:53 prototyping. One of my favorite stacks
+01:14:56 that came out fairly early was uh the
+01:14:58 Mist uh software that that uh Robin and
+01:15:02 Rand Miller made using HyperCard. Um
+01:15:05 Um it was an adventure game that you
+01:15:07 could uh go and travel around. And
+01:15:09 again, adventure is a matter of you
+01:15:12 click here, it goes there. You click
+01:15:13 there, it goes there.
+01:15:15 Um so,
+01:15:17 um
+01:15:19 I think HyperCard was successful in
+01:15:22 uh
+01:15:24 enabling
+01:15:25 passionate people to express themselves.
+01:15:29 And I always thought it was easier to
+01:15:31 give programming ability to someone with
+01:15:34 a passion than take a programmer and try
+01:15:36 to instill passion.
+01:15:38 Somebody's got a lifelong interest in in
+01:15:41 um
+01:15:41 classical music. If you can empower them
+01:15:44 to express uh in an interactive form,
+01:15:47 uh you'll get something
+01:15:49 um bursting forth out out of that that
+01:15:51 that person wasn't in empowered to
+01:15:53 before.
+01:15:54 I would say that
+01:15:56 of the 12 years I spent at Apple
+01:15:58 Computer,
+01:16:00 what I did was make tools to empower
+01:16:02 creative people. That's really a sort of
+01:16:04 summary of what I was trying to do is
+01:16:06 uh
+01:16:07 empower creative people to express
+01:16:09 themselves.
+01:16:11 Where whether it's
+01:16:13 MacPaint or
+01:16:14 HyperCard.
+01:16:17 Now I Now I uh many years later I do
+01:16:19 PhotoCard. I print and mail custom
+01:16:22 postcards for people so they can they
+01:16:24 can um
+01:16:26 uh
+01:16:26 express their relationship in a way that
+01:16:29 endures. I The postcard on the
+01:16:32 on the on the uh fridge uh
+01:16:35 reminds them uh has an ongoing presence.
+01:16:42 &gt;&gt; One more question?
+01:16:43 &gt;&gt; Um so, like I'm really interested in the
+01:16:45 first generation of Apple icons. And how
+01:16:48 was your collaboration with uh Susan
+01:16:50 Kare?
+01:16:52 Um
+01:16:53 the icons creation.
+01:16:55 &gt;&gt; Did you hear?
+01:16:56 &gt;&gt; Uh something about the first generation
+01:16:58 of iPhones and about collaborating with
+01:17:00 Susan Kare.
+01:17:01 &gt;&gt; No,
+01:17:02 iPhone icons.
+01:17:03 &gt;&gt; Icons.
+01:17:04 &gt;&gt; Yeah.
+01:17:05 &gt;&gt; Uh
+01:17:06 Susan Kare was very gifted. It was a
+01:17:08 pleasure working with her. Um
+01:17:11 she could take a little 32 pixel by 32
+01:17:14 pixel icon and actually express
+01:17:16 something in it. Um when I was working
+01:17:18 on MacPaint, uh she was particularly
+01:17:21 valuable because I would give her early
+01:17:23 versions and then
+01:17:26 I just watch her work.
+01:17:27 And I just kind of I
+01:17:30 uh not direct her and not ask her
+01:17:33 questions, but just watch and see how
+01:17:35 she used it and I'd realize, "Oh,
+01:17:38 this thing and this thing and this thing
+01:17:40 are really subsets of that. What she
+01:17:42 needs is fat bits, you know? Or um
+01:17:46 So, I like working with her. Um
+01:17:50 and she's a very creative person. Uh the
+01:17:53 Mac team was lucky to have her have her
+01:17:55 on. I like the icon of me that she did
+01:17:58 that she actually made. I had a mustache
+01:17:59 back then and
+01:18:01 uh a little more hair than I do now and
+01:18:03 she managed to make a little 32 by 32
+01:18:06 pixel icon that actually is recognizable
+01:18:08 as me.
+01:18:10 Uh
+01:18:10 so, I like working with her.
+01:18:12 When the first iPhone came out,
+01:18:15 um it was
+01:18:17 announced long before it was available.
+01:18:20 And so, I made a little wooden prototype
+01:18:22 of it and carried in my pocket all the
+01:18:25 time. I wanted the kinesthetic feel of
+01:18:28 what is it going to be like if I had the
+01:18:29 internet in my pocket.
+01:18:31 And that's actually what um
+01:18:34 made me decide I wanted to do Photo
+01:18:36 Card, the the postcard app.
+01:18:39 So, I think uh
+01:18:43 having the having the internet in your
+01:18:45 pocket
+01:18:46 it's kind of like
+01:18:48 the value of a phone
+01:18:50 isn't the receiver.
+01:18:52 It's the network. It's the people on the
+01:18:53 other end that you can be in touch with.
+01:18:56 And the the the iPhone
+01:19:00 uh one of the things that I felt is
+01:19:02 finally, right? Uh we at General Magic I
+01:19:05 left Apple after 12 years and I
+01:19:07 co-founded a company called General
+01:19:09 Magic. We wanted to make personal
+01:19:10 communicators that would be intimate
+01:19:13 devices with you all the time. Apple was
+01:19:16 making computers and they're not
+01:19:17 interested in making uh consumer
+01:19:19 electronic devices. They they
+01:19:22 uh wished us well and spun us out, but
+01:19:25 they weren't interested in in um
+01:19:28 what we were we wanted to do something
+01:19:30 smaller that would be in your pocket and
+01:19:31 with you all the time.
+01:19:33 And we failed. We really the the the
+01:19:36 components were too expensive. The uh
+01:19:38 there wasn't a good capacitive touch
+01:19:40 sensing that you could do a gentle
+01:19:42 swipe. Um the
+01:19:44 um
+01:19:46 and the meteoric rise of the internet
+01:19:48 drew the attention away from it and all
+01:19:50 our partners kind of went to work on the
+01:19:52 internet and but they were right to do
+01:19:54 so. I think we were just ahead of our
+01:19:56 time.
+01:19:57 Uh
+01:19:57 I'm pleased to see that some of the
+01:20:00 ideas that we had bore fruit in the long
+01:20:03 run and and that's really what I saw in
+01:20:05 the first iPhone was, "Hey, somebody's
+01:20:08 finally done the personal communicator."
+01:20:12 &gt;&gt; Okay, uh we have to give up the room uh
+01:20:14 cuz another class is
+01:20:18 Thanks very much.
+01:20:20 &gt;&gt; Thank you.
+01:20:20 &gt;&gt; Bye-bye.

@@ -1,0 +1,17 @@
+# Bill Atkinson's guest lecture to Brad Myers's Interaction Techniques class, Carnegie Mellon, 4 February 2019.
+talk:
+  speaker: Bill Atkinson
+  title: "Guest lecture: the Lisa, the Macintosh, MacPaint and HyperCard"
+  date: 2019-02-04
+  venue: "05-440/05-640 Interaction Techniques, Carnegie Mellon University (Brad Myers)"
+  moments:
+    - { at: "1:03:43", what: "'How many of you guys have done a psychedelic?': the 1985 LSD night that led to HyperCard" }
+sources:
+  - { kind: cmu, page: "https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html", file: "https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill-Atkinson-2019-Feb-04_default.mp4", size: 391807065, checked: 2027-01-01, there: true }
+  - { kind: cmu-photos, page: "https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/", what: "his Lisa development polaroids", checked: 2027-01-01, there: true }
+mirrors:
+  - { kind: youtube, url: "https://www.youtube.com/watch?v=tjjyTjIU5QQ", title: "Bill Atkinson 2019 Feb 04", checked: 2027-01-01, there: true }
+captions:
+  drafts:
+    - { from: youtube-auto, file: youtube-auto.vtt, text: youtube-auto.txt }
+  proofread: false

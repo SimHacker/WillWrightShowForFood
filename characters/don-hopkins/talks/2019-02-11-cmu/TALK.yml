@@ -1,0 +1,16 @@
+# Don Hopkins's guest lecture (by Skype) to Brad Myers's Interaction Techniques class, Carnegie Mellon, 11 February 2019.
+talk:
+  speaker: Don Hopkins
+  title: "Pie menus"
+  date: 2019-02-11
+  venue: "05-440/05-640 Interaction Techniques, Carnegie Mellon University (Brad Myers)"
+  moments:
+    - { at: "37:12", what: "'Have any of you ever used... HyperCard?', the week after Bill Atkinson's psychedelic question" }
+sources:
+  - { kind: cmu, page: "https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html", file: "https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Don-Hopkins-2019-Feb-11_default.mp4", size: 453901022, checked: 2027-01-01, there: true }
+mirrors:
+  - { kind: youtube, url: "https://www.youtube.com/watch?v=c85i5SzHIpY", title: "Don Hopkins' 11 Feb 2019 Pie Menu Presentation to Brad Myers' User Interface Students at CMU", checked: 2027-01-01, there: true }
+captions:
+  drafts:
+    - { from: youtube-auto, file: youtube-auto.vtt, text: youtube-auto.txt }
+  proofread: false
