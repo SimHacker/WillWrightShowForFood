@@ -70,6 +70,12 @@ you pass through. A performer improvises inside each stage, to the music
 journal that can be scrubbed and taken over at any point ([below](#scrubbing-a-simulation)), and
 the stages can be laid out as a map of the show ([MAPS.md](MAPS.md)).
 
+The performer's controls exist already, in the ECG demos. Each stage's complex is drawn flat as a
+map of polygons that the performer drags in directly: inside a triangle the pointer's position is
+the blend, a drag across a shared edge goes into the next zone, and a fork becomes pages to choose
+between ([packages/ecg/src/map.ts](../ecg/src/map.ts)). Push on the picture itself, or push on the
+map: both are control surfaces ([Toward a blend you can push](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/)).
+
 ## The family album
 
 While you browse a space, CraftSpace can keep a family album of your visit, the way players of
