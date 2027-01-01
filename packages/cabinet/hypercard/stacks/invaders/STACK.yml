@@ -15,6 +15,6 @@ players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/invaders.png
-showcase: 22
+showcase: 23
 notes:
 - Opens in HC-Web with no errors (1 January 2027).

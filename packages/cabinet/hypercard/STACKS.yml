@@ -23,6 +23,8 @@ players:
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 
 # Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
+
+# Made by library.py from stacks/*/STACK.yml: edit those, then run it again.
 stacks:
 - id: home
   file: Home.stack
@@ -171,6 +173,16 @@ stacks:
   card: /packs/hypercard/cards/soundlessons.png
   player: hc-web
   group_name: Music
+- id: alienmusk
+  file: AlienMusk.stack
+  title: Alien Musk
+  about: 'He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk'
+  group: games
+  by: Patricia Benedetto
+  year: 2026
+  card: /packs/hypercard/cards/alienmusk.png
+  player: hc-web
+  group_name: Games
 - id: gobe-prout
   file: Gobe-Prout.stack
   title: Gobe-Prout
@@ -259,16 +271,6 @@ stacks:
   by: Patricia Benedetto
   year: 2026
   card: /packs/hypercard/cards/arkaprout.png
-  player: hc-web
-  group_name: Games
-- id: alienmusk
-  file: AlienMusk.stack
-  title: Alien Musk
-  about: 'He wants Mars, so the Martians came to him: a side-scrolling shooter and a parody, in HyperTalk'
-  group: games
-  by: Patricia Benedetto
-  year: 2026
-  card: /packs/hypercard/cards/alienmusk.png
   player: hc-web
   group_name: Games
 - id: pendu

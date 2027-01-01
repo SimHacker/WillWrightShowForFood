@@ -16,6 +16,6 @@ players:
 - hc-web
 from: HC.dmg, HC 1.1.4 (github.com/cleobuline/hc/releases/tag/HC-1.1.4)
 card: /packs/hypercard/cards/astro-prout.png
-showcase: 18
+showcase: 19
 notes:
 - Opens in HC-Web with no errors (1 January 2027).

@@ -15,6 +15,6 @@ players:
 - hc-web
 from: HC's web stacks, built from its source
 card: /packs/hypercard/cards/arkaprout.png
-showcase: 23
+showcase: 24
 notes:
 - Opens in HC-Web with no errors (1 January 2027).

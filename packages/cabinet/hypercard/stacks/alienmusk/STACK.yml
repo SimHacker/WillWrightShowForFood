@@ -16,6 +16,14 @@ players:
 - hc-web
 from: HC's web stacks, built from its source
 card: /packs/hypercard/cards/alienmusk.png
-showcase: 24
+showcase: 15
 notes:
 - Opens in HC-Web with no errors (1 January 2027).
+- 'Its card picture is Don''s screenshot mid-game, level 3: "One got through... he''s buying Earth!"'
+reviews:
+- by: don-hopkins
+  name: Don Hopkins
+  date: '2027-01-01'
+  text: Highly recommend Alien Musk, which gets his misshapen head just right. Looking forward to Alien
+    Andreessen and Alien Zuckerberg.
+  picture: /packs/hypercard/cards/alienmusk.png
