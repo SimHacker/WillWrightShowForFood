@@ -1,0 +1,552 @@
+# BlendSpace: Tom Ngo's Embedded Constraint Graphics as a CraftSpace collection (an instance of the
+# craftspace skill): every chapter of the ECG course, each with its live demo, and one item for all of it
+# on one page. A chapter opens its page at hyperties.org/read/ecg/, where the demo runs.
+# The pictures: each chapter's demo, taken from its live page (media in ~/GroundUp/blendspace-media).
+id: blendspace
+inherits:
+- craftspace
+room: /machine/applications/blendspace/
+title: 'BlendSpace: Tom Ngo''s Embedded Constraint Graphics, every chapter and demo'
+credit: Embedded Constraint Graphics by J. Thomas Ngo, with Bruce Randall Donald (Interval Research, 1996; patent
+  US5933150, expired 2016). Reimplemented in TypeScript by Don Hopkins.
+facets:
+  part:
+    values:
+    - Where to start
+    - The whole idea, in one face
+    - How it works, one idea at a time
+    - The same engine, other things
+    - All of it
+  kind:
+    values:
+    - overview
+    - chapter
+    - all
+  lesson:
+    values:
+    - 01 Two Pictures
+    - 02 A Triangle of Pictures
+    - 03 More Examples Than You Need
+    - 04 More Handles Than You Can Satisfy
+    - 05 Gluing Triangles Together
+    - 06 A Fork in the Complex
+    - 07 Walking
+    - 08 Tumbling
+    - 09 Feel
+    - 10 Color
+    - 11 Motion, Skeleton, Skin
+    - 12 Turning a Head
+    - 13 Blendshapes
+    - 14 Arranging Views
+    - 15 Mouther
+    - '16 Toward a blend you can push: all of it'
+  people: {}
+  topic: {}
+items:
+- id: embedded-constraint-graphics
+  file: embedded-constraint-graphics.png
+  title: Embedded Constraint Graphics
+  kind: overview
+  part: Where to start
+  people:
+  - Tom Ngo
+  caption: 'Tom Ngo''s module from Interval Research, 1996: you draw a few targets, then push the picture toward
+    one of them, and the blend follows your hand. This page is the map of everything here: the whole idea in one
+    face, how it works one idea at a time, and the same engine on other things.'
+  topic:
+  - overview
+  - index
+  - interval-research
+  - patent
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - overview
+  - index
+  - interval-research
+  - patent
+  opens: https://hyperties.org/read/ecg/embedded-constraint-graphics/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+- id: two-pictures
+  file: two-pictures.png
+  title: Two Pictures
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: 'Two examples of a mouth. Every in-between is a blend: so much frown, so much smile.'
+  topic:
+  - blending
+  - interpolation
+  - weights
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - blending
+  - interpolation
+  - weights
+  opens: https://hyperties.org/read/ecg/two-pictures/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 01 Two Pictures
+- id: a-triangle-of-pictures
+  file: a-triangle-of-pictures.png
+  title: A Triangle of Pictures
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: One point in three examples. Inside the triangle it follows the cursor exactly; past an edge it slides
+    along the wall.
+  topic:
+  - barycentric
+  - simplex
+  - walls
+  - dragging
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - barycentric
+  - simplex
+  - walls
+  - dragging
+  opens: https://hyperties.org/read/ecg/a-triangle-of-pictures/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 02 A Triangle of Pictures
+- id: more-examples-than-you-need
+  file: more-examples-than-you-need.png
+  title: More Examples Than You Need
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: Four examples for one point. Many blends put it in the same place; the solver picks the smallest change.
+  topic:
+  - pseudo-inverse
+  - solver
+  - redundancy
+  - least-squares
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - pseudo-inverse
+  - solver
+  - redundancy
+  - least-squares
+  opens: https://hyperties.org/read/ecg/more-examples-than-you-need/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 03 More Examples Than You Need
+- id: more-handles-than-you-can-satisfy
+  file: more-handles-than-you-can-satisfy.png
+  title: More Handles Than You Can Satisfy
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: A face with seven points and four expressions. Hold two points, or pin some, and the solver compromises.
+  topic:
+  - handles
+  - pinning
+  - compromise
+  - damped-least-squares
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - handles
+  - pinning
+  - compromise
+  - damped-least-squares
+  opens: https://hyperties.org/read/ecg/more-handles-than-you-can-satisfy/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 04 More Handles Than You Can Satisfy
+- id: gluing-triangles-together
+  file: gluing-triangles-together.png
+  title: Gluing Triangles Together
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: The same face, split into two triangles that share an edge. The state walks from one into the other without
+    a bump.
+  topic:
+  - simplicial-complex
+  - zones
+  - gluing
+  - edges
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - simplicial-complex
+  - zones
+  - gluing
+  - edges
+  opens: https://hyperties.org/read/ecg/gluing-triangles-together/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 05 Gluing Triangles Together
+- id: a-fork-in-the-complex
+  file: a-fork-in-the-complex.png
+  title: A Fork in the Complex
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: A kite and its tail, with three zones glued to one edge. When the state reaches the edge, which zone
+    should it enter?
+  topic:
+  - simplicial-complex
+  - zones
+  - fork
+  - zone-chooser
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - simplicial-complex
+  - zones
+  - fork
+  - zone-chooser
+  opens: https://hyperties.org/read/ecg/a-fork-in-the-complex/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 06 A Fork in the Complex
+- id: walking
+  file: walking.png
+  title: Walking
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: An inchworm with three poses in a loop. One edge of the loop carries a step forward, so dragging the
+    hump walks it across the screen.
+  topic:
+  - animation
+  - loop
+  - locomotion
+  - edge-transforms
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - animation
+  - loop
+  - locomotion
+  - edge-transforms
+  opens: https://hyperties.org/read/ecg/walking/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 07 Walking
+- id: tumbling
+  file: tumbling.png
+  title: Tumbling
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: A box with three tilts, and an edge that sets it down one box-width along with its corners renamed. Push
+    it and it rolls.
+  topic:
+  - animation
+  - rolling
+  - renaming
+  - edge-transforms
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - animation
+  - rolling
+  - renaming
+  - edge-transforms
+  opens: https://hyperties.org/read/ecg/tumbling/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 08 Tumbling
+- id: feel
+  file: feel.png
+  title: Feel
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: 'The two-zone face with every feel knob live: damping, snap, spring, inertia, overshoot, sticky. Rubber,
+    clay and puppet presets.'
+  topic:
+  - feel
+  - springs
+  - inertia
+  - direct-manipulation
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - feel
+  - springs
+  - inertia
+  - direct-manipulation
+  opens: https://hyperties.org/read/ecg/feel/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 09 Feel
+- id: color
+  file: color.png
+  title: Color
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: 'A paint blob with three examples: a red square, a yellow diamond, a blue pillar. The same weights blend
+    the shape and the color.'
+  topic:
+  - color
+  - oklab
+  - blending-non-points
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - color
+  - oklab
+  - blending-non-points
+  opens: https://hyperties.org/read/ecg/color/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 10 Color
+- id: motion-skeleton-skin
+  file: motion-skeleton-skin.png
+  title: Motion, Skeleton, Skin
+  kind: chapter
+  part: How it works, one idea at a time
+  people:
+  - Tom Ngo
+  caption: A person and a cat drawn with the same four expressions. Drag either and both make the face; record a
+    performance and play it back on both.
+  topic:
+  - performance
+  - recording
+  - retargeting
+  - animation
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - performance
+  - recording
+  - retargeting
+  - animation
+  opens: https://hyperties.org/read/ecg/motion-skeleton-skin/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 11 Motion, Skeleton, Skin
+- id: turning-a-head
+  file: turning-a-head.png
+  title: Turning a Head
+  kind: chapter
+  part: The same engine, other things
+  people:
+  - Tom Ngo
+  caption: 'A wireframe head drawn from 3D points, posed five ways: ahead, left, right, up, down. Grab the nose
+    and turn it.'
+  topic:
+  - 3d
+  - camera
+  - head
+  - poses
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - 3d
+  - camera
+  - head
+  - poses
+  opens: https://hyperties.org/read/ecg/turning-a-head/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 12 Turning a Head
+- id: blendshapes
+  file: blendshapes.png
+  title: Blendshapes
+  kind: chapter
+  part: The same engine, other things
+  people:
+  - Tom Ngo
+  caption: A face rigged with fifteen of ARKit's blendshape coefficients. Drag the face, and the coefficients are
+    the bars.
+  topic:
+  - blendshapes
+  - arkit
+  - faces
+  - facial-animation
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - blendshapes
+  - arkit
+  - faces
+  - facial-animation
+  opens: https://hyperties.org/read/ecg/blendshapes/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 13 Blendshapes
+- id: arranging-views
+  file: arranging-views.png
+  title: Arranging Views
+  kind: chapter
+  part: The same engine, other things
+  people:
+  - Tom Ngo
+  caption: 'Four windows on a screen, saved in four layouts: reading, comparing, debugging, overview. Drag a window''s
+    corner and the whole screen moves toward the layouts that fit.'
+  topic:
+  - user-interface
+  - window-layout
+  - views
+  - direct-manipulation
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - user-interface
+  - window-layout
+  - views
+  - direct-manipulation
+  opens: https://hyperties.org/read/ecg/arranging-views/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 14 Arranging Views
+- id: mouther
+  file: mouther.png
+  title: Mouther
+  kind: chapter
+  part: The whole idea, in one face
+  people:
+  - Golan Levin
+  - Malcolm Slaney
+  - Tom Ngo
+  caption: A talking cartoon face with ten mouth shapes and twelve expressions, after Golan Levin's Mouther of 1995,
+    made with Malcolm Slaney and Tom Ngo. It says what you type, listens to your voice, and pulls faces when you
+    drag it.
+  topic:
+  - faces
+  - speech
+  - lip-sync
+  - talking
+  - art
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - faces
+  - speech
+  - lip-sync
+  - talking
+  - art
+  opens: https://hyperties.org/read/ecg/mouther/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: 15 Mouther
+- id: toward-a-blend-you-can-push
+  file: toward-a-blend-you-can-push.png
+  title: 'Toward a blend you can push: all of it'
+  kind: all
+  part: All of it
+  people:
+  - Tom Ngo
+  - Golan Levin
+  caption: 'Every chapter and demo on one scrolling page: a cartoon face you can grab and pull, and the same dragging
+    on a head, a screen of windows, and a band.'
+  topic:
+  - all
+  - course
+  - complete
+  keywords:
+  - ECG
+  - Embedded Constraint Graphics
+  - Tom Ngo
+  - Interval Research
+  - blending
+  - direct manipulation
+  - TypeScript
+  - all
+  - course
+  - complete
+  opens: https://hyperties.org/read/ecg/toward-a-blend-you-can-push/
+  credit: Embedded Constraint Graphics by J. Thomas Ngo (Interval Research, 1996); this implementation by Don Hopkins,
+    in packages/ecg
+  lesson: '16 Toward a blend you can push: all of it'

@@ -10,6 +10,7 @@ and what it adds:
 
 - [MachineSpace](machinespace.md): the Machine Room's whole catalog.
 - [AtkinsonSpace](atkinsonspace.md): Bill Atkinson's polaroids of the Lisa in development.
+- [BlendSpace](blendspace.md): Tom Ngo's Embedded Constraint Graphics, every chapter and demo.
 - [CatSpace](catspace.md): Don's cats.
 - [SeminarSpace](seminarspace.md): Stanford's HCI seminar, 1990 to now.
 - [SciFiSpace](scifispace.md): science fiction from the Internet Archive.

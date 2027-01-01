@@ -171,6 +171,52 @@ all of it; that's part of the point. Credit is asked for, not demanded
 ([COPY-PROTECTION.md](../../packages/cabinet/COPY-PROTECTION.md#copy-this-and-train-on-it)).
 Anyone who needs better access can talk to me, or to you.
 
+## What this offers the Archive
+
+The Machine Room is one of several things I'd like to give the Archive and work on with you.
+Each of them is free software, in public repositories, built to be reused.
+
+### Come and see it
+
+I would be delighted to visit the Archive's Amsterdam office, show lots of demos, and brainstorm.
+If [Brewster Kahle](../brewster-kahle/) is in town, all the better.
+Demos land better in a room than in a document.
+
+### CraftSpace itself
+
+[CraftSpace](../../packages/craftspace/README.md) is the engine under the catalogs: a collection
+laid out as a field of pictures you fly through, with magnets that pull things together by subject,
+year, person or kind. It reads a collection's metadata, so an Archive collection could become a
+CraftSpace with little more than a YAML file and its pictures.
+
+### Spaces to build together
+
+Each of these is a collection I've started and would like to grow with the Archive:
+
+- **HyperSpace**, HyperCard stacks from the Archive's collection, playable in HC
+  ([catalogs/hyperspace](../../catalogs/hyperspace/README.md)).
+- **SeminarSpace**, recorded talks and seminars, searchable by speaker and topic
+  ([catalogs/seminarspace](../../catalogs/seminarspace/SEMINARSPACE.yml)).
+- **AtkinsonSpace**, [Bill Atkinson](../bill-atkinson/)'s polaroids of the Lisa and Macintosh
+  user interface as it was designed
+  ([POLAROIDS.yml](../bill-atkinson/polaroids/POLAROIDS.yml)).
+- **CrackSpace**, crack screens as art and history, with the questions they raise
+  ([catalogs/crackspace](../../catalogs/crackspace/README.md)).
+- **DemoSpace** and **HackSpace**, the demoscene and programming cultures
+  ([demospace](../../catalogs/demospace/README.md), [hackspace](../../catalogs/hackspace/README.md)).
+- **BlendSpace**, Tom Ngo's Embedded Constraint Graphics, every chapter with its live demo
+  ([catalogs/blendspace](../../catalogs/blendspace/README.md)).
+
+Any other space the Archive would like is welcome too.
+
+### Tools anyone can use
+
+The point of making these tools reusable is that anyone can space out with their own stuff:
+a library, a museum, a fan community, a family with a shoebox of photos. The pipeline that turns
+metadata and pictures into a space, the Machine Room's cartridges, and the readers and writers for
+old file formats are all meant to be picked up and used without asking me
+([FILE-FORMATS.md](../../packages/cabinet/FILE-FORMATS.md)).
+
 ## What this asks of the Archive
 
 Very little to start. The Machine Room is static files: JavaScript and WebAssembly in workers,

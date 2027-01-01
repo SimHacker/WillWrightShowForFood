@@ -1,0 +1,11 @@
+# BlendSpace: Tom Ngo's Embedded Constraint Graphics as a CraftSpace collection, a room of the Machine
+# Room's catalog. The list is in catalogs/blendspace/BLENDSPACE.yml.
+
+type: room
+id: blendspace
+name: "BlendSpace: Tom Ngo's Embedded Constraint Graphics, every chapter and demo"
+description: "Embedded Constraint Graphics, J. Thomas Ngo's technique from Interval Research in 1996: draw a few examples, then grab the picture and push it, and the blend follows your hand. Each chapter of the course is here with a picture of its live demo, from two pictures of a mouth to a triangle, a complex of glued triangles, walking, tumbling, feel, color, performance, a turning head, blendshapes, window layouts and Golan Levin's Mouther, plus one item for all of it on one page. It starts with a magnet for each part of the course; click a chapter to open its page, where the demo runs."
+intro: "Click a chapter to see its demo; double-click to open the chapter, where you can push the blend yourself."
+guide: packages/cabinet/guides/blendspace.md
+picture: /packs/craftspace/blendspace/media/toward-a-blend-you-can-push.png
+tags: { by: [tom-ngo, don-hopkins], system: browser, year: 1996, topic: [craftspace, ecg, blending, animation, direct-manipulation, collections, magnets] }

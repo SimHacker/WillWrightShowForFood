@@ -1,0 +1,15 @@
+# BlendSpace: the CraftSpace page with the blendspace pack (catalogs/blendspace/BLENDSPACE.yml). It starts
+# with a magnet for each part of the course, in order: where to start, the whole idea in one face, how it
+# works one idea at a time, the same engine on other things, and all of it on one page.
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/blendspace/
+  facet: part
+  facets: [part, lesson, kind, topic, people]
+  favorites:
+    - { label: All of it, search: toward-a-blend-you-can-push }
+    - { label: Simplicial complex, search: simplicial-complex, facet: topic }
+    - { label: Animation, search: animation, facet: topic }
+    - { label: Faces, search: faces, facet: topic }
+    - { label: Golan Levin, search: Golan Levin, facet: people }
