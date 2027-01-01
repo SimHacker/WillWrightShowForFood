@@ -21,12 +21,30 @@ magnet gets a slot, and blending fades a magnet in or out as its weight changes.
 opacity 0 pulls nothing; as it fades in it pulls harder, so one set of magnets lets go of the
 things while the next takes them, and the flocks stream from one arrangement to the other.
 
+## A complex you navigate, of any shape
+
+Not a tour of setups one after another: a simplicial complex, glued in whatever shape suits the
+space, that you move around in. Setups are its corners; a triangle of three is a zone where any
+blend of them is a setup too; zones glue along shared edges and faces, as ECG's lessons do
+(*Gluing Triangles Together*, *A Fork in the Complex*). So the shape can be anything:
+
+- a **chain**, for a story in order (AtkinsonSpace's stages);
+- a **loop**, coming round to where it began (the seasons, a song's verse and chorus);
+- a **fork**, where one setup leads to several (the people, the features, the programs);
+- a **star**, one hub setup glued to many (everything, then each magnet alone);
+- a **lattice** or a **tetrahedron**, where two or three things vary at once (strength by spin by
+  swirl).
+
+Moving around it is the same as moving around the space: drag a magnet and the state walks toward
+the setups that put it there, across zones without a bump; a setup's pie lists its neighbors in the
+complex, each in its direction, as a room's pie lists its exits on a map; and the complex itself can
+be drawn as a small map beside the space, the current state a dot you drag.
+
 ## Three ways to move between them
 
 - **Fade**: from one setup to another along an edge, a slider or a pull-out in the pie, the old
   magnets fading out as the new ones fade in.
-- **Blend**: several setups at the corners of a triangle or a bigger simplex, glued into a complex
-  as ECG does, and a point inside it that you drag. Grab a magnet and pull it, and the solver works
+- **Blend**: anywhere in the complex, a point you drag. Grab a magnet and pull it, and the solver works
   out which setups you're moving toward, as ECG does with a lip.
 - **Perform**: a journal of the blend's weights over time, recorded as you play it, played back,
   taken over, and shared, like every other journal in the Machine Room.
@@ -44,5 +62,7 @@ are performances of exactly this kind.
 1. Save the current setup as a named example, in the space's pie, and list the saved ones.
 2. Fade between two setups, with a pull-out that previews live.
 3. A triangle of three setups and a point to drag, with the weights as bars, from ECG's own code.
-4. Record the weights as a journal, and play it back.
-5. Drive the weights from a track's beats and sections.
+4. Setups glued into a complex of any shape, its map beside the space, and each setup's pie of its
+   neighbors.
+5. Record the weights as a journal, and play it back.
+6. Drive the weights from a track's beats and sections.
