@@ -1,0 +1,25 @@
+# Where mp885xf4366 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: mp885xf4366
+talk:
+  date: '1994-01-21'
+  speaker: Andy Hertzfeld
+  title: Magic Cap and Telescript
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/mp885xf4366
+  file: https://stacks.stanford.edu/file/mp885xf4366/mp885xf4366_sl.mp4
+  size: 787636638
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/mp885xf4366.mp4
+  there: true
+  size: 787636638
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/mp885xf4366.vtt
+  from: null
+  proofread: false

@@ -1,0 +1,30 @@
+# Where yj113jt5999 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: yj113jt5999
+talk:
+  date: '1996-04-26'
+  speaker: Will Wright
+  title: Interfacing to Microworlds
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/yj113jt5999
+  file: https://stacks.stanford.edu/file/yj113jt5999/yj113jt5999_sl.mp4
+  size: 745554570
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: youtube
+  url: https://www.youtube.com/watch?v=nsxoZXaYJSk
+  there: true
+  title: Will Wright  - Maxis -  Interfacing to Microworlds  - 1996-4-26
+  checked: '2027-01-01'
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/yj113jt5999.mp4
+  there: true
+  size: 745554570
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/yj113jt5999.vtt
+  from: null
+  proofread: false

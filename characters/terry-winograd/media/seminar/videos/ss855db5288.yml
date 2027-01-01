@@ -1,0 +1,25 @@
+# Where ss855db5288 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: ss855db5288
+talk:
+  date: '1994-12-09'
+  speaker: Eric Bier
+  title: The Magic Lens Interface
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/ss855db5288
+  file: https://stacks.stanford.edu/file/ss855db5288/ss855db5288_sl.mp4
+  size: 741886229
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/ss855db5288.mp4
+  there: true
+  size: 741886229
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/ss855db5288.vtt
+  from: null
+  proofread: false

@@ -1,0 +1,25 @@
+# Where kk938rh3332 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: kk938rh3332
+talk:
+  date: '1993-10-01'
+  speaker: Margaret Minsky
+  title: 'Putting ''Feel'' into ''Look and Feel'': Interaction with the Sense of Touch'
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/kk938rh3332
+  file: https://stacks.stanford.edu/file/kk938rh3332/kk938rh3332_sl.mp4
+  size: 583248055
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/kk938rh3332.mp4
+  there: true
+  size: 583248055
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/kk938rh3332.vtt
+  from: null
+  proofread: false

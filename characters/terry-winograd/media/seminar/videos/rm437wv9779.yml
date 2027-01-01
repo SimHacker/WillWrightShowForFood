@@ -1,0 +1,25 @@
+# Where rm437wv9779 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: rm437wv9779
+talk:
+  date: '1993-05-12'
+  speaker: Joy Mountford
+  title: Design of New Media Interfaces
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/rm437wv9779
+  file: https://stacks.stanford.edu/file/rm437wv9779/rm437wv9779_sl.mp4
+  size: 693883059
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/rm437wv9779.mp4
+  there: true
+  size: 693883059
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/rm437wv9779.vtt
+  from: null
+  proofread: false

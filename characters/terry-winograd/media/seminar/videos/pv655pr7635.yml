@@ -1,0 +1,25 @@
+# Where pv655pr7635 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: pv655pr7635
+talk:
+  date: '1994-05-06'
+  speaker: Ted Selker
+  title: Proactive and Reactive Agents in User Interface
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/pv655pr7635
+  file: https://stacks.stanford.edu/file/pv655pr7635/pv655pr7635_sl.mp4
+  size: 740729623
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/pv655pr7635.mp4
+  there: true
+  size: 740729623
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/pv655pr7635.vtt
+  from: null
+  proofread: false

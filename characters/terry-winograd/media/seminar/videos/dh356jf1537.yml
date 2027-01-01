@@ -1,0 +1,25 @@
+# Where dh356jf1537 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: dh356jf1537
+talk:
+  date: '1998-04-17'
+  speaker: Rob Haitani
+  title: The Design of the Palm Pilot
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/dh356jf1537
+  file: https://stacks.stanford.edu/file/dh356jf1537/dh356jf1537_sl.mp4
+  size: 643310020
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/dh356jf1537.mp4
+  there: true
+  size: 643310020
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/dh356jf1537.vtt
+  from: null
+  proofread: false

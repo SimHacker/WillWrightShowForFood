@@ -1,0 +1,25 @@
+# Where dd753rg7554 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: dd753rg7554
+talk:
+  date: '1994-12-02'
+  speaker: Don Norman
+  title: An Academic Discovers the Realities of Design
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/dd753rg7554
+  file: https://stacks.stanford.edu/file/dd753rg7554/dd753rg7554_sl.mp4
+  size: 812397803
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/dd753rg7554.mp4
+  there: true
+  size: 812397803
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/dd753rg7554.vtt
+  from: null
+  proofread: false

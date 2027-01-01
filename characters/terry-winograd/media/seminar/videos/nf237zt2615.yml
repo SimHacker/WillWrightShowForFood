@@ -1,0 +1,25 @@
+# Where nf237zt2615 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: nf237zt2615
+talk:
+  date: '1994-02-18'
+  speaker: Bruce Tognazzini
+  title: Computing in the Year 2004
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/nf237zt2615
+  file: https://stacks.stanford.edu/file/nf237zt2615/nf237zt2615_sl.mp4
+  size: 703064274
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/nf237zt2615.mp4
+  there: true
+  size: 703064274
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/nf237zt2615.vtt
+  from: null
+  proofread: false

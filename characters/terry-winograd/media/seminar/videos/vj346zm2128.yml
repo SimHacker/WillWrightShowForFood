@@ -1,0 +1,25 @@
+# Where vj346zm2128 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: vj346zm2128
+talk:
+  date: '1994-05-20'
+  speaker: Jakob Nielsen
+  title: Heuristic Evaluation of User Interfaces
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/vj346zm2128
+  file: https://stacks.stanford.edu/file/vj346zm2128/vj346zm2128_sl.mp4
+  size: 744137301
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/vj346zm2128.mp4
+  there: true
+  size: 744137301
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/vj346zm2128.vtt
+  from: null
+  proofread: false

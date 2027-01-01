@@ -1,0 +1,30 @@
+# Where bz890ng3047 comes from and where its copies are (seminar-videos.py check). Captions are edited in git.
+druid: bz890ng3047
+talk:
+  date: '1995-12-01'
+  speaker: James Gosling
+  title: Bringing Behavior to the Internet
+sources:
+- kind: stanford-sdr
+  page: https://purl.stanford.edu/bz890ng3047
+  file: https://stacks.stanford.edu/file/bz890ng3047/bz890ng3047_sl.mp4
+  size: 767115023
+  rights: The materials are open for research use and may be used freely for non-commercial purposes with an attribution.
+    For commercial permission requests, please contact the Stanford University Archives (universityarchives@stanford.edu).
+  checked: '2027-01-01'
+  there: true
+mirrors:
+- kind: youtube
+  url: https://www.youtube.com/watch?v=dgrNeyuwA8k
+  there: true
+  title: James Gosling -  Sun Microsystems - Bringing Behavior to the Internet - 1995-12-1
+  checked: '2027-01-01'
+- kind: hyperties
+  url: https://hyperties.org/packs/seminar-video/bz890ng3047.mp4
+  there: true
+  size: 767115023
+  checked: '2027-01-01'
+captions:
+  file: seminar/captions/bz890ng3047.vtt
+  from: null
+  proofread: false
