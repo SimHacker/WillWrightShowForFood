@@ -130,6 +130,28 @@ stack, as HyperLook did, the script beside the object it belongs to; MOOLLM skil
 write HyperTalk; and the stack itself as files in git (its cards, fields, scripts and pictures),
 so a stack can be diffed, reviewed and merged like code.
 
+## HyperLook on Noticias as HyperCard's authoring tool (Don, 1 January 2027)
+
+Don plans to port HyperLook, from OpenWindows 3 on the emulated SPARCstation 2, to
+[Noticias](https://github.com/noticias-ps/noticias), Duncan Mak's NeWS in TypeScript, so it runs
+in the page with no emulator under it ([POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md)). From there it
+can meet HyperCard both ways:
+
+- **HyperCard into HyperLook.** HC reads the stack, and Noticias HyperLook imports its cards,
+  backgrounds, buttons, fields and pictures as HyperLook objects.
+- **HyperLook out to HyperCard.** Noticias renders PostScript graphics and animations as bitmaps a
+  HyperCard stack can use: card pictures, icons, frames of an animation.
+- **An authoring tool for stacks.** HyperLook in Noticias becomes a place to make HyperCard stacks
+  that play on HC, or on a real or emulated Mac. It uses a subset of HyperLook: a set of objects
+  meant to be rendered and mapped to HyperCard's (a card, a background, a button, a field, a
+  picture), drawn in PostScript, exported as HyperCard's.
+- **Scripts.** HyperLook's objects are scripted in PostScript, HyperCard's in HyperTalk. The export
+  writes HyperTalk, generated with the help of an LLM from what the object does, and checked by
+  running the stack in HC-Web and on the emulated Mac.
+
+That makes "our own player and editor" a matter of joining what exists, HC for playing stacks and
+HyperLook on Noticias for authoring them, more than of writing a new HyperCard.
+
 ## For the Internet Archive
 
 What would make Jason smile: a player the Archive can embed, static files and nothing else, that
