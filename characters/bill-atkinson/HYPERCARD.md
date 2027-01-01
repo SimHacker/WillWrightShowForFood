@@ -61,6 +61,7 @@ physicists and economists all unable to share what they knew. HyperCard was how 
   and [his Lisa development polaroids](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/)
   (and [our copy, with his captions](https://hyperties.org/machine/applications/lisa-polaroids/)),
   on [the class's 2019 schedule](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html)
+- [As above, so below](polaroids/vision/README.md): the plan to perform this story in AtkinsonSpace, to his voice
 
 Don spoke to the same class the next week, about pie menus, a tough act to follow. He opened his
 HyperCard part with a question of his own, pausing long enough for a class still recovering from

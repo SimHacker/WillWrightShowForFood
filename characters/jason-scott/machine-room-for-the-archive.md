@@ -284,6 +284,13 @@ stacks that came with it, and the important stacks made with it, that you can op
 page beside the pictures. Some of HyperCard's own stacks are already there, with his talks.
 After that, MacPaint, QuickDraw, and the rest of his work, each running where it can.
 
+As a tribute, we want to perform his vision inside it. At Carnegie Mellon in 2019 he told how
+HyperCard began: a night in 1985 when he saw bodies of knowledge as street lamps, pools of light
+separated by darkness, that needed connecting. To the audio of his telling, the space would act it
+out with the things that are about that very idea: pools of light, lines between them, the things
+slithering from magnet to magnet, and the stacks pouring in
+([the score](../bill-atkinson/polaroids/vision/README.md)).
+
 ### Tools anyone can use
 
 The point of making these tools reusable is that anyone can space out with their own stuff:
