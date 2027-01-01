@@ -306,25 +306,40 @@ tab wider than its window sticks out past the edge. ▾ folds the window down to
 double click on the tab, opens it again; folded, the tab alone is the window, its icon, to drag
 about. The fold is kept with the window's place and size, and in recordings.
 
-**2. Tabs into containers.** A folded tab dragged into a list, an outline row, a pile, a bag or
+**2. Panels put their own things in their tabs.** A panel can put icons, buttons and a pie menu in
+its tab, so a folded panel still works: a speed control, a play button, a small live view of the
+program's state, all without opening it.
+
+**3. Tabs into containers.** A folded tab dragged into a list, an outline row, a pile, a bag or
 another window's tab strip goes there, as the thing it stands for. This is the webtop's take a
 reference or take an object, above: the tab is the handle for either.
 
-**3. A pie menu on the tab.** The tab's commands in a pie, the same named commands as its buttons
+**4. Dragging into pie menus.** The drag and drop gesture works with pie menus: drag anything into a
+pie, move around inside it, and drop it on one of its items. Dropping a thing on "Reading list"
+saves it there; on "Open in" a window, opens it there; on a magnet, makes it one of the magnet's
+things. While a thing is dragged over a pie, the pie shows what dropping on each item would do,
+and an item that can't take it says why, as a disabled item does
+([pie-menu-design](https://github.com/SimHacker/MicropolisCore/tree/main/packages/pie)).
+
+**5. A pie menu on the tab.** The tab's own commands in a pie, the same named commands as its buttons
 and keys: fold, full frame, move, size, back where it came from, close. Each button stays, for
 the people who want it.
 
-**4. Commands that ask for a gesture.** Choose Move from the tab's pie and the window follows the
+**6. Commands that ask for a gesture.** Choose Move from the tab's pie and the window follows the
 pointer without a button held, until you press down, which engages it, and drag the whole window.
 Choose Size and the nearest corner or edge follows, the same way. TNT's pie menus worked this way.
 
-**5. Constraints while moving and sizing.** A window's minimum and maximum size, the screen's
+**7. Constraints while moving and sizing.** A window's minimum and maximum size, the screen's
 edges, and a grid where the content wants one, such as a terminal's character cells, so a
 terminal window sizes a column or a row at a time.
 
-**6. The tab anywhere.** Configure the tab on any edge of the window, justified at either end or
-the middle, or at any proportion along the edge, and drag it along the edge to move it. A tab can
-hold more than its title: a pie button, a close button, a small live view of the program's state.
+**8. Tabs anywhere, and many of them.** Configure the tab on any edge of the window, justified at
+either end or the middle, or at any proportion along the edge, and drag it along the edge to move
+it. Then more than one tab along an edge, with rules for placing them, sizing them, and shrinking
+or hiding them when they don't fit.
+
+For now there is one tab, on the top edge, left justified, as wide as it needs to be, and it is
+the window's icon.
 
 ## From gwern.net's popups: what our windows still lack
 
