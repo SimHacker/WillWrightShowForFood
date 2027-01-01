@@ -274,6 +274,17 @@ game shipped or was anywhere near finished. That is the opposite of the "idea gu
 developers to sign an NDA before he'll tell them the great idea he wants them to build for him,
 for free, in exchange for the promise of equity.
 
+[Shigeru Miyamoto](https://en.wikipedia.org/wiki/Shigeru_Miyamoto) has been generous the same
+way, explaining his designs in his keynotes at the Game Developers Conference, though not as long
+before release as far as I know. He is wonderful to listen to. In 1999 he talked about designing
+from the hands inward, starting with how the player holds the controls
+([GDC 1999](https://www.youtube.com/watch?v=a9DlhDRZ0yA)); in 2007, from the face inward, starting
+with the expressions of the people playing ([GDC 2007](https://youtu.be/SY3a4dCBQYs?t=12m29s)).
+I've written about him often on Hacker News
+([for example](https://news.ycombinator.com/item?id=40693944)), and his principles are gathered in
+[Designing inward from the player](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/designing-inward-miyamoto-principles.md).
+Talks like these deserve the same treatment as Will's.
+
 - **The Family Album.** Players of SimCity tell stories about what happened in their cities, he
   said. I asked from the audience whether they were using it as a medium, a piece of paper to write
   on, and he agreed: the story becomes their way of understanding the simulation
