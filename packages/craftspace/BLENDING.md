@@ -40,12 +40,23 @@ the setups that put it there, across zones without a bump; a setup's pie lists i
 complex, each in its direction, as a room's pie lists its exits on a map; and the complex itself can
 be drawn as a small map beside the space, the current state a dot you drag.
 
-## Three ways to move between them
+## Four ways to move between them
 
 - **Fade**: from one setup to another along an edge, a slider or a pull-out in the pie, the old
   magnets fading out as the new ones fade in.
 - **Blend**: anywhere in the complex, a point you drag. Grab a magnet and pull it, and the solver works
   out which setups you're moving toward, as ECG does with a lip.
+- **Push a setting**: drag any one control, a magnet's strength or spin, the ambient light, the
+  music's tempo, and the solver finds the smallest change in the weights that gets that one value
+  where you're pulling it. Everything else comes along, moving the way the examples say it goes
+  together with that value. This is ECG's inverse direction, the same solver that moves a whole
+  face when you drag one corner of the mouth
+  ([More Examples Than You Need](https://hyperties.org/read/ecg/more-examples-than-you-need/)).
+  Pin other controls to hold them while you push
+  ([More Handles Than You Can Satisfy](https://hyperties.org/read/ecg/more-handles-than-you-can-satisfy/)).
+  Where no blend of the examples can reach the value, the slider stops at the wall, as the point
+  does at a triangle's edge, and says why; a setting that is the same in every example can't move
+  at all, and shows that it can't.
 - **Perform**: a journal of the blend's weights over time, recorded as you play it, played back,
   taken over, and shared, like every other journal in the Machine Room.
 
