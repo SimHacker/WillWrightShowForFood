@@ -81,8 +81,10 @@ transcripts are kept beside this file, as first drafts to proofread
 Some of the best-loved software of its time began as HyperCard stacks, made by small teams and
 single people:
 
-- **Myst**, by Rand and Robyn Miller's Cyan, one of the best-selling computer games ever, and
-  their earlier **The Manhole**, **Cosmic Osmo and the Worlds Beyond the Mackerel** and
+- **Myst**, by Rand and Robyn Miller's Cyan, which sold more than six million copies and was the
+  best-selling PC game for nearly a decade, until Will Wright's The Sims overtook it in 2002
+  ([GameSpot, 22 March 2002](https://web.archive.org/web/20100119043947/http://www.gamespot.com/pc/strategy/simslivinlarge/news_2857556.html)),
+  and their earlier **The Manhole**, **Cosmic Osmo and the Worlds Beyond the Mackerel** and
   **Spelunx and the Caves of Mr. Seudo** ([Myst](https://en.wikipedia.org/wiki/Myst));
 - **You Don't Know Jack**, first prototyped in it;
 - **Caper in the Castro**, by C. M. Ralph, a murder mystery set in San Francisco's gay
