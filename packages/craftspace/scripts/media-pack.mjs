@@ -76,7 +76,9 @@ for (const item of spec.items ?? []) {
 		...(item.label ? { label: item.label } : {}),
 		pictures: name ? [{ url: `/packs/craftspace/${id}/media/${name}`, role: item.kind === "video" ? "still" : "picture" }] : [],
 		facets,
-		links: [],
+		// What it's related to in the collection, drawn as lines between them: `related` is a list of
+		// ids, or of { id, why }, the why shown when you point at the line's end.
+		links: (item.related ?? []).map((/** @type {any} */ r) => (typeof r === "string" ? { rel: "related", url: `#${r}` } : { rel: "related", url: `#${r.id}`, ...(r.why ? { title: r.why } : {}) })),
 		// What a search magnet reads: the caption and story, then the item's keywords and its facet
 		// values in words, so a search for "box" finds a cat in a box the caption never mentions.
 		text: [item.caption, item.story, ...(item.said ?? []).map((q) => q.words), [...(item.keywords ?? []), ...Object.values(facets).flat()].join(" ")].filter(Boolean),

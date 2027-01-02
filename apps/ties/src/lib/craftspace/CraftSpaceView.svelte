@@ -737,6 +737,39 @@
 			}
 			g.setLineDash([]);
 		}
+		// Lines between related things (a thing's links with rel "related", to "#<id>"): faint, and
+		// brighter, with an arrow toward what it led to, when either end is in focus.
+		if (!map) {
+			const at = new Map(space.bodies.map((b) => [b.thing.id, b]));
+			for (const b of space.bodies) {
+				if (b.hidden) continue;
+				for (const l of b.thing.links ?? []) {
+					if (l.rel !== 'related' || !l.url?.startsWith('#')) continue;
+					const o = at.get(l.url.slice(1));
+					if (!o || o.hidden || o === b) continue;
+					const fw = Math.max(focus.weight(b.thing.id), focus.weight(o.thing.id));
+					g.strokeStyle = `rgba(127,255,212,${0.18 + 0.6 * fw})`;
+					g.lineWidth = (1.2 + 2 * fw) / cam.scale;
+					g.beginPath();
+					g.moveTo(b.x, b.y);
+					g.lineTo(o.x, o.y);
+					g.stroke();
+					if (fw > 0.2) {
+						// An arrowhead at the edge of what it led to.
+						const d = Math.hypot(o.x - b.x, o.y - b.y) || 1;
+						const ux = (o.x - b.x) / d, uy = (o.y - b.y) / d;
+						const tip = { x: o.x - ux * o.size * 0.6, y: o.y - uy * o.size * 0.6 };
+						const s2 = 10 / cam.scale;
+						g.fillStyle = g.strokeStyle;
+						g.beginPath();
+						g.moveTo(tip.x, tip.y);
+						g.lineTo(tip.x - ux * s2 * 1.6 - uy * s2, tip.y - uy * s2 * 1.6 + ux * s2);
+						g.lineTo(tip.x - ux * s2 * 1.6 + uy * s2, tip.y - uy * s2 * 1.6 - ux * s2);
+						g.fill();
+					}
+				}
+			}
+		}
 		// What draws each thing in focus, or with its places open: a line to every magnet pulling it.
 		for (const b of space.bodies) {
 			if (b.hidden) continue;

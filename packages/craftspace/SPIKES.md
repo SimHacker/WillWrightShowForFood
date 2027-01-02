@@ -71,7 +71,9 @@ now.
 1. Videos as things, at any size, pinned, loose or in orbit; a polaroid and the moment it's talked
    about, following each other.
 2. A thing's own magnet, turned up and down from its pie.
-3. Links made by bumping, drawn as lines, with a tension from tight to loose.
+3. Links made by bumping, drawn as lines, with a tension from tight to loose. [lines built, 2
+   January 2027: an item's `related` list, drawn between things, brighter with an arrow when either
+   end is in focus; bumping and tension next]
 4. Spikes on a magnet, with things snapped into order along them, and the overlap setting.
 5. Several spikes per magnet, advertisements, and spikes connected end to end.
 

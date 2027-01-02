@@ -3,7 +3,7 @@
 # 'title' and 'caption' say what's on the screen in plain words. The facets are the magnets: stage (the design's
 # steps, in order), feature (what the screen shows), app, people (who took it or is in it, and who is named on the screen).
 # 'said' is what Bill said about the polaroid in his talk at CMU on 4 February 2019, with the moment in the video
-# (../talks/2019-02-04-cmu/transcript.md).
+# (../talks/2019-02-04-cmu/transcript.md). 'related' is what led to what, as Bill tells it there: drawn as lines.
 # The pictures: Brad Myers's server (sources) and our data volume (mirrors).
 id: lisa-polaroids
 inherits:
@@ -52,6 +52,8 @@ items:
   - at: '0:04:18'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=258s
     words: "This is an example of one of the first fonts that we used. I made this by hand. It's a variable-width font, which was sort of new to us, compared to what we had before with the character-oriented ROMs."
+  related:
+  - { id: polaroid-05, why: "the hand-built font on the first screens, with softkeys" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-03.jpg
@@ -106,6 +108,8 @@ items:
   - at: '0:07:05'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=425s
     words: "The initial design had scan line pointers. We were worried about how slow scrolling was going to be. But of course these were never used, because we went to windows."
+  related:
+  - { id: polaroid-24, why: "softkeys kept beside the first windows" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-05.jpg
@@ -155,6 +159,8 @@ items:
   - at: '0:07:58'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=478s
     words: "This is not real software. This is just a demo I wrote, fixed code that just drew these windows, as an example of what windows and a gray background would look like. The pixels on the Lisa were actually half again as tall as they were wide, which was a bad idea."
+  related:
+  - { id: polaroid-24, why: "windows, then windows with softkeys" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-22.jpg
@@ -207,6 +213,8 @@ items:
   - at: '0:16:34'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s
     words: "As long as you had more than one button, beginners spent a lot of time looking at the mouse. When it was only one button, they stopped looking at the mouse entirely."
+  related:
+  - { id: polaroid-36, why: "pop-up menus became the first drop-down menus" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-23.jpg
@@ -254,6 +262,8 @@ items:
   - at: '0:09:40'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=580s
     words: "Here's a version where we tried to kind of merge the two. Here we've got windows, and some softkeys at the bottom. It took us a little while to let go of the softkeys."
+  related:
+  - { id: polaroid-28, why: "the softkeys finally let go" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-24.jpg
@@ -303,6 +313,8 @@ items:
   - at: '0:10:34'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=634s
     words: "How we did user testing was with a half-silvered mirror and spouses. What we found is that people didn't get thing and place. You couldn't be two places at once."
+  related:
+  - { id: polaroid-28, why: "thing and place gave way to cut and paste, and the waste basket" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-25.jpg
@@ -352,6 +364,8 @@ items:
   - at: '0:12:13'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=733s
     words: "Here's our first scroll bar. But notice we still have one menu across the bottom. If you touched the title of this menu, it would give you a choice of other titles."
+  related:
+  - { id: polaroid-28, why: "the first scroll bar, then a proportional one" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-26.jpg
@@ -397,6 +411,9 @@ items:
   - at: '0:12:55'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=775s
     words: "These all have tabs at the top. We were kind of confused about the difference between a folder and a document. So every document had a little folder tab here."
+  related:
+  - { id: polaroid-36, why: "the menu at the bottom moved to the top of the window" }
+  - { id: polaroid-40, why: "the folder tabs got rounded" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-27.jpg
@@ -447,6 +464,8 @@ items:
   - at: '0:14:54'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=894s
     words: "We tried to deal with the hiddenness of cut and paste by having what we called the waste basket. I think it ended up being called the clipboard eventually."
+  related:
+  - { id: polaroid-29, why: "the proportional scroll box, then back to not proportional" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-28.jpg
@@ -501,6 +520,9 @@ items:
   - at: '0:16:34'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s
     words: "I convinced Tom Whitney that we needed to have a pointing device in the box, guaranteed. So that's the main reason we went to one button: to get them to stop looking at the mouse."
+  related:
+  - { id: polaroid-41, why: "then both scroll bars required" }
+  - { id: polaroid-86, why: "the I-beam, then selecting by dragging through text" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-29.jpg
@@ -602,6 +624,8 @@ items:
   - at: '0:19:47'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1187s
     words: "Next to the title, there was a grow area. People would stab at this, and the window would go away, and it felt to them like they'd broken it."
+  related:
+  - { id: polaroid-41, why: "menus to the top of the whole screen, and the grow icon to the corner" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-36.jpg
@@ -700,6 +724,8 @@ items:
   - at: '0:26:50'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1610s
     words: "We went to rounded corners on the folder tabs, to make them look more like folders. You could double click on a tab to open or close it, and they closed down to the bottom of the screen, as though it was a little filing drawer."
+  related:
+  - { id: polaroid-41, why: "tabs closing to the bottom, then menus to the top" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-40.jpg
@@ -753,6 +779,8 @@ items:
   - at: '0:30:53'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1853s
     words: "We moved the grow icon down to the bottom right. But it also meant that we had to have both scroll bars. The real reason is so we'd have a place to put the grow icon."
+  related:
+  - { id: polaroid-45, why: "the dialog box, an extension of the menu bar" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-41.jpg
@@ -848,6 +876,8 @@ items:
   - at: '0:36:15'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
     words: "This is SketchPad, a prototype of what became MacPaint."
+  related:
+  - { id: polaroid-59, why: "SketchPad, the prototype of MacPaint" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-46.jpg
@@ -896,6 +926,8 @@ items:
   - at: '0:36:15'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
     words: "We tried putting rounded corners and shadows on the pull-down menus. The rounded corners were getting in the way of the patterns. We wanted the menus not to be so intrusive, so we backed off."
+  related:
+  - { id: polaroid-59, why: "rounded corners got in the way of the patterns" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-58.jpg
@@ -943,6 +975,8 @@ items:
   - at: '0:36:15'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s
     words: "These are texture patterns, and this is SketchPad, a prototype of what became MacPaint. You would choose one of these patterns from one of the pull-down menus."
+  related:
+  - { id: polaroid-60, why: "SketchPad with the tray" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-59.jpg
@@ -1043,6 +1077,8 @@ items:
   - at: '0:38:40'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2320s
     words: "When Rod Perkins was working on the Lisa graphics editor, you would stretch out a rectangle of selection and then say put an oval in it. I said, this is just brain dead. That's where the first tool palette came from."
+  related:
+  - { id: polaroid-69, why: "the graphics editor, used to sketch the filer" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-61.jpg
@@ -1089,6 +1125,8 @@ items:
   - at: '0:43:48'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2628s
     words: "Here were some of the original ideas about it. We need to deal with file drawers, and the tray, and tools. A diskette, a folder. Now we finally got the difference between folder and document."
+  related:
+  - { id: polaroid-69, why: "filer ideas, then the exploded view" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-68.jpg
@@ -1139,6 +1177,8 @@ items:
   - at: '0:44:30'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2670s
     words: "This is just made in the graphics editor. When you selected this folder that says Jef Raskin, it says exploded view of folder Jef Raskin. It's kind of one level of the column view."
+  related:
+  - { id: polaroid-70, why: "then icons on the desktop: the graphical diskette directory" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-69.jpg
@@ -1192,6 +1232,8 @@ items:
   - at: '0:46:29'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2789s
     words: "Here was my first sketched trash can. One version even had animated flies. This was the first use of drag and drop on the Lisa."
+  related:
+  - { id: polaroid-71, why: "then double click, and overlapping windows of icons" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-70.jpg
@@ -1374,6 +1416,8 @@ items:
   - at: '0:49:32'
     video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2972s
     words: "I worked out a new scheme called regions. I was in a car accident, and Steve Jobs came to the hospital, and the first thing I said was, don't worry, I still remember how regions work."
+  related:
+  - { id: polaroid-81, why: "QuickDraw, then pictures: QuickDraw recording itself" }
   sources:
   - kind: cmu
     file: https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/Bill_Atkinson_Photos/Polaroids-80.jpg
