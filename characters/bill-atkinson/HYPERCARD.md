@@ -64,7 +64,8 @@ physicists and economists all unable to share what they knew. HyperCard was how 
   on [the class's 2019 schedule](https://www.cs.cmu.edu/~bam/uicourse/05440inter2019/schedule.html)
 - [As above, so below](polaroids/vision/README.md): the plan to perform this story in AtkinsonSpace, to his voice
 
-Don spoke to the same class the next week, about pie menus, a tough act to follow. He opened his
+Don spoke to the same class the next week, about pie menus, a tough act to follow
+([his talk's transcript](../don-hopkins/talks/2019-02-11-cmu/transcript.md)). He opened his
 HyperCard part with a question of his own, pausing long enough for a class still recovering from
 the week before to fear the worst: "Have any of you ever used... HyperCard?" Then he told how it
 changed his life when Mike Gallagher showed it to him in 1987: a scripting language, and above all

@@ -1621,6 +1621,7 @@ items:
   - HyperLook
   video: https://www.youtube.com/embed/c85i5SzHIpY
   opens: https://www.youtube.com/watch?v=c85i5SzHIpY&t=2232s
+  transcript: https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/talks/2019-02-11-cmu/transcript.md
   credit: Don Hopkins, Carnegie Mellon University, 11 February 2019
 - id: stack-hypercard-help
   file: stack-hypercard-help.png
