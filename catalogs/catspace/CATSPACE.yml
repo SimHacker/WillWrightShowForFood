@@ -8828,3 +8828,17 @@ items:
     caption: Pip's cream face and enormous eyes take up the front of a selfie under a black sky, with two friendly
       fellows in knit caps grinning behind her. She has been scooped into the photo and is looking past it, already
       planning her next expedition.
+
+  - id: emacs-holds-court-between-the-house-plants
+    file: 2027-01-02-emacs-window-sill-houseplants.jpg
+    title: Emacs holds court on the window sill between the rubber plant and the snake plant
+    cat: Emacs
+    kind: photo
+    activity: [sitting, posing, staring]
+    place: [window-sill, house-plants]
+    mood: [regal, serene]
+    tags: [adult, night]
+    keywords: [window-sill, house-plants, rubber-plant, snake-plant, basket, fairy-lights, white-bib, white-socks, tabby-stripes, tail-wrap]
+    caption: Emacs sits tall on his window sill throne, silver tabby stripes, a great white ruff and one white sock
+      peeking out from under his tail, framed by the rubber plant in its blue pot and the snake plant in its woven
+      basket, fairy lights twinkling in the dark behind him. He has granted this audience and expects you to be brief.
