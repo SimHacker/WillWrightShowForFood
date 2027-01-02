@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 import yaml
 
@@ -104,6 +105,8 @@ def place(d, name, src=None, data=None):
             shutil.copyfile(src, out)
         else:
             open(out, "wb").write(data)
+            if not itstar_reads(out):
+                raise SystemExit(f"itstar can't read {out}")
     return target
 
 
@@ -196,6 +199,21 @@ for v in sorted(glob.glob(os.path.join(extra, "sf-lovers", "vol*.txt"))):
 HOSTS = r"(?:MIT-)?(?:AI|MC|ML|MX|MD|DM|XX|KA|KL|FU|PM|SI)\b"
 
 
+def its_text(text):
+    """Mail as ITS text: 7-bit ASCII, accents dropped to their letters, other characters as ?,
+    and no control characters but tab, line feed, form feed and the ^_ between messages."""
+    text = unicodedata.normalize("NFKD", text)
+    out = []
+    for c in text:
+        o = ord(c)
+        if unicodedata.combining(c):
+            continue
+        if o < 32 and c not in "\t\n\f\x1f":
+            continue
+        out.append(c if o < 127 else "?")
+    return "".join(out).encode("ascii")
+
+
 def headers(m):
     head = m.split("\n\n", 1)[0]
     get = lambda k: " ".join(re.findall(rf"(?mi)^{k}:(.*(?:\n[ \t].*)*)", head))
@@ -230,7 +248,7 @@ for u in users:
                 msgs.append(m)
     msgs.sort(key=when, reverse=True)  # ITS puts the newest mail at the front of the file
     if msgs:
-        place(un.lower(), f"{un.lower()}.mail", data="\x1f\n".join(msgs).encode("latin-1", "replace"))
+        place(un.lower(), f"{un.lower()}.mail", data=its_text("\x1f\n".join(msgs)))
     report.append((un.lower(), "MAIL", len(msgs)))
     # The INQUIR request, in the form of src/inquir/_upd1_.1.
     inquir_n += 1
