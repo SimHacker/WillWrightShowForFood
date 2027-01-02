@@ -157,7 +157,7 @@ function credits(item, name) {
 	return [
 		item.credit ? `<p class="full">${esc(item.credit)}</p>` : "",
 		item.rights ? `<p class="full">${esc(item.rights)}</p>` : "",
-		links.length ? `<p class="full">${links.map(([u, t]) => `<a class="full" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>` : "",
+		links.length ? `<p class="full">${links.map(([u, t]) => `<span class="ui"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></span>`).join(" ")}</p>` : "",
 	].join("\n");
 }
 
@@ -189,7 +189,7 @@ function page(item, facets, name) {
 	const room = spec.room ?? "/machine/";
 	const words = { cat: "Cats", kind: "Kind", activity: "Doing", place: "Where", mood: "Mood", tags: "Tags" };
 	const link = (search, text) =>
-		`<a class="magnet" href="${esc(room)}?center=${encodeURIComponent(search)}" data-search="${esc(search)}" title="A magnet for ${esc(text)}">${esc(text)}</a>`;
+		`<a class="magnet tag" href="${esc(room)}?center=${encodeURIComponent(search)}" data-search="${esc(search)}" title="A magnet for ${esc(text)}">${esc(text)}</a>`;
 	const rows = Object.entries(facets)
 		.filter(([, vs]) => vs.length)
 		.map(([f, vs]) => `<div><b>${esc(words[f] ?? f)}</b> ${vs.map((v) => link(`${f}:${v}`, v)).join(" ")}</div>`);
@@ -197,22 +197,22 @@ function page(item, facets, name) {
 	return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(item.title)}</title>
+<link rel="stylesheet" href="/fonts/reading.css">
 <style>
-body { margin: 0; padding: 14px 18px 24px; background: #111318; color: #e8e8ee; font: 16px/1.5 system-ui, sans-serif; }
-h1 { font-size: 1.7em; line-height: 1.2; margin: 0 0 12px; }
-img { display: block; width: auto; max-width: 100%; max-height: 70vh; height: auto; border-radius: 4px; }
-p { margin: 14px 0; max-width: 60em; }
-.facets div { margin: 4px 0; }
-.facets b { color: #9fe8a0; font-weight: 600; margin-right: 6px; }
-a.magnet { display: inline-block; margin: 2px 3px; padding: 1px 9px; border: 1.5px solid #ff4fd8; border-radius: 999px; color: #ffb3ee; text-decoration: none; font-size: 0.9em; }
-a.magnet:hover { background: #ff4fd8; color: #111; }
-.full { color: #9ab; font-size: 0.85em; }
-blockquote { margin: 12px 0; padding: 2px 14px; border-left: 3px solid #ffd60a; max-width: 58em; }
-blockquote a { color: #ffd60a; font-size: 0.85em; }
+/* The Machine Room's reading.css (apps/ties/static/fonts/reading.css) does the type, links and
+   colors; here only a thing's page's own layout. */
+body { padding: 14px 0 24px; }
+h1 { text-align: left; font-size: 1.7em; margin: 0 0 12px; }
+main { max-width: 52rem; }
+img { display: block; width: auto; max-width: 100%; max-height: 70vh; height: auto; }
+.facets { font: 15px/1.6 var(--MR-sans); color: var(--MR-text-quiet-color); margin-top: 1.2em; border-top: 1px solid var(--MR-rule-color); padding-top: 0.6em; }
+.facets div { margin: 3px 0; }
+.facets b { display: inline-block; min-width: 6.5em; font-weight: 600; font-variant-caps: small-caps; letter-spacing: 0.03em; }
+.full { font: 14px/1.5 var(--MR-sans); color: var(--MR-text-quiet-color); }
 .player { position: relative; width: 100%; aspect-ratio: 4 / 3; }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; }
-video, audio { display: block; width: 100%; margin: 6px 0; border-radius: 4px; }
-</style></head><body>
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+video, audio { display: block; width: 100%; margin: 6px 0; }
+</style></head><body><main>
 <h1>${esc(item.title)}</h1>
 ${player(item, name)}
 <p>${esc(item.caption)}</p>
@@ -220,6 +220,7 @@ ${(item.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join("\n")}
 ${said(item)}
 <div class="facets">${rows.join("\n")}</div>
 ${credits(item, name)}
+</main>
 <script>const CRAFTSPACE_THING = ${JSON.stringify(item.id)};
 ${PAGE_MARKS}</script>
 <script>
