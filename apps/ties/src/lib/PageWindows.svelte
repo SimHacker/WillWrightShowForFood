@@ -7,6 +7,8 @@
 	 * out past the edge. Drag the tab to move it, the corner to size it; ▾ folds the window down to
 	 * its tab, the tab then being the window's icon (▸, or a double click, opens it again); a double
 	 * click on the tab, or ⤢, switches between overlapping and full frame.
+	 * Its colors are CSS variables from pageWindows.colors (setColors to change them, the defaults in
+	 * DEFAULT_COLORS); the sizing corner is the tab's color.
 	 * Later (WEBTOP.md, "Tab windows"): the tab on any edge, at any place along it, pie menus on
 	 * the tab, and commands that ask for a gesture after they are chosen. A part pulled out of an outline has ⌖, to show the row it came
 	 * from, and ↩, to put it back there; its ✕ puts it back too. A link has ⧉, a browser tab of its
@@ -78,7 +80,17 @@
 <svelte:window onkeydown={key} />
 
 {#if pageWindows.list.length}
-	<div class="page-windows" class:dragging={!!drag}>
+	<div
+		class="page-windows"
+		class:dragging={!!drag}
+		style:--win-tab={pageWindows.colors.tab}
+		style:--win-tab-text={pageWindows.colors.tabText}
+		style:--win-tab-hover={pageWindows.colors.tabHover}
+		style:--win-border={pageWindows.colors.border}
+		style:--win-body={pageWindows.colors.body}
+		style:--win-body-text={pageWindows.colors.bodyText}
+		style:--win-grip={pageWindows.colors.grip}
+	>
 		{#each pageWindows.list as w (w.id)}
 			<div
 				class={['page-window', w.mode, w.folded && 'folded']}
@@ -151,7 +163,7 @@
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
-		color: #d8e8d8;
+		color: var(--win-body-text);
 		font: 14px/1.4 system-ui, sans-serif;
 		color-scheme: dark;
 	}
@@ -177,9 +189,9 @@
 		margin-bottom: -1px;
 		padding: 2px 4px 3px 10px;
 		/* Dark text on a light green, so a tab is easy to tell from the window's dark body. */
-		background: #c6ebbd;
-		color: #0c2410;
-		border: 1px solid #3c6e3d;
+		background: var(--win-tab);
+		color: var(--win-tab-text);
+		border: 1px solid var(--win-border);
 		border-bottom: 0;
 		border-radius: 8px 8px 0 0;
 		cursor: grab;
@@ -199,7 +211,7 @@
 		right: -1px;
 		bottom: 0;
 		width: max(0px, calc(100% + 2px - var(--body-w)));
-		border-bottom: 1px solid #3c6e3d;
+		border-bottom: 1px solid var(--win-border);
 		pointer-events: none;
 	}
 	.folded .tab::after {
@@ -207,7 +219,7 @@
 	}
 	/* Folded down to its tab: the tab alone is the window, its icon. */
 	.folded .tab {
-		border-bottom: 1px solid #3c6e3d;
+		border-bottom: 1px solid var(--win-border);
 		border-radius: 8px;
 		margin-bottom: 0;
 		padding-bottom: 2px;
@@ -219,8 +231,8 @@
 		min-height: 0;
 		display: flex;
 		flex-direction: column;
-		background: #000;
-		border: 1px solid #3c6e3d;
+		background: var(--win-body);
+		border: 1px solid var(--win-border);
 		box-shadow: 0 8px 30px rgb(0 0 0 / 0.6);
 	}
 	.full .body {
@@ -253,7 +265,7 @@
 	}
 	.tab button:hover,
 	.tab a:hover {
-		background: #9fd493;
+		background: var(--win-tab-hover);
 	}
 	.frame {
 		flex: 1 1 auto;
@@ -281,6 +293,6 @@
 		height: 16px;
 		cursor: nwse-resize;
 		touch-action: none;
-		background: linear-gradient(135deg, transparent 50%, #3c6e3d 50%);
+		background: linear-gradient(135deg, transparent 50%, var(--win-grip) 50%);
 	}
 </style>

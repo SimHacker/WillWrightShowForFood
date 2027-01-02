@@ -89,9 +89,27 @@ function onScreen(r) {
 	return { x: Math.min(Math.max(r.x, 0), W - 80), y: Math.min(Math.max(r.y, 0), H - 40), w, h };
 }
 
+/**
+ * The windows' colors. Every part of a frame is drawn from these, as CSS variables on the layer the
+ * windows are in, so a page, a person or a script can change the scheme; these are the defaults.
+ * @typedef {{ tab: string, tabText: string, tabHover: string, border: string, body: string, bodyText: string, grip: string }} WindowColors
+ */
+/** @type {WindowColors} */
+export const DEFAULT_COLORS = { tab: '#c6ebbd', tabText: '#0c2410', tabHover: '#9fd493', border: '#3c6e3d', body: '#000', bodyText: '#d8e8d8', grip: '#c6ebbd' };
+const COLORS = 'page-windows:colors';
+
 class PageWindows {
 	/** @type {PageWindow[]} */
 	list = $state([]);
+	/** The color scheme, the defaults with whatever was set over them. @type {WindowColors} */
+	colors = $state({ ...DEFAULT_COLORS, ...(load(COLORS) ?? {}) });
+
+	/** Change some of the colors, kept in this browser; `reset` puts the defaults back. @param {Partial<WindowColors> | 'reset'} c */
+	setColors(c) {
+		this.colors = c === 'reset' ? { ...DEFAULT_COLORS } : { ...this.colors, ...c };
+		untrack(() => keep(COLORS, c === 'reset' ? null : this.colors));
+	}
+
 	#top = 1;
 
 	/** @param {string} id */
