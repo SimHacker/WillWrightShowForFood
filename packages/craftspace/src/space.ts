@@ -22,6 +22,13 @@ import { rng, world as worldOf, type DeepPartial, type WorldParams } from "./wor
 
 /** How far a thing pressed against others must move in a step before it does: static friction. */
 const STICTION = 1;
+/**
+ * Faster than this (units a step), a thing is in transit: on its way to its magnet it passes
+ * through things in other groups instead of jamming in a crowd. Slower, it is where it is going,
+ * and it keeps apart from everything, whatever pulls it.
+ */
+const TRANSIT = 1;
+const moving = (b: Body): boolean => Math.abs(b.vx) + Math.abs(b.vy) > TRANSIT;
 /** How hard a trough holds its things per unit of the magnet's strength: 0.03 at the default 15. */
 const ORBIT_PULL = 0.002;
 
@@ -439,6 +446,9 @@ export class Space {
 				const b = this.bodies[j]!;
 				// Two marbles in troughs part as marbles do (#marbles), round, not as boxes.
 				if (a.orbiting && b.orbiting) return;
+				// Things in different groups don't push each other while one is on its way: the one on its
+				// way out of the crowd at the center goes through it. At rest, they keep apart.
+				if (a.group !== b.group && (moving(a) || moving(b))) return;
 				const A = this.box(a);
 				const B = this.box(b);
 				const dx = B.cx - A.cx;
@@ -688,10 +698,12 @@ export class Space {
 				{
 					const b = this.bodies[j]!;
 					if (b.flying || b.hidden || b.orbiting) return;
-					// Things in different groups keep apart like any two: letting them pass through each
-					// other, always or only while one was moving, left them overlapping at rest or shoving
-					// each other back and forth. A thrown thing still flies over everything, and things
-					// on their way home (the spring home is on) pass through, until they get there.
+					// Things on their way to different magnets pass through each other, and a thing on
+					// its way to a magnet passes through the crowd no magnet pulls, which the center
+					// holds: started inside it, it would otherwise stay there. Once both are at rest
+					// (TRANSIT), they keep apart like any two. So do things on their
+					// way home (the spring home is on), until they get there.
+					if (a.group !== b.group && (a.group || b.group) && (moving(a) || moving(b))) return;
 					if (this.world.home && (Math.hypot(a.x - a.home.x, a.y - a.home.y) > a.size || Math.hypot(b.x - b.home.x, b.y - b.home.y) > b.size)) return;
 					const A = this.box(a);
 					const B = this.box(b);
