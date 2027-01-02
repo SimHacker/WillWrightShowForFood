@@ -9,13 +9,49 @@
 	 * click on the tab, or ⤢, switches between overlapping and full frame.
 	 * Its colors are CSS variables from pageWindows.colors (setColors to change them, the defaults in
 	 * DEFAULT_COLORS); the sizing corner is the tab's color.
+	 * A right press on the tab opens its pie: fold, full frame, put back, where from, a browser tab,
+	 * close, the same commands as its buttons.
 	 * Later (WEBTOP.md, "Tab windows"): the tab on any edge, at any place along it, pie menus on
 	 * the tab, and commands that ask for a gesture after they are chosen. A part pulled out of an outline has ⌖, to show the row it came
 	 * from, and ↩, to put it back there; its ✕ puts it back too. A link has ⧉, a browser tab of its
 	 * own. Escape puts the window in front back, or closes it.
 	 */
 	import { onMount } from 'svelte';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { pie } from '@hyperties/pie';
 	import { pageWindows, pageWindowsPart } from './page-windows.svelte.js';
+	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
+	import { pieAllowed } from './places-menu.js';
+
+	/** The tab's pie (WEBTOP.md, "Tab windows", 5): its window's commands, the same as its buttons, opened by a right press on the tab. @type {{ x: number, y: number, pressed: boolean, lock?: boolean, id: string } | null} */
+	let tabPie = $state(null);
+	const tabMenu = $derived.by(() => {
+		const w = tabPie ? pageWindows.get(tabPie.id) : null;
+		if (!w) return null;
+		return pie({ count: 8, center: { radius: 14 }, labels: { radius: 74 }, label: w.title }, [
+			{ label: w.folded ? 'Open' : 'Fold', about: w.folded ? 'Open the window out again' : 'Fold the window down to its tab', action: () => pageWindows.fold(w.id) },
+			w.url ? { label: 'Browser tab', about: 'Open it in a browser tab of its own', action: () => window.open(w.url, '_blank', 'noopener') } : undefined,
+			{ label: w.mode === 'full' ? 'Overlapping' : 'Full frame', about: w.mode === 'full' ? 'Make it an overlapping window again' : 'Fill the whole page with it', action: () => pageWindows.setMode(w.id) },
+			undefined,
+			{ label: 'Close', about: w.origin?.back ? `Close it, back into ${w.origin.label}` : 'Close the window', action: () => pageWindows.close(w.id) },
+			undefined,
+			w.origin?.back ? { label: 'Put back', about: `Back into ${w.origin.label}`, action: () => w.origin?.back?.() } : { label: 'Put back', about: 'Put it back where it came from', disabled: true, whyDisabled: 'It came from nowhere on this page: close it instead' },
+			w.origin?.show ? { label: 'Where from', about: `Show where it came from: ${w.origin.label}`, action: () => w.origin?.show?.() } : undefined
+		]);
+	});
+	/** @param {string} _c @param {any} item */
+	function choseTab(_c, item) {
+		tabPie = null;
+		if (typeof item?.action === 'function') item.action();
+	}
+	/** A right press on a tab opens its pie. @param {MouseEvent} e @param {string} id */
+	function tabPress(e, id) {
+		if (e.button !== 2 || e.shiftKey || !pieAllowed(e)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		pageWindows.raise(id);
+		tabPie = { x: e.clientX, y: e.clientY, pressed: true, lock: !!lockFor(e), id };
+	}
 
 	/** A window being moved or sized: which, how, and from where. @type {{ id: string, how: 'move' | 'size', x: number, y: number, r: import('./page-windows.svelte.js').Rect } | null} */
 	let drag = $state(null);
@@ -114,6 +150,8 @@
 					onpointermove={moved}
 					onpointerup={done}
 					onpointercancel={done}
+					onmousedown={(e) => tabPress(e, w.id)}
+					oncontextmenu={(e) => !e.shiftKey && e.preventDefault()}
 					ondblclick={(e) => !/** @type {Element} */ (e.target).closest('button, a') && (w.folded ? pageWindows.fold(w.id, false) : pageWindows.setMode(w.id))}
 				>
 					<span class="title">{w.title}</span>
@@ -146,6 +184,10 @@
 			</div>
 		{/each}
 	</div>
+{/if}
+
+{#if tabPie && tabMenu}
+	<PieMenu {...pieProps()} pie={tabMenu} at={tabPie} pressed={tabPie.pressed} lock={tabPie.lock} policy={{ showDelay: piePrefs.delay }} onchoose={choseTab} oncancel={() => (tabPie = null)} />
 {/if}
 
 <style>

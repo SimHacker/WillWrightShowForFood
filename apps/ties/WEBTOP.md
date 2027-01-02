@@ -328,7 +328,7 @@ dropping things into it, the way Kando's editor builds pies, and what you drop s
 reference or moves as the object itself, as everywhere in the webtop (take a reference or take an
 object, above).
 
-**5. A pie menu on the tab.** The tab's own commands in a pie, the same named commands as its buttons
+**5. A pie menu on the tab [built, 2 January 2027: a right press on the tab].** The tab's own commands in a pie, the same named commands as its buttons
 and keys: fold, full frame, move, size, back where it came from, close. Each button stays, for
 the people who want it.
 
