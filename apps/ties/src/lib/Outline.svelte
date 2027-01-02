@@ -154,7 +154,10 @@
 	function makeRowPie() {
 		frameItems = new Map();
 		const published = menu ? menu() : [];
-		return pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
+		// From a right press the middle is the row's open and close; from the 🥧 handle it's nothing,
+		// so a click there dismisses the pie.
+		const handled = !!rowPieAt?.handle;
+		return pie({ count: 8, center: { radius: 14, target: !handled }, labels: { radius: 64 }, label: handled ? title : `${title}: ${open ? 'close' : 'open'}` }, [
 					move ? { label: 'Move up', about: `Move ${title} up the outline`, action: 'up' } : undefined,
 					pin ? { label: pinned ? 'Unpin' : 'Pin', about: pinned ? `Take ${title} out of the toolbar` : `Put ${title} in the toolbar`, action: 'pin' } : undefined,
 					detach ? { label: away ? 'Show tab' : 'New tab', about: `${title} live in a browser tab of its own`, action: 'tab' } : href ? { label: 'New tab', about: `${title}, a page of its own`, action: 'tab' } : undefined,
@@ -183,8 +186,12 @@
 	function rowChose(choice, item) {
 		// The content's commands are read while the pie is open; take this one before closing it.
 		const items = frameItems;
+		// Opened from the 🥧 handle, the middle only dismisses the pie: a click there to close it must
+		// not also open or close the row. From a right press on the row, the middle is the row's own
+		// open and close, as its title says.
+		const fromHandle = !!rowPieAt?.handle;
 		rowPieAt = null;
-		if (choice === CENTER) return toggle();
+		if (choice === CENTER) return fromHandle ? undefined : toggle();
 		const a = item?.action;
 		if (a && typeof a === 'object' && 'frame' in a) return items.get(/** @type {{ frame: string }} */ (a).frame)?.run?.();
 		if (choosePlace(shelf, item)) return;
