@@ -81,21 +81,53 @@ The Sims 1 running in the browser, open source. The same WebGPU renderer will dr
 340, the Teletype and Heinz at the console in 3D, which makes modelling the machines mostly an
 art task ([the portrait](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PORTRAIT.md)).
 
-## Since October: four machines, and a network between them
+## Since October: eight machines, seven SimCitys, and a network between them
 
-The cabinet became a [Machine Room](https://hyperties.org/machine/). Beside the PDP-7 there are now:
+The cabinet became a [Machine Room](https://hyperties.org/machine/), with about 250 rooms. The machines in it now:
 
+- **A PDP-7** with its Type 340 display and light pen: Heinz Lemke's PIXIE (1969) running from its
+  1972 listing, Mitch Bradley's PDP-7 Forth with a turtle, UNIX from the pdp7-unix project, and
+  games: LANDER, DUEL and HILO.
 - **A PDP-10** running ITS, from the PDP-10/its project's build: MIT's Zork in MDL
-  ([play](https://hyperties.org/machine/games/zork/)), MacLisp and
-  [MACSYMA](https://hyperties.org/machine/languages/macsyma/). And TOPS-10 running Richard
-  Bartle's Essex [MUD](https://hyperties.org/machine/games/mud/).
+  ([play](https://hyperties.org/machine/games/zork/)), Adventure, DOCTOR, ANIMAL, Haunt, TECO and EMACS, MacLisp, Logo and
+  [MACSYMA](https://hyperties.org/machine/languages/macsyma/). And TOPS-10 running Richard Bartle's Essex
+  [MUD](https://hyperties.org/machine/games/mud/).
 - **An Apple ][**, checked against microM8: [Little Computer People](https://hyperties.org/machine/games/little-computer-people/),
-  Infocom, Scott Adams, Terrapin Logo, Apple Pascal and my own ProDOS Forth.
-- **A SPARCstation 2** running SunOS 4.1.4 and OpenWindows 3, with NeWS
-  ([the desktop](https://hyperties.org/machine/systems/news-workstation/desktop/)). On it run the
-  two SimCitys I ported for DUX Software:
-  [SimCity, HyperLook Edition](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/)
-  (1992) and Multi Player SimCity for X11 (1994).
+  Infocom, Scott Adams, Terrapin Logo, Apple Pascal and my own ProDOS Forth, on DOS 3.3, ProDOS and
+  Apple Pascal disks it reads and writes.
+- **An IBM PC AT**, on Jeff Parsons's PCjs: HyperTIES 3.0 and the ACM's *Hypertext on Hypertext*
+  (1988), a developer's kit of Turbo Pascal, MASM, CodeView, QuickBASIC, Logo, Norton and DESQview,
+  and SimCity for DOS.
+- **A Commodore 64**, on Dirk Hoffmann's VirtualC64 as mithrendal's vc64web, with its 1541: SimCity,
+  where Will Wright began it.
+- **A NES**, on the Korz NES, the Machine Room's own, sharing its 6502 with the Apple ][ and the C64:
+  the SimCity Nintendo made and never released.
+- **A SPARCstation 2**, with SunOS 4.1.3 and 4.1.4, Solaris 2.1 and OpenBoot
+  ([the NeWS workstation](https://hyperties.org/machine/systems/news-workstation/)): OpenWindows 3 and NeWS 1.1, the PSIBER Space
+  Deck, HyperLook, TNT's PizzaTool, Gosling's Emacs and Lucid Emacs, FrameMaker, Garnet, Self 4,
+  Mosaic and Netscape 1.0 and 4.61, and TinyMUD and LambdaMOO, a click away from its home page.
+- **HyperCard**, in Patricia Benedetto's HC: a library of 257 stacks, hers and 203 from the
+  Archive's own HyperCard collection, 73 of them with rooms of their own, the start of HyperSpace.
+
+And beside them, in the browser: Squeak and Smalltalk on Vanessa Freudenberg's SqueakJS, Snap!,
+Alex Warth's Sketchpad, VitaMoo playing The Sims' characters, and the CraftSpaces, collections you
+fly through with magnets.
+
+**Every SimCity the Machine Room runs**, each on the machine it was made for
+([all of them](https://hyperties.org/machine/simcity/)):
+
+1. **SimCity for the Commodore 64** (Maxis, 1989), where Will began it.
+2. **SimCity for DOS 1.07** on the IBM PC AT (Maxis, 1990), its copy protection answered by a
+   screen angel, not a crack.
+3. **SimCity for the NES** (Nintendo, 1990), the unreleased prototype the Video Game History
+   Foundation recovered.
+4. **SimCity, HyperLook Edition** (DUX Software, 1992), on NeWS on the SPARCstation, which I ported
+   and gave its pie menus, and the same game on HyperLook Funtime, its plain-PostScript runtime.
+5. **Multi Player SimCity for X11** (DUX Software, 1994), also mine, on one screen, on two, and
+   between two people in two browsers.
+6. **Micropolis**, SimCity's open source simulator, in the browser with pie menus
+   ([micropolisweb.com](https://micropolisweb.com/)).
+7. **Micropolis with Snap!**, driven by Snap! blocks.
 
 The machines are networked now. 
 Each has an Ethernet adapter on a switch in the page, 
