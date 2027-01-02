@@ -12,7 +12,8 @@ and puts every new directory on the Makefile's DOC list.
 Files keep the packing the ITS repository uses (itstar's, as the vault and Lars's repositories
 have them). A vault file is added only when its first name (FN1) is new in that directory, so no
 older or newer version shadows a file the build makes or a program loads. An ITS directory holds a
-limited number of files, so a directory is filled to MAX_FILES and the rest go in the next of
+limited number of files, so a directory is filled to MAX_FILES, a directory the build
+works in (one with sources or binaries) is left as it is, and the rest go in the next of
 NAME1, NAME2... (NAMEn cut to six characters), as ITS itself split SYSEN1 to SYSEN3.
 
   python3 packages/cabinet/scripts/its-mr-stage.py ITS_CHECKOUT EXTRA_DIR [--dry]
@@ -34,7 +35,7 @@ import unicodedata
 
 import yaml
 
-MAX_FILES = 120
+MAX_FILES = 100
 VAULT_DIRS = ["humor", "humor1", "shrdlu", "muddle", "woods",
               "manual", "teach", "emacs", "emacs1", "info", "macsym", "maxdoc",
               "lmman", "lmdoc", "moon", "chaos"]
@@ -85,9 +86,18 @@ def overflow_name(d, n):
     return (d[:5] if len(d) >= 6 else d) + str(n)
 
 
-def place(d, name, src=None, data=None):
-    """Put one file into doc/<d>/, or the first overflow directory with room; returns the dir."""
+def built_in(d):
+    """Whether the build assembles or compiles in directory d (it has sources or binaries), so
+    the build writes files there and needs its room: vault files then go in NAME1, NAME2..."""
+    return any(os.path.isdir(os.path.join(its, r, d)) and os.listdir(os.path.join(its, r, d)) for r in ("src", "bin"))
+
+
+def place(d, name, src=None, data=None, own=False):
+    """Put one file into doc/<d>/, or the first overflow directory with room; returns the dir.
+    own: the file belongs in d itself (a user's MAIL file), whatever the build does there."""
     n, target = 0, d
+    if not own and built_in(d):
+        n, target = 1, overflow_name(d, 1)
     full = lambda t: len(its_files(t)) + added[t] >= MAX_FILES
     # An overflow directory is a fresh name, never one the checkout or the vault already uses.
     while full(target) or (n and target in taken_dirs and overflow_of.get(target) != d):
@@ -248,7 +258,7 @@ for u in users:
                 msgs.append(m)
     msgs.sort(key=when, reverse=True)  # ITS puts the newest mail at the front of the file
     if msgs:
-        place(un.lower(), f"{un.lower()}.mail", data=its_text("\x1f\n".join(msgs)))
+        place(un.lower(), f"{un.lower()}.mail", data=its_text("\x1f\n".join(msgs)), own=True)
     report.append((un.lower(), "MAIL", len(msgs)))
     # The INQUIR request, in the form of src/inquir/_upd1_.1.
     inquir_n += 1
