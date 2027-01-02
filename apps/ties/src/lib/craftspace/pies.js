@@ -436,6 +436,40 @@ function magnetAbout(m, i) {
 }
 
 /**
+ * How Center's pull-out zooms: it starts close in, at `near` times, and pulls out to `far` as the
+ * pointer goes out `reach` steps past the label; between them the zoom goes geometrically, so each
+ * step feels the same, along a curve: `curve` 1 is even, above 1 stays close longer and then opens
+ * out, below 1 opens out quickly and then slows. Change them with setCenterZoom; kept in this
+ * browser. @typedef {{ near: number, far: number, reach: number, curve: number }} CenterZoom
+ */
+/** @type {CenterZoom} */
+export const CENTER_ZOOM_DEFAULTS = { near: 6, far: 0.2, reach: 6, curve: 1.4 };
+const CENTER_ZOOM_KEY = 'craftspace:center-zoom';
+/** @type {CenterZoom} */
+export const centerZoom = (() => {
+	try {
+		return { ...CENTER_ZOOM_DEFAULTS, ...JSON.parse(globalThis.localStorage?.getItem(CENTER_ZOOM_KEY) ?? '{}') };
+	} catch {
+		return { ...CENTER_ZOOM_DEFAULTS };
+	}
+})();
+/** @param {Partial<CenterZoom> | 'reset'} z */
+export function setCenterZoom(z) {
+	Object.assign(centerZoom, z === 'reset' ? CENTER_ZOOM_DEFAULTS : z);
+	try {
+		globalThis.localStorage?.setItem(CENTER_ZOOM_KEY, JSON.stringify(centerZoom));
+	} catch {
+		/* Storage forbidden: the setting lasts until the page goes. */
+	}
+}
+/** The zoom for a pull of n (0 at the center, 1 at the label, one more each step past it). @param {number} n */
+export function centerScale(n) {
+	const { near, far, reach, curve } = centerZoom;
+	const t = Math.min(1, Math.max(0, n / Math.max(0.1, reach)));
+	return near * (far / near) ** (t ** curve);
+}
+
+/**
  * Center, the same on every pie, a ninth slice always north: a peek. The moment it is current the
  * view eases to the place, close up, and pulling out draws back to show the neighborhood. Choosing
  * it keeps the view there and `go`es (your avatar flies over); leaving it, or Escape, eases the view
@@ -445,7 +479,7 @@ function magnetAbout(m, i) {
 export function centerItem(where, c, go, what) {
 	/** @type {{ x: number, y: number, scale: number } | null} */
 	let was = null;
-	const scale = (n) => 3 / (1 + n * 0.8);
+	const scale = centerScale;
 	return {
 		label: 'Center',
 		about: `Peek at ${what}: close up, then pull out to see around it; choose to ${go ? 'go there' : 'stay'}, leave or Escape to come back`,

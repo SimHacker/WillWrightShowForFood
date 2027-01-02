@@ -36,7 +36,7 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter } from './pies.js';
+	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter, centerZoom, setCenterZoom, CENTER_ZOOM_DEFAULTS } from './pies.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -184,7 +184,14 @@
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
 	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
 	 */
-	const PANELS = ['Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'World'];
+	const PANELS = ['Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'Center', 'World'];
+	/** Center's pull-out zoom, its settings as sliders (pies.js, centerZoom). */
+	const CENTER_ROWS = /** @type {const} */ ([
+		['near', 'How close Center starts', 1, 20, 0.1],
+		['far', 'How far it pulls out', 0.02, 2, 0.01],
+		['reach', 'Steps past the label to pull all the way out', 1, 12, 0.5],
+		['curve', 'Its curve: 1 even, more stays close longer', 0.3, 4, 0.05]
+	]);
 	/** @type {Record<string, boolean>} */
 	let panels = $state({});
 	let tick = $state(0);
@@ -1319,6 +1326,12 @@
 							<!-- A thing's size: the base, grown by how well it matches a magnet that pulls it. -->
 							<label class="row" title="A thing a magnet pulls grows by how well it matches: 1 doubles a perfect match, 0 keeps everything one size"><span>How much a match grows it</span><input type="range" min="0" max="3" step="0.05" value={space.o.grow} oninput={(e) => ((space.o.grow = Number(e.currentTarget.value)), wake())} /><output>{space.o.grow}</output></label>
 							<label class="row" title="Every thing's size before any magnet grows it"><span>Base size</span><input type="range" min="16" max="200" step="1" value={space.o.baseSize} oninput={(e) => ((space.o.baseSize = Number(e.currentTarget.value)), wake())} /><output>{space.o.baseSize}</output></label>
+						{:else if cat === 'Center'}
+							<!-- Center's pull-out: close in at the label, out to far as it's pulled, along a curve. -->
+							{#each CENTER_ROWS as [k, words, lo, hi, step] (k)}
+								<label class="row" title={words}><span>{words}</span><input type="range" min={lo} max={hi} {step} value={centerZoom[k]} oninput={(e) => (setCenterZoom({ [k]: Number(e.currentTarget.value) }), tick++)} /><output>{centerZoom[k]}</output></label>
+							{/each}
+							<button type="button" onclick={() => (setCenterZoom('reset'), tick++)} title={`Back to near ${CENTER_ZOOM_DEFAULTS.near}, far ${CENTER_ZOOM_DEFAULTS.far}, reach ${CENTER_ZOOM_DEFAULTS.reach}, curve ${CENTER_ZOOM_DEFAULTS.curve}`}>Defaults</button>
 						{:else if cat === 'Crystal'}
 							<label class="row"><span>Stickiness</span><input type="range" min="0" max="1" step="0.01" value={space.aggregate.stickiness} oninput={(e) => ((space.aggregate.stickiness = Number(e.currentTarget.value)), wake())} /><output>{space.aggregate.stickiness}</output></label>
 							<label class="row"><span>Grow from magnets</span><input type="checkbox" checked={space.aggregate.magnetSeeds} onchange={(e) => ((space.aggregate.magnetSeeds = e.currentTarget.checked), wake())} /></label>
