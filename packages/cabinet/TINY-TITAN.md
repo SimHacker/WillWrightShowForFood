@@ -778,6 +778,13 @@ a page can ask for "this view of this machine at this moment", get a name for it
 picture or clip is made when someone first reads it, and stays, like a snapshot in the Machine Room's
 shelf ([clips](#clips-between-every-machine-with-their-sources-kept-designed) carry their source the same way).
 
+This maps directly onto the [Model Context Protocol](https://modelcontextprotocol.io/): a Titan tree
+is an MCP server. Its resources are MCP resources, named by URI, and a parameterized one like the
+screen above is a resource template; its services are MCP tools; and a service that answers with a
+pointer to a lazily made resource returns a resource link, which the client reads when it wants the
+bytes. So an agent reaches `titan://electropaint/` or `titan://vitamoo/` the same way a Snap! script
+or another machine does, through one namespace.
+
 ### The hub for every emulator
 
 The seam that carries Wiseman's link can carry other protocols too. tiny-titan becomes the switchboard
