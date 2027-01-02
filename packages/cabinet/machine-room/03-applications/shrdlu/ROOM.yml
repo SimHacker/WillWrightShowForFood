@@ -1,0 +1,9 @@
+# PDP-10 SHRDLU: a room of the Machine Room's catalog.
+
+type: room
+id: shrdlu
+name: PDP-10 SHRDLU
+description: "Terry Winograd's SHRDLU, from his MIT thesis of 1968 to 1970, on ITS on a KA10 PDP-10: a robot arm in a world of blocks, pyramids and a box, that you talk to in English. PICK UP A BIG RED BLOCK, and it clears what is on top and picks it up; WHAT DOES THE BOX CONTAIN, and it tells you. This is the version reconstructed by EJS, in MacLisp, built by the PDP-10/its project. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then starts SHRDLU, on the printing console where the whole conversation stays on the paper; another login boots ITS and starts it."
+picture: /pictures/shots/shrdlu.svg?319ed1a6
+tags: { year: "1970", system: its, by: terry-winograd, topic: natural-language }
+inherits: [machines/pdp-10]

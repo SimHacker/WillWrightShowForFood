@@ -520,9 +520,9 @@
 	$effect(() => pagePart('pdp10:views', () => ({ view: pdp10.view }), (v) => (pdp10.view = v.view)));
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, emacs: emacsPanel, teco: tecoPanel, animal: animalPanel, doctor: doctorPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, mud: mudPanel, monitor: monitorPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, emacs: emacsPanel, teco: tecoPanel, animal: animalPanel, doctor: doctorPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, shrdlu: shrdluPanel, mud: mudPanel, monitor: monitorPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, emacs: emacsBrief, teco: tecoBrief, animal: animalBrief, doctor: doctorBrief, zork: zorkBrief, adventure: adventureBrief, haunt: hauntBrief, mud: mudBrief, monitor: monitorBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, emacs: emacsBrief, teco: tecoBrief, animal: animalBrief, doctor: doctorBrief, zork: zorkBrief, adventure: adventureBrief, haunt: hauntBrief, shrdlu: shrdluBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -924,6 +924,7 @@
 {#snippet zorkBrief()}{@render programBrief(byId('zork'))}{/snippet}
 {#snippet adventureBrief()}{@render programBrief(byId('adventure'))}{/snippet}
 {#snippet hauntBrief()}{@render programBrief(byId('haunt'))}{/snippet}
+{#snippet shrdluBrief()}{@render programBrief(byId('shrdlu'))}{/snippet}
 {#snippet mudBrief()}{@render programBrief(byId('mud'))}{/snippet}
 {#snippet monitorBrief()}{@render programBrief(byId('monitor'))}{/snippet}
 {#snippet switchesBrief()}
@@ -945,6 +946,7 @@
 {#snippet zorkPanel()}{@render programPanel(byId('zork'))}{/snippet}
 {#snippet adventurePanel()}{@render programPanel(byId('adventure'))}{/snippet}
 {#snippet hauntPanel()}{@render programPanel(byId('haunt'))}{/snippet}
+{#snippet shrdluPanel()}{@render programPanel(byId('shrdlu'))}{/snippet}
 {#snippet mudPanel()}{@render programPanel(byId('mud'))}{/snippet}
 {#snippet monitorPanel()}{@render programPanel(byId('monitor'))}{/snippet}
 

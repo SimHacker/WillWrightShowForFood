@@ -65,7 +65,7 @@ or `--expect`):
 | Snapshot | Made with (on the pdp10-ka packs, after `--rung halves --login guest`) |
 | --- | --- |
 | `its.zip` | `--check :macsym --expect '(C1)'` |
-| `adventure.zip`, `haunt.zip`, `animal.zip`, `zork.zip`, `logo.zip`, `macsyma.zip`, `maclisp.zip`, `emacs.zip`, `teco.zip` | one snapshot at DDT, the same file under each name: `--type-ms 30` and five `--cmd ''`, `--check ':games;animal' --expect 'Which are you?'`, and checked the same way against each program's start (`:haunt`, `:zork`, `:adventure`, `:clogo`, `:macsym`, `:lisp`, `:teachemacs`, `:teco`) |
+| `adventure.zip`, `haunt.zip`, `shrdlu.zip`, `animal.zip`, `zork.zip`, `logo.zip`, `macsyma.zip`, `maclisp.zip`, `emacs.zip`, `teco.zip` | one snapshot at DDT, the same file under each name: `--type-ms 30` and five `--cmd ''`, `--check ':games;animal' --expect 'Which are you?'`, and checked the same way against each program's start (`:haunt`, `:shrdlu;shrdlu`, `:zork`, `:adventure`, `:clogo`, `:macsym`, `:lisp`, `:teachemacs`, `:teco`) |
 | `doctor.zip` | `--type-ms 30 --now 2026-12-29T21:30:00-05:00` and five `--cmd ''`, then `--cmd ':lisp games;doc' --wait 'PROBLEMS' --check 'I feel sad about old computers.' --expect 'COMPUTERS'`: made inside DOCTOR, after hours, since a revived ITS keeps the real time and DOCTOR turns players away from 9am to 8pm on weekdays; its paper runs from the login, so the printout shows it typed at DDT |
 
 Every snapshot but DOCTOR's stops at DDT, and its entry says `snapshotAt: ddt`: after the load the

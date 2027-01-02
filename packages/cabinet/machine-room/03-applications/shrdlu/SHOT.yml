@@ -1,0 +1,3 @@
+# PDP-10 SHRDLU: its shot section. The snapshot is at DDT, so the shot starts SHRDLU first.
+
+shot: { from: paper, steps: [{ type: ":shrdlu;shrdlu\r" }, { wait: "OR N" }, { type: "N" }, { wait: ">>>" }, { type: "GO\r" }, { wait: "READY" }, { start: true }, { type: "PICK UP A BIG RED BLOCK.\r" }, { wait: "READY" }, { type: "WHAT DOES THE BOX CONTAIN?\r" }, { wait: "READY" }, { type: "HOW MANY BLOCKS ARE NOT IN THE BOX?\r" }, { wait: "READY" }] }

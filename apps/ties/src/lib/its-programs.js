@@ -308,6 +308,47 @@ export const PROGRAMS = [
 		see: [VIDEOS.itsLiveCoding]
 	},
 	{
+		id: 'shrdlu',
+		title: 'SHRDLU',
+		about:
+			"Terry Winograd's SHRDLU, from his MIT thesis of 1968 to 1970: a robot arm in a world of blocks, pyramids and a box, which you talk to in English. It parses what you type with a systemic grammar, works out what you mean from the world it sees, plans with Micro-Planner, and answers or moves the blocks. This is the version reconstructed by EJS and built by the PDP-10/its project, in MacLisp. End a sentence with a period or a question mark. Most of the 1971 dialogue still works; a few sentences that refer back, like THE ONE YOU ARE HOLDING, stop at a Lisp break (>>>), and GO carries on. Control-Z goes back to DDT.",
+		// It asks whether you sit at a DEC 340 display; N, then GO, puts it at READY.
+		// A conversation on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
+		start: [
+			{ keys: ':shrdlu;shrdlu\r', wait: 'OR N' },
+			{ idle: 1 },
+			{ keys: 'N', wait: '>>>' },
+			{ keys: 'GO\r', wait: 'READY' }
+		],
+		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop SHRDLU and come back to DDT' },
+		// From the dialogue in Winograd's thesis, the ones this SHRDLU answers, in order from a fresh start.
+		lines: [
+			line('PICK UP A BIG RED BLOCK.', 'The first command of the 1971 dialogue: the arm clears a green block off the red one and picks it up'),
+			line('GRASP THE PYRAMID.', 'There are three: it asks which you mean'),
+			line('PUT THE BLUE PYRAMID IN THE BOX.', 'A command with a place'),
+			line('WHAT DOES THE BOX CONTAIN?', 'A question about the world as it is now'),
+			line('HOW MANY BLOCKS ARE NOT IN THE BOX?', 'Counting'),
+			line('CAN A PYRAMID BE SUPPORTED BY A BLOCK?', 'A question about what is possible, from what it has seen'),
+			line('CAN A PYRAMID SUPPORT A PYRAMID?', "It doesn't know: it has never seen one"),
+			line('STACK UP TWO PYRAMIDS.', "It tries, and says it can't"),
+			line('WHICH CUBE IS SITTING ON THE TABLE?', 'A description of each, by where it is and what it holds up'),
+			line('GO', 'After a Lisp break (>>>): back to READY')
+		],
+		asks: [
+			{ id: 'display', when: 'OR N\\s*\\)\\s*$', say: 'SHRDLU asks whether you sit at a DEC 340 display, to draw the blocks. Type N: this page has no 340 on the PDP-10.' },
+			{ id: 'break', when: '(^|\\n)>>>\\s*$', say: "SHRDLU stopped at a Lisp break, in its read-eval-print loop. Type GO and press Return to carry on at READY." },
+			{ id: 'ready', when: 'READY\\s*$', say: 'SHRDLU is READY: type a sentence ending with a period or a question mark and press Return, like PICK UP A BIG RED BLOCK.' }
+		],
+		play: 'ready',
+		see: [
+			{ label: 'SHRDLU', url: 'https://en.wikipedia.org/wiki/SHRDLU', title: "SHRDLU on Wikipedia: the blocks world, the dialogue and what came of it" },
+			{ label: 'Terry Winograd', url: 'https://en.wikipedia.org/wiki/Terry_Winograd', title: "SHRDLU's author, later at Stanford, where his CS547 seminar recorded the talks in SeminarSpace" },
+			{ label: 'SeminarSpace', url: '/machine/applications/seminarspace/', title: "Terry Winograd's Stanford seminar, its talks as a CraftSpace" },
+			{ label: 'DOCTOR', url: '/machine/games/doctor/', title: 'Another conversation in MacLisp on this same ITS' }
+		]
+	},
+	{
 		id: 'zork',
 		title: 'ZORK',
 		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count. On paper and glass, Rubout prints a backslash and the letter it took back, as MDL does on a terminal that can't move its cursor; on the display it erases the letter.",
