@@ -9,6 +9,66 @@ show_seed: repo-shows/pixie-pie-menus-pdp7.yml
 
 David responded interested (July 2026). This letter was drafted for a group PIXIE episode with Heinz and Lars; logistics pointed us to async one-on-one recordings instead — [correspondence.md](correspondence.md) has the thread. Your PDP-7/Cambridge ~1970 segment stays on this show; NeWS, X11, and LOCKSS depth can wait for a solo episode later.
 
+## What's new since I first wrote (January 2027)
+
+David, a lot has happened since July, and much of it is on machines you built. Everything here
+runs in a web browser, with no installing, at the [Machine Room](https://hyperties.org/machine/),
+and every piece is public on GitHub.
+
+### PIXIE runs again, tied to its own listing
+
+Heinz's 128 pages of lineprinter listing, from February 1972, are transcribed, checked digit by
+digit, and reassembled word for word. PIXIE and SYMELEC run unchanged on a PDP-7 and Type 340
+written for the browser, with the mouse as the light pen and a stand-in for Titan at the far end of
+the link ([live](https://hyperties.org/machine/symelec/),
+[Restoring PIXIE](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PIXIE-RESTORATION.md)).
+
+Every word in core is linked to the line that assembled it, and every line to its place on Heinz's
+scanned page, so stepping the machine lights the line on the scan. The 1972 ring structure
+processor is also linked into Mitch Bradley's PDP-7 Forth, and PIXIE's rings go in and out as core,
+Titan's wire format, JSON and YAML ([FILE-FORMATS.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/FILE-FORMATS.md)).
+Heinz will show it at CARS 2027 in Berlin.
+
+### The NeWS workstation, and your X11
+
+A SPARCstation 2 running SunOS 4.1.4 and OpenWindows 3 boots in the page
+([the NeWS workstation](https://hyperties.org/machine/systems/news-workstation/)). On it: NeWS 1.1
+as well as OpenWindows' NeWS, the PSIBER Space Deck, HyperLook and SimCity in HyperLook, TNT's
+PizzaTool, Gosling's Emacs and Lucid Emacs, FrameMaker, Mosaic and Netscape. Ruby's Fake Fish and
+Raster Rap swim again on OpenWindows 3.
+
+Multi Player SimCity for X11 plays between two people in two browsers: each SPARCstation is on a
+virtual network, the browsers meeting through hyperties.org and then talking directly over WebRTC,
+and SimCity opens a second player's window on the other one's X display, as it did in 1993
+([Multi Player SimCity](https://hyperties.org/machine/systems/news-workstation/simcity-x11/),
+[the network](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/VIRTUAL-NETWORK.md)). The network is wide open on purpose, and a
+security person's eye on it would be a gift. TinyMUD and LambdaMOO run on the same machine.
+
+### Selections that remember where they came from
+
+Given your ICCCM work, one design you may enjoy arguing with: a clipboard shared by every emulated
+machine, where a clip keeps all the forms its source can give and carries its source as a link,
+the machine, program, address and moment, so a paste can be followed back, and where the receiver
+can hold a link, it's a transclusion ([clips between every machine](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TINY-TITAN.md#clips-between-every-machine-with-their-sources-kept-designed)).
+
+### Preservation: lots of copies, on purpose
+
+Everything the Machine Room makes and recovers goes into public repositories and the Internet
+Archive, so it's copied from there, and I want AI models to train on all of it. A program is kept
+as a cartridge, its media with provenance and checksums, independent of any emulator. I've written
+the case to Jason Scott for the Archive to use this
+([the case](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/machine-room-for-the-archive.md),
+[copy protection, and copy this](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/COPY-PROTECTION.md)). You of all people would
+know what I've got wrong.
+
+### The show
+
+The ask is the same, and smaller if you like: your Cambridge segment about the PDP-7, the 340 and
+Titan, now with the machine running so you can point at it, and later the solo episode on NeWS,
+X11 and LOCKSS if you're up for it.
+
+---
+
 [Portrayal standards](https://github.com/SimHacker/WillWrightShowForFood/blob/main/schemas/portrayal-standards.md) — correct, expand, replace, or remove your directory anytime, or take direct edit access; also covers the quiet-mode publication plan and easy onboarding.
 
 **Will Wright is in — he's signed on to do the [premiere](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/README.md) and more.**
