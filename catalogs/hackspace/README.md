@@ -45,6 +45,13 @@ The stops, each a real system running in the room or joined to it:
 5. **TinyMUD and LambdaMOO**, the MUDs that came after, where the Machine Room's MOOLLM work
    picks up the thread.
 
+The MUDs are rooms of the escape room in their own right. TinyMUD and LambdaMOO already run on the
+NeWS workstation, a SPARCstation 2, started at boot (Games, MUDs on its root menu, or the telnet
+links on its home page). Each one has something planted in it to discover: a room, an object, a note
+left by a wizard, the clue to the next step. TinyMUD's and the MOO's own building commands make
+them, in each MUD's database, so finding one means exploring the MUD the way its players did, and
+Essex MUD gets the same when two players can be in it at once.
+
 The adventure spans many spaces (the Machine Room's machines, MachineSpace, the Reading Room's
 stories), but it goes through HackSpace.
 
@@ -53,6 +60,6 @@ stories), but it goes through HackSpace.
 1. HackSpace in CraftSpace, with the ARPANET map, ITS, and the machines as things.
 2. The ARPANET map drawn from the 1986 table, linked to the running hosts.
 3. The BBS-to-ARPANET route working end to end: BBS, TIP, ITS, as TINY-ARPA.md's acceptance test.
-4. Essex MUD and the later MUDs on the route.
+4. Essex MUD and the later MUDs on the route, each with a clue planted in its world.
 5. The escape room's puzzles and hints, played in the emulators, recorded as journals.
 6. The AI Lab with several emulators sharing memory.
