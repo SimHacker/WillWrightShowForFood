@@ -115,11 +115,89 @@ KA's, MR added where KA's sections are, a rebuild, and then every snapshot and w
 uploaded. AI, the lab's own KA10, is in the sources too, but building as AI brings in AI's hardware,
 which our emulator doesn't have.
 
+## What fits: the limits
+
+The packs are four RP03s, about 10,000 blocks of 1,024 words each. On 2 January 2027 `:LISTF`
+showed 2,845 blocks free across the four: about 2.9 million words, or 14 MB of text at five
+characters a word. That is the first limit, and it is already tight.
+
+The page reads a pack in 32 KB chunks with HTTP Range requests, so a bigger disk costs a visitor
+nothing until a file on it is opened. ITS's RP10 controller takes eight drives (DPA0 to DPA7), and
+the build marks each pack in `mark_packs` (`build/mchn/KA/mchn.tcl`). Two more packs for MR would
+add about 20,000 blocks, near 100 MB of text: room for everything below.
+
+The sizes here are the files' bytes in the vault and in Lars's repositories, close to what they
+take on ITS as text.
+
+## SHRDLU runs
+
+SHRDLU was on our packs all along: the ITS build compiles the reconstruction by EJS and dumps
+`SHRDLU;TS SHRDLU`. It now has its room, [PDP-10 SHRDLU](../machine-room/03-applications/shrdlu/ROOM.yml),
+started from the DDT snapshot. Of the 1971 dialogue, PICK UP A BIG RED BLOCK, WHAT DOES THE BOX
+CONTAIN, HOW MANY BLOCKS ARE NOT IN THE BOX, STACK UP TWO PYRAMIDS and WHICH CUBE IS SITTING ON THE
+TABLE all answer.
+
+Sentences that refer back, like THE ONE YOU ARE HOLDING, stop at a Lisp break in DOBACKREF, and GO
+carries on. The vault has 63 SHRDLU files to our 36. The 27 missing ones (1.4 MB) may hold what
+DOBACKREF needs. `SHRDLU;DEMO FLICK` is the 1971 dialogue as a film for the DEC 340 display, which
+the KA10 page could draw one day.
+
+## The first set, on the packs as they are (about 13 MB)
+
+| What | Size | Why |
+| --- | --- | --- |
+| Mailing lists from its-archives: ITS-LOVERS, BUG-ITS (`its.bugs`, `obugs0` to `2`), ITS-HACKERS (unpacked), KS-ITS, BUG-MIDAS, BUG-DDT | about 5 MB | the lab's own mail, put back in the MAIL files of the people who sent it, where anyone on ITS could read them, as anyone could then |
+| HUMOR and HUMOR1, all 178 files, `TS FTP` among them | 1.5 MB | the lab's jokes, and the hoaxes that ran |
+| SHRDLU's 27 missing files | 1.4 MB | the whole of Winograd's directory, and maybe the fix for DOBACKREF |
+| MUDDLE | 1.6 MB | the language Zork is written in |
+| WOODS | 1.1 MB | William Woods's ATN parser, the line of LUNAR |
+| Steele's and Sussman's notes on the Scheme chip | 7 KB | for the tribute to Lynn Conway |
+
+## The second set, with two more packs (about 75 MB)
+
+| What | Size | Why |
+| --- | --- | --- |
+| Scheme: the latest of each of the 269 files in scheme-files | 14 MB | Scheme as Sussman and Steele wrote it, on the machine it was written on |
+| The Scheme chip's text files (sources, layout, notes), leaving out 5.5 MB of dumps | 9.6 MB | Scheme-78 and Scheme-79 as they were designed |
+| MANUAL, the full 514 | 19 MB | the manuals |
+| TEACH, the full 259 | 3.6 MB | the tutorials, for the rooms' visitors |
+| EMACS and EMACS1 | 9.6 MB | EMACS's libraries, for the Emacs rooms |
+| INFO | 4.7 MB | all of INFO |
+| MACSYM and MAXDOC | 4.4 MB | MACSYMA's documentation beside the one that runs |
+| LMMAN and LMDOC | 4.5 MB | the Lisp Machine manual and notes, the documents without the machine |
+| MOON, CHAOS | 5.4 MB | David Moon's files; Chaosnet |
+
+## Left out
+
+Left out on purpose, as heavy and not much to read: the Lisp Machine and CADR sources and
+microcode (about 1,400 files), ITS's own older SYSTEM and SYSENG versions (30 MB), the MAPS, the
+backup and tape directories, TENEX and DECtape files, and the per-user directories beyond the
+ones whose mail goes back in.
+
+## Beside ITS, on our own volume
+
+The VM's data disk has 60 GB free. These go there, served with the Machine Room, not on ITS:
+
+- The AI Lab films (1.7 GB, [aifilms](https://github.com/larsbrinkhoff/aifilms)), played in the
+  rooms as the PIXIE films are.
+- The memos and reports in its-archives (605 MB of PDFs) and the memo reprints (88 MB), for the
+  Reading Room and the rooms that cite them.
+- The lab's photographs: its-archives (67 MB), Philippe Brou's (47 MB) and the PDP-6 timeline, as a
+  CraftSpace.
+- The Scheme chip's publications (34 MB) and photographs (23 MB), for the tribute to Lynn Conway.
+
+## A tribute to Lynn Conway
+
+[Lynn Conway](https://en.wikipedia.org/wiki/Lynn_Conway) taught the VLSI design course at MIT in
+1978, from the method she wrote with Carver Mead. Guy Steele designed the first Scheme chip in that
+course; Gerald Sussman's group built Scheme-79 after it. The chip files, the notes and the
+publications make a room in her honor ([lynn-conway](../../../characters/lynn-conway/)).
+
 ## Steps
 
 1. Copy the vault's directories and the chosen Lars files into a local branch of the ITS
-   repository, listed in the build's DOC and SRC.
-2. Add machine MR, from KA.
+   repository, listed in the build's DOC and SRC; put each list's mail in its senders' MAIL files.
+2. Add machine MR, from KA, with six packs for the second set.
 3. Build (`make EMULATOR=pdp10-ka MCHN=MR`) in the background, and check it boots.
 4. Remake the snapshots (its/README.md) and the warm file, upload the packs and the snapshots, and
    check the rooms.
