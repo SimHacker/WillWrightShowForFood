@@ -17,7 +17,8 @@ part with it. Her Smalltalk-78 VM, which revived the NoteTaker system with Dan f
 pack, is based on it.
 
 She made a bet on JavaScript: "do as little as necessary to leverage the enormous engineering
-achievements in modern JS runtimes" ([the SqueakJS paper, memorial
+achievements in modern JS runtimes" ([on Hacker News, December
+2023](https://news.ycombinator.com/item?id=38796924); the design is in [the SqueakJS paper, memorial
 edition](../../characters/vanessa-freudenberg/sources/Freudenberg-2014-SqueakJS-memorial-edition.pdf)).
 Squeak objects are plain JavaScript objects, the host's garbage collector does the work, and the
 JIT she sketched generates readable JavaScript for the browser's own JIT to compile, rather than a
