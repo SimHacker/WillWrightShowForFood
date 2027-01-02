@@ -7,6 +7,19 @@ with gcc 2.7.2.3.
 Every machine in a room is tumtum to itself. To the others it is `player0`, `player1` or
 `m1.player2`, whatever the room calls it; `cat /etc/sendmail.names` says which.
 
+## Connect
+
+Click one and Netscape opens a terminal with telnet in it.
+
+- [TinyMUD](telnet://tumtum:4201): TinyMUD 1.5.5, on port 4201. Type `connect guest guest`,
+  or `create` a name and password of your own.
+- [LambdaMOO](telnet://tumtum:7777): LambdaMOO 1.8.1 with LambdaCore, on port 7777. Type
+  `connect wizard` to log in.
+- [tumtum](telnet://tumtum/): this machine itself, to log in as another user, or as yourself
+  again.
+
+More about them is on [the Programs page](programs.md#muds).
+
 ## The machine
 
 - [Programs](programs.md): what runs here, from the root menu and from a shell.

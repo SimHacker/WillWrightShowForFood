@@ -25,3 +25,10 @@ steps:
   - wait: 240
   - wait: { stable: 5, screen: 2, within: 600 }
   - shot: netscape-telnet
+  - click: [800, 14]
+  - click: [800, 60]
+  - shell: "/usr/local/bin/netscape1 telnet://tumtum/ &"
+    note: the front page's link to log in to the machine itself
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - shot: netscape-login

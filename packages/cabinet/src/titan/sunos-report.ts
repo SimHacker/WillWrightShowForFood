@@ -169,7 +169,7 @@ export function sunosReport(get: () => SunosView): Report {
 			if (/^\d+$/.test(sub)) return oneProcess(v, procs, Number(sub));
 			if (sub) return null;
 			const s = sunosStats(v.m, v.syms);
-			return [...(s ? kernel(s) : [{ p: "The kernel is not running yet." }]), { links: [{ href: "/sunos/net", text: "Sockets", note: "netstat -a, with the processes that have each" }] }, processes(procs)];
+			return [{ p: "Read from outside: this is what ps, vmstat and netstat would say, but none of them ran. Titan reads the kernel's memory directly, through the symbols in the boot disk's /vmunix, while the machine runs." }, ...(s ? kernel(s) : [{ p: "The kernel is not running yet." }]), { links: [{ href: "/sunos/net", text: "Sockets", note: "netstat -a, with the processes that have each" }] }, processes(procs)];
 		},
 	};
 }

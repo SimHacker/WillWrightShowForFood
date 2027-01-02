@@ -120,6 +120,12 @@ export class TitanWeb {
 			{
 				p: `Hello, ${from}. This is Titan, the cabinet's side of the network, at ${ipText(ROUTER_IP)}: a host written in TypeScript, running beside ${names[0]} in ${host}. It has been up ${since(Date.now() - this.started)}, and its clock says ${new Date().toUTCString()}.`,
 			},
+			{
+				p: `Titan sees all of ${names[0]} from outside. Nothing on these pages runs on ${names[0]}: no ps, no netstat, no program of Titan's inside it. Titan lives in the emulator around the machine, so it reads the machine directly, the way a logic analyzer on the bus would, while the machine runs on without knowing.`,
+			},
+			{
+				p: `The processes, the memory and the sockets come from the running kernel's own memory, found through the symbols in the boot disk's /vmunix. The screens are the frame buffers' memory, turned into pictures. The disks are their image files. The network counts are Titan's own, since every packet passes through it.`,
+			},
 			{ links: [{ href: `http://${names[0]}/`, text: names[0]!, note: "the machine's own site, served by its Apache" }] },
 		];
 		for (const r of this.reports) {
