@@ -37,7 +37,8 @@ import { VIDEOS } from './game-about.js';
  * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
  * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
  * `view`: the console the program needs, which the page switches to for it: a screen editor
- * needs the display. `resume`: steps typed after a snapshot made inside the program loads,
+ * needs the display, MACSYMA the glass terminal, and the text games paper, so the whole story
+ * stays on the printout to scroll back through and copy. `resume`: steps typed after a snapshot made inside the program loads,
  * such as a screen editor's Control-L to draw the page's empty screen again.
  * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean | string[], see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean, view?: 'paper' | 'glass' | 'display', resume?: ItsStep[] }} ItsProgram
  */
@@ -139,6 +140,8 @@ export const PROGRAMS = [
 		id: 'macsyma',
 		title: 'MACSYMA',
 		about: 'MACSYMA numbers what you type (C1), (C2)… and its answers (D1), (D2)…. A line ends with a semicolon. Many commands load a package off the disk the first time.',
+		// MACSYMA draws its two-dimensional output for a glass terminal.
+		view: 'glass',
 		start: [{ keys: ':macsym\r', wait: '(C1)' }],
 		quit: line('quit();', 'Leave MACSYMA for DDT'),
 		lines: [
@@ -269,6 +272,8 @@ export const PROGRAMS = [
 		title: 'ANIMAL',
 		about:
 			"ANIMAL II, Kent Pitman's animal guessing game on ITS, from about 1980, with the tree of animals the MIT AI Lab's players taught it over the years. Think of an animal and it asks questions until it guesses; if it's wrong, you teach it a new one. It knows players by their INQUIR entry, so the first time it meets the name Tourist it asks whether you're a guy or a girl. Answer in sentences ending with a period. Control-Z goes back to DDT.",
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [{ keys: ':games;animal\r', wait: 'Which are you?' }],
 		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop ANIMAL and come back to DDT' },
 		lines: [line('guy.', 'Tell ANIMAL you are a guy'), line('girl.', 'Tell ANIMAL you are a girl'), line('yes.', 'Yes'), line('no.', 'No')],
@@ -286,6 +291,8 @@ export const PROGRAMS = [
 		title: 'DOCTOR',
 		about:
 			"Kent Pitman's DOCTOR on ITS, a psychiatrist in MacLisp in the line of Joseph Weizenbaum's ELIZA of 1966, at MIT, where Weizenbaum taught him. Describe your problems in sentences ending with a period, and it answers. The lab kept games off the machine from 9am to 8pm on weekdays, and DOCTOR still checks: the snapshot was made after hours, so it is already running; a new boot in working hours is turned away, unless you log in as KMP or another of its regulars. Control-Z goes back to DDT.",
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [{ keys: ':lisp games;doc\r', wait: 'PROBLEMS' }],
 		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop DOCTOR and come back to DDT' },
 		lines: [
@@ -305,6 +312,8 @@ export const PROGRAMS = [
 		title: 'ZORK',
 		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count. On paper and glass, Rubout prints a backslash and the letter it took back, as MDL does on a terminal that can't move its cursor; on the display it erases the letter.",
 		// The first room: on a display ITS moves the cursor with its own codes, so no Line Feed comes before the >.
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [{ keys: ':zork\r', wait: 'West of House' }],
 		// YES/NO (LCF; UTIL) throws away what was typed ahead, after the question prints, and then reads a line.
 		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { idle: 1 }, { keys: 'y\r' }] },
@@ -384,6 +393,8 @@ export const PROGRAMS = [
 		about:
 			"Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. It takes one or two words, a verb and sometimes an object, and knows the ten directions as N, S, E, W, NE, NW, SE, SW, U and D, as well as places to make for, like BUILDING, FOREST, DOWNSTREAM and ENTER. This early build knows only capitals, so the console types in upper case whatever keys you press; it keeps no SCORE and no INVENTORY, and the way out is Control-Z back to DDT, not a QUIT. The way underground is through the well house; XYZZY carries you between it and the debris room.",
 		// WELCOME TO ADVENTURE!! asks about instructions first; the start answers no and sets you down at the end of the road.
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [
 			{ keys: ':adventure\r', wait: 'INSTRUCTIONS' },
 			{ idle: 1 },
@@ -452,6 +463,8 @@ export const PROGRAMS = [
 		about:
 			"Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, before he built Soar, written as rules in OPS4, a production system running in MacLisp, on ITS on a KA10 PDP-10. A man built a mansion, CHEZ MOOSE, after a crazed moose killed his wife, and was never seen again; you may be his lost descendant, and the house's treasures are yours if you get them to the lawn and get off the estate alive. It starts at a bus stop, where walking only brings you back to the same corner: WAIT for the bus and ENTER BUS with your tokens. Directions are N, S, E, W, U and D, or FORWARD, BACK, LEFT and RIGHT, and THEN strings commands together. STOP ends the game and gives your score.",
 		// It asks whether you have played before; the start answers no, which prints the story and sets you at the bus stop.
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [
 			{ keys: ':haunt\r', wait: 'played before' },
 			{ idle: 1 },
@@ -508,6 +521,8 @@ export const PROGRAMS = [
 		system: 'tops10',
 		about:
 			"Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, under TOPS-10 6.03 on the KA10: the page boots TOPS-10, logs in as [100,100], types RUN MUD, and MUD asks what to call you; a new name also gets a sex and a password. Treasure scores only when dropped in the swamp. East through the mist at the start is Valley, MUD's second land. With the music on, every room plays its own tune when you walk in, a fight pulls the music tight, and points get a fanfare.",
+		// A story told on paper: the whole printout stays, to scroll back, copy and edit.
+		view: 'paper',
 		start: [{ keys: 'run mud\r', wait: 'call you' }],
 		quit: line('quit', 'Leave MUD for the TOPS-10 monitor; RUN MUD starts again'),
 		lines: [

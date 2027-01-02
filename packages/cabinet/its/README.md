@@ -62,24 +62,19 @@ blocks written on top of the packs it was taken on, so it is remade after the pa
 fresh machine and types LOOK, or `--check`, to prove it resumes (it must print the last `--wait`,
 or `--expect`):
 
-| Snapshot | Made with (after `--rung halves --login guest`) |
+| Snapshot | Made with (on the pdp10-ka packs, after `--rung halves --login guest`) |
 | --- | --- |
 | `its.zip` | `--check :macsym --expect '(C1)'` |
-| `macsyma.zip` | `--cmd :macsym --wait '(C1)' --paper-from :macsym --check 'diff(x^3,x);' --expect '(C2)'` |
-| `maclisp.zip` | `--cmd :lisp --wait 'Alloc?' --cmd n --wait '*' --cmd '(setq base 10. ibase 10. *nopoint t)' --wait T --paper-from :lisp` |
-| `logo.zip` | `--cmd :clogo --wait '?' --paper-from :clogo` |
-| `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
-| `haunt.zip` | `--cmd :haunt --wait 'played before' --cmd no --wait 'next bus stop.' --paper-from :haunt --check look --expect 'bus stop'` |
-| `zork.zip` | `--cmd '' --cmd '' --cmd '' --check ':zork' --expect 'West of House'` (GUEST's directory and `_MSGS_` are on the packs now) |
-| `emacs.zip` | `--type-ms 30 --cmd '' --cmd '' --cmd '' --cmd ':tctyp imlac height 24 width 79 scroll scrlcount 1' --wait '*' --cmd ':teachemacs' --wait 'EMACS tutorial' --paper-from ':teachemacs' --check '^L' --expect 'EMACS tutorial'` |
-| `animal.zip` | `--type-ms 30` and five `--cmd ''`, then `--cmd ':games;animal' --wait 'Which are you?' --paper-from ':games;animal' --check 'guy.' --expect 'Howdy'` |
-| `doctor.zip` | `--type-ms 30 --now 2026-12-29T21:30:00-05:00` and five `--cmd ''`, then `--cmd ':lisp games;doc' --wait 'PROBLEMS' --paper-from ':lisp games;doc' --check 'I feel sad about old computers.' --expect 'COMPUTERS'`: made after hours, past DOCTOR's working-hours check |
-| `teco.zip` | `--type-ms 30 --cmd :teco --wait '&'`, then Minsky's program a line at a time (`MINSKY_UTM` in apps/ties/src/lib/its-programs.js), `--paper-from :teco --check 'ht\e\e' --expect yyAyyAyy` |
+| `adventure.zip`, `haunt.zip`, `animal.zip`, `zork.zip`, `logo.zip`, `macsyma.zip`, `maclisp.zip`, `emacs.zip`, `teco.zip` | one snapshot at DDT, the same file under each name: `--type-ms 30` and five `--cmd ''`, `--check ':games;animal' --expect 'Which are you?'`, and checked the same way against each program's start (`:haunt`, `:zork`, `:adventure`, `:clogo`, `:macsym`, `:lisp`, `:teachemacs`, `:teco`) |
+| `doctor.zip` | `--type-ms 30 --now 2026-12-29T21:30:00-05:00` and five `--cmd ''`, then `--cmd ':lisp games;doc' --wait 'PROBLEMS' --check 'I feel sad about old computers.' --expect 'COMPUTERS'`: made inside DOCTOR, after hours, since a revived ITS keeps the real time and DOCTOR turns players away from 9am to 8pm on weekdays; its paper runs from the login, so the printout shows it typed at DDT |
 
-Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot
-does for `home` programs, so SAVE works from the snapshot. Its snapshot stops at DDT, and its
-entry says `snapshotAt: ddt`: after the load the page waits out ITS's revival, tells ITS the
-console's kind, and types `:zork`, so Zork's opening prints, and is read aloud, as after a boot. Each snapshot is made on the printing
+Every snapshot but DOCTOR's stops at DDT, and its entry says `snapshotAt: ddt`: after the load the
+page waits out ITS's revival, tells ITS the console's kind, types `:who` and `:sstatus` to show it's
+really ITS (printed, and read aloud if the voice is on), and then the program's start, so its opening
+prints as after a boot. The five empty commands make GUEST's directory, `_MSGS_` and the INQUIR
+entry ANIMAL wants, as the page's boot does for `home` programs.
+
+Each snapshot is made on the printing
 console, so the paper and glass views show it as it was; the display view gets no cursor codes from
 it, since ITS was never told it is a display. On loading, ITS prints `KA ITS revived!` (and Zork
 `SYSTEM has been REVIVED!`): its time of day has jumped from when the snapshot was made, as it did

@@ -3,7 +3,7 @@
 type: room
 id: adventure
 name: PDP-10 Adventure
-description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads it in an instant, logged in as GUEST and standing at the end of a road; another login boots ITS and types :adventure."
+description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :adventure, and answers no to the instructions, on the printing console, so the whole story stays on the paper; another login boots ITS and types :adventure."
 picture: /pictures/shots/adventure.svg?974f50a1
 tags: { year: "1977", system: its, by: crowther-woods }
 inherits: [machines/pdp-10]

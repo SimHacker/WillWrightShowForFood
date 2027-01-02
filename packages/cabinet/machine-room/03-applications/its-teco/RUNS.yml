@@ -1,3 +1,3 @@
 # PDP-10 TECO: what the Machine Room boots, its own interface.
 
-runs: { program: teco, snapshot: snaps/teco.zip }
+runs: { program: teco, snapshot: snaps/teco.zip, snapshotAt: ddt }

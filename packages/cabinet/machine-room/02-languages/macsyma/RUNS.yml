@@ -1,3 +1,3 @@
 # PDP-10 MACSYMA: what the Machine Room boots, its own interface.
 
-runs: { program: macsyma, snapshot: snaps/macsyma.zip }
+runs: { program: macsyma, snapshot: snaps/macsyma.zip, snapshotAt: ddt }

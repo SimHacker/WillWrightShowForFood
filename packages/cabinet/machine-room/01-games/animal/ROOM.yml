@@ -3,7 +3,7 @@
 type: room
 id: animal
 name: PDP-10 ANIMAL
-description: "ANIMAL II, Kent Pitman's animal guessing game on ITS on a KA10 PDP-10, about 1980, with the tree of animals the MIT AI Lab's players taught it: think of an animal, and it asks questions until it guesses, and learns a new one when it's wrong. It plays only with people in INQUIR, the lab's directory, and GUEST has an entry on these packs. A snapshot loads it in an instant, asking whether Tourist is a guy or a girl; answer in a sentence ending with a period."
+description: "ANIMAL II, Kent Pitman's animal guessing game on ITS on a KA10 PDP-10, about 1980, with the tree of animals the MIT AI Lab's players taught it: think of an animal, and it asks questions until it guesses, and learns a new one when it's wrong. It plays only with people in INQUIR, the lab's directory, and GUEST has an entry on these packs. A snapshot loads ITS in an instant at DDT; the page types :who and :sstatus to show it's really ITS, then :games;animal, which asks whether Tourist is a guy or a girl; answer in a sentence ending with a period."
 picture: /pictures/shots/animal.svg?8b467481
 tags: { year: "1980", system: its, by: kmp, game: guessing }
 inherits: [machines/pdp-10]

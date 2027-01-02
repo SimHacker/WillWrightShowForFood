@@ -3,7 +3,7 @@
 type: room
 id: macsyma
 name: PDP-10 MACSYMA
-description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads it in an instant, logged in as GUEST at its (C1) prompt; another login boots ITS and types :macsym."
+description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :macsym, on the glass terminal MACSYMA draws its output for; another login boots ITS and types :macsym."
 picture: /pictures/shots/macsyma.svg?9bdc9f9c
 tags: { year: "1968", system: its, by: mit }
 inherits: [machines/pdp-10]

@@ -3,7 +3,7 @@
 type: room
 id: logo
 name: PDP-10 Logo
-description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS and types :clogo."
+description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :clogo; another login boots ITS and types :clogo."
 picture: /pictures/shots/logo.svg?612d78f1
 tags: { system: its, by: mit }
 inherits: [machines/pdp-10]

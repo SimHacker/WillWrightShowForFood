@@ -3,7 +3,7 @@
 type: room
 id: zork
 name: PDP-10 Zork
-description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads ITS in an instant, logged in as GUEST, and the page types :zork, so Zork's opening prints and is read aloud; another login boots ITS and types :zork."
+description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :zork, on the printing console, so the whole story stays on the paper; another login boots ITS and types :zork."
 picture: /pictures/shots/zork.svg?1f245085
 tags: { year: "1977", system: its, by: mit }
 inherits: [machines/pdp-10]

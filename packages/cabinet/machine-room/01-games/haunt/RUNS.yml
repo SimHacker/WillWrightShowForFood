@@ -1,3 +1,3 @@
 # PDP-10 Haunt: what the Machine Room boots, its own interface.
 
-runs: { program: haunt, snapshot: snaps/haunt.zip }
+runs: { program: haunt, snapshot: snaps/haunt.zip, snapshotAt: ddt }

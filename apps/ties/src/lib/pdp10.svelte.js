@@ -323,8 +323,9 @@ class Pdp10 {
 		// A snapshot beside the packs (runs.snapshot, snaps/<id>.zip): the worker loads it instead of
 		// booting, for an instant start already in the program (its-worker.js). It was made logged
 		// in as GUEST, so another login boots and logs in as that name instead. One made at DDT
-		// (runs.snapshotAt: ddt) gets the program's start typed after the load, so the program's
-		// opening prints, and is read aloud, as after a boot.
+		// (runs.snapshotAt: ddt, or monitor for TOPS-10) gets a few commands that show the system is
+		// real, then the program's start typed, so the program's opening prints, and is read aloud,
+		// as after a boot.
 		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
 		// A program that needs a display (its-programs.js `view`) gets one for this visit; the
@@ -339,9 +340,21 @@ class Pdp10 {
 				? []
 				: [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, ...(this.view === 'display' ? [CLEAR] : []), { idle: 1 }];
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
+		// A snapshot made at DDT shows it's really ITS before the program starts: who's on, and how
+		// busy the system is, printed, and read aloud if the voice is on.
+		const proof =
+			boot === 'its'
+				? [
+						{ keys: ':who\r', wait: '*', phase: 'Asking ITS who is on' },
+						{ keys: ':sstatus\r', wait: '*', phase: 'Asking ITS how busy it is' },
+						{ idle: 1 }
+					]
+				: boot === 'tops10'
+					? [{ keys: 'systat\r', wait: '\n.', phase: 'Asking TOPS-10 who is on and how busy it is' }, { idle: 1 }]
+					: [];
 		const steps =
-			snapshot && runs.snapshotAt === 'ddt'
-				? [{ idle: 3 }, ...told, ...started]
+			snapshot && (runs.snapshotAt === 'ddt' || runs.snapshotAt === 'monitor')
+				? [{ idle: 3 }, ...told, ...proof, ...started]
 				: snapshot
 				? (program?.resume ?? [])
 				: boot === 'tape'

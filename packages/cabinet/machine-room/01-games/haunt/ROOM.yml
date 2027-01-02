@@ -3,7 +3,7 @@
 type: room
 id: haunt
 name: PDP-10 Haunt
-description: "Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, written as rules in OPS4, a production system in MacLisp, on ITS on a KA10 PDP-10: find the treasures of CHEZ MOOSE, a haunted mansion, and get off the estate alive. A snapshot loads it in an instant, logged in as GUEST and standing at the bus stop where it starts; another login boots ITS and types :haunt."
+description: "Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, written as rules in OPS4, a production system in MacLisp, on ITS on a KA10 PDP-10: find the treasures of CHEZ MOOSE, a haunted mansion, and get off the estate alive. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :haunt, and answers no to whether you've played, so the story of the house prints, on the printing console where it all stays on the paper; another login boots ITS and types :haunt."
 picture: /pictures/shots/haunt.svg?ceb965d7
 tags: { year: "1979", system: its, by: john-laird }
 inherits: [machines/pdp-10]

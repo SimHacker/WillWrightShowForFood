@@ -3,7 +3,7 @@
 type: room
 id: maclisp
 name: PDP-10 MacLisp
-description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and counting in decimal; another login boots ITS and types :lisp."
+description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10. A snapshot loads ITS in an instant at DDT, logged in as GUEST; the page types :who and :sstatus to show it's really ITS, then :lisp, and sets it counting in decimal; another login boots ITS and types :lisp."
 picture: /pictures/shots/maclisp.svg?f52a43e5
 tags: { year: "1966", system: its, by: mit }
 inherits: [machines/pdp-10]
