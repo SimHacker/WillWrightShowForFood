@@ -49,7 +49,19 @@ same parts as a real one: Ethernet frames, addresses, `rlogin`, X11, sendmail.
 - **Terminals on ITS for everyone in the room**: one PDP-10, each visitor a terminal, `:WHO`,
   `:SEND`, Zork with a crowd watching.
 - **MUD from the browser**: Essex MUD on TOPS-10 with players at their own terminals, the way it
-  was played at Essex and over JANET.
+  was played at Essex and over JANET. It builds and runs on the Machine Room's KA10 under TOPS-10
+  6.03, with five changes for the KA10; one player can make a persona and walk into the Valley,
+  and two players at once is the next thing to try
+  ([PDP10.md](../../packages/cabinet/PDP10.md#mud-on-a-ka10-under-tops-10)).
+- **TinyMUD and LambdaMOO, running now**: the NeWS workstation, a SPARCstation 2 running SunOS 4.1.4,
+  has TinyMUD 1.5.5 and LambdaMOO 1.8.1 installed, built on the machine with its own gcc, and
+  started at boot: `telnet localhost 4201` for TinyMUD, starting from the original universe's
+  core, and `telnet localhost 7777` for the MOO, with LambdaCore
+  ([UPCYCLING.md](../../packages/cabinet/sparcstation/UPCYCLING.md)). Another player in the room,
+  on a SPARCstation of their own, reaches the same MUD over the room's network
+  ([VIRTUAL-NETWORK.md](../../packages/cabinet/VIRTUAL-NETWORK.md#rooms-players-over-webrtc-13-and-14-december-2026)).
+  What's next is a terminal in the page with no machine behind it, connecting through Titan's TCP,
+  so visitors can join with nothing but a browser tab.
 - **Apple ][ modem cards**: two Apple ][s dialing each other through the room, then a BBS.
 - **Look over my shoulder**: watch a player's screen live, without running anything, for teaching
   and for audiences (OBS, a stream).
