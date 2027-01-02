@@ -5,8 +5,8 @@
 type: room
 id: catspace
 name: "CatSpace: Emacs, Pip, Napoleon and Nelson"
-description: "Six hundred photos and memes of Don Hopkins's four Maine Coons, laid out on a plane you pan and zoom: Emacs and his sister Pip, Napoleon and his brother Nelson, from kittens on. Window sills that are thrones, the back yard jungle that is their paradise, cat trees, boxes and baskets, the garden gorilla, treats, sploots, bleps and roars, and how much they love and put up with each other. Magnets pull the pictures by cat, by what they're doing, where, how they feel, or any word you type. Click a picture to see it full size."
-intro: "Pick Magnets for a cat, a place or a mood, or type a search magnet (blep, sploot, treats, kissing); click a picture to see it full size."
+description: "Six hundred photos and memes of Don Hopkins's four Maine Coons, laid out on a plane you pan and zoom: Emacs and his sister Pip, Napoleon and his brother Nelson, from kittens on. Window sills that are thrones, the back yard jungle that is their paradise, cat trees, boxes and baskets, the garden gorilla, treats, sploots, bleps and roars, and how much they love and put up with each other. Magnets pull the pictures by cat, by what they're doing, where, how they feel, or any word you type. Beside them, the cat science of Gwern Branwen's gwern.net: his nine cat essays, on catnip, earwax, knocking things over and cat window boxes, and the 766 papers, pictures and links his bibliography keeps under cat, from catnip and silvervine to taurine, allergies and genetics. A catnip magnet pulls the cats' catnip photos and the catnip research together. Click a picture to see it full size, or a card to read it on gwern.net."
+intro: "Pick Magnets for a cat, a place, a mood or a kind (essay, paper), or type a search magnet (blep, sploot, treats, catnip); click a picture to see it full size."
 guide: packages/cabinet/guides/catspace.md
 picture: /packs/craftspace/catspace/media/kittens-pip-sleeps-emacs-bleps.jpg
 tags: { by: [don-hopkins], system: browser, year: 2026, topic: [cat, craftspace, web-app, photos, maine-coon, collections, magnets] }

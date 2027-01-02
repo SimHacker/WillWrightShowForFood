@@ -30,7 +30,7 @@
 // --check reads the YAML and the files and says what is missing, writing nothing.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { parse } from "yaml";
 
 const args = process.argv.slice(2);
@@ -45,6 +45,12 @@ const spec = parse(readFileSync(yml, "utf8"));
 /** The mark controls every page carries (../page-marks.js), inlined. */
 const PAGE_MARKS = readFileSync(new URL("../page-marks.js", import.meta.url), "utf8").replace(/<\/script/gi, "<\\/script");
 
+// `include` names more item files, beside this one, whose items join the collection (CatSpace
+// includes GWERN-CATS.yml, made by gwern-import.py).
+for (const inc of spec.include ?? []) {
+	const more = parse(readFileSync(join(dirname(yml), inc), "utf8"));
+	spec.items = [...(spec.items ?? []), ...(more.items ?? [])];
+}
 const id = spec.id;
 if (!/^[a-z0-9-]+$/.test(id ?? "")) throw new Error(`${yml}: id must be lower case letters, digits and dashes`);
 const out = join(process.env.CRAFTSPACE_WORK ?? join(homedir(), "GroundUp/git/craftspace-packs"), id);

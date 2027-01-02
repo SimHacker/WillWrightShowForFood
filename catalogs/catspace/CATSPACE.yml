@@ -43,6 +43,10 @@
 id: catspace
 # An instance of MOOLLM's craftspace skill: its item schema and pipeline (github.com/SimHacker/moollm/tree/main/skills/craftspace).
 inherits: [craftspace]
+# gwern.net's cat tags, made by packages/craftspace/scripts/gwern-import.py: Gwern Branwen's cat
+# essays and the papers, pictures and links his bibliography keeps under cat (CC0, credited on
+# every card).
+include: [GWERN-CATS.yml]
 room: /machine/cats/catspace/   # where a magnet link in a picture's page leads
 title: "CatSpace: Emacs, Pip, Napoleon and Nelson, four Maine Coons"
 
@@ -98,7 +102,10 @@ cats:
 # plain words: who, doing what, where, and anything funny.
 facets:
   cat: { values: [Emacs, Pip, Napoleon, Nelson] }
-  kind: { values: [photo, video, meme] }
+  # photo, video and meme are Don's; the rest are gwern.net's (GWERN-CATS.yml): his essays, the
+  # papers, pictures and data he keeps, and the articles and Wikipedia pages he links.
+  kind: { values: [photo, video, meme, essay, paper, picture, data, article, wiki] }
+  gwern: {}   # gwern.net's tags for the item, below cat: psychology, catnip, genetics, taurine...
   activity:
     suggested: [sleeping, napping-together, grooming, playing, hunting, pouncing, eating, drinking,
                 stretching, yawning, staring, watching-birds, climbing, hiding, cuddling, kneading,
