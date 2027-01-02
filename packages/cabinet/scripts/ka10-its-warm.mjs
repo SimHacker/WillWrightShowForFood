@@ -6,14 +6,14 @@
 //
 //   node scripts/ka10-its-warm.mjs [workdir]     writes its/warm.json
 //
-// workdir holds dskdmp.rim and rp03.0 to rp03.3, as for ka10-its.mjs.
+// workdir holds dskdmp.rim and the packs its/packs.json lists, as for ka10-its.mjs.
 import { openSync, readSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ItsMachine } from "../dist/ka10/its.js";
 
-const dir = process.argv[2] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = process.argv[2] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 const out = join(dirname(fileURLToPath(import.meta.url)), "../its/warm.json");
 const BLOCK = 1024;
 /** Blocks per fetch: 32 KB, the page's chunk. */
@@ -86,7 +86,11 @@ for (const session of SESSIONS) {
 	send("\x1bg", "IN OPERATION");
 	send("\x1a", "\n");
 	idle(1);
-	send(":login warm\r", "Happy");
+	// Wait for ITS's own login line: "Happy hacking" is the welcome banner, which can still be
+	// printing when the login is typed, and a command typed before the login ends is lost.
+	for (let t = 0; t < 300 && !m.output.includes("Happy hacking"); t++) idle(1);
+	idle(1);
+	send(":login warm\r", "LOGIN  WARM");
 	idle(2);
 	for (const [keys, text] of session) send(keys, text);
 	idle(2);

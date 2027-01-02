@@ -7,7 +7,7 @@
 //   node scripts/catalog-pictures.mjs [id...] [--its DIR] [--tops10 DIR] [--dry]
 //
 // With no ids, every entry with a `shot`. --its is the ITS packs and snaps/ (ITS_PACKS, default
-// ~/GroundUp/git/its/dl/pdp10-ka); --tops10 is TOPS-10's four packs (TOPS10_PACKS, default
+// ~/GroundUp/git/its/dl/pdp10-mr); --tops10 is TOPS-10's four packs (TOPS10_PACKS, default
 // ~/GroundUp/git/tops10/disks), which an entry with runs.boot tops10 boots. --dry prints the
 // paper instead of writing anything.
 //
@@ -98,7 +98,7 @@ const has = (name) => {
 	if (i >= 0) args.splice(i, 1);
 	return i >= 0;
 };
-const itsDir = opt("--its", process.env.ITS_PACKS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka"));
+const itsDir = opt("--its", process.env.ITS_PACKS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr"));
 const tops10Dir = opt("--tops10", process.env.TOPS10_PACKS ?? join(homedir(), "GroundUp/git/tops10/disks"));
 const dry = has("--dry");
 const wanted = new Set(args);

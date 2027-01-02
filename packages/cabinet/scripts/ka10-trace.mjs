@@ -24,7 +24,7 @@ const brk = flag("--break", "");
 const count = Number(flag("--count", "100000"));
 const hits = Number(flag("--hit", "1"));
 const rung = flag("--rung", "simh");
-const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 
 class ReadOnlyPack {
 	constructor(path) {

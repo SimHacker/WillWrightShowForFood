@@ -22,7 +22,7 @@ const flag = (name, dflt) => {
 };
 const steps = Number(flag("--steps", "40000000"));
 const memEvery = Number(flag("--mem-every", "0"));
-const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 
 class ReadOnlyPack {
 	constructor(path) {

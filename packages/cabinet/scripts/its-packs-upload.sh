@@ -7,7 +7,7 @@
 #   bash packages/cabinet/scripts/its-packs-upload.sh [workdir]
 set -euo pipefail
 
-DIR="${1:-$HOME/GroundUp/git/its/dl/pdp10-ka}"
+DIR="${1:-$HOME/GroundUp/git/its/dl/pdp10-mr}"
 PROJECT="${GCP_PROJECT:-ebike-safari}"
 ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"

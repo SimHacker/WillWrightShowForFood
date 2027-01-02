@@ -106,7 +106,7 @@ test("state and memory saved mid-program resume in a fresh CPU", () => {
 	assert.deepEqual(b.state(), a.state());
 });
 
-const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 
 class ReadOnlyPack implements BlockStore {
 	private readonly fd: number;
@@ -144,5 +144,5 @@ test("ITS boots from the PDP-10/its packs to IN OPERATION", { skip: !existsSync(
 	mark = m.output.length;
 	m.cty.type("\x1bg");
 	until("IN OPERATION", mark, 90);
-	assert.match(m.output, /KA ITS 1652/);
+	assert.match(m.output, /MR ITS 1652/);
 });

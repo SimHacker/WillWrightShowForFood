@@ -3,7 +3,7 @@
 The PDP-10 page of the Machine Room (`/machine/systems/its/`) boots MIT's ITS on the cabinet's
 KA10 (`src/ka10`, the halves rung) in a Web Worker, the way the PDP-10/its project's
 `build/build.tcl` boots it on SIMH's `pdp10-ka`: DSKDMP off paper tape, `its`, Altmode G, then
-`KA ITS 1652 IN OPERATION`. Its catalog entries are rooms in [machine-room/](../machine-room/); `ftp/` is a separate study of ITS's
+`MR ITS 1652 IN OPERATION`. Its catalog entries are rooms in [machine-room/](../machine-room/); `ftp/` is a separate study of ITS's
 FTP program.
 
 ## What is here
@@ -21,21 +21,34 @@ licensed under the GNU General Public License, version 3 or later, as that repos
 
 ## The packs
 
-The four RP03 packs are 82,534,400 bytes each, 330 MB together, so they are not in git. They
-are the same build's `out/pdp10-ka/rp03.0` to `rp03.3`, unmodified, under the same licence:
+The packs are machine MR, the Machine Room's own ITS: the PDP-10/its build for `pdp10-ka` at
+commit `f2d00b83d7405c647547eb82e284aa66f3e3da69`, with KA's devices and eight RP03 drives, and
+the directories, mail and users that [TREASURE.md](TREASURE.md) and [USERS.yml](USERS.yml)
+describe, staged by [`scripts/its-mr-stage.py`](../scripts/its-mr-stage.py) and built with
+`make EMULATOR=pdp10-ka MCHN=MR out/pdp10-ka/stamp/its` on the `mr` branch of a PDP-10/its
+checkout. [packs.json](packs.json) lists them in unit order, with where they are served.
+
+Each pack is 82,534,400 bytes, 660 MB together, so they are not in git. They are licensed under
+the GNU General Public License, version 3 or later, as the PDP-10/its repository's `COPYING` says.
 
 | Pack | sha1 |
 | --- | --- |
-| `rp03.0` | `b4cbc05b4100c38c68faefe6788ed8cfed3b495e` |
-| `rp03.1` | `c2936cde9ed1f80de1beb0c905a8e49f769db8f8` |
-| `rp03.2` | `5ee23a921a03aea58de481ab33210a94b99b1cfb` |
-| `rp03.3` | `429cce2984b9d9799786c2a9961383b7aecef27c` |
+| `rp03.0` | `ae7c09c34fbbca5344233b9c69bb496306dffdb7` |
+| `rp03.1` | `3cb2e7f76a658d011ee8241f392bba3050354411` |
+| `rp03.2` | `62b3517245d02c3ee1118a40a535b410123f0d03` |
+| `rp03.3` | `94bf8acdb6f879a2d8a3fa00cf1843e2b5faaf5e` |
+| `rp03.4` | `98d4a668e877229e4bc9629f253bd0d1773b3647` |
+| `rp03.5` | `61044768b909dedc24ecf3949d2979cd90ac57bb` |
+| `rp03.6` | `f626f3cce4cd319008c59d04dea8af57b6e401d8` |
+| `rp03.7` | `7492bdb515232dabda530dd5a9ba12ed6d2a9b27` |
 
-On the server they live once, outside every release, in `/data/releases/hyperties/packs/its/`;
-`apps/ties/scripts/deploy-app.sh` links each release's `packs` to it, so Caddy serves them at
-`/packs/its/rp03.N` with no change to its configuration. `scripts/its-packs-upload.sh` puts
-them there. In `vite dev` the app serves them from `ITS_PACKS` (default
-`~/GroundUp/git/its/dl/pdp10-ka`).
+On 2 January 2027 the eight packs had 15,361 blocks free (`:LISTF` prints them per pack).
+
+On the server they live once, outside every release, in `/data/releases/hyperties/packs/its-mr/`;
+`apps/ties/scripts/deploy-app.sh` links each release's `packs` to the packs directory, so Caddy
+serves them at `/packs/its-mr/rp03.N` with no change to its configuration.
+`scripts/its-packs-upload.sh` puts them there. In `vite dev` the app serves them from `ITS_PACKS`
+(default `~/GroundUp/git/its/dl/pdp10-mr`). DSKDMP is the same file for MR as for KA.
 
 The worker reads a pack in 32 KB chunks with HTTP Range requests: first the chunks in
 `warm.json`, eight at a time, then any other chunk the moment ITS reads it. A boot, a login and
@@ -54,7 +67,7 @@ program asks for a block. A snapshot is made logged in as GUEST, so the page use
 that login; any other name boots ITS and logs in as before.
 
 The zips sit beside the packs in `snaps/`, served by `vite dev` from `ITS_PACKS` and on the
-server from `/data/releases/hyperties/packs/its/snaps/`, put there by
+server from `/data/releases/hyperties/packs/its-mr/snaps/`, put there by
 `scripts/its-snaps-upload.sh`. Like the packs they are not in git. A snapshot holds only the
 blocks written on top of the packs it was taken on, so it is remade after the packs change.
 
@@ -62,7 +75,7 @@ blocks written on top of the packs it was taken on, so it is remade after the pa
 fresh machine and types LOOK, or `--check`, to prove it resumes (it must print the last `--wait`,
 or `--expect`):
 
-| Snapshot | Made with (on the pdp10-ka packs, after `--rung halves --login guest`) |
+| Snapshot | Made with (on the MR packs, after `--rung halves --login guest`) |
 | --- | --- |
 | `its.zip` | `--check :macsym --expect '(C1)'` |
 | `adventure.zip`, `haunt.zip`, `shrdlu.zip`, `animal.zip`, `zork.zip`, `logo.zip`, `macsyma.zip`, `maclisp.zip`, `emacs.zip`, `teco.zip` | one snapshot at DDT, the same file under each name: `--type-ms 30` and five `--cmd ''`, `--check ':games;animal' --expect 'Which are you?'`, and checked the same way against each program's start (`:haunt`, `:shrdlu;shrdlu`, `:zork`, `:adventure`, `:clogo`, `:macsym`, `:lisp`, `:teachemacs`, `:teco`) |
@@ -76,7 +89,7 @@ entry ANIMAL wants, as the page's boot does for `home` programs.
 
 Each snapshot is made on the printing
 console, so the paper and glass views show it as it was; the display view gets no cursor codes from
-it, since ITS was never told it is a display. On loading, ITS prints `KA ITS revived!` (and Zork
+it, since ITS was never told it is a display. On loading, ITS prints `MR ITS revived!` (and Zork
 `SYSTEM has been REVIVED!`): its time of day has jumped from when the snapshot was made, as it did
 on a real machine after a long halt.
 

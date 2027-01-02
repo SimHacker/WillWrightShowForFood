@@ -20,7 +20,7 @@ import itsPackList from '../../packages/cabinet/its/packs.json' with { type: 'js
 function itsPacks() {
 	const sets = [
 		{ at: '/packs/shared/', dir: process.env.SHARED_SNAPS ?? fileURLToPath(new URL('./.shared-snaps', import.meta.url)), names: /^[0-9a-f]{40}\.zip$/ },
-		{ at: itsPackList.base, dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-7]|snaps\/[a-z0-9-]+\.zip)$/ },
+		{ at: itsPackList.base, dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-mr'), names: /^(rp03\.[0-7]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		// The IBM PC's disks for PCjs (packages/cabinet/scripts/pc-disks.sh builds them; pc-packs-upload.sh sends them).
 		// The Commodore 64's disks for vc64web (packages/cabinet/scripts/c64-disks.sh fetches them; c64-packs-upload.sh sends them).

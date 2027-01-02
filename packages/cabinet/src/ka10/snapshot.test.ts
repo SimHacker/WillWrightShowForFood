@@ -109,7 +109,7 @@ test("a snapshot names its machine, and a machine of the other kind refuses it",
 	assert.throws(() => new ItsMachine().loadSnapshot(store), /tops10 machine, not its/);
 });
 
-const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 
 class FilePack implements BlockStore {
 	private readonly fd: number;
@@ -212,7 +212,7 @@ test("ITS saved halfway through its boot comes up the same from the snapshot", {
 	until(a, "IN OPERATION", mark, 90);
 	until(b, "IN OPERATION", 0, 90);
 	assert.equal(b.output, a.output.slice(mark));
-	assert.match(b.output, /KA ITS 1652/);
+	assert.match(b.output, /MR ITS 1652/);
 	same(a, b);
 	assert.deepEqual(b.cpu.state(), a.cpu.state());
 	assert.ok(Buffer.from(b.cpu.saveMemory()).equals(Buffer.from(a.cpu.saveMemory())), "core is the same");

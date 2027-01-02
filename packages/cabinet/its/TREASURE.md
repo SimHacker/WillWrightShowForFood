@@ -193,6 +193,25 @@ The VM's data disk has 60 GB free. These go there, served with the Machine Room,
 course; Gerald Sussman's group built Scheme-79 after it. The chip files, the notes and the
 publications make a room in her honor ([lynn-conway](../../../characters/lynn-conway/)).
 
+## Built, 2 January 2027
+
+MR is built and on the page. The ITS side is four small changes on the `mr` branch of a PDP-10/its
+checkout, each a copy of KA's with MR's name:
+- an `IFE MCOND MR` section in `build/pdp10-ka/config.202`, with `NQS==8`;
+- `build/mchn/MR/`, with drives 4 to 7 attached and marked;
+- MR's sections in SALV (`LASTPK==7`), DUMP and `SYSTEM;TTYTYP`;
+- `SALV==:110*2000` in ITS itself, as for KA.
+
+NAME finds its machine in TTYTYP by the comment `;;; MR`, so that line carries nothing after the
+name. [`its-mr-stage.py`](../scripts/its-mr-stage.py) adds 2,699 files in 70 directories and
+leaves out 26 MACSYMA FASL files that itstar can't pack. It puts nothing in a directory the build
+compiles in (EMACS1 filled up when it did), so the vault's EMACS files are in EMACS2 and EMACS3,
+and INFO's in INFO1.
+
+The users of [USERS.yml](USERS.yml) have their INQUIR entries (`:whois a2deh` answers "Don
+Hopkins") and their MAIL files. POURNE's is SF-LOVERS, 5,159 messages in 1,494 blocks. The new
+files carry the build's date, since the vault doesn't record theirs.
+
 ## Steps
 
 1. Copy the vault's directories and the chosen Lars files into a local branch of the ITS

@@ -150,7 +150,7 @@ test("asm10: a program assembles, lists, and runs on the KA10", () => {
 	assert.equal(disassemble10(m.cpu.examine(0o111)).text, "HALT 100");
 });
 
-const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka");
+const dir = process.env.KA10_ITS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-mr");
 
 // With no packs mounted DSKDMP waits for the disk, so the code around its PC is the RP10's
 // (device 250) wait loop: DATAO 250,..., DATAI 250,7, TRNN 7,776, JRST back.
