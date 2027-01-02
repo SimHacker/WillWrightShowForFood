@@ -226,8 +226,11 @@ export function thingPie(c) {
  *   N stronger (pull out for more)      S weaker (pull out for less)
  *   E positive (pull out: the amount)    W negative (pull out: the amount), if it can be
  *   NE double     SW half     NW zero     SE its default
+ * A setting that also switches the thing on and off, a magnet's Strength, has the switch in place
+ * of double, half and zero, there being no use for them there:
+ *   NE toggle     SW off      NW on       SE its default
  * Every pull-out shows its value as it goes and puts it back if left unchosen.
- * @param {{ label: string, get: () => number, set: (v: number) => void, scale: number, negative?: boolean, max?: number, fallback: number, wake: () => void }} o
+ * @param {{ label: string, get: () => number, set: (v: number) => void, scale: number, negative?: boolean, max?: number, fallback: number, wake: () => void, onOff?: { get: () => boolean, set: (on: boolean) => void } }} o
  */
 export function settingPie(o) {
 	const base = o.get();
@@ -248,15 +251,19 @@ export function settingPie(o) {
 	};
 	const now = (label, about, v) => ({ label, about, action: () => (o.set(clamp(v)), o.wake()) });
 	const mag = Math.abs(base) || o.scale;
-	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 78 }, label: `${o.label}: ${round(base, 3)}` }, [
+	const sw = o.onOff;
+	const on = sw?.get();
+	const flip = (/** @type {string} */ label, /** @type {string} */ about, /** @type {(was: boolean) => boolean} */ to) => ({ label, about, action: () => (sw?.set(to(!!sw.get())), o.wake()) });
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 78 }, label: `${o.label}: ${round(base, 3)}${sw && !on ? ' (off)' : ''}` }, [
 		live('Stronger', 'Pull out to make it stronger', (n) => (base >= 0 ? 1 : -1) * mag * (1 + n)),
-		now('Double', 'Twice as strong', base * 2 || o.scale),
-		live('Positive', 'Pull out: further is more', (n) => n * o.scale),
+		sw ? flip(on ? 'Toggle: off' : 'Toggle: on', 'Switch it the other way; its strength and settings are kept', (was) => !was) : now('Double', 'Twice as strong', base * 2 || o.scale),
+		// Positive and negative start with a dead zone: out to the label and a step past it is zero.
+		live('Positive', 'Pull out: zero at first, then further is more', (n) => Math.max(0, n - 1) * o.scale),
 		now('Default', `Back to ${o.fallback}`, o.fallback),
 		live('Weaker', 'Pull out to make it weaker', (n) => base / (1 + n)),
-		now('Half', 'Half as strong', base / 2),
-		o.negative ? live('Negative', 'Pull out: further is more, the other way', (n) => -n * o.scale) : undefined,
-		now('Zero', 'Set it to zero', 0)
+		sw ? { ...flip('Off', 'Switch it off; its strength and settings are kept', () => false), disabled: !on, whyDisabled: 'It is already off' } : now('Half', 'Half as strong', base / 2),
+		o.negative ? live('Negative', 'Pull out: zero at first, then further is more, the other way', (n) => -Math.max(0, n - 1) * o.scale) : undefined,
+		sw ? { ...flip('On', 'Switch it on', () => true), disabled: !!on, whyDisabled: 'It is already on' } : now('Zero', 'Set it to zero', 0)
 	]);
 }
 
@@ -320,10 +327,10 @@ export function magnetPie(c) {
 		undefined
 	]);
 	const mi = c.space.magnets.indexOf(m);
-	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 88 }, label: `Magnet: ${m.search}` }, [
+	// Eight slices: on and off are in Strength's pie (NW on, SW off, NE toggle).
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 88 }, label: `Magnet: ${m.search}${p.enabled ? '' : ' (off)'}` }, [
 		centerItem(() => m.position, c, c.goToMagnet && mi >= 0 ? () => c.goToMagnet?.(mi) : null, 'this magnet'),
-		setting('Strength', 'strength', 20, { negative: true }),
-		{ label: p.enabled ? 'Off' : 'On', about: 'Switch it off or on, one stroke northeast; its strength and settings are kept', action: () => ((p.enabled = !p.enabled), wake()) },
+		{ ...setting('Strength', 'strength', 20, { negative: true, onOff: { get: () => p.enabled, set: (v) => (p.enabled = v) } }), label: `Strength ${round(p.strength, 2)}${p.enabled ? '' : ' (off)'}`, about: 'Strength: stronger, weaker, positive, negative, on, off, toggle, its default' },
 		setting('Reach', 'radius', 3000),
 		{ label: `Spin ${round(p.spin * 1000, 1)}`, about: 'Turn its rings: clockwise, counterclockwise, faster, slower, stop', submenu: spinPie({ get: () => p.spin, set: (v) => ((p.spin = v), (p.orbitals ||= 2)), wake }) },
 		{

@@ -519,6 +519,8 @@
 		standingOn = me?.on ?? '';
 		// The thing you stand on is in full focus, so it shows itself: its label, its card, its guides.
 		if (me?.on) focus.raise(me.on, 1);
+		// Things flowing under a still pointer are pointed at, as if it had moved.
+		if (resting && !drag && pieAt === null) pointAt(resting);
 		if (follow && me) {
 			const p = presences.where(me);
 			camTo = { x: p.x, y: p.y, scale: cam.scale };
@@ -729,10 +731,22 @@
 		hits = [];
 		// Each card says how far below its picture its thing's shape should reach, so the shape
 		// inflates to make room for it and pushes the others aside; with no card, it deflates.
+		// A card never reaches over the picture of a thing below it: it stops at that picture's top,
+		// and still asks for its whole height, so the shape keeps pushing the things below away and
+		// the card opens as they move.
 		const carded = new Set();
+		const shown = space.bodies.filter((/** @type {any} */ x) => !x.hidden);
 		for (const { b, px, open } of cards) {
-			const h = card(g, b, px, open);
-			b.openH = h / cam.scale;
+			const left = b.x - b.size / 2, right = b.x + b.size / 2, bottom = b.y + b.size / 2;
+			let room = Infinity;
+			for (const o of shown) {
+				if (o === b) continue;
+				const ot = o.y - o.size / 2;
+				if (ot < b.y || o.x + o.size / 2 <= left || o.x - o.size / 2 >= right) continue;
+				room = Math.min(room, (ot - bottom) * cam.scale - 3);
+			}
+			const want = card(g, b, px, open, Math.max(0, room));
+			b.openH = want / cam.scale;
 			carded.add(b);
 		}
 		for (const b of space.bodies) if (!carded.has(b)) b.openH = 0;
@@ -795,10 +809,11 @@
 	/**
 	 * A thing's card under its picture, `open` of the way (0 to 1 and over): the full title, the
 	 * description and the tags, touching the picture, with one outline round picture and card so
-	 * they read as one thing. Returns the height drawn.
-	 * @param {CanvasRenderingContext2D} g @param {any} b @param {number} px @param {number} open
+	 * they read as one thing, no taller than `room`. Returns the height it wants, all of it, which
+	 * may be more than it had room to draw.
+	 * @param {CanvasRenderingContext2D} g @param {any} b @param {number} px @param {number} open @param {number} [room]
 	 */
-	function card(g, b, px, open = 1) {
+	function card(g, b, px, open = 1, room = Infinity) {
 		const left = (b.x - cam.x) * cam.scale + W / 2 - px / 2;
 		const top = (b.y - cam.y) * cam.scale + H / 2 - px / 2;
 		const y0 = top + px;
@@ -820,7 +835,8 @@
 		g.font = '11px system-ui, sans-serif';
 		for (const l of wrap(g, tags, width - 12).slice(0, 2)) lines.push({ text: l, font: '11px system-ui, sans-serif', color: '#ff9fe8', h: 15 });
 		const full = lines.reduce((s, l) => s + l.h, 0) + 10;
-		const h = full * open;
+		const want = full * open;
+		const h = Math.min(want, room);
 		g.save();
 		g.beginPath();
 		g.rect(left, y0, width, h);
@@ -838,7 +854,7 @@
 		g.strokeStyle = `rgba(159,232,160,${Math.min(0.7, 0.2 + open)})`;
 		g.lineWidth = 2;
 		g.strokeRect(left - 1, top - 1, width + 2, px + h + 2);
-		return h;
+		return want;
 	}
 
 	/** How wide a thing's label may run before it wraps, in screen pixels. */
@@ -950,6 +966,25 @@
 		wake();
 	}
 
+	/** Where the pointer rests over the space, or null when it's away; each frame points again there. @type {{ x: number, y: number } | null} */
+	let resting = null;
+
+	/**
+	 * What pointing at a place on the canvas does: the thing under it is hovered, and it and its
+	 * neighbors come into focus. Run when the pointer moves, and every frame while things move, so
+	 * what flows under a still pointer acts as if it were pointed at. @param {{ x: number, y: number }} p
+	 */
+	function pointAt(p) {
+		const w = toWorld(p.x, p.y);
+		const h = space.bodyAt(w);
+		if (h !== hover) {
+			hover = h;
+			canvas.style.cursor = h ? 'pointer' : 'grab';
+		}
+		focus.pointAt(space.bodies.map((b) => ({ id: b.thing.id, x: b.x, y: b.y })), w, 140 / cam.scale);
+		if (h) focus.raise(h.thing.id, 1);
+	}
+
 	/** @param {PointerEvent} e */
 	function move(e) {
 		const p = local(e);
@@ -964,14 +999,8 @@
 		}
 		if (!drag) {
 			if (!space) return;
-			const w = toWorld(p.x, p.y);
-			const h = space.bodyAt(w);
-			if (h !== hover) {
-				hover = h;
-				canvas.style.cursor = h ? 'pointer' : 'grab';
-			}
-			focus.pointAt(space.bodies.map((b) => ({ id: b.thing.id, x: b.x, y: b.y })), w, 140 / cam.scale);
-			if (h) focus.raise(h.thing.id, 1);
+			resting = p;
+			pointAt(p);
 			wake();
 			return;
 		}
@@ -1307,6 +1336,7 @@
 			oncontextmenu={(e) => e.preventDefault()}
 			onclick={() => canvas.focus({ preventScroll: true })}
 			onpointermove={move}
+			onpointerleave={() => (resting = null)}
 			onpointerup={up}
 			onpointercancel={up}
 			ondblclick={(e) => {

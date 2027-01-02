@@ -243,10 +243,33 @@ export function pageWindowsPart() {
 }
 
 /**
+ * A link as a window can show it. YouTube refuses to show its watch pages in a frame, so a watch
+ * or youtu.be link becomes YouTube's embeddable player for the same video, starting at the same
+ * time (t=1h2m3s, t=3723s or t=3723 all become start=3723).
+ * @param {string} url
+ */
+export function framable(url) {
+	let u;
+	try {
+		u = new URL(url, globalThis.location?.href ?? 'https://hyperties.org/');
+	} catch {
+		return url;
+	}
+	const host = u.hostname.replace(/^www\.|^m\./, '');
+	const id = host === 'youtu.be' ? u.pathname.slice(1) : host === 'youtube.com' && u.pathname === '/watch' ? u.searchParams.get('v') : null;
+	if (!id) return url;
+	const t = u.searchParams.get('t') ?? u.searchParams.get('start') ?? '';
+	const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t);
+	const start = m ? (Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0)) : 0;
+	return `https://www.youtube.com/embed/${encodeURIComponent(id)}${start ? `?start=${start}` : ''}`;
+}
+
+/**
  * Open a link in a window on the page: overlapping, or full frame.
  * @param {string} url @param {string} title @param {WindowMode} [mode]
  */
 export function openLinkWindow(url, title, mode = 'overlap') {
+	url = framable(url);
 	if (inFrame) {
 		const top = topStore();
 		if (top) return top.open({ id: `link:${new URL(url, location.href).href}`, title, url: new URL(url, location.href).href, mode });

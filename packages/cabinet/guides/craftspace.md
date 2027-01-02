@@ -79,10 +79,12 @@ west its own size, east pin or unpin), its places, kick it, **Magnet for…** (a
 for any of its tags, or for words), its guides, and a slice of the collection's own choices where
 it has them.
 
-**On a magnet**, a tree of pies: Center, **Strength**, on or off, **Reach**, **Spin**, **Swirl**,
-**Delete** (it asks again), **Shape** (hole, softness, pickiness), **Orbitals**. Every setting's
-own pie has the same shape: north stronger, south weaker, east positive, west negative, northeast
-double, southwest half, northwest zero, southeast its default.
+**On a magnet**, a pie of eight: Center, **Strength**, **Reach**, **Spin**, **Swirl**, **Delete**
+(it asks again), **Shape** (hole, softness, pickiness), **Orbitals**. Every setting's own pie has
+the same shape: north stronger, south weaker, east positive, west negative (each with a dead zone
+of zero before it starts), northeast double, southwest half, northwest zero, southeast its default.
+Strength's pie switches the magnet instead of doubling, halving and zeroing: northwest on,
+southwest off, northeast toggle.
 
 **Orbitals**: what a magnet pulls rolls in circular troughs around it, the best matches innermost.
 Pull out **Radius** to spread them. **Snap** puts dips in them, so each thing settles in one;
