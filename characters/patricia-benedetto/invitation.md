@@ -13,7 +13,7 @@ On 1 January 2027 Don introduced himself in #labynet, the public chat on her sit
 - the idea of XCMDs written in JavaScript, and JS libraries wrapped as XCMDs.
 - and that nothing else comes close to what she has done, that he really needs it, and that he'd like to collaborate, improve it and build on top of it.
 
-Patricia wasn't in the channel to answer when he wrote. The letter below is the follow-up by email, in English; it could go in French, and she can answer in either.
+Patricia wasn't in the channel to answer when he wrote. The letter below is the follow-up, in English. It goes to her by email in French ([invitation-fr.md](invitation-fr.md)), and the two are side by side in [invitation-en-fr.md](invitation-en-fr.md); she can answer in either.
 
 ---
 
