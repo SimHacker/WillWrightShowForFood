@@ -2,8 +2,8 @@
 
 CraftSpace can light its things the way Bill Atkinson saw the street lamps below him in 1985, each
 casting a pool of light with darkness before the next
-([As above, so below](../../characters/bill-atkinson/polaroids/vision/README.md)). None of this is
-built yet.
+([As above, so below](../../characters/bill-atkinson/polaroids/vision/README.md)). The first steps
+are built (below).
 
 ## Magnets as lamps
 
@@ -24,9 +24,13 @@ journal, the trail plays back with the talk, the same way the cues in
 
 ## Steps
 
-1. An ambient light level, and things drawn darker as it falls.
-2. Magnets that light their things, with a brightness and a reach.
-3. A pointer light, and a trail that fades along the things hopped between.
-4. Light in setups, blended, and in journals, played back.
+1. An ambient light level, and things drawn darker as it falls. [built]
+2. Magnets that light their things, with a brightness and a reach. [built]
+3. A pointer light, and a trail that fades along where it has been. [built]
+4. Light in setups [built: album pages keep it], blended, and in journals, played back.
+
+Built 2 January 2027: the Light panel in every CraftSpace, drawn by `drawLight` in
+`CraftSpaceView.svelte`: a shade over the things, with a pool cut in it under each magnet that is
+on and at the pointer.
 
 The other designs for CraftSpace are listed in [README.md](README.md#designs-for-what-comes-next).

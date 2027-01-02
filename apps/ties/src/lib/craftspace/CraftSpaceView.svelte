@@ -185,7 +185,7 @@
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
 	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
 	 */
-	const PANELS = ['Album', 'Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'Center', 'World'];
+	const PANELS = ['Album', 'Light', 'Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'Center', 'World'];
 	/** Center's pull-out zoom, its settings as sliders (pies.js, centerZoom). */
 	const CENTER_ROWS = /** @type {const} */ ([
 		['near', 'How close Center starts', 1, 20, 0.1],
@@ -357,6 +357,79 @@
 		return null;
 	}
 
+	// Light (packages/craftspace/LIGHT.md): the ambient light, magnets as street lamps lighting
+	// their things, and presentation mode's light at the pointer, leaving a fading trail.
+	const LIGHT_DEFAULTS = { ambient: 1, lamps: true, reach: 250, bright: 1, pointer: false, pointerReach: 160, trail: 4 };
+	/** @type {typeof LIGHT_DEFAULTS} */
+	let light = $state({ ...LIGHT_DEFAULTS });
+	$effect(() => {
+		try {
+			light = { ...LIGHT_DEFAULTS, ...JSON.parse(localStorage.getItem(`${KEY}:light`) ?? '{}') };
+		} catch {
+			light = { ...LIGHT_DEFAULTS };
+		}
+	});
+	/** @param {Partial<typeof LIGHT_DEFAULTS> | 'reset'} l */
+	function setLight(l) {
+		light = l === 'reset' ? { ...LIGHT_DEFAULTS } : { ...light, ...l };
+		try {
+			localStorage.setItem(`${KEY}:light`, JSON.stringify(light));
+		} catch {}
+		wake();
+	}
+	/** Where the pointer's light has been, in the world, fading: { x, y, t }. */
+	let trail = [];
+	/** The shade over the things, drawn off screen and laid over them. @type {HTMLCanvasElement | null} */
+	let shade = null;
+
+	/**
+	 * The light: a shade over everything as dark as the ambient light is low, with a pool of light
+	 * cut in it under each magnet that is on, and, in presentation mode, at the pointer and along
+	 * where it has just been. True while a trail is still fading, so the frames keep coming.
+	 * @param {CanvasRenderingContext2D} g
+	 */
+	function drawLight(g) {
+		const now = performance.now() / 1000;
+		trail = trail.filter((p) => now - p.t < light.trail);
+		if (light.ambient >= 0.999) return false;
+		shade ??= document.createElement('canvas');
+		if (shade.width !== canvas.width || shade.height !== canvas.height) {
+			shade.width = canvas.width;
+			shade.height = canvas.height;
+		}
+		const sg = shade.getContext('2d');
+		if (!sg) return false;
+		sg.setTransform(dpr, 0, 0, dpr, 0, 0);
+		sg.globalCompositeOperation = 'source-over';
+		sg.clearRect(0, 0, W, H);
+		sg.fillStyle = `rgba(4,5,8,${1 - light.ambient})`;
+		sg.fillRect(0, 0, W, H);
+		sg.globalCompositeOperation = 'destination-out';
+		/** @param {number} x @param {number} y @param {number} r @param {number} a */
+		const pool = (x, y, r, a) => {
+			if (r <= 1 || a <= 0) return;
+			const gr = sg.createRadialGradient(x, y, 0, x, y, r);
+			gr.addColorStop(0, `rgba(0,0,0,${a})`);
+			gr.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`);
+			gr.addColorStop(1, 'rgba(0,0,0,0)');
+			sg.fillStyle = gr;
+			sg.beginPath();
+			sg.arc(x, y, r, 0, 2 * Math.PI);
+			sg.fill();
+		};
+		if (light.lamps)
+			for (const m of space.magnets) {
+				if (!m.params.enabled) continue;
+				pool((m.position.x - cam.x) * cam.scale + W / 2, (m.position.y - cam.y) * cam.scale + H / 2, light.reach * cam.scale, light.bright);
+			}
+		if (light.pointer) {
+			for (const p of trail) pool((p.x - cam.x) * cam.scale + W / 2, (p.y - cam.y) * cam.scale + H / 2, light.pointerReach, 0.8 * (1 - (now - p.t) / light.trail));
+			if (resting) pool(resting.x, resting.y, light.pointerReach, 1);
+		}
+		g.drawImage(shade, 0, 0, W, H);
+		return light.pointer && trail.length > 0;
+	}
+
 	// The family album (album.js): pages of this space, each a picture, a caption and the setup.
 	/** @type {import('./album.js').Page[]} */
 	let album = $state([]);
@@ -374,7 +447,8 @@
 			arrangement: space.arrangement(),
 			camera: { x: cam.x, y: cam.y, scale: cam.scale },
 			facet: chosen,
-			show
+			show,
+			light: { ...light }
 		});
 		album = [...album, page];
 		albumNote = saveAlbum(id, album) ? '' : 'The browser has no more room for pages: save the album as a file.';
@@ -394,6 +468,7 @@
 		if (s.arrangement?.version === 1) space.restore(s.arrangement);
 		readWorld();
 		tick++;
+		if (s.light) setLight(s.light);
 		if (s.camera) setCamera(s.camera.x, s.camera.y, s.camera.scale);
 		wake();
 		save();
@@ -831,6 +906,8 @@
 		}
 		for (const b of space.bodies) if (!carded.has(b)) b.openH = 0;
 		g.textAlign = 'left';
+		// The shade of the light, over the things and their cards, under the magnets, which are the lamps.
+		if (drawLight(g)) wake();
 		g.textAlign = 'center';
 		g.font = 'bold 13px system-ui, sans-serif';
 		// Each magnet is a solid disc, drawn over the things, so what it pulls never hides it
@@ -1080,6 +1157,11 @@
 		if (!drag) {
 			if (!space) return;
 			resting = p;
+			if (light.pointer) {
+				const w = toWorld(p.x, p.y);
+				const last = trail[trail.length - 1];
+				if (!last || Math.hypot(w.x - last.x, w.y - last.y) * cam.scale > 24) trail.push({ ...w, t: performance.now() / 1000 });
+			}
 			pointAt(p);
 			wake();
 			return;
@@ -1454,6 +1536,16 @@
 									</figure>
 								{/each}
 							</div>
+						{:else if cat === 'Light'}
+							<!-- The light: the ambient level, magnets as lamps, and presentation mode's light at the pointer. -->
+							<label class="row" title="How bright the whole space is: 1 all lit, 0 dark but for the lamps"><span>Ambient light</span><input type="range" min="0" max="1" step="0.01" value={light.ambient} oninput={(e) => setLight({ ambient: Number(e.currentTarget.value) })} /><output>{light.ambient}</output></label>
+							<label class="row" title="Each magnet that is on lights its things like a street lamp"><span>Magnets are lamps</span><input type="checkbox" checked={light.lamps} onchange={(e) => setLight({ lamps: e.currentTarget.checked })} /></label>
+							<label class="row" title="How far a lamp's pool of light reaches, in the space's own units"><span>Lamp reach</span><input type="range" min="100" max="3000" step="10" value={light.reach} oninput={(e) => setLight({ reach: Number(e.currentTarget.value) })} /><output>{light.reach}</output></label>
+							<label class="row" title="How bright a lamp's pool is"><span>Lamp brightness</span><input type="range" min="0" max="1" step="0.01" value={light.bright} oninput={(e) => setLight({ bright: Number(e.currentTarget.value) })} /><output>{light.bright}</output></label>
+							<label class="row" title="Presentation mode: a light follows the pointer and leaves a trail that fades"><span>Light at the pointer</span><input type="checkbox" checked={light.pointer} onchange={(e) => setLight({ pointer: e.currentTarget.checked })} /></label>
+							<label class="row" title="How far the pointer's light reaches, in screen pixels"><span>Its reach</span><input type="range" min="40" max="600" step="5" value={light.pointerReach} oninput={(e) => setLight({ pointerReach: Number(e.currentTarget.value) })} /><output>{light.pointerReach}</output></label>
+							<label class="row" title="How many seconds the trail takes to fade"><span>Trail, seconds</span><input type="range" min="0" max="20" step="0.5" value={light.trail} oninput={(e) => setLight({ trail: Number(e.currentTarget.value) })} /><output>{light.trail}</output></label>
+							<button type="button" onclick={() => setLight('reset')}>All lit</button>
 						{:else if cat === 'Sizes'}
 							<!-- A thing's size: the base, grown by how well it matches a magnet that pulls it. -->
 							<label class="row" title="A thing a magnet pulls grows by how well it matches: 1 doubles a perfect match, 0 keeps everything one size"><span>How much a match grows it</span><input type="range" min="0" max="3" step="0.05" value={space.o.grow} oninput={(e) => ((space.o.grow = Number(e.currentTarget.value)), wake())} /><output>{space.o.grow}</output></label>
