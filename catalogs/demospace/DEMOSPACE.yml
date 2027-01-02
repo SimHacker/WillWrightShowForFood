@@ -1,0 +1,1330 @@
+# DemoSpace: Don Hopkins's recorded demos as a CraftSpace collection (an instance of the craftspace
+# skill), made from VIDEOS.yml: each video a thing, its thumbnail the picture, playing in YouTube's
+# player on its page. The first of DemoSpace's things; the live demos join them (README.md).
+# Pictures: YouTube's thumbnails, in ~/GroundUp/demospace-media.
+id: demospace
+inherits:
+- craftspace
+room: /machine/applications/demospace/
+title: 'DemoSpace: Don Hopkins''s recorded demos'
+credit: Demos recorded by Don Hopkins, from his YouTube channel, https://www.youtube.com/channel/UC80vTE40X0QlNJLxyJawmjA
+facets:
+  group:
+    values:
+    - Cellular automata and video feedback
+    - Music and the Infinite Jukebox
+    - PIXIE, the PDP-7 and Forth
+    - Pie menus
+    - NeWS, HyperLook and PSIBER
+    - HyperTIES
+    - SimCity and Micropolis
+    - The Sims and its tools
+    - Stupid Fun Club
+    - Kaleida ScriptX
+    - Other demos
+  kind: {}
+items:
+- id: yt-eCVJ08gK2o8
+  file: eCVJ08gK2o8.jpg
+  title: Don Hopkins' Cellular Automata and Video Feedback Demo Reel
+  kind: video
+  group: Cellular automata and video feedback
+  caption: Don Hopkins' Cellular Automata and Video Feedback Demo Reel. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/eCVJ08gK2o8
+  opens: https://www.youtube.com/watch?v=eCVJ08gK2o8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=eCVJ08gK2o8
+    label: YouTube
+- id: yt-LyLMHxRNuck
+  file: LyLMHxRNuck.jpg
+  title: CAM6 Demo
+  kind: video
+  group: Cellular automata and video feedback
+  caption: CAM6 Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/LyLMHxRNuck
+  opens: https://www.youtube.com/watch?v=LyLMHxRNuck
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=LyLMHxRNuck
+    label: YouTube
+- id: yt-nQQBmkmmCw4
+  file: nQQBmkmmCw4.jpg
+  title: Cellular Automata Demo
+  kind: video
+  group: Cellular automata and video feedback
+  caption: Cellular Automata Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/nQQBmkmmCw4
+  opens: https://www.youtube.com/watch?v=nQQBmkmmCw4
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=nQQBmkmmCw4
+    label: YouTube
+- id: yt-P8KJ--drZO8
+  file: P8KJ--drZO8.jpg
+  title: Cellular SimCity
+  kind: video
+  group: Cellular automata and video feedback
+  caption: Cellular SimCity. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/P8KJ--drZO8
+  opens: https://www.youtube.com/watch?v=P8KJ--drZO8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=P8KJ--drZO8
+    label: YouTube
+- id: yt-319i7slXcbI
+  file: 319i7slXcbI.jpg
+  title: SimCity Micropolis Tile Sets Space Inventory Cellular Automata To Jerry Martin's Chill Resolve
+  kind: video
+  group: Cellular automata and video feedback
+  caption: SimCity Micropolis Tile Sets Space Inventory Cellular Automata To Jerry Martin's Chill Resolve. A demo
+    recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/319i7slXcbI
+  opens: https://www.youtube.com/watch?v=319i7slXcbI
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=319i7slXcbI
+    label: YouTube
+- id: yt-BBVyCpmVQew
+  file: BBVyCpmVQew.jpg
+  title: Micropolis Web Space Inventory Cellular Automata Music 1
+  kind: video
+  group: Cellular automata and video feedback
+  caption: Micropolis Web Space Inventory Cellular Automata Music 1. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Cellular automata and video feedback
+  embed: https://www.youtube-nocookie.com/embed/BBVyCpmVQew
+  opens: https://www.youtube.com/watch?v=BBVyCpmVQew
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=BBVyCpmVQew
+    label: YouTube
+- id: yt-xyDf1XL6wWA
+  file: xyDf1XL6wWA.jpg
+  title: VitaMoo Nomi Song Infinite Jukebox
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: VitaMoo Nomi Song Infinite Jukebox. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/xyDf1XL6wWA
+  opens: https://www.youtube.com/watch?v=xyDf1XL6wWA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=xyDf1XL6wWA
+    label: YouTube
+- id: yt-qeR3D4Zg7V8
+  file: qeR3D4Zg7V8.jpg
+  title: VitaMoo Too Funky Infinite Jukebox
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: VitaMoo Too Funky Infinite Jukebox. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/qeR3D4Zg7V8
+  opens: https://www.youtube.com/watch?v=qeR3D4Zg7V8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=qeR3D4Zg7V8
+    label: YouTube
+- id: yt-Jauintcx8EA
+  file: Jauintcx8EA.jpg
+  title: Micropolis Chill Resolve Infinite Jukebox
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: Micropolis Chill Resolve Infinite Jukebox. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/Jauintcx8EA
+  opens: https://www.youtube.com/watch?v=Jauintcx8EA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Jauintcx8EA
+    label: YouTube
+- id: yt-s7_9x6xnVPM
+  file: s7_9x6xnVPM.jpg
+  title: VitaMoo Infinite Jukebox
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: VitaMoo Infinite Jukebox. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/s7_9x6xnVPM
+  opens: https://www.youtube.com/watch?v=s7_9x6xnVPM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=s7_9x6xnVPM
+    label: YouTube
+- id: yt-C2Npz80UBSI
+  file: C2Npz80UBSI.jpg
+  title: Musical Forth Turtle
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: Musical Forth Turtle. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/C2Npz80UBSI
+  opens: https://www.youtube.com/watch?v=C2Npz80UBSI
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=C2Npz80UBSI
+    label: YouTube
+- id: yt-FFzZOOHbCcs
+  file: FFzZOOHbCcs.jpg
+  title: Musical PDP-7
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: Musical PDP-7. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/FFzZOOHbCcs
+  opens: https://www.youtube.com/watch?v=FFzZOOHbCcs
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=FFzZOOHbCcs
+    label: YouTube
+- id: yt-5QxKARt1RGw
+  file: 5QxKARt1RGw.jpg
+  title: Musical Little Computer People
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: Musical Little Computer People. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/5QxKARt1RGw
+  opens: https://www.youtube.com/watch?v=5QxKARt1RGw
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=5QxKARt1RGw
+    label: YouTube
+- id: yt-gn8lw3OsPmw
+  file: gn8lw3OsPmw.jpg
+  title: Musical Little Computer People Gameplay
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: Musical Little Computer People Gameplay. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/gn8lw3OsPmw
+  opens: https://www.youtube.com/watch?v=gn8lw3OsPmw
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=gn8lw3OsPmw
+    label: YouTube
+- id: yt-2KfeHNIXYUc
+  file: 2KfeHNIXYUc.jpg
+  title: MediaGraph Music Navigation with Pie Menus Prototype developed for Will Wright's Stupid Fun Club
+  kind: video
+  group: Music and the Infinite Jukebox
+  caption: MediaGraph Music Navigation with Pie Menus Prototype developed for Will Wright's Stupid Fun Club. A demo
+    recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Music and the Infinite Jukebox
+  embed: https://www.youtube-nocookie.com/embed/2KfeHNIXYUc
+  opens: https://www.youtube.com/watch?v=2KfeHNIXYUc
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=2KfeHNIXYUc
+    label: YouTube
+- id: yt-lo8kdY-5i6c
+  file: lo8kdY-5i6c.jpg
+  title: PIXIE and FORTH on PDP-7 Cabinet Emulator with Type 340 Vector Graphics Display
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: PIXIE and FORTH on PDP-7 Cabinet Emulator with Type 340 Vector Graphics Display. A demo recorded by Don
+    Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/lo8kdY-5i6c
+  opens: https://www.youtube.com/watch?v=lo8kdY-5i6c
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=lo8kdY-5i6c
+    label: YouTube
+- id: yt-j9R63T2xGCA
+  file: j9R63T2xGCA.jpg
+  title: 'PIXIE Demo 1: a new approach to graphical man-machine communication'
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: 'PIXIE Demo 1: a new approach to graphical man-machine communication. A demo recorded by Don Hopkins,
+    on YouTube.'
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/j9R63T2xGCA
+  opens: https://www.youtube.com/watch?v=j9R63T2xGCA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=j9R63T2xGCA
+    label: YouTube
+- id: yt-lCrl5QmQ9aA
+  file: lCrl5QmQ9aA.jpg
+  title: 'PIXIE Demo 2: a new approach to graphical man-machine communication'
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: 'PIXIE Demo 2: a new approach to graphical man-machine communication. A demo recorded by Don Hopkins,
+    on YouTube.'
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/lCrl5QmQ9aA
+  opens: https://www.youtube.com/watch?v=lCrl5QmQ9aA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=lCrl5QmQ9aA
+    label: YouTube
+- id: yt-jDrqR9XssJI
+  file: jDrqR9XssJI.jpg
+  title: Flight of the PIXIE - Yuja Wang
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: Flight of the PIXIE - Yuja Wang. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/jDrqR9XssJI
+  opens: https://www.youtube.com/watch?v=jDrqR9XssJI
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=jDrqR9XssJI
+    label: YouTube
+- id: yt-k2pwJ294r8o
+  file: k2pwJ294r8o.jpg
+  title: 'Forth Day Talks: Mitch Bradley, PDP-7 Forth, Don Hopkins, PDP-7 and Apple ][ Emulator'
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: 'Forth Day Talks: Mitch Bradley, PDP-7 Forth, Don Hopkins, PDP-7 and Apple ][ Emulator. A demo recorded
+    by Don Hopkins, on YouTube.'
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/k2pwJ294r8o
+  opens: https://www.youtube.com/watch?v=k2pwJ294r8o
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=k2pwJ294r8o
+    label: YouTube
+- id: yt-I-Rf3XP_D0g
+  file: I-Rf3XP_D0g.jpg
+  title: Forth Day Demo
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: Forth Day Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/I-Rf3XP_D0g
+  opens: https://www.youtube.com/watch?v=I-Rf3XP_D0g
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=I-Rf3XP_D0g
+    label: YouTube
+- id: yt-dYYwzfPWJWE
+  file: dYYwzfPWJWE.jpg
+  title: Happy Birthday PDP-10
+  kind: video
+  group: PIXIE, the PDP-7 and Forth
+  caption: Happy Birthday PDP-10. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - PIXIE, the PDP-7 and Forth
+  embed: https://www.youtube-nocookie.com/embed/dYYwzfPWJWE
+  opens: https://www.youtube.com/watch?v=dYYwzfPWJWE
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=dYYwzfPWJWE
+    label: YouTube
+- id: yt-kxkfqgAkgDc
+  file: kxkfqgAkgDc.jpg
+  title: Ben Shneiderman introduces Pie Menus developed by Don Hopkins at UMD Human Computer Interaction Lab
+  kind: video
+  group: Pie menus
+  caption: Ben Shneiderman introduces Pie Menus developed by Don Hopkins at UMD Human Computer Interaction Lab.
+    A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/kxkfqgAkgDc
+  opens: https://www.youtube.com/watch?v=kxkfqgAkgDc
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=kxkfqgAkgDc
+    label: YouTube
+- id: yt-MOJaY6Xu7ao
+  file: MOJaY6Xu7ao.jpg
+  title: How To Choose with Pie Menus
+  kind: video
+  group: Pie menus
+  caption: How To Choose with Pie Menus. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/MOJaY6Xu7ao
+  opens: https://www.youtube.com/watch?v=MOJaY6Xu7ao
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=MOJaY6Xu7ao
+    label: YouTube
+- id: yt-78kDYWdGIDA
+  file: 78kDYWdGIDA.jpg
+  title: 'Pie Menu Demo: I Am A Robot'
+  kind: video
+  group: Pie menus
+  caption: 'Pie Menu Demo: I Am A Robot. A demo recorded by Don Hopkins, on YouTube.'
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/78kDYWdGIDA
+  opens: https://www.youtube.com/watch?v=78kDYWdGIDA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=78kDYWdGIDA
+    label: YouTube
+- id: yt-mOLS9I_tdKE
+  file: mOLS9I_tdKE.jpg
+  title: Just the Pie Menus from All the Widgets
+  kind: video
+  group: Pie menus
+  caption: Just the Pie Menus from All the Widgets. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/mOLS9I_tdKE
+  opens: https://www.youtube.com/watch?v=mOLS9I_tdKE
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=mOLS9I_tdKE
+    label: YouTube
+- id: yt-c0scs59va4c
+  file: c0scs59va4c.jpg
+  title: Precision Pie Demo
+  kind: video
+  group: Pie menus
+  caption: Precision Pie Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/c0scs59va4c
+  opens: https://www.youtube.com/watch?v=c0scs59va4c
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=c0scs59va4c
+    label: YouTube
+- id: yt-s0zEUi6p2ws
+  file: s0zEUi6p2ws.jpg
+  title: Pie Menu Experiment
+  kind: video
+  group: Pie menus
+  caption: Pie Menu Experiment. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/s0zEUi6p2ws
+  opens: https://www.youtube.com/watch?v=s0zEUi6p2ws
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=s0zEUi6p2ws
+    label: YouTube
+- id: yt-TuA_yylYwjM
+  file: TuA_yylYwjM.jpg
+  title: Handy Pie Menu Demo
+  kind: video
+  group: Pie menus
+  caption: Handy Pie Menu Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/TuA_yylYwjM
+  opens: https://www.youtube.com/watch?v=TuA_yylYwjM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=TuA_yylYwjM
+    label: YouTube
+- id: yt-nnC8x9x3Xag
+  file: nnC8x9x3Xag.jpg
+  title: ActiveX Pie Menus
+  kind: video
+  group: Pie menus
+  caption: ActiveX Pie Menus. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/nnC8x9x3Xag
+  opens: https://www.youtube.com/watch?v=nnC8x9x3Xag
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=nnC8x9x3Xag
+    label: YouTube
+- id: yt-R5k4gJK-aWw
+  file: R5k4gJK-aWw.jpg
+  title: JavaScript Pie Menus
+  kind: video
+  group: Pie menus
+  caption: JavaScript Pie Menus. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/R5k4gJK-aWw
+  opens: https://www.youtube.com/watch?v=R5k4gJK-aWw
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=R5k4gJK-aWw
+    label: YouTube
+- id: yt-sMN1LQ7qx9g
+  file: sMN1LQ7qx9g.jpg
+  title: Unity3D Pie Menu Demo
+  kind: video
+  group: Pie menus
+  caption: Unity3D Pie Menu Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/sMN1LQ7qx9g
+  opens: https://www.youtube.com/watch?v=sMN1LQ7qx9g
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=sMN1LQ7qx9g
+    label: YouTube
+- id: yt-IJhvB6kwmog
+  file: IJhvB6kwmog.jpg
+  title: X10 Pie Menu Window Manager
+  kind: video
+  group: Pie menus
+  caption: X10 Pie Menu Window Manager. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/IJhvB6kwmog
+  opens: https://www.youtube.com/watch?v=IJhvB6kwmog
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=IJhvB6kwmog
+    label: YouTube
+- id: yt-WTtEPbIE10I
+  file: WTtEPbIE10I.jpg
+  title: Pie Menus in SDI by Mark Weiser
+  kind: video
+  group: Pie menus
+  caption: Pie Menus in SDI by Mark Weiser. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/WTtEPbIE10I
+  opens: https://www.youtube.com/watch?v=WTtEPbIE10I
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=WTtEPbIE10I
+    label: YouTube
+- id: yt-c85i5SzHIpY
+  file: c85i5SzHIpY.jpg
+  title: Don Hopkins' 11 Feb 2019 Pie Menu Presentation to Brad Myers' User Interface Students at CMU
+  kind: video
+  group: Pie menus
+  caption: Don Hopkins' 11 Feb 2019 Pie Menu Presentation to Brad Myers' User Interface Students at CMU. A demo
+    recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Pie menus
+  embed: https://www.youtube-nocookie.com/embed/c85i5SzHIpY
+  opens: https://www.youtube.com/watch?v=c85i5SzHIpY
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=c85i5SzHIpY
+    label: YouTube
+- id: yt-tMcmQk-q0k4
+  file: tMcmQk-q0k4.jpg
+  title: NeWS Tab Window Demo
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: NeWS Tab Window Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/tMcmQk-q0k4
+  opens: https://www.youtube.com/watch?v=tMcmQk-q0k4
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=tMcmQk-q0k4
+    label: YouTube
+- id: yt-Q7k0qyFxUVo
+  file: Q7k0qyFxUVo.jpg
+  title: NeWS Hacking
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: NeWS Hacking. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/Q7k0qyFxUVo
+  opens: https://www.youtube.com/watch?v=Q7k0qyFxUVo
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Q7k0qyFxUVo
+    label: YouTube
+- id: yt-iuC_DDgQmsM
+  file: iuC_DDgQmsM.jpg
+  title: PSIBER Space Deck Demo
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: PSIBER Space Deck Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/iuC_DDgQmsM
+  opens: https://www.youtube.com/watch?v=iuC_DDgQmsM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=iuC_DDgQmsM
+    label: YouTube
+- id: yt-_fqCeuue5Ac
+  file: _fqCeuue5Ac.jpg
+  title: PSIBER Space Deck and Pseudo Scientific Visualizer Demo
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: PSIBER Space Deck and Pseudo Scientific Visualizer Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/_fqCeuue5Ac
+  opens: https://www.youtube.com/watch?v=_fqCeuue5Ac
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=_fqCeuue5Ac
+    label: YouTube
+- id: yt-GatM3s2S75Q
+  file: GatM3s2S75Q.jpg
+  title: Pseudo Scientific Visualizer
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: Pseudo Scientific Visualizer. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/GatM3s2S75Q
+  opens: https://www.youtube.com/watch?v=GatM3s2S75Q
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=GatM3s2S75Q
+    label: YouTube
+- id: yt-avJnpDKHxPY
+  file: avJnpDKHxPY.jpg
+  title: HyperLook Demo
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: HyperLook Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/avJnpDKHxPY
+  opens: https://www.youtube.com/watch?v=avJnpDKHxPY
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=avJnpDKHxPY
+    label: YouTube
+- id: yt-PRP2QorRDUw
+  file: PRP2QorRDUw.jpg
+  title: Mousee Demo
+  kind: video
+  group: NeWS, HyperLook and PSIBER
+  caption: Mousee Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - NeWS, HyperLook and PSIBER
+  embed: https://www.youtube-nocookie.com/embed/PRP2QorRDUw
+  opens: https://www.youtube.com/watch?v=PRP2QorRDUw
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=PRP2QorRDUw
+    label: YouTube
+- id: yt-fZi4gUjaGAM
+  file: fZi4gUjaGAM.jpg
+  title: HCIL Demo - HyperTIES Browsing
+  kind: video
+  group: HyperTIES
+  caption: HCIL Demo - HyperTIES Browsing. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - HyperTIES
+  embed: https://www.youtube-nocookie.com/embed/fZi4gUjaGAM
+  opens: https://www.youtube.com/watch?v=fZi4gUjaGAM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=fZi4gUjaGAM
+    label: YouTube
+- id: yt-hhmU2B79EDU
+  file: hhmU2B79EDU.jpg
+  title: HCIL Demo - HyperTIES Authoring with UniPress Emacs on NeWS
+  kind: video
+  group: HyperTIES
+  caption: HCIL Demo - HyperTIES Authoring with UniPress Emacs on NeWS. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - HyperTIES
+  embed: https://www.youtube-nocookie.com/embed/hhmU2B79EDU
+  opens: https://www.youtube.com/watch?v=hhmU2B79EDU
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=hhmU2B79EDU
+    label: YouTube
+- id: yt-Jvi98wVUmQA
+  file: Jvi98wVUmQA.jpg
+  title: X11 SimCity Demo
+  kind: video
+  group: SimCity and Micropolis
+  caption: X11 SimCity Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - SimCity and Micropolis
+  embed: https://www.youtube-nocookie.com/embed/Jvi98wVUmQA
+  opens: https://www.youtube.com/watch?v=Jvi98wVUmQA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Jvi98wVUmQA
+    label: YouTube
+- id: yt-1p7_fapUq20
+  file: 1p7_fapUq20.jpg
+  title: Playing SimCity for X11 on Linux with Pie Menus in San Francisco
+  kind: video
+  group: SimCity and Micropolis
+  caption: Playing SimCity for X11 on Linux with Pie Menus in San Francisco. A demo recorded by Don Hopkins, on
+    YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - SimCity and Micropolis
+  embed: https://www.youtube-nocookie.com/embed/1p7_fapUq20
+  opens: https://www.youtube.com/watch?v=1p7_fapUq20
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=1p7_fapUq20
+    label: YouTube
+- id: yt-_fVl4dGwUrA
+  file: _fVl4dGwUrA.jpg
+  title: Multi Player SimCityNet for X11 on Linux
+  kind: video
+  group: SimCity and Micropolis
+  caption: Multi Player SimCityNet for X11 on Linux. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - SimCity and Micropolis
+  embed: https://www.youtube-nocookie.com/embed/_fVl4dGwUrA
+  opens: https://www.youtube.com/watch?v=_fVl4dGwUrA
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=_fVl4dGwUrA
+    label: YouTube
+- id: yt-8snnqQSI0GE
+  file: 8snnqQSI0GE.jpg
+  title: Micropolis Online (SimCity) Web Demo
+  kind: video
+  group: SimCity and Micropolis
+  caption: Micropolis Online (SimCity) Web Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - SimCity and Micropolis
+  embed: https://www.youtube-nocookie.com/embed/8snnqQSI0GE
+  opens: https://www.youtube.com/watch?v=8snnqQSI0GE
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=8snnqQSI0GE
+    label: YouTube
+- id: yt-wlHGfNlE8Os
+  file: wlHGfNlE8Os.jpg
+  title: Micropolis Web Demo 1
+  kind: video
+  group: SimCity and Micropolis
+  caption: Micropolis Web Demo 1. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - SimCity and Micropolis
+  embed: https://www.youtube-nocookie.com/embed/wlHGfNlE8Os
+  opens: https://www.youtube.com/watch?v=wlHGfNlE8Os
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=wlHGfNlE8Os
+    label: YouTube
+- id: yt--exdu4ETscs
+  file: -exdu4ETscs.jpg
+  title: The Sims, Pie Menus, Edith Editing, and SimAntics Visual Programming Demo
+  kind: video
+  group: The Sims and its tools
+  caption: The Sims, Pie Menus, Edith Editing, and SimAntics Visual Programming Demo. A demo recorded by Don Hopkins,
+    on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/-exdu4ETscs
+  opens: https://www.youtube.com/watch?v=-exdu4ETscs
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=-exdu4ETscs
+    label: YouTube
+- id: yt-Imu1v3GecB8
+  file: Imu1v3GecB8.jpg
+  title: Demo of The Sims Transmogrifier, RugOMatic, ShowNTell, Simplifier and Slice City.
+  kind: video
+  group: The Sims and its tools
+  caption: Demo of The Sims Transmogrifier, RugOMatic, ShowNTell, Simplifier and Slice City.. A demo recorded by
+    Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/Imu1v3GecB8
+  opens: https://www.youtube.com/watch?v=Imu1v3GecB8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Imu1v3GecB8
+    label: YouTube
+- id: yt-Ohdm8T7X-zs
+  file: Ohdm8T7X-zs.jpg
+  title: The Sims Transmogrifier Demo
+  kind: video
+  group: The Sims and its tools
+  caption: The Sims Transmogrifier Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/Ohdm8T7X-zs
+  opens: https://www.youtube.com/watch?v=Ohdm8T7X-zs
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Ohdm8T7X-zs
+    label: YouTube
+- id: yt-ImLZzXB9asw
+  file: ImLZzXB9asw.jpg
+  title: The Sims 1 Object Exporter Demo
+  kind: video
+  group: The Sims and its tools
+  caption: The Sims 1 Object Exporter Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/ImLZzXB9asw
+  opens: https://www.youtube.com/watch?v=ImLZzXB9asw
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=ImLZzXB9asw
+    label: YouTube
+- id: yt-LmB7Q6wSQ9Y
+  file: LmB7Q6wSQ9Y.jpg
+  title: The Sims 1 Character Animation Exporter Demo
+  kind: video
+  group: The Sims and its tools
+  caption: The Sims 1 Character Animation Exporter Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/LmB7Q6wSQ9Y
+  opens: https://www.youtube.com/watch?v=LmB7Q6wSQ9Y
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=LmB7Q6wSQ9Y
+    label: YouTube
+- id: yt-Nzz0cFSmgiM
+  file: Nzz0cFSmgiM.jpg
+  title: FreeTheSims Sims Character Animation ActiveX Control Demo
+  kind: video
+  group: The Sims and its tools
+  caption: FreeTheSims Sims Character Animation ActiveX Control Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/Nzz0cFSmgiM
+  opens: https://www.youtube.com/watch?v=Nzz0cFSmgiM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Nzz0cFSmgiM
+    label: YouTube
+- id: yt-zC52jE60KjY
+  file: zC52jE60KjY.jpg
+  title: The Sims Steering Committee - June 4 1998
+  kind: video
+  group: The Sims and its tools
+  caption: The Sims Steering Committee - June 4 1998. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - The Sims and its tools
+  embed: https://www.youtube-nocookie.com/embed/zC52jE60KjY
+  opens: https://www.youtube.com/watch?v=zC52jE60KjY
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=zC52jE60KjY
+    label: YouTube
+- id: yt-_2yEHs_WLzQ
+  file: _2yEHs_WLzQ.jpg
+  title: Stupid Fun Club StoryMaker Demo
+  kind: video
+  group: Stupid Fun Club
+  caption: Stupid Fun Club StoryMaker Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/_2yEHs_WLzQ
+  opens: https://www.youtube.com/watch?v=_2yEHs_WLzQ
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=_2yEHs_WLzQ
+    label: YouTube
+- id: yt-Nb_-J1lv-B8
+  file: Nb_-J1lv-B8.jpg
+  title: CreationTV Demo
+  kind: video
+  group: Stupid Fun Club
+  caption: CreationTV Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/Nb_-J1lv-B8
+  opens: https://www.youtube.com/watch?v=Nb_-J1lv-B8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Nb_-J1lv-B8
+    label: YouTube
+- id: yt-Mwt5LJlrMe8
+  file: Mwt5LJlrMe8.jpg
+  title: Simprov Wedding Play Set
+  kind: video
+  group: Stupid Fun Club
+  caption: Simprov Wedding Play Set. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/Mwt5LJlrMe8
+  opens: https://www.youtube.com/watch?v=Mwt5LJlrMe8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Mwt5LJlrMe8
+    label: YouTube
+- id: yt-YVUP9OXmHTM
+  file: YVUP9OXmHTM.jpg
+  title: Speed Dating With Cupid
+  kind: video
+  group: Stupid Fun Club
+  caption: Speed Dating With Cupid. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/YVUP9OXmHTM
+  opens: https://www.youtube.com/watch?v=YVUP9OXmHTM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=YVUP9OXmHTM
+    label: YouTube
+- id: yt-dsTbs7IL5EI
+  file: dsTbs7IL5EI.jpg
+  title: Transmogrify Self
+  kind: video
+  group: Stupid Fun Club
+  caption: Transmogrify Self. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/dsTbs7IL5EI
+  opens: https://www.youtube.com/watch?v=dsTbs7IL5EI
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=dsTbs7IL5EI
+    label: YouTube
+- id: yt-NXsUetUzXlg
+  file: NXsUetUzXlg.jpg
+  title: Servitude
+  kind: video
+  group: Stupid Fun Club
+  caption: Servitude. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/NXsUetUzXlg
+  opens: https://www.youtube.com/watch?v=NXsUetUzXlg
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=NXsUetUzXlg
+    label: YouTube
+- id: yt-KXrbqXPnHvE
+  file: KXrbqXPnHvE.jpg
+  title: Empathy
+  kind: video
+  group: Stupid Fun Club
+  caption: Empathy. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/KXrbqXPnHvE
+  opens: https://www.youtube.com/watch?v=KXrbqXPnHvE
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=KXrbqXPnHvE
+    label: YouTube
+- id: yt-Nwq-sTNDQbg
+  file: Nwq-sTNDQbg.jpg
+  title: Pantomime Physics Demo
+  kind: video
+  group: Stupid Fun Club
+  caption: Pantomime Physics Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/Nwq-sTNDQbg
+  opens: https://www.youtube.com/watch?v=Nwq-sTNDQbg
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=Nwq-sTNDQbg
+    label: YouTube
+- id: yt-SG0FAKkaisg
+  file: SG0FAKkaisg.jpg
+  title: Pet Rock Remote Control
+  kind: video
+  group: Stupid Fun Club
+  caption: Pet Rock Remote Control. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Stupid Fun Club
+  embed: https://www.youtube-nocookie.com/embed/SG0FAKkaisg
+  opens: https://www.youtube.com/watch?v=SG0FAKkaisg
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=SG0FAKkaisg
+    label: YouTube
+- id: yt-5NytloOy7WM
+  file: 5NytloOy7WM.jpg
+  title: 1995 Apple World Wide Developers Conference Kaleida Labs ScriptX Demo by Don Hopkins
+  kind: video
+  group: Kaleida ScriptX
+  caption: 1995 Apple World Wide Developers Conference Kaleida Labs ScriptX Demo by Don Hopkins. A demo recorded
+    by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Kaleida ScriptX
+  embed: https://www.youtube-nocookie.com/embed/5NytloOy7WM
+  opens: https://www.youtube.com/watch?v=5NytloOy7WM
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=5NytloOy7WM
+    label: YouTube
+- id: yt-9fbWCHXl5W8
+  file: 9fbWCHXl5W8.jpg
+  title: Kaleida ScriptX Promotional Video
+  kind: video
+  group: Kaleida ScriptX
+  caption: Kaleida ScriptX Promotional Video. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Kaleida ScriptX
+  embed: https://www.youtube-nocookie.com/embed/9fbWCHXl5W8
+  opens: https://www.youtube.com/watch?v=9fbWCHXl5W8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=9fbWCHXl5W8
+    label: YouTube
+- id: yt-ikFF1frSFRg
+  file: ikFF1frSFRg.jpg
+  title: WarpOMatic Explanation
+  kind: video
+  group: Other demos
+  caption: WarpOMatic Explanation. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/ikFF1frSFRg
+  opens: https://www.youtube.com/watch?v=ikFF1frSFRg
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=ikFF1frSFRg
+    label: YouTube
+- id: yt-qME6aniaPRg
+  file: qME6aniaPRg.jpg
+  title: WarpOMatic Demo 1
+  kind: video
+  group: Other demos
+  caption: WarpOMatic Demo 1. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/qME6aniaPRg
+  opens: https://www.youtube.com/watch?v=qME6aniaPRg
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=qME6aniaPRg
+    label: YouTube
+- id: yt-DJoPn1h_ibk
+  file: DJoPn1h_ibk.jpg
+  title: WarpOMatic Demo 2
+  kind: video
+  group: Other demos
+  caption: WarpOMatic Demo 2. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/DJoPn1h_ibk
+  opens: https://www.youtube.com/watch?v=DJoPn1h_ibk
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=DJoPn1h_ibk
+    label: YouTube
+- id: yt-f-EdTFmRZ34
+  file: f-EdTFmRZ34.jpg
+  title: WarpOMatic Demo 3
+  kind: video
+  group: Other demos
+  caption: WarpOMatic Demo 3. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/f-EdTFmRZ34
+  opens: https://www.youtube.com/watch?v=f-EdTFmRZ34
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=f-EdTFmRZ34
+    label: YouTube
+- id: yt-N1Y-29tX0Co
+  file: N1Y-29tX0Co.jpg
+  title: AfterEffects Aether Demo
+  kind: video
+  group: Other demos
+  caption: AfterEffects Aether Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/N1Y-29tX0Co
+  opens: https://www.youtube.com/watch?v=N1Y-29tX0Co
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=N1Y-29tX0Co
+    label: YouTube
+- id: yt-qy5cqV8ypIs
+  file: qy5cqV8ypIs.jpg
+  title: Phoneloper Demo
+  kind: video
+  group: Other demos
+  caption: Phoneloper Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/qy5cqV8ypIs
+  opens: https://www.youtube.com/watch?v=qy5cqV8ypIs
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=qy5cqV8ypIs
+    label: YouTube
+- id: yt-03ddG3jWF98
+  file: 03ddG3jWF98.jpg
+  title: iPhone app iLoci by Don Hopkins @ Mobile Dev Camp
+  kind: video
+  group: Other demos
+  caption: iPhone app iLoci by Don Hopkins @ Mobile Dev Camp. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/03ddG3jWF98
+  opens: https://www.youtube.com/watch?v=03ddG3jWF98
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=03ddG3jWF98
+    label: YouTube
+- id: yt-nG90XG3STz8
+  file: nG90XG3STz8.jpg
+  title: Amsterdam Coffeeshops iPhone App Demo
+  kind: video
+  group: Other demos
+  caption: Amsterdam Coffeeshops iPhone App Demo. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/nG90XG3STz8
+  opens: https://www.youtube.com/watch?v=nG90XG3STz8
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=nG90XG3STz8
+    label: YouTube
+- id: yt-qFkfsXMqpak
+  file: qFkfsXMqpak.jpg
+  title: Quick Factorio Tour
+  kind: video
+  group: Other demos
+  caption: Quick Factorio Tour. A demo recorded by Don Hopkins, on YouTube.
+  keywords:
+  - Don Hopkins
+  - demo
+  - video
+  - Other demos
+  embed: https://www.youtube-nocookie.com/embed/qFkfsXMqpak
+  opens: https://www.youtube.com/watch?v=qFkfsXMqpak
+  credit: Recorded by Don Hopkins; on his YouTube channel
+  links:
+  - url: https://www.youtube.com/watch?v=qFkfsXMqpak
+    label: YouTube

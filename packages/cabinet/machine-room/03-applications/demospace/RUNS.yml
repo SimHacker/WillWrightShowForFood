@@ -1,0 +1,14 @@
+# DemoSpace: the CraftSpace page with the demospace pack (catalogs/demospace/DEMOSPACE.yml), starting
+# with a magnet for each subject the demos are grouped by, in VIDEOS.yml's order.
+
+runs:
+  machine: craftspace
+  collection: /packs/craftspace/demospace/
+  facet: group
+  facets: [group, kind]
+  favorites:
+    - { label: Pie menus, search: pie menu }
+    - { label: SimCity, search: SimCity }
+    - { label: Cellular automata, search: cellular automata }
+    - { label: The Sims, search: Sims }
+    - { label: NeWS, search: NeWS }

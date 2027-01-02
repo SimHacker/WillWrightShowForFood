@@ -1,0 +1,11 @@
+# DemoSpace: Don Hopkins's recorded demos as a CraftSpace, a room of the Machine Room's catalog.
+# The list is in catalogs/demospace/DEMOSPACE.yml, made from VIDEOS.yml.
+
+type: room
+id: demospace
+name: "DemoSpace: Don Hopkins's recorded demos"
+description: "Seventy-six demos Don Hopkins recorded over the decades, as a plane you pan and zoom: cellular automata and video feedback, VitaMoo dancing to the Infinite Jukebox, PIXIE on the PDP-7, pie menus in NeWS, X10, X11, ActiveX, JavaScript and Unity, the PSIBER Space Deck and HyperLook, HyperTIES at the University of Maryland, SimCity on X11 and Micropolis on the web, The Sims and the tools for making its content, Stupid Fun Club's prototypes for Will Wright, and Kaleida's ScriptX. It starts with a magnet for each subject; click a demo to watch it, and where its machine runs here, go and try it yourself."
+intro: "Click a demo to watch it; type a search magnet (pie menus, SimCity, cellular automata, The Sims)."
+guide: packages/cabinet/guides/demospace.md
+picture: /packs/craftspace/demospace/media/eCVJ08gK2o8.jpg
+tags: { by: [don-hopkins], system: browser, topic: [craftspace, demos, video, pie-menus, cellular-automata, simcity, the-sims, news, collections, magnets] }
