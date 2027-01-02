@@ -57,6 +57,17 @@ CHI'88 paper and HomeFinder-era artifacts in the repo.
 Memorial-mode segment if you're willing — you sat at the same CHI'88 table; Mark's ubicomp/calm-tech
 story deserves honest discussion from someone who knew him.
 
+**6. Narrate HyperTIES, in your own voice**  
+Old hypertext systems don't explain themselves. Gwern Branwen wrote about a party where working
+Xanadu machines were set out and most visitors bounced off them: "We really needed to see James demo
+them." ([Project Xanadu: Even More Hindsight](https://gwern.net/xanadu)) So the Machine Room plays
+recorded demos: the emulator replays a recorded stream of clicks and keystrokes, with an audio track
+explaining what's happening, and you can stop it anywhere and take over. PIXIE's Demo button already
+works this way, driving the 1969 light pen. I'd love you to narrate HyperTIES's demo: *Hypertext on
+Hypertext* explained by the person who made it, playing on HyperTIES itself. Gwern's own
+[Manual of Style](https://gwern.net/style-guide) names HyperTIES among the hypertext systems his
+site is trying to realize in HTML, so the lineage is already being honored.
+
 **Format:** Remote is fine; in-person if we overlap. **Zero homework — as much *homefun* as you are up to.** Warm room, not gotcha-podcast.
 One episode or a short series — you steer.
 
