@@ -44,10 +44,11 @@ function shelfItem(shelf, p) {
 export function placesMenu(shelf) {
 	if (!shelf) return menuFor(null, 'Places');
 	const resetItem = resetMachineItem(shelf);
+	const factoryItem = factorySettingsItem();
 	const { direct, groups } = shelf.menu();
 	const whole = [
 		{ label: 'Show all', about: 'Show every part of this page below the screen', action: { shelf: 'all' } },
-		{ label: 'Reset', about: 'Show only what this page starts with', action: { shelf: 'reset' } },
+		{ label: 'Reset panels', about: 'Show only the parts this page starts with; every setting is kept', action: { shelf: 'reset' } },
 		{
 			label: piePrefs.lock ? 'Mouse lock:\non' : 'Mouse lock:\noff',
 			about: piePrefs.lock
@@ -55,17 +56,6 @@ export function placesMenu(shelf) {
 				: 'Off: pies follow the pointer where it is. Choose to let a pie take the pointer while it is up, so it can be drawn wherever it fits',
 			action: { pref: 'pie-lock' }
 		},
-		{
-			label: 'Factory settings',
-			about: 'Reset every option on every page of this site to how it first came (asks yes or no)',
-			// No north, where a flick lands first; Yes south, the other way.
-			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Reset everything?' }, [
-				{ label: 'No', about: 'Keep everything as it is', action: { pref: 'none' } },
-				undefined,
-				{ label: 'Yes, reset all', about: 'Forget every setting this site keeps in this browser, on every page (and Sketchpad drawings and saved music seeds), and reload', action: { pref: 'factory' } },
-				undefined
-			])
-		}
 	];
 	const hasPage = groups.some((g) => g.id === 'page');
 	const items = [
@@ -76,9 +66,28 @@ export function placesMenu(shelf) {
 		}),
 		...(hasPage ? [] : whole)
 	];
-	// Always on the first ring: in front of "More" when the ring is full.
-	items.splice(items.length < 8 ? items.length : 6, 0, resetItem);
+	// Always on the first ring, side by side: this machine's reset, then everything's, in front of
+	// "More" when the ring is full.
+	items.splice(items.length < 7 ? items.length : 5, 0, resetItem, factoryItem);
 	return make(withMore(items, 8, 'More', (rest) => make(rest, 'More')), 'Go to');
+}
+
+/**
+ * Factory settings: every option on every page of this site as it first came, asked yes or no, No
+ * north where a flick lands first, Yes south. Beside Reset this machine on the first ring.
+ * @returns {Item}
+ */
+function factorySettingsItem() {
+	return {
+		label: 'Factory\nsettings',
+		about: 'Reset every option on every page of this site to how it first came (asks yes or no)',
+		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Reset everything?' }, [
+			{ label: 'No', about: 'Keep everything as it is', action: { pref: 'none' } },
+			undefined,
+			{ label: 'Yes, reset all', about: 'Forget every setting this site keeps in this browser, on every page (and Sketchpad drawings and saved music seeds), and reload', action: { pref: 'factory' } },
+			undefined
+		])
+	};
 }
 
 /**

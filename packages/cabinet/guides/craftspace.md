@@ -130,7 +130,7 @@ values. **Link** in the bar puts the view you have in the address and copies it.
 - **Gravity** pulls everything down inside walls, big things heavier. **Swirl** is a whirlpool.
   **Fizz** jiggles everything, so a crowded space finds better arrangements. **Crystal** grows
   crystals from the magnets: things wander, and stick where they touch.
-- **Reset** forgets your arrangement and starts again.
+- **Reset layout** forgets where you put the things and magnets and starts again from the collection's own layout; every other setting is kept. To start a whole machine over, the page's base menu has **Reset this machine**, and beside it **Factory settings**, for every page of the site.
 
 Below the space are panels for every effect and for the world, each setting a slider. The
 world's **friction** lets things come to rest; its **center pull** keeps things no magnet holds

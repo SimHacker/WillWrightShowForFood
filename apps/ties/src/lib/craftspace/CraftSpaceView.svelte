@@ -1517,7 +1517,7 @@
 		<button type="button" class:on={crystal} aria-pressed={crystal} title="Diffusion-limited aggregation: things wander and stick to what has stuck, growing crystals from the magnets" onclick={toggleCrystal}>Crystal</button>
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		{#if map?.here}<button type="button" title="Back to the room the game says you are in" onclick={home}>Where you are</button>{/if}
-		<button type="button" title="Forget this browser's arrangement and start again" onclick={reset}>Reset</button>
+		<button type="button" title="Forget where this browser has put the things and magnets, and start again from the collection's own layout; every other setting is kept" onclick={reset}>Reset layout</button>
 		{#if url}<button type="button" onclick={copyLink} title="Copy a link that opens this view: what shows, and its magnets around a circle">Link</button>{/if}
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}{linkNote ? `, ${linkNote}` : ''}</span>
 		<span class="note keys" title="Click the space first">Right press: pie menus · ' or / then a letter goes to that magnet · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>
