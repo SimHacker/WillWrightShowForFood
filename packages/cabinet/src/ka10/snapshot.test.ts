@@ -8,6 +8,9 @@ import { MemoryShelf } from "../save/shelf.js";
 import { MemoryStore } from "../save/store.js";
 import { packZip, unpackZip } from "../save/zip.js";
 import { type BlockStore, OverlayPack } from "./devices.js";
+
+/** The ITS packs in unit order (packages/cabinet/its/packs.json). */
+const ITS_UNITS: string[] = JSON.parse(readFileSync(new URL("../../its/packs.json", import.meta.url), "utf8")).units;
 import { ItsMachine, type RungName } from "./its.js";
 import { lockstep } from "./lockstep.js";
 import { Tops10Machine } from "./tops10.js";
@@ -172,7 +175,7 @@ test("TOPS-10 saved with the date typed but not yet read comes up the same from 
 	assert.deepEqual(b.cpu.events.pending(), a.cpu.events.pending());
 });
 
-const PACKS = ["rp03.2", "rp03.3", "rp03.0", "rp03.1"];
+const PACKS = ITS_UNITS;
 const its = (): ItsMachine => {
 	const m = new ItsMachine({ rung: "halves", now: () => new Date(2026, 10, 26, 12, 0, 0) });
 	PACKS.forEach((f, i) => m.dp.attach(i, new OverlayPack(new FilePack(join(dir, f)))));

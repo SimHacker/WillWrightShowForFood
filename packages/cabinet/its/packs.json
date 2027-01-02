@@ -1,0 +1,7 @@
+{
+	"about": "The ITS packs the Machine Room serves and every script attaches: units in unit order (DPA0 first), as build/mchn/<machine>/run attaches them; base is where the page reads them and their snaps/, dest where the upload scripts put them on the VM.",
+	"machine": "KA",
+	"units": ["rp03.2", "rp03.3", "rp03.0", "rp03.1"],
+	"base": "/packs/its/",
+	"dest": "/data/releases/hyperties/packs/its"
+}

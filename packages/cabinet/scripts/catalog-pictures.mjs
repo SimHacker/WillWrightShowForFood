@@ -107,7 +107,7 @@ const unescape = (t) => t.replace(/\\r/g, "\r").replace(/\\e/g, "\x1b").replace(
 const plain = (text) => text.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[\x00-\x09\x0b-\x1f\x7f]/g, ""));
 
 /** The ITS packs by unit, as ka10-its.mjs and the page attach them. */
-const PACK_UNITS = ["rp03.2", "rp03.3", "rp03.0", "rp03.1"];
+const PACK_UNITS = JSON.parse(readFileSync(new URL("../its/packs.json", import.meta.url), "utf8")).units;
 const BLOCK = 128 * 8;
 class FilePack {
 	constructor(path) {

@@ -12,7 +12,8 @@ DIR="${1:-$HOME/GroundUp/git/its/dl/pdp10-ka}"
 PROJECT="${GCP_PROJECT:-ebike-safari}"
 ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"
-DEST=/data/releases/hyperties/packs/its/snaps
+PACKS_JSON="$(cd "$(dirname "${BASH_SOURCE[0]}")/../its" && pwd)/packs.json"
+DEST="$(node -p "require(process.argv[1]).dest" "$PACKS_JSON")/snaps"
 
 # shellcheck source=../../../scripts/gcloud-account.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/gcloud-account.sh"

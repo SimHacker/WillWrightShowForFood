@@ -8,6 +8,9 @@ import type { BlockStore } from "./devices.js";
 import { ItsMachine } from "./its.js";
 import { Ka10, nlzero } from "./ka10.js";
 
+/** The ITS packs in unit order (packages/cabinet/its/packs.json). */
+const ITS_UNITS: string[] = JSON.parse(readFileSync(new URL("../../its/packs.json", import.meta.url), "utf8")).units;
+
 /** An instruction word: opcode, AC, indirect, index, address. */
 const I = (op: number, ac: number, y: number, x = 0, ind = 0): bigint =>
 	(BigInt(op) << 27n) | (BigInt(ac) << 23n) | (BigInt(ind) << 22n) | (BigInt(x) << 18n) | BigInt(y);
@@ -126,7 +129,7 @@ class ReadOnlyPack implements BlockStore {
 
 test("ITS boots from the PDP-10/its packs to IN OPERATION", { skip: !existsSync(join(dir, "rp03.0")) && "no ITS packs" }, () => {
 	const m = new ItsMachine({ now: () => new Date(2026, 10, 26, 12, 0, 0) });
-	["rp03.2", "rp03.3", "rp03.0", "rp03.1"].forEach((f, i) => m.dp.attach(i, new ReadOnlyPack(join(dir, f))));
+	ITS_UNITS.forEach((f, i) => m.dp.attach(i, new ReadOnlyPack(join(dir, f))));
 	m.pt.attach(new Uint8Array(readFileSync(join(dir, "dskdmp.rim"))));
 	m.bootPtr();
 	const until = (text: string, from: number, seconds: number): void => {

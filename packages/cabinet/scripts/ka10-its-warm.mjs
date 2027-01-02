@@ -19,7 +19,7 @@ const BLOCK = 1024;
 /** Blocks per fetch: 32 KB, the page's chunk. */
 const CHUNK = 32;
 /** The unit order of build/build.tcl: the system pack is the third one written. */
-const UNITS = ["rp03.2", "rp03.3", "rp03.0", "rp03.1"];
+const UNITS = JSON.parse(readFileSync(new URL("../its/packs.json", import.meta.url), "utf8")).units;
 /** After logging in, what each program is started with and what says it has started. */
 const SESSIONS = [
 	[],

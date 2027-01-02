@@ -19,7 +19,7 @@
 // resumes; --check takes \e and ^X as --cmd does. --paper-from TEXT starts the paper at the --cmd TEXT instead,
 // leaving out the steps before it. its/README.md has the commands for each snapshot.
 //
-// workdir holds dskdmp.rim and the packs rp03.0 to rp03.3 from the PDP-10/its
+// workdir holds dskdmp.rim and the packs its/packs.json lists, from the PDP-10/its
 // project's prebuilt image (default ~/GroundUp/git/its/dl/work). The packs are
 // only read: every block ITS writes stays in memory.
 import { openSync, readSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -76,7 +76,7 @@ const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/work");
 
 // The packs by unit, as both this script and the page attach them (apps/ties PACKS): a snapshot
 // saves each unit's written blocks under its number, so the two must agree.
-const PACK_UNITS = ["rp03.2", "rp03.3", "rp03.0", "rp03.1"];
+const PACK_UNITS = JSON.parse(readFileSync(new URL("../its/packs.json", import.meta.url), "utf8")).units;
 // The console output already printed when the program's commands began, so the paper a snapshot
 // keeps is the game from its opening on, not the login before it.
 let paperStart = 0;

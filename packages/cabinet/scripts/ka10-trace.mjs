@@ -46,7 +46,7 @@ class ReadOnlyPack {
 
 const m = new ItsMachine({ rung });
 const cpu = m.cpu;
-["rp03.2", "rp03.3", "rp03.0", "rp03.1"].forEach((f, i) => m.dp.attach(i, new ReadOnlyPack(join(dir, f))));
+JSON.parse(readFileSync(new URL("../its/packs.json", import.meta.url), "utf8")).units.forEach((f, i) => m.dp.attach(i, new ReadOnlyPack(join(dir, f))));
 m.pt.attach(new Uint8Array(readFileSync(join(dir, "dskdmp.rim"))));
 cpu.setHistory(count);
 m.bootPtr();

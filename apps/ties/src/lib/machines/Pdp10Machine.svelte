@@ -339,7 +339,7 @@
 	const PREF_KEYS = [/^shelf:pdp10/, /^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^zork-map$/, /^easter-eggs$/];
 	// What "Reset this machine" on the base pie forgets (page-reset.svelte.js).
 	$effect(() => keepsForReset({ keys: PREF_KEYS }));
-	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
+	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ITS_PACKS);
 
 	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */
 	let paper = $state();

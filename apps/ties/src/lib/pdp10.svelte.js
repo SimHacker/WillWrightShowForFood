@@ -20,6 +20,7 @@ import { MachineTape } from './machine-tape.svelte.js';
 import dskdmpUrl from '../../../../packages/cabinet/its/dskdmp.rim?url';
 import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
+import itsPacks from '../../../../packages/cabinet/its/packs.json';
 import tops10Warm from '../../../../packages/cabinet/tops10/warm.json';
 import { ItsDisplay, lookSourceOf, lookWord } from '@wwsff/cabinet/ka10';
 import { SvelteMap } from 'svelte/reactivity';
@@ -35,8 +36,9 @@ import { programFor } from './its-programs.js';
 import { grue } from './grue.svelte.js';
 import { MudSong } from './mud-song.js';
 
-/** Where the packs are served (packages/cabinet/its/README.md), in the unit order of build.tcl. */
-const PACKS = ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1'].map((f) => `/packs/its/${f}`);
+/** ITS's packs in unit order, and where they and their snapshots are served (packages/cabinet/its/packs.json). */
+export const ITS_PACKS = itsPacks.units;
+const PACKS = ITS_PACKS.map((f) => `${itsPacks.base}${f}`);
 /** TOPS-10 6.03's four packs, DSKB0 to 3 (packages/cabinet/tops10/README.md). */
 export const TOPS10_PACKS = ['ka_dskb0.rp3', 'ka_dskb1.rp3', 'ka_dskb2.rp3', 'ka_dskb3.rp3'];
 /**
@@ -326,7 +328,7 @@ class Pdp10 {
 		// (runs.snapshotAt: ddt, or monitor for TOPS-10) gets a few commands that show the system is
 		// real, then the program's start typed, so the program's opening prints, and is read aloud,
 		// as after a boot.
-		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
+		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`${boot === 'tops10' ? '/packs/tops10/' : itsPacks.base}${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
 		// A program that needs a display (its-programs.js `view`) gets one for this visit; the
 		// person's own choice stays kept for the others.

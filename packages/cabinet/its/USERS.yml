@@ -1,0 +1,105 @@
+# The users on the Machine Room's ITS (machine MR): each gets a home directory, an INQUIR entry,
+# and a MAIL file (<UNAME>; <UNAME> MAIL) holding the mailing-list messages from or to them.
+# On ITS anyone can read anyone's mail file, as on MIT's machines.
+#
+# scripts/its-mr-stage.py reads this file and writes, into a checkout of PDP-10/its (branch mr):
+#   doc/<uname>/<uname>.mail        the MAIL file, newest message first, messages split by ^_
+#   src/inquir/_upd1_.<n>           one INQUIR request per user, which the build merges into LSR1
+#
+# A user's mail is picked from the lists in its/TREASURE.md by `match`: their address on an MIT
+# ITS (RMS@AI, RMS at MIT-AI, RMS%MC...) in From, To or Cc, and by default the name in From.
+# `mail` adds whole archives. The unames are the ones these people used on ITS, as the mail shows.
+#
+# INQUIR's fields: NAME is "Last, First", which ANIMAL and :WHOIS show; REMAR is one line on who
+# they are. Nothing private: no addresses, telephones or birthdays.
+
+users:
+  - uname: GUEST
+    name: Guest, Tourist
+    remarks: Visitors log in here. The ITS-LOVERS list's mail is in GUEST MAIL.
+    mail: [its-lovers]
+  - uname: A2DEH
+    name: Hopkins, Don
+    nick: Don
+    project: The Machine Room, HyperTIES, pie menus
+    remarks: Builds the Machine Room this ITS runs in. Pie menus, NeWS, HyperTIES, SimCity, The Sims.
+  - uname: RMS
+    name: Stallman, Richard M.
+    remarks: Wrote EMACS here in TECO, and started GNU.
+  - uname: MINSKY
+    name: Minsky, Marvin
+    remarks: Founded the AI Lab with John McCarthy.
+  - uname: CSTACY
+    name: Stacy, Christopher C.
+    remarks: Wrote GUNNER, the daemon that logs out idle users, and kept ITS running.
+  - uname: KMP
+    name: Pitman, Kent M.
+    remarks: Wrote DOCTOR and ANIMAL II on ITS, and later edited the Common Lisp standard.
+  - uname: GUMBY
+    name: Wallace, David Vinayak
+    remarks: An ITS hacker and regular of its lists.
+  - uname: POURNE
+    name: Pournelle, Jerry
+    remarks: Science fiction writer, on the ARPANET through MIT-MC. SF-LOVERS, 1979 to 1983, is in POURNE MAIL.
+    mail: [sf-lovers]
+  - uname: ALAN
+    name: Bawden, Alan
+    remarks: An ITS hacker, and the most frequent writer on these lists.
+  - uname: CENT
+    name: Berman, Pandora B.
+  - uname: KLH
+    name: Harrenstien, Ken
+    remarks: Wrote KLH10, the PDP-10 emulator that ITS runs on today.
+  - uname: OZ
+    name: Zacharias, Gail
+  - uname: ZVONA
+    name: Chapman, David
+  - uname: DEVON
+    name: McCullough, Devon Sean
+  - uname: MOON
+    name: Moon, David A.
+    remarks: MacLisp, the Lisp Machine, and Symbolics.
+  - uname: GSB
+    name: Burke, Glenn S.
+  - uname: PDL
+    name: Lebling, P. David
+    remarks: One of Zork's authors, in MDL on ITS.
+  - uname: MRC
+    name: Crispin, Mark
+  - uname: RWK
+    name: Kerns, Robert W.
+  - uname: TK
+    name: Knight, Tom
+    remarks: Designed the Knight TV terminals and the Lisp Machine with Richard Greenblatt.
+  - uname: GLS
+    name: Steele, Guy L., Jr.
+    remarks: Scheme with Gerald Sussman, and the Scheme chip in Lynn Conway's 1978 VLSI course.
+  - uname: GJS
+    name: Sussman, Gerald Jay
+    remarks: Scheme with Guy Steele, and Scheme-79.
+  - uname: RG
+    name: Greenblatt, Richard
+    remarks: MacHack VI, the Lisp Machine, and one of ITS's first authors.
+  - uname: RWG
+    name: Gosper, R. William
+    remarks: HAKMEM, and the Gosper glider gun.
+  - uname: JONL
+    name: White, Jon L
+    remarks: MacLisp.
+  - uname: EAK
+    name: Killian, Earl A.
+  - uname: CBF
+    name: Frankston, Charles
+  - uname: DLW
+    name: Weinreb, Daniel L.
+  - uname: MMCM
+    name: McMahon, Mike
+  - uname: SRA
+    name: Austein, Rob
+  - uname: JNC
+    name: Chiappa, J. Noel
+  - uname: KLOTZ
+    name: Klotz, Leigh L.
+  - uname: LARS
+    name: Brinkhoff, Lars
+    remarks: Brought ITS back to life on GitHub, with the PDP-10/its project this build comes from.

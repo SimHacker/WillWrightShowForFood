@@ -11,7 +11,9 @@ DIR="${1:-$HOME/GroundUp/git/its/dl/pdp10-ka}"
 PROJECT="${GCP_PROJECT:-ebike-safari}"
 ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"
-DEST=/data/releases/hyperties/packs/its
+PACKS_JSON="$(cd "$(dirname "${BASH_SOURCE[0]}")/../its" && pwd)/packs.json"
+DEST="$(node -p "require(process.argv[1]).dest" "$PACKS_JSON")"
+UNITS="$(node -p "require(process.argv[1]).units.join(' ')" "$PACKS_JSON")"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -21,8 +23,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/gcloud-account.sh"
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }
 
 remote "sudo mkdir -p $DEST && mkdir -p /tmp/its-packs"
-for n in 0 1 2 3; do
-	f="rp03.$n"
+for f in $UNITS; do
 	sum="$(shasum "$DIR/$f" | cut -d' ' -f1)"
 	echo "$f: $sum"
 	gzip -c "$DIR/$f" >"$TMP/$f.gz"

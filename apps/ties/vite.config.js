@@ -3,9 +3,10 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sveltekit } from '@sveltejs/kit/vite';
+import itsPackList from '../../packages/cabinet/its/packs.json' with { type: 'json' };
 
 /**
- * In dev, the PDP-10's disk packs, with Range requests: ITS's at /packs/its/ from ITS_PACKS, and
+ * In dev, the PDP-10's disk packs, with Range requests: ITS's at packs.json's base from ITS_PACKS, and
  * TOPS-10's at /packs/tops10/ from TOPS10_PACKS; ITS's snapshots sit beside its packs under snaps/.
  * The live site serves them from the data disk
  * (packages/cabinet/its/README.md, packages/cabinet/tops10/README.md); they are never built in.
@@ -19,7 +20,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 function itsPacks() {
 	const sets = [
 		{ at: '/packs/shared/', dir: process.env.SHARED_SNAPS ?? fileURLToPath(new URL('./.shared-snaps', import.meta.url)), names: /^[0-9a-f]{40}\.zip$/ },
-		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
+		{ at: itsPackList.base, dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-7]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		// The IBM PC's disks for PCjs (packages/cabinet/scripts/pc-disks.sh builds them; pc-packs-upload.sh sends them).
 		// The Commodore 64's disks for vc64web (packages/cabinet/scripts/c64-disks.sh fetches them; c64-packs-upload.sh sends them).
