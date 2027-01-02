@@ -1,0 +1,104 @@
+# Don Hopkins's recorded demos on YouTube, gathered for DemoSpace: each is to become a thing in
+# the space, its picture the video's thumbnail, opening in YouTube's player. From his channel,
+# https://www.youtube.com/channel/UC80vTE40X0QlNJLxyJawmjA (listed 2 January 2027, 105 videos; the
+# cats, walks and talks by others are left for other spaces). Titles are as they are on YouTube.
+channel: https://www.youtube.com/channel/UC80vTE40X0QlNJLxyJawmjA
+groups:
+  - group: Cellular automata and video feedback
+    videos:
+      - { id: eCVJ08gK2o8, title: "Don Hopkins' Cellular Automata and Video Feedback Demo Reel" }
+      - { id: LyLMHxRNuck, title: "CAM6 Demo" }
+      - { id: nQQBmkmmCw4, title: "Cellular Automata Demo" }
+      - { id: P8KJ--drZO8, title: "Cellular SimCity" }
+      - { id: 319i7slXcbI, title: "SimCity Micropolis Tile Sets Space Inventory Cellular Automata To Jerry Martin's Chill Resolve" }
+      - { id: BBVyCpmVQew, title: "Micropolis Web Space Inventory Cellular Automata Music 1" }
+  - group: Music and the Infinite Jukebox
+    videos:
+      - { id: xyDf1XL6wWA, title: "VitaMoo Nomi Song Infinite Jukebox" }
+      - { id: qeR3D4Zg7V8, title: "VitaMoo Too Funky Infinite Jukebox" }
+      - { id: Jauintcx8EA, title: "Micropolis Chill Resolve Infinite Jukebox" }
+      - { id: s7_9x6xnVPM, title: "VitaMoo Infinite Jukebox" }
+      - { id: C2Npz80UBSI, title: "Musical Forth Turtle" }
+      - { id: FFzZOOHbCcs, title: "Musical PDP-7" }
+      - { id: 5QxKARt1RGw, title: "Musical Little Computer People" }
+      - { id: gn8lw3OsPmw, title: "Musical Little Computer People Gameplay" }
+      - { id: 2KfeHNIXYUc, title: "MediaGraph Music Navigation with Pie Menus Prototype developed for Will Wright's Stupid Fun Club" }
+  - group: PIXIE, the PDP-7 and Forth
+    videos:
+      - { id: lo8kdY-5i6c, title: "PIXIE and FORTH on PDP-7 Cabinet Emulator with Type 340 Vector Graphics Display" }
+      - { id: j9R63T2xGCA, title: "PIXIE Demo 1: a new approach to graphical man-machine communication" }
+      - { id: lCrl5QmQ9aA, title: "PIXIE Demo 2: a new approach to graphical man-machine communication" }
+      - { id: jDrqR9XssJI, title: "Flight of the PIXIE - Yuja Wang" }
+      - { id: k2pwJ294r8o, title: "Forth Day Talks: Mitch Bradley, PDP-7 Forth, Don Hopkins, PDP-7 and Apple ][ Emulator" }
+      - { id: I-Rf3XP_D0g, title: "Forth Day Demo" }
+      - { id: dYYwzfPWJWE, title: "Happy Birthday PDP-10" }
+  - group: Pie menus
+    videos:
+      - { id: kxkfqgAkgDc, title: "Ben Shneiderman introduces Pie Menus developed by Don Hopkins at UMD Human Computer Interaction Lab" }
+      - { id: MOJaY6Xu7ao, title: "How To Choose with Pie Menus" }
+      - { id: 78kDYWdGIDA, title: "Pie Menu Demo: I Am A Robot" }
+      - { id: mOLS9I_tdKE, title: "Just the Pie Menus from All the Widgets" }
+      - { id: c0scs59va4c, title: "Precision Pie Demo" }
+      - { id: s0zEUi6p2ws, title: "Pie Menu Experiment" }
+      - { id: TuA_yylYwjM, title: "Handy Pie Menu Demo" }
+      - { id: nnC8x9x3Xag, title: "ActiveX Pie Menus" }
+      - { id: R5k4gJK-aWw, title: "JavaScript Pie Menus" }
+      - { id: sMN1LQ7qx9g, title: "Unity3D Pie Menu Demo" }
+      - { id: IJhvB6kwmog, title: "X10 Pie Menu Window Manager" }
+      - { id: WTtEPbIE10I, title: "Pie Menus in SDI by Mark Weiser" }
+      - { id: c85i5SzHIpY, title: "Don Hopkins' 11 Feb 2019 Pie Menu Presentation to Brad Myers' User Interface Students at CMU" }
+  - group: NeWS, HyperLook and PSIBER
+    videos:
+      - { id: tMcmQk-q0k4, title: "NeWS Tab Window Demo" }
+      - { id: Q7k0qyFxUVo, title: "NeWS Hacking" }
+      - { id: iuC_DDgQmsM, title: "PSIBER Space Deck Demo" }
+      - { id: _fqCeuue5Ac, title: "PSIBER Space Deck and Pseudo Scientific Visualizer Demo" }
+      - { id: GatM3s2S75Q, title: "Pseudo Scientific Visualizer" }
+      - { id: avJnpDKHxPY, title: "HyperLook Demo" }
+      - { id: PRP2QorRDUw, title: "Mousee Demo" }
+  - group: HyperTIES
+    videos:
+      - { id: fZi4gUjaGAM, title: "HCIL Demo - HyperTIES Browsing" }
+      - { id: hhmU2B79EDU, title: "HCIL Demo - HyperTIES Authoring with UniPress Emacs on NeWS" }
+  - group: SimCity and Micropolis
+    videos:
+      - { id: Jvi98wVUmQA, title: "X11 SimCity Demo" }
+      - { id: 1p7_fapUq20, title: "Playing SimCity for X11 on Linux with Pie Menus in San Francisco" }
+      - { id: _fVl4dGwUrA, title: "Multi Player SimCityNet for X11 on Linux" }
+      - { id: 8snnqQSI0GE, title: "Micropolis Online (SimCity) Web Demo" }
+      - { id: wlHGfNlE8Os, title: "Micropolis Web Demo 1" }
+  - group: The Sims and its tools
+    videos:
+      - { id: -exdu4ETscs, title: "The Sims, Pie Menus, Edith Editing, and SimAntics Visual Programming Demo" }
+      - { id: Imu1v3GecB8, title: "Demo of The Sims Transmogrifier, RugOMatic, ShowNTell, Simplifier and Slice City." }
+      - { id: Ohdm8T7X-zs, title: "The Sims Transmogrifier Demo" }
+      - { id: ImLZzXB9asw, title: "The Sims 1 Object Exporter Demo" }
+      - { id: LmB7Q6wSQ9Y, title: "The Sims 1 Character Animation Exporter Demo" }
+      - { id: Nzz0cFSmgiM, title: "FreeTheSims Sims Character Animation ActiveX Control Demo" }
+      - { id: zC52jE60KjY, title: "The Sims Steering Committee - June 4 1998" }
+  - group: Stupid Fun Club
+    videos:
+      - { id: _2yEHs_WLzQ, title: "Stupid Fun Club StoryMaker Demo" }
+      - { id: Nb_-J1lv-B8, title: "CreationTV Demo" }
+      - { id: Mwt5LJlrMe8, title: "Simprov Wedding Play Set" }
+      - { id: YVUP9OXmHTM, title: "Speed Dating With Cupid" }
+      - { id: dsTbs7IL5EI, title: "Transmogrify Self" }
+      - { id: NXsUetUzXlg, title: "Servitude" }
+      - { id: KXrbqXPnHvE, title: "Empathy" }
+      - { id: Nwq-sTNDQbg, title: "Pantomime Physics Demo" }
+      - { id: SG0FAKkaisg, title: "Pet Rock Remote Control" }
+  - group: Kaleida ScriptX
+    videos:
+      - { id: 5NytloOy7WM, title: "1995 Apple World Wide Developers Conference Kaleida Labs ScriptX Demo by Don Hopkins" }
+      - { id: 9fbWCHXl5W8, title: "Kaleida ScriptX Promotional Video" }
+  - group: Other demos
+    videos:
+      - { id: ikFF1frSFRg, title: "WarpOMatic Explanation" }
+      - { id: qME6aniaPRg, title: "WarpOMatic Demo 1" }
+      - { id: DJoPn1h_ibk, title: "WarpOMatic Demo 2" }
+      - { id: f-EdTFmRZ34, title: "WarpOMatic Demo 3" }
+      - { id: N1Y-29tX0Co, title: "AfterEffects Aether Demo" }
+      - { id: qy5cqV8ypIs, title: "Phoneloper Demo" }
+      - { id: 03ddG3jWF98, title: "iPhone app iLoci by Don Hopkins @ Mobile Dev Camp" }
+      - { id: nG90XG3STz8, title: "Amsterdam Coffeeshops iPhone App Demo" }
+      - { id: qFkfsXMqpak, title: "Quick Factorio Tour" }

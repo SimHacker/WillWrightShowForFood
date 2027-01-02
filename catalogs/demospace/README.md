@@ -19,6 +19,17 @@ seeds DemoSpace: crowds of up to a thousand dancers in formations whose paramete
 themselves, as Electropaint's sliders did, sequences of dances, trails, pie menus on everything.
 It is Don's own demo, and the first to be recorded and played back as a performance.
 
+## Don's recorded demos
+
+Don has recorded demos on YouTube going back decades: cellular automata and video feedback, pie
+menus in NeWS, X10, X11, ActiveX, JavaScript and Unity, the PSIBER Space Deck and HyperLook,
+HyperTIES, SimCity on X11 and Micropolis on the web, The Sims and its tools, Stupid Fun Club's
+prototypes, Kaleida's ScriptX, PIXIE on the PDP-7, and VitaMoo dancing to the Infinite Jukebox.
+[VIDEOS.yml](VIDEOS.yml) lists 76 of them by subject, from
+[his channel](https://www.youtube.com/channel/UC80vTE40X0QlNJLxyJawmjA), to become DemoSpace's
+things: each with its thumbnail, opening in YouTube's player, and, where the machine runs here,
+beside the machine itself.
+
 ## Electropaint, recreated
 
 [Dave Tristram](../../characters/dave-tristram/)'s Electropaint, the Silicon Graphics demo he
