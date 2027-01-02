@@ -37,6 +37,7 @@
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
 	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter, centerZoom, setCenterZoom, CENTER_ZOOM_DEFAULTS } from './pies.js';
+	import { loadAlbum, saveAlbum, snapPicture, newPage, albumFile, readAlbumFile } from './album.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -184,7 +185,7 @@
 	 * The physics panels below the space, one per effect, from the world's sheet (WORLD_SHEET):
 	 * open when their button turns the effect on, or by hand. `tick` redraws their values.
 	 */
-	const PANELS = ['Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'Center', 'World'];
+	const PANELS = ['Album', 'Sizes', 'Cards', 'Gravity', 'Walls', 'Swirl', 'Fizz', 'Wind', 'Home', 'Crystal', 'Center', 'World'];
 	/** Center's pull-out zoom, its settings as sliders (pies.js, centerZoom). */
 	const CENTER_ROWS = /** @type {const} */ ([
 		['near', 'How close Center starts', 1, 20, 0.1],
@@ -354,6 +355,85 @@
 			if (p?.ok) return { img: p.img, r: at[l] };
 		}
 		return null;
+	}
+
+	// The family album (album.js): pages of this space, each a picture, a caption and the setup.
+	/** @type {import('./album.js').Page[]} */
+	let album = $state([]);
+	let albumNote = $state('');
+	$effect(() => {
+		album = loadAlbum(id);
+	});
+
+	/** Take a page: the screen as it is, a caption, and the whole setup, to come back to. */
+	function snapPage() {
+		if (!space || !canvas) return;
+		const caption = prompt('A caption for this page of the album:', '') ?? null;
+		if (caption === null) return;
+		const page = newPage(caption.trim(), snapPicture(canvas), {
+			arrangement: space.arrangement(),
+			camera: { x: cam.x, y: cam.y, scale: cam.scale },
+			facet: chosen,
+			show
+		});
+		album = [...album, page];
+		albumNote = saveAlbum(id, album) ? '' : 'The browser has no more room for pages: save the album as a file.';
+	}
+
+	/** Go back into a page: its things and magnets where they were, its view, its camera, eased there. @param {import('./album.js').Page} page */
+	function goToPage(page) {
+		if (!space || !page?.setup) return;
+		const s = page.setup;
+		if (typeof s.show === 'string' && s.show !== show) {
+			show = s.show;
+			space.setVisible(shownBy);
+			count = space.shown().length;
+		}
+		if (s.facet) chosen = s.facet;
+		pinned = null;
+		if (s.arrangement?.version === 1) space.restore(s.arrangement);
+		readWorld();
+		tick++;
+		if (s.camera) setCamera(s.camera.x, s.camera.y, s.camera.scale);
+		wake();
+		save();
+	}
+
+	/** @param {import('./album.js').Page} page */
+	function captionPage(page) {
+		const caption = prompt('Its caption:', page.caption);
+		if (caption === null) return;
+		album = album.map((p) => (p.id === page.id ? { ...p, caption: caption.trim() } : p));
+		saveAlbum(id, album);
+	}
+
+	/** @param {import('./album.js').Page} page */
+	function dropPage(page) {
+		if (!confirm(`Take "${page.caption || 'this page'}" out of the album?`)) return;
+		album = album.filter((p) => p.id !== page.id);
+		saveAlbum(id, album);
+	}
+
+	/** Write the album out as a file, to keep or share. */
+	function saveAlbumFile() {
+		const a = document.createElement('a');
+		a.href = URL.createObjectURL(new Blob([albumFile(id, album)], { type: 'application/json' }));
+		a.download = `${id}-album.json`;
+		a.click();
+		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+	}
+
+	/** Read an album file in, adding its pages to this space's album. @param {Event} e */
+	async function openAlbumFile(e) {
+		const f = /** @type {HTMLInputElement} */ (e.currentTarget).files?.[0];
+		if (!f) return;
+		try {
+			const more = readAlbumFile(await f.text(), album);
+			album = [...album, ...more];
+			albumNote = saveAlbum(id, album) ? `${more.length} pages added.` : 'Read, but the browser has no room to keep them.';
+		} catch (err) {
+			albumNote = `Not an album: ${/** @type {Error} */ (err).message}`;
+		}
 	}
 
 	function save() {
@@ -1352,7 +1432,29 @@
 				<summary>{cat}</summary>
 				{#if panels[cat] && space}
 					{#key tick}
-						{#if cat === 'Sizes'}
+						{#if cat === 'Album'}
+							<!-- The family album: a page for each moment you keep; click one to go back into it. -->
+							<div class="album-bar">
+								<button type="button" onclick={snapPage} title="Keep this moment: a picture, a caption, and every magnet, thing and the view, to come back to">Take a page</button>
+								<button type="button" onclick={saveAlbumFile} disabled={!album.length} title="Write the album out as a file, to keep or share">Save as file</button>
+								<label class="album-open" title="Add the pages of an album file to this space's album">Open a file<input type="file" accept=".json,application/json" onchange={openAlbumFile} /></label>
+							</div>
+							{#if albumNote}<p class="album-note">{albumNote}</p>{/if}
+							{#if !album.length}<p class="album-note">No pages yet. Take a page to keep the space as it is now.</p>{/if}
+							<div class="album">
+								{#each album as page (page.id)}
+									<figure class="album-page">
+										<button type="button" class="album-go" onclick={() => goToPage(page)} title={`Go back into this page${page.caption ? `: ${page.caption}` : ''}`}>
+											{#if page.picture}<img src={page.picture} alt={page.caption || 'A page of the album'} />{:else}<span class="album-blank">no picture</span>{/if}
+										</button>
+										<figcaption>
+											<button type="button" class="album-caption" onclick={() => captionPage(page)} title="Change its caption">{page.caption || 'Untitled'}</button>
+											<button type="button" class="album-drop" onclick={() => dropPage(page)} aria-label="Take it out of the album" title="Take it out of the album">✕</button>
+										</figcaption>
+									</figure>
+								{/each}
+							</div>
+						{:else if cat === 'Sizes'}
 							<!-- A thing's size: the base, grown by how well it matches a magnet that pulls it. -->
 							<label class="row" title="A thing a magnet pulls grows by how well it matches: 1 doubles a perfect match, 0 keeps everything one size"><span>How much a match grows it</span><input type="range" min="0" max="3" step="0.05" value={space.o.grow} oninput={(e) => ((space.o.grow = Number(e.currentTarget.value)), wake())} /><output>{space.o.grow}</output></label>
 							<label class="row" title="Every thing's size before any magnet grows it"><span>Base size</span><input type="range" min="16" max="200" step="1" value={space.o.baseSize} oninput={(e) => ((space.o.baseSize = Number(e.currentTarget.value)), wake())} /><output>{space.o.baseSize}</output></label>
@@ -1443,6 +1545,69 @@
 	.panel summary {
 		cursor: pointer;
 		font-weight: 600;
+	}
+	.album-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 4px 0;
+	}
+	.album-open input {
+		display: none;
+	}
+	.album-open {
+		cursor: pointer;
+		text-decoration: underline;
+	}
+	.album-note {
+		margin: 4px 0;
+		color: #aab;
+	}
+	.album {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		gap: 8px;
+		max-width: 60em;
+	}
+	.album-page {
+		margin: 0;
+	}
+	.album-go {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 1px solid #3c6e3d;
+		background: #000;
+		cursor: pointer;
+	}
+	.album-go img {
+		display: block;
+		width: 100%;
+	}
+	.album-blank {
+		display: block;
+		padding: 30px 0;
+		color: #778;
+	}
+	.album-page figcaption {
+		display: flex;
+		gap: 4px;
+		align-items: flex-start;
+	}
+	.album-caption {
+		flex: 1;
+		text-align: left;
+		background: none;
+		border: 0;
+		color: #e8e8ee;
+		font: inherit;
+		cursor: pointer;
+	}
+	.album-drop {
+		background: none;
+		border: 0;
+		color: #aab;
+		cursor: pointer;
 	}
 	.panel .row {
 		display: grid;

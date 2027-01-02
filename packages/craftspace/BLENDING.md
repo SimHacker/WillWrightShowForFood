@@ -161,7 +161,9 @@ and [BlendSpace](https://hyperties.org/machine/applications/blendspace/)), stori
 ## Steps
 
 1. Save the current setup as a named example, in the space's pie, and list the saved ones: an
-   album page, with its picture and caption; click a page to jump back into it.
+   album page, with its picture and caption; click a page to jump back into it. [built, 2 January
+   2027: the Album panel, `apps/ties/src/lib/craftspace/album.js`; pages kept in the browser, and
+   saved and opened as files]
 2. Fade between two setups, with a pull-out that previews live.
 3. A triangle of three setups and a point to drag, with the weights as bars, from ECG's own code.
 4. Setups glued into a complex of any shape, its map beside the space, and each setup's pie of its
