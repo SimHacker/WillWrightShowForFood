@@ -330,7 +330,8 @@ class Pdp10 {
 		const program = programFor(String(runs.program ?? 'ddt'));
 		// A program that needs a display (its-programs.js `view`) gets one for this visit; the
 		// person's own choice stays kept for the others.
-		if (program?.view && boot === 'its') this.view = program.view;
+		// TOPS-10's programs too: MUD is told on paper, where the whole game stays on the printout.
+		if (program?.view && (boot === 'its' || boot === 'tops10')) this.view = program.view;
 		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, false);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
