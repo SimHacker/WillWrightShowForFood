@@ -8,5 +8,5 @@ also: [applications]
 was: [applications/mosaic]
 description: "NCSA Mosaic 2.7b4, the web browser from the National Center for Supercomputing Applications, for X11 and Motif. On the NeWS workstation, resumed with Mosaic running under OpenWindows 3 on its color screen."
 tags: { by: ncsa, system: sunos-4-1-4, window-system: x11 }
-picture: /packs/sparc/snaps/news-workstation/mosaic.png?1f3f364f
+picture: /packs/sparc/snaps/news-workstation/mosaic.png?d6fc8462
 inherits: [machines/sparcstation]
