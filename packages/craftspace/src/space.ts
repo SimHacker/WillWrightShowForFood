@@ -117,6 +117,9 @@ export interface SpaceOptions {
 	world?: DeepPartial<WorldParams>;
 }
 
+/** The bodies by cell, for the overlap passes (Space#grid). */
+type Grid = { cell: number; at: Map<number, number[]>; big: number[]; gx: Int32Array; gy: Int32Array };
+
 export class Space {
 	bodies: Body[] = [];
 	magnets: Magnet[] = [];
@@ -430,24 +433,22 @@ export class Space {
 			}
 		});
 		// Overlapping bodies push each other apart, by how much they overlap.
-		for (let i = 0; i < this.bodies.length; i++) {
-			const a = this.bodies[i]!;
-			if (a.hidden) continue;
-			for (let j = i + 1; j < this.bodies.length; j++) {
+		this.#pairs((i, j) => {
+			{
+				const a = this.bodies[i]!;
 				const b = this.bodies[j]!;
-				if (b.hidden) continue;
 				// Two marbles in troughs part as marbles do (#marbles), round, not as boxes.
-				if (a.orbiting && b.orbiting) continue;
+				if (a.orbiting && b.orbiting) return;
 				// A thing a magnet pulls and one no magnet pulls don't push each other: the one on its
 				// way out of the crowd at the center goes through it.
-				if (!a.group !== !b.group) continue;
+				if (!a.group !== !b.group) return;
 				const A = this.box(a);
 				const B = this.box(b);
 				const dx = B.cx - A.cx;
 				const dy = B.cy - A.cy;
 				const ox = A.hw + B.hw - Math.abs(dx);
 				const oy = A.hh + B.hh - Math.abs(dy);
-				if (ox <= 0 || oy <= 0) continue;
+				if (ox <= 0 || oy <= 0) return;
 				const d = Math.hypot(dx, dy) || 0.001;
 				// Apart along the line between them, by how much they overlap: for two squares, the
 				// overlap of their sizes along that line; with a card open, of their boxes.
@@ -464,7 +465,7 @@ export class Space {
 				fx[j]! += px * kb;
 				fy[j]! += py * kb;
 			}
-		}
+		});
 		const px = new Float64Array(this.bodies.length);
 		const py = new Float64Array(this.bodies.length);
 		const bounced = new Uint8Array(this.bodies.length);
@@ -489,6 +490,7 @@ export class Space {
 		// After the overlap pass, the walls again, and each thing's speed is how far it really
 		// moved, so things pressed together lose the speed they can't use and come to rest.
 		let fastest = 0;
+		let settleGrid: Grid | undefined;
 		this.bodies.forEach((b, i) => {
 			if (b.pinned || b.stuck) return;
 			if (W.walls.on && !W.walls.wrap) bounced[i]! |= this.#walls(b);
@@ -496,7 +498,7 @@ export class Space {
 			// put. Otherwise a steady pull into a crowd, undone by the overlap pass each step,
 			// leaves it quivering by a pixel or so and the space never comes to rest. Fizz is meant
 			// to jiggle, so not while it is on.
-			if (touching[i] && !bounced[i] && !b.driven && !W.fizz && Math.hypot(b.x - px[i]!, b.y - py[i]!) < STICTION && this.#clear(b, px[i]!, py[i]!)) {
+			if (touching[i] && !bounced[i] && !b.driven && !W.fizz && Math.hypot(b.x - px[i]!, b.y - py[i]!) < STICTION && this.#clear(b, px[i]!, py[i]!, (settleGrid ??= this.#grid()))) {
 				b.x = px[i]!;
 				b.y = py[i]!;
 				b.vx = b.vy = 0;
@@ -513,6 +515,70 @@ export class Space {
 		if (this.aggregate.on) this.#aggregate();
 		// A card still inflating or deflating keeps the space from settling.
 		return inflating ? Math.max(fastest, this.o.restSpeed * 2) : fastest;
+	}
+
+	/**
+	 * The bodies by where they are, so the overlap passes test each thing only against its
+	 * neighbors, not against all of them. Things shown go into square cells a little over twice the
+	 * size of nearly all of them, so two that can touch are in the same cell or next-door cells; a
+	 * thing bigger than those, or with its card open (few at a time), is in `big` and tested against
+	 * every other.
+	 */
+	#grid(): Grid {
+		const n = this.bodies.length;
+		// Cells fit the ordinary things; a thing bigger than nearly all (one in focus is drawn larger)
+		// goes in `big` with the open cards, so one large picture doesn't make every cell large.
+		const halves: number[] = [];
+		for (const b of this.bodies) if (!b.hidden) halves.push(b.size / 2);
+		halves.sort((a, b) => a - b);
+		const half = halves.length ? halves[Math.min(halves.length - 1, Math.floor(halves.length * 0.95))]! : 0;
+		const cell = Math.max(1e-6, 2.5 * half + this.o.gap);
+		const at = new Map<number, number[]>();
+		const big: number[] = [];
+		const gx = new Int32Array(n);
+		const gy = new Int32Array(n);
+		for (let i = 0; i < n; i++) {
+			const b = this.bodies[i]!;
+			if (b.hidden) continue;
+			if (b.extraH > 0 || b.size / 2 > half) {
+				big.push(i);
+				continue;
+			}
+			gx[i] = Math.floor(b.x / cell);
+			gy[i] = Math.floor(b.y / cell);
+			const k = gx[i]! * 65_536 + gy[i]!;
+			const list = at.get(k);
+			if (list) list.push(i);
+			else at.set(k, [i]);
+		}
+		return { cell, at, big, gx, gy };
+	}
+
+	/**
+	 * Each pair (i, j), i < j, of bodies shown that may touch: each body with those in its own and
+	 * the eight cells around it, and with the big ones, in an order fixed by where they are.
+	 */
+	#pairs(visit: (i: number, j: number) => void): void {
+		const n = this.bodies.length;
+		const G = this.#grid();
+		const isBig = new Uint8Array(n);
+		for (const i of G.big) isBig[i] = 1;
+		const near: number[] = [];
+		for (let i = 0; i < n; i++) {
+			if (this.bodies[i]!.hidden) continue;
+			near.length = 0;
+			if (isBig[i]) {
+				for (let j = i + 1; j < n; j++) if (!this.bodies[j]!.hidden) near.push(j);
+			} else {
+				for (let dx = -1; dx <= 1; dx++)
+					for (let dy = -1; dy <= 1; dy++) {
+						const c = G.at.get((G.gx[i]! + dx) * 65_536 + G.gy[i]! + dy);
+						if (c) for (const j of c) if (j > i) near.push(j);
+					}
+				for (const j of G.big) if (j > i) near.push(j);
+			}
+			for (const j of near) visit(i, j);
+		}
 	}
 
 	/** A body's open card, the box below its picture, or null when its card is shut. */
@@ -540,7 +606,7 @@ export class Space {
 	}
 
 	/** Whether `b` put at (x, y) would overlap no other thing shown and no magnet. */
-	#clear(b: Body, x: number, y: number): boolean {
+	#clear(b: Body, x: number, y: number, grid?: Grid): boolean {
 		const mr = this.o.baseSize * this.o.magnetBody;
 		const card = this.#card({ ...b, x, y });
 		for (const m of this.magnets) {
@@ -549,11 +615,19 @@ export class Space {
 			if (card && this.#reach(card, m.position.x, m.position.y).d < mr) return false;
 		}
 		const A = this.box({ ...b, x, y });
-		for (const o of this.bodies) {
-			if (o === b || o.hidden) continue;
+		const overlaps = (o: Body): boolean => {
+			if (o === b || o.hidden) return false;
 			const B = this.box(o);
-			if (A.hw + B.hw - Math.abs(B.cx - A.cx) > 0 && A.hh + B.hh - Math.abs(B.cy - A.cy) > 0) return false;
-		}
+			return A.hw + B.hw - Math.abs(B.cx - A.cx) > 0 && A.hh + B.hh - Math.abs(B.cy - A.cy) > 0;
+		};
+		// With a card open, against every thing; otherwise against its neighbors in the grid.
+		const G = grid ?? this.#grid();
+		if (b.extraH > 0 || b.size > G.cell / 1.25) return !this.bodies.some(overlaps);
+		const cx = Math.floor(x / G.cell);
+		const cy = Math.floor(y / G.cell);
+		for (let dx = -1; dx <= 1; dx++)
+			for (let dy = -1; dy <= 1; dy++) for (const j of G.at.get((cx + dx) * 65_536 + cy + dy) ?? []) if (overlaps(this.bodies[j]!)) return false;
+		for (const j of G.big) if (overlaps(this.bodies[j]!)) return false;
 		return true;
 	}
 
@@ -572,7 +646,8 @@ export class Space {
 		// Out of every magnet's solid circle: a thing is pushed straight away from its center.
 		const offMagnets = (): boolean => {
 			let out = false;
-			for (const b of this.bodies) {
+			for (let bi = 0; bi < this.bodies.length; bi++) {
+				const b = this.bodies[bi]!;
 				if (b.hidden || b.pinned || b.stuck) continue;
 				for (const m of this.magnets) {
 					if (!m.params.enabled) continue;
@@ -601,7 +676,7 @@ export class Space {
 							b.y += ((r.py - m.position.y) / (r.d || 1)) * (cmin - r.d);
 						}
 					}
-					touching[this.bodies.indexOf(b)] = 1;
+					touching[bi] = 1;
 					out = true;
 				}
 			}
@@ -610,28 +685,28 @@ export class Space {
 		for (let k = 0; k < passes; k++) {
 			let moved = false;
 			if (offMagnets()) moved = true;
-			for (let i = 0; i < n; i++) {
+			this.#pairs((i, j) => {
 				const a = this.bodies[i]!;
-				if (a.flying || a.hidden || a.orbiting) continue;
-				for (let j = i + 1; j < n; j++) {
+				if (a.flying || a.hidden || a.orbiting) return;
+				{
 					const b = this.bodies[j]!;
-					if (b.flying || b.hidden || b.orbiting) continue;
+					if (b.flying || b.hidden || b.orbiting) return;
 					// Things on their way to different magnets pass through each other, and a thing on
 					// its way to a magnet passes through the crowd no magnet pulls, which the center
 					// holds: started inside it, it would otherwise stay there. So do things on their
 					// way home (the spring home is on), until they get there.
-					if (a.group !== b.group && (a.group || b.group)) continue;
-					if (this.world.home && (Math.hypot(a.x - a.home.x, a.y - a.home.y) > a.size || Math.hypot(b.x - b.home.x, b.y - b.home.y) > b.size)) continue;
+					if (a.group !== b.group && (a.group || b.group)) return;
+					if (this.world.home && (Math.hypot(a.x - a.home.x, a.y - a.home.y) > a.size || Math.hypot(b.x - b.home.x, b.y - b.home.y) > b.size)) return;
 					const A = this.box(a);
 					const B = this.box(b);
 					const dx = B.cx - A.cx;
 					const dy = B.cy - A.cy;
 					const ox = A.hw + B.hw + this.o.gap - Math.abs(dx);
 					const oy = A.hh + B.hh + this.o.gap - Math.abs(dy);
-					if (ox <= 0 || oy <= 0) continue;
+					if (ox <= 0 || oy <= 0) return;
 					const fixedA = a.pinned || a.stuck;
 					const fixedB = b.pinned || b.stuck;
-					if (fixedA && fixedB) continue;
+					if (fixedA && fixedB) return;
 					// A driven thing shoves the other aside, moving only a little itself.
 					const sa = fixedA ? 0 : fixedB ? 1 : a.driven && !b.driven ? 0.1 : b.driven && !a.driven ? 0.9 : 0.5;
 					const sb = 1 - sa;
@@ -648,7 +723,7 @@ export class Space {
 					touching[i] = touching[j] = 1;
 					moved = true;
 				}
-			}
+			});
 			if (!moved) break;
 		}
 		// The magnets last: a thing may share a crowd's edge, but never sits on a magnet.

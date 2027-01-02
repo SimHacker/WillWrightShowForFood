@@ -66,7 +66,7 @@ TOPICS = [
     (r"coat|colou?r|tabby|white|fur\b", {"keywords": ["coat"]}),
 ]
 BRANCHES = {"drug"}  # tags that only group other tags
-KIND_COLOR = {"essay": "#7a2e1f", "paper": "#1f3d5c", "picture": "#3d5c1f", "data": "#5c4a1f",
+KIND_COLOR_OLD = {"essay": "#7a2e1f", "paper": "#1f3d5c", "picture": "#3d5c1f", "data": "#5c4a1f",
               "video": "#4a1f5c", "article": "#1f5c55", "wiki": "#444444"}
 
 last_fetch = [0.0]
@@ -96,6 +96,12 @@ def slug(t, n=60):
 
 def tag_page(tag):
     return fetch(f"/doc/{tag}/index", f"tags/{tag.replace('/', '_')}.html")
+
+
+def tag_name(tag):
+    """gwern's own name for a tag, from its page's title: 'catnip', 'cat psychology', 'taurine (cat)'."""
+    m = re.search(r"<title>[‘']?(.*?)[’']? tag", tag_page(tag))
+    return html.unescape(m.group(1)) if m else tag
 
 
 def subtags(tag, s):
@@ -153,25 +159,53 @@ def magick(args):
     subprocess.run(["magick", *args], check=True, capture_output=True)
 
 
+# gwern.net's own look for the cards: black on white, his double grey rule, Source Serif 4 for the
+# title, Source Sans 3 small capitals for the label, IBM Plex Mono for the tags (all OFL, in his
+# repository's font/), and for a title that starts with one of their letters, one of his dropcats,
+# the cat drop capitals of font/dropcap/dropcat.
+GWERN_REPO = os.path.expanduser(opts.get("--gwern-repo", "~/GroundUp/git/gwern.net"))
+FONT = lambda f: os.path.join(GWERN_REPO, "font", f)
+SERIF, SERIF_IT = FONT("ssf4/SourceSerif4-Text-Semibold.otf"), FONT("ssf4/SourceSerif4-Text-RegularItalic.otf")
+SANS, MONO = FONT("ss3/SourceSans3-BASIC-Semibold.otf"), FONT("ibm-plex-mono/IBMPlexMono-RegularItalic.otf")
+DROPCATS = {}
+for f in sorted(os.listdir(FONT("dropcap/dropcat/light"))) if os.path.isdir(FONT("dropcap/dropcat/light")) else []:
+    m = re.match(r"^([A-Z])-light-(\d+)\.png$", f)
+    if m:
+        DROPCATS.setdefault(m.group(1), []).append(FONT("dropcap/dropcat/light/" + f))
+
+
 def card(path, w, kind, title, credit, tagline):
-    """A title card for an item with no picture of its own, in its kind's color."""
-    if os.path.exists(path):
+    """A card in gwern.net's style, for an item with no picture of its own."""
+    if os.path.exists(path) and not opts.get("--redraw"):
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     s = w / 640.0
     px = lambda n: str(int(n * s))
     esc = lambda t: (t or "").replace("%", "%%")
-    def text(fill, font, body, y, pt):
+    h = int(w * 0.75)
+    first = (title.lstrip("“\"'‘([") or "?")[0].upper()
+    cats = DROPCATS.get(first)
+    cat = cats[sum(map(ord, title)) % len(cats)] if cats else None
+    rest = title.lstrip("“\"'‘([")[1:] if cat else title
+    left = 212 if cat else 36
+    def text(fill, font, body, x, y, width, pt, extra=("-kerning", "0")):
         if not (body or "").strip():
             return []
-        return ["(", "-size", f"{px(592)}x", "-background", "none", "-fill", fill, "-font", font,
-                "-pointsize", px(pt), f"caption:{esc(body)}", ")", "-geometry", f"+{px(24)}+{px(y)}", "-composite"]
-    magick(["-size", f"{w}x{int(w * 0.75)}", f"xc:{KIND_COLOR[kind]}", "-gravity", "northwest"]
-           + text("#ffffffb0", "Helvetica-Bold", f"gwern.net  ·  {kind}", 18, 22)
-           + text("white", "Helvetica-Bold", title, 60, 34 if len(title) < 70 else 26 if len(title) < 140 else 20)
-           + text("#f4f0e0", "Helvetica", credit, 330, 24)
-           + text("#ffffffa0", "Helvetica-Oblique", tagline, 400, 20)
-           + ["-quality", "86", path])
+        return ["(", "-size", f"{px(width)}x", "-background", "none", "-fill", fill, "-font", font, *extra,
+                "-pointsize", px(pt), f"caption:{esc(body)}", ")", "-geometry", f"+{px(x)}+{px(y)}", "-composite"]
+    size = 34 if len(rest) < 60 else 28 if len(rest) < 110 else 22 if len(rest) < 180 else 18
+    cmd = ["-size", f"{w}x{h}", "xc:#ffffff", "-gravity", "northwest",
+           "-fill", "none", "-stroke", "#bbbbbb", "-strokewidth", px(1.5),
+           "-draw", f"rectangle {px(10)},{px(10)} {w - int(10 * s)},{h - int(10 * s)}",
+           "-draw", f"rectangle {px(15)},{px(15)} {w - int(15 * s)},{h - int(15 * s)}", "-stroke", "none"]
+    if cat:
+        cmd += ["(", cat, "-resize", f"x{px(230)}", ")", "-geometry", f"+{px(28)}+{px(70)}", "-composite"]
+    cmd += (text("#777777", SANS, f"{kind.upper()}  ·  GWERN.NET", 36, 30, 568, 17, ("-kerning", px(2)))
+            + text("#000000", SERIF, rest, left, 76, 604 - left, size)
+            + text("#333333", SERIF_IT, credit, left, 330, 604 - left, 22)
+            + text("#555555", MONO, tagline, 36, 400, 568, 15)
+            + ["-quality", "88", path])
+    magick(cmd)
 
 
 def picture(path_on_site, base):
@@ -245,8 +279,8 @@ for url, e in sorted(entries.items(), key=lambda kv: kv[0]):
     seen.add(iid)
     # Its tags below the root, leaving out the branches that only hold other tags (cat/psychology/drug).
     leaves = sorted({x for t in e["tags"] for x in t.split("/")[1:] if x not in BRANCHES} or {ROOT})
-    tagline = "  ·  ".join(e["tags"])
-    credit = ", ".join(x for x in (author, year) if x)
+    tagline = ", ".join(tag_name(t) for t in e["tags"])
+    credit = " ".join(x for x in (author, year) if x)
     full_url = url if url.startswith("http") else SITE + url
     # Where the card's page frames gwern.net: the essay itself, or the tag page at the entry.
     t0, sec = e["anchor"] or (e["tags"][0], None)

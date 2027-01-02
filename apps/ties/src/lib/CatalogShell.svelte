@@ -582,7 +582,7 @@
 				<span class="brand">Machine Room:</span>
 				{@render support()}
 			</div>
-			<input type="search" placeholder="Search titles, tags, notes" bind:value={text} />
+			<input type="search" placeholder="Search titles and notes" bind:value={text} />
 			<div class="views" role="group" aria-label="View">
 				{#each /** @type {const} */ (['tree', 'list', 'facet']) as v (v)}
 					<button class={{ on: view === v }} aria-pressed={view === v} onclick={() => (view = v)}
@@ -595,20 +595,27 @@
 					</select>
 				{/if}
 			</div>
-			<details class="facets" open={filtering}>
+			<!-- The tags open only when you open them: a search is of the titles and notes, and while one
+			     is on, only the tags its results have are shown (and any tag you picked), none greyed out. -->
+			<details class="facets">
 				<summary>Tags{#if filtering}: {found.length} found{/if}</summary>
 				{#each facetNames as name (name)}
-					<div class="facet">
-						<span class="name">{name}</span>
-						{#each Object.keys(allFacets[name] ?? {}).sort() as value (value)}
-							{@const n = counts[name]?.[value] ?? 0}
-							<button
-								class={['chip', { on: picked[name] === value, none: n === 0 }]}
-								aria-pressed={picked[name] === value}
-								onclick={() => pick(name, value)}>{value} <span class="num">{n}</span></button
-							>
-						{/each}
-					</div>
+					{@const values = Object.keys(allFacets[name] ?? {})
+						.sort()
+						.filter((value) => !filtering || (counts[name]?.[value] ?? 0) > 0 || picked[name] === value)}
+					{#if values.length}
+						<div class="facet">
+							<span class="name">{name}</span>
+							{#each values as value (value)}
+								{@const n = counts[name]?.[value] ?? 0}
+								<button
+									class={['chip', { on: picked[name] === value, none: n === 0 }]}
+									aria-pressed={picked[name] === value}
+									onclick={() => pick(name, value)}>{value} <span class="num">{n}</span></button
+								>
+							{/each}
+						</div>
+					{/if}
 				{/each}
 				<button class="clear" disabled={!filtering} onclick={() => ((text = ''), (picked = {}))}>Clear</button>
 			</details>

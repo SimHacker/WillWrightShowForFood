@@ -527,7 +527,7 @@ export class Catalog {
 		return node;
 	}
 
-	/** Entries matching every facet in `tags` (any of a facet's values), and the text if given. */
+	/** Entries matching every facet in `tags` (any of a facet's values), and the text, in their own words, if given. */
 	find(query: Query = {}): Entry[] {
 		const text = query.text?.trim().toLowerCase();
 		const want = Object.entries(normalizeTags(query.tags ?? {}));
@@ -541,8 +541,8 @@ export class Catalog {
 				if (!values.some((v) => have.includes(v.toLowerCase()))) return false;
 			}
 			if (!text) return true;
-			const tags = Object.entries(e.tags).flatMap(([f, vs]) => vs.flatMap((v) => [v, this.tagName(f, v)]));
-			const hay = [e.id, e.title, e.path, e.description ?? "", ...tags].join(" ").toLowerCase();
+			// The text searches what the entries say, not their tags: the tags are picked as chips.
+			const hay = [e.id, e.title, e.path, e.description ?? ""].join(" ").toLowerCase();
 			return text.split(/\s+/).every((w) => hay.includes(w));
 		});
 	}
