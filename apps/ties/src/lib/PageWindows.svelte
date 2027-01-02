@@ -176,7 +176,9 @@
 		gap: 2px;
 		margin-bottom: -1px;
 		padding: 2px 4px 3px 10px;
-		background: #17331a;
+		/* Dark text on a light green, so a tab is easy to tell from the window's dark body. */
+		background: #c6ebbd;
+		color: #0c2410;
 		border: 1px solid #3c6e3d;
 		border-bottom: 0;
 		border-radius: 8px 8px 0 0;
@@ -251,7 +253,7 @@
 	}
 	.tab button:hover,
 	.tab a:hover {
-		background: #2f5a30;
+		background: #9fd493;
 	}
 	.frame {
 		flex: 1 1 auto;

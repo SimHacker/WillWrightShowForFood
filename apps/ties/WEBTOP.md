@@ -355,6 +355,11 @@ when the task is done it goes. Because it's real:
 edges, and a grid where the content wants one, such as a terminal's character cells, so a
 terminal window sizes a column or a row at a time.
 
+A window can also be held to an edge: pinned on a spike, snapped into a groove, against the side of
+the screen, or alongside another window. Then it moves only along that edge. If the edge moves, as
+when the other window is dragged, it follows, a connected sub-window riding along beside it, not
+clipped inside it but saddled up alongside ([SPIKES.md](../../packages/craftspace/SPIKES.md#spikes-lining-things-up)).
+
 **8. Tabs anywhere, and many of them.** Configure the tab on any edge of the window, justified at
 either end or the middle, or at any proportion along the edge, and drag it along the edge to move
 it. Then more than one tab along an edge, with rules for placing them, sizing them, and shrinking
