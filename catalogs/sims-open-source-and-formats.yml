@@ -36,6 +36,16 @@ open_source_reimplementations:
   volcanic:
     what: "FreeSO's Edith-style IDE — view/modify/debug objects + SimAntics against a live VM; generates .piff patch files rather than editing original .iff assets."
     note: "Named in the spirit of Maxis' internal 'Edith' object editor."
+  plumbob_engine:
+    what: "A new engine for The Sims 1 on modern Macs (Apple Silicon), Windows and Linux (C#, .NET 9, SDL3): its own SimAntics simulation, HIT VM, IFF/FAR/mesh/sprite/audio readers, and atomic saves, running the player's own Complete or Legacy Collection files without changing them or shipping any. Adds 16 floors, basements, drawn roofs, neighbor lots seen and visited, a world past the lot, seasons and weather, catalog search, a Sim editor, same-sex marriage, and an Animation Studio. About 970 C# files, a third of them tests."
+    author: "testinglol, with contributors (RobGlitch-s and others)"
+    license: "GPL-3.0 with section-7 credit terms (NOTICE.md); the plugin SDK (native/SimsPluginApi) and examples MIT; 0.9.23 and earlier MIT"
+    url: https://github.com/testinglol/plumbob-engine
+    home: https://simsworld.my.id
+    started: 2026-10-04
+    packs: "Plugins through an MIT SDK: Generations (aging, pregnancy, school, prom, a family tree), Seasons, Smart Free Will, Lighting, a custom-content browser. Plays SimReMods' fan expansion The Sims: Seasons and Neighbourhood Creator maps; visiting follows SimReMods' Visit Lots."
+    press: "https://simscolony.com/the-sims-world-open-world-with-plumbob-engine/ (30 December 2026)"
+    checked: 2027-01-02
   legacyso: { what: "Community fork / server of FreeSO", author: vennbot, url: https://github.com/vennbot/LegacySO }
   newso:    { what: "Reference fork of FreeSO", author: tonytins, url: https://github.com/tonytins/NewSO }
   niotso:
