@@ -64,7 +64,10 @@ Every program in the Machine Room gets a tree of names under `titan://`, a names
 resources and services that scripts and other programs can read and call
 ([TINY-TITAN.md](../../packages/cabinet/TINY-TITAN.md), [VIRTUAL-NETWORK.md](../../packages/cabinet/VIRTUAL-NETWORK.md)).
 VitaMoo already has `titan://vitamoo/`. Electropaint would get `titan://electropaint/`: each slider's
-value, limits, speed and mode; the script to record and play; the picture.
+value, limits, speed and mode; the script to record and play; the picture. Like any Titan service,
+it can serve snapshots of its screen and video clips, with parameters for the clipping, size, duration
+and frame rate, or a link to one it makes on first asking and then keeps
+([screens and clips as resources](../../packages/cabinet/TINY-TITAN.md#screens-and-clips-as-resources-designed)).
 
 That means you could drive the original Electropaint from [Snap!](https://snap.berkeley.edu/) blocks,
 Jens Mönig and Brian Harvey's visual programming language, which runs in the Machine Room with its

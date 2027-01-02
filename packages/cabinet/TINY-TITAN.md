@@ -764,6 +764,20 @@ on the way.
   hold a link instead of a copy, the paste is a transclusion
   ([DESIGN.md](DESIGN.md#source-maps-as-transclusion-layers-spans-links)).
 
+### Screens and clips as resources [designed]
+
+Don, 2 January 2027. Any `titan://` service can serve pictures of itself: a snapshot of its screen
+now, or a video clip, as resources with parameters, such as
+`titan://electropaint/screen.png?clip=0,0,640,480` or
+`titan://vitamoo/clip.mp4?from=now&seconds=10&fps=30`. The parameters set the clipping rectangle,
+the size, the duration, the frame rate and the format.
+
+A service can also answer with a pointer instead of the bytes: a link to a resource it makes lazily,
+on first asking, and then keeps as a static, persistent file, named by what made it. So a script or
+a page can ask for "this view of this machine at this moment", get a name for it at once, and the
+picture or clip is made when someone first reads it, and stays, like a snapshot in the Machine Room's
+shelf ([clips](#clips-between-every-machine-with-their-sources-kept-designed) carry their source the same way).
+
 ### The hub for every emulator
 
 The seam that carries Wiseman's link can carry other protocols too. tiny-titan becomes the switchboard
