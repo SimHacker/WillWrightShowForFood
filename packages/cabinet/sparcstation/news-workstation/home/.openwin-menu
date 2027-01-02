@@ -35,6 +35,10 @@
 	"Scenarios" END
 	"SimCity X11"		exec /usr/local/bin/simcity-x11
 	"New City"		exec /usr/local/bin/simcity -n
+	"MUDs" MENU
+		"TinyMUD"	DEFAULT	exec /usr/openwin/bin/xterm -T TinyMUD -n TinyMUD -e /usr/ucb/telnet localhost 4201
+		"LambdaMOO"		exec /usr/openwin/bin/xterm -T LambdaMOO -n LambdaMOO -e /usr/ucb/telnet localhost 7777
+	"MUDs" END
 "Games" END
 
 "HyperLook" MENU

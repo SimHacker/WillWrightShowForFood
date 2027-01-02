@@ -1,0 +1,37 @@
+recipe: probe-muds
+about: >
+  A probe, saving nothing: the two MUDs that start at boot, reached the ways a visitor reaches them.
+  The root menu's Games, MUDs items run xterm with telnet to TinyMUD (4201) and LambdaMOO (7777);
+  this runs the same commands. Then Netscape 1.0 is given a telnet: URL, as a click on the home
+  page's links gives it, and should open its telnet helper, xterm with telnet in it.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear
+  - shell: "netstat -an | egrep '\\.(4201|7777) .*LISTEN' > /dev/ttya; echo PORTS-DONE > /dev/ttya"
+  - wait: { console: PORTS-DONE, within: 60 }
+  - shell: "/usr/openwin/bin/xterm -geometry 80x24+20+80 -T TinyMUD -e /usr/ucb/telnet localhost 4201 &"
+  - wait: 90
+  - shot: tinymud
+  - shell: "/usr/openwin/bin/xterm -geometry 80x24+540+300 -T LambdaMOO -e /usr/ucb/telnet localhost 7777 &"
+  - wait: 90
+  - shot: lambdamoo
+  - shell: "/usr/local/bin/netscape1 telnet://tumtum:4201 &"
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+    note: the licence agreement, the first time Navigator runs
+  - click: [180, 621]
+    note: Accept
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+    note: its notice that it made a disk cache directory, also only the first time
+  - click: [378, 524]
+    note: OK
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - shot: netscape-telnet

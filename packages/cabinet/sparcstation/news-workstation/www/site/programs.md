@@ -43,6 +43,20 @@ Add Player, or on this workstation's other screen with Open on My Other Screen:
 
 Playing with other machines and other players is on [the network page](network.md).
 
+### MUDs
+
+Two MUDs run on this machine, started at boot from `/usr/local/bin/muds`, and anyone on the
+network can connect to them. Click to connect: Netscape opens a terminal with telnet in it.
+
+| Menu | Link | What it is |
+|---|---|---|
+| Games, MUDs, TinyMUD | [telnet://tumtum:4201](telnet://tumtum:4201) | TinyMUD 1.5.5, the MUD James Aspnes wrote in 1989, starting from the core of the original TinyMUD universe |
+| Games, MUDs, LambdaMOO | [telnet://tumtum:7777](telnet://tumtum:7777) | LambdaMOO 1.8.1, Stephen White's MOO as Pavel Curtis made it into LambdaMOO, with LambdaCore |
+
+From a shell it's `telnet localhost 4201` or `telnet localhost 7777`; from another machine in
+the room, `telnet player0 4201`, by whatever name the room gives this one. Both are in
+`/home/mud`, their sources in `/usr/local/src`.
+
 ## HyperLook
 
 | Menu | Command | What it is |
