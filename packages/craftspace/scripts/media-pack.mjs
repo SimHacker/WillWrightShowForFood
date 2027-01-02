@@ -87,11 +87,21 @@ for (const item of spec.items ?? []) {
 		// A video plays in the space itself when you zoom in on it: its embed URL (YouTube's
 		// /embed/ form, or a video file's URL).
 		...(item.video ? { video: item.video } : {}),
+		// A sound bite: a short clip that plays when the thing is pressed (SOUNDBOARD.md). Its file
+		// sits beside the pictures and goes into the pack's media; rate and spread are its defaults.
+		...(item.bite ? { bite: { url: `/packs/craftspace/${id}/media/${item.bite.file}`, ...(item.bite.rate ? { rate: item.bite.rate } : {}), ...(item.bite.spread !== undefined ? { spread: item.bite.spread } : {}) } } : {}),
 	});
 	if (!check) {
 		if (src && existsSync(src)) {
 			mkdirSync(join(out, "media"), { recursive: true });
 			copyFileSync(src, join(out, "media", name));
+		}
+		if (item.bite?.file) {
+			const clip = join(mediaDir, item.bite.file);
+			if (existsSync(clip)) {
+				mkdirSync(join(out, "media"), { recursive: true });
+				copyFileSync(clip, join(out, "media", item.bite.file));
+			} else missing.push(`${item.id}: its bite ${item.bite.file}`);
 		}
 		if (fullDir) {
 			// Every thing has a page, a picture or not: its player, caption, facets and credits.

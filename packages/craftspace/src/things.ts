@@ -38,6 +38,9 @@ export interface Thing {
 	/** A video that plays in the space itself when you zoom in on the thing: an embed URL
 	 *  (YouTube's /embed/ form) or a video file. Its picture is the video's still. [designed] */
 	video?: string;
+	/** A sound bite: a short clip that plays when the thing is pressed, overlapping, at a speed
+	 *  strayed at random around `rate` by up to `spread` octaves (SOUNDBOARD.md). */
+	bite?: { url: string; rate?: number; spread?: number };
 	links: Link[];
 	/** A number that says how much it is used, where the source knows one (downloads). */
 	popularity?: number;

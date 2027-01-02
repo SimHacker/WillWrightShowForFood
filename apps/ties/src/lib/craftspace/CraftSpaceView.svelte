@@ -38,6 +38,7 @@
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
 	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter, centerZoom, setCenterZoom, CENTER_ZOOM_DEFAULTS } from './pies.js';
 	import { loadAlbum, saveAlbum, snapPicture, newPage, albumFile, readAlbumFile } from './album.js';
+	import { biteSettings, setBiteSettings, playBite, repeatBite } from './bite.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -236,7 +237,7 @@
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		const camera = { get: () => ({ x: cam.x, y: cam.y, scale: cam.scale }), set: setCamera };
-		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet, camera };
+		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet, camera, playBite, repeatBite, biteSettings: (/** @type {string} */ tid, /** @type {any} */ b) => biteSettings(id, tid, b), setBiteSettings: (/** @type {string} */ tid, /** @type {any} */ v, /** @type {any} */ b) => setBiteSettings(id, tid, v, b) };
 		const made = magnet
 			? magnetPie({ space, magnet, wake, camera, goToMagnet: toMagnet })
 			: body
@@ -1239,7 +1240,9 @@
 			d.body.pinned = !!d.wasPinned;
 			if (!d.moved) {
 				if (e.shiftKey) focus.toggle(d.body.thing.id);
-				// A click never opens anything by itself: it asks how, or whether, with a pie.
+				// A sound bite plays when pressed, again and again, each copy strayed at random.
+				else if (d.body.thing.bite) playBite(d.body.thing.bite, biteSettings(id, d.body.thing.id, d.body.thing.bite));
+				// Anything else: a click never opens anything by itself: it asks how, or whether, with a pie.
 				else showLinkPie(d.body, e.clientX, e.clientY, false);
 			} else if (d.last.length >= 2) {
 				// A flick: the speed of the last few moves, kept.

@@ -180,6 +180,67 @@ function sizePie(b, wake) {
  * The pie on a thing.
  * @param {{ space: any, presences: any, me: any, body: any, focus: any, opened: Set<string>, onopen?: (t: any) => void, onplace?: ((url: string) => void) | null, wake: () => void, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, extra?: any[], extraLabel?: string }} c
  */
+/**
+ * A sound bite's cockpit (bite.js): Play, and pull-outs for its speed, how far each press strays
+ * from it, and a repeat that plays copies faster the further you pull; backwards, exactly once, its
+ * defaults, and its page. Every change is heard as you make it. @param {any} c @param {any} t
+ */
+function bitePie(c, t) {
+	const bite = t.bite;
+	const get = () => c.biteSettings(t.id, bite);
+	const set = (/** @type {any} */ v) => c.setBiteSettings(t.id, v, bite);
+	const s0 = get();
+	// Speed: from a quarter to four times, an octave each two steps past the label, heard each step.
+	const rateOf = (/** @type {number} */ n) => round(Math.min(4, Math.max(0.25, 0.25 * 2 ** (n * 0.5))), 2);
+	let lastRate = s0.rate;
+	let heardAt = -1;
+	/** @type {any} */
+	let rep = null;
+	return pie({ count: 8, center: { radius: 14 }, labels: { radius: 76 }, label: `${t.label ?? t.title}: ×${round(s0.rate, 2)}` }, [
+		{ label: 'Play', about: 'Play it once more, overlapping, at a speed strayed at random', action: () => c.playBite(bite, get()) },
+		{
+			label: 'Speed',
+			about: 'Pull out for faster, and higher; heard as you go',
+			pull: { ...SMOOTH(36), text: (n) => `Speed ×${rateOf(n)}` },
+			preview: (n) => {
+				if (n === null) return set({ rate: s0.rate });
+				lastRate = rateOf(n);
+				set({ rate: lastRate });
+				const step = Math.round(n * 2);
+				if (step !== heardAt) (heardAt = step), c.playBite(bite, get(), { exact: true });
+			},
+			action: () => set({ rate: lastRate })
+		},
+		{
+			label: 'Repeat',
+			about: 'Pull out and hold: it plays again and again, faster the further you pull',
+			pull: { ...SMOOTH(36), text: (n) => `Repeat every ${Math.round(1400 / (1 + Math.max(0, n - 1) * 1.5))} ms` },
+			preview: (n) => {
+				if (n === null) return rep?.stop(), (rep = null);
+				rep ??= c.repeatBite(bite, get);
+				rep.set(1400 / (1 + Math.max(0, n - 1) * 1.5));
+			},
+			action: () => (rep?.stop(), (rep = null))
+		},
+		{ label: s0.reverse ? 'Forwards' : 'Backwards', about: s0.reverse ? 'Play it forwards again' : 'Play it backwards from now on', action: () => (set({ reverse: !s0.reverse }), c.playBite(bite, get())) },
+		{ label: 'Page', about: 'Open its page: where it comes from, and its moment in the video', action: () => c.onopen?.(t) },
+		{ label: 'Defaults', about: `Back to its own speed, ×${round(bite.rate ?? 1, 2)}, and spread`, action: () => (set('reset'), c.playBite(bite, get())) },
+		{
+			label: 'Spread',
+			about: 'How far each press strays from its speed: pull out for wilder, zero at first for exact',
+			pull: { ...SMOOTH(36), text: (n) => `Spread ${round(Math.max(0, n - 1) * 0.25, 2)} octaves` },
+			preview: (n) => {
+				if (n === null) return set({ spread: s0.spread });
+				set({ spread: round(Math.max(0, n - 1) * 0.25, 2) });
+				const step = Math.round(n * 2);
+				if (step !== heardAt) (heardAt = step), c.playBite(bite, get());
+			},
+			action: () => {}
+		},
+		{ label: 'Exactly', about: 'Play it once at exactly its speed, without straying', action: () => c.playBite(bite, get(), { exact: true }) }
+	]);
+}
+
 export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
 	const t = b.thing;
@@ -189,7 +250,7 @@ export function thingPie(c) {
 	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 74 }, label: t.label ?? t.title }, [
 		centerItem(() => ({ x: b.x, y: b.y }), c, me ? () => presences.hopOnto(me, b) : null, 'it'),
 		landHere(presences, me, b, wake, 'Your avatar hops over and lands on it'),
-		{ label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
+		t.bite && c.playBite ? { label: 'Sound', about: 'Its speed, spread, repeat, backwards: a cockpit you hear as you pull', submenu: bitePie(c, t) } : { label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: `Size · ${b.pinned ? 'pinned' : 'pin'}`, about: 'Make it bigger or smaller (pull out for more), its own size again, or pin it where it is', submenu: sizePie(b, wake) },
 		places.length > 1 ? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) } : undefined,
 		{

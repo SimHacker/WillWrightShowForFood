@@ -1560,6 +1560,38 @@ items:
   - programmer
   people:
   - Bill Atkinson
+- id: bite-done-a-psychedelic
+  file: bite-done-a-psychedelic.png
+  title: '"How many of you guys have done a psychedelic?"'
+  label: Done a psychedelic?
+  kind: bite
+  caption: A sound bite, four seconds of Bill Atkinson asking Brad Myers's class, in front of their professor, at
+    1:03:43 in his talk, before he told where HyperCard came from. Press it again and again; each copy plays at a
+    speed and pitch strayed at random. Its pie has the Sound cockpit.
+  bite:
+    file: bite-done-a-psychedelic.m4a
+    spread: 0.5
+  said:
+  - at: '1:03:43'
+    video: https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s
+    words: "How many of you guys have done a psychedelic?"
+  credit: Bill Atkinson, from his guest lecture to Brad Myers's Interaction Techniques class, Carnegie Mellon University,
+    4 February 2019; cut from Carnegie Mellon's recording.
+  stage: 9 HyperCard
+  feature:
+  - talk
+  app:
+  - HyperCard
+  keywords:
+  - Bill Atkinson
+  - HyperCard
+  - LSD
+  - psychedelic
+  - sound bite
+  - Carnegie Mellon
+  people:
+  - Bill Atkinson
+  - Brad Myers
 - id: talk-bill-atkinson-cmu-2019
   file: talk-tjjyTjIU5QQ.jpg
   title: Bill Atkinson at Carnegie Mellon, 4 February 2019

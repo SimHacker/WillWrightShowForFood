@@ -2,7 +2,7 @@
 
 A sound bite is a short clip cut from a talk, kept as a thing of its own: a few seconds of someone's
 voice, with its picture, where it came from, and the moment in the video. You play it like an
-instrument, over a video or a performance. None of this is built yet.
+instrument, over a video or a performance. The first steps are built (below).
 
 A sound board is not a special kind of space. It's what you get when a bunch of things that behave
 like sound board buttons are together, in any space: a few of Bill's bites beside his polaroids in
@@ -47,9 +47,16 @@ of Will Wright's 1996 talk are listed. Each keeps its credit: who said it, where
 
 ## Steps
 
-1. A bite: a clip with its in and out points, its source, and its credit.
-2. Press to play, overlapping copies, and random speeds.
+1. A bite: a clip with its in and out points, its source, and its credit. [built]
+2. Press to play, overlapping copies, and random speeds. [built]
 3. Steering by the pointer: speed up and down, backwards below the middle, volume across.
+
+Built 2 January 2027: the first bite, Bill's question, cut from Carnegie Mellon's recording at
+1:03:43.0 for four seconds, in AtkinsonSpace. Pressing it plays another copy, strayed at random by
+up to half an octave. Its pie's Sound cockpit has Play, Speed and Spread pull-outs heard as you pull,
+Repeat (faster the further you pull, while you hold it), Backwards, Exactly, Defaults and its Page
+(`apps/ties/src/lib/craftspace/bite.js`; an item's `bite: { file, rate, spread }`). Speed and pitch
+move together, as on a record; pitch alone needs time-stretching, later.
 4. Bites together in any space, and bites played to a performance's cues.
 5. Bites that send commands, with their speed and volume as parameters.
 

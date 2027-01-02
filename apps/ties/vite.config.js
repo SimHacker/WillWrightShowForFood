@@ -30,7 +30,7 @@ function itsPacks() {
 		{ at: '/packs/c64/', dir: process.env.C64_WORK ?? join(homedir(), 'GroundUp/git/c64-packs'), names: /^disks\/[a-z0-9-]+\.d64$/ },
 		{ at: '/packs/pc/', dir: process.env.PC_WORK ?? join(homedir(), 'GroundUp/git/pc-packs'), names: /^((disks|floppies)\/[a-z0-9-]+|private\/[a-z0-9]{16,64}\/disk)\.json$/ },
 		// CraftSpace's collections (packages/craftspace/scripts/craftspace-packs-upload.sh sends the same directory).
-		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|full|pages|atlas)\/[\w.-]+\.(svg|png|jpe?g|webp|html))$/ },
+		{ at: '/packs/craftspace/', dir: process.env.CRAFTSPACE_WORK ?? join(homedir(), 'GroundUp/git/craftspace-packs'), names: /^[a-z0-9-]+\/([a-z0-9-]+\.json|(media|full|pages|atlas)\/[\w.-]+\.(svg|png|jpe?g|webp|html|m4a|mp3|ogg|wav|mp4|webm))$/ },
 		{
 			at: '/packs/sparc/',
 			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),
