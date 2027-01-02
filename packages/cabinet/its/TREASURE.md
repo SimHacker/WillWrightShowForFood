@@ -146,7 +146,7 @@ the KA10 page could draw one day.
 
 | What | Size | Why |
 | --- | --- | --- |
-| Mailing lists from its-archives: ITS-LOVERS, BUG-ITS (`its.bugs`, `obugs0` to `2`), ITS-HACKERS (unpacked), KS-ITS, BUG-MIDAS, BUG-DDT | about 5 MB | the lab's own mail, put back in the MAIL files of the people who sent it, where anyone on ITS could read them, as anyone could then |
+| Mailing lists from its-archives: ITS-LOVERS, BUG-ITS (`its.bugs`, `obugs0` to `2`), ITS-HACKERS (unpacked), KS-ITS, BUG-MIDAS, BUG-DDT | about 5 MB | the lab's own mail, put back in the MAIL files of the lists' regulars, who received it; anyone on ITS can read them, as anyone could then |
 | HUMOR and HUMOR1, all 178 files, `TS FTP` among them | 1.5 MB | the lab's jokes, and the hoaxes that ran |
 | SHRDLU's 27 missing files | 1.4 MB | the whole of Winograd's directory, and maybe the fix for DOBACKREF |
 | MUDDLE | 1.6 MB | the language Zork is written in |
@@ -196,7 +196,7 @@ publications make a room in her honor ([lynn-conway](../../../characters/lynn-co
 ## Steps
 
 1. Copy the vault's directories and the chosen Lars files into a local branch of the ITS
-   repository, listed in the build's DOC and SRC; put each list's mail in its senders' MAIL files.
+   repository, listed in the build's DOC and SRC; put each list's mail in its regulars' MAIL files.
 2. Add machine MR, from KA, with six packs for the second set.
 3. Build (`make EMULATOR=pdp10-ka MCHN=MR`) in the background, and check it boots.
 4. Remake the snapshots (its/README.md) and the warm file, upload the packs and the snapshots, and
