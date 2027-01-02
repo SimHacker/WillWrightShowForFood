@@ -159,10 +159,12 @@ def magick(args):
     subprocess.run(["magick", *args], check=True, capture_output=True)
 
 
-# gwern.net's own look for the cards: black on white, his double grey rule, Source Serif 4 for the
-# title, Source Sans 3 small capitals for the label, IBM Plex Mono for the tags (all OFL, in his
-# repository's font/), and for a title that starts with one of their letters, one of his dropcats,
-# the cat drop capitals of font/dropcap/dropcat.
+# gwern.net's own look for the cards, after his Manual of Style (gwern.net/style-guide, Aesthetics
+# & UI/UX): monochrome, black on off-white in his abstract's thin grey border; PNG, as for line art;
+# Source Serif 4 for the title, quoted as his tag pages quote others' works; a label in square
+# brackets in Source Sans 3 capitals, as his UI text is; IBM Plex Mono for the tags (all three OFL,
+# in his repository's font/); and for a title starting with one of their letters, one of his
+# dropcats (font/dropcap/dropcat), the drop capitals he keeps for cat pages.
 GWERN_REPO = os.path.expanduser(opts.get("--gwern-repo", "~/GroundUp/git/gwern.net"))
 FONT = lambda f: os.path.join(GWERN_REPO, "font", f)
 SERIF, SERIF_IT = FONT("ssf4/SourceSerif4-Text-Semibold.otf"), FONT("ssf4/SourceSerif4-Text-RegularItalic.otf")
@@ -174,7 +176,7 @@ for f in sorted(os.listdir(FONT("dropcap/dropcat/light"))) if os.path.isdir(FONT
         DROPCATS.setdefault(m.group(1), []).append(FONT("dropcap/dropcat/light/" + f))
 
 
-def card(path, w, kind, title, credit, tagline):
+def card(path, w, kind, title, credit, tagline, is_file=False):
     """A card in gwern.net's style, for an item with no picture of its own."""
     if os.path.exists(path) and not opts.get("--redraw"):
         return
@@ -184,9 +186,11 @@ def card(path, w, kind, title, credit, tagline):
     esc = lambda t: (t or "").replace("%", "%%")
     h = int(w * 0.75)
     first = (title.lstrip("“\"'‘([") or "?")[0].upper()
-    cats = DROPCATS.get(first)
+    cats = DROPCATS.get(first) if not is_file else None
     cat = cats[sum(map(ord, title)) % len(cats)] if cats else None
-    rest = title.lstrip("“\"'‘([")[1:] if cat else title
+    # Others' works are quoted, as his tag pages set them, and his own essays are not; a title that
+    # starts with a dropcat is not quoted either, since a dropcap never follows a quotation mark.
+    rest = title.lstrip("“\"'‘([")[1:] if cat else (title if kind == "essay" or is_file else f"“{title}”")
     left = 212 if cat else 36
     def text(fill, font, body, x, y, width, pt, extra=("-kerning", "0")):
         if not (body or "").strip():
@@ -194,17 +198,20 @@ def card(path, w, kind, title, credit, tagline):
         return ["(", "-size", f"{px(width)}x", "-background", "none", "-fill", fill, "-font", font, *extra,
                 "-pointsize", px(pt), f"caption:{esc(body)}", ")", "-geometry", f"+{px(x)}+{px(y)}", "-composite"]
     size = 34 if len(rest) < 60 else 28 if len(rest) < 110 else 22 if len(rest) < 180 else 18
-    cmd = ["-size", f"{w}x{h}", "xc:#ffffff", "-gravity", "northwest",
+    # His abstract's box: a thin grey border (--GW-abstract-border-color #bbb) on an off-white page.
+    cmd = ["-size", f"{w}x{h}", "xc:#fcfcfc", "-gravity", "northwest",
            "-fill", "none", "-stroke", "#bbbbbb", "-strokewidth", px(1.5),
-           "-draw", f"rectangle {px(10)},{px(10)} {w - int(10 * s)},{h - int(10 * s)}",
-           "-draw", f"rectangle {px(15)},{px(15)} {w - int(15 * s)},{h - int(15 * s)}", "-stroke", "none"]
+           "-draw", f"rectangle {px(10)},{px(10)} {w - int(10 * s)},{h - int(10 * s)}", "-stroke", "none"]
     if cat:
-        cmd += ["(", cat, "-resize", f"x{px(230)}", ")", "-geometry", f"+{px(28)}+{px(70)}", "-composite"]
-    cmd += (text("#777777", SANS, f"{kind.upper()}  ·  GWERN.NET", 36, 30, 568, 17, ("-kerning", px(2)))
-            + text("#000000", SERIF, rest, left, 76, 604 - left, size)
+        # Multiplied onto the card, so the dropcat's white page takes the card's own.
+        cmd += ["(", cat, "-resize", f"x{px(230)}", ")", "-geometry", f"+{px(28)}+{px(70)}", "-compose", "multiply", "-composite", "-compose", "over"]
+    # UI text in square brackets, in the sans, as small capitals (his UI Text Conventions).
+    cmd += (text("#777777", SANS, f"[{kind.upper()}]", 36, 30, 568, 17, ("-kerning", px(1.5)))
+            + (text("#000000", SERIF, rest, left, 76, 604 - left, size) if not is_file
+               else text("#222222", FONT("ibm-plex-mono/IBMPlexMono-Regular.otf"), rest, left, 80, 604 - left, min(size, 24)))
             + text("#333333", SERIF_IT, credit, left, 330, 604 - left, 22)
             + text("#555555", MONO, tagline, 36, 400, 568, 15)
-            + ["-quality", "88", path])
+            + [path])
     magick(cmd)
 
 
@@ -270,8 +277,14 @@ for url, e in sorted(entries.items(), key=lambda kv: kv[0]):
         title = html.unescape(re.sub(r"<[^>]+>", "", str(essay.get("title") or title or url.strip("/"))))
         author = author or "Gwern"
         year = year or str(essay.get("created", ""))[:4]
-    if not title:
+    # An entry with no title is a file by its name, as his tag pages list it: YYYY[-MM-DD]-author-...,
+    # so the name gives the author and year for the credit, and the card sets the name as a name.
+    is_file = not title
+    if is_file:
         title = url.rsplit("/", 1)[-1]
+        m = re.match(r"^((?:1[5-9]|20)\d\d)(?:-\d\d-\d\d)?-([a-z]+)", title)
+        if m and not author:
+            author, year = m.group(2).capitalize(), year or m.group(1)
     base = slug(f"{title}-{author}-{year}") or slug(url)
     iid, n = f"{PREFIX}-{base}", 2
     while iid in seen:
@@ -292,8 +305,8 @@ for url, e in sorted(entries.items(), key=lambda kv: kv[0]):
         file = picture(essay["thumbnail"], iid)
     else:
         for size, d in ((480, "small"), (1600, "web")):
-            card(os.path.join(MEDIA, d, PREFIX, iid + ".jpg"), size, kind, title, credit, tagline)
-        file = f"{PREFIX}/{iid}.jpg"
+            card(os.path.join(MEDIA, d, PREFIX, iid + ".png"), size, kind, title, credit, tagline, is_file)
+        file = f"{PREFIX}/{iid}.png"
     found = topics(" ".join([title, tagline, essay.get("description", "") or ""]))
     caption = (essay.get("description") or
                f"{title}{', by ' + author if author and author != 'Gwern' else ''}{' (' + year + ')' if year else ''}, "
@@ -303,7 +316,8 @@ for url, e in sorted(entries.items(), key=lambda kv: kv[0]):
         "kind": kind, "source": full_url, "source_label": "gwern.net" if kind == "essay" else "The work",
         "embed": embed, "gwern": leaves,
         "caption": caption,
-        "credit": "From Gwern Branwen's gwern.net" + (": his essay" if kind == "essay" else f", his bibliography for {', '.join(e['tags'])}") + ".",
+        "credit": "From Gwern Branwen's gwern.net" + (": his essay" if kind == "essay" else f", his bibliography for {', '.join(e['tags'])}") + "."
+                  + (f" The picture: {html.unescape(re.sub(r'<[^>]+>', '', str(essay['thumbnail-text'])))}" if essay.get("thumbnail-text") else ""),
         "rights": "gwern.net is public domain (CC0). The works it links to are their authors'.",
         "links": [{"url": tag_url, "label": f"On gwern.net, under {t0}"}]
                  + ([{"url": SITE + e["archive"], "label": "gwern.net's archived copy"}] if e["archive"] else []),
