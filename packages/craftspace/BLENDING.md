@@ -40,6 +40,27 @@ the setups that put it there, across zones without a bump; a setup's pie lists i
 complex, each in its direction, as a room's pie lists its exits on a map; and the complex itself can
 be drawn as a small map beside the space, the current state a dot you drag.
 
+## A pie menu is a complex
+
+A pie menu is already a simplicial complex. Each slice is a triangle: its point at the center of
+the pie, and its two outer corners on the edges it shares with the slices beside it. The slices are
+glued along those edges all the way around. So a pull-out slides down a triangle, away from the
+center, and spinning around the pie walks from one slice's room into the next.
+
+So a pie can be the control for a whole set of blend targets:
+
+- **The center is neutral:** the setup you start from.
+- **Each corner between two slices is a target:** a page of the family album, a saved setup with as
+  many dimensions as it has numbers. Pointing into a slice blends between the two pages at its
+  corners, and further out is further from neutral.
+- **Any number of slices:** a pie with eight corners blends eight pages. Add a page to the album and
+  the pie can grow a slice for it.
+- **More pages than fit:** a spiral, like a DNA helix, you spin through eight at a time. Don's NeWS
+  1.1 pie menus scrolled a long list of items this way, eight at once, around and around.
+
+The same pie that chooses a command also steers a blend, with the menu's directions as the map of the
+complex ([the pie menu library](https://github.com/SimHacker/MicropolisCore/tree/main/packages/pie)).
+
 ## Four ways to move between them
 
 - **Fade**: from one setup to another along an edge, a slider or a pull-out in the pie, the old
