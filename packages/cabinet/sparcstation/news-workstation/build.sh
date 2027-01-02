@@ -113,6 +113,24 @@ home() {
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
 		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
 	done
+	# Netscape 1.0's and Navigator 4.61's first-run answers, so neither asks again: the licence
+	# accepted (LICENSE_ACCEPTED in 1.0's .MCOM-preferences, which 4.61 copies into .netscape, and
+	# browser.startup.license_accepted in 4.61's preferences.js, from probe-navigator-license.yml),
+	# 1.0's disk cache already made, so it has no notice of making one, and the home page this
+	# machine's own. Captured from a first run by recipes/news-workstation/probe-browser-firstrun.yml.
+	# Their paths are don's, so they go in don's home only.
+	$U rm "$SYS" /home/don/.MCOM-cache 2>/dev/null || true
+	$U rm "$SYS" /home/don/.netscape 2>/dev/null || true
+	$U mkdir "$SYS" /home/don/.MCOM-cache
+	$U mkdir "$SYS" /home/don/.netscape
+	$U chown "$SYS" 100:10 /home/don/.MCOM-cache
+	$U chown "$SYS" 100:10 /home/don/.netscape
+	$U chmod "$SYS" 700 /home/don/.MCOM-cache
+	$U chmod "$SYS" 700 /home/don/.netscape
+	$U put "$SYS" "$HERE/home/.MCOM-preferences" /home/don/.MCOM-preferences --uid 100 --gid 10 --mode 644
+	for f in preferences preferences.js; do
+		$U put "$SYS" "$HERE/home/.netscape/$f" "/home/don/.netscape/$f" --uid 100 --gid 10 --mode 644
+	done
 	# bh: a bong drawn in bh.txt that the package fills from the hash below it, smokes with
 	# bubbles and empties, passed around UniPress Emacs sites as MockLisp (bh.ml) and ported to
 	# GNU Emacs Lisp (bh.el); from PieMenus/Emacs/site-archive. UniPress in ~/emacs, GNU in ~/gnuemacs.

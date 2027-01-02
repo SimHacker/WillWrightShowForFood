@@ -1,0 +1,50 @@
+recipe: probe-browser-firstrun
+about: >
+  A probe, saving nothing: what Netscape 1.0 and Navigator 4.61 write in don's home when their
+  first-run notices are answered (the licence, 1.0's disk cache notice), so build.sh can put those
+  files in place and no one has to click them again. Lists and prints them to ttya.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: "ls -la ~ > /dev/ttya; echo BEFORE-DONE > /dev/ttya"
+  - wait: { console: BEFORE-DONE, within: 60 }
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; netscape1 &
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [180, 621]
+    note: Accept
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [378, 524]
+    note: OK, the disk cache notice
+  - wait: 60
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [800, 14]
+    note: the top jet's title bar, to bring it over Navigator
+  - click: [800, 60]
+  - shell: sh
+  - shell: cd; echo ==1 > /dev/ttya; ls -la > /dev/ttya
+    note: short lines, each under SunOS's 256-character terminal line
+  - shell: "for f in .netscape*; do echo == $f; cat $f 2>&1 | head -80; done > /dev/ttya"
+  - shell: echo NS1-DONE > /dev/ttya
+  - wait: { console: NS1-DONE, within: 120 }
+  - shell: exit
+  - shell: netscape &
+  - wait: 300
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [170, 569]
+    note: Accept
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [800, 14]
+  - click: [800, 60]
+  - shell: sh
+  - shell: cd; echo ==4 > /dev/ttya; ls -la . .netscape > /dev/ttya 2>&1
+  - shell: "for f in .netscape/*; do echo == $f; head -120 $f; done > /dev/ttya 2>&1"
+  - shell: echo NS4-DONE > /dev/ttya
+  - wait: { console: NS4-DONE, within: 120 }
+  - shot: after

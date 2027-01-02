@@ -1,0 +1,29 @@
+recipe: probe-navigator-license
+about: >
+  A probe, saving nothing: how Navigator 4.61 records its licence accepted. On a fresh boot (with
+  Netscape 1.0's answers already in place), start Navigator, accept, tell it to exit over -remote
+  so it writes its preferences, and print preferences.js to ttya.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+  - shell: xset m 1 1; clear; netscape &
+  - wait: 300
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [170, 569]
+    note: Accept
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - click: [800, 14]
+  - click: [800, 60]
+  - shell: "netscape -remote 'xfeDoCommand(exit)'"
+  - wait: 90
+  - shell: sh
+  - shell: cd; ls -la .netscape > /dev/ttya 2>&1
+  - shell: "grep -i licen .netscape/preferences.js > /dev/ttya 2>&1"
+  - shell: echo NS4-DONE > /dev/ttya
+  - wait: { console: NS4-DONE, within: 120 }
+  - shot: after

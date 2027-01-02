@@ -1,0 +1,24 @@
+recipe: probe-browsers-ready
+about: >
+  A probe, saving nothing: on a fresh boot of the disk, Netscape 1.0 and Navigator 4.61 each open
+  straight at the machine's home page, with no licence to accept and no disk cache notice, since
+  build.sh home puts their first-run answers in don's home.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; netscape1 &
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - shot: netscape-1
+  - click: [800, 14]
+    note: the top jet's title bar, to bring it over Navigator
+  - click: [800, 60]
+  - shell: netscape &
+  - wait: 300
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - shot: netscape-4-61
