@@ -1604,7 +1604,20 @@
 									{#if typeof v === 'boolean'}
 										<input type="checkbox" checked={v} onchange={(e) => (setPath(space.world, path, e.currentTarget.checked), wake(), tick++)} />
 									{:else}
-										<input type="range" min={d.min} max={d.max} step={d.step} value={Number(v)} oninput={(e) => (setPath(space.world, path, Number(e.currentTarget.value)), wake())} />
+										{#if d.curve}
+											<!-- A curved slider: its position, 0 to 1, raised to the curve's power, spans the range, so small values get most of it. -->
+											{@const lo = d.min ?? 0}
+											{@const hi = d.max ?? 1}
+											<input type="range" min="0" max="1" step="0.001" value={Math.max(0, (Number(v) - lo) / (hi - lo)) ** (1 / d.curve)} oninput={(e) => {
+												const x = Number((lo + (hi - lo) * Number(e.currentTarget.value) ** d.curve).toPrecision(3));
+												setPath(space.world, path, x);
+												const o = e.currentTarget.nextElementSibling;
+												if (o) o.textContent = String(x);
+												wake();
+											}} />
+										{:else}
+											<input type="range" min={d.min} max={d.max} step={d.step} value={Number(v)} oninput={(e) => (setPath(space.world, path, Number(e.currentTarget.value)), wake())} />
+										{/if}
 										<output>{Number(Number(v).toPrecision(4))}</output>
 									{/if}
 								</label>

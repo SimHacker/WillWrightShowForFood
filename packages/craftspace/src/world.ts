@@ -65,8 +65,13 @@ export const WORLD_DEFAULTS: WorldParams = {
 	seed: 1
 };
 
-/** Each setting's meaning and range, for the sheet generated from them. Paths name nested values. */
-export const WORLD_SHEET: Record<string, { category: string; description: string; min?: number; max?: number; step?: number }> = {
+/**
+ * Each setting's meaning and range, for the sheet generated from them. Paths name nested values.
+ * `curve`, where given, is how its slider reaches its range: the slider's position (0 to 1) raised
+ * to that power, so a curve of 3 spends most of the slider on small values, for subtle settings,
+ * and still reaches the max at the top.
+ */
+export const WORLD_SHEET: Record<string, { category: string; description: string; min?: number; max?: number; step?: number; curve?: number }> = {
 	"gravity.x": { category: "Gravity", description: "The pull to the right (negative: to the left)", min: -2, max: 2, step: 0.01 },
 	"gravity.y": { category: "Gravity", description: "The pull down (negative: up)", min: -2, max: 2, step: 0.01 },
 	mass: { category: "Gravity", description: "How much more big things weigh than small ones", min: 0, max: 2, step: 0.05 },
@@ -77,7 +82,7 @@ export const WORLD_SHEET: Record<string, { category: string; description: string
 	"swirl.radius": { category: "Swirl", description: "How far the whirlpool reaches", min: 0, max: 5000, step: 10 },
 	"swirl.x": { category: "Swirl", description: "The whirlpool's center, across", min: -5000, max: 5000, step: 1 },
 	"swirl.y": { category: "Swirl", description: "The whirlpool's center, down", min: -5000, max: 5000, step: 1 },
-	fizz: { category: "Fizz", description: "The random jiggle on every thing", min: 0, max: 5, step: 0.05 },
+	fizz: { category: "Fizz", description: "The random jiggle on every thing", min: 0, max: 5, step: 0.001, curve: 3 },
 	"cards.from": { category: "Cards", description: "How big a picture is on screen, in pixels, when its card starts to open", min: 20, max: 600, step: 5 },
 	"cards.to": { category: "Cards", description: "How big it is when its card is all the way open", min: 40, max: 1200, step: 5 },
 	"cards.height": { category: "Cards", description: "How far a card opens, as a part of its full height", min: 0, max: 1.5, step: 0.05 },
