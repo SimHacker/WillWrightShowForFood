@@ -1,0 +1,4 @@
+# Proofread transcripts of seminar talks, by date: each talk's page in SeminarSpace links its
+# transcript beside its video (seminarspace.py). YouTube has no link that opens its own transcript
+# panel, so these are ours, in git.
+'1996-04-26': https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md

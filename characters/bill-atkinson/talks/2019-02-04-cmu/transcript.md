@@ -16,7 +16,7 @@ video at that moment. Where a word could not be made out it is marked [unclear].
 
 ## Introduction
 
-[0:00:10](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=10s) **Brad Myers:** So, I'm delighted to introduce our first guest speaker, Bill Atkinson.
+<a id="t-10"></a>[0:00:10](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=10s) **Brad Myers:** So, I'm delighted to introduce our first guest speaker, Bill Atkinson.
 He is widely known as an amazing implementer, who managed to get all the Macintosh code actually
 to work on the tiny machines they had at the time, and for implementing MacPaint and other
 fundamental original Lisa and Macintosh systems and applications. He's also well known as the
@@ -31,7 +31,7 @@ So, I'm delighted to welcome Bill Atkinson.
 
 ## Real users
 
-[0:01:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=87s) **Bill Atkinson:** Thank you. Well, so this is a class on user interaction, right?
+<a id="t-87"></a>[0:01:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=87s) **Bill Atkinson:** Thank you. Well, so this is a class on user interaction, right?
 
 **Brad Myers:** Yeah.
 
@@ -42,7 +42,7 @@ software, and they don't quite see it the same way you do. And the mistakes that
 really what allow you to make it better.
 
 If I have to give one strong piece of advice to any user interface designer, or any software
-designer, it's: get some real users in there and try it. [0:02:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=138s) It's kind of humbling, because
+designer, it's: get some real users in there and try it. <a id="t-138"></a>[0:02:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=138s) It's kind of humbling, because
 you'll find that your great ideas, people didn't see them the same way.
 
 ## The polaroids
@@ -53,7 +53,7 @@ at my home, and in order to show the work I'd been doing, I'd have to take a pic
 in to Apple and show it to my friends there. And so the Polaroids sort of accidentally ended up
 documenting some of our blundering into the user interface.
 
-[0:03:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=183s) So you can see them a little better, I put them in a window here, and I can share this.
+<a id="t-183"></a>[0:03:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=183s) So you can see them a little better, I put them in a window here, and I can share this.
 
 ## A bitmap display
 
@@ -67,18 +67,18 @@ a W, and that meant it was pretty awkward to look at. So with the Lisa, we decid
 bitmap display, where each pixel on the display was represented by a bit in memory. And so, in
 order to actually draw characters, you would have to set and clear a lot of pixels.
 
-[0:04:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=258s) This is an example of one of the first fonts that we used. I made this by hand. It's a
+<a id="t-258"></a>[0:04:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=258s) This is an example of one of the first fonts that we used. I made this by hand. It's a
 variable-width font, which was sort of new to us, compared to what we had before with the
 character-oriented ROMs.
 
 ## Softkeys
 
-[0:04:51](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=291s) The first user interface on the Lisa had 25 lines of text, with softkeys at the bottom.
+<a id="t-291"></a>[0:04:51](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=291s) The first user interface on the Lisa had 25 lines of text, with softkeys at the bottom.
 These things at the bottom of the screen here: there are ten little places where you can put a
 label. They corresponded to unlabeled keys on the top of the keyboard, that sort of lined up with
 the screen there. And you would press one of these softkeys to perform some function.
 
-[0:05:09](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=309s) We played around with this a while and found that it was very error-prone. In order to
+<a id="t-309"></a>[0:05:09](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=309s) We played around with this a while and found that it was very error-prone. In order to
 do a real application, you would need more than just ten commands. And so when you touched one of
 them, that would relabel the others. And people didn't stop to read the relabeling. They would
 just go tap this, and tap that, and tap that. So it was very, very error-prone. A lot of times
@@ -88,7 +88,7 @@ with the softkeys for very long.
 ## A white background
 
 Another issue: on the Apple II we always used a black background with white characters, or on
-some of the monitors green, but basically a black background and white characters. [0:06:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=362s) And
+some of the monitors green, but basically a black background and white characters. <a id="t-362"></a>[0:06:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=362s) And
 we wanted to do graphics on the Lisa. My argument was that it's okay to have text go negative,
 because you're always going to print on white paper. Nobody's going to print on black paper with
 white ink. So text could be displayed on the screen as white and then printed as black. But that
@@ -100,7 +100,7 @@ require a faster refresh of the screen, and a shorter-persistence phosphor so it
 as you scrolled. All of that was going to require faster RAM to display it, and it was going to
 raise the cost of things.
 
-[0:07:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=425s) Ultimately, Steve Jobs made the call. He listened to my argument that you didn't want
+<a id="t-425"></a>[0:07:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=425s) Ultimately, Steve Jobs made the call. He listened to my argument that you didn't want
 photographs to go negative, so we ended up with a white background instead of a black one.
 
 ## Scan line pointers
@@ -109,7 +109,7 @@ The initial design had scan line pointers. We were worried about how slow scroll
 be. So the memory for each scan line was read out indirectly, through a table. The table said,
 where do you get the memory for the first line? Where do you get the memory for the next line?
 That would allow us, simply by overwriting the scan line pointers, to scroll things up.
-[0:07:58](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=478s) But of course these were never used, because we went to windows.
+<a id="t-478"></a>[0:07:58](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=478s) But of course these were never used, because we went to windows.
 
 ## Windows
 
@@ -122,7 +122,7 @@ One thing you might notice here: there's one font that's a normal size, that I m
 the other fonts are kind of stretched vertically. The pixels on the Lisa were actually half again
 as tall as they were wide, which was a bad idea, but we didn't realize it at the time. We thought
 this was a good way to have more resolution in X, and we didn't need quite as much in Y.
-[0:09:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=543s) But later we found that having the resolution the same, what we called square pixels,
+<a id="t-543"></a>[0:09:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=543s) But later we found that having the resolution the same, what we called square pixels,
 was a better idea.
 
 ## Pop-up menus
@@ -132,19 +132,19 @@ about the Smalltalk system, they had something called a pop-up menu. You can see
 It says edit, font, save, cut, paste. But one of the problems, as we started thinking about using
 something like this: a real application doesn't just have five commands.
 
-[0:09:40](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=580s) Here's a version where we tried to kind of merge the two. Here we've got windows, and
+<a id="t-580"></a>[0:09:40](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=580s) Here's a version where we tried to kind of merge the two. Here we've got windows, and
 some softkeys at the bottom. These softkey titles would change. It took us a little while to let
 go of the softkeys.
 
 ## Thing and place
 
-[0:09:58](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=598s) Here's an example of something we came up with, I think while we were working on the
+<a id="t-598"></a>[0:09:58](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=598s) Here's an example of something we came up with, I think while we were working on the
 Lisa applications: the notion of thing and place. Let's say you want to move some text from one
 place to another. You would select a range of text, and up here is the thing, that's what's
 selected. And over here, this arrow here, that's the place. You would click there, and then you
 would choose a command saying move. Move the thing to the place.
 
-[0:10:34](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=634s) Well, then user testing came in. How we did user testing was with a half-silvered mirror
+<a id="t-634"></a>[0:10:34](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=634s) Well, then user testing came in. How we did user testing was with a half-silvered mirror
 and spouses. Spouses of Apple employees were under non-disclosure, but they didn't know how the
 software worked, so they were better naive testers. What we found is that people didn't get thing
 and place.
@@ -154,7 +154,7 @@ document, you actually say, "I am at a certain place in the document. I want to 
 the document." But you couldn't be two places at once. So thing and place clashed with the way
 that people perceive their location in a document.
 
-[0:11:25](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=685s) We ended up giving up on that, and having just the selection, and you'd use cut and
+<a id="t-685"></a>[0:11:25](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=685s) We ended up giving up on that, and having just the selection, and you'd use cut and
 paste instead of a move. Well, that was kind of bad, because right after the cut, the stuff is
 gone. It's a little scary. Then you go to paste it, and it comes back. We thought maybe thing and
 place would be more reassuring, but it just didn't match the way people thought about being
@@ -166,7 +166,7 @@ of this window.
 
 ## The first scroll bar
 
-[0:12:13](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=733s) Here's our first scroll bar. We figured you have to be able to get up and down in a
+<a id="t-733"></a>[0:12:13](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=733s) Here's our first scroll bar. We figured you have to be able to get up and down in a
 document, to the later parts, when you can't see everything. And our first scroll bar looked like
 this. I'll tell you more about scroll bars later. But notice we still have one menu across the
 bottom. If you touched the edit part, the title of this menu, it would give you a choice of other
@@ -174,7 +174,7 @@ titles, and you could choose one of those. Instead of edit, it might be file.
 
 ## Folders and documents
 
-[0:12:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=775s) Here we went to a different kind of selection, that really blacked it out. [0:13:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=785s) And
+<a id="t-775"></a>[0:12:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=775s) Here we went to a different kind of selection, that really blacked it out. <a id="t-785"></a>[0:13:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=785s) And
 I might mention that these all have tabs at the top. We were kind of confused about the
 difference between a folder and a document. Today we think of a document as having some words on
 it, or numbers, or whatever; it's the paper equivalent. And a folder is a container that you don't
@@ -187,7 +187,7 @@ us a while to realize that folders were separate from documents.
 
 Notice that our cursor is an arrow. One of the problems we had: when you wanted to type some new
 text, let's say insert some text between a couple of characters, did you select the character
-that was after where you wanted to type, or the one before? [0:14:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=844s) There was confusion about
+that was after where you wanted to type, or the one before? <a id="t-844"></a>[0:14:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=844s) There was confusion about
 that.
 
 Selecting characters was sort of a natural fallout from the old character generator ROMs. On a
@@ -196,12 +196,12 @@ in inverse video, or blinking. But we actually wanted to be able to select betwe
 
 ## A proportional scroll bar, and the waste basket
 
-[0:14:28](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=868s) Here's text selection, and the scroll bar. Here we went to a scroll bar that was
+<a id="t-868"></a>[0:14:28](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=868s) Here's text selection, and the scroll bar. Here we went to a scroll bar that was
 proportional, where the thumb was proportional to the portion of the document that was showing.
 In this case, about 70% of the document is visible, and there's only a little more down here, so
 it showed like that.
 
-[0:14:54](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=894s) Our experiments with users were that they didn't get that it was an affordance you
+<a id="t-894"></a>[0:14:54](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=894s) Our experiments with users were that they didn't get that it was an affordance you
 could touch. It was just this empty space, and they would click over here, but they wouldn't have
 any idea that this was something you could click on. We also added arrows, for moving a little up
 or a little down, or a little left or a little right.
@@ -214,14 +214,14 @@ Here's the title, and then cut, paste, do, undo.
 
 ## The I-beam, and one button
 
-[0:15:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=943s) We went back, because people didn't see the scroll bars as an affordance, to a
+<a id="t-943"></a>[0:15:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=943s) We went back, because people didn't see the scroll bars as an affordance, to a
 non-proportional scroll box here. This is the thing you touch and drag if you want to scroll, and
 it's no longer proportional to the portion of the text that's visible.
 
 We even tried an I-beam cursor. I don't know if you can see this very well on the video, but the
 cursor, instead of being an arrow that points at a character, is this I-beam shape that
 encouraged people to point between characters. So if you want to do an insertion, you know where
-to click to make the selection be between two characters. [0:16:34](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s) So we called that an I-beam
+to click to make the selection be between two characters. <a id="t-994"></a>[0:16:34](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=994s) So we called that an I-beam
 cursor.
 
 We had a lot of discussions about how many buttons should be on the mouse. One of the discussions
@@ -232,7 +232,7 @@ that we needed to have a pointing device in the box, guaranteed, so that we coul
 that counted on it. We didn't want to have to write a graphics editor that might have to work
 only with cursor keys.
 
-[0:17:19](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1039s) So we committed to having a mouse. We checked out tablets, and we checked out touch, and
+<a id="t-1039"></a>[0:17:19](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1039s) So we committed to having a mouse. We checked out tablets, and we checked out touch, and
 touch systems really didn't work at all at that time. They didn't have anything like we have on an
 iPad now, with a very gentle touch. Back then you had to really press, and you couldn't drag. It
 was not really usable. So we went with a mouse.
@@ -240,7 +240,7 @@ was not really usable. So we went with a mouse.
 But we had to do a lot of discussion about how many buttons should be on it. Some of the mice that
 we'd seen from Xerox PARC had three buttons. So we went through a little experiment: what if we
 were to put labels on the buttons? What does this button mean? Well, obviously the first one would
-be select. [0:18:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1084s) The next one, maybe option, and for the next one, every app had something
+be select. <a id="t-1084"></a>[0:18:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1084s) The next one, maybe option, and for the next one, every app had something
 different it would do with it.
 
 And then we tried user testing with this. What we found is that as long as you had more than one
@@ -255,14 +255,14 @@ click, which is a bad design.
 
 ## The desktop, and menus at the top of the window
 
-[0:18:59](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1139s) Here's an example of our first things on the desktop. These titles here, and the little
+<a id="t-1139"></a>[0:18:59](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1139s) Here's an example of our first things on the desktop. These titles here, and the little
 tab on the folder, or document, as we were confused about the difference. If you touched it, it
 would zoom down to be just a little thing there, so you could open it and close it. Still the
 menus across the bottom here.
 
-[0:19:24](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1164s) Now we moved the menus up toward the top. And again, these now are titles of menus, and
+<a id="t-1164"></a>[0:19:24](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1164s) Now we moved the menus up toward the top. And again, these now are titles of menus, and
 these are the items. Whereas in the previous one, edit over here was the title, and each of these
-was an item. [0:19:47](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1187s) I think of it as kind of like contextual pop-ups, that depended on where
+was an item. <a id="t-1187"></a>[0:19:47](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1187s) I think of it as kind of like contextual pop-ups, that depended on where
 you clicked. You click on find, you get these choices. You click on ruler, you get those choices.
 Or you click on edit, you get some other choices. So this was the first drop-down menus.
 
@@ -275,7 +275,7 @@ little. They'd stab at this, pull it out just a little, and let go. And that wou
 as: I want to make the window only this big, just this little corner.
 
 So people would double click, or click and slash a little bit on this thing, and the window would
-go away. [0:20:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1257s) And it felt to them like they'd broken it, because it looked like a television
+go away. <a id="t-1257"></a>[0:20:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1257s) And it felt to them like they'd broken it, because it looked like a television
 used to look when you turned off the power, and it kind of zoomed down. So putting the grow icon
 up there was kind of a bad idea. That didn't work so well.
 
@@ -291,7 +291,7 @@ language?
 **Bill Atkinson:** No, no. Most of these are implemented in Pascal, running on an Apple II that's
 driving the Lisa display. The character drawing had to be done in assembly language to make it
 efficient enough. Without optimized assembly language, we couldn't have afforded to do a graphical
-user interface. It would be hundreds of times too slow. [0:21:56](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1316s) So that had to be done in
+user interface. It would be hundreds of times too slow. <a id="t-1316"></a>[0:21:56](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1316s) So that had to be done in
 low-level code.
 
 I wrote the QuickDraw graphics primitives, that drew proportionally spaced characters, drew lines,
@@ -303,7 +303,7 @@ were written in assembly language.
 **Student:** And to do these prototypes, you had to just write them on paper? You didn't have
 anything to help prototype?
 
-**Bill Atkinson:** You mean like prototyping software? [0:22:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1363s) No, those things didn't exist
+**Bill Atkinson:** You mean like prototyping software? <a id="t-1363"></a>[0:22:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1363s) No, those things didn't exist
 back then.
 
 **Student:** Right.
@@ -323,7 +323,7 @@ come up with a new one, how do you tell your teammates that this might work?
 
 **Bill Atkinson:** Did you hear?
 
-[0:23:25](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1405s) **Brad Myers:** Something about, if you come up with a change, how would you tell your
+<a id="t-1405"></a>[0:23:25](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1405s) **Brad Myers:** Something about, if you come up with a change, how would you tell your
 teammates? And also, where did you get inspiration for your ideas?
 
 **Bill Atkinson:** I just tried stuff. It wasn't rocket science. It was just, well, this isn't
@@ -331,7 +331,7 @@ working, let's try something else. I'll give you an example of that, okay? This 
 later, when we had actual text editing and things like that. We had a place where we would put up
 a dialog that would say "Do It" or "Cancel". And we'd give somebody a document and say, "Here,
 edit this and save it." And they'd get to the point where they're supposed to choose Do It.
-[0:24:16](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1456s) And they'd look a little miffed.
+<a id="t-1456"></a>[0:24:16](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1456s) And they'd look a little miffed.
 
 Maybe I'll switch back to me now. They'd look a little miffed, and then hit Cancel. And we saw
 that several times, with different people. We had a video camera in the ceiling on the keyboard
@@ -343,7 +343,7 @@ something than just what they did.
 When we saw people looking a little miffed and then hitting Cancel instead of Do It, we turned up
 the volume, played it back, and what's this? "Dolt? I'm no dolt." So they hit Cancel.
 
-[0:25:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1511s) We knew that it said D-O, uppercase I-T. They read it as D-O, lowercase L-T. We couldn't
+<a id="t-1511"></a>[0:25:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1511s) We knew that it said D-O, uppercase I-T. They read it as D-O, lowercase L-T. We couldn't
 possibly read it as dolt, because we already knew what it meant. It was Do It. To them, it read as
 dolt. So what we had to do was change it to OK and Cancel. We didn't like OK, because it's an
 abbreviation and a colloquialism.
@@ -352,7 +352,7 @@ So, you're asking where these ideas come from? User testing. When a user doesn't
 okay, three different people interpreted that as dolt, so we can't use dolt. I thought about
 putting a few more spaces between the Do and the It, but we ended up going with OK and Cancel.
 
-Years later, I would say it would have been much better to write Save and Cancel. [0:26:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1562s) Right?
+Years later, I would say it would have been much better to write Save and Cancel. <a id="t-1562"></a>[0:26:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1562s) Right?
 Have verbs that say what you want to do, not Do It and not OK. OK, what? The reason is that when
 you have a dialog with some text there, and then a yes and a no kind of thing, they don't read
 the text. It's small, they're in a hurry, they just want to go for the buttons. So the buttons
@@ -364,7 +364,7 @@ seeing what works. I'm going to go back to sharing the Polaroids.
 
 ## Rounded folder tabs
 
-[0:26:50](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1610s) We went to rounded corners on the folder tabs, to make them look more like folders. We
+<a id="t-1610"></a>[0:26:50](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1610s) We went to rounded corners on the folder tabs, to make them look more like folders. We
 were still confused about the difference between a document and a folder. When you had folders
 related to the one you were in, they would highlight also. And you could double click on a tab to
 open or close it.
@@ -372,7 +372,7 @@ open or close it.
 Now, instead of open and close going to little tabs over on the right, we had them close down to
 the bottom of the screen, as though it was a little filing drawer, a filing cabinet. You could
 double click, or later we made it so you could drag this down there, and it would position itself
-there. [0:27:32](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1652s) You could click on a tab to open or close it. And we still had these drop-down
+there. <a id="t-1652"></a>[0:27:32](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1652s) You could click on a tab to open or close it. And we still had these drop-down
 menus attached to the window, and the grow icon was here, and still a problem.
 
 ## Menus at the top of the screen
@@ -383,7 +383,7 @@ menus. And if the window is near the bottom, how are you going to show all the i
 menu?
 
 Well, I tried moving the menus to the top of the screen, and everybody complained. They said, "Oh,
-this is terrible, it's too far away. [0:28:19](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1699s) It'll be hard to reach. Your cursor is close to
+this is terrible, it's too far away. <a id="t-1699"></a>[0:28:19](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1699s) It'll be hard to reach. Your cursor is close to
 where you're typing, and now you've got to reach all the way up to the top of the screen."
 
 So to make that work, we introduced mouse scaling. The millimeters of movement on the table and
@@ -392,7 +392,7 @@ depending on how quickly you moved. If you moved quickly, it would move more mil
 screen than it did on the table, to get up there. Well, people complained: "Oh, that'll be
 terrible. The mouse will fall off the table. It'll get out of sync."
 
-[0:29:01](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1741s) There's another thing we did. I believe the mouse cursor used to wrap. If you brought it
+<a id="t-1741"></a>[0:29:01](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1741s) There's another thing we did. I believe the mouse cursor used to wrap. If you brought it
 up to the top and kept going up, it would wrap around to the bottom, which was very computer geeky,
 and not something people understood. I said we have to pin it at the top, so when it gets to the
 top of the screen, more movement doesn't wrap it around, but just keeps it at the top.
@@ -402,7 +402,7 @@ mouse is going to get out of sync, and eventually it's going to fall off the tab
 true, every so often you do have to pick up a mouse and recenter it. That happens.
 
 But with the menus at the top of the screen, we guaranteed the full width, and guaranteed the full
-height for items. [0:29:49](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1789s) And another thing happened. There's a kinesthetic memory of where
+height for items. <a id="t-1789"></a>[0:29:49](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1789s) And another thing happened. There's a kinesthetic memory of where
 something is. "Oh, the file menu is over here." Even before you really remember what command you're
 looking for, you've started moving in that direction already. Your kinesthetic memory was
 leveraged there, and that could really only be done by having the menus at the top of the whole
@@ -416,7 +416,7 @@ would have to search every branch of before I could find out what my choices wer
 
 ## The grow icon to the corner, and both scroll bars
 
-[0:30:53](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1853s) At the same time, we also moved the grow icon. Instead of being next to the folder tab,
+<a id="t-1853"></a>[0:30:53](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1853s) At the same time, we also moved the grow icon. Instead of being next to the folder tab,
 we moved it down to the bottom right. Now if you made a little movement, it only made a little
 change in the folder. No little movement would suddenly make the folder zip down to a teeny little
 size.
@@ -425,7 +425,7 @@ But it also meant that we had to have both scroll bars. Many apps didn't feel li
 horizontal scroll bar; most of them felt they needed a vertical one. But we required both, and if
 it wasn't scrollable, we would just have it grayed out. Like this one: it doesn't have any scrolling
 horizontally, so there's a little white box here, and the affordance for moving the scroll is
-missing. [0:31:36](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1896s) But that gave us a place in the corner that was guaranteed, and that's where we
+missing. <a id="t-1896"></a>[0:31:36](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1896s) But that gave us a place in the corner that was guaranteed, and that's where we
 moved the grow icon to.
 
 **Student:** That's why you moved it to the right side?
@@ -439,7 +439,7 @@ computer.
 **Brad Myers:** I've heard all sorts of other stories of why the scroll bar was on the right
 instead of the left, but that's interesting, that that was the real reason.
 
-[0:32:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1946s) **Bill Atkinson:** The real reason is so we'd have a place to put the grow icon.
+<a id="t-1946"></a>[0:32:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1946s) **Bill Atkinson:** The real reason is so we'd have a place to put the grow icon.
 [laughter]
 
 ## Which way the arrows go
@@ -450,7 +450,7 @@ There's an argument for pressing a down arrow, to move my point of view down. Bu
 the document has to slide up. So there's also an argument for pressing an up arrow, to make the
 document move up. So we were curious which would be more obvious to users.
 
-[0:33:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1991s) Initially, these arrows were together. In this picture you're seeing an arrow at the
+<a id="t-1991"></a>[0:33:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=1991s) Initially, these arrows were together. In this picture you're seeing an arrow at the
 bottom and an arrow at the top, but they were right next to each other, because then if you
 overshot a little, you could just reach back a little. We did some user testing with the
 half-silvered mirror again. We asked people to show us what was later in the document, and we just
@@ -458,7 +458,7 @@ looked to see which arrow they went for. And it wasn't even 60/40. It was 50/50 
 for the up arrow or the down arrow.
 
 It wasn't until we moved the arrows apart from each other, this one down here and this one way up
-here, that they never made a mistake. [0:33:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2037s) The location of the arrows mattered, not the
+here, that they never made a mistake. <a id="t-2037"></a>[0:33:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2037s) The location of the arrows mattered, not the
 direction of the arrows.
 
 This had some bearing on keys on the keyboard too, where an up or a down arrow does something. We
@@ -468,15 +468,15 @@ later, when the iPad came out, where you are physically scrubbing the surface wi
 that it became obvious that seeing what's later in the document should be a push up, instead of
 pointing down.
 
-[0:34:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2082s) So even when you do user testing, you have to keep doing the user testing when the
+<a id="t-2082"></a>[0:34:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2082s) So even when you do user testing, you have to keep doing the user testing when the
 conditions change. When you're working on a tablet, where you're stroking it with your finger,
 stroking up and having the document move down was just backwards. It broke the tactile feel.
 
 ## The first dialog box
 
-[0:35:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2105s) Here was the first dialog box, this thing across the whole width of the screen that pops
+<a id="t-2105"></a>[0:35:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2105s) Here was the first dialog box, this thing across the whole width of the screen that pops
 down there. A dialog box was for when you needed further parameters to something. I want to choose
-a color for the text, say: [0:35:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2126s) you've got to show which color. Well, we don't have color on
+a color for the text, say: <a id="t-2126"></a>[0:35:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2126s) you've got to show which color. Well, we don't have color on
 this display, but something like that.
 
 The Lisa had dialog boxes that went the full width. We made that a little more polished when it
@@ -488,7 +488,7 @@ the choices and some yes and no buttons.
 
 ## Rounded corners, and SketchPad
 
-[0:36:15](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s) We tried putting rounded corners and shadows on the pull-down menus, and we ended up
+<a id="t-2175"></a>[0:36:15](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2175s) We tried putting rounded corners and shadows on the pull-down menus, and we ended up
 backing off from that. One of the things that happened is when you had graphical menus. These are
 texture patterns, and this is SketchPad, a prototype of what became MacPaint. You would choose one
 of these texture patterns from one of the pull-down menus here, and we've got a problem: the
@@ -497,7 +497,7 @@ not to be so intrusive, so we backed off from the rounded corners.
 
 ## The tray
 
-[0:37:06](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2226s) At one point we tried something called the tray. When you have multiple documents that
+<a id="t-2226"></a>[0:37:06](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2226s) At one point we tried something called the tray. When you have multiple documents that
 you're working with, how do you quickly get back and forth between them? In the title here, this
 is SketchPad, and there's a little icon of a tray. You touch that, and it would minimize. This is
 basically what later became minimize to the Dock.
@@ -506,7 +506,7 @@ It was available from this one little area here, the tray. Things that were out,
 would show with a check mark on them. Those that weren't open, you could still pick: you want the
 calendar, touch it, and the calendar would come up.
 
-[0:37:52](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2272s) And here's one of the names the clipboard went through. The clipboard was the scrap for a
+<a id="t-2272"></a>[0:37:52](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2272s) And here's one of the names the clipboard went through. The clipboard was the scrap for a
 while. The wastebasket, the scrap: various names for this place to put the visible appearance of
 the results of a cut or a copy. And we used the tray instead of having these tabs on the desktop.
 It didn't last very long.
@@ -514,7 +514,7 @@ It didn't last very long.
 ## No modes, and the tool palette
 
 Now, very often dogma gets in the way of common sense, and I'll give you an example of that. Larry
-Tesler had a license plate: "NO MODES". [0:38:40](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2320s) Well, generally that's a good idea. In a word
+Tesler had a license plate: "NO MODES". <a id="t-2320"></a>[0:38:40](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2320s) Well, generally that's a good idea. In a word
 processor, it's better to just select some text and then say delete it, or make it bold, than to
 get into a deletion mode and run over the text with a machine gun, where whatever you move your
 cursor over is deleted. That would be a deletion mode. And we were trying to avoid modes.
@@ -526,7 +526,7 @@ rectangle and say put a line in it, or put a rectangle in it.
 
 So I came in one day and I said, you know, this is just brain dead. If you're drawing something,
 you first pick up a crayon, or a Sharpie, or a pencil, or an eraser, and then you do a bunch of
-stuff with that eraser. [0:39:44](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2384s) So you'd need to be in a mode. I thought the creation tool in
+stuff with that eraser. <a id="t-2384"></a>[0:39:44](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2384s) So you'd need to be in a mode. I thought the creation tool in
 graphics editing needed to be in a mode. But we wanted that mode to be in front of your face, so it
 wouldn't be confusing.
 
@@ -535,7 +535,7 @@ into horizontal lines, and now anything you did with the mouse would make a hori
 into diagonal lines and make diagonal lines, or dip into rectangles, or dip in and make text.
 
 I brought this in to the Lisa team, sat down in front of Rod Perkins, and had him just try some
-stuff. Here, use this: dip and draw, dip and drag. [0:40:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2427s) While you were dragging out a
+stuff. Here, use this: dip and draw, dip and drag. <a id="t-2427"></a>[0:40:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2427s) While you were dragging out a
 rectangle, you were seeing the rectangle. While you were dragging out a line, you were seeing the
 line. It did require that you be in a mode, but that mode was made visible by the tool palette,
 which highlighted the one you were in.
@@ -543,7 +543,7 @@ which highlighted the one you were in.
 And the reaction was a lot of forehead slapping. Duh, of course, right? People gathered around;
 maybe 20 people were gathered around looking at this. Yeah, of course. We realized that our dogma
 about no modes was making us blind. We were letting the dogma of no modes keep us from designing in
-a straightforward fashion. [0:41:29](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2489s) So being in a mode for the graphics creation stroke was the
+a straightforward fashion. <a id="t-2489"></a>[0:41:29](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2489s) So being in a mode for the graphics creation stroke was the
 right way to do it.
 
 ## The filer, and Rosing's Rascals
@@ -554,14 +554,14 @@ hustling to get out the door. This project was taking too long. At a certain poi
 down. We weren't supposed to make any changes to the software, no feature changes: just fix the
 damn bugs and get it out the door.
 
-[0:42:16](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2536s) And Dan Keller was working on the desktop manager. He came to me and said, "We have a
+<a id="t-2536"></a>[0:42:16](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2536s) And Dan Keller was working on the desktop manager. He came to me and said, "We have a
 problem here. People don't understand this." What we had, we called the twenty questions filer. If
 you wanted to move a document from one floppy to another, you'd have to go through this text-only
 hierarchical list of choices.
 
 Let me switch over to me for a minute here. Okay, can you see me now? So, you'd have to type in
 what disk it was in, what folder it was in, and which document, and that would be the source. And
-then you'd do the same thing for the destination. [0:43:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2582s) Where did you want to put it?
+then you'd do the same thing for the destination. <a id="t-2582"></a>[0:43:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2582s) Where did you want to put it?
 
 And Dan said, "We have to do something better than that, something people can understand more
 easily." He came to me, and we started a skunkworks project. We got Wayne Rosing, who was the
@@ -573,7 +573,7 @@ we came in with a drag-and-drop interface for moving files around.
 
 ## Filer ideas
 
-[0:43:48](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2628s) Here were some of the original ideas about it. We said, well, what are the things we need
+<a id="t-2628"></a>[0:43:48](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2628s) Here were some of the original ideas about it. We said, well, what are the things we need
 to deal with? We need to deal with file drawers, and the tray we had, and tools. That's what we
 call applications now. I didn't like "application", because it sounded like an application of
 paint. I would have called it a software tool, or a software program, but Larry Tesler got the say
@@ -583,7 +583,7 @@ put documents into.
 
 ## The exploded view
 
-[0:44:30](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2670s) And then one of the first prototypes. This is just made in the graphics editor, so I
+<a id="t-2670"></a>[0:44:30](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2670s) And then one of the first prototypes. This is just made in the graphics editor, so I
 didn't write any code for this, but this is in the Lisa graphics editor, which now had a tool
 palette. I drew one window here that showed one level of the hierarchy. When you selected this
 folder that says Jef Raskin, it says exploded view of folder Jef Raskin. This one below is looking
@@ -591,7 +591,7 @@ at the contents of the one above.
 
 It's kind of like what later became, what do they call it, column view? It's kind of one level of
 the column view. If you touched something here, that would move to the top, and you'd see more of
-what's in there. [0:45:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2718s) This was just sketched out in the graphics editor as an idea. I didn't
+what's in there. <a id="t-2718"></a>[0:45:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2718s) This was just sketched out in the graphics editor as an idea. I didn't
 really make it.
 
 ## Icons on the desktop, and the trash can
@@ -607,7 +607,7 @@ I had to add something to QuickDraw, a new primitive, which was an icon. An icon
 that was the data, and another pixel map that was the mask, that says what's opaque and what's not
 opaque: what's part of this, and what should show through.
 
-[0:46:29](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2789s) And here was my first sketched trash can, which had junk lying on the side. When it had
+<a id="t-2789"></a>[0:46:29](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2789s) And here was my first sketched trash can, which had junk lying on the side. When it had
 stuff in it, the lid was ajar, and one version even had animated flies, but that was pretty quickly
 sanitized out. We wanted people in an office to use this thing, so we were afraid of offending them
 with the animated flies.
@@ -618,7 +618,7 @@ diskette, or you could shrink that diskette down and drag it somewhere else.
 
 ## Double click, and overlapping windows of icons
 
-[0:47:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2838s) Here's an example of the hierarchy, and this is where we introduced the double click.
+<a id="t-2838"></a>[0:47:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2838s) Here's an example of the hierarchy, and this is where we introduced the double click.
 Double click on filer source, and a new window would come out that has the contents of that. And
 now we're using overlapping windows here, and can go as deep as we want. We've got icons on the
 desktop.
@@ -626,7 +626,7 @@ desktop.
 All of this work happened in less than two weeks. And when we brought it in to show, Wayne Rosing
 had made t-shirts for each of us that said "Rosing's Rascals". The t-shirts were his way of saying:
 I sanctioned this work; don't everybody else get ideas of making big user interface changes.
-[0:48:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2885s) But we were allowed to make this change. This happened less than six months before the
+<a id="t-2885"></a>[0:48:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2885s) But we were allowed to make this change. This happened less than six months before the
 Lisa shipped. It wasn't going to have drag-and-drop filing; that got added late.
 
 It wasn't until years later that somebody told me, "Oh, by the way, the Xerox Star didn't do drag
@@ -636,14 +636,14 @@ empowering.
 ## Regions
 
 When we visited Xerox PARC and saw a demo of the Smalltalk system, we saw overlapping windows.
-[0:48:49](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2929s) And I think I didn't look carefully enough, because I thought I saw them drawing into a
+<a id="t-2929"></a>[0:48:49](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2929s) And I think I didn't look carefully enough, because I thought I saw them drawing into a
 non-rectangular area. When you have multiple overlapping windows, one window might occlude another,
 leaving this part that needs to be drawn into. What they were actually doing was redrawing this
 whole rectangle, and then redrawing this whole rectangle, so there was a lot of flickering going
 on. But I didn't know that. I guess I didn't pay good enough attention. I thought they were
 efficiently drawing into a non-rectangular area, this L-shape here.
 
-[0:49:32](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2972s) So I figured out how to do that, and it was a hundred times faster than what the SIGGRAPH
+<a id="t-2972"></a>[0:49:32](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=2972s) So I figured out how to do that, and it was a hundred times faster than what the SIGGRAPH
 Core graphics system could do with polygon clipping. I worked out a new scheme called regions. And
 of course there's a story about that: I was in a car accident, bumped my head and got retrograde
 amnesia, and Steve Jobs came to the hospital, and the first thing I said was, "Don't worry, I still
@@ -654,7 +654,7 @@ people buzzing around talking, and I needed focus. So I wrote my code at home an
 to show others. I met with other people, but I couldn't actually write code while people were
 walking around.
 
-[0:50:21](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3021s) So I was the only one who worked on QuickDraw. And in order to do the overlapping
+<a id="t-3021"></a>[0:50:21](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3021s) So I was the only one who worked on QuickDraw. And in order to do the overlapping
 windows, I ended up having to write the window manager, the event manager and the menu manager,
 because the window manager has to work in tandem with the graphics to do the right clipping to
 these L-shapes.
@@ -664,7 +664,7 @@ still covered?
 
 **Bill Atkinson:** I can't quite hear your question.
 
-**Student:** [0:51:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3064s) Drawing graphics in the windows while they were still covered.
+**Student:** <a id="t-3064"></a>[0:51:04](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3064s) Drawing graphics in the windows while they were still covered.
 
 **Bill Atkinson:** Yes, they did, and I did that using the region clipping. I made it so you could
 draw into a window behind, that only had a piece of it showing. The apps didn't know about the
@@ -673,7 +673,7 @@ that window. Each window had what was called a vis region, as well as a clipping
 app could use for its own purposes. And QuickDraw would make sure that the app couldn't get out of
 its window.
 
-**Student:** [0:51:47](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3107s) Cool.
+**Student:** <a id="t-3107"></a>[0:51:47](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3107s) Cool.
 
 ## Command keys, and Doug Engelbart
 
@@ -684,7 +684,7 @@ its window.
 **Bill Atkinson:** Oh, yeah. How did we end up with cut, copy, paste? We have undo, cut, copy,
 paste on Z, X, C, V. Initially, we were going to have cut, paste, copy, undo and redo keys on the
 keyboard, hard keys. We ended up backing off from that, and we wanted to make them accessible.
-[0:52:37](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3157s) At first, all the commands were available only from the pull-down menus.
+<a id="t-3157"></a>[0:52:37](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3157s) At first, all the commands were available only from the pull-down menus.
 
 And I went to visit Doug Engelbart, and he showed me his Augment system. This is a system designed
 for professional knowledge workers, and it didn't matter that it took years to learn how to use it.
@@ -692,7 +692,7 @@ It gave them power. And he said, "As you're working on this user-friendly system
 your desire to make it usable by somebody just walking up to it, to not lock out the power user.
 When somebody gets proficient at using this thing, you don't want to slow them down."
 
-As an example, he said, "Look how hard it is to learn to ride a bicycle. [0:53:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3207s) But it's worth
+As an example, he said, "Look how hard it is to learn to ride a bicycle. <a id="t-3207"></a>[0:53:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3207s) But it's worth
 it." Bicycles are not beginner-friendly. You crash a lot, and eventually you learn how to keep it
 balanced, but it's worth it, because it really amplifies your leg muscles, and you can go much
 further than you could go walking.
@@ -703,7 +703,7 @@ key on the keyboard, the command key: if you held command down and typed that le
 shortcut for that menu item.
 
 How we specifically ended up with ZXCV was that we wanted them on the left hand, because most people
-are right-handed, and typically your right hand is on the mouse. [0:54:24](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3264s) Your left thumb could go
+are right-handed, and typically your right hand is on the mouse. <a id="t-3264"></a>[0:54:24](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3264s) Your left thumb could go
 on the command key, and the keys that were easy to reach were the ones right next to it: Z, X, C, V.
 C was a natural for copy. V looked like an editor's mark for insert here, so that was paste. X was
 like a little exit out, that's cut. And command Z we used for undo; it didn't have a mnemonic. Those
@@ -713,7 +713,7 @@ four characters were just the easiest ones to reach.
 
 **Student:** Was the command key's glyph on the keyboard at the time?
 
-[0:55:06](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3306s) **Brad Myers:** What was the picture on the keyboard?
+<a id="t-3306"></a>[0:55:06](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3306s) **Brad Myers:** What was the picture on the keyboard?
 
 **Bill Atkinson:** Yeah, we already had the command key on the keyboard, but it wasn't linked up to
 the menus, and we weren't sure exactly how we were going to use it. It actually was an Apple logo.
@@ -723,7 +723,7 @@ So he asked Susan Kare to come up with an icon for command, or feature.
 The little cloverleaf, freeway-interchange symbol that she chose came from a Finnish map, where it
 was a symbol for an outstanding feature, like maybe there's a statue here, or a park here, something
 like that. So she used it for feature. And for a while the Lisa actually had both the Apple and the
-cloverleaf on it. That symbol never really worked for me. [0:56:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3372s) [laughter]
+cloverleaf on it. That symbol never really worked for me. <a id="t-3372"></a>[0:56:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3372s) [laughter]
 
 Software before this would have commands in the text: you'd be typing, and some letter would perform
 a function. Having a command key allowed us to separate those out. With the command key down,
@@ -734,7 +734,7 @@ we can use command C [sic] for undo.
 
 ## Pictures: QuickDraw recording itself
 
-[0:57:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3423s) Let's see what else I have for you. Oh: QuickDraw could draw these different things, and
+<a id="t-3423"></a>[0:57:03](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3423s) Let's see what else I have for you. Oh: QuickDraw could draw these different things, and
 we didn't have PostScript or anything like that at the time. Today, when an application prints, it
 generally images in a structured form to a PostScript file, and later another process reads the
 PostScript file and sends it to a printer. We didn't have that.
@@ -743,7 +743,7 @@ So we made in QuickDraw a sort of journaling system called pictures. You could s
 a bunch of drawing, and close picture, and that would make a very compact, logical representation
 of the things that were drawn in that picture.
 
-[0:58:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3491s) And when an application was asleep, because the Lisa was really slow, and it wasn't really
+<a id="t-3491"></a>[0:58:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3491s) And when an application was asleep, because the Lisa was really slow, and it wasn't really
 multitasking like they said it was, it really couldn't draw. But you want to be able to move the
 windows around. So each window had a picture associated with it, a structured representation of the
 contents of the window, and that allowed us to redraw the contents of the window without waking up
@@ -753,13 +753,13 @@ used the pictures also for the printing architecture.
 
 ## The print manager, and the buddy system
 
-[0:58:56](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3536s) Oh, here's a funny one. Let me stop sharing here. A little before the Lisa was about to
+<a id="t-3536"></a>[0:58:56](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3536s) Oh, here's a funny one. Let me stop sharing here. A little before the Lisa was about to
 ship, the engineering manager, Wayne Rosing, got an error message that said "the Lisa print manager
 has [unclear] up." He was really upset about that, because it almost went out the door, and he got a
 big reprimand from Steve Jobs for that. It instigated a buddy system, where every piece of code had
 to be walked through by two people and signed off.
 
-[0:59:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3582s) And that was actually the first time that anybody else had really seen the QuickDraw, the
+<a id="t-3582"></a>[0:59:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3582s) And that was actually the first time that anybody else had really seen the QuickDraw, the
 window manager, the event manager and the menu manager code. I had been writing them myself, and I
 got somebody else to walk through it with me. I'm pleased to say that the event manager, window
 manager and menu manager were handed off to Andy Hertzfeld for the Macintosh ROM, and he recoded
@@ -768,21 +768,21 @@ didn't have to come back to me with any questions. My code was pretty well docum
 
 ## Questions: testing with spouses
 
-[1:00:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3627s) Okay, that's what I have for you on this. Questions? You're all writing software, right?
+<a id="t-3627"></a>[1:00:27](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3627s) Okay, that's what I have for you on this. Questions? You're all writing software, right?
 What kind of questions do you run into? Nobody?
 
 **Student:** I have a question about the spouses. You said you tested on the spouses of the
 employees. Did they go through every single version, and get the gist of it as they went through?
 Were they the same people, or did you find another group of spouses?
 
-**Bill Atkinson:** We used lots of testers. [1:01:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3678s) We'd bring in one subject, run a bunch of tests
+**Bill Atkinson:** We used lots of testers. <a id="t-3678"></a>[1:01:18](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3678s) We'd bring in one subject, run a bunch of tests
 on them, and then they were done, and we'd bring in somebody else. You can find out most of what
 you're going to find out in the first five testers. You don't need fifty testers to find out that
 something doesn't work, right? A lot of what you're going to find, you'll find in the first five.
 
 But what you have to have is the humility to realize that it's not their problem, it's yours. You
 wrote the software, and they don't understand it. It's not that they're stupid. It's that you have
-misled them. [1:02:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3725s) And you have to figure out a way to not mislead them. So yes, we used a lot
+misled them. <a id="t-3725"></a>[1:02:05](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3725s) And you have to figure out a way to not mislead them. So yes, we used a lot
 of testers, and with each one we'd run different things through, and then let them go. And we tried
 to have mostly beginning users, approaching this without a lot of previous experience.
 
@@ -798,10 +798,10 @@ this is going to work.
 
 ## Where HyperCard came from
 
-[1:03:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3792s) **Student:** I have a question about HyperCard. What was the impetus for that, the
+<a id="t-3792"></a>[1:03:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3792s) **Student:** I have a question about HyperCard. What was the impetus for that, the
 motivation to do that? Because it was kind of an odd thing at the time.
 
-**Bill Atkinson:** [1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s) How many of you guys have done a psychedelic?
+**Bill Atkinson:** <a id="t-3823"></a>[1:03:43](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3823s) How many of you guys have done a psychedelic?
 
 [Four seconds of silence.]
 
@@ -809,7 +809,7 @@ motivation to do that? Because it was kind of an odd thing at the time.
 
 **Bill Atkinson:**
 
-In 1985, I swallowed a teeny fleck of gelatin containing a medium dose of LSD. [1:03:59](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3839s) And I spent
+In 1985, I swallowed a teeny fleck of gelatin containing a medium dose of LSD. <a id="t-3839"></a>[1:03:59](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3839s) And I spent
 most of the night sitting on a concrete park bench outside my home in Los Gatos, California. I gazed
 up at a hundred billion galaxies, each with a hundred billion stars, and each star a giant
 thermonuclear fusion reaction as powerful as our sun.
@@ -818,11 +818,11 @@ And for the first time in my life, I knew deep down inside that we're not alone.
 planet Earth is not the only pocket of consciousness in the universe, and likely not the most
 advanced. But we still have a role to play in the unfolding drama of creation. It seemed to me that
 the universe is in a process of coming alive. Consciousness is blossoming and propagating to
-colonize the universe. [1:04:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3882s) And life on Earth is one of many bright spots in the cosmic birth
+colonize the universe. <a id="t-3882"></a>[1:04:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3882s) And life on Earth is one of many bright spots in the cosmic birth
 of consciousness.
 
 But the stars are separated by enormous distances of darkness and vacuum, which may hinder
-communication between them. [1:04:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3895s) I lowered my gaze and saw the street lamps below glowing
+communication between them. <a id="t-3895"></a>[1:04:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3895s) I lowered my gaze and saw the street lamps below glowing
 brightly, each casting a pool of light, but surrounded by darkness before the next lamp. As above,
 so below.
 
@@ -831,7 +831,7 @@ separated from each other by distance and different languages. Poets, artists, m
 physicists, chemists, biologists, mathematicians and economists all have separate pools of
 knowledge, but are hindered from sharing and finding the deeper connections.
 
-[1:05:28](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3928s) My vision distorted by thick eyeglasses, I witnessed the curvature of the Earth's
+<a id="t-3928"></a>[1:05:28](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3928s) My vision distorted by thick eyeglasses, I witnessed the curvature of the Earth's
 horizon, and I felt the pull of gravity toward its center, such that every one of us is standing at
 the very apex. Each of us stands at the top of planet Earth, and each of us is a leader, or captain,
 of the blue marble team.
@@ -841,7 +841,7 @@ weak link and work on it. If the goalie was letting too many through, I would sp
 time with him, and the whole team would prosper. It occurred to me that the weak link for the blue
 marble team is wisdom.
 
-[1:06:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3972s) Humanity has achieved sufficient technological power to change the course of life and the
+<a id="t-3972"></a>[1:06:12](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=3972s) Humanity has achieved sufficient technological power to change the course of life and the
 entire global ecosystem, but we seem to lack the perspective to choose wisely between alternative
 futures. I was young, without much life experience or wisdom myself.
 
@@ -851,31 +851,31 @@ systematic attempt to discover the how connections. Wisdom, it seemed to me, was
 removed: the bigger perspective of the why connections between pieces of knowledge. Why, for
 reasons ethical and aesthetic, should we choose one future over another?
 
-[1:06:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4017s) I thought if we could encourage sharing of ideas between different areas of knowledge,
+<a id="t-4017"></a>[1:06:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4017s) I thought if we could encourage sharing of ideas between different areas of knowledge,
 perhaps more of the bigger picture would emerge, and eventually more wisdom might develop. Sort of a
 trickle-up theory: information leading to knowledge, leading to wisdom.
 
-[1:07:14](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4034s) This was the underlying inspiration for HyperCard, a multimedia authoring environment that
+<a id="t-4034"></a>[1:07:14](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4034s) This was the underlying inspiration for HyperCard, a multimedia authoring environment that
 empowered non-programmers to share ideas, using new interactive media called HyperCard stacks. Each
 card in a HyperCard stack included graphics, text, interactive buttons, and links that took you to
 another card or stack. Built-in painting tools, drag-and-drop authoring with a library of prefab
 buttons and fields, and simple event-based scripting made HyperCard flexible and easy to use.
 
-[1:07:46](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4066s) It took a lot of hard work and a dedicated team to complete this mission. Apple shipped
+<a id="t-4066"></a>[1:07:46](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4066s) It took a lot of hard work and a dedicated team to complete this mission. Apple shipped
 HyperCard in August 1987 and included it free with every Mac, so any user could create and share
 HyperCard stacks. Many creative people expressed their ideas and passions, and several million
 interactive HyperCard stacks were created.
 
-[1:08:08](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4088s) HyperCard was a precursor to the first web browser, except chained to a hard drive, before
+<a id="t-4088"></a>[1:08:08](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4088s) HyperCard was a precursor to the first web browser, except chained to a hard drive, before
 the World Wide Web. Six years later, Mosaic was introduced, influenced by some of the ideas in
 HyperCard, and indirectly by an inspiring LSD experience.
 
-[1:08:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4106s) So, honestly, that's where the idea for HyperCard came from. I'm not advocating that every
+<a id="t-4106"></a>[1:08:26](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4106s) So, honestly, that's where the idea for HyperCard came from. I'm not advocating that every
 software designer should go out and take LSD, but it worked for me.
 
 ## HyperTalk: readable, and event-based
 
-**Student:** [1:08:44](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4124s) Can you talk about some of the interaction techniques in HyperCard, and the
+**Student:** <a id="t-4124"></a>[1:08:44](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4124s) Can you talk about some of the interaction techniques in HyperCard, and the
 HyperTalk language, why it was English-like, and pop-up menus?
 
 **Bill Atkinson:** Well, the design goal of the HyperTalk language was to make it readable, not
@@ -884,7 +884,7 @@ stack, you could open up a button and see it says "on mouseUp, go to next card."
 that somebody who wasn't a programmer could look at this, see how they could modify it for their own
 needs, tweak it, and write their own.
 
-People think it was object-oriented. I actually think of it as more event-based. [1:09:33](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4173s)
+People think it was object-oriented. I actually think of it as more event-based. <a id="t-4173"></a>[1:09:33](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4173s)
 Programmers think if-then-else. But non-programmers think action, reaction. You poke it here, it
 does this. You pet the cat, it purrs. You push the cat, it scratches you. [laughter] So instead of
 having if-then-else things, we just have buttons that do something when you poke them.
@@ -895,11 +895,11 @@ sort of get what it did, by looking at it.
 
 ## WildCard, and never losing work
 
-[1:10:22](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4222s) HyperCard initially was called WildCard. It was supposed to be like an ace up your sleeve.
+<a id="t-4222"></a>[1:10:22](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4222s) HyperCard initially was called WildCard. It was supposed to be like an ace up your sleeve.
 You could write software without having to be a programmer, without having to have a compiler,
 linker, code generator, all that stuff. It had high-level structures that saved you a lot of work.
 
-[1:10:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4242s) When you just dragged and dropped a field there, you could type into the field and close
+<a id="t-4242"></a>[1:10:42](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4242s) When you just dragged and dropped a field there, you could type into the field and close
 the stack, and it would stay there. So all of that persistent memory stuff was handled for you. As a
 programmer, you would otherwise have to read and write your state out to a disk or something.
 
@@ -909,7 +909,7 @@ what's happening, and make it transaction-based. Here's the beginning of the tra
 the end. If you don't see the end, then the beginning didn't happen. So you'll always have a
 consistent state. You never have half of an edit operation because the power plug got pulled.
 
-[1:11:38](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4298s) This is partly because HyperCard stacks needed to be big. Somebody puts the Old and New
+<a id="t-4298"></a>[1:11:38](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4298s) This is partly because HyperCard stacks needed to be big. Somebody puts the Old and New
 Testament into a HyperCard stack. Now, we're talking about a small computer that doesn't have that
 much RAM; HyperCard did require the 1 MB Mac at that time. I figured out a way, with hint bits and
 stuff like that, that you could start at Genesis and search for "Jesus wept", which doesn't occur
@@ -927,7 +927,7 @@ been 4 GB big, and nobody had 4 GB of RAM back in those days.
 
 ## Why it's called HyperCard
 
-[1:13:17](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4397s) HyperCard was intended to be called WildCard. But unfortunately, Apple was in a lawsuit
+<a id="t-4397"></a>[1:13:17](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4397s) HyperCard was intended to be called WildCard. But unfortunately, Apple was in a lawsuit
 with a company that made a card that went into the Apple II and defeated copy protection. It did
 nibble-to-nibble copying, and Apple really had to fight that, because all the software writers for
 the Apple II wouldn't be able to sell their software: they'd sell one copy, and then somebody would
@@ -937,7 +937,7 @@ another, like Ted Nelson's hypertext.
 
 ## The whole screen, and Myst
 
-[1:14:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4442s) What were your other questions?
+<a id="t-4442"></a>[1:14:02](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4442s) What were your other questions?
 
 **Student:** I just wanted to ask about the way it refills the same screen instead of popping up new
 windows. So it was really useful for prototyping, or pretending to animate, things like that.
@@ -954,7 +954,7 @@ of: you click here, it goes there. You click there, it goes there.
 
 ## Tools to empower creative people
 
-[1:15:15](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4515s) So I think HyperCard was successful in enabling passionate people to express themselves. I
+<a id="t-4515"></a>[1:15:15](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4515s) So I think HyperCard was successful in enabling passionate people to express themselves. I
 always thought it was easier to give programming ability to someone with a passion than to take a
 programmer and try to instill passion. Somebody's got a lifelong interest in classical music: if you
 can empower them to express it in an interactive form, you'll get something bursting forth that that
@@ -962,7 +962,7 @@ person wasn't empowered to do before.
 
 I would say that of the twelve years I spent at Apple Computer, what I did was make tools to empower
 creative people. That's really a summary of what I was trying to do: empower creative people to
-express themselves, [1:16:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4571s) whether it's MacPaint or HyperCard.
+express themselves, <a id="t-4571"></a>[1:16:11](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4571s) whether it's MacPaint or HyperCard.
 
 Now, many years later, I do PhotoCard. I print and mail custom postcards for people, so they can
 express their relationship in a way that endures. The postcard on the fridge has an ongoing presence.
@@ -974,7 +974,7 @@ express their relationship in a way that endures. The postcard on the fridge has
 **Student:** I'm really interested in the first generation of Apple icons. How was your collaboration
 with Susan Kare on creating the icons?
 
-[1:16:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4615s) **Bill Atkinson:** Did you hear?
+<a id="t-4615"></a>[1:16:55](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4615s) **Bill Atkinson:** Did you hear?
 
 **Brad Myers:** Something about the first generation of icons, and about collaborating with Susan
 Kare.
@@ -991,12 +991,12 @@ and she managed to make a little 32 by 32 pixel icon that is actually recognizab
 
 ## A wooden iPhone, and General Magic
 
-[1:18:10](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4690s) When the first iPhone came out, it was announced long before it was available. So I made a
+<a id="t-4690"></a>[1:18:10](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4690s) When the first iPhone came out, it was announced long before it was available. So I made a
 little wooden prototype of it and carried it in my pocket all the time. I wanted the kinesthetic feel
 of what it would be like to have the internet in my pocket. And that's actually what made me decide
 I wanted to do PhotoCard, the postcard app.
 
-Having the internet in your pocket: it's like the value of a phone isn't the receiver. [1:18:52](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4732s) It's
+Having the internet in your pocket: it's like the value of a phone isn't the receiver. <a id="t-4732"></a>[1:18:52](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4732s) It's
 the network. It's the people on the other end that you can be in touch with.
 
 With the iPhone, one of the things I felt was: finally, right? I left Apple after twelve years and
@@ -1010,7 +1010,7 @@ you could do a gentle swipe on. And the meteoric rise of the internet drew the a
 it; all our partners went to work on the internet, and they were right to do so. I think we were just
 ahead of our time.
 
-[1:19:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4797s) I'm pleased to see that some of the ideas that we had bore fruit in the long run, and that's
+<a id="t-4797"></a>[1:19:57](https://www.youtube.com/watch?v=tjjyTjIU5QQ&t=4797s) I'm pleased to see that some of the ideas that we had bore fruit in the long run, and that's
 really what I saw in the first iPhone: hey, somebody's finally done the personal communicator.
 
 **Brad Myers:** Okay, we have to give up the room, because another class is coming. Thanks very much.

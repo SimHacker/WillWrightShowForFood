@@ -36,6 +36,7 @@ facets:
     - Larry Tesler
     - Dan Winkler
 said_by: "Bill Atkinson, at Carnegie Mellon, 4 February 2019,"
+said_transcript: https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/bill-atkinson/talks/2019-02-04-cmu/transcript.md
 items:
 - id: polaroid-03
   file: Polaroids-03.jpg
@@ -1548,6 +1549,7 @@ items:
   - history
   video: https://www.youtube.com/embed/tjjyTjIU5QQ
   opens: https://www.youtube.com/watch?v=tjjyTjIU5QQ
+  transcript: https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/bill-atkinson/talks/2019-02-04-cmu/transcript.md
   credit: Bill Atkinson, Carnegie Mellon University, 4 February 2019
 - id: talk-don-hopkins-cmu-2019
   file: talk-c85i5SzHIpY.jpg

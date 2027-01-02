@@ -129,6 +129,7 @@ function player(item, name) {
 function credits(item, name) {
 	const links = [
 		...(item.source ? [[item.source, item.source_label ?? "Source"]] : []),
+		...(item.transcript ? [[item.transcript, "Read the transcript"]] : []),
 		...(item.links ?? []).map((/** @type {any} */ l) => (typeof l === "string" ? [l, l] : [l.url, l.label ?? l.url])),
 		...(name && !item.embed && !item.media_url ? [[`../full/${name}`, "Full size"]] : []),
 	];
@@ -140,15 +141,22 @@ function credits(item, name) {
 }
 
 /**
- * What someone said about the thing, in a talk: each quotation with a link to its moment in the
- * video. An item's `said` is a list of { at, video, words, by? }; `by` defaults to the talk's speaker
- * named in the spec's `said_by`.
+ * What someone said about the thing, in a talk: each quotation with links to its moment in the
+ * video and, where the talk has one, to the same moment in its transcript. An item's `said` is a
+ * list of { at, video, words, by?, transcript? }; `by` defaults to the spec's `said_by`, and
+ * `transcript` to the spec's `said_transcript` with `#t-<seconds>` added, the anchor each time
+ * in a proofread transcript carries.
  * @param {any} item
  */
 function said(item) {
 	if (!item.said?.length) return "";
+	const secs = (/** @type {string} */ t) => String(t).split(":").reduce((a, n) => a * 60 + Number(n), 0);
 	return item.said
-		.map((q) => `<blockquote><p>\u201c${esc(q.words)}\u201d</p><p>${esc(q.by ?? spec.said_by ?? "")} <a href="${esc(q.video)}" target="_blank" rel="noopener">at ${esc(q.at)} in the video</a></p></blockquote>`)
+		.map((q) => {
+			const tr = q.transcript ?? (spec.said_transcript ? `${spec.said_transcript}#t-${secs(q.at)}` : "");
+			const read = tr ? ` \u00b7 <a href="${esc(tr)}" target="_blank" rel="noopener">in the transcript</a>` : "";
+			return `<blockquote><p>\u201c${esc(q.words)}\u201d</p><p>${esc(q.by ?? spec.said_by ?? "")} <a href="${esc(q.video)}" target="_blank" rel="noopener">at ${esc(q.at)} in the video</a>${read}</p></blockquote>`;
+		})
 		.join("\n");
 }
 

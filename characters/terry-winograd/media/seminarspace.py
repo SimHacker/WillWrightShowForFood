@@ -38,6 +38,8 @@ import urllib.request
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Proofread transcripts by date (seminar/transcripts.yml), linked on each talk's page beside its video.
+TRANSCRIPTS = yaml.safe_load(open(os.path.join(HERE, "seminar", "transcripts.yml"))) or {}
 REPO = os.path.abspath(os.path.join(HERE, "../../.."))
 SEM = os.path.join(HERE, "seminar")
 SDR = os.path.join(SEM, "sdr")
@@ -238,6 +240,8 @@ def main():
                 item["source"], item["source_label"] = s["page"], "The seminar's page"
             item["credit"] = "Stanford HCI seminar, People, Computers, and Design (CS547), hosted by Terry Winograd and his successors." + (
                 " Tape: Stanford University Archives, CS547 seminar videorecordings (SC1217)." if tape else "")
+            if TRANSCRIPTS.get(date) and i == 0:
+                item["transcript"] = TRANSCRIPTS[date]
             item["links"] = links
             items.append(item)
     spec = {

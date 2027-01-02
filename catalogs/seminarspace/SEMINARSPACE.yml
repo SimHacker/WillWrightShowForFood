@@ -7519,6 +7519,7 @@ items:
   source_label: The seminar's page
   credit: 'Stanford HCI seminar, People, Computers, and Design (CS547), hosted by Terry Winograd and his successors.
     Tape: Stanford University Archives, CS547 seminar videorecordings (SC1217).'
+  transcript: https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md
   links:
   - url: https://www.youtube.com/watch?v=nsxoZXaYJSk
     label: YouTube
