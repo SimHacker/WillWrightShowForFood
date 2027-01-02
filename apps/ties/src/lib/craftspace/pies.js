@@ -241,6 +241,34 @@ function bitePie(c, t) {
 	]);
 }
 
+/**
+ * A thing's marks, yours alone (marks.js), six slices: to read north, read south-east... see the list:
+ * To read, Rate, Read, Hide, Clear. Nothing is marked for you: read means you said so.
+ * @param {any} c @param {any} t
+ */
+function markPie(c, t) {
+	const m = c.markOf(t.id) ?? {};
+	let rating = m.rating ?? 0;
+	const stars = (/** @type {number} */ n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : 'no stars');
+	const starsAt = (/** @type {number} */ n) => Math.max(1, Math.min(5, 1 + Math.floor(Math.max(0, n - 1))));
+	return pie({ count: 6, center: { radius: 14 }, labels: { radius: 72 }, label: `${t.label ?? t.title}${m.hidden ? ' (hidden)' : ''}${m.state ? `: ${m.state === 'read' ? 'read' : 'to read'}` : ''}${m.rating ? ` ${stars(m.rating)}` : ''}` }, [
+		{ label: m.state === 'toread' ? 'Not to read' : 'To read', about: m.state === 'toread' ? 'Take it off your reading list' : 'Mark it to read, with a blue frame', action: () => c.setMark(t.id, { state: m.state === 'toread' ? null : 'toread' }) },
+		{
+			label: 'Rate',
+			about: 'Pull out for more stars, one to five',
+			pull: { ...SMOOTH(32), text: (n) => `Rate ${stars(starsAt(n))}` },
+			preview: (n) => {
+				if (n !== null) rating = starsAt(n);
+			},
+			action: () => c.setMark(t.id, { rating: rating || 3 })
+		},
+		{ label: m.state === 'read' ? 'Not read' : 'Read', about: m.state === 'read' ? 'Mark it not read' : 'Mark it read: dimmed, with a green corner', action: () => c.setMark(t.id, { state: m.state === 'read' ? null : 'read' }) },
+		undefined,
+		{ label: m.hidden ? 'Unhide' : 'Hide', about: m.hidden ? 'Bring it back into the space' : "Hide it: you're not interested; Hidden on the toolbar brings it back", action: () => c.setMark(t.id, { hidden: !m.hidden }) },
+		{ label: 'Clear', about: 'Forget its marks, its rating, and whether it was hidden', disabled: !m.state && !m.rating && !m.hidden, whyDisabled: 'It has no marks', action: () => c.setMark(t.id, 'clear') }
+	]);
+}
+
 export function thingPie(c) {
 	const { body: b, presences, me, wake } = c;
 	const t = b.thing;
@@ -252,7 +280,11 @@ export function thingPie(c) {
 		landHere(presences, me, b, wake, 'Your avatar hops over and lands on it'),
 		t.bite && c.playBite ? { label: 'Sound', about: 'Its speed, spread, repeat, backwards: a cockpit you hear as you pull', submenu: bitePie(c, t) } : { label: 'New tab', about: 'Open it in a new tab', action: () => c.onopen?.(t) },
 		{ label: `Size · ${b.pinned ? 'pinned' : 'pin'}`, about: 'Make it bigger or smaller (pull out for more), its own size again, or pin it where it is', submenu: sizePie(b, wake) },
-		places.length > 1 ? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) } : undefined,
+		c.setMark
+			? { label: 'Mark', about: 'Your own marks on it: to read, read, and a rating', submenu: markPie(c, t) }
+			: places.length > 1
+				? { label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) }
+				: undefined,
 		{
 			label: 'Kick',
 			about: 'Pull out further for a harder kick, away from where you are',
@@ -275,8 +307,12 @@ export function thingPie(c) {
 		},
 		guides.length ? { label: guides.length > 1 ? `Guides (${guides.length})` : 'Guide', about: guides.map((g) => g.title).join(', '), submenu: guides.length > 1 ? pie({ count: Math.max(4, guides.length), center: { radius: 14 }, labels: { radius: 70 }, label: 'Guides' }, guides.map((g) => ({ label: g.title, about: g.rel === 'guide' ? 'Its own guide' : 'A guide it shares', submenu: linkPie({ url: g.url, title: g.title, presences, me, wake }) }))) : linkPie({ url: guides[0].url, title: guides[0].title, presences, me, wake }) } : undefined,
 		// The collection's own: what this kind of thing offers, from the page that shows it.
-		c.extra?.length
-			? { label: c.extraLabel ?? 'More', about: 'What this collection offers for it', submenu: pie({ count: Math.max(4, c.extra.length), center: { radius: 14 }, labels: { radius: 70 }, label: c.extraLabel ?? 'More' }, c.extra) }
+		// With Mark in its slot, the places go in More.
+		(c.extra?.length || (c.setMark && places.length > 1))
+			? (() => {
+					const more = [...(c.extra ?? []), ...(c.setMark && places.length > 1 ? [{ label: `Places (${places.length})`, about: 'Every place it is listed in: go to one', submenu: placesPie(t, c.onplace ?? ((url) => window.open(url, '_blank', 'noopener'))) }] : [])];
+					return { label: c.extraLabel ?? 'More', about: 'What this collection offers for it', submenu: pie({ count: Math.max(4, more.length), center: { radius: 14 }, labels: { radius: 70 }, label: c.extraLabel ?? 'More' }, more) };
+				})()
 			: { label: c.focus.pinned().includes(t.id) ? 'Unfocus' : 'Focus', about: 'Keep it in full focus', action: () => (c.focus.toggle(t.id), wake()) }
 	]);
 }
@@ -448,6 +484,52 @@ function explode(c) {
  * The pie on the space itself, where it was pressed.
  * @param {{ space: any, at: {x:number,y:number}, wake: () => void, toggles: { gravity: () => void, crystal: () => void, fizz: () => void }, addMagnet: (search: string, at: {x:number,y:number}, facet?: string, field?: 'title' | 'text' | 'all') => void, suggest?: string, favorites?: Favorite[], center?: (x: number, y: number) => void, camera?: any, goToMagnet?: (i: number) => void }} c
  */
+/**
+ * Your marks on every thing at once (marks.js clearMarks): each says how many it would change, and
+ * asks nothing, since each is one kind of mark; Clear all marks asks yes or no.
+ * Hide by rating pulls out: at the center none; then the unrated; then one star or fewer, up to five
+ * or fewer, everything. It's the space's setting, not a mark, over each thing's own Hide.
+ * @param {{ counts: { hidden: number, rating: number, read: number, toread: number, all: number }, clear: (what: string) => void, hideRated: number, setHideRated: (k: number, keep?: boolean) => void }} c
+ */
+export function bulkMarksPie(c) {
+	const n = c.counts;
+	const item = (/** @type {string} */ label, /** @type {string} */ what, /** @type {number} */ k, /** @type {string} */ about, /** @type {string} */ none) =>
+		({ label: `${label} (${k})`, about, disabled: !k, whyDisabled: none, action: () => c.clear(what) });
+	return pie({ count: 6, center: { radius: 14 }, labels: { radius: 76 }, label: 'Your marks, everywhere' }, [
+		item('Unhide all', 'hidden', n.hidden, 'Bring back every thing you hid', 'Nothing is hidden'),
+		item('Clear ratings', 'rating', n.rating, 'Forget every rating you gave', 'Nothing is rated'),
+		item('Clear read', 'read', n.read, 'Mark every thing not read', 'Nothing is marked read'),
+		(() => {
+			const was = c.hideRated;
+			let k = was;
+			// The dead zone at the center is off; each step out, one more: the unrated, then one star or
+			// fewer, up to five or fewer, which is everything.
+			const levelOf = (/** @type {number} */ x) => (x < 1 ? -1 : Math.min(5, Math.floor(x) - 1));
+			const say = (/** @type {number} */ l) => (l < 0 ? 'Hide none by rating' : l === 0 ? 'Hide the unrated' : l >= 5 ? 'Hide everything' : `Hide the unrated and ${'★'.repeat(l)} or less`);
+			return {
+				label: 'Hide by rating',
+				about: `Pull out: each step hides more, the unrated first, then by stars; at the center, none. Now: ${say(was).toLowerCase()}`,
+				pull: { ...SMOOTH(32), text: (x) => say(levelOf(x)) },
+				preview: (x) => (x === null ? c.setHideRated(was, false) : ((k = levelOf(x)), c.setHideRated(k, false))),
+				action: () => c.setHideRated(k)
+			};
+		})(),
+		item('Clear to read', 'toread', n.toread, 'Empty your reading list', 'Nothing is marked to read'),
+		{
+			label: `Clear all marks (${n.all})`,
+			about: 'Forget every mark here: ratings, read, to read, hidden (asks yes or no)',
+			disabled: !n.all,
+			whyDisabled: 'There are no marks here',
+			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Clear every mark?' }, [
+				{ label: 'No', about: 'Keep them' },
+				undefined,
+				{ label: 'Yes, clear', about: 'Forget every mark on every thing here', action: () => c.clear('all') },
+				undefined
+			])
+		}
+	]);
+}
+
 export function spacePie(c) {
 	const { space: s, at, wake } = c;
 	return pie({ count: 9, center: { radius: 14 }, labels: { radius: 80 }, label: 'The space' }, [
@@ -474,13 +556,13 @@ export function spacePie(c) {
 		},
 		{ label: 'Magnet here', about: 'A new magnet here: for words, or for any tag', submenu: newMagnetPie(s.shown().map((/** @type {any} */ b) => b.thing), (q, facet, field) => c.addMagnet(q, at, facet, field), c.suggest ?? '', c.favorites ?? []) },
 		{
-			label: 'Effects',
-			about: 'Crystal growth, or a fizz that jiggles everything',
-			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'Effects' }, [
+			label: 'More',
+			about: 'Crystal growth, a fizz that jiggles everything, your marks on every thing at once, and the things you hid',
+			submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 66 }, label: 'More' }, [
 				{ label: 'Crystal', about: 'Things wander and stick, growing crystals', action: () => c.toggles.crystal() },
-				undefined,
+				c.marksPie ? { label: 'Marks', about: 'Your marks on every thing at once: unhide all, clear ratings, read, to read', submenu: c.marksPie() } : undefined,
 				{ label: 'Fizz', about: 'A random jiggle on everything', action: () => c.toggles.fizz() },
-				undefined
+				c.toggleHidden ? { label: c.showingHidden ? 'Hide hidden' : 'Show hidden', about: c.showingHidden ? 'Hide again the things you hid' : 'Show the things you hid, faintly, to unhide them from their pie', disabled: !c.hiddenCount, whyDisabled: 'You have not hidden anything here', action: () => c.toggleHidden() } : undefined
 			])
 		},
 		magnetsListItem(c)

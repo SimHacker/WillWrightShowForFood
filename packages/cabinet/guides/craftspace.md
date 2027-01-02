@@ -91,10 +91,25 @@ southwest off, northeast toggle.
 Pull out **Radius** to spread them. **Snap** puts dips in them, so each thing settles in one;
 **Smooth** takes them away. Spin turns the troughs.
 
+### Your marks
+
+Every thing's pie has **Mark**: **To read** (a blue frame), **Read** (dimmed, with a green
+corner), **Rate** (pull out for one to five stars, gold pips along its top), **Hide** (you're not
+interested), and **Clear**. Nothing is marked for you: a thing is read when you say so. A thing's page,
+open in a window over the space, has the same controls at its top.
+
+The marks are yours, kept in this browser, one set per space. **Hidden (N)** on the toolbar shows the
+things you hid, faintly, so you can unhide them. The background's **More**, **Marks** has the rest
+for every thing at once: **Unhide all**, **Clear ratings**, **Clear read**, **Clear to read**, **Clear
+all marks** (it asks), and **Hide by rating**, a pull-out: at the center it hides none; each step
+out hides more, the unrated first, then those rated one star or fewer, up to five or fewer, which is
+everything. It's the space's setting, on top of each thing's own Hide: rate a thing at or under it
+and it goes at once, lower it and things come back. **Factory settings** clears the marks too.
+
 ### On the empty space
 
 Center, gravity, a whirlpool here, explode here, a grid, shake (pull out for more of each),
-**Magnet here** (for words, or any value of any tag), **Effects** (crystal growth, fizz), and
+**Magnet here** (for words, or any value of any tag), **More** (crystal growth, fizz, your marks on every thing at once, and showing what you hid), and
 **Magnets**.
 
 **Magnets** lists every magnet by its letter: **All** pinned at the top, then each magnet

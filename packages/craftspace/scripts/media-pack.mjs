@@ -42,6 +42,9 @@ if (!yml || !mediaDir) {
 }
 const check = flag === "--check";
 const spec = parse(readFileSync(yml, "utf8"));
+/** The mark controls every page carries (../page-marks.js), inlined. */
+const PAGE_MARKS = readFileSync(new URL("../page-marks.js", import.meta.url), "utf8").replace(/<\/script/gi, "<\\/script");
+
 const id = spec.id;
 if (!/^[a-z0-9-]+$/.test(id ?? "")) throw new Error(`${yml}: id must be lower case letters, digits and dashes`);
 const out = join(process.env.CRAFTSPACE_WORK ?? join(homedir(), "GroundUp/git/craftspace-packs"), id);
@@ -211,6 +214,8 @@ ${(item.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join("\n")}
 ${said(item)}
 <div class="facets">${rows.join("\n")}</div>
 ${credits(item, name)}
+<script>const CRAFTSPACE_THING = ${JSON.stringify(item.id)};
+${PAGE_MARKS}</script>
 <script>
 // In a window on the space's page, a magnet link puts the magnet in the space beside this thing.
 const framed = window.parent !== window;

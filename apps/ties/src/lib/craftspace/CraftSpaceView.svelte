@@ -36,9 +36,10 @@
 	import { matcher } from '@wwsff/catalog';
 	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, pieProps, piePrefs } from '$lib/pie-prefs.svelte.js';
-	import { linkPie, magnetPie, roomPie, spacePie, thingPie, magnetLetter, centerZoom, setCenterZoom, CENTER_ZOOM_DEFAULTS } from './pies.js';
+	import { linkPie, magnetPie, roomPie, spacePie, thingPie, bulkMarksPie, magnetLetter, centerZoom, setCenterZoom, CENTER_ZOOM_DEFAULTS } from './pies.js';
 	import { loadAlbum, saveAlbum, snapPicture, newPage, albumFile, readAlbumFile } from './album.js';
 	import { biteSettings, setBiteSettings, playBite, repeatBite } from './bite.js';
+	import { loadMarks, setMark, clearMarks, markCounts, MARK_COLORS } from './marks.js';
 	import { magnetSpec, urlForView, viewFromUrl } from './view-url.js';
 
 	/** @typedef {import('@wwsff/craftspace').Thing} Thing */
@@ -74,12 +75,79 @@
 	/** A tag expression typed in the bar, which takes the place of the page's own view while it has text. */
 	let show = $state('');
 	/** What this view shows: the typed expression, or else the page's `visible`. */
+	// Your marks on things (marks.js): to read, read, a rating, hidden; drawn as color on each thing.
+	/** @type {Record<string, import('./marks.js').Mark>} */
+	let marks = $state({});
+	/** Whether the things you've hidden show, faintly, so you can unhide them. */
+	let showHidden = $state(false);
+	/**
+	 * Hide by rating, the space's own setting, on top of each thing's own Hide: -1 is off; 0 hides the
+	 * unrated; 1 to 5 hide those rated that many stars or fewer, and the unrated, so 5 hides all. Not a
+	 * mark: rate a thing at or under it and it goes at once; lower it and things come back.
+	 */
+	let hideRated = $state(-1);
+	$effect(() => {
+		marks = loadMarks(id);
+		try {
+			const v = localStorage.getItem(`${KEY}:hide-rated`);
+			hideRated = v === null ? -1 : Math.max(-1, Math.min(5, Number(v)));
+		} catch {
+			hideRated = -1;
+		}
+	});
+	/** @param {number} k @param {boolean} [keep] */
+	function setHideRated(k, keep = true) {
+		hideRated = k;
+		if (keep)
+			try {
+				localStorage.setItem(`${KEY}:hide-rated`, String(k));
+			} catch {}
+		reshow();
+	}
+	const hiddenCount = $derived(Object.values(marks).filter((m) => m.hidden).length);
 	const shownBy = $derived.by(() => {
 		const e = show.trim();
-		if (!e) return visible;
-		const m = matcher(e);
-		return (/** @type {import('@wwsff/craftspace').Thing} */ t) => m({ tags: t.facets, text: [t.title, t.label ?? '', ...t.text].join(' ') });
+		/** @type {((t: import('@wwsff/craftspace').Thing) => boolean) | null} */
+		let base = visible;
+		if (e) {
+			const m = matcher(e);
+			base = (t) => m({ tags: t.facets, text: [t.title, t.label ?? '', ...t.text].join(' ') });
+		}
+		const h = hideRated;
+		if ((showHidden || !hiddenCount) && h < 0) return base;
+		const b0 = base;
+		const hideHidden = !showHidden && hiddenCount > 0;
+		return (/** @type {import('@wwsff/craftspace').Thing} */ t) => {
+			const m = marks[t.id];
+			if (hideHidden && m?.hidden) return false;
+			if (h >= 0 && (m?.rating ?? 0) <= h) return false;
+			return !b0 || b0(t);
+		};
 	});
+	/** Show or hide again what the marks now say. */
+	function reshow() {
+		queueMicrotask(() => {
+			if (!space) return;
+			space.setVisible(shownBy);
+			count = space.shown().length;
+			wake();
+		});
+	}
+	/** Change a thing's mark, and show or hide what that changes. @param {string} tid @param {any} ch */
+	function markThing(tid, ch) {
+		marks = setMark(id, marks, tid, ch);
+		reshow();
+	}
+	/** Clear one kind of mark from every thing. @param {any} what */
+	function clearAllMarks(what) {
+		marks = clearMarks(id, marks, what);
+		if (!Object.values(marks).some((m) => m.hidden)) showHidden = false;
+		reshow();
+	}
+	function toggleHidden() {
+		showHidden = !showHidden;
+		reshow();
+	}
 	let search = $state('');
 	let gravity = $state(false);
 	let swirl = $state(false);
@@ -218,6 +286,18 @@
 
 	// A magnet link in a thing's page, open in a window on this page (media-pack.mjs pages): the
 	// page posts { craftspace: 'magnet', search, thing } and the magnet goes in beside that thing.
+	// Its mark controls too (packages/craftspace/page-marks.js): the page asks for its thing's mark
+	// and sends changes; the answer goes back to the page that asked.
+	$effect(() => {
+		/** @param {MessageEvent} e */
+		const heard = (e) => {
+			if (e.origin !== location.origin || typeof e.data?.thing !== 'string' || !space?.bodies.some((x) => x.thing.id === e.data.thing)) return;
+			if (e.data.craftspace === 'mark-set') markThing(e.data.thing, e.data.change);
+			if (e.data.craftspace === 'mark-set' || e.data.craftspace === 'marks?') /** @type {Window} */ (e.source)?.postMessage({ craftspace: 'mark', thing: e.data.thing, mark: $state.snapshot(marks[e.data.thing] ?? {}) }, location.origin);
+		};
+		window.addEventListener('message', heard);
+		return () => window.removeEventListener('message', heard);
+	});
 	$effect(() => {
 		/** @param {MessageEvent} e */
 		const heard = (e) => {
@@ -237,7 +317,7 @@
 		const magnet = space.magnetAt(w, Math.max(22 / cam.scale, space.o.baseSize * space.o.magnetBody));
 		const body = magnet ? undefined : space.bodyAt(w);
 		const camera = { get: () => ({ x: cam.x, y: cam.y, scale: cam.scale }), set: setCamera };
-		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet, camera, playBite, repeatBite, biteSettings: (/** @type {string} */ tid, /** @type {any} */ b) => biteSettings(id, tid, b), setBiteSettings: (/** @type {string} */ tid, /** @type {any} */ v, /** @type {any} */ b) => setBiteSettings(id, tid, v, b) };
+		const ctx = { space, presences, me, focus, opened, onopen, onplace, wake, addMagnet, camera, playBite, repeatBite, markOf: (/** @type {string} */ tid) => marks[tid], setMark: markThing, biteSettings: (/** @type {string} */ tid, /** @type {any} */ b) => biteSettings(id, tid, b), setBiteSettings: (/** @type {string} */ tid, /** @type {any} */ v, /** @type {any} */ b) => setBiteSettings(id, tid, v, b) };
 		const made = magnet
 			? magnetPie({ space, magnet, wake, camera, goToMagnet: toMagnet })
 			: body
@@ -251,7 +331,7 @@
 							thing: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
 						})
 					: thingPie({ ...ctx, body, extra: thingItems?.(body.thing, { addMagnet: (q, f) => addMagnet(q, { x: body.x + body.size * 2, y: body.y }, f) }) ?? [], extraLabel: thingItemsLabel })
-				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, camera, goToMagnet: toMagnet, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
+				: spacePie({ space, at: w, wake, addMagnet, suggest: search, favorites, center: centerOn, camera, goToMagnet: toMagnet, marksPie: () => bulkMarksPie({ counts: markCounts(marks), clear: clearAllMarks, hideRated, setHideRated }), toggleHidden, showingHidden: showHidden, hiddenCount, toggles: { gravity: toggleGravity, crystal: toggleCrystal, fizz: toggleFizz } });
 		pieAt = { x: e.clientX, y: e.clientY, pie: made, lock: lockFor(e) };
 	}
 
@@ -837,6 +917,49 @@
 				g.strokeStyle = `rgba(255,233,79,${fw})`;
 				g.lineWidth = (1 + 3 * fw) / cam.scale;
 				g.strokeRect(x - 2 / cam.scale, y - 2 / cam.scale, s + 4 / cam.scale, s + 4 / cam.scale);
+			}
+			// Your marks: read dims it and puts a green corner on it, to read frames it in blue, and
+			// a rating is that many gold pips along its top edge.
+			const mk = marks[b.thing.id];
+			if (mk) {
+				if (mk.hidden) {
+					// Hidden, shown only while Hidden is on: faint, behind a dashed frame.
+					g.fillStyle = 'rgba(20,22,28,0.7)';
+					g.fillRect(x, y, s, s);
+					g.strokeStyle = '#889';
+					g.lineWidth = 1.5 / cam.scale;
+					g.setLineDash([5 / cam.scale, 4 / cam.scale]);
+					g.strokeRect(x, y, s, s);
+					g.setLineDash([]);
+				}
+				if (mk.state === 'read') {
+					g.fillStyle = 'rgba(12,14,18,0.45)';
+					g.fillRect(x, y, s, s);
+					const c = Math.max(10 / cam.scale, s * 0.18);
+					g.fillStyle = MARK_COLORS.read;
+					g.beginPath();
+					g.moveTo(x + s - c, y);
+					g.lineTo(x + s, y);
+					g.lineTo(x + s, y + c);
+					g.closePath();
+					g.fill();
+				} else if (mk.state === 'toread') {
+					g.strokeStyle = MARK_COLORS.toread;
+					g.lineWidth = 3 / cam.scale;
+					g.strokeRect(x - 1 / cam.scale, y - 1 / cam.scale, s + 2 / cam.scale, s + 2 / cam.scale);
+				}
+				if (mk.rating) {
+					const r = Math.max(2.5 / cam.scale, s * 0.035);
+					g.fillStyle = MARK_COLORS.rating;
+					g.strokeStyle = '#000';
+					g.lineWidth = 1 / cam.scale;
+					for (let i = 0; i < mk.rating; i++) {
+						g.beginPath();
+						g.arc(x + r * 2 + i * r * 2.6, y + r * 2, r, 0, 2 * Math.PI);
+						g.fill();
+						g.stroke();
+					}
+				}
 			}
 			if (b.stuck && space.aggregate.on) {
 				g.strokeStyle = '#7fd4ff';
@@ -1518,6 +1641,12 @@
 		<button type="button" title="Fit everything in view" onclick={() => (fit(), wake())}>Fit</button>
 		{#if map?.here}<button type="button" title="Back to the room the game says you are in" onclick={home}>Where you are</button>{/if}
 		<button type="button" title="Forget where this browser has put the things and magnets, and start again from the collection's own layout; every other setting is kept" onclick={reset}>Reset layout</button>
+		{#if hideRated >= 0}
+			<button type="button" class="on" title="Stop hiding things by their rating" onclick={() => setHideRated(-1)}>{hideRated >= 5 ? 'All hidden by rating' : hideRated ? `Unrated and ${'★'.repeat(hideRated)} or less hidden` : 'Unrated hidden'} ✕</button>
+		{/if}
+		{#if hiddenCount}
+			<button type="button" class:on={showHidden} aria-pressed={showHidden} title={showHidden ? 'Hide again the things you hid' : 'Show the things you hid, faintly, so you can unhide them from their pie'} onclick={toggleHidden}>Hidden ({hiddenCount})</button>
+		{/if}
 		{#if url}<button type="button" onclick={copyLink} title="Copy a link that opens this view: what shows, and its magnets around a circle">Link</button>{/if}
 		<span class="note">{count} things{settledNote ? `, ${settledNote}` : ''}{linkNote ? `, ${linkNote}` : ''}</span>
 		<span class="note keys" title="Click the space first">Right press: pie menus · ' or / then a letter goes to that magnet · Arrows hop · Shift+arrows push ({steering}, T) · B brakes · WASD pan · Q/E zoom · +/− size · Space jumps · Enter opens</span>

@@ -80,11 +80,11 @@ export function placesMenu(shelf) {
 function factorySettingsItem() {
 	return {
 		label: 'Factory\nsettings',
-		about: 'Reset every option on every page of this site to how it first came (asks yes or no)',
+		about: 'Reset every option on every page of this site to how it first came, your marks, ratings and albums too (asks yes or no)',
 		submenu: pie({ count: 4, center: { radius: 14 }, labels: { radius: 70 }, label: 'Reset everything?' }, [
 			{ label: 'No', about: 'Keep everything as it is', action: { pref: 'none' } },
 			undefined,
-			{ label: 'Yes, reset all', about: 'Forget every setting this site keeps in this browser, on every page (and Sketchpad drawings and saved music seeds), and reload', action: { pref: 'factory' } },
+			{ label: 'Yes, reset all', about: 'Forget every setting this site keeps in this browser, on every page (your marks, ratings and album pages, Sketchpad drawings and saved music seeds too), and reload', action: { pref: 'factory' } },
 			undefined
 		])
 	};
