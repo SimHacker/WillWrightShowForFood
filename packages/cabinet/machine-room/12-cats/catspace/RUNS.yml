@@ -1,8 +1,9 @@
-# CatSpace: the CraftSpace page with the catspace pack. Its magnets start by cat; Magnets for
-# offers the other facets of CATSPACE.yml.
+# CatSpace: the CraftSpace page with the catspace pack. Its magnets start by topic, the words the
+# cats' photos and gwern.net's cat science share, so both gather around each; Magnets for offers
+# the cats and the other facets of CATSPACE.yml.
 
 runs:
   machine: craftspace
   collection: /packs/craftspace/catspace/
-  facet: cat
-  facets: [cat, activity, place, mood, tags, kind]
+  facet: topic
+  facets: [topic, cat, activity, place, mood, tags, kind, gwern]

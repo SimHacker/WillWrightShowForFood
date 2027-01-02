@@ -47,6 +47,24 @@ inherits: [craftspace]
 # essays and the papers, pictures and links his bibliography keeps under cat (CC0, credited on
 # every card).
 include: [GWERN-CATS.yml]
+
+# Facets worked out from an item's own values and keywords (media-pack.mjs): a rule gives its value
+# when any of its words is there. These make the topic facet, for both the photos and gwern.net's.
+derive:
+  topic:
+    - { value: catnip, when: [catnip, silvervine, valerian, tatarian-honeysuckle, survey] }
+    - { value: play, when: [playing, toy, string, mouse-toy, laser, zoomies, pouncing] }
+    - { value: hunting, when: [hunting, pouncing, watching-birds, stalking, prey] }
+    - { value: food, when: [eating, treats, drinking, taurine] }
+    - { value: sleep, when: [sleeping, napping, napping-together, yawning, curled-up, sunbathing, sleepy, loaf] }
+    - { value: grooming, when: [grooming, licking, earwax] }
+    - { value: tails, when: [tail, fluffy-tail, plume-tail] }
+    - { value: coats, when: [coat, tabby-stripes, tuxedo, white-paws, white-socks, white-bib, chocolate-fur, black-cat, white-cat, genetics, maine-coon] }
+    - { value: big-cats, when: [lion, big-cat, domestication] }
+    - { value: minds, fallback: true, when: [psychology, curious, staring, watching, judging, alert] }
+    - { value: perches, when: [box, basket, cat-house, hiding, felt-basket, cardboard, krabpaal, cat-tree, window-sill, window, windowsill, shelf] }
+    - { value: roaming, when: [roaming, gps-collar, fence, exploring, street, neighbor-yard] }
+    - { value: health, fallback: true, when: [allergy, antibody, biology] }
 room: /machine/cats/catspace/   # where a magnet link in a picture's page leads
 title: "CatSpace: Emacs, Pip, Napoleon and Nelson, four Maine Coons"
 
@@ -106,6 +124,12 @@ facets:
   # papers, pictures and data he keeps, and the articles and Wikipedia pages he links.
   kind: { values: [photo, video, meme, essay, paper, picture, data, article, wiki] }
   gwern: {}   # gwern.net's tags for the item, below cat: psychology, catnip, genetics, taurine...
+  # What it's about, in words the cats' photos and gwern.net's cat science share, so one magnet
+  # pulls both: the catnip photos and the catnip research, a cat asleep and the sleep studies.
+  # Worked out by the rules in `derive` below, not written on each item. The order puts related
+  # topics side by side around the ring of magnets.
+  topic:
+    order: [catnip, play, hunting, food, sleep, grooming, tails, coats, big-cats, minds, perches, roaming]
   activity:
     suggested: [sleeping, napping-together, grooming, playing, hunting, pouncing, eating, drinking,
                 stretching, yawning, staring, watching-birds, climbing, hiding, cuddling, kneading,

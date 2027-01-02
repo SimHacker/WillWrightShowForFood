@@ -74,6 +74,20 @@ for (const item of spec.items ?? []) {
 		const v = item[f];
 		if (v !== undefined && v !== null && v !== "") facets[f] = (Array.isArray(v) ? v : [v]).map(String);
 	}
+	// Facets worked out from what the item already says (the YAML's `derive`): a rule gives its
+	// facet its value when any of its words is among the item's values or keywords. CatSpace's
+	// topics come this way, so a cat asleep and gwern.net's sleep research meet at one magnet.
+	for (const [f, rules] of Object.entries(spec.derive ?? {})) {
+		const have = new Set([...Object.values(facets).flat(), ...(item.keywords ?? [])].map((x) => String(x).toLowerCase()));
+		// A fallback rule only gives its value when no other rule gave one: a broad topic
+		// (CatSpace's minds) for what has no narrower one, so it doesn't pull everything.
+		for (const r of [...rules.filter((r) => !r.fallback), ...rules.filter((r) => r.fallback)]) {
+			if (r.fallback && facets[f]?.length) continue;
+			if (!r.when.some((w) => have.has(String(w).toLowerCase()))) continue;
+			const list = (facets[f] ??= []);
+			if (!list.includes(r.value)) list.push(r.value);
+		}
+	}
 	for (const f of Object.keys(facets)) {
 		const allowed = spec.facets[f]?.values;
 		for (const v of facets[f]) if (allowed && !allowed.includes(v)) missing.push(`${item.id}: ${f} ${v} is not one of ${allowed.join(", ")}`);
