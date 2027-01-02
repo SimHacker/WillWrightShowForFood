@@ -10,5 +10,5 @@ description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with
 intro: "Click the screen first. Meta-E over a window puts it in edit mode, and again takes it out; the right button there has the editor's menus."
 guide: packages/cabinet/guides/sparc-hyperlook.md
 tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
-picture: /packs/sparc/snaps/news-workstation/cam.png?076d3641
+picture: /packs/sparc/snaps/news-workstation/cam.png?42961fb9
 inherits: [machines/sparcstation]

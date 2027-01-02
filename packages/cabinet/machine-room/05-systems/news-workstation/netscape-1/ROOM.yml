@@ -8,5 +8,5 @@ also: [applications]
 was: [applications/netscape-1]
 description: "Netscape Navigator 1.0 (Netscape Communications, December 1994), the first Netscape, a Motif program for X11. On the NeWS workstation, resumed with Netscape running under OpenWindows 3 on its color screen."
 tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1994 }
-picture: /packs/sparc/snaps/news-workstation/netscape-1.png?08e5f00a
+picture: /packs/sparc/snaps/news-workstation/netscape-1.png?badd4541
 inherits: [machines/sparcstation]

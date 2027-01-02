@@ -8,5 +8,5 @@ also: [applications]
 description: "Lucid Emacs 19.9 (Lucid, Inc., January 1994), the Emacs Lucid made for its Energize programming environment and gave away, with a menubar, scrollbars, dialog boxes, mouse selection and multiple frames under X, years before GNU Emacs had them; it became XEmacs. The SunOS 4.1 executable and the source from Lucid's Demo Pack CD of 1994, which jwz put on the Internet Archive. On the NeWS workstation, resumed under OpenWindows 3 visiting Lucid Emacs's own NEWS, as Lucid Emacs 19 in the root pie's Emacs pie starts it."
 guide: packages/cabinet/guides/sparc-workbench.md
 tags: { by: lucid, system: sunos-4-1-4, window-system: x11, year: 1994, topic: emacs }
-picture: /packs/sparc/snaps/news-workstation/lemacs.png?4f85d52a
+picture: /packs/sparc/snaps/news-workstation/lemacs.png?7ec6577a
 inherits: [machines/sparcstation]
